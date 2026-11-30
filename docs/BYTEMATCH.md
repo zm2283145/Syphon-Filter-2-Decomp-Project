@@ -43,10 +43,12 @@ python tools/bytematch.py --ci
 Commit the regenerated `config/progress/SCUS_944.51_MAIN/report.json` and
 `provenance.json` with the new matching C and function manifest. CI verifies
 and uploads the report. ByteMatch reads successful default-branch push
-artifacts; ingestion may take a few minutes. The report's synthetic gap
-symbols represent unknown code ranges, so its function count is not a valid
-estimate of the retail game's function count. The code-byte percentage is the
-meaningful measure at this stage.
+artifacts; ingestion may take a few minutes. The function total is a
+**candidate-entry estimate** from 1,887 distinct in-range retail `jal`
+destinations, plus known exact functions and gap prefixes. It is not a proven
+complete retail function inventory; indirect-only functions and precise
+boundaries remain to be resolved. The code-byte percentage is the reliable
+progress measure at this stage.
 
 The report's `matched_code` must come from exact linked C bytes against the
 retail target. A prototype map name, a raw byte scan, a behavior test, or a

@@ -67,5 +67,5 @@ python tools/match_shared.py --verify
 
 The [retail main-code range](RETAIL_CODE_SCOPE.md) is now established for a
 full-scope ByteMatch code-byte percentage. Most individual function
-boundaries remain unidentified; the report's synthetic gap units do not
-measure the game's true function count.
+boundaries remain unidentified; the report's direct-call inventory gives
+only a candidate function count.

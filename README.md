@@ -47,8 +47,10 @@ The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-P
 tracks `SCUS_944.51_MAIN`, the shared NTSC-U retail main executable. The
 full-scope objdiff report covers **1,017,820 code bytes** and counts the
 **1,472 bytes** reproduced by authored C (about **0.145%**). Unrecovered code
-remains in the denominator. The report's synthetic gap units make its function
-count unsuitable as a game-wide function estimate. See [tracker setup](docs/BYTEMATCH.md)
+remains in the denominator. The report now lists **1,897 candidate function
+entries** from retail direct-call targets and a few gap prefixes; that is an
+estimate, since indirect-only functions and exact boundaries are still being
+mapped. See [tracker setup](docs/BYTEMATCH.md)
 and [code-scope evidence](docs/RETAIL_CODE_SCOPE.md).
 
 Locally supplied [developer design documents](docs/DEVELOPER_DOCUMENTS.md)

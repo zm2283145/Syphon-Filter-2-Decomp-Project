@@ -12,7 +12,8 @@ import subprocess
 import sys
 
 from bootstrap_matching import ROOT, bootstrap
-from bytematch import CONFIG_PATH, expected_units, scope, sha256, verify_target
+from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
+                       scan_direct_call_targets, verify_target)
 from elf32 import function_bytes, write_text_elf
 from match_shared import target_code
 
@@ -27,6 +28,8 @@ def build(executable):
     verify_target(executable, config)
     start, end, _ = scope(config)
     image = executable.read_bytes()
+    if scan_direct_call_targets(image, config) != call_targets(config):
+        raise ValueError("Tracked JAL targets differ from the supplied retail code")
     objdiff = bootstrap()
     units = []
     output = ROOT / "local/build/bytematch" / config["version"]
@@ -59,7 +62,10 @@ def build(executable):
             metadata = {"source_path": unit["source_path"]}
         else:
             target_path = output / f"{unit['name']}.elf"
-            write_text_elf(target_path, target, address, unit["name"])
+            write_text_elf(target_path, target, address, functions=[
+                (symbol["name"], symbol["offset"], symbol["size"])
+                for symbol in unit["symbols"]
+            ])
             base_path = None
             metadata = {"auto_generated": True}
         row = {"name": unit["name"], "target_path": str(target_path),

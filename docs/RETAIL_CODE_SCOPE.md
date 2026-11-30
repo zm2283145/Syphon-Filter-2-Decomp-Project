@@ -24,9 +24,25 @@ the pinned PS1 toolchain against the retail bytes, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
 The current report matches **1,472 bytes**, about **0.145%** of the scope.
-They are synthetic report units, so the report's **function-count measure is
-not an estimate of the game's true function count**. The code-byte percentage
-uses the full range and is the progress measure displayed by the README badge.
+
+The first report treated each entire unrecovered gap as a single function,
+which displayed a misleading total of 38, then 49 as more exact functions
+were added. The revised report scans all four-byte-aligned words in retail
+`.text` for MIPS `jal` instructions (opcode 3), calculates each destination,
+and keeps unique destinations inside the code range. This yields **1,887
+direct-call targets**. Unknown gaps are subdivided at these targets; known
+exact functions retain their own entries. The resulting objdiff report has
+**1,897 candidate entries**, including six prefix spans that precede the
+first call target in their respective gaps. The address inventory is tracked
+as metadata in `config/retail_call_targets.json` and rechecked against the
+local retail executable when the report is regenerated.
+
+This is a research inventory, not a verified count of SF2 functions. A `jal`
+target can be a local helper, a few decoded words could be embedded data,
+and functions reached only indirectly can be absent. The synthetic gap
+boundaries likewise do not prove original function ends. ByteMatch's
+**code-byte percentage remains exact for the chosen scope**; its function
+percentage is approximate until retail boundaries are established.
 
 The map names and prototype byte comparisons are research leads. Only retail
 bytes reproduced by authored C count as matched code. `INIT.OVL` is outside

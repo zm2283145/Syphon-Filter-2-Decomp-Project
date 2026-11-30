@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config/bytematch.json"
+CALL_TARGETS_PATH = ROOT / "config/retail_call_targets.json"
 
 
 def sha256(data):
@@ -50,9 +51,42 @@ def scope(config):
     return start, end, expected_hash
 
 
-def expected_units(config):
-    """Partition the entire retail .text into recovered functions and gaps."""
+def scan_direct_call_targets(raw, config):
+    """Collect in-scope MIPS JAL destinations; a lower-bound entry inventory."""
     start, end, _ = scope(config)
+    load = struct.unpack_from("<I", raw, 0x18)[0]
+    code = raw[2048 + start - load:2048 + end - load]
+    targets = set()
+    for offset in range(0, len(code), 4):
+        instruction = struct.unpack_from("<I", code, offset)[0]
+        if instruction >> 26 != 3:  # JAL
+            continue
+        pc = start + offset
+        target = ((pc + 4) & 0xF0000000) | ((instruction & 0x03FFFFFF) << 2)
+        if start <= target < end:
+            targets.add(target)
+    return sorted(targets)
+
+
+def call_targets(config):
+    inventory = json.loads(CALL_TARGETS_PATH.read_text(encoding="utf-8"))
+    start, end, code_hash = scope(config)
+    if (inventory.get("version") != config["version"]
+            or inventory.get("code_sha256") != code_hash
+            or inventory.get("method") != "unique_in_scope_mips_jal_destinations"):
+        raise ValueError("Call-target inventory is not for this retail code scope")
+    addresses = [int(value, 16) for value in inventory["addresses"]]
+    if (addresses != sorted(set(addresses))
+            or not all(start <= address < end and address % 4 == 0
+                       for address in addresses)):
+        raise ValueError("Call-target inventory is unsorted or outside retail .text")
+    return addresses
+
+
+def expected_units(config):
+    """Partition retail .text into exact functions and call-target subdivisions."""
+    start, end, _ = scope(config)
+    targets = call_targets(config)
     functions = []
     names = set()
     for manifest_name in ("shared_functions", "sf2_functions"):
@@ -72,27 +106,35 @@ def expected_units(config):
                 "size": function["size"], "source_path": function["source_path"],
                 "target_sha256": function["target_sha256"],
                 "manifest": manifest_name, "recovered": True,
+                "symbols": [{"name": name, "offset": 0, "size": function["size"]}],
             })
     functions.sort(key=lambda item: item["address"])
     units = []
     cursor = start
+
+    def add_gap(gap_start, gap_end):
+        entries = [gap_start] + [address for address in targets
+                                 if gap_start < address < gap_end]
+        symbols = [{"name": f"Unknown_{address:08X}",
+                    "offset": address - gap_start, "size": next_address - address}
+                   for address, next_address in zip(entries, entries[1:] + [gap_end])]
+        units.append({
+            "name": f"Unrecovered_{gap_start:08X}_{gap_end:08X}",
+            "address": gap_start, "size": gap_end - gap_start,
+            "recovered": False, "symbols": symbols,
+        })
+
     for function in functions:
         address = function["address"]
         if (address < cursor or address + function["size"] > end
                 or (address | function["size"]) & 3):
             raise ValueError(f"Overlapping or out-of-scope function: {function['name']}")
         if cursor < address:
-            units.append({
-                "name": f"Unrecovered_{cursor:08X}_{address:08X}",
-                "address": cursor, "size": address - cursor, "recovered": False,
-            })
+            add_gap(cursor, address)
         units.append(function)
         cursor = address + function["size"]
     if cursor < end:
-        units.append({
-            "name": f"Unrecovered_{cursor:08X}_{end:08X}",
-            "address": cursor, "size": end - cursor, "recovered": False,
-        })
+        add_gap(cursor, end)
     if sum(unit["size"] for unit in units) != end - start:
         raise ValueError("Code units do not cover the configured retail .text")
     return units
@@ -124,14 +166,28 @@ def validate_report(report, expected_total, config):
     expected = expected_units(config)
     if not isinstance(units, list) or len(units) != len(expected):
         raise ValueError("Objdiff report does not cover every retail code unit")
+    expected_function_count = sum(len(unit["symbols"]) for unit in expected)
+    expected_matched_functions = sum(unit["recovered"] for unit in expected)
+    if (int(measures.get("total_functions", -1)) != expected_function_count
+            or int(measures.get("matched_functions", -1)) != expected_matched_functions):
+        raise ValueError("Report function inventory differs from retail call targets")
     for unit, planned in zip(units, expected):
         if not isinstance(unit, dict) or unit.get("name") != planned["name"]:
             raise ValueError("Objdiff unit names or order differ from the retail partition")
         measures = unit.get("measures", {})
         if (int(measures.get("total_code", -1)) != planned["size"]
                 or int(measures.get("matched_code", 0)) !=
-                (planned["size"] if planned["recovered"] else 0)):
+                (planned["size"] if planned["recovered"] else 0)
+                or int(measures.get("total_functions", -1)) != len(planned["symbols"])
+                or int(measures.get("matched_functions", 0)) !=
+                (1 if planned["recovered"] else 0)):
             raise ValueError(f"Incorrect matched bytes for {planned['name']}")
+        actual_symbols = unit.get("functions", [])
+        if (len(actual_symbols) != len(planned["symbols"])
+                or [(symbol.get("name"), int(symbol.get("size", -1)))
+                    for symbol in actual_symbols] !=
+                [(symbol["name"], symbol["size"]) for symbol in planned["symbols"]]):
+            raise ValueError(f"Incorrect function entries for {planned['name']}")
         metadata = unit.get("metadata", {})
         if planned["recovered"]:
             source = metadata.get("source_path")
@@ -193,8 +249,23 @@ def main():
     parser.add_argument("--ci", action="store_true")
     parser.add_argument("--stage-report", type=Path)
     parser.add_argument("--target-exe", type=Path)
+    parser.add_argument("--scan-calls", action="store_true",
+                        help="Build the metadata-only retail JAL target inventory")
     args = parser.parse_args()
     config = json.loads(CONFIG_PATH.read_text())
+    if args.scan_calls:
+        if not args.target_exe:
+            parser.error("--scan-calls requires --target-exe")
+        verify_target(args.target_exe, config)
+        addresses = scan_direct_call_targets(args.target_exe.read_bytes(), config)
+        CALL_TARGETS_PATH.write_text(json.dumps({
+            "version": config["version"],
+            "code_sha256": scope(config)[2],
+            "method": "unique_in_scope_mips_jal_destinations",
+            "addresses": [f"0x{address:08X}" for address in addresses],
+        }, indent=2) + "\n", encoding="utf-8")
+        print(f"Recorded {len(addresses)} unique in-scope retail JAL destinations")
+        return
     if args.stage_report:
         if not args.target_exe:
             parser.error("--stage-report requires --target-exe")
