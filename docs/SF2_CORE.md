@@ -1,6 +1,6 @@
-# First SF2-specific core batch
+# SF2-specific core batches
 
-Four January 17 SF2 prototype linker-map names have one aligned exact-byte
+Seven January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -8,13 +8,16 @@ the retail function bytes. Each function matched in full on both retail discs.
 
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
+| `ObjectSoundBlockInit` | `0x80044FDC` | 40 | Clears one word and fills 12 subsequent words with `-1` |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | 36 | Returns true for part IDs 46 or 25 |
 | `SniperModeHasCursor` | `0x8004AB40` | 48 | Tests nested mode value for 7 or 1 |
+| `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
+| `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 
-These routines add **152 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **752 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **336 exact main-code bytes**. With the earlier SF1-derived
+batch, the verified SF2 total is **936 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

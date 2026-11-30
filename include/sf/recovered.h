@@ -113,5 +113,8 @@ void NPCUninitSlot(SfNpcSlot *slot);
 uint32_t CollisionGobjSetMode(const SfCollisionGobj *gobj, const uint8_t *mode);
 uint32_t ObjectHelicopterPartsCheck(uint32_t unused, int32_t part);
 uint32_t SniperModeHasCursor(const SfSniperOwner *owner);
+uint32_t SniperModeHasScope(const SfSniperOwner *owner);
+void ObjectSoundBlockInit(uint32_t *block);
+uint32_t Textstrlen(const uint8_t *text);
 
 #endif

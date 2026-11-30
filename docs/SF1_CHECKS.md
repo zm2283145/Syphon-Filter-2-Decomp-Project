@@ -16,6 +16,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | Check | SF1 commit | Exact SF1 functions scanned | Unique SF2 hits | New hits | Source ledger status |
 | --- | --- | ---: | ---: | ---: | --- |
 | After first SF2-specific batch, Nov. 30, 2026 | `179a45a` | 153 | 9 | 0 | Current SF1 working tree changed since the build ledger |
+| After second SF2-specific batch, Nov. 30, 2026 | `179a45a` | 153 | 9 | 0 | Current SF1 working tree changed since the build ledger |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global

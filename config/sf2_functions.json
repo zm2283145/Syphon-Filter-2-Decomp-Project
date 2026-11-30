@@ -1,8 +1,17 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Four January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
+  "evidence": "Seven January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
   "functions": [
+    {
+      "name": "ObjectSoundBlockInit",
+      "address": "0x80044FDC",
+      "size": 40,
+      "target_sha256": "290f8289d445b534aeae58e46cd6bc4b074034d2dcc4b870f9e1d39a49ca3a5a",
+      "source_path": "src/recovered/sound_block.c",
+      "sf2_prototype_address": "0x80044A70",
+      "assembler_flags": []
+    },
     {
       "name": "ObjectHelicopterPartsCheck",
       "address": "0x80047CE0",
@@ -22,6 +31,15 @@
       "assembler_flags": []
     },
     {
+      "name": "SniperModeHasScope",
+      "address": "0x8004AB8C",
+      "size": 56,
+      "target_sha256": "75faa9b9c18dc60ad3115e22eaeb8422f812bc603b80fe5675a3fe1836ed5633",
+      "source_path": "src/recovered/sniper_mode.c",
+      "sf2_prototype_address": "0x8004A64C",
+      "assembler_flags": []
+    },
+    {
       "name": "NPCUninitSlot",
       "address": "0x80086C2C",
       "size": 36,
@@ -37,6 +55,15 @@
       "target_sha256": "233fb8a7735114ef6077b0f3989bb55d420dbab8ede2be22d9e35d57d9a588c9",
       "source_path": "src/recovered/collision_mode.c",
       "sf2_prototype_address": "0x8008DD58",
+      "assembler_flags": []
+    },
+    {
+      "name": "Textstrlen",
+      "address": "0x800A6238",
+      "size": 88,
+      "target_sha256": "087885a9c468acba931e5a37379159a2521dc558da58723d1ba512122af8e33a",
+      "source_path": "src/recovered/text_strlen.c",
+      "sf2_prototype_address": "0x800A451C",
       "assembler_flags": []
     }
   ]
