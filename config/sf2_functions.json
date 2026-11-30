@@ -1,0 +1,43 @@
+{
+  "version": "SCUS_944.51_MAIN",
+  "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "evidence": "Four January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
+  "functions": [
+    {
+      "name": "ObjectHelicopterPartsCheck",
+      "address": "0x80047CE0",
+      "size": 36,
+      "target_sha256": "3ea43ad18e0570441ed7066450dc168b85c00d591c63167b792a39360bde424b",
+      "source_path": "src/recovered/helicopter_parts.c",
+      "sf2_prototype_address": "0x8004791C",
+      "assembler_flags": []
+    },
+    {
+      "name": "SniperModeHasCursor",
+      "address": "0x8004AB40",
+      "size": 48,
+      "target_sha256": "dee3f152059806c55dc115215c7d7b31744ef681b9865b8ef37e92fd45db894a",
+      "source_path": "src/recovered/sniper_mode.c",
+      "sf2_prototype_address": "0x8004A600",
+      "assembler_flags": []
+    },
+    {
+      "name": "NPCUninitSlot",
+      "address": "0x80086C2C",
+      "size": 36,
+      "target_sha256": "bd61e2cbbd343421ceec07b1485bab80ee6df9099b7718a99ada0d1cbdf7c64a",
+      "source_path": "src/recovered/npc_slot.c",
+      "sf2_prototype_address": "0x800856C0",
+      "assembler_flags": []
+    },
+    {
+      "name": "CollisionGobjSetMode",
+      "address": "0x8008F878",
+      "size": 32,
+      "target_sha256": "233fb8a7735114ef6077b0f3989bb55d420dbab8ede2be22d9e35d57d9a588c9",
+      "source_path": "src/recovered/collision_mode.c",
+      "sf2_prototype_address": "0x8008DD58",
+      "assembler_flags": []
+    }
+  ]
+}

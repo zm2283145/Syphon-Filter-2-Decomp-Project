@@ -17,6 +17,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
       - name: Rebuild shared SF1/SF2 routines from C
         run: python tools/match_shared.py --verify
+      - name: Rebuild SF2 core routines from C
+        run: python tools/match_shared.py --verify --manifest config/sf2_functions.json
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

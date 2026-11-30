@@ -31,6 +31,12 @@ and comparison evidence; the retail game remains the target.
   pinned PS1 toolchain and checked against SF2 retail bytes: **600 exact main
   executable bytes** in eight routines and **52 exact `INIT.OVL` bytes** in one.
   See [the shared-code batch](docs/SHARED_CODE.md).
+- Four SF2-specific routines reconstructed from its prototype map and retail
+  MIPS now add **152 exact main-code bytes**. The verified total is **752 main
+  bytes** plus **52 overlay bytes**. See [the SF2 core batch](docs/SF2_CORE.md).
+
+After each matching round, run [the SF1 reuse check](docs/SF1_CHECKS.md) to
+identify newly shared retail bytes before adapting more C.
 
 See [the initial investigation](docs/INITIAL_FINDINGS.md) for disc-by-disc
 results, evidence levels, and next steps.

@@ -1,4 +1,4 @@
-"""Compile SF1-derived C with the pinned PS1 toolchain against SF2 retail bytes.
+"""Compile authored C with the pinned PS1 toolchain against SF2 retail bytes.
 
 Only authored C, target hashes, and the toolchain pin are tracked. Original
 executable slices and all ELF/build outputs remain under ignored local/.
@@ -18,8 +18,7 @@ from bootstrap_matching import ROOT, bootstrap, linux_run
 from elf32 import function_bytes, read_elf, write_text_elf
 
 
-BUILD = ROOT / "local/build/shared"
-MANIFEST = ROOT / "config/shared_functions.json"
+DEFAULT_MANIFEST = Path("config/shared_functions.json")
 
 
 def sha(data):
@@ -60,8 +59,9 @@ def target_code(image, address, size):
     return image[offset:offset + size]
 
 
-def worker(executable, verify_only=False):
-    config = json.loads(MANIFEST.read_text(encoding="utf-8"))
+def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
+    config = json.loads(manifest.read_text(encoding="utf-8"))
+    build_root = ROOT / "local/build" / manifest.stem
     image = None if verify_only else executable.read_bytes()
     if image is not None and (not image.startswith(b"PS-X EXE")
                               or sha(image) != config["target_executable_sha256"]):
@@ -96,7 +96,7 @@ def worker(executable, verify_only=False):
         if target is not None and sha(target) != function["target_sha256"]:
             raise ValueError(f"Retail target fingerprint changed: {name}")
         source_path = ROOT / function["source_path"]
-        directory = BUILD / name
+        directory = build_root / name
         directory.mkdir(parents=True, exist_ok=True)
         c_path, pp_path, asm_path, obj_path, elf_path, ld_path = (
             directory / ("function." + suffix)
@@ -158,9 +158,9 @@ def worker(executable, verify_only=False):
                                            if row["exact"] and row["scope"] == "main_core"),
               "exact_overlay_code_bytes": sum(row["target_size"] for row in rows
                                               if row["exact"] and row["scope"] != "main_core")}
-    BUILD.mkdir(parents=True, exist_ok=True)
-    (BUILD / "build.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(f"Exact shared C: {result['exact_main_code_bytes']} main bytes, "
+    build_root.mkdir(parents=True, exist_ok=True)
+    (build_root / "build.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(f"Exact C: {result['exact_main_code_bytes']} main bytes, "
           f"{result['exact_overlay_code_bytes']} overlay bytes in "
           f"{sum(row['exact'] for row in rows)}/{len(rows)} routines.")
     if not all(row["exact"] for row in rows):
@@ -173,19 +173,24 @@ def main():
                         default=Path("analysis/disc1/extracted/SCUS_944.51"))
     parser.add_argument("--verify", action="store_true",
                         help="Rebuild against tracked target hashes without game inputs")
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    manifest = (ROOT / args.manifest).resolve()
+    if not manifest.is_relative_to(ROOT.resolve()):
+        raise ValueError("Manifest must be inside this repository")
     if args.worker:
-        worker((ROOT / args.exe).resolve(), args.verify)
+        worker((ROOT / args.exe).resolve(), args.verify, manifest)
     else:
         bootstrap()
         if os.name == "nt":
-            command = ["python3", "tools/match_shared.py", "--worker", "--exe", args.exe.as_posix()]
+            command = ["python3", "tools/match_shared.py", "--worker", "--exe", args.exe.as_posix(),
+                       "--manifest", args.manifest.as_posix()]
             if args.verify:
                 command.append("--verify")
             linux_run(command)
         else:
-            worker((ROOT / args.exe).resolve(), args.verify)
+            worker((ROOT / args.exe).resolve(), args.verify, manifest)
 
 
 if __name__ == "__main__":

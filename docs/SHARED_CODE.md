@@ -53,7 +53,7 @@ python tools/match_shared.py --exe analysis/disc1/extracted/SCUS_944.51
 The script checks executable and overlay hashes, target addresses and sizes,
 compiles each tracked C body, links it at the candidate retail address, and
 checks its exact function bytes. Generated C, assembly, ELF objects, original
-code slices, and `build.json` stay under ignored `local/build/shared/`.
+code slices, and `build.json` stay under ignored `local/build/shared_functions/`.
 `config/shared_functions.json` contains only names, addresses, sizes, and
 fingerprints. To recompile without game inputs, as CI does:
 

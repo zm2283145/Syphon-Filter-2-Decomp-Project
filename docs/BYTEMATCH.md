@@ -7,7 +7,7 @@ main executables on Disc 1 and Disc 2. Overlays and game data are outside this
 version's planned scope.
 
 The project currently has **no progress report**. The retail main-code range
-is not established. A focused PS1 build now verifies 600 main-code bytes from
+is not established. Focused PS1 builds now verify 752 main-code bytes from
 authored C and 52 bytes in `INIT.OVL`, but there is no full-scope objdiff report
 with unrecovered main code in the denominator. The 105 exact SF1-to-SF2
 prototype spans and 163 SF2-prototype-to-retail candidates are comparison
