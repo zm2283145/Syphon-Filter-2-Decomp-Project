@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Twenty-six January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
+  "evidence": "Thirty January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -37,6 +37,15 @@
       "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
       "source_path": "src/recovered/core_round9.c",
       "sf2_prototype_address": "0x80015CF0",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayFlashlightInit",
+      "address": "0x80017624",
+      "size": 84,
+      "target_sha256": "c281791fc2b59261d8a30a4caa7a7599c382b54c2882af67d843b184b8014ecc",
+      "source_path": "src/recovered/core_round10.c",
+      "sf2_prototype_address": "0x80017594",
       "assembler_flags": []
     },
     {
@@ -235,6 +244,33 @@
       "target_sha256": "043dde2207b81e2850fb6f932f3e98c0af83f45e8324c6c314e934f5dbffcd4a",
       "source_path": "src/recovered/core_round7.c",
       "sf2_prototype_address": "0x800BE6D4",
+      "assembler_flags": []
+    },
+    {
+      "name": "GetTPage",
+      "address": "0x800F4860",
+      "size": 60,
+      "target_sha256": "ca97bb54edac0e68e757a06d6a25eb10c8fea745f5234450b15d0997d759bf42",
+      "source_path": "src/recovered/core_round10.c",
+      "sf2_prototype_address": "0x800F2780",
+      "assembler_flags": []
+    },
+    {
+      "name": "ReadVarLen",
+      "address": "0x800FE4B0",
+      "size": 72,
+      "target_sha256": "4576477c9ef6ab60895a30bc233a1c3db47d3b4a48591ed3cd30c8e0d947bea2",
+      "source_path": "src/recovered/core_round10.c",
+      "sf2_prototype_address": "0x800FBE24",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_ResetControllers",
+      "address": "0x800FEAA4",
+      "size": 64,
+      "target_sha256": "8edc1354ae69dbdb276f8ce043f12bdef52cfffbac7fe60cc1a62c21d7fc66ef",
+      "source_path": "src/recovered/core_round10.c",
+      "sf2_prototype_address": "0x800FC418",
       "assembler_flags": []
     }
   ]

@@ -141,5 +141,9 @@ void EGSDisplayBuildTile1(uint8_t *packet, uint32_t color, uint32_t xy);
 uint8_t *EGSDisplayGetHA(const uint8_t *gobj, int32_t type);
 uint8_t *iGameCameraFindFirstFixedCamWithMatchingCameraMode(const uint8_t *camera,
                                                             uint32_t mode);
+void EGSDisplayFlashlightInit(uint32_t *light);
+uint32_t GetTPage(uint32_t type, uint32_t abr, uint32_t x, uint32_t y);
+uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
+void snd_ResetControllers(uint8_t *state);
 
 #endif
