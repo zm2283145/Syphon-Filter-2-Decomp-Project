@@ -136,5 +136,10 @@ void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
 uint8_t BFCompNZ(const uint32_t *data, const uint32_t *mask, int32_t bits);
 void npcForcePath(const uint8_t *gobj, uint8_t path);
+void EGSDisplayBuildLineF(uint8_t *packet, uint32_t color, uint32_t xy0, uint32_t xy1);
+void EGSDisplayBuildTile1(uint8_t *packet, uint32_t color, uint32_t xy);
+uint8_t *EGSDisplayGetHA(const uint8_t *gobj, int32_t type);
+uint8_t *iGameCameraFindFirstFixedCamWithMatchingCameraMode(const uint8_t *camera,
+                                                            uint32_t mode);
 
 #endif

@@ -1,8 +1,26 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Twenty-two January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
+  "evidence": "Twenty-six January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
   "functions": [
+    {
+      "name": "EGSDisplayBuildLineF",
+      "address": "0x80012C80",
+      "size": 44,
+      "target_sha256": "0073f8ca691362839b884cd597c4442971ef5b73852bffe66925341aa21e873e",
+      "source_path": "src/recovered/core_round9.c",
+      "sf2_prototype_address": "0x80012C20",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayBuildTile1",
+      "address": "0x80012CAC",
+      "size": 40,
+      "target_sha256": "4837f93106be842be77249de0a654d753e2d14bcf0740a8ad1c0d521666f6543",
+      "source_path": "src/recovered/core_round9.c",
+      "sf2_prototype_address": "0x80012C4C",
+      "assembler_flags": []
+    },
     {
       "name": "EGSCameraSetReferenceAnim",
       "address": "0x80015C8C",
@@ -10,6 +28,15 @@
       "target_sha256": "dc770441fdf75adc079dc43144254317bd7a1fbbe6ed6670dc685ebdd9f9d9bd",
       "source_path": "src/recovered/core_round3.c",
       "sf2_prototype_address": "0x80015BF8",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "address": "0x80015D84",
+      "size": 68,
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "source_path": "src/recovered/core_round9.c",
+      "sf2_prototype_address": "0x80015CF0",
       "assembler_flags": []
     },
     {
@@ -37,6 +64,15 @@
       "target_sha256": "15526a25bf570cc69a283fde434286e941dbbe9d6c20d474fe069fa12521392d",
       "source_path": "src/recovered/core_round3.c",
       "sf2_prototype_address": "0x80036228",
+      "assembler_flags": []
+    },
+    {
+      "name": "iGameCameraFindFirstFixedCamWithMatchingCameraMode",
+      "address": "0x80036C40",
+      "size": 64,
+      "target_sha256": "a81453ea8f88014fdf7b3210fd194a2c56a6889b3d84bb1019460dd4a811a66d",
+      "source_path": "src/recovered/core_round9.c",
+      "sf2_prototype_address": "0x80036DDC",
       "assembler_flags": []
     },
     {
