@@ -151,5 +151,7 @@ uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
 void iFaceCollisionClearOutTempProximityBits(uint8_t *face);
 void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event);
 void TextSpriteInitialize(uint8_t *sprites, uint32_t count);
+void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
+                                                 uint8_t *projection);
 
 #endif

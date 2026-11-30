@@ -33,7 +33,7 @@ the target used in this batch. The four shared retail overlays are identical
 between Disc 1 and Disc 2, so this code evidence applies to both discs.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Four additional functions have one aligned exact SF2 hit. Their C
+main code. Five additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
@@ -41,12 +41,13 @@ addresses. Both retail discs match the resulting bytes exactly.
 | --- | --- | --- | ---: |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
 | `TextSpriteInitialize` | `0x800A86B4` | `0x800A5AFC` | 76 |
+| `ShadowCalculateProjectionMatrixTranslation` | `0x800B2488` | `0x800AF91C` | 100 |
 | `iFaceCollisionClearOutTempProximityBits` | `0x800B7230` | `0x800B4000` | 52 |
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
 
-Together, the SF1 and SF3 imports account for **1,072 exact main-code bytes** in
-16 functions, plus **52 overlay bytes** in one function. All four SF3 sources
-are present in SF3 commit `c6f1c89` and were independently verified against
+Together, the SF1 and SF3 imports account for **1,172 exact main-code bytes** in
+17 functions, plus **52 overlay bytes** in one function. All five SF3 sources
+are present in SF3 commit `11b362a` and were independently verified against
 SF2 retail.
 
 Eleven main routines have corroborating names and exact spans in the SF1 and

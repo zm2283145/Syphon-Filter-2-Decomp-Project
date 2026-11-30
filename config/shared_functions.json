@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and four SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and five SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplaySetFogColor",
@@ -158,6 +158,16 @@
       "assembler_flags": []
     },
     {
+      "name": "ShadowCalculateProjectionMatrixTranslation",
+      "address": "0x800AF91C",
+      "size": 100,
+      "target_sha256": "426a13fd3bfbb8145e4ab9a1e798d34fdc8b881214c273ecd7373d30814c9387",
+      "source_path": "src/recovered/sf3_shared.c",
+      "sf2_prototype_address": "0x800AA664",
+      "sf3_retail_address": "0x800B2488",
+      "assembler_flags": []
+    },
+    {
       "name": "iFaceCollisionClearOutTempProximityBits",
       "address": "0x800B4000",
       "size": 52,
@@ -193,5 +203,5 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "c6f1c8938681b675095e11ef535e3e4b5222aced"
+  "sf3_source_commit": "11b362ab16bf41a261192566a410921d0f37b12c"
 }
