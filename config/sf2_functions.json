@@ -1,8 +1,53 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Seven January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
+  "evidence": "Thirteen January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
   "functions": [
+    {
+      "name": "EGSCameraSetReferenceAnim",
+      "address": "0x80015C8C",
+      "size": 40,
+      "target_sha256": "dc770441fdf75adc079dc43144254317bd7a1fbbe6ed6670dc685ebdd9f9d9bd",
+      "source_path": "src/recovered/core_round3.c",
+      "sf2_prototype_address": "0x80015BF8",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameCameraCurrentModeGetDefaultDistance",
+      "address": "0x80036050",
+      "size": 60,
+      "target_sha256": "4934b841913d7a55af76557c8353126945216a81f297aa88464838bf1ceb2e7d",
+      "source_path": "src/recovered/core_round3.c",
+      "sf2_prototype_address": "0x800361EC",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameCameraCurrentModeGetDefaultPitchAngle",
+      "address": "0x8003608C",
+      "size": 60,
+      "target_sha256": "15526a25bf570cc69a283fde434286e941dbbe9d6c20d474fe069fa12521392d",
+      "source_path": "src/recovered/core_round3.c",
+      "sf2_prototype_address": "0x80036228",
+      "assembler_flags": []
+    },
+    {
+      "name": "iCASRequest",
+      "address": "0x80042CBC",
+      "size": 56,
+      "target_sha256": "7de04bd47f613a3f7697b291554c9435f85f743c1182b8c192559f1c31285eef",
+      "source_path": "src/recovered/core_round3.c",
+      "sf2_prototype_address": "0x800427A8",
+      "assembler_flags": []
+    },
+    {
+      "name": "ObjectSpecialLightDataInit",
+      "address": "0x80044468",
+      "size": 56,
+      "target_sha256": "7fc2939b9c96af0d6ee0ac85b544777e7721906e6958998c903280c04e2f6b2d",
+      "source_path": "src/recovered/core_round3.c",
+      "sf2_prototype_address": "0x80043EE8",
+      "assembler_flags": []
+    },
     {
       "name": "ObjectSoundBlockInit",
       "address": "0x80044FDC",
@@ -37,6 +82,15 @@
       "target_sha256": "75faa9b9c18dc60ad3115e22eaeb8422f812bc603b80fe5675a3fe1836ed5633",
       "source_path": "src/recovered/sniper_mode.c",
       "sf2_prototype_address": "0x8004A64C",
+      "assembler_flags": []
+    },
+    {
+      "name": "iMovementInfoInitPathInfo",
+      "address": "0x80066AEC",
+      "size": 44,
+      "target_sha256": "f80a196c71cabd9ec9619d8fbcfd8a0f815cd9acf4947323762a16465abe888a",
+      "source_path": "src/recovered/core_round3.c",
+      "sf2_prototype_address": "0x8006620C",
       "assembler_flags": []
     },
     {

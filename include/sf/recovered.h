@@ -120,5 +120,11 @@ uint32_t SniperModeHasCursor(const SfSniperOwner *owner);
 uint32_t SniperModeHasScope(const SfSniperOwner *owner);
 void ObjectSoundBlockInit(uint32_t *block);
 uint32_t Textstrlen(const uint8_t *text);
+void EGSCameraSetReferenceAnim(uint8_t *camera, const uint32_t *animation);
+void GameCameraCurrentModeGetDefaultDistance(uint8_t *camera, uint32_t *output);
+void GameCameraCurrentModeGetDefaultPitchAngle(uint8_t *camera, uint32_t *output);
+uint32_t iCASRequest(uint8_t *queue, uint32_t request);
+void ObjectSpecialLightDataInit(uint32_t *block, uint32_t a1, uint32_t a2, uint32_t a3);
+void iMovementInfoInitPathInfo(uint32_t *movement);
 
 #endif

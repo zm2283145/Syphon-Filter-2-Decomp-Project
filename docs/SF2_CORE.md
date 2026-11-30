@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Seven January 17 SF2 prototype linker-map names have one aligned exact-byte
+Thirteen January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -8,16 +8,22 @@ the retail function bytes. Each function matched in full on both retail discs.
 
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
+| `EGSCameraSetReferenceAnim` | `0x80015C8C` | 40 | Sets the reference animation, flag, and initial frame word |
+| `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
+| `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
+| `iCASRequest` | `0x80042CBC` | 56 | Enqueues a request when the queue has capacity |
+| `ObjectSpecialLightDataInit` | `0x80044468` | 56 | Clears a word, fills 12 words with `-1`, and stores three parameters |
 | `ObjectSoundBlockInit` | `0x80044FDC` | 40 | Clears one word and fills 12 subsequent words with `-1` |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | 36 | Returns true for part IDs 46 or 25 |
 | `SniperModeHasCursor` | `0x8004AB40` | 48 | Tests nested mode value for 7 or 1 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
+| `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 
-These routines add **336 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **1,156 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **652 exact main-code bytes**. With the earlier SF1-derived
+batch, the verified SF2 total is **1,472 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

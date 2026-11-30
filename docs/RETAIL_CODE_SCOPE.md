@@ -23,7 +23,7 @@ recovered C functions and unrecovered gaps. It rebuilds each C function with
 the pinned PS1 toolchain against the retail bytes, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
-The current report matches **1,156 bytes**, about **0.114%** of the scope.
+The current report matches **1,472 bytes**, about **0.145%** of the scope.
 They are synthetic report units, so the report's **function-count measure is
 not an estimate of the game's true function count**. The code-byte percentage
 uses the full range and is the progress measure displayed by the README badge.
