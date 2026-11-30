@@ -27,12 +27,12 @@ and comparison evidence; the retail game remains the target.
   these also match an SF1 mapped interval byte for byte. These are research
   leads requiring code-boundary and caller validation before naming retail
   functions.
-- Nine SF1 reconstructed C routines have now been compiled for SF2 with the
-  pinned PS1 toolchain and checked against SF2 retail bytes: **600 exact main
-  executable bytes** in eight routines and **52 exact `INIT.OVL` bytes** in one.
+- Thirteen SF1 reconstructed C routines have now been compiled for SF2 with the
+  pinned PS1 toolchain and checked against SF2 retail bytes: **820 exact main
+  executable bytes** in twelve routines and **52 exact `INIT.OVL` bytes** in one.
   See [the shared-code batch](docs/SHARED_CODE.md).
 - Seven SF2-specific routines reconstructed from its prototype map and retail
-  MIPS now add **336 exact main-code bytes**. The verified total is **936 main
+  MIPS now add **336 exact main-code bytes**. The verified total is **1,156 main
   bytes** plus **52 overlay bytes**. See [the SF2 core batch](docs/SF2_CORE.md).
 
 After each matching round, run [the SF1 reuse check](docs/SF1_CHECKS.md) to
@@ -44,14 +44,20 @@ results, evidence levels, and next steps.
 ## ByteMatch tracker
 
 The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
-is registered. The badge is wired to `SCUS_944.51_MAIN`, the shared NTSC-U
-retail main executable. Its first progress report is pending a verified full
-code range and a full-scope objdiff build. The prototype byte matches above are research
-evidence and do not count toward decompilation progress. See [tracker setup](docs/BYTEMATCH.md).
+tracks `SCUS_944.51_MAIN`, the shared NTSC-U retail main executable. The
+full-scope objdiff report covers **1,017,820 code bytes** and counts the
+**1,156 bytes** reproduced by authored C (about **0.114%**). Unrecovered code
+remains in the denominator. The report's synthetic gap units make its function
+count unsuitable as a game-wide function estimate. See [tracker setup](docs/BYTEMATCH.md)
+and [code-scope evidence](docs/RETAIL_CODE_SCOPE.md).
+
+Locally supplied [developer design documents](docs/DEVELOPER_DOCUMENTS.md)
+provide additional level, script, and behavior leads; their original files
+are not tracked in this repository.
 
 ## Repository policy
 
-Only authored documentation and tools are tracked. The source archives, disc
+Only authored C, documentation, tools, and report metadata are tracked. The source archives, disc
 images, extracted game files, linker maps, assets, and generated analysis remain
 local and ignored by Git. Nothing from the game discs is needed to clone this
 repository.

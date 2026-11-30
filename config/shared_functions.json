@@ -2,8 +2,38 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "SF1 exact compiled bytes have one aligned exact hit in the SF2 NTSC-U retail inputs for each listed function. Seven main-code functions also match the SF1 and SF2 prototype mapped intervals. SpriteSetMultiXY shares retail code despite the older SF1 prototype implementation differing. EGSFrameLinkParent is in INIT.OVL and is excluded from the main-core count. SF2 C compilation is verified separately.",
+  "evidence": "SF1 exact compiled bytes have one aligned exact hit in the SF2 NTSC-U retail inputs for each listed function. Eleven main-code functions also match the SF1 and SF2 prototype mapped intervals. SpriteSetMultiXY shares retail code despite the older SF1 prototype implementation differing. EGSFrameLinkParent is in INIT.OVL and is excluded from the main-core count. SF2 C compilation is verified separately.",
   "functions": [
+    {
+      "name": "EGSDisplaySetFogColor",
+      "address": "0x80015CC4",
+      "size": 56,
+      "target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380",
+      "source_path": "src/recovered/sf1_reuse_round2.c",
+      "sf1_retail_address": "0x800CB580",
+      "sf2_prototype_address": "0x80015C30",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayGetHAWithType",
+      "address": "0x80015DC8",
+      "size": 68,
+      "target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e",
+      "source_path": "src/recovered/sf1_reuse_round2.c",
+      "sf1_retail_address": "0x800CB720",
+      "sf2_prototype_address": "0x80015D34",
+      "assembler_flags": []
+    },
+    {
+      "name": "EndFlash",
+      "address": "0x80016BC0",
+      "size": 32,
+      "target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49",
+      "source_path": "src/recovered/sf1_reuse_round2.c",
+      "sf1_retail_address": "0x800CCBE8",
+      "sf2_prototype_address": "0x80016B00",
+      "assembler_flags": []
+    },
     {
       "name": "EGSAnimGetBox",
       "address": "0x80017E3C",
@@ -84,6 +114,16 @@
       "sf1_retail_address": "0x80073DD8",
       "sf1_prototype_address": "0x8007394C",
       "sf2_prototype_address": "0x800958F0",
+      "assembler_flags": []
+    },
+    {
+      "name": "AddFaceToFaceList",
+      "address": "0x8009AF88",
+      "size": 64,
+      "target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b",
+      "source_path": "src/recovered/sf1_reuse_round2.c",
+      "sf1_retail_address": "0x800791E8",
+      "sf2_prototype_address": "0x80099258",
       "assembler_flags": []
     },
     {

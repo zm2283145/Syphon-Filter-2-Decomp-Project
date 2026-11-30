@@ -1,0 +1,90 @@
+"""Build a full-scope objdiff report from a locally supplied SF2 retail EXE.
+
+The executable, target ELF slices, compiled objects, and generated objdiff
+configuration remain ignored under local/. Only the metadata-only report and
+its provenance are staged for Git and ByteMatch.
+"""
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from bootstrap_matching import ROOT, bootstrap
+from bytematch import CONFIG_PATH, expected_units, scope, sha256, verify_target
+from elf32 import function_bytes, write_text_elf
+from match_shared import target_code
+
+
+MANIFESTS = ("shared_functions", "sf2_functions")
+
+
+def build(executable):
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    if not executable.is_relative_to(ROOT):
+        raise ValueError("Keep the retail executable under the ignored SF2 workspace")
+    verify_target(executable, config)
+    start, end, _ = scope(config)
+    image = executable.read_bytes()
+    objdiff = bootstrap()
+    units = []
+    output = ROOT / "local/build/bytematch" / config["version"]
+    output.mkdir(parents=True, exist_ok=True)
+
+    for manifest_name in MANIFESTS:
+        manifest_path = ROOT / "config" / f"{manifest_name}.json"
+        subprocess.run([sys.executable, "tools/match_shared.py", "--exe",
+                        executable.relative_to(ROOT).as_posix(), "--manifest",
+                        manifest_path.relative_to(ROOT).as_posix()], cwd=ROOT, check=True)
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        build_path = ROOT / "local/build" / manifest_name
+        result = json.loads((build_path / "build.json").read_text(encoding="utf-8"))
+        if (result["verification_mode"] != "retail_bytes"
+                or not all(row["exact"] for row in result["functions"])):
+            raise ValueError(f"{manifest_name} was not exactly rebuilt against retail bytes")
+
+    for unit in expected_units(config):
+        address, length = unit["address"], unit["size"]
+        if not start <= address < end or address + length > end:
+            raise ValueError(f"Out-of-scope unit: {unit['name']}")
+        target = target_code(image, address, length)
+        if unit["recovered"]:
+            directory = ROOT / "local/build" / unit["manifest"] / unit["name"]
+            target_path, base_path = directory / "target.elf", directory / "base.elf"
+            if (function_bytes(target_path, unit["name"]) != target
+                    or function_bytes(base_path, unit["name"]) != target
+                    or sha256(target) != unit["target_sha256"]):
+                raise ValueError(f"Stale or nonmatching build: {unit['name']}")
+            metadata = {"source_path": unit["source_path"]}
+        else:
+            target_path = output / f"{unit['name']}.elf"
+            write_text_elf(target_path, target, address, unit["name"])
+            base_path = None
+            metadata = {"auto_generated": True}
+        row = {"name": unit["name"], "target_path": str(target_path),
+               "metadata": metadata}
+        if base_path is not None:
+            row["base_path"] = str(base_path)
+        units.append(row)
+
+    (output / "objdiff.json").write_text(json.dumps({
+        "build_target": False, "build_base": False, "units": units,
+    }, indent=2) + "\n", encoding="utf-8")
+    report_path = output / "report.json"
+    subprocess.run([str(objdiff), "report", "generate", "-p", str(output),
+                    "-o", str(report_path), "-f", "json-pretty"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/bytematch.py", "--stage-report",
+                    str(report_path), "--target-exe", str(executable)], cwd=ROOT, check=True)
+    print(f"Staged full-scope ByteMatch report from {len(units)} code units.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target-exe", type=Path, required=True)
+    args = parser.parse_args()
+    build(args.target_exe.resolve())
+
+
+if __name__ == "__main__":
+    main()

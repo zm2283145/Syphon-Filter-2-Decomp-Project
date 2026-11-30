@@ -86,8 +86,9 @@ not affect the retail decomp scope.
 
 1. Parse and validate each January 17 map section against the corresponding
    prototype executable or overlay, accounting for overlapping overlay RAM.
-2. Establish retail core and overlay code ranges. Promote exact hits only
-   after checking instructions, boundaries, and call relationships.
+2. Extend the [established retail main-code range](RETAIL_CODE_SCOPE.md) with
+   verified C matches. Establish overlay code ranges separately. Promote exact
+   hits only after checking instructions, boundaries, and call relationships.
 3. Build separate retail disc manifests, then compare their unique overlays
    and assets to identify shared code and disc-specific loading behavior.
 4. Extend the [first shared-code batch](SHARED_CODE.md) with independently

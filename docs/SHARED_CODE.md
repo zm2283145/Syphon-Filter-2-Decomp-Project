@@ -1,16 +1,19 @@
-# First shared C batch
+# SF1 shared C batches
 
-The SF1 decomp's exact-build ledger contains 153 reconstructed functions in
+The SF1 decomp's exact-build ledger contains 166 reconstructed functions in
 the local snapshot examined here. Their original SF1 retail bytes were scanned
-against the supplied SF2 NTSC-U retail executable. Nine had one aligned exact
+against the supplied SF2 NTSC-U retail executable. Thirteen had one aligned exact
 hit in SF2; the compiled SF1 C fingerprint matched each SF2 target span.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All nine matched exactly.
+bytes with the supplied SF2 retail bytes. All thirteen matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
+| `EGSDisplaySetFogColor` | `0x80015CC4` | 56 | main |
+| `EGSDisplayGetHAWithType` | `0x80015DC8` | 68 | main |
+| `EndFlash` | `0x80016BC0` | 32 | main |
 | `EGSAnimGetBox` | `0x80017E3C` | 80 | main |
 | `EGSMath_VectorINTtoFIX` | `0x80022940` | 56 | main |
 | `EGSMathINT_Solve2LinearEquationsIn2Unknowns` | `0x80023508` | 148 | main |
@@ -18,17 +21,18 @@ bytes with the supplied SF2 retail bytes. All nine matched exactly.
 | `SpriteSetMultiXY` | `0x800568A4` | 120 | main |
 | `CobjAddCollisionBoxGobj` | `0x800975AC` | 80 | main |
 | `CobjRemoveCollisionBoxGobj` | `0x800975FC` | 32 | main |
+| `AddFaceToFaceList` | `0x8009AF88` | 64 | main |
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The eight main routines total **600 exact bytes**. The overlay routine adds
+The twelve main routines total **820 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
 the target used in this batch. The four shared retail overlays are identical
 between Disc 1 and Disc 2, so this code evidence applies to both discs.
 
-Seven main routines have corroborating names and exact spans in the SF1 and
+Eleven main routines have corroborating names and exact spans in the SF1 and
 SF2 prototype maps. `SpriteSetMultiXY` is the useful exception: the older
 SF1 prototype had a different list-based implementation, while SF1 retail
 and SF2 retail have identical array-based code. Its SF2 January prototype
@@ -61,6 +65,7 @@ fingerprints. To recompile without game inputs, as CI does:
 python tools/match_shared.py --verify
 ```
 
-The full retail code range and remaining function boundaries are not yet
-established. This focused result is verified C, but it is not a whole-game
-completion percentage or a publishable ByteMatch report.
+The [retail main-code range](RETAIL_CODE_SCOPE.md) is now established for a
+full-scope ByteMatch code-byte percentage. Most individual function
+boundaries remain unidentified; the report's synthetic gap units do not
+measure the game's true function count.

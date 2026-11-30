@@ -17,7 +17,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 
 These routines add **336 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **936 main bytes** and **52 `INIT.OVL` bytes**.
+batch, the verified SF2 total is **1,156 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

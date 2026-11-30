@@ -5,10 +5,10 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "scope": "NTSC-U retail main executable core code; Disc 1 and Disc 2 share the same executable bytes. Overlays and data are excluded.",
-  "code_start": null,
-  "code_end_exclusive": null,
-  "code_sha256": null,
-  "matching_build_ready": false,
+  "code_start": "0x80010000",
+  "code_end_exclusive": "0x801087DC",
+  "code_sha256": "0f2c66cb653a292be692b5b38f938277b6018a27ba1a2198ec0aee22c9f220bf",
+  "matching_build_ready": true,
   "report_directory": "config/progress",
-  "note": "Focused PS1 C builds verify 936 main-code bytes and 52 overlay bytes. Retail main-code boundaries and full-scope objdiff coverage are still required before publishing a progress report. Prototype byte matches are research evidence, not decompilation progress."
+  "note": "The full retail main-code scope contains 1,017,820 bytes. Current authored PS1 C verifies 1,156 of those bytes, plus 52 overlay bytes outside this tracker. Unrecovered spans remain in the objdiff denominator; prototype byte matches are research evidence, not decompilation progress."
 }

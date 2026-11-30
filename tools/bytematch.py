@@ -1,9 +1,4 @@
-"""Stage a verified objdiff report for ByteMatch when a PS1 matching build exists.
-
-The focused SF2 build does not yet cover the full main-code range, so there is
-no publishable objdiff report. CI completes successfully without an artifact.
-Prototype code similarities never count toward this tracker.
-"""
+"""Stage and verify the retail main-code objdiff report for ByteMatch."""
 
 import argparse
 import hashlib
@@ -55,6 +50,54 @@ def scope(config):
     return start, end, expected_hash
 
 
+def expected_units(config):
+    """Partition the entire retail .text into recovered functions and gaps."""
+    start, end, _ = scope(config)
+    functions = []
+    names = set()
+    for manifest_name in ("shared_functions", "sf2_functions"):
+        manifest = json.loads((ROOT / "config" / f"{manifest_name}.json").read_text())
+        if (manifest["version"] != config["version"]
+                or manifest["target_executable_sha256"] != config["target_executable_sha256"]):
+            raise ValueError(f"{manifest_name} does not target the configured retail EXE")
+        for function in manifest["functions"]:
+            if function.get("scope", "main_core") != "main_core":
+                continue
+            name = function["name"]
+            if name in names:
+                raise ValueError(f"Duplicate recovered function: {name}")
+            names.add(name)
+            functions.append({
+                "name": name, "address": int(function["address"], 16),
+                "size": function["size"], "source_path": function["source_path"],
+                "target_sha256": function["target_sha256"],
+                "manifest": manifest_name, "recovered": True,
+            })
+    functions.sort(key=lambda item: item["address"])
+    units = []
+    cursor = start
+    for function in functions:
+        address = function["address"]
+        if (address < cursor or address + function["size"] > end
+                or (address | function["size"]) & 3):
+            raise ValueError(f"Overlapping or out-of-scope function: {function['name']}")
+        if cursor < address:
+            units.append({
+                "name": f"Unrecovered_{cursor:08X}_{address:08X}",
+                "address": cursor, "size": address - cursor, "recovered": False,
+            })
+        units.append(function)
+        cursor = address + function["size"]
+    if cursor < end:
+        units.append({
+            "name": f"Unrecovered_{cursor:08X}_{end:08X}",
+            "address": cursor, "size": end - cursor, "recovered": False,
+        })
+    if sum(unit["size"] for unit in units) != end - start:
+        raise ValueError("Code units do not cover the configured retail .text")
+    return units
+
+
 def verify_target(path, config):
     raw = path.read_bytes()
     if not raw.startswith(b"PS-X EXE") or sha256(raw) != config["target_executable_sha256"]:
@@ -69,7 +112,7 @@ def verify_target(path, config):
     return end - start
 
 
-def validate_report(report, expected_total):
+def validate_report(report, expected_total, config):
     if not isinstance(report, dict) or not isinstance(report.get("version"), int):
         raise ValueError("Expected a versioned objdiff JSON report")
     measures = report.get("measures", {})
@@ -78,20 +121,32 @@ def validate_report(report, expected_total):
     if total != expected_total or not 0 <= matched <= total:
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     units = report.get("units")
-    if not isinstance(units, list) or not units:
-        raise ValueError("Objdiff report has no units")
-    for unit in units:
-        if not isinstance(unit, dict) or not unit.get("name"):
-            raise ValueError("Every objdiff unit needs a name")
-        source = unit.get("metadata", {}).get("source_path")
-        if not isinstance(source, str) or not source:
-            raise ValueError("Every unit needs metadata.source_path")
-        relative = PurePosixPath(source.replace("\\", "/"))
-        candidate = ROOT.joinpath(*relative.parts)
-        if (relative.is_absolute() or ".." in relative.parts
-                or not candidate.resolve().is_relative_to(ROOT.resolve())
-                or not candidate.exists()):
-            raise ValueError("Unit source_path must exist inside this repository")
+    expected = expected_units(config)
+    if not isinstance(units, list) or len(units) != len(expected):
+        raise ValueError("Objdiff report does not cover every retail code unit")
+    for unit, planned in zip(units, expected):
+        if not isinstance(unit, dict) or unit.get("name") != planned["name"]:
+            raise ValueError("Objdiff unit names or order differ from the retail partition")
+        measures = unit.get("measures", {})
+        if (int(measures.get("total_code", -1)) != planned["size"]
+                or int(measures.get("matched_code", 0)) !=
+                (planned["size"] if planned["recovered"] else 0)):
+            raise ValueError(f"Incorrect matched bytes for {planned['name']}")
+        metadata = unit.get("metadata", {})
+        if planned["recovered"]:
+            source = metadata.get("source_path")
+            if source != planned["source_path"]:
+                raise ValueError(f"Incorrect source path for {planned['name']}")
+            relative = PurePosixPath(source.replace("\\", "/"))
+            candidate = ROOT.joinpath(*relative.parts)
+            if (relative.is_absolute() or ".." in relative.parts
+                    or not candidate.resolve().is_relative_to(ROOT.resolve())
+                    or not candidate.exists()):
+                raise ValueError("Unit source_path must exist inside this repository")
+        elif metadata.get("source_path") or not metadata.get("auto_generated"):
+            raise ValueError("Unrecovered region must not claim an authored source")
+    if matched != sum(unit["size"] for unit in expected if unit["recovered"]):
+        raise ValueError("Report matched-code total differs from exact recovered functions")
 
     def metadata_only(value):
         if isinstance(value, dict):
@@ -126,7 +181,7 @@ def prepare(config):
         "code_sha256": expected_code_hash,
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
-    validate_report(json.loads(raw), end - start)
+    validate_report(json.loads(raw), end - start, config)
     output = ROOT / "local/build/bytematch" / version
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(report_path, output / "report.json")
@@ -147,7 +202,7 @@ def main():
             raise ValueError("First establish the retail code scope and matching build")
         expected_total = verify_target(args.target_exe, config)
         raw = args.stage_report.read_bytes()
-        validate_report(json.loads(raw), expected_total)
+        validate_report(json.loads(raw), expected_total, config)
         start, end, expected_code_hash = scope(config)
         folder = ROOT / config["report_directory"] / config["version"]
         folder.mkdir(parents=True, exist_ok=True)

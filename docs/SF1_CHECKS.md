@@ -17,8 +17,16 @@ SF1 source and SF2 retail function are checked and compiled here.
 | --- | --- | ---: | ---: | ---: | --- |
 | After first SF2-specific batch, Nov. 30, 2026 | `179a45a` | 153 | 9 | 0 | Current SF1 working tree changed since the build ledger |
 | After second SF2-specific batch, Nov. 30, 2026 | `179a45a` | 153 | 9 | 0 | Current SF1 working tree changed since the build ledger |
+| During ByteMatch setup, before SF1 import, Nov. 30, 2026 | `179a45a` | 166 | 13 | 4 | SF1 ledger matched its source at discovery |
+| After importing and rebuilding the four, Nov. 30, 2026 | `179a45a` | 166 | 13 | 0 | SF1 working tree changed again; all four rebuilt against SF2 retail |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global
 source digest stale, so future new hits need direct source review and an SF2
 build before import.
+
+The new SF1 hits were `EGSDisplaySetFogColor`, `EGSDisplayGetHAWithType`,
+`EndFlash`, and `AddFaceToFaceList` (220 main-code bytes). Each was adapted
+from SF1 source and independently compiled to exact SF2 retail bytes on both
+discs before it was added to the shared-code manifest. The follow-up check
+found no remaining new hits.
