@@ -145,5 +145,6 @@ void EGSDisplayFlashlightInit(uint32_t *light);
 uint32_t GetTPage(uint32_t type, uint32_t abr, uint32_t x, uint32_t y);
 uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
 void snd_ResetControllers(uint8_t *state);
+void SpriteInit(uint8_t *sprite, int32_t count);
 
 #endif

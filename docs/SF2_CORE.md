@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirty January 17 SF2 prototype linker-map names have one aligned exact-byte
+Thirty-one January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -26,6 +26,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | 36 | Returns true for part IDs 46 or 25 |
 | `SniperModeHasCursor` | `0x8004AB40` | 48 | Tests nested mode value for 7 or 1 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
+| `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
@@ -39,8 +40,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **1,808 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **2,628 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **1,948 exact main-code bytes**. With the earlier SF1-derived
+batch, the verified SF2 total is **2,768 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -72,6 +73,6 @@ until their instruction bytes match.
 The `EGSDisplayBuildPoly3F`, `EGSDisplayBuildPoly3G`, and
 `EGSDisplayBuildLineG` drafts have the right lengths but different instruction
 ordering and also remain local.
-The current `SpriteInit`, `imovementGobjIsFrozen`, `iTranslateString`,
-`SetDrawTPage`, and `snd_GetRealMIDIStream` drafts remain local because their
+The current `imovementGobjIsFrozen`, `iTranslateString`, `SetDrawTPage`,
+and `snd_GetRealMIDIStream` drafts remain local because their
 compiled bytes differ from retail.

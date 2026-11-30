@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirty January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Thirty-one January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -163,6 +163,15 @@
       "target_sha256": "75faa9b9c18dc60ad3115e22eaeb8422f812bc603b80fe5675a3fe1836ed5633",
       "source_path": "src/recovered/sniper_mode.c",
       "sf2_prototype_address": "0x8004A64C",
+      "assembler_flags": []
+    },
+    {
+      "name": "SpriteInit",
+      "address": "0x80056AF8",
+      "size": 140,
+      "target_sha256": "a4d76b89fc315a4b36ac2dacd5ca0b03b12bc332bfc3ab0a54ebc2f7116379b6",
+      "source_path": "src/recovered/sprite_init.c",
+      "sf2_prototype_address": "0x800563BC",
       "assembler_flags": []
     },
     {
