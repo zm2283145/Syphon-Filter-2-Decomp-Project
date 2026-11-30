@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirty-one January 17 SF2 prototype linker-map names have one aligned exact-byte
+Thirty-two January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -31,6 +31,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
+| `iDamageGetDir` | `0x80087D70` | 124 | Computes a direction vector from the source and an object position with inverted Y |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
@@ -40,8 +41,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **1,948 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **2,768 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **2,072 exact main-code bytes**. With the earlier SF1-derived
+batch, the verified SF2 total is **2,892 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -76,3 +77,5 @@ ordering and also remain local.
 The current `imovementGobjIsFrozen`, `iTranslateString`, `SetDrawTPage`,
 and `snd_GetRealMIDIStream` drafts remain local because their
 compiled bytes differ from retail.
+The `iObjectRestorePosition` and `iTextGetWindowOffsets` drafts also remain
+local until their full instruction spans match.

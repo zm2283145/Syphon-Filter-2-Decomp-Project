@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirty-one January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Thirty-two January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -208,6 +208,15 @@
       "target_sha256": "9c291b55a2aa33486a4f88f9937608f8f59fc88cdd0c3534f848b8f30b6d4fb0",
       "source_path": "src/recovered/core_round8.c",
       "sf2_prototype_address": "0x80086094",
+      "assembler_flags": []
+    },
+    {
+      "name": "iDamageGetDir",
+      "address": "0x80087D70",
+      "size": 124,
+      "target_sha256": "19807532b91e7d8c36d63f240a077bc846504c69283eca466f02e1ae95db3d9a",
+      "source_path": "src/recovered/damage_dir.c",
+      "sf2_prototype_address": "0x80086700",
       "assembler_flags": []
     },
     {
