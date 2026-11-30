@@ -90,8 +90,8 @@ not affect the retail decomp scope.
    after checking instructions, boundaries, and call relationships.
 3. Build separate retail disc manifests, then compare their unique overlays
    and assets to identify shared code and disc-specific loading behavior.
-4. Start with a small set of shared engine routines from SF1, recover SF2
-   retail interfaces, and test C behavior against the retail MIPS code.
+4. Extend the [first shared-code batch](SHARED_CODE.md) with independently
+   verified retail routines and their partial data layouts.
 
 Generated inventories, hashes, candidates, and extracted files are local under
 ignored `analysis/`. Only the authored findings and tools are committed.

@@ -27,6 +27,10 @@ and comparison evidence; the retail game remains the target.
   these also match an SF1 mapped interval byte for byte. These are research
   leads requiring code-boundary and caller validation before naming retail
   functions.
+- Nine SF1 reconstructed C routines have now been compiled for SF2 with the
+  pinned PS1 toolchain and checked against SF2 retail bytes: **600 exact main
+  executable bytes** in eight routines and **52 exact `INIT.OVL` bytes** in one.
+  See [the shared-code batch](docs/SHARED_CODE.md).
 
 See [the initial investigation](docs/INITIAL_FINDINGS.md) for disc-by-disc
 results, evidence levels, and next steps.
@@ -35,8 +39,8 @@ results, evidence levels, and next steps.
 
 The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
 is registered. The badge is wired to `SCUS_944.51_MAIN`, the shared NTSC-U
-retail main executable. Its first progress report is pending a verified code
-range and a PS1 matching build. The prototype byte matches above are research
+retail main executable. Its first progress report is pending a verified full
+code range and a full-scope objdiff build. The prototype byte matches above are research
 evidence and do not count toward decompilation progress. See [tracker setup](docs/BYTEMATCH.md).
 
 ## Repository policy

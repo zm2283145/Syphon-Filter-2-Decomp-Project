@@ -1,8 +1,8 @@
 """Stage a verified objdiff report for ByteMatch when a PS1 matching build exists.
 
-The initial SF2 repository has no matching build or report. In that state CI
-completes successfully without an artifact. Prototype code similarities never
-count toward this tracker.
+The focused SF2 build does not yet cover the full main-code range, so there is
+no publishable objdiff report. CI completes successfully without an artifact.
+Prototype code similarities never count toward this tracker.
 """
 
 import argparse

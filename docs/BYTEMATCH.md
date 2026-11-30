@@ -7,10 +7,12 @@ main executables on Disc 1 and Disc 2. Overlays and game data are outside this
 version's planned scope.
 
 The project currently has **no progress report**. The retail main-code range
-is not established, and this repository has no PS1 matching build or authored
-C that reproduces retail bytes. The 105 exact SF1-to-SF2 prototype spans and
-163 SF2-prototype-to-retail candidates are comparison evidence, not matching
-C. They must never be entered as matched code in ByteMatch.
+is not established. A focused PS1 build now verifies 600 main-code bytes from
+authored C and 52 bytes in `INIT.OVL`, but there is no full-scope objdiff report
+with unrecovered main code in the denominator. The 105 exact SF1-to-SF2
+prototype spans and 163 SF2-prototype-to-retail candidates are comparison
+evidence, not matching C. They must never be entered as matched code in
+ByteMatch. The overlay routine is outside the main-code version's scope.
 
 ## Repository wiring
 
@@ -19,7 +21,9 @@ and pending code-scope fields. `tools/bytematch.py` validates a genuine objdiff
 report, the retail executable, scope hash, source paths, and staged provenance.
 On pushes, `.github/workflows/bytematch.yml` checks readiness. It uploads an
 artifact named `SCUS_944.51_MAIN_report` containing `report.json` only when a
-validated report exists. Until then the workflow succeeds with no artifact.
+validated report exists. CI also recompiles the focused shared-code batch
+against tracked retail hashes. Until a full-scope report exists, the workflow
+succeeds with no ByteMatch artifact.
 No game binary, map, compiler download, or upload token is committed.
 
 ByteMatch's [getting-started guide](https://bytematch.dev/docs/getting-started)
@@ -33,8 +37,8 @@ The project page may lack measures until the first report is ingested.
    retail evidence, then calculate that exact range's SHA-256 from the supplied
    `SCUS_944.51` executable. Set `code_start`, `code_end_exclusive`, and
    `code_sha256` in `config/bytematch.json`.
-2. Build authored C for the PS1 and create objdiff target/base objects for the
-   chosen range. Unrecovered code must remain in the denominator. Set
+2. Extend the focused PS1 build to create objdiff target/base objects for the
+   complete chosen range. Unrecovered code must remain in the denominator. Set
    `matching_build_ready` to `true` only when that build can produce and verify
    a real objdiff report. Add an independent CI rebuild/verification step at
    that point, before the artifact upload.

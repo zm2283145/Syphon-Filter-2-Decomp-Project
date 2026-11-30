@@ -1,0 +1,115 @@
+{
+  "version": "SCUS_944.51_MAIN",
+  "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
+  "evidence": "SF1 exact compiled bytes have one aligned exact hit in the SF2 NTSC-U retail inputs for each listed function. Seven main-code functions also match the SF1 and SF2 prototype mapped intervals. SpriteSetMultiXY shares retail code despite the older SF1 prototype implementation differing. EGSFrameLinkParent is in INIT.OVL and is excluded from the main-core count. SF2 C compilation is verified separately.",
+  "functions": [
+    {
+      "name": "EGSAnimGetBox",
+      "address": "0x80017E3C",
+      "size": 80,
+      "target_sha256": "e21860019330052a01827916c8d3768f2d060a0aa56e2a94194bdad92110f4f5",
+      "source_path": "src/recovered/animation.c",
+      "sf1_retail_address": "0x800D8E60",
+      "sf1_prototype_address": "0x800D2970",
+      "sf2_prototype_address": "0x80017E1C",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSMath_VectorINTtoFIX",
+      "address": "0x80022940",
+      "size": 56,
+      "target_sha256": "2e7c4a28ada541a0d3f7656513eefdaea31952b8fdf4ea3f71242be333395803",
+      "source_path": "src/recovered/position.c",
+      "sf1_retail_address": "0x800D94C8",
+      "sf1_prototype_address": "0x800D3084",
+      "sf2_prototype_address": "0x80022688",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSMathINT_Solve2LinearEquationsIn2Unknowns",
+      "address": "0x80023508",
+      "size": 148,
+      "target_sha256": "261a1d1abe3c956a66732ab3ae8757f1d1d3e16b8fd2c63e6094d3747bff3854",
+      "source_path": "src/recovered/integer_linear.c",
+      "sf1_retail_address": "0x800da52c",
+      "sf1_prototype_address": "0x800D42B8",
+      "sf2_prototype_address": "0x80023250",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSHogGetBlockCount",
+      "address": "0x80026D04",
+      "size": 36,
+      "target_sha256": "43a70a8fa6ffdd36e5cbbb8e123f05c33416a2c3d0153521b0b47400075ca9c6",
+      "source_path": "src/recovered/hog.c",
+      "sf1_retail_address": "0x800DFCD0",
+      "sf1_prototype_address": "0x800D995C",
+      "sf2_prototype_address": "0x80026D8C",
+      "assembler_flags": []
+    },
+    {
+      "name": "SpriteSetMultiXY",
+      "address": "0x800568A4",
+      "size": 120,
+      "target_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
+      "source_path": "src/recovered/multi_sprite.c",
+      "sf1_retail_address": "0x800398a8",
+      "sf2_prototype_address": "0x80056168",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "CobjAddCollisionBoxGobj",
+      "address": "0x800975AC",
+      "size": 80,
+      "target_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+      "source_path": "src/recovered/collision_box_flags.c",
+      "sf1_retail_address": "0x80073D88",
+      "sf1_prototype_address": "0x800738FC",
+      "sf2_prototype_address": "0x800958A0",
+      "assembler_flags": []
+    },
+    {
+      "name": "CobjRemoveCollisionBoxGobj",
+      "address": "0x800975FC",
+      "size": 32,
+      "target_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+      "source_path": "src/recovered/collision_box_flags.c",
+      "sf1_retail_address": "0x80073DD8",
+      "sf1_prototype_address": "0x8007394C",
+      "sf2_prototype_address": "0x800958F0",
+      "assembler_flags": []
+    },
+    {
+      "name": "TextComputeChecksum",
+      "address": "0x800A7938",
+      "size": 48,
+      "target_sha256": "d34239e0cae37aab1d0912b7942a4e342d0b471fd8d52d6fb6da6f767519617a",
+      "source_path": "src/recovered/text.c",
+      "sf1_retail_address": "0x800865BC",
+      "sf1_prototype_address": "0x80085564",
+      "sf2_prototype_address": "0x800A5BEC",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "scope": "init_overlay",
+      "address": "0x801CA40C",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xDE7C",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/frame.c",
+      "sf1_retail_address": "0x800CBF10",
+      "sf2_prototype_address": "0x80167FD8",
+      "assembler_flags": []
+    }
+  ]
+}
