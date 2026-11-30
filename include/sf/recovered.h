@@ -147,5 +147,9 @@ uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
 void snd_ResetControllers(uint8_t *state);
 void SpriteInit(uint8_t *sprite, int32_t count);
 void iDamageGetDir(const int32_t *source, const uint8_t *object, int32_t *output);
+uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
+void iFaceCollisionClearOutTempProximityBits(uint8_t *face);
+void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event);
+void TextSpriteInitialize(uint8_t *sprites, uint32_t count);
 
 #endif

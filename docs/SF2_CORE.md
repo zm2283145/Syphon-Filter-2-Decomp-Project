@@ -41,8 +41,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **2,072 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **2,892 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **2,072 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **3,144 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -63,9 +63,10 @@ The same script accepts a different retail executable with `--exe`. Only
 source, target addresses, sizes, and hashes are tracked; generated objects
 and game bytes stay under ignored `local/` and `analysis/`.
 
-The sector-light getter and temporary face-proximity-bit routine were also
-investigated from retail MIPS. Initial C drafts did not reproduce their full
-bytes and were not promoted into the verified source batch.
+The sector-light getter was also investigated from retail MIPS. Its initial C
+draft did not reproduce the full bytes and was not promoted into the verified
+source batch. The temporary face-proximity-bit routine was later matched using
+SF3 source and is documented in the shared-code batch.
 `EGSMiscMemset` and `SaveVerifyData` were investigated in an earlier round;
 their current C drafts also differ from retail instructions and remain local.
 The current `iSniperGetHighestSetMode` and

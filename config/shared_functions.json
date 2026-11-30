@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "SF1 exact compiled bytes have one aligned exact hit in the SF2 NTSC-U retail inputs for each listed function. Eleven main-code functions also match the SF1 and SF2 prototype mapped intervals. SpriteSetMultiXY shares retail code despite the older SF1 prototype implementation differing. EGSFrameLinkParent is in INIT.OVL and is excluded from the main-core count. SF2 C compilation is verified separately.",
+  "evidence": "Thirteen SF1-derived and four SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplaySetFogColor",
@@ -22,6 +22,16 @@
       "source_path": "src/recovered/sf1_reuse_round2.c",
       "sf1_retail_address": "0x800CB720",
       "sf2_prototype_address": "0x80015D34",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayHAGetHipMotionArray",
+      "address": "0x80015E0C",
+      "size": 76,
+      "target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "source_path": "src/recovered/sf3_shared.c",
+      "sf2_prototype_address": "0x80015D78",
+      "sf3_retail_address": "0x80016268",
       "assembler_flags": []
     },
     {
@@ -127,6 +137,16 @@
       "assembler_flags": []
     },
     {
+      "name": "TextSpriteInitialize",
+      "address": "0x800A5AFC",
+      "size": 76,
+      "target_sha256": "a02e029944c60510d8f37e13cb96495f127a1daaa9ddc2a988ca399ed361fc3f",
+      "source_path": "src/recovered/sf3_shared.c",
+      "sf2_prototype_address": "0x800A08B4",
+      "sf3_retail_address": "0x800A86B4",
+      "assembler_flags": []
+    },
+    {
       "name": "TextComputeChecksum",
       "address": "0x800A7938",
       "size": 48,
@@ -135,6 +155,26 @@
       "sf1_retail_address": "0x800865BC",
       "sf1_prototype_address": "0x80085564",
       "sf2_prototype_address": "0x800A5BEC",
+      "assembler_flags": []
+    },
+    {
+      "name": "iFaceCollisionClearOutTempProximityBits",
+      "address": "0x800B4000",
+      "size": 52,
+      "target_sha256": "c0e632e964f8b1e2e183180a67444eee8a765c3b5d31add5436f1249a7b4951c",
+      "source_path": "src/recovered/sf3_shared.c",
+      "sf2_prototype_address": "0x800B247C",
+      "sf3_retail_address": "0x800B7230",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_ToneOwnerProc",
+      "address": "0x800FA7AC",
+      "size": 48,
+      "target_sha256": "4fd4068c33165164c38d8032d0081d1474648aa200d827d63b17328cd1a98b2a",
+      "source_path": "src/recovered/sf3_shared.c",
+      "sf2_prototype_address": "0x800F86F0",
+      "sf3_retail_address": "0x800FCB1C",
       "assembler_flags": []
     },
     {
@@ -151,5 +191,7 @@
       "sf2_prototype_address": "0x80167FD8",
       "assembler_flags": []
     }
-  ]
+  ],
+  "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
+  "sf3_source_commit": "c6f1c8938681b675095e11ef535e3e4b5222aced"
 }
