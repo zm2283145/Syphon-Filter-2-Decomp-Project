@@ -1,5 +1,7 @@
 # Syphon Filter 2 Decomp Project
 
+[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCUS_944.51_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
+
 An early, source-only research project for decompiling the **NTSC-U retail**
 Syphon Filter 2 PlayStation release. The two retail discs are separate input and
 asset sets for one shared main executable. Prototype builds supply linker maps
@@ -28,6 +30,14 @@ and comparison evidence; the retail game remains the target.
 
 See [the initial investigation](docs/INITIAL_FINDINGS.md) for disc-by-disc
 results, evidence levels, and next steps.
+
+## ByteMatch tracker
+
+The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
+is registered. The badge is wired to `SCUS_944.51_MAIN`, the shared NTSC-U
+retail main executable. Its first progress report is pending a verified code
+range and a PS1 matching build. The prototype byte matches above are research
+evidence and do not count toward decompilation progress. See [tracker setup](docs/BYTEMATCH.md).
 
 ## Repository policy
 
