@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Seventeen January 17 SF2 prototype linker-map names have one aligned exact-byte
+Twenty-two January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -9,8 +9,12 @@ the retail function bytes. Each function matched in full on both retail discs.
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
 | `EGSCameraSetReferenceAnim` | `0x80015C8C` | 40 | Sets the reference animation, flag, and initial frame word |
+| `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
+| `BFSet` | `0x80041D04` | 60 | ORs bitfield words from source into destination |
+| `BFCompEQ` | `0x80041D40` | 88 | Tests whether all masked bits are present across the bitfield |
+| `BFCompNZ` | `0x80041D98` | 76 | Counts bitfield words with any masked bit set |
 | `iCASRequest` | `0x80042CBC` | 56 | Enqueues a request when the queue has capacity |
 | `ObjectSpecialLightDataInit` | `0x80044468` | 56 | Clears a word, fills 12 words with `-1`, and stores three parameters |
 | `ObjectSoundBlockInit` | `0x80044FDC` | 40 | Clears one word and fills 12 subsequent words with `-1` |
@@ -20,14 +24,15 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
+| `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 
-These routines add **960 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **1,780 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **1,312 exact main-code bytes**. With the earlier SF1-derived
+batch, the verified SF2 total is **2,132 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -51,5 +56,8 @@ and game bytes stay under ignored `local/` and `analysis/`.
 The sector-light getter and temporary face-proximity-bit routine were also
 investigated from retail MIPS. Initial C drafts did not reproduce their full
 bytes and were not promoted into the verified source batch.
-`EGSMiscMemset` and `SaveVerifyData` were investigated in the latest round;
+`EGSMiscMemset` and `SaveVerifyData` were investigated in an earlier round;
 their current C drafts also differ from retail instructions and remain local.
+The current `iSniperGetHighestSetMode` and
+`JoystickGobjIsStrafeKeyPressedAndInPureStrafe` drafts likewise remain local
+until their instruction bytes match.

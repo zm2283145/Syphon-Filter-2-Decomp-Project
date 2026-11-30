@@ -131,5 +131,10 @@ void CollisionGetHumanSphereCenter(const uint8_t *gobj, uint32_t height, int32_t
 uint32_t IsWideDoor(const uint8_t *gobj);
 uint32_t iBonesModGetSkeletonState(uint8_t a0, uint8_t a1, uint8_t a2,
                                    uint8_t a3, uint8_t a4, uint8_t a5);
+uint8_t *EGSListFind(const uint8_t *list, const uint8_t *end, uint32_t value);
+void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
+uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
+uint8_t BFCompNZ(const uint32_t *data, const uint32_t *mask, int32_t bits);
+void npcForcePath(const uint8_t *gobj, uint8_t path);
 
 #endif

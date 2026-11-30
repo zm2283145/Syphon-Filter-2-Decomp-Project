@@ -22,6 +22,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After third SF2-specific batch, Nov. 30, 2026 | `179a45a` | 166 | 13 | 0 | SF1 ledger source current at check time |
 | After retail call-target inventory correction, Nov. 30, 2026 | `179a45a` | 166 | 13 | 0 | SF1 ledger source current at check time |
 | After fourth SF2-specific batch, Nov. 30, 2026 | `179a45a` | 166 | 13 | 0 | SF1 ledger source current at check time |
+| After fifth SF2-specific batch, Nov. 30, 2026 | `179a45a` | 166 | 13 | 0 | SF1 ledger source current at check time |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global
