@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirteen January 17 SF2 prototype linker-map names have one aligned exact-byte
+Seventeen January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -17,13 +17,17 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | 36 | Returns true for part IDs 46 or 25 |
 | `SniperModeHasCursor` | `0x8004AB40` | 48 | Tests nested mode value for 7 or 1 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
+| `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
+| `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
+| `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
+| `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 
-These routines add **652 exact main-code bytes**. With the earlier SF1-derived
-batch, the verified SF2 total is **1,472 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **960 exact main-code bytes**. With the earlier SF1-derived
+batch, the verified SF2 total is **1,780 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -47,3 +51,5 @@ and game bytes stay under ignored `local/` and `analysis/`.
 The sector-light getter and temporary face-proximity-bit routine were also
 investigated from retail MIPS. Initial C drafts did not reproduce their full
 bytes and were not promoted into the verified source batch.
+`EGSMiscMemset` and `SaveVerifyData` were investigated in the latest round;
+their current C drafts also differ from retail instructions and remain local.

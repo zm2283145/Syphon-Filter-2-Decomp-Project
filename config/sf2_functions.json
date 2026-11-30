@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirteen January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
+  "evidence": "Seventeen January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only.",
   "functions": [
     {
       "name": "EGSCameraSetReferenceAnim",
@@ -85,6 +85,15 @@
       "assembler_flags": []
     },
     {
+      "name": "WeaponNumAvailable",
+      "address": "0x80062FF4",
+      "size": 80,
+      "target_sha256": "702f395fa417fb68171ad563011c8c7677869f5616958595e2bd509dab82ec35",
+      "source_path": "src/recovered/core_round7.c",
+      "sf2_prototype_address": "0x80062800",
+      "assembler_flags": []
+    },
+    {
       "name": "iMovementInfoInitPathInfo",
       "address": "0x80066AEC",
       "size": 44,
@@ -112,12 +121,39 @@
       "assembler_flags": []
     },
     {
+      "name": "CollisionGetHumanSphereCenter",
+      "address": "0x8009C78C",
+      "size": 56,
+      "target_sha256": "71073699d2c771c33e80e04cd338fcd1496fdf579aa58cff15dc56ae0c50c019",
+      "source_path": "src/recovered/core_round7.c",
+      "sf2_prototype_address": "0x8009AA24",
+      "assembler_flags": []
+    },
+    {
       "name": "Textstrlen",
       "address": "0x800A6238",
       "size": 88,
       "target_sha256": "087885a9c468acba931e5a37379159a2521dc558da58723d1ba512122af8e33a",
       "source_path": "src/recovered/text_strlen.c",
       "sf2_prototype_address": "0x800A451C",
+      "assembler_flags": []
+    },
+    {
+      "name": "IsWideDoor",
+      "address": "0x800AC6B4",
+      "size": 84,
+      "target_sha256": "624216b9feb16d5976c4801d921b25d6ff4d3978da27e3b38de586cf135beaff",
+      "source_path": "src/recovered/core_round7.c",
+      "sf2_prototype_address": "0x800AAA5C",
+      "assembler_flags": []
+    },
+    {
+      "name": "iBonesModGetSkeletonState",
+      "address": "0x800C06FC",
+      "size": 88,
+      "target_sha256": "043dde2207b81e2850fb6f932f3e98c0af83f45e8324c6c314e934f5dbffcd4a",
+      "source_path": "src/recovered/core_round7.c",
+      "sf2_prototype_address": "0x800BE6D4",
       "assembler_flags": []
     }
   ]
