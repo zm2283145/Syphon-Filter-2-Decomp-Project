@@ -819,6 +819,27 @@ its matrix bodies: both complete routines are already canonical own SF2
 SF1 `e4a31f7` has no new native/header source to import. No unchanged
 cohort or private parent/SDK source is consumed.
 
+Round 85 rechecks actual SF3 `d1db642`, unchanged. Its own matrix320
+imports remain canonical SF2 exclusions, not new source to consume.
+The peer's stopped provider500 and X/Y-axis preflights add no public C;
+their private drafts are neither read nor retried. No X/Y name is
+invented from the absent SF2 map entries.
+
+The new own SF2 point144/vector88 callers independently use DISTINCT
+point-matrix324 and rotation-matrix500 providers. Their initial plain
+public C matches both actual inputs and whole named originals; no peer
+transform source, provider implementation or additional shared C is
+imported. Existing SF3-derived50 functions /3,912 bytes remain unchanged.
+
+SF3's SDK boundary lead is independently checked on BOTH SF2 actual
+inputs and the January original: identical mapped `MulMatrix0`272
+contains a closed268-byte entry (full output-pointer move+256, JR+260,
+delay NOP+264) followed by an unreachable4-byte alignment NOP+268.
+The old public272 metadata was already explicitly mapped SDK CONTEXT,
+not inferred function-boundary or C credit; no counts or match intervals
+change. The point provider's mapped SDK `CompMatrixLV`592 likewise
+stays reference-only without an inferred single-function boundary.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

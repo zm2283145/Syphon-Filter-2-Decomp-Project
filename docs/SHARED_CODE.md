@@ -344,6 +344,15 @@ angle units, full original layout or private parent source is imported.
 SF1 native ancestry is retained without duplicate source credit.
 Only160 adds SF3 credit, now fifty functions /3,912 main bytes.
 
+Round 85 adds only two independently authored SF2 transform callers:
+point144 and vector88, with distinct genuine matrix324/rotation500
+providers and initial natural complete C matches on both actual inputs
+and named originals. Existing matrix/vector views and canonical APIs
+are reused; no provider/SDK implementation or peer transform source
+is imported. All75 shared records, bodies, APIs and credits stay unchanged:
+50 SF3-derived main functions /3,912 bytes,24 SF1-derived main
+functions /1,384 bytes and one SF1-derived overlay function /52 bytes.
+
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as
 SF3-derived C, not duplicated in the SF1 or native-core totals.

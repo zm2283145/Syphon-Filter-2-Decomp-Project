@@ -36,6 +36,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSMath_VectorApplyReverseMatrix` | `0x80023220` | 136 | Calls the genuine inverse and SDK vector transform, then adds three current translation words with wrapping arithmetic |
 | `EGSMath_MatrixInvert` | `0x80023450` | 184 | Calls canonical transpose, preserves ordered translation copies and wrapping negations, and applies the genuine SDK transform in place |
+| `EGSFrameTransformPoint` | `0x80025620` | 144 | Obtains the full matrix, applies the SDK transform, adds three current translation words modulo 32 bits, and returns the full provider result |
+| `EGSFrameTransformVector` | `0x800256B0` | 88 | Obtains the rotation matrix, applies the SDK transform without translation adds, and returns the full provider result |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
 | `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
 | `EGSMemMalloc` | `0x80025AD0` | 108 | Allocates downward on four-byte alignment; negative sizes skip clearing, positive sizes call BIOS `memset` |
@@ -188,8 +190,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 175 routines add **20,624 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **25,920 main bytes** and **52 `INIT.OVL` bytes**.
+These 177 routines add **20,856 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **26,152 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1619,6 +1621,40 @@ write at+28; this does not change the earlier opaque matrix view or any
 own API. The provider500 remains reference-only, and all175 own records
 and bodies, matrix320, canonical transpose64 and SDK148+36 metadata
 remain unchanged.
+
+Round 85 adds only own `EGSFrameTransformPoint` at `0x80025620`/144
+and `EGSFrameTransformVector` at `0x800256B0`/88, with complete named
+January entries `0x80025368`/144 and `0x800253F8`/88. Their complete
+unique shapes and genuine calls are established before C compilation.
+The observed argument order is vector FIRST, then frame, relative frame
+and output; no original formal ABI is inferred from parameter names.
+
+Point calls genuine `EGSFrameGetMatrix` at `0x80024684`, whereas vector
+calls the distinct previously grounded `EGSFrameGetRotationMatrix` at
+`0x80024490`. Both retain the full provider result across genuine
+`ApplyMatrixLV` and ignore the SDK's returned output pointer. Point then
+adds three current translation words modulo32; vector performs no
+translation adds. Neither gains guards, status filtering or a success
+guarantee. Existing minimum32-byte matrix views and the12-byte vector
+contract are reused without new types, padding or initialization guesses.
+
+The complete mapped324-byte point-provider context is independently unique
+against the named original. Its three internal jumps close within that
+context; its two inverse calls bind canonical own184-byte C and its other
+real call binds mapped SDK `CompMatrixLV`592. The decoded engine-identity
+address is January `0x8010A300` / actual `0x8010C3B4`. Its3/3/2-word
+copy reads32 bytes, extending earlier rotation-provider18-byte access
+evidence, not proving runtime identity contents, immutability, allocation
+or an alias with the distinct SDK `GsIDMATRIX`.
+
+Both initial ordinary public bodies match both actual inputs and their
+whole named January originals under unchanged default CDK/G8/G0.
+Only the two callers add232 own bytes, taking the own ledger to177
+functions /20,856 bytes. All250 previous rows/C bodies/APIs remain
+unchanged. The providers and mapped SDK352/592 contexts gain no C
+credit; inverse184 and transpose64 remain counted once. No peer
+transform body, private provider draft, assembly, constraints, volatile,
+barrier, flag, ABI forcing or matcher change is used.
 
 Rebuild against the local retail executable:
 

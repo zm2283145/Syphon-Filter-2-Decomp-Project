@@ -490,3 +490,10 @@ SF3 `3c569cf`, which credits pinned SF1 `dfe9c8a` native ancestry.
 No SF1 source or guest/volatile adapter is read, imported or independently
 certified here; each complete reader is independently compiled against
 SF2 and counted once as SF3-derived, not again in the SF1 or own totals.
+
+Round 85 rechecks actual SF1 `e4a31f7`, unchanged from the regional-only
+proof update. There is no new native/header source to import, and no
+unchanged cohort or held callback draft is reread. The new complete
+point144/vector88 transforms are own SF2 reconstructions from actual
+code and named originals, using earlier own matrix C as prior art.
+The25 SF1-derived records, source bodies and APIs remain unchanged.

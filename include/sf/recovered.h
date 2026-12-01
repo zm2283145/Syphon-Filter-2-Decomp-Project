@@ -336,6 +336,12 @@ int32_t EGSFrameGetLocalZ(const SfFrame *frame, const SfFrame *relative,
                            SfVector3Words12 *output);
 int32_t EGSFrameGetRotationMatrix(const SfFrame *frame, const SfFrame *relative,
                                    SfMatrixRotation32View *output);
+int32_t EGSFrameGetMatrix(const SfFrame *frame, const SfFrame *relative,
+                          SfMatrixTranslation32View *output);
+int32_t EGSFrameTransformPoint(const uint32_t *vector, const SfFrame *frame,
+                               const SfFrame *relative, uint32_t *output);
+int32_t EGSFrameTransformVector(const uint32_t *vector, const SfFrame *frame,
+                                const SfFrame *relative, uint32_t *output);
 int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t EndFlash(uint8_t *flash);

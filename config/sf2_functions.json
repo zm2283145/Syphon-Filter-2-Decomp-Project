@@ -7977,6 +7977,472 @@
         "limits": "No SDK/neighbor/scalar81/hierarchy C or mathematical/whole-game equivalence claim. SDK operations remain genuine calls; no inlineGTE is introduced."
       },
       "behavior_notes": "Genuine canonical Transpose first; stream-copy source translation20/24/28 to output, then explicitly copy same three current words to real local12 and negate each modulo32. Genuine ApplyMatrixLV uses output matrix and SAME local as input/output; copy resulting three words to output translation, return0. No whole12 snapshot/memmove/portable-overlap, initialized opaque-prefix, null guard or SDK-success claim."
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "address": "0x80025620",
+      "size": 144,
+      "target_sha256": "77a86317a3ae8141c7cbbb9b30c011060ec4dc0c193847aa59199bddaf62c31c",
+      "source_path": "src/recovered/frame_transform.c",
+      "linker_symbols": {
+        "EGSFrameGetMatrix": "0x80024684",
+        "ApplyMatrixLV": "0x800F0F4C"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x80025368",
+      "sf2_prototype_size": 144,
+      "sf2_prototype_sha256": "9c373102e0e1a485656bff8697fdfbf5238c0e15374e71fc1eaf737d6df171dd",
+      "sf2_prototype_symbols": {
+        "EGSFrameGetMatrix": "0x800243cc",
+        "ApplyMatrixLV": "0x800EEE10"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both complete actual SF2/native and both-order named January references, not imported peer function bodies. OwnR82 reverse-matrix C is prior art; existing R84 min32 rotation view/provider declaration and R82 SDK/min32 translation view reused without changes.",
+      "compiler_control": "Initial ordinary public C exact completebothactual+wholetrueJanuary under SAMEexisting defaultCDK/G8/G0. No assembly, constraints, volatile, barriers, padding, profile grid, ABI forcing, new flags or matcher changes.",
+      "native_identity_context": {
+        "wrapper": {
+          "name": "EGSFrameTransformPoint",
+          "original": "0x80025368",
+          "actual": "0x80025620",
+          "size": 144,
+          "original_sha256": "9c373102e0e1a485656bff8697fdfbf5238c0e15374e71fc1eaf737d6df171dd",
+          "actual_sha256": "77a86317a3ae8141c7cbbb9b30c011060ec4dc0c193847aa59199bddaf62c31c",
+          "unique_complete_shape_hits": [
+            "0x80025620"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 32,
+              "name": "EGSFrameGetMatrix",
+              "original": "0x800243cc",
+              "actual": "0x80024684"
+            },
+            {
+              "site_offset": 52,
+              "name": "ApplyMatrixLV",
+              "original": "0x800eee10",
+              "actual": "0x800f0f4c"
+            }
+          ]
+        },
+        "point_matrix_provider": {
+          "name": "EGSFrameGetMatrix",
+          "original": "0x800243cc",
+          "actual": "0x80024684",
+          "mapped_reference_bytes": 324,
+          "original_sha256": "f13a58b97b5385a09d238f2bd6f0e6000ae7d7200f4e794d338d01bbdad1d36f",
+          "actual_sha256": "2d7222d5690db88e4b66af1a42f20b256e525d2343240d9d428158a50c1cac40",
+          "unique_complete_shape_hits": [
+            "0x80024684"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 196,
+              "name": "EGSMath_MatrixInvert",
+              "original": "0x80023198",
+              "actual": "0x80023450"
+            },
+            {
+              "site_offset": 212,
+              "name": "EGSMath_MatrixInvert",
+              "original": "0x80023198",
+              "actual": "0x80023450"
+            },
+            {
+              "site_offset": 228,
+              "name": "CompMatrixLV",
+              "original": "0x800f4878",
+              "actual": "0x800f6918"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 104,
+              "target_offset": 240
+            },
+            {
+              "site_offset": 180,
+              "target_offset": 236
+            },
+            {
+              "site_offset": 204,
+              "target_offset": 240
+            }
+          ],
+          "decoded_engine_identity_relocations": [
+            {
+              "site_offset": 36,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            }
+          ],
+          "limits": "Independent full mapped324 helper identity only/no helper C, original complete frame/layout/ABI or identity contents/immutability/runtime claim."
+        },
+        "vector_rotation_provider": {
+          "name": "EGSFrameGetRotationMatrix",
+          "original": "0x800241d8",
+          "actual": "0x80024490",
+          "size": 500,
+          "original_sha256": "6df2c74b8d8ef40621bfbab83eda6ff4cb37c802499f619c893839d76a29c332",
+          "actual_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+          "unique_complete_shape_hits": [
+            "0x80024490"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 304,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 348,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 388,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 172,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 288,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 340,
+              "target_offset": 396
+            }
+          ],
+          "explicit_data_address_relocations": [
+            {
+              "site_offset": 40,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            },
+            {
+              "site_offset": 56,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a302",
+              "actual": "0x8010c3b6"
+            },
+            {
+              "site_offset": 72,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a304",
+              "actual": "0x8010c3b8"
+            },
+            {
+              "site_offset": 88,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a306",
+              "actual": "0x8010c3ba"
+            },
+            {
+              "site_offset": 104,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a308",
+              "actual": "0x8010c3bc"
+            },
+            {
+              "site_offset": 120,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30a",
+              "actual": "0x8010c3be"
+            },
+            {
+              "site_offset": 136,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30c",
+              "actual": "0x8010c3c0"
+            },
+            {
+              "site_offset": 152,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30e",
+              "actual": "0x8010c3c2"
+            },
+            {
+              "site_offset": 168,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a310",
+              "actual": "0x8010c3c4"
+            }
+          ]
+        },
+        "sdk_references": [
+          {
+            "name": "CompMatrixLV",
+            "original": "0x800f4878",
+            "actual": "0x800f6918",
+            "mapped_reference_bytes": 592,
+            "sha256": "b6a850e357e62a8922bf569f213097c71e5296acca3365b7576e069e99d79957",
+            "limits": "Byte-identical complete mapped SDK reference only/no SDK C or original formal ABI credit."
+          },
+          {
+            "name": "ApplyMatrixLV",
+            "original": "0x800eee10",
+            "native": "0x800f0f4c",
+            "mapped_reference_bytes": 352,
+            "sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+          }
+        ],
+        "canonical_inverse": {
+          "name": "EGSMath_MatrixInvert",
+          "address": "0x80023450",
+          "size": 184,
+          "sha256": "452b8761fb7dc9e62dd041e29c5e3805f5225c5c33ea3b207c0d7ff6c6768e72",
+          "limits": "Already matched own184 unchanged/count once, not new callee credit."
+        },
+        "engine_identity": "GetMatrix324 proves min32 engine identity read via real3/3/2-word copy from old8010A300/actual8010C3B4, not merely prior min18. Named address only/distinctSDKGsIDMATRIX/no contents, initialized-padding, immutability, allocation or runtime claim.",
+        "independent_roles": "Strict pre-C same-provider assertion caught the important distinction: vector calls GetRotationMatrix500, not GetMatrix324. Full324 unique, closed J240/236/240, actual canonicalInvert184 twice and mappedSDKComp592 independently verified; both callers use genuineApplyLV352. No private provider500 source pipeline consumed.",
+        "limits": "Whole144/88 unique with BOTH genuine operand roles, not genericJAL/fixedoffset names. SDKmapped592/352 are context ONLY/no newfunctionboundary/helper/SDK C. Canonical inverse184 and Transpose64 remain unchanged/count once."
+      },
+      "behavior_notes": "Actual FOUR FULL arguments are vector FIRST, then frame, relative frame, output. Frames forwarded unchanged, mandatory3word vector/output; min32 locals reuse existing views, no new types or fullframe/layout/units/formalABI. Genuine GetMatrix324 fills local, ApplyLV applies realmatrix/input/output, then add EACH current translation20/24/28 to output0/4/8 with unsigned32 wrap in original order. Ignore SDK output-pointer result and preserve FULL provider word, no success guarantee or guard."
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "address": "0x800256b0",
+      "size": 88,
+      "target_sha256": "f1cf0278a33ae0ce4693b9ec08a6d7479698f395ff91711464882bdd631204ec",
+      "source_path": "src/recovered/frame_transform.c",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024490",
+        "ApplyMatrixLV": "0x800F0F4C"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800253f8",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "a6ec954d60ca9bb3bb32e24d8bf0ee66eae230973a937b874eb7cc3d8069a4c8",
+      "sf2_prototype_symbols": {
+        "EGSFrameGetRotationMatrix": "0x800241d8",
+        "ApplyMatrixLV": "0x800EEE10"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both complete actual SF2/native and both-order named January references, not imported peer function bodies. OwnR82 reverse-matrix C is prior art; existing R84 min32 rotation view/provider declaration and R82 SDK/min32 translation view reused without changes.",
+      "compiler_control": "Initial ordinary public C exact completebothactual+wholetrueJanuary under SAMEexisting defaultCDK/G8/G0. No assembly, constraints, volatile, barriers, padding, profile grid, ABI forcing, new flags or matcher changes.",
+      "native_identity_context": {
+        "wrapper": {
+          "name": "EGSFrameTransformVector",
+          "original": "0x800253f8",
+          "actual": "0x800256b0",
+          "size": 88,
+          "original_sha256": "a6ec954d60ca9bb3bb32e24d8bf0ee66eae230973a937b874eb7cc3d8069a4c8",
+          "actual_sha256": "f1cf0278a33ae0ce4693b9ec08a6d7479698f395ff91711464882bdd631204ec",
+          "unique_complete_shape_hits": [
+            "0x800256b0"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 32,
+              "name": "EGSFrameGetRotationMatrix",
+              "original": "0x800241d8",
+              "actual": "0x80024490"
+            },
+            {
+              "site_offset": 52,
+              "name": "ApplyMatrixLV",
+              "original": "0x800eee10",
+              "actual": "0x800f0f4c"
+            }
+          ]
+        },
+        "point_matrix_provider": {
+          "name": "EGSFrameGetMatrix",
+          "original": "0x800243cc",
+          "actual": "0x80024684",
+          "mapped_reference_bytes": 324,
+          "original_sha256": "f13a58b97b5385a09d238f2bd6f0e6000ae7d7200f4e794d338d01bbdad1d36f",
+          "actual_sha256": "2d7222d5690db88e4b66af1a42f20b256e525d2343240d9d428158a50c1cac40",
+          "unique_complete_shape_hits": [
+            "0x80024684"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 196,
+              "name": "EGSMath_MatrixInvert",
+              "original": "0x80023198",
+              "actual": "0x80023450"
+            },
+            {
+              "site_offset": 212,
+              "name": "EGSMath_MatrixInvert",
+              "original": "0x80023198",
+              "actual": "0x80023450"
+            },
+            {
+              "site_offset": 228,
+              "name": "CompMatrixLV",
+              "original": "0x800f4878",
+              "actual": "0x800f6918"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 104,
+              "target_offset": 240
+            },
+            {
+              "site_offset": 180,
+              "target_offset": 236
+            },
+            {
+              "site_offset": 204,
+              "target_offset": 240
+            }
+          ],
+          "decoded_engine_identity_relocations": [
+            {
+              "site_offset": 36,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            }
+          ],
+          "limits": "Independent full mapped324 helper identity only/no helper C, original complete frame/layout/ABI or identity contents/immutability/runtime claim."
+        },
+        "vector_rotation_provider": {
+          "name": "EGSFrameGetRotationMatrix",
+          "original": "0x800241d8",
+          "actual": "0x80024490",
+          "size": 500,
+          "original_sha256": "6df2c74b8d8ef40621bfbab83eda6ff4cb37c802499f619c893839d76a29c332",
+          "actual_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+          "unique_complete_shape_hits": [
+            "0x80024490"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 304,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 348,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 388,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 172,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 288,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 340,
+              "target_offset": 396
+            }
+          ],
+          "explicit_data_address_relocations": [
+            {
+              "site_offset": 40,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            },
+            {
+              "site_offset": 56,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a302",
+              "actual": "0x8010c3b6"
+            },
+            {
+              "site_offset": 72,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a304",
+              "actual": "0x8010c3b8"
+            },
+            {
+              "site_offset": 88,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a306",
+              "actual": "0x8010c3ba"
+            },
+            {
+              "site_offset": 104,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a308",
+              "actual": "0x8010c3bc"
+            },
+            {
+              "site_offset": 120,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30a",
+              "actual": "0x8010c3be"
+            },
+            {
+              "site_offset": 136,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30c",
+              "actual": "0x8010c3c0"
+            },
+            {
+              "site_offset": 152,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30e",
+              "actual": "0x8010c3c2"
+            },
+            {
+              "site_offset": 168,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a310",
+              "actual": "0x8010c3c4"
+            }
+          ]
+        },
+        "sdk_references": [
+          {
+            "name": "CompMatrixLV",
+            "original": "0x800f4878",
+            "actual": "0x800f6918",
+            "mapped_reference_bytes": 592,
+            "sha256": "b6a850e357e62a8922bf569f213097c71e5296acca3365b7576e069e99d79957",
+            "limits": "Byte-identical complete mapped SDK reference only/no SDK C or original formal ABI credit."
+          },
+          {
+            "name": "ApplyMatrixLV",
+            "original": "0x800eee10",
+            "native": "0x800f0f4c",
+            "mapped_reference_bytes": 352,
+            "sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+          }
+        ],
+        "canonical_inverse": {
+          "name": "EGSMath_MatrixInvert",
+          "address": "0x80023450",
+          "size": 184,
+          "sha256": "452b8761fb7dc9e62dd041e29c5e3805f5225c5c33ea3b207c0d7ff6c6768e72",
+          "limits": "Already matched own184 unchanged/count once, not new callee credit."
+        },
+        "engine_identity": "GetMatrix324 proves min32 engine identity read via real3/3/2-word copy from old8010A300/actual8010C3B4, not merely prior min18. Named address only/distinctSDKGsIDMATRIX/no contents, initialized-padding, immutability, allocation or runtime claim.",
+        "independent_roles": "Strict pre-C same-provider assertion caught the important distinction: vector calls GetRotationMatrix500, not GetMatrix324. Full324 unique, closed J240/236/240, actual canonicalInvert184 twice and mappedSDKComp592 independently verified; both callers use genuineApplyLV352. No private provider500 source pipeline consumed.",
+        "limits": "Whole144/88 unique with BOTH genuine operand roles, not genericJAL/fixedoffset names. SDKmapped592/352 are context ONLY/no newfunctionboundary/helper/SDK C. Canonical inverse184 and Transpose64 remain unchanged/count once."
+      },
+      "behavior_notes": "Actual FOUR FULL arguments are vector FIRST, then frame, relative frame, output. Frames forwarded unchanged, mandatory3word vector/output; min32 locals reuse existing views, no new types or fullframe/layout/units/formalABI. Genuine GetRotationMatrix500 fills different local rotation view, ApplyLV uses it; NO translation adds. Ignore SDK output-pointer result and preserve FULL rotation-provider word, not literal zero or transformed-address result. No guard."
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.5466192,
+    "fuzzy_match_percent": 2.569413,
     "total_code": "1017820",
-    "matched_code": "25920",
-    "matched_code_percent": 2.5466192,
+    "matched_code": "26152",
+    "matched_code_percent": 2.569413,
     "matched_data_percent": 100.0,
-    "total_functions": 1944,
-    "matched_functions": 249,
-    "matched_functions_percent": 12.808641,
+    "total_functions": 1945,
+    "matched_functions": 251,
+    "matched_functions_percent": 12.904884,
     "complete_data_percent": 100.0,
-    "total_units": 369
+    "total_units": 372
   },
   "units": [
     {
@@ -3800,18 +3800,18 @@
       }
     },
     {
-      "name": "Unrecovered_80025288_80025A88",
+      "name": "Unrecovered_80025288_80025620",
       "measures": {
-        "total_code": "2048",
+        "total_code": "920",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2048",
+          "size": "920",
           "metadata": {}
         }
       ],
@@ -3839,36 +3839,122 @@
           "size": "164",
           "metadata": {},
           "address": "756"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80025620",
+          "name": ".text",
           "size": "144",
-          "metadata": {},
-          "address": "920"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800256B0",
-          "size": "400",
+          "name": "EGSFrameTransformPoint",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1064"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/frame_transform.c"
+      }
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSFrameTransformVector",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/frame_transform.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80025708_80025A88",
+      "measures": {
+        "total_code": "896",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "896",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80025708",
+          "size": "312",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_80025840",
           "size": "412",
           "metadata": {},
-          "address": "1464"
+          "address": "312"
         },
         {
           "name": "Unknown_800259DC",
           "size": "64",
           "metadata": {},
-          "address": "1876"
+          "address": "724"
         },
         {
           "name": "Unknown_80025A1C",
           "size": "108",
           "metadata": {},
-          "address": "1940"
+          "address": "788"
         }
       ],
       "metadata": {
