@@ -143,6 +143,12 @@ void EGSDisplayBuildTile1(uint8_t *packet, uint32_t color, uint32_t xy);
 uint8_t *EGSDisplayGetHA(const uint8_t *gobj, int32_t type);
 uint8_t *iGameCameraFindFirstFixedCamWithMatchingCameraMode(const uint8_t *camera,
                                                             uint32_t mode);
+uint8_t *iGameCameraFindFixedCamListEntry(const uint8_t *camera, uint32_t mode,
+                                          const uint8_t *frame, SfAddress wanted);
+uint32_t JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall(
+    const uint8_t *object);
+uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
+uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
 void EGSDisplayFlashlightInit(uint32_t *light);
 uint32_t GetTPage(uint32_t type, uint32_t abr, uint32_t x, uint32_t y);
 uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);

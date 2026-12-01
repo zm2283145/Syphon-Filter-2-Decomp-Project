@@ -109,6 +109,12 @@ adaptations change zoom-state and joystick-owner offsets where SF3 differs;
 they do not replace the independently exact SF2 layouts. SF2's two new
 collision sources are shared for independent peer confirmation.
 
+Round 33 checks the active SF3 tree at `99790fc`: 103 named intervals,
+83 unique SF2 hits, and no new unimported spans. Its independently confirmed
+timer query binds SF3's own actual counter address; that relocated body is
+not additional SF2 credit. The four new SF2 camera/input/matrix bodies are
+shared as independent source leads.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

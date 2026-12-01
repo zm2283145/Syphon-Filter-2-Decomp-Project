@@ -79,3 +79,7 @@ After round 32's two collision routines, SF1 main `d0c6638` still supplied
 178 verified functions and 20 unique SF2 hits, with no new unimported spans.
 The independently reconstructed SF2 collision sources are shared as leads,
 not evidence of an SF1 match.
+
+Round 33 again checks SF1 `d0c6638`: 178 functions, 20 unique SF2 hits,
+and no new unimported spans. The four new SF2 camera/input/matrix sources
+are supplied as leads for independent upstream-aware peer confirmation.

@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Sixty-four January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Sixty-three
+Sixty-eight January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Sixty-seven
 have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
 differs only by a relocated internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
@@ -32,6 +32,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
 | `iGameCameraFindFirstFixedCamWithMatchingCameraMode` | `0x80036C40` | 64 | Finds a fixed camera with the requested mode |
+| `iGameCameraFindFixedCamListEntry` | `0x80036C80` | 164 | Finds an entry by candidate address or matching mode and coordinates |
 | `iGameCameraScriptedCamGetMidPoint` | `0x80037F00` | 144 | Averages signed 16-bit coordinate triples with division toward zero |
 | `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | 76 | Copies the first path point into all later entries |
 | `BFSet` | `0x80041D04` | 60 | ORs bitfield words from source into destination |
@@ -46,6 +47,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `SniperModeHasZoomScope` | `0x8004AB70` | 28 | Tests nested mode value for 2 or 3 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
 | `JoystickDirInputDeactivate` | `0x80050180` | 28 | Writes the observed joystick input word and state byte |
+| `JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall` | `0x80050240` | 140 | Combines observed input, action-state, and movement-flag conditions |
 | `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` | `0x800502CC` | 56 | Checks strafe key state and one of two movement modes |
 | `iJoystickUpdateLookState` | `0x80051738` | 20 | Clears the observed joystick look-state word |
 | `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
@@ -71,12 +73,14 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `CollisionClearFakeFaces` | `0x800B8E8C` | 152 | Unlinks recorded fake faces from a face list, then clears their count |
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 | `GetTPage` | `0x800F4860` | 60 | Packs texture page mode and position bits; excludes trailing padding nop |
+| `TransposeMatrix` | `0x800F6364` | 64 | Transposes nine halfwords through the observed packed-word and halfword writes |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | 56 | Scales a signed pitch value through the observed integer ratio |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
+| `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **4,664 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **7,420 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **5,068 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **7,824 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -143,6 +147,22 @@ Fake-face removal uses the PSX compiler and a preincrement loop condition
 to retain the observed count reload and counter ordering. Its 48-byte
 record stride and next-link offset four are observed accesses, not a
 claim about complete face layouts.
+
+Round 33 adds the camera-list lookup, long strafe predicate, and two matrix
+helpers in `core_round33.c`. All four have unique aligned prototype/retail
+matches and in-scope direct callers; their C independently matches both
+discs. The camera and strafe routines use the PSX compiler; the matrix
+routines use CDK. The camera comparison retains the observed materialized
+equality and branch-delay copies with zero-instruction constraints.
+The strafe predicate observes input-owner offset `0xDC`, not SF3's `0xF4`.
+
+The matrix code preserves the original read/write ordering, including
+overlapping storage and the packed stores in `TransposeMatrix`. Its
+halfword/word views describe only observed memory, not complete SDK type
+declarations. `TransMatrix` ends at exclusive address `0x80100D94`, after
+its return delay slot; the following 12 zero alignment bytes before the next mapped
+entry are excluded from authored-C credit. Its complete 48-byte prototype
+interval still equals retail, but only the 36-byte function is counted.
 
 Rebuild against the local retail executable:
 

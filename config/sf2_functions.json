@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Sixty-four January 17 SF2 prototype names are attributed to reviewed retail intervals. Sixty-three intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Sixty-eight January 17 SF2 prototype names are attributed to reviewed retail intervals. Sixty-seven intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval; TransMatrix excludes three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -211,6 +211,16 @@
       "assembler_flags": []
     },
     {
+      "name": "iGameCameraFindFixedCamListEntry",
+      "address": "0x80036C80",
+      "size": 164,
+      "target_sha256": "cd3c98afce1472ccd69f3e81f0209b0bdbdaf81b04bad0655bd0ed08779588ab",
+      "source_path": "src/recovered/core_round33.c",
+      "sf2_prototype_address": "0x80036E1C",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
       "name": "iGameCameraScriptedCamGetMidPoint",
       "address": "0x80037F00",
       "size": 144,
@@ -335,6 +345,16 @@
       "target_sha256": "bcef590436e2bd7511a9fb0ef3aa8d1be9b597194f8db3a972874b98d2322197",
       "source_path": "src/recovered/core_round30.c",
       "sf2_prototype_address": "0x8004F9C8",
+      "assembler_flags": []
+    },
+    {
+      "name": "JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall",
+      "address": "0x80050240",
+      "size": 140,
+      "target_sha256": "9aa6f5e881adea8b9295703610629816144b7744b80361d8324e4852df6b7357",
+      "source_path": "src/recovered/core_round33.c",
+      "sf2_prototype_address": "0x8004FA88",
+      "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
     },
     {
@@ -573,6 +593,15 @@
       "assembler_flags": []
     },
     {
+      "name": "TransposeMatrix",
+      "address": "0x800F6364",
+      "size": 64,
+      "target_sha256": "9fc271c9be12d61166eb7b2f679904083cb1caa92cb3e64d437e44d2598bf93e",
+      "source_path": "src/recovered/core_round33.c",
+      "sf2_prototype_address": "0x800F42C4",
+      "assembler_flags": []
+    },
+    {
       "name": "snd_GetDopplerPitchMod",
       "address": "0x800F8744",
       "size": 56,
@@ -597,6 +626,15 @@
       "target_sha256": "8edc1354ae69dbdb276f8ce043f12bdef52cfffbac7fe60cc1a62c21d7fc66ef",
       "source_path": "src/recovered/core_round10.c",
       "sf2_prototype_address": "0x800FC418",
+      "assembler_flags": []
+    },
+    {
+      "name": "TransMatrix",
+      "address": "0x80100D70",
+      "size": 36,
+      "target_sha256": "e7c83d5bccd6bc52a2f15133283c464864c5087e31234fa07c436e2946e8eac4",
+      "source_path": "src/recovered/core_round33.c",
+      "sf2_prototype_address": "0x800FE970",
       "assembler_flags": []
     }
   ]
