@@ -670,10 +670,47 @@
           "prototype_data_relocation_offsets": ["0x2C", "0x3C"],
           "prototype_internal_jump_offsets": ["0x24"],
           "prototype_call_relocation_offsets": ["0x4C"],
-          "c_credit": false
+          "c_credit": true,
+          "notes": "Independently promoted in Round 46; this binding record receives no additional bytes."
         }
       },
       "behavior_notes": "The two mapped globals are separate guest-address words, not one invented object. When the header is nonzero, closes through the address of the file-pointer word and clears the header regardless of the callee's return status. Callee bytes are binding evidence only.",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
+      "name": "FindFreeFile",
+      "address": "0x80026114",
+      "size": 136,
+      "target_sha256": "8fa38222d3ac5fb6af30368c7747a762734286a958b9fe9a2a312fd22dfcc293",
+      "source_path": "src/recovered/core_round46.c",
+      "sf2_prototype_address": "0x800260E4",
+      "sf2_prototype_size": 136,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gFileArray": "0x801239E4",
+        "sf2_files_initialized": "0x8011CD0C"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gFileArray": "0x80125FF4",
+        "sf2_files_initialized": "0x8011EE6C"
+      },
+      "bounded_slot_evidence": {
+        "count": 5,
+        "stride": 20,
+        "observed_size": 100,
+        "free_word_offset": 4,
+        "free_word_value": "0xCACACACA",
+        "notes": "Observed bounded word view, not an original structure declaration. The one-time byte has an analysis alias, not a recovered global name."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0", "0x14", "0x2C", "0x48"],
+        "prototype_internal_jump_offsets": ["0x60"],
+        "retail_direct_callers": ["0x80026284"]
+      },
+      "behavior_notes": "If the one-time byte is zero, sets it and writes only the five marker words in descending byte-offset order. Scans ascending for the first marker, clears just that word, and returns its slot address; returns zero when none is free. One empty tied-marker constraint retains constant-load order without emitting instructions.",
+      "compiler": "gcc-2.7.2-psx",
       "assembler_flags": ["--dont-force-G0"]
     },
     {
@@ -693,6 +730,51 @@
       },
       "behavior_notes": "Returns one without writing for a null input or output pointer. Negative signed field+8 copies raw size word+4; otherwise rounds the unsigned word with wrapping +2047 then logical right/left shifts by11. Returns zero after writing; no original object type is inferred.",
       "assembler_flags": []
+    },
+    {
+      "name": "EGSFileClose",
+      "address": "0x8002662C",
+      "size": 128,
+      "target_sha256": "805bc7e011133a14b895a429bcee254ba1832c59d5044866314b50249a85d854",
+      "source_path": "src/recovered/core_round46.c",
+      "sf2_prototype_address": "0x800265FC",
+      "sf2_prototype_size": 128,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gIsStreamingFlag": "0x8011CCF0",
+        "gStreamFilePointer": "0x8011CCEC",
+        "EGSFileStreamPause": "0x80026924"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gIsStreamingFlag": "0x8011EE50",
+        "gStreamFilePointer": "0x8011EE4C",
+        "EGSFileStreamPause": "0x80026910"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x2C", "0x3C"],
+        "prototype_internal_jump_offsets": ["0x24"],
+        "prototype_call_relocation_offsets": ["0x4C"],
+        "retail_direct_callers": [
+          "0x80026070", "0x80026A94", "0x80026AE8", "0x80026AF8",
+          "0x80026C4C", "0x80026C60", "0x8002A6AC", "0x8002B23C",
+          "0x8002B260", "0x8002B5CC", "0x8002B668", "0x8002C3DC"
+        ]
+      },
+      "callee_bindings": {
+        "EGSFileStreamPause": {
+          "address": "0x80026910",
+          "sf2_prototype_address": "0x80026924",
+          "validated_entry_prefix_size": 96,
+          "entry_prefix_sha256": "32f2568e216e1456d63a6d78414b0ab64b866ea8b4157e3f08e5eff45175a71e",
+          "prototype_prefix_relocation_offsets": ["0x14", "0x30", "0x40", "0x48", "0x4C", "0x58"],
+          "c_credit": false,
+          "notes": "Named call relocation and actual entry prefix agree; no complete-function equality or C credit is claimed for the pause helper."
+        }
+      },
+      "behavior_notes": "Null root or handle returns one. Pauses with argument1 only for byte flag exactly1 and the matching stream handle. Reloads the handle after the call, marks only slot+4 with 0xCACACACA, clears the caller's handle word, and returns zero.",
+      "assembler_flags": ["--dont-force-G0"]
     },
     {
       "name": "EGSGeometry_GetDistancePoint2Plane",

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.2650567,
+    "fuzzy_match_percent": 1.2909945,
     "total_code": "1017820",
-    "matched_code": "12876",
-    "matched_code_percent": 1.2650567,
+    "matched_code": "13140",
+    "matched_code_percent": 1.2909945,
     "matched_data_percent": 100.0,
     "total_functions": 1919,
-    "matched_functions": 152,
-    "matched_functions_percent": 7.920792,
+    "matched_functions": 154,
+    "matched_functions_percent": 8.025013,
     "complete_data_percent": 100.0,
-    "total_units": 246
+    "total_units": 250
   },
   "units": [
     {
@@ -3486,18 +3486,18 @@
       }
     },
     {
-      "name": "Unrecovered_8002608C_800263C4",
+      "name": "Unrecovered_8002608C_80026114",
       "measures": {
-        "total_code": "824",
+        "total_code": "136",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "824",
+          "size": "136",
           "metadata": {}
         }
       ],
@@ -3507,24 +3507,75 @@
           "size": "136",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "FindFreeFile",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80026114",
+          "name": ".text",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "FindFreeFile",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "136"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round46.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8002619C_800263C4",
+      "measures": {
+        "total_code": "552",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "552",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8002619C",
           "size": "152",
           "metadata": {},
-          "address": "272"
+          "address": "0"
         },
         {
           "name": "Unknown_80026234",
           "size": "400",
           "metadata": {},
-          "address": "424"
+          "address": "152"
         }
       ],
       "metadata": {
@@ -3567,18 +3618,18 @@
       }
     },
     {
-      "name": "Unrecovered_80026414_80026D04",
+      "name": "Unrecovered_80026414_8002662C",
       "measures": {
-        "total_code": "2288",
+        "total_code": "536",
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2288",
+          "size": "536",
           "metadata": {}
         }
       ],
@@ -3594,30 +3645,81 @@
           "size": "132",
           "metadata": {},
           "address": "404"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSFileClose",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "128",
+        "matched_code": "128",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8002662C",
+          "name": ".text",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSFileClose",
+          "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "536"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round46.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800266AC_80026D04",
+      "measures": {
+        "total_code": "1624",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1624",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800266AC",
           "size": "612",
           "metadata": {},
-          "address": "664"
+          "address": "0"
         },
         {
           "name": "Unknown_80026910",
           "size": "336",
           "metadata": {},
-          "address": "1276"
+          "address": "612"
         },
         {
           "name": "Unknown_80026A60",
           "size": "676",
           "metadata": {},
-          "address": "1612"
+          "address": "948"
         }
       ],
       "metadata": {

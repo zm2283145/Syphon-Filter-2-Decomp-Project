@@ -6,6 +6,7 @@
 /* Bounded views of observed PS1 memory. Original type names are unknown. */
 typedef uint32_t SfAddress;
 typedef struct SfOffset4 { uint32_t word[4]; } SfOffset4;
+typedef struct SfFileSlot { uint32_t word[5]; } SfFileSlot;
 typedef struct SfListNode {
     uint32_t value;
     SfAddress previous, next;
@@ -165,6 +166,8 @@ void EGSMiscBitCopy(uint8_t *destination, const uint8_t *source, int32_t bits);
 void FileCloseFog(void);
 uint32_t EGSFileGetBufferSize(const uint8_t *file, uint32_t *size);
 int32_t EGSFileClose(SfAddress *file);
+SfAddress FindFreeFile(void);
+void EGSFileStreamPause(int32_t mode);
 void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
 uint8_t BFCompNZ(const uint32_t *data, const uint32_t *mask, int32_t bits);
@@ -308,6 +311,10 @@ extern uint16_t listCount;
 extern int32_t sf2_global_excite;
 extern SfAddress gFogFilePtr;
 extern SfAddress gFogHeader;
+extern SfAddress gStreamFilePointer;
+extern uint8_t gIsStreamingFlag;
+extern SfFileSlot gFileArray[5];
+extern uint8_t sf2_files_initialized;
 extern uint8_t gTerrainStreamPause;
 extern uint8_t cdError[];
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);

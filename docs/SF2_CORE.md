@@ -42,7 +42,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSMiscBitCopy` | `0x80025E84` | 212 | Copies forward in alignment-selected 1/2/4-byte units, rounding a positive bit remainder up to a whole unit |
 | `FileCloseFog` | `0x8002605C` | 48 | Closes through the mapped fog file-pointer word when its separate header word is nonzero, then clears the header |
+| `FindFreeFile` | `0x80026114` | 136 | Initializes five free markers once, claims the first free slot, or returns zero |
 | `EGSFileGetBufferSize` | `0x800263C4` | 80 | Copies the raw size for a negative kind word, otherwise rounds the unsigned size to 2 KiB with wrapping arithmetic |
+| `EGSFileClose` | `0x8002662C` | 128 | Conditionally pauses the matching stream, reloads and marks the slot free, then clears the caller's handle |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
@@ -116,8 +118,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **9,612 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **12,876 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **9,876 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **13,140 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -484,7 +486,7 @@ invented. A nonzero header triggers `EGSFileClose(&gFogFilePtr)`;
 the header is then cleared even if that call returns an error.
 The complete 128-byte mapped callee at retail `0x8002662C` is independently
 grounded against January `0x800265FC` with its actual GP/J26 changes,
-but receives no C credit in this round.
+but receives no C credit in that round; Round 46 independently promotes it.
 
 The size helper returns one without writing for a null input or output.
 It reads the signed kind word at offset 8 and the unsigned size at
@@ -496,6 +498,42 @@ The file views are observed offsets, not original type declarations.
 
 The accompanying 64-byte sniper helper is an unchanged SF3 source
 transfer, not part of this core subtotal; see the shared-code batch.
+
+Round 46 adds two complete file-state bodies from `core_round46.c`,
+totaling 264 bytes and independently exact on both actual discs.
+`EGSFileClose` promotes Round 45's separately grounded 128-byte callee;
+its descriptive binding record receives no extra matching bytes.
+Actual GP loads establish `gIsStreamingFlag` at `0x8011EE50` and
+`gStreamFilePointer` at `0x8011EE4C`, versus January `0x8011CCF0`
+and `0x8011CCEC`. The natural CDK C returns one for a null root
+or handle. It calls the actual pause entry with argument one only
+when the byte flag equals one and the handle matches the stream.
+The subsequent handle reload is preserved: a callback may change
+it. Only slot offset 4 receives `0xCACACACA`, then the caller's
+handle is cleared and success zero is returned.
+
+The pause entry at `0x80026910` is bound against named January
+`0x80026924` and the actual 96-byte entry prefix with only decoded
+GP/call relocations. That is not a complete-function equality claim
+and grants no pause-helper C credit.
+
+`FindFreeFile` has a unique complete 136-byte retail interval at
+`0x80026114`, named January `0x800260E4`, and actual caller
+`0x80026284`. The observed `gFileArray` view is five 20-byte slots
+at `0x80125FF4`, versus January `0x801239E4`. Its anonymous
+one-time byte is independently decoded at `0x8011EE6C`, versus
+January `0x8011CD0C`; the C name is an analysis alias. A zero flag
+sets it and initializes only the five offset-4 markers in descending
+byte-offset order. The subsequent ascending scan claims the first
+`0xCACACACA` marker by clearing just that word, or returns zero.
+Other slot words are not initialized or cleared speculatively.
+
+The existing PSX compiler profile retains this byte-offset induction.
+A single empty tied-marker constraint preserves the constant-load
+order before the loop counter initialization. It emits no instructions,
+uses no fixed registers, and does not change any tool. The bounded
+five-word slot view describes the measured stride, not an original
+structure declaration.
 
 Rebuild against the local retail executable:
 

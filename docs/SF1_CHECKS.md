@@ -175,3 +175,10 @@ Round 45 checks SF1 `c62bcad`: 189 current-source ledger entries,
 round. Two independently reconstructed SF2 file helpers and SF3's
 independently confirmed 64-byte sniper source transfer are shared
 with complete intervals, source attribution, and actual SF2 bindings.
+
+Round 46 checks SF1 `c62bcad`: 189 current-source ledger entries,
+20 unique SF2 raw hits, and no new spans. Its ledger/source drift
+warning is not treated as fresh C-match evidence. No SF1 C import is credited.
+The independently reconstructed file-close and five-slot allocator
+are shared with complete source, actual stream/global bindings,
+marker semantics, and both-disc exact comparisons.

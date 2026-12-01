@@ -234,6 +234,14 @@ independently promoted three of SF2's list bodies and a distinct
 240-byte remover with an added membership-finder call. SF2's verified
 172-byte remover has no such call; that SF3 behavior is not imported.
 
+Round 46 checks the active SF3 tree at `7950957`: 152 candidate
+intervals, 101 unique SF2 raw hits, and only the previously rejected
+different-global getter left new. This is the active manifest, not
+a claim that pending entries were already in that published commit.
+The independent SF2 close and five-slot allocation source is shared
+with complete intervals and per-global bindings; the pause helper
+is external binding evidence only, not a C promotion or SF3 import.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
