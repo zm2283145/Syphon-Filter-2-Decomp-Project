@@ -189,3 +189,8 @@ new spans. Pending ledger entries are not attributed to the old
 published commit, and this scan grants no new SF2 C credit.
 The independently reconstructed location-retry, rewind, and error
 dispatcher are shared as new source leads with their actual bindings.
+
+Round 48 again checks the source-current active 191-entry SF1 ledger
+at HEAD `c62bcad`: 20 unique SF2 raw hits, none new. The complete
+404-byte own SF2 read reconstruction is shared for independent checking,
+including its original invalid-output write and full pause-status use.

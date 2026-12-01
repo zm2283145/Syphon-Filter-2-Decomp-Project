@@ -769,6 +769,95 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSFileRead",
+      "address": "0x80026414",
+      "size": 404,
+      "target_sha256": "9cc8f79008d23801b97a8fb0399e0d561fae7ac366d72fb7175926bf9cb832b6",
+      "source_path": "src/recovered/core_round48.c",
+      "sf2_prototype_address": "0x800263E4",
+      "sf2_prototype_size": 404,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gIsStreamingFlag": "0x8011CCF0",
+        "EGSFileStreamPause": "0x80026924",
+        "CdControl": "0x800F3CD0",
+        "CdRead": "0x800F54C8",
+        "CdReadSync": "0x800F5664",
+        "CdPosToInt": "0x800F62CC",
+        "CdIntToPos": "0x800F61C8",
+        "fileCallErrorCallback": "0x8002667C"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gIsStreamingFlag": "0x8011EE50",
+        "EGSFileStreamPause": "0x80026910",
+        "CdControl": "0x800F5DB0",
+        "CdRead": "0x800F7568",
+        "CdReadSync": "0x800F7704",
+        "CdPosToInt": "0x800F836C",
+        "CdIntToPos": "0x800F8268",
+        "fileCallErrorCallback": "0x800266AC"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x80"],
+        "prototype_internal_jump_offsets": ["0x5C", "0x78", "0xA0", "0xC0", "0x158"],
+        "prototype_call_relocation_offsets": ["0x90", "0xF0", "0x108", "0x114", "0x134", "0x140", "0x164"],
+        "retail_direct_callers": [
+          "0x800260C0", "0x80026AD4", "0x80026BDC", "0x80026C3C",
+          "0x80027258", "0x8002B254", "0x8002B5BC"
+        ]
+      },
+      "callee_bindings": {
+        "EGSFileStreamPause": {
+          "address": "0x80026910",
+          "validated_entry_prefix_size": 96,
+          "c_credit": false,
+          "notes": "Round 46 entry binding only, still no complete-body equality or C credit. Actual Read tests the full returned v0 and propagates nonzero status, grounding the minimum word-status declaration."
+        },
+        "CdRead": {
+          "address": "0x800F7568",
+          "sf2_prototype_address": "0x800F54C8",
+          "validated_size": 412,
+          "target_sha256": "0b12228d18d1251a711eec279d4109656b29394706d3e3e381653df677401c75",
+          "prototype_data_relocation_offsets": ["0x1C", "0x80", "0xB0", "0xE8", "0xF4", "0x124"],
+          "prototype_call_relocation_offsets": ["0x3C", "0x54", "0xB8", "0x10C", "0x118", "0x138", "0x144", "0x150", "0x168", "0x170"],
+          "prototype_internal_jump_offsets": ["0xA4", "0xC4", "0xD0", "0xDC"],
+          "c_credit": false
+        },
+        "CdReadSync": {
+          "address": "0x800F7704",
+          "sf2_prototype_address": "0x800F5664",
+          "validated_size": 260,
+          "target_sha256": "0298e40e1272ed52767ca0f80609d079ca8607030c43b4e13b036b6f62412c6c",
+          "prototype_data_relocation_offsets": ["0x1C"],
+          "prototype_call_relocation_offsets": ["0x30", "0x60", "0x80", "0xC0"],
+          "prototype_internal_jump_offsets": ["0x8C"],
+          "c_credit": false
+        },
+        "CdPosToInt": {
+          "address": "0x800F836C",
+          "c_credit": true,
+          "notes": "Existing Round 34 C entry is 128 bytes, excluding three padding nops; reused unchanged with no extra credit."
+        },
+        "CdIntToPos": {
+          "address": "0x800F8268",
+          "c_credit": true,
+          "notes": "Existing Round 34 260-byte C entry reused unchanged; no additional credit."
+        },
+        "fileCallErrorCallback": {
+          "address": "0x800266AC",
+          "c_credit": true,
+          "notes": "Existing Round 47 40-byte dispatcher reused unchanged; no additional credit."
+        }
+      },
+      "behavior_notes": "Preserves unsigned sector flooring/capped byte reporting, exact1 pause test and full pause-status propagation, status-first ten-attempt loop, command2, ignored CdRead result with mode128, and CdReadSync != -1 as the success predicate. Success advances the location by sectors and subtracts reported bytes; failure zeroes reported bytes, dispatches36, and returns36.",
+      "guest_null_output_note": "The original invalid-input path writes zero through the output pointer even when it is null. This unchecked guest-memory behavior is intentionally retained, not repaired or presented as a safe host API.",
+      "matching_notes": "Existing PSX profile; one v0-bound final result with an empty tied-result constraint preserves the common-return block. No instructions are emitted by the constraint.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "EGSFileRewind",
       "address": "0x800265A8",
       "size": 132,

@@ -250,6 +250,14 @@ C is shared next; exact stream-byte tests, four-byte location copying,
 ten-attempt failure behavior, and original per-global identities
 must be checked independently rather than inferred from the module order.
 
+Round 48 checks the active 157-entry SF3 manifest at HEAD `d540581`,
+not attributing its pending entries to that published commit. The
+published allocator/close confirmation follows our Round 46 source;
+the only new raw scanner hit is still the known different-global
+getter. No new SF3 C import is credited. The own 404-byte SF2 read
+body is shared with its actual calls, original error handling,
+unsigned counts, and single zero-instruction common-result constraint.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

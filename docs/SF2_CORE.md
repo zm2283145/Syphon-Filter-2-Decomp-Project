@@ -45,6 +45,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `FindFreeFile` | `0x80026114` | 136 | Initializes five free markers once, claims the first free slot, or returns zero |
 | `fileSetCdLocation` | `0x8002619C` | 152 | Retries the original CD-location/seek sequence up to ten times and surfaces failure through the error callback |
 | `EGSFileGetBufferSize` | `0x800263C4` | 80 | Copies the raw size for a negative kind word, otherwise rounds the unsigned size to 2 KiB with wrapping arithmetic |
+| `EGSFileRead` | `0x80026414` | 404 | Preserves sector counts, pause status, ten read attempts, position updates, and original error handling |
 | `EGSFileRewind` | `0x800265A8` | 132 | Checks kind, conditionally pauses, copies the four-byte location, resets remaining size, and returns the seek status |
 | `EGSFileClose` | `0x8002662C` | 128 | Conditionally pauses the matching stream, reloads and marks the slot free, then clears the caller's handle |
 | `fileCallErrorCallback` | `0x800266AC` | 40 | Forwards the unchanged error word through a non-null mapped callback |
@@ -121,8 +122,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **10,200 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **13,464 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **10,604 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **13,868 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -574,6 +575,36 @@ the full error argument is forwarded without byte narrowing.
 Its six actual direct callers and both other complete entry/caller
 proofs are recorded in the manifest. The bounded location byte-view
 and callback call-view do not claim original structure or return types.
+
+Round 48 reconstructs the complete 404-byte `EGSFileRead` at
+`0x80026414`, named January `0x800263E4`, independently exact on both
+actual discs. Seven direct callers and all thirteen prototype
+relocations are recorded, including five own-function jumps whose
+relative destinations are preserved rather than blindly masked.
+
+The original invalid-input path stores zero through the output pointer
+even when that pointer is null. This deliberate preservation of observed
+guest-memory behavior is not a repaired or host-safe API. A nonnegative
+kind also requires at least 2048 requested bytes. End of file returns
+success with zero bytes. A streaming byte exactly one invokes pause zero;
+the actual full-word return test and error propagation establish the
+minimum word-status call-view, replacing the earlier unused-return view.
+
+The request is floored to whole sectors. Remaining bytes cap the reported
+count and determine a rounded-up sector count when smaller. The original
+status-first loop attempts at most ten command-2 operations. It ignores
+the immediate `CdRead` result, passes mode 128, and treats
+`CdReadSync(0, 0) != -1` as success, not an invented zero-only predicate.
+Success advances the location and subtracts reported bytes; failure
+zeroes the count, calls the existing dispatcher with 36, and returns 36.
+
+Complete named SDK `CdRead` and `CdReadSync` binding intervals are
+independently checked with only decoded data/call/own-jump relocations,
+but receive no C-match bytes. Round 34's already confirmed CD-position
+helpers and Round 47's dispatcher are reused without new credit.
+The existing PSX compiler reproduces the C with one v0-bound final
+result and empty tied-result constraint retaining the common-return
+block. That constraint emits no instructions.
 
 Rebuild against the local retail executable:
 
