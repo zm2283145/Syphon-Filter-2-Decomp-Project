@@ -286,6 +286,9 @@ extern SfAddress sf2_joystick_actor_0;
 extern SfAddress sf2_joystick_actor_1;
 extern uint32_t gStaticChunkCurrent;
 extern uint32_t gStaticChunk;
+extern uint32_t gStaticChunkEnd;
+extern uint32_t gEndOfMemory;
+extern uint8_t sf2_static_chunk_start[];
 extern uint8_t gTerrainStreamPause;
 extern uint8_t cdError[];
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
@@ -307,6 +310,13 @@ int32_t JoystickGobjIsInFullRetreat(const uint8_t *object);
 int32_t iJoystickGobjShouldAllowTurning(const uint8_t *object);
 int32_t JoystickGobjIsInFastWalkBack(const uint8_t *object);
 uint32_t EGSMemAvail(void);
+void EGSMemInit(SfAddress end);
+void EGSMemRegisterVariableOverlayEnd(SfAddress end);
+SfAddress EGSMemMalloc(int32_t size);
+void EGSMemFree(SfAddress address);
+void EGSMemSetHeap(SfAddress address);
+SfAddress EGSMemGetHeap(void);
+void *memset(void *destination, int32_t value, uint32_t count);
 void UnpauseTerrainStream(void);
 
 #endif

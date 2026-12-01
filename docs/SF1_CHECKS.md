@@ -128,3 +128,12 @@ The terrain scheduling adaptation is separately credited to SF3
 `b3e404a`. The MIDI-clear lead remains unpromoted without an independently
 established SF2 interval. The new exact SF2 148-byte fast-walk-back
 source is shared for independent peer checking.
+
+Round 41 checks SF1 `cf2d4cd`: its current-source ledger has 187 exact
+functions, 20 unique SF2 raw hits, and no new unimported spans.
+Its new 36-byte excitation setter and 12-byte getter remain source
+leads pending independent SF2 location and binding; the raw scan is
+not proof that relocated variants are absent. Six independently
+reconstructed SF2 memory routines are shared with their own retail
+GP/boundary/BIOS bindings and explicit January assertion/allocator
+differences. Identical Free/SetHeap bodies retain separate entry proof.

@@ -27,6 +27,12 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSDisplayRegisterInfraredModel` | `0x80019840` | 12 | Registers the observed infrared-model address |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
+| `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
+| `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
+| `EGSMemMalloc` | `0x80025AD0` | 108 | Allocates downward on four-byte alignment; negative sizes skip clearing, positive sizes call BIOS `memset` |
+| `EGSMemFree` | `0x80025B3C` | 12 | Restores the heap cursor to the supplied guest address |
+| `EGSMemSetHeap` | `0x80025B48` | 12 | Independently called cursor setter, genuinely byte-identical to `EGSMemFree` |
+| `EGSMemGetHeap` | `0x80025B54` | 12 | Returns the current heap guest address |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
@@ -98,8 +104,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **8,232 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **11,432 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **8,432 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **11,632 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -302,6 +308,48 @@ and return constraints preserve the original lifetimes and delay slots;
 they emit no instructions. CDK independently matches both actual discs.
 Two small SF1-derived memory/terrain helpers and the credited SF3
 scheduling adaptation are documented in [shared code](SHARED_CODE.md).
+
+Round 41 adds six independently authored memory routines from
+`core_round41.c`, totaling 200 bytes. SF3's inspection-only module landmarks
+prompted the comparison; no SF3 C or data bindings were imported.
+SF3 concurrently published four corresponding routines in `5a205c5`;
+that separate proof is not an SF2 match claim. Every complete body here
+was reconstructed from actual SF2 retail and independently matched both
+discs with CDK and real `-G8` assembly.
+
+The January map names `gStaticChunk`, `gStaticChunkCurrent`,
+`gStaticChunkEnd`, and `gEndOfMemory` at `0x8011CCC8` through `0x8011CCD4`.
+Actual retail GP accesses independently bind them at `0x8011EE28`
+through `0x8011EE34`, with their own GP offsets `0x1C4` through `0x1D0`.
+Initialization's observed boundary is `0x80158878`; its January role is
+shared by `_SN_OVL_title_orgend` and `_title_orgend` at `0x801599A0`.
+The incomplete external byte-array alias is address-only and does not
+infer a retail symbol name or array allocation. Narrow empty constraints
+retain the original wrapped span subtraction/addition and ordered four
+word stores without emitting instructions.
+
+January's register-overlay and free routines each span 72 bytes with
+assertions; their retail bodies are distinct 12-byte store-only variants.
+Its 144-byte allocator also differs semantically from retail, not merely
+by assertion removal. The 108-byte retail C preserves zero-size failure
+without changing the cursor, unsigned magnitude calculation for negative
+inputs including `INT32_MIN`, downward four-byte alignment, and clearing
+only the requested byte count for positive sizes. Negative sizes skip
+that clear. Separate preallocation/returned-address lifetimes reproduce
+the original register allocation without an extra constraint.
+The actual call at `0x80025B1C` binds `memset` at `0x800F4190`: January's
+named `0x800F20B0` entry has the same 12-byte BIOS `0xA0`/`0x2B` thunk and
+four padding bytes. Neither that thunk nor the BIOS implementation gains
+recovered-C credit.
+
+`EGSMemFree` and `EGSMemSetHeap` genuinely share the same 12 bytes at two
+distinct direct-call entries; neither receives a false uniqueness claim.
+A unique 48-byte relocation-normalized `EGSHogOpen_Common` call context
+pairs January `0x80026B8C` with retail `0x80026B44`, distinguishing Free.
+SetHeap is corroborated by the separate `SysChangeLevel` and
+`iSysStartState` call pairs and the unique 180-byte relocated
+SetHeap/GetHeap/list-init neighborhood. Its following 156-byte
+`EGSListInit` remains uncredited comparison evidence.
 
 Rebuild against the local retail executable:
 

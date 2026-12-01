@@ -174,6 +174,16 @@ matching adaptation is credited separately, without double-counting
 the SF1-derived function. The new exact SF2 148-byte fast-walk-back
 source is shared for independent checking.
 
+Round 41 checks SF3 `5a205c5`: 136 named intervals, 99 unique SF2 main-code
+hits, and no new unimported raw spans. Its independently published four
+memory bodies agree with the previously shared inspection landmarks.
+This round's six SF2 memory bodies were independently authored from
+actual SF2 instructions, including its own data/boundary/BIOS bindings;
+no SF3 C was imported and no peer build substitutes for the two-disc
+SF2 comparisons. Both heap-reset entries are proved despite identical
+bytes. The independently recovered SetHeap/GetHeap pair and the complete
+memory-module source are shared for SF3's own validation.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

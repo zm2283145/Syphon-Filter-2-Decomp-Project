@@ -152,6 +152,277 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSMemInit",
+      "address": "0x80025A88",
+      "size": 44,
+      "target_sha256": "8f361f826ec1a1b17281417607d61fba78bf91df4808fb4c55794a0370c48a06",
+      "source_path": "src/recovered/core_round41.c",
+      "sf2_prototype_address": "0x800257D0",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gEndOfMemory": "0x8011CCD4",
+        "gStaticChunk": "0x8011CCC8",
+        "gStaticChunkCurrent": "0x8011CCCC",
+        "gStaticChunkEnd": "0x8011CCD0",
+        "sf2_static_chunk_start": "0x801599A0"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gEndOfMemory": "0x8011EE34",
+        "gStaticChunk": "0x8011EE28",
+        "gStaticChunkCurrent": "0x8011EE2C",
+        "gStaticChunkEnd": "0x8011EE30",
+        "sf2_static_chunk_start": "0x80158878"
+      },
+      "boundary_alias_evidence": {
+        "prototype_map_labels": [
+          "_SN_OVL_title_orgend",
+          "_title_orgend"
+        ],
+        "notes": "sf2_static_chunk_start is an address-only analysis alias, not an allocated array or an inferred retail symbol name."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x8",
+          "0xC",
+          "0x14",
+          "0x1C",
+          "0x20"
+        ],
+        "retail_direct_callers": [
+          "0x8002A548"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemRegisterVariableOverlayEnd",
+      "address": "0x80025AB4",
+      "size": 12,
+      "target_sha256": "20ba5c1e0c790b75dd4c28b952b0648add29921cb589408536eec33579b51b16",
+      "source_path": "src/recovered/core_round41.c",
+      "sf2_prototype_address": "0x800257FC",
+      "sf2_prototype_size": 72,
+      "prototype_variant_notes": "January has an alignment assertion; retail has a distinct 12-byte store-only body. No complete January byte-identity claim.",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gStaticChunk": "0x8011CCC8"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStaticChunk": "0x8011EE28"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "retail_direct_callers": [
+          "0x8002B534",
+          "0x8002B5F0",
+          "0x8002B658"
+        ],
+        "prototype_SysLoadOverlay_calls": [
+          "0x8002B71C",
+          "0x8002B7D8",
+          "0x8002B840"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemMalloc",
+      "address": "0x80025AD0",
+      "size": 108,
+      "target_sha256": "9a0f6d1356a45f410f5152c3aa178822f24c2858827d57847da3fb9fe48c8126",
+      "source_path": "src/recovered/core_round41.c",
+      "sf2_prototype_address": "0x80025854",
+      "sf2_prototype_size": 144,
+      "prototype_variant_notes": "January has debug assertions and no negative-size or clear branch. Retail's independently reconstructed 108-byte body supports negative/no-clear and positive/memset paths; it is not merely the prototype with assertions removed.",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gStaticChunkCurrent": "0x8011CCCC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStaticChunkCurrent": "0x8011EE2C",
+        "memset": "0x800F4190"
+      },
+      "external_callee_evidence": {
+        "name": "memset",
+        "address": "0x800F4190",
+        "prototype_address": "0x800F20B0",
+        "body_size": 12,
+        "mapped_span": 16,
+        "body_sha256": "f04ff290d8053868357d3a75a3a8b859334ae5afe7b4d68d46515a313cd462da",
+        "bios_jump_address": "0x000000A0",
+        "bios_function": "0x2B",
+        "retail_callsite": "0x80025B1C",
+        "notes": "The named 12-byte BIOS thunk and trailing 4-byte padding equal January. External attribution only; neither thunk nor BIOS code gains recovered-C credit."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "retail_direct_callers": [
+          "0x800156B4",
+          "0x80015788",
+          "0x80015834",
+          "0x80015844",
+          "0x80015B04",
+          "0x80016A40",
+          "0x80017B48",
+          "0x800193A4",
+          "0x80024010",
+          "0x80024124",
+          "0x80026AB0",
+          "0x80026B34",
+          "0x80026BA0",
+          "0x80026C18",
+          "0x8002B220",
+          "0x8002B46C",
+          "0x80039694",
+          "0x80042938",
+          "0x80042944",
+          "0x80042950",
+          "0x800429E8",
+          "0x8004CD58",
+          "0x8004F6D8",
+          "0x8006696C",
+          "0x80069B2C"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemFree",
+      "address": "0x80025B3C",
+      "size": 12,
+      "target_sha256": "56d17bf0ce8424305baea38a83e9812d693ad0a17eae86940eeb655130795473",
+      "source_path": "src/recovered/core_round41.c",
+      "sf2_prototype_address": "0x800258E4",
+      "sf2_prototype_size": 72,
+      "prototype_variant_notes": "January includes a nonzero-current assertion; retail is a distinct 12-byte cursor setter.",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gStaticChunkCurrent": "0x8011CCCC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStaticChunkCurrent": "0x8011EE2C"
+      },
+      "entry_evidence": {
+        "complete_retail_interval_hits": [
+          "0x80025B3C",
+          "0x80025B48"
+        ],
+        "paired_callsite": {
+          "prototype_address": "0x80026B8C",
+          "retail_address": "0x80026B44",
+          "prototype_function": "EGSHogOpen_Common",
+          "context_bytes_before_call": 24,
+          "context_size": 48,
+          "unique_retail_context_start": "0x80026B2C",
+          "notes": "All context words match after masking only J26 targets and GP-relative load/store immediates."
+        },
+        "retail_direct_callers": [
+          "0x80026B0C",
+          "0x80026B44",
+          "0x80026C10",
+          "0x8002C3E4"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemSetHeap",
+      "address": "0x80025B48",
+      "size": 12,
+      "target_sha256": "56d17bf0ce8424305baea38a83e9812d693ad0a17eae86940eeb655130795473",
+      "source_path": "src/recovered/core_round41.c",
+      "sf2_prototype_address": "0x8002592C",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gStaticChunkCurrent": "0x8011CCCC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStaticChunkCurrent": "0x8011EE2C"
+      },
+      "entry_evidence": {
+        "complete_retail_interval_hits": [
+          "0x80025B3C",
+          "0x80025B48"
+        ],
+        "prototype_data_relocation_offsets": [
+          "0x0"
+        ],
+        "corroborating_named_neighborhood": {
+          "prototype_address": "0x8002592C",
+          "retail_address": "0x80025B48",
+          "size": 180,
+          "unique_relocation_normalized_retail_context": true,
+          "notes": "SetHeap/GetHeap followed by the uncredited 156-byte EGSListInit; exact opcode/register/control-flow shape with only data/GP/J26 relocations."
+        },
+        "paired_calls": [
+          {
+            "prototype": "0x8002A650",
+            "retail": "0x8002A43C",
+            "prototype_function": "SysChangeLevel",
+            "relocation_normalized_context_size": 20
+          },
+          {
+            "prototype": "0x8002BD28",
+            "retail": "0x8002BBE0",
+            "prototype_function": "iSysStartState",
+            "relocation_normalized_context_size": 28
+          }
+        ],
+        "retail_direct_callers": [
+          "0x8002A43C",
+          "0x8002BBE0"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemGetHeap",
+      "address": "0x80025B54",
+      "size": 12,
+      "target_sha256": "9f69cc709d4c5d8bf9dbbfd97532711e187b5ab8199865340e478403feb47725",
+      "source_path": "src/recovered/core_round41.c",
+      "sf2_prototype_address": "0x80025938",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gStaticChunkCurrent": "0x8011CCCC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStaticChunkCurrent": "0x8011EE2C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x0"
+        ],
+        "retail_direct_callers": [
+          "0x8002A484"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSListFind",
       "address": "0x80025BFC",
       "size": 64,
