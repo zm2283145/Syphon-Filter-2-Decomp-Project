@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and nine SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and ten SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplaySetFogColor",
@@ -103,6 +103,16 @@
       "assembler_flags": [
         "--expand-div"
       ]
+    },
+    {
+      "name": "movementGobjIsStopMoving",
+      "address": "0x80066270",
+      "size": 144,
+      "target_sha256": "4a82e0cf80c05c4f5da8acfcd8fe502801ba152e60853dd98454ad7e8258f520",
+      "source_path": "src/recovered/movement_stop.c",
+      "sf2_prototype_address": "0x80065964",
+      "sf3_retail_address": "0x800686C4",
+      "assembler_flags": []
     },
     {
       "name": "MovementBasicInfoReset",
@@ -243,10 +253,5 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "e87ffc746a7c2992562b5593786722ca3d2dac26",
-  "sf3_worktree_source_names": [
-    "MovementBasicInfoReset",
-    "MovementBasicInfoUpdate",
-    "MovementBasicInfoUpdateCurrent"
-  ]
+  "sf3_source_commit": "e44a94cd269fdc49bcf8fc37d8d45a74cbb3eddc"
 }

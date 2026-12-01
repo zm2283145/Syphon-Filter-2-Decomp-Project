@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirty-four January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Thirty-five January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -64,6 +64,15 @@
       "target_sha256": "700bd11413a4578aa0c1cb95810e871a5f3a1d9e577c999678e439fc758f32ab",
       "source_path": "src/recovered/core_round14.c",
       "sf2_prototype_address": "0x8002D3A4",
+      "assembler_flags": []
+    },
+    {
+      "name": "GetHighestSetState",
+      "address": "0x8002D134",
+      "size": 108,
+      "target_sha256": "3c2929e6300230ec0137bd189e4733cb6306bde4f685518509ee85fd304fce10",
+      "source_path": "src/recovered/core_round16.c",
+      "sf2_prototype_address": "0x8002D3F0",
       "assembler_flags": []
     },
     {

@@ -31,11 +31,11 @@ and comparison evidence; the retail game remains the target.
   pinned PS1 toolchain and checked against SF2 retail bytes: **820 exact main
   executable bytes** in twelve routines and **52 exact `INIT.OVL` bytes** in one.
   See [the shared-code batch](docs/SHARED_CODE.md).
-- Nine SF3 reconstructed C routines were independently compiled at their SF2
-  retail addresses and matched both discs exactly, adding **980 main-code
+- Ten SF3 reconstructed C routines were independently compiled at their SF2
+  retail addresses and matched both discs exactly, adding **1,124 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- Thirty-four SF2-specific routines reconstructed from its prototype map and retail
-  MIPS now add **2,204 exact main-code bytes**. The verified total is **4,004 main
+- Thirty-five SF2-specific routines reconstructed from its prototype map and retail
+  MIPS now add **2,312 exact main-code bytes**. The verified total is **4,256 main
   bytes** plus **52 overlay bytes**. See [the SF2 core batch](docs/SF2_CORE.md).
 
 After each matching round, run the [SF1 reuse check](docs/SF1_CHECKS.md) and
@@ -49,8 +49,8 @@ results, evidence levels, and next steps.
 The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
 tracks `SCUS_944.51_MAIN`, the shared NTSC-U retail main executable. The
 full-scope objdiff report covers **1,017,820 code bytes** and counts the
-**4,004 bytes** reproduced by authored C (about **0.393%**). Unrecovered code
-remains in the denominator. The report now lists **1,903 candidate function
+**4,256 bytes** reproduced by authored C (about **0.418%**). Unrecovered code
+remains in the denominator. The report now lists **1,904 candidate function
 entries** from retail direct-call targets and a few gap prefixes; that is an
 estimate, since indirect-only functions and exact boundaries are still being
 mapped. See [tracker setup](docs/BYTEMATCH.md)

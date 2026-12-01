@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirty-four January 17 SF2 prototype linker-map names have one aligned exact-byte
+Thirty-five January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -15,6 +15,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
+| `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
 | `iGameCameraFindFirstFixedCamWithMatchingCameraMode` | `0x80036C40` | 64 | Finds a fixed camera with the requested mode |
@@ -43,8 +44,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **2,204 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **4,004 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **2,312 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **4,256 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

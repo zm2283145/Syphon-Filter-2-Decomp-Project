@@ -159,5 +159,7 @@ void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
 uint32_t MovementBasicInfoReset(uint32_t *movement, const SfOffset4 *initial);
 uint32_t MovementBasicInfoUpdate(uint32_t *movement, const SfOffset4 *position);
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);
+int32_t GetHighestSetState(const uint8_t *flags, int32_t count);
+int32_t movementGobjIsStopMoving(uint8_t *object);
 
 #endif
