@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty SF1-derived and twenty-three SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty SF1-derived and twenty-four SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -496,6 +496,34 @@
       },
       "linker_symbols": {
         "gExeTick": "0x8011F604"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayGetPointSector",
+      "address": "0x80016CAC",
+      "size": 208,
+      "target_sha256": "895de931b10780c7037363bac45134be05ae615231228792cef7b2e2b5fcda19",
+      "source_path": "src/recovered/sf3_reuse_round36.c",
+      "sf2_prototype_address": "0x80016BEC",
+      "sf3_retail_address": "0x80017108",
+      "sf3_source_path": "src/recovered/display_point_sector.c",
+      "sf3_source_commit": "ba141dac50ae5cd60ac07c59ece794040aaea60a",
+      "sf1_source_path": "src/xport/game_batch40.c",
+      "sf1_source_name": "sf_EGSDisplayGetPointSector",
+      "sf1_source_commit": "d0c663884e46849438a3646ca7e3829b50a3bc83",
+      "sf1_source_status": "Unpromoted source lead at this commit; no SF1 exact-build claim.",
+      "sf1_variant_confirmation_commit": "47e334831717ad0316b91b7b5277d12b7ce1b6d8",
+      "abi_notes": "SF2 takes display and position arguments and reads display+0x8c; SF1's single-argument/global 212-byte variant is not equivalent.",
+      "entry_evidence": {
+        "unique_complete_january_interval": true,
+        "retail_direct_callers": [
+          "0x800115CC",
+          "0x800192A0",
+          "0x8001C9F8",
+          "0x80063EC8",
+          "0x80064194"
+        ]
       },
       "assembler_flags": []
     },

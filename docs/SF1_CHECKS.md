@@ -93,3 +93,11 @@ Round 35 checks the active SF1 tree at `906068a` again: 178 ledger functions,
 current SF1 sources have changed since its recorded build, so this scan
 does not certify those edits. Four independently exact SF2 rotation,
 color, and parallel-array helpers are shared as new source leads.
+
+Round 36 checks SF1 main `47e3348`: its current-source ledger
+contains 182 exact functions, with 20 unique SF2 hits and no new
+unimported raw spans. The point-sector source reaches SF2 through SF3's
+independently verified adaptation, while retaining the original SF1 lead's
+attribution. SF1 separately certified its different 212-byte ABI/global
+variant at that commit; it is not claimed equivalent.
+Two new SF2 checksum/geometry sources are shared for independent checking.

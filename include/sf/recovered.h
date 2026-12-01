@@ -166,6 +166,12 @@ uint32_t iInterpColor(uint32_t from_color, uint32_t to_color,
                       int32_t duration, int32_t phase);
 void iUseUpdateStringData(uint8_t *data, int32_t index);
 void iPickupUpdateData(uint8_t *data, int32_t index);
+uint32_t SaveVerifyData(const uint32_t *data);
+uint32_t EGSGeometry_GetDistancePoint2Plane(const uint32_t *point,
+                                           const uint32_t *plane,
+                                           uint32_t *output);
+SfAddress EGSDisplayGetPointSector(const uint8_t *display,
+                                   const int32_t *position);
 void iDamageGetDir(const int32_t *source, const uint8_t *object, int32_t *output);
 uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
 void iFaceCollisionClearOutTempProximityBits(uint8_t *face);

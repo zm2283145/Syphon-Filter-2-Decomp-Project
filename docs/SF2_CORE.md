@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Seventy-seven January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Seventy-five
+Seventy-nine January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Seventy-seven
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
 direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
@@ -28,6 +28,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayRegisterInfraredModel` | `0x80019840` | 12 | Registers the observed infrared-model address |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
+| `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
 | `GameCameraSetCollision` | `0x80035858` | 8 | Sets the camera's collision-state byte |
@@ -76,6 +77,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `PickupSetDataIDs` | `0x800AB584` | 24 | Splits low six packed bits and bit 6 into separate halfwords |
 | `iPickupUpdateData` | `0x800AC048` | 168 | Shifts parallel-array entries through the old-count sentinel, then resets that slot |
 | `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
+| `SaveVerifyData` | `0x800AE02C` | 88 | Verifies trailing XOR and modular-sum checksums for 3,294 payload words |
 | `iCollisionAugmentBox` | `0x800B3F60` | 160 | Extends lower bounds by negative deltas and upper bounds by positive deltas |
 | `CollisionClearFakeFaces` | `0x800B8E8C` | 152 | Unlinks recorded fake faces from a face list, then clears their count |
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
@@ -90,8 +92,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **6,728 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **9,484 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **6,992 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **9,956 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -226,6 +228,18 @@ routine gains new bounds checks or an inferred full structure layout.
 Separate source/destination indices preserve the observed parallel-array
 traversals. Empty operand constraints retain the distinct sentinel
 materializations and old-count copy; no target opcodes are embedded.
+
+Round 36 adds two core routines from `core_round36.c`, totaling 264 bytes.
+Both full January intervals uniquely locate the retail bodies, and direct
+callers corroborate their entries. `SaveVerifyData` accumulates a modular
+32-bit sum and XOR over 3,294 words, then compares the trailing XOR and sum
+words. It does not read the sum word when the XOR check fails.
+The geometry helper subtracts the plane origin from the point, calls the
+same externally attributed `EGSMathFIXMul` for three normal components,
+stores their modular sum, and returns zero. An empty operand constraint
+keeps the first two products distinct through the third call.
+Both compile exactly on both discs with CDK. The separately imported
+208-byte point-sector query is documented in [shared code](SHARED_CODE.md).
 
 Rebuild against the local retail executable:
 

@@ -130,6 +130,14 @@ Its five CD-position/NPC imports also retain the same full SF2 body hashes.
 Four new SF2 rotation/color/removal sources are shared for independent
 confirmation; cross-game similarity alone adds no SF2 credit.
 
-See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
+Round 36 checks SF3 main `db5d3f3`: 119 named intervals
+and 94 unique SF2 hits, including the newly published point-sector query.
+That query is now independently compiled against both
+SF2 discs for 208 exact bytes, retaining its two-argument ABI and the
+original SF1 source lead's attribution. No new unimported hit remains.
+Two independently reconstructed SF2 checksum/geometry bodies are shared
+as new peer leads.
+
+See the [shared-code batch](SHARED_CODE.md) for the twenty-four independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

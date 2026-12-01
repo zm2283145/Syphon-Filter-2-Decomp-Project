@@ -51,7 +51,7 @@ for 88 exact bytes. Their SF2 January map names confirm the boundaries.
 No unique-byte-hit claim is made for that 16-byte function alone.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Twenty-three additional functions have one aligned exact SF2 hit. Their C
+main code. Twenty-four additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
@@ -59,6 +59,7 @@ addresses. Both retail discs match the resulting bytes exactly.
 | --- | --- | --- | ---: |
 | `a_prim` | `0x80013114` | `0x80013000` | 64 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
+| `EGSDisplayGetPointSector` | `0x80017108` | `0x80016CAC` | 208 |
 | `EGSDisplayFlashlightFrame` | `0x80017AD4` | `0x80017678` | 20 |
 | `EGSDisplaySetCollideXZ` | `0x80017C50` | `0x800177F4` | 16 |
 | `EGSDisplaySetCollideY` | `0x80017C60` | `0x80017804` | 12 |
@@ -81,8 +82,8 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **2,756 exact main-code bytes** in
-42 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **2,964 exact main-code bytes** in
+43 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -136,6 +137,19 @@ on both discs. The default forced-G0 assembler path preserves this absolute
 load; the GP-relative collision setters use their explicit per-function
 override instead. Prototype bytes, data, and neighboring routines do not
 receive matching credit.
+
+Round 36 imports `EGSDisplayGetPointSector` from SF3 `ba141da`, preserving
+its prior-art attribution to the unpromoted SF1 source lead
+`sf_EGSDisplayGetPointSector` in `src/xport/game_batch40.c` at `d0c6638`.
+SF1 subsequently certified its distinct 212-byte variant in `47e3348`;
+that is not proof of SF2 equality. SF3's two-argument adaptation uses
+`display+0x8C` for the list head, unlike the single-argument/global SF1
+variant. All 208 bytes equal the uniquely located
+SF2 January mapped interval at `0x80016BEC` and retail entry `0x80016CAC`;
+five in-scope retail callers independently establish that entry.
+The plain CDK C independently matches both actual SF2 discs. It retains
+the region flag, signed type exclusions, and strict signed X/Z bounds,
+without introducing a global binding or a complete region structure.
 
 In the initial SF1 batch, eleven main routines have corroborating names and
 exact spans in the SF1 and SF2 prototype maps. `SpriteSetMultiXY` is the

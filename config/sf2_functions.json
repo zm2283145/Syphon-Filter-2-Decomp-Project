@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Seventy-seven January 17 SF2 prototype names are attributed to reviewed retail intervals. Seventy-five complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Seventy-nine January 17 SF2 prototype names are attributed to reviewed retail intervals. Seventy-seven complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -154,6 +154,18 @@
       "target_sha256": "bc839b671218141f583886d3ae3089ef37d4866124e7da7f6e05ed26550f8650",
       "source_path": "src/recovered/misc_memset.c",
       "sf2_prototype_address": "0x80025C24",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSGeometry_GetDistancePoint2Plane",
+      "address": "0x80027470",
+      "size": 176,
+      "target_sha256": "249b30040c6d4557743547412dd3f85d275e29f5858c14a637f7721912e9194a",
+      "source_path": "src/recovered/core_round36.c",
+      "sf2_prototype_address": "0x800274F8",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654"
+      },
       "assembler_flags": []
     },
     {
@@ -606,6 +618,15 @@
       "target_sha256": "624216b9feb16d5976c4801d921b25d6ff4d3978da27e3b38de586cf135beaff",
       "source_path": "src/recovered/core_round7.c",
       "sf2_prototype_address": "0x800AAA5C",
+      "assembler_flags": []
+    },
+    {
+      "name": "SaveVerifyData",
+      "address": "0x800AE02C",
+      "size": 88,
+      "target_sha256": "5c331a8613a712bff8d6702be7697a74c31a6b01a5ffc2620bf6b8b67d0aba43",
+      "source_path": "src/recovered/core_round36.c",
+      "sf2_prototype_address": "0x800AC638",
       "assembler_flags": []
     },
     {
