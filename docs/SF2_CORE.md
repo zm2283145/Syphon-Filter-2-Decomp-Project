@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirty-eight January 17 SF2 prototype linker-map names have one aligned exact-byte
+Forty January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -14,6 +14,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayGetHA` | `0x80015D84` | 68 | Finds a display HA item by type, or returns the first for a negative type |
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
+| `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
@@ -29,6 +30,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | 36 | Returns true for part IDs 46 or 25 |
 | `SniperModeHasCursor` | `0x8004AB40` | 48 | Tests nested mode value for 7 or 1 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
+| `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` | `0x800502CC` | 56 | Checks strafe key state and one of two movement modes |
 | `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | 288 | Checks movement and rotation axes against stop thresholds |
@@ -47,8 +49,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **2,792 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **4,848 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **2,916 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **4,972 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -73,11 +75,10 @@ The sector-light getter was also investigated from retail MIPS. Its initial C
 draft did not reproduce the full bytes and was not promoted into the verified
 source batch. The temporary face-proximity-bit routine was later matched using
 SF3 source and is documented in the shared-code batch.
-`EGSMiscMemset` and `SaveVerifyData` were investigated in an earlier round;
-their current C drafts also differ from retail instructions and remain local.
-The current `iSniperGetHighestSetMode` and
-`JoystickGobjIsStrafeKeyPressedAndInPureStrafe` drafts likewise remain local
-until their instruction bytes match.
+`SaveVerifyData` was investigated in an earlier round; its C draft still
+differs from retail instructions and remains local.
+The current `iSniperGetHighestSetMode` draft also remains local until its
+instruction bytes match.
 The `EGSDisplayBuildPoly3F`, `EGSDisplayBuildPoly3G`, and
 `EGSDisplayBuildLineG` drafts have the right lengths but different instruction
 ordering and also remain local.

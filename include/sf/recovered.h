@@ -166,5 +166,7 @@ void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
 void iTextAnimateStringOff(uint8_t *node);
 int32_t movementGobjIsStopMovingAndRotating(uint8_t *object);
 int32_t iJoystickGobjIsInRegularOrFallingRunAnimation(uint8_t *object);
+void EGSMiscMemset(uint32_t *dest, uint32_t value, uint32_t size);
+int32_t JoystickGobjIsStrafeKeyPressedAndInPureStrafe(uint8_t *object);
 
 #endif

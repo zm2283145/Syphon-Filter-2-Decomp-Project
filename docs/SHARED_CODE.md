@@ -52,9 +52,9 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
 
 Together, the SF1 and SF3 imports account for **2,056 exact main-code bytes** in
-23 functions, plus **52 overlay bytes** in one function. Ten SF3 sources are
-present in SF3 commit `e44a94c`; the joystick animation source came from its
-active worktree. All eleven were independently verified against SF2 retail.
+23 functions, plus **52 overlay bytes** in one function. All eleven SF3 sources
+are present in SF3 commit `a209c16`. All were independently verified against
+SF2 retail.
 All three movement intervals also match the named SF1 November 1998 and SF2
 January 2000 prototype code byte for byte.
 

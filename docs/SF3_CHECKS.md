@@ -13,12 +13,17 @@ occurrence. Its optional JSON output remains local and contains metadata and
 hashes only. A new hit is a candidate until its source is reviewed and
 independently compiled against SF2 retail at the SF2 address.
 
-On November 30, 2026, SF3 commit `e44a94c` plus its active worktree had 55
-named retail candidates. The check found 52 unique SF2 main-code matches and
+On November 30, 2026, SF3 commit `e5f2a64` had 56 named retail candidates.
+The check found 53 unique SF2 main-code matches and
 no remaining new matches after importing eleven SF3-derived C functions. This
 counts byte-identical spans, including functions already reconstructed in SF2;
-it does not imply that all 52 have been independently compiled here from SF3
+it does not imply that all 53 have been independently compiled here from SF3
 source.
+
+A later check of SF3 commit `d312350` found 56 unique SF2 spans and one new
+candidate: `snd_GetRealMIDIStream`, 88 bytes at `0x800FDB48`. SF3's current
+source for it is an unverified local draft, and an SF2 adaptation did not
+compile to exact retail bytes. It remains outside the tracked matches.
 
 See the [shared-code batch](SHARED_CODE.md) for the eleven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and

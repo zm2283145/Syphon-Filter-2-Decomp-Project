@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.47631213,
+    "fuzzy_match_percent": 0.48849502,
     "total_code": "1017820",
-    "matched_code": "4848",
-    "matched_code_percent": 0.47631213,
+    "matched_code": "4972",
+    "matched_code_percent": 0.48849502,
     "matched_data_percent": 100.0,
     "total_functions": 1904,
-    "matched_functions": 61,
-    "matched_functions_percent": 3.2037816,
+    "matched_functions": 63,
+    "matched_functions_percent": 3.3088236,
     "complete_data_percent": 100.0,
-    "total_units": 111
+    "total_units": 115
   },
   "units": [
     {
@@ -2182,18 +2182,18 @@
       }
     },
     {
-      "name": "Unrecovered_80025C3C_80026D04",
+      "name": "Unrecovered_80025C3C_80025E40",
       "measures": {
-        "total_code": "4296",
+        "total_code": "516",
         "matched_data_percent": 100.0,
-        "total_functions": 20,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4296",
+          "size": "516",
           "metadata": {}
         }
       ],
@@ -2221,102 +2221,153 @@
           "size": "88",
           "metadata": {},
           "address": "428"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSMiscMemset",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "68",
+        "matched_code": "68",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80025E40",
+          "name": ".text",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMiscMemset",
+          "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "516"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/misc_memset.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80025E84_80026D04",
+      "measures": {
+        "total_code": "3712",
+        "matched_data_percent": 100.0,
+        "total_functions": 15,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3712",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80025E84",
           "size": "212",
           "metadata": {},
-          "address": "584"
+          "address": "0"
         },
         {
           "name": "Unknown_80025F58",
           "size": "12",
           "metadata": {},
-          "address": "796"
+          "address": "212"
         },
         {
           "name": "Unknown_80025F64",
           "size": "248",
           "metadata": {},
-          "address": "808"
+          "address": "224"
         },
         {
           "name": "Unknown_8002605C",
           "size": "48",
           "metadata": {},
-          "address": "1056"
+          "address": "472"
         },
         {
           "name": "Unknown_8002608C",
           "size": "136",
           "metadata": {},
-          "address": "1104"
+          "address": "520"
         },
         {
           "name": "Unknown_80026114",
           "size": "136",
           "metadata": {},
-          "address": "1240"
+          "address": "656"
         },
         {
           "name": "Unknown_8002619C",
           "size": "152",
           "metadata": {},
-          "address": "1376"
+          "address": "792"
         },
         {
           "name": "Unknown_80026234",
           "size": "400",
           "metadata": {},
-          "address": "1528"
+          "address": "944"
         },
         {
           "name": "Unknown_800263C4",
           "size": "80",
           "metadata": {},
-          "address": "1928"
+          "address": "1344"
         },
         {
           "name": "Unknown_80026414",
           "size": "404",
           "metadata": {},
-          "address": "2008"
+          "address": "1424"
         },
         {
           "name": "Unknown_800265A8",
           "size": "132",
           "metadata": {},
-          "address": "2412"
+          "address": "1828"
         },
         {
           "name": "Unknown_8002662C",
           "size": "128",
           "metadata": {},
-          "address": "2544"
+          "address": "1960"
         },
         {
           "name": "Unknown_800266AC",
           "size": "612",
           "metadata": {},
-          "address": "2672"
+          "address": "2088"
         },
         {
           "name": "Unknown_80026910",
           "size": "336",
           "metadata": {},
-          "address": "3284"
+          "address": "2700"
         },
         {
           "name": "Unknown_80026A60",
           "size": "676",
           "metadata": {},
-          "address": "3620"
+          "address": "3036"
         }
       ],
       "metadata": {
@@ -5004,18 +5055,18 @@
       }
     },
     {
-      "name": "Unrecovered_8004ABC4_80051A94",
+      "name": "Unrecovered_8004ABC4_800502CC",
       "measures": {
-        "total_code": "28368",
+        "total_code": "22280",
         "matched_data_percent": 100.0,
-        "total_functions": 49,
+        "total_functions": 32,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "28368",
+          "size": "22280",
           "metadata": {}
         }
       ],
@@ -5211,108 +5262,159 @@
           "size": "140",
           "metadata": {},
           "address": "22140"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800502CC",
+          "name": ".text",
           "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "22280"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/joystick_strafe.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80050304_80051A94",
+      "measures": {
+        "total_code": "6032",
+        "matched_data_percent": 100.0,
+        "total_functions": 16,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "6032",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80050304",
           "size": "88",
           "metadata": {},
-          "address": "22336"
+          "address": "0"
         },
         {
           "name": "Unknown_8005035C",
           "size": "88",
           "metadata": {},
-          "address": "22424"
+          "address": "88"
         },
         {
           "name": "Unknown_800503B4",
           "size": "148",
           "metadata": {},
-          "address": "22512"
+          "address": "176"
         },
         {
           "name": "Unknown_80050448",
           "size": "676",
           "metadata": {},
-          "address": "22660"
+          "address": "324"
         },
         {
           "name": "Unknown_800506EC",
           "size": "772",
           "metadata": {},
-          "address": "23336"
+          "address": "1000"
         },
         {
           "name": "Unknown_800509F0",
           "size": "416",
           "metadata": {},
-          "address": "24108"
+          "address": "1772"
         },
         {
           "name": "Unknown_80050B90",
           "size": "248",
           "metadata": {},
-          "address": "24524"
+          "address": "2188"
         },
         {
           "name": "Unknown_80050C88",
           "size": "192",
           "metadata": {},
-          "address": "24772"
+          "address": "2436"
         },
         {
           "name": "Unknown_80050D48",
           "size": "380",
           "metadata": {},
-          "address": "24964"
+          "address": "2628"
         },
         {
           "name": "Unknown_80050EC4",
           "size": "488",
           "metadata": {},
-          "address": "25344"
+          "address": "3008"
         },
         {
           "name": "Unknown_800510AC",
           "size": "228",
           "metadata": {},
-          "address": "25832"
+          "address": "3496"
         },
         {
           "name": "Unknown_80051190",
           "size": "688",
           "metadata": {},
-          "address": "26060"
+          "address": "3724"
         },
         {
           "name": "Unknown_80051440",
           "size": "284",
           "metadata": {},
-          "address": "26748"
+          "address": "4412"
         },
         {
           "name": "Unknown_8005155C",
           "size": "476",
           "metadata": {},
-          "address": "27032"
+          "address": "4696"
         },
         {
           "name": "Unknown_80051738",
           "size": "20",
           "metadata": {},
-          "address": "27508"
+          "address": "5172"
         },
         {
           "name": "Unknown_8005174C",
           "size": "840",
           "metadata": {},
-          "address": "27528"
+          "address": "5192"
         }
       ],
       "metadata": {

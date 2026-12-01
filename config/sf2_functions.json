@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirty-eight January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Forty January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -55,6 +55,15 @@
       "target_sha256": "b8b7d018059d40106ea1f0512165c79e034fcf20535ff2ea11706d3e3d81acbe",
       "source_path": "src/recovered/core_round8.c",
       "sf2_prototype_address": "0x800259E0",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSMiscMemset",
+      "address": "0x80025E40",
+      "size": 68,
+      "target_sha256": "bc839b671218141f583886d3ae3089ef37d4866124e7da7f6e05ed26550f8650",
+      "source_path": "src/recovered/misc_memset.c",
+      "sf2_prototype_address": "0x80025C24",
       "assembler_flags": []
     },
     {
@@ -190,6 +199,15 @@
       "target_sha256": "75faa9b9c18dc60ad3115e22eaeb8422f812bc603b80fe5675a3fe1836ed5633",
       "source_path": "src/recovered/sniper_mode.c",
       "sf2_prototype_address": "0x8004A64C",
+      "assembler_flags": []
+    },
+    {
+      "name": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
+      "address": "0x800502CC",
+      "size": 56,
+      "target_sha256": "d985d1aa2e1b430e7f4876b5c228bc6b69e5847b87af7260d50c540d0cd35f03",
+      "source_path": "src/recovered/joystick_strafe.c",
+      "sf2_prototype_address": "0x8004FB14",
       "assembler_flags": []
     },
     {
