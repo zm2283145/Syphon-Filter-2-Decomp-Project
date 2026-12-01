@@ -70,12 +70,18 @@ typedef struct SfTextGlyphView {
 } SfTextGlyphView;
 typedef struct SfTextStringView {
     SfAddress glyphs;
-    uint8_t unknown_04[8];
+    uint32_t unknown_04, deadline_08;
     uint16_t count;
     int16_t anchor_x;
     uint8_t unknown_10[4], flags, generation, unknown_16[2];
     SfAddress next;
 } SfTextStringView;
+typedef struct SfTextWindowView {
+    uint32_t flags;
+    uint8_t color[3], unknown_07;
+    int16_t x, y, width, height;
+    SfAddress background, strings;
+} SfTextWindowView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
     uint32_t id;
@@ -337,6 +343,26 @@ int32_t SysIsPaused(void);
 void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
 void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
                     uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
+extern SfTextWindowView mWindowList[];
+extern SfAddress gTextCamera;
+static __inline__ SfTextWindowView *sf2_text_window_for_index(uint32_t index)
+{
+    if (index >= 8)
+        return 0;
+    return &mWindowList[index];
+}
+void TextSetWindowJustification(uint32_t index, int32_t justification);
+void TextSetWindowMini(uint32_t index, uint32_t mini);
+void TextSetWindowColor(uint32_t index, uint32_t color0, uint32_t color1,
+                        uint32_t color2);
+uint8_t *TextSetWindowBackground(uint32_t index, uint8_t *packet);
+uint32_t iTextRemoveWindow(SfTextWindowView *window);
+uint32_t TextRemoveWindow(uint32_t index);
+uint32_t TextRemoveWindowNow(uint32_t index);
+void iTextRemoveString(SfTextStringView *string);
+void iTextDeleteString(SfTextStringView *string);
+void EGSDisplayDeletePoly(SfAddress camera, uint8_t *packet);
+int32_t TextAddWindow(int32_t x, int32_t y, int32_t width, int32_t height);
 uint32_t MovementBasicInfoReset(uint32_t *movement, const SfOffset4 *initial);
 uint32_t MovementBasicInfoUpdate(uint32_t *movement, const SfOffset4 *position);
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);

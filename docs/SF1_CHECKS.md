@@ -314,3 +314,12 @@ prefilter, not an exclusion of adapted/relocated variants or a C match.
 The same scan finds the known Fuzzy148 at `0x800273DC` in both images
 and flags its existing source credit. No additional SF1 source or
 Fuzzy credit is introduced.
+
+Round 62 reads only the new pinned `ca6f92d` Current136 source delta.
+Its four 16-byte copies, including each fourth word, agree with the
+already credited SF2 `MovementBasicInfoUpdateCurrent` at `0x80066588`,
+SHA256 `9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d`.
+The existing SF2 source and metadata remain canonical; this is not a new
+port or another 136-byte credit. SF1 retains existing-source display/backlog
+discovery. The eight new native SF2 window methods are independent
+1,316-byte source leads, not inferred SF1 matches.

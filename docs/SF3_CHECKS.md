@@ -447,6 +447,16 @@ variant adds a conditional call and Unpause; it is not an unchanged
 import into the already complete, independently confirmed SF2
 104-byte body. SF3 retains that stalled variant's discovery ownership.
 
+Round 62 adds eight native window methods/1,316 bytes as independent SF3
+source leads, leaving ActivateAllWindows460 private/nonmatching. All eight
+complete C bodies match both actual SF2 executables and the complete named
+January originals; the inline lookup and reused callees add no duplicate
+credit. The new pinned `d177911` source delta is read: SF3-authored
+open-with-buffer144 and close108, whose names are absent from both SF2 MAP
+listings. Their fifth-word forwarding and post-Free handle reload remain
+independent SF2 target/ABI leads, not accepted matches. SF3 retains its own
+HOG-gap discovery; SF2 retains window-family reconstruction.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

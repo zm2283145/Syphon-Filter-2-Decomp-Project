@@ -4734,6 +4734,824 @@
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes. Existing shared iTranslateString132 is unchanged and counted once, not part of this source batch.",
       "external_only_bindings": "SysIsPaused, EGSDisplayQueueInterrupt and SysPostMessage are genuine paired JAL targets with minimum observed word-call ABIs; no standalone whole-callee equivalence or C credit is claimed. sf2_text_update_entry is the registered code address paired to named original TextUpdate, not a reconstructed or separately matched callback body.",
       "behavior_notes": "Mask SysIsPaused low byte only. Unsigned wrapped tick+1/next tests; overdue branch is independent of pause. FFFFFFFF skips only queue registration, not the eight-word post(29,4,FFFE,FFFE,0,0,0,0). Reload system tick after the external calls before publishing +1. Callback address-only and all three external callees receive no C credit."
+    },
+    {
+      "name": "TextSetWindowJustification",
+      "address": "0x800A5E88",
+      "size": 172,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "a82fcfb2467f5d3ea8a54fee8fe54486307ebc44a90e219e4c27f86bcd0db357",
+      "linker_symbols": {
+        "mWindowList": "0x80138204"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a416c",
+      "sf2_prototype_size": 172,
+      "sf2_prototype_sha256": "c863f53065922b5e239e81036085b85eb0764a6afd8b670d29c9f4c56b2b5a9e",
+      "native_control_edges": [
+        {
+          "offset": "0x4",
+          "target_relative": "0x14"
+        },
+        {
+          "offset": "0xc",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0xa4"
+        },
+        {
+          "offset": "0x30",
+          "target_relative": "0x64"
+        },
+        {
+          "offset": "0x38",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0x78"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0xa4"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0x90"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0xa4"
+        },
+        {
+          "offset": "0x70",
+          "target_relative": "0xa0"
+        },
+        {
+          "offset": "0x88",
+          "target_relative": "0xa0"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x4",
+          "target_relative": "0x14"
+        },
+        {
+          "offset": "0xc",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0xa4"
+        },
+        {
+          "offset": "0x30",
+          "target_relative": "0x64"
+        },
+        {
+          "offset": "0x38",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0x78"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0xa4"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0x90"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0xa4"
+        },
+        {
+          "offset": "0x70",
+          "target_relative": "0xa0"
+        },
+        {
+          "offset": "0x88",
+          "target_relative": "0xa0"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x1c",
+          "low": "0x20",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x8002d664",
+        "0x800a4408",
+        "0x800b3034"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Full signed mode: 0 sets4/clears8; -1 clears4 then8; 1 clears4/sets8; other modes unchanged.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "TextSetWindowMini",
+      "address": "0x800A5F34",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "29d11678329f5b0ab2ece9dd834b15fb34cd1b10ede5ca5d4dfbc94ee0051bef",
+      "linker_symbols": {
+        "mWindowList": "0x80138204"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a4218",
+      "sf2_prototype_size": 92,
+      "sf2_prototype_sha256": "c7c9c6a29c4545517319b6205b807a5ef81582b56d735d0210b81eeacb88039d",
+      "native_control_edges": [
+        {
+          "offset": "0x4",
+          "target_relative": "0x14"
+        },
+        {
+          "offset": "0xc",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x30",
+          "target_relative": "0x44"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x50"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x4",
+          "target_relative": "0x14"
+        },
+        {
+          "offset": "0xc",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x30",
+          "target_relative": "0x44"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x50"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x1c",
+          "low": "0x20",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x8005ead0"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Only low byte of mode controls bit10.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "TextSetWindowColor",
+      "address": "0x800A5F90",
+      "size": 68,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "b68f8f05713483be5350a1f2d00881b7d2b0a73a1c6791ef33ce6feca157bc27",
+      "linker_symbols": {
+        "mWindowList": "0x80138204"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a4274",
+      "sf2_prototype_size": 68,
+      "sf2_prototype_sha256": "e9a05b37fa6751b7f46ce8d593d95b9e00ea4ba657942b50afd514249a93a99c",
+      "native_control_edges": [
+        {
+          "offset": "0x4",
+          "target_relative": "0x14"
+        },
+        {
+          "offset": "0xc",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x3c"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x4",
+          "target_relative": "0x14"
+        },
+        {
+          "offset": "0xc",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x3c"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x1c",
+          "low": "0x20",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x8005eae4"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Low bytes of three word arguments stored at window+4/+5/+6.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "TextSetWindowBackground",
+      "address": "0x800A5FD4",
+      "size": 152,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "3aadbab5815d18925f1f7295d492f3196badd19e62efca86045214b3d9fe0e13",
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "EGSDisplayBuildPoly4F": "0x800129E4"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a42b8",
+      "sf2_prototype_size": 152,
+      "sf2_prototype_sha256": "cec1381713a804c7e6d6eb4f05574e6ec624af71910c8fc77b2c8da5ed7fcfc3",
+      "native_control_edges": [
+        {
+          "offset": "0x14",
+          "target_relative": "0x24"
+        },
+        {
+          "offset": "0x1c",
+          "target_relative": "0x3c"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x7c"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x14",
+          "target_relative": "0x24"
+        },
+        {
+          "offset": "0x1c",
+          "target_relative": "0x3c"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x7c"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x30",
+          "low": "0x34",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x6c",
+          "prototype": "0x80012984",
+          "retail": "0x800129e4",
+          "prototype_name": "EGSDisplayBuildPoly4F"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x800613ac",
+        "0x800b3048"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Return old packet or zero for invalid index. Publish new packet, set24, call existing Poly4F60 with zero coordinates/color, then SH7 at packet+4. No valid-window packet-null guard.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "iTextRemoveWindow",
+      "address": "0x800A5CE8",
+      "size": 128,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "6605f81c31e2f06b4847b77876227bad55ea1317228c31a1cbe90fa4a72c6341",
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "iTextRemoveString": "0x800A71A4"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a3fcc",
+      "sf2_prototype_size": 128,
+      "sf2_prototype_sha256": "411262cbc87ae56c47a6b9f164846f1af8a61f05654748995e8e1501dcf5dd40",
+      "native_control_edges": [
+        {
+          "offset": "0x14",
+          "target_relative": "0x24"
+        },
+        {
+          "offset": "0x1c",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0x2c",
+          "target_relative": "0x58"
+        },
+        {
+          "offset": "0x48",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x50",
+          "target_relative": "0x6c"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x14",
+          "target_relative": "0x24"
+        },
+        {
+          "offset": "0x1c",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0x2c",
+          "target_relative": "0x58"
+        },
+        {
+          "offset": "0x48",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x50",
+          "target_relative": "0x6c"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x4",
+          "low": "0x8",
+          "prototype": "0x80139864",
+          "retail": "0x801382c4",
+          "prototype_name": "mContactLianXingMsg"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x38",
+          "prototype": "0x800a5470",
+          "retail": "0x800a71a4",
+          "prototype_name": "iTextRemoveString"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x800a5dac",
+        "0x800a7e18"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Upper-bound-only pointer test against table+192; no lower/null/alignment guard. Nonempty path calls RemoveString then reads node.next AFTER call; empty path alone clears bit1. Fullword 0/1 result.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "TextRemoveWindow",
+      "address": "0x800A5D68",
+      "size": 100,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "12f95e13576dfd5017848a26be40d01c580fe98e2f51301255c53d9af78cdac1",
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "iMaybeTextUpdate": "0x800A566C",
+        "iTextRemoveWindow": "0x800A5CE8"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a404c",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "d0356905da27dfcdf7e4d65e9104e32c75da21a66e67b2471eba529f11a2a718",
+      "native_control_edges": [
+        {
+          "offset": "0xc",
+          "target_relative": "0x1c"
+        },
+        {
+          "offset": "0x14",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x50"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0xc",
+          "target_relative": "0x1c"
+        },
+        {
+          "offset": "0x14",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x50"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x28",
+          "low": "0x2c",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x34",
+          "prototype": "0x800a3950",
+          "retail": "0x800a566c",
+          "prototype_name": "iMaybeTextUpdate"
+        },
+        {
+          "offset": "0x44",
+          "prototype": "0x800a3fcc",
+          "retail": "0x800a5ce8",
+          "prototype_name": "iTextRemoveWindow"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x8002a318"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Always MaybeUpdate even invalid index; valid path masks internal RemoveWindow result LOWBYTE.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "TextRemoveWindowNow",
+      "address": "0x800A5DCC",
+      "size": 188,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "364b0c5dec378ffc89f01d37313765aa806037c11cc83ded28177dcf5bcb0827",
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "iMaybeTextUpdate": "0x800A566C",
+        "iTextDeleteString": "0x800A88D0",
+        "EGSListRemove": "0x80025D3C",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "gTextCamera": "0x8011F9C4",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x800a40b0",
+      "sf2_prototype_size": 188,
+      "sf2_prototype_sha256": "b6be4bedf6169c6c2214467e0d4b0bb4b3fdf0fa88025083f80b1b6dbf660815",
+      "native_control_edges": [
+        {
+          "offset": "0xc",
+          "target_relative": "0x1c"
+        },
+        {
+          "offset": "0x14",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x34",
+          "target_relative": "0x5c"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0xa8"
+        },
+        {
+          "offset": "0x64",
+          "target_relative": "0x44"
+        },
+        {
+          "offset": "0x78",
+          "target_relative": "0x9c"
+        },
+        {
+          "offset": "0x88",
+          "target_relative": "0x9c"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0xc",
+          "target_relative": "0x1c"
+        },
+        {
+          "offset": "0x14",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x34",
+          "target_relative": "0x5c"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0xa8"
+        },
+        {
+          "offset": "0x64",
+          "target_relative": "0x44"
+        },
+        {
+          "offset": "0x78",
+          "target_relative": "0x9c"
+        },
+        {
+          "offset": "0x88",
+          "target_relative": "0x9c"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x28",
+          "low": "0x2c",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x48",
+          "prototype": "0x800a6bc0",
+          "retail": "0x800a88d0",
+          "prototype_name": "iTextDeleteString"
+        },
+        {
+          "offset": "0x54",
+          "prototype": "0x80025b20",
+          "retail": "0x80025d3c",
+          "prototype_name": "EGSListRemove"
+        },
+        {
+          "offset": "0x94",
+          "prototype": "0x80012878",
+          "retail": "0x800128d8",
+          "prototype_name": "EGSDisplayDeletePoly"
+        },
+        {
+          "offset": "0x9c",
+          "prototype": "0x800a3950",
+          "retail": "0x800a566c",
+          "prototype_name": "iMaybeTextUpdate"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x90",
+          "prototype": "0x8011d848",
+          "retail": "0x8011f9c4"
+        }
+      ],
+      "actual_main_jal_sites": [
+        "0x80029c48",
+        "0x80029e10",
+        "0x8005ec5c",
+        "0x800a416c",
+        "0x800b3688"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Invalid index returns before MaybeUpdate. DeleteString then RELOAD head before ListRemove. Clear bit1; nonzero background AND packet word0 triggers DeletePoly; then MaybeUpdate and fullword1.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "TextAddWindow",
+      "address": "0x800A5B48",
+      "size": 416,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_windows.c",
+      "target_sha256": "11cb7566a09417f2292569d8fc55d9d2b43b31e18f8d65fe90a2ab71a6ef1e69",
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "gSystemTick": "0x8011F668",
+        "iTextDeleteString": "0x800A88D0",
+        "EGSListRemove": "0x80025D3C"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a3e2c",
+      "sf2_prototype_size": 416,
+      "sf2_prototype_sha256": "3e87c19c7d9e154624bf6e23969a1ad8522b5203f88c3437b99863ccb96b1966",
+      "native_control_edges": [
+        {
+          "offset": "0x34",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x64",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x84",
+          "target_relative": "0xdc"
+        },
+        {
+          "offset": "0xa4",
+          "target_relative": "0xcc"
+        },
+        {
+          "offset": "0xc4",
+          "target_relative": "0xd0"
+        },
+        {
+          "offset": "0xd4",
+          "target_relative": "0x8c"
+        },
+        {
+          "offset": "0xe0",
+          "target_relative": "0x17c"
+        },
+        {
+          "offset": "0xf4",
+          "target_relative": "0x2c"
+        },
+        {
+          "offset": "0x110",
+          "target_relative": "0x138"
+        },
+        {
+          "offset": "0x11c",
+          "target_relative": "0x178"
+        },
+        {
+          "offset": "0x130",
+          "target_relative": "0x118"
+        },
+        {
+          "offset": "0x13c",
+          "target_relative": "0x178"
+        },
+        {
+          "offset": "0x170",
+          "target_relative": "0x17c"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x34",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x64",
+          "target_relative": "0xe8"
+        },
+        {
+          "offset": "0x84",
+          "target_relative": "0xdc"
+        },
+        {
+          "offset": "0xa4",
+          "target_relative": "0xcc"
+        },
+        {
+          "offset": "0xc4",
+          "target_relative": "0xd0"
+        },
+        {
+          "offset": "0xd4",
+          "target_relative": "0x8c"
+        },
+        {
+          "offset": "0xe0",
+          "target_relative": "0x17c"
+        },
+        {
+          "offset": "0xf4",
+          "target_relative": "0x2c"
+        },
+        {
+          "offset": "0x110",
+          "target_relative": "0x138"
+        },
+        {
+          "offset": "0x11c",
+          "target_relative": "0x178"
+        },
+        {
+          "offset": "0x130",
+          "target_relative": "0x118"
+        },
+        {
+          "offset": "0x13c",
+          "target_relative": "0x178"
+        },
+        {
+          "offset": "0x170",
+          "target_relative": "0x17c"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x8",
+          "low": "0xc",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        },
+        {
+          "high": "0x90",
+          "low": "0x94",
+          "prototype": "0x8011d508",
+          "retail": "0x8011f668",
+          "prototype_name": "gSystemTick"
+        },
+        {
+          "high": "0xfc",
+          "low": "0x100",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0xb0",
+          "prototype": "0x800a6bc0",
+          "retail": "0x800a88d0",
+          "prototype_name": "iTextDeleteString"
+        },
+        {
+          "offset": "0xbc",
+          "prototype": "0x80025b20",
+          "retail": "0x80025d3c",
+          "prototype_name": "EGSListRemove"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x8002a190",
+        "0x8002d654",
+        "0x8005eabc",
+        "0x8006139c",
+        "0x800a43f4",
+        "0x800b3024",
+        "0x800b3680"
+      ],
+      "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
+      "behavior_notes": "Compare all eight geometries regardless flags; fullword inputs against signed16 fields. Reuse sets3; unsigned tick>=deadline expires strings, saving next BEFORE DeleteString and removing ORIGINAL node. New-slot scan reads flags BEFORE index<8, including adjacent word when all busy; return -1 if full. New slot writes RGB80 in 6/5/4 order, SH geometry, background0/byte7zero/flags3, but DOES NOT clear strings.",
+      "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
     }
   ]
 }

@@ -7,8 +7,8 @@ main executables on Disc 1 and Disc 2. Overlays and game data are outside this
 version's planned scope.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
-of **1,017,820 bytes**. Pinned PS1 builds reproduce **18,956 main-code bytes**
-from authored C, or about **1.862%**. The remaining code bytes are present as
+of **1,017,820 bytes**. Pinned PS1 builds reproduce **20,272 main-code bytes**
+from authored C, or about **1.992%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. Another 52 matched bytes in `INIT.OVL`
 are outside this version. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.

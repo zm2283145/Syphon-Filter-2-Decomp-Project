@@ -125,6 +125,14 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iMaybeTextUpdate` | `0x800A566C` | 172 | Tests wrapped unsigned ticks and low-byte pause state before queueing/posting the text update |
 | `iPlaceString` | `0x800A5758` | 340 | Aligns each monotonic-X glyph line using right/center/left flags and signed halfword positions |
 | `iMoveString` | `0x800A5930` | 124 | Places the first string, then translates linked glyph Y or writes the empty string's first glyph |
+| `TextAddWindow` | `0x800A5B48` | 416 | Reuses matching geometry and expires strings, or initializes the first free window without clearing its list |
+| `iTextRemoveWindow` | `0x800A5CE8` | 128 | Marks a window's strings for removal, retaining its upper-bound-only pointer guard |
+| `TextRemoveWindow` | `0x800A5D68` | 100 | Updates text even for an invalid index, then returns the low-byte removal status |
+| `TextRemoveWindowNow` | `0x800A5DCC` | 188 | Deletes strings with post-callback head reloads and conditionally deletes the background |
+| `TextSetWindowJustification` | `0x800A5E88` | 172 | Changes the two alignment bits for full signed modes -1, 0 and 1 |
+| `TextSetWindowMini` | `0x800A5F34` | 92 | Sets or clears the mini bit from the input word's low byte |
+| `TextSetWindowColor` | `0x800A5F90` | 68 | Stores three low-byte color components |
+| `TextSetWindowBackground` | `0x800A5FD4` | 152 | Returns the old background, initializes the new flat packet and stamps its command halfword |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `iUseUpdateStringData` | `0x800AA4F8` | 156 | Removes one parallel-array entry and fills the new-count slot with sentinels |
@@ -150,8 +158,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **15,172 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **18,956 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **16,488 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **20,272 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1060,6 +1068,40 @@ its best natural PSX common-result form still differs in three return
 carrier/delay words, while CDK and a return-register-hint trial also fail.
 No hint, assembly, barrier or dummy storage from those trials is present
 in the three promoted natural C bodies.
+
+Round 62 adds eight related window methods in `text_windows.c`, **1,316 bytes**.
+All eight fresh complete C bodies match both actual retail executables and
+their full named January originals. Separate proof bounds each original by
+its next MAP entry, checks unique complete actual intervals and closed
+control edges, and decodes every changed call, absolute pair and GP operand.
+The ordinary shared inline lookup retains the unsigned eight-slot guard;
+it has no standalone source credit or compiler controls.
+
+The minimum window stride is 24 bytes. Justification uses the full signed
+mode, while mini/color consume low bytes. Background replacement retains
+the old packet return, flags `0x24`, existing Poly4F call and halfword7 at
+packet+4; it does not invent a null-packet guard. Internal removal checks
+only the upper address bound, not null/lower/alignment. It reads next
+AFTER RemoveString and clears active bit1 only on the empty-list path.
+The public deferred wrapper updates even for an invalid index; immediate
+removal instead returns before update and reloads the list head after
+DeleteString before calling ListRemove.
+
+AddWindow compares all eight geometries regardless of active flags, using
+full input words versus signed16 fields. Reuse expires on unsigned
+`tick >= deadline`, saves next before deletion, and removes the original
+node. The new-slot scan reads flags before the index limit, including the
+adjacent word when all eight slots are busy. Initialization stores RGB80,
+truncates geometry to halfwords and clears background/byte7, but leaves
+the string head unchanged. These are retained retail behaviors, not fixes.
+
+Poly4F, ListRemove and MaybeUpdate stay credited once. RemoveString,
+DeleteString and DeletePoly have only genuine paired call/minimum-ABI
+evidence here, not new standalone C credit. The table+192 upper bound
+lands beside original `mContactLianXingMsg`; no message access or alias
+credit is inferred. ActivateAllWindows460 was timeboxed at a nonmatching
+464-byte safe unsigned-cursor form and remains private/uncredited; its
+API/global and all failed compiler exploration are excluded.
 
 Rebuild against the local retail executable:
 
