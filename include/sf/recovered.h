@@ -215,5 +215,10 @@ void GameCameraRequestCut(uint8_t *camera);
 int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);
 void snd_MuteMIDIChannel(uint8_t *state, uint32_t channel);
 void snd_UnmuteMIDIChannel(uint8_t *state, uint32_t channel);
+int32_t imovementGobjIsFrozen(const uint8_t *object, const uint8_t *movement);
+int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
+                                int32_t *output);
+void MovementGobjRegisterCharacterFacing(const uint8_t *object,
+                                           const SfOffset4 *direction);
 
 #endif

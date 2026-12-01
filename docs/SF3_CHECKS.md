@@ -84,6 +84,11 @@ precisely the six independently verified imports.
 Their source was subsequently pinned on SF3 main in `4cc79cd`, which also
 independently adapts SF2's round-26 camera midpoint helper.
 
+After round 28's frozen-state, character-facing, and position helpers, SF3
+main `d2cca54` supplied 87 named intervals and 74 unique SF2 hits, with no
+new unimported spans. Its `Poly4FTrans` adaptation retains the SF3-specific
+packet-word clear and relocated jump, rather than a new exact SF2 body.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-one independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

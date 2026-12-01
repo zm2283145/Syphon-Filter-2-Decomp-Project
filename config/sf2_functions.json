@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Fifty-one January 17 SF2 prototype names are attributed to reviewed retail intervals. Fifty intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Fifty-four January 17 SF2 prototype names are attributed to reviewed retail intervals. Fifty-three intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -247,6 +247,16 @@
       "assembler_flags": []
     },
     {
+      "name": "iObjectRestorePosition",
+      "address": "0x80046598",
+      "size": 116,
+      "target_sha256": "f25e9656ae93b659792d572d869aec8a1b3c7e20c61747a7f876f3c611995b09",
+      "source_path": "src/recovered/core_round28.c",
+      "sf2_prototype_address": "0x80046054",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
       "name": "ObjectHelicopterPartsCheck",
       "address": "0x80047CE0",
       "size": 36,
@@ -338,6 +348,27 @@
       "linker_symbols": {
         "GTEMath_VectorNormal": "0x80010B14"
       }
+    },
+    {
+      "name": "imovementGobjIsFrozen",
+      "address": "0x800685B0",
+      "size": 104,
+      "target_sha256": "e8606c6e232c0c536f89103d7cff9a86b5393bfeeb1287d2a07988365035756d",
+      "source_path": "src/recovered/core_round28.c",
+      "sf2_prototype_address": "0x80067D38",
+      "assembler_flags": []
+    },
+    {
+      "name": "MovementGobjRegisterCharacterFacing",
+      "address": "0x8006969C",
+      "size": 124,
+      "target_sha256": "8bcc431159756207017111b7bdcd0fba1d3aa6181515662d4413483d89424021",
+      "source_path": "src/recovered/core_round28.c",
+      "sf2_prototype_address": "0x80068DC4",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "assembler_flags": []
     },
     {
       "name": "NPCDeltaToPathPoint",

@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Fifty-one January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Fifty
+Fifty-four January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Fifty-three
 have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
 differs only by a relocated internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
@@ -37,6 +37,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iCASRequest` | `0x80042CBC` | 56 | Enqueues a request when the queue has capacity |
 | `ObjectSpecialLightDataInit` | `0x80044468` | 56 | Clears a word, fills 12 words with `-1`, and stores three parameters |
 | `ObjectSoundBlockInit` | `0x80044FDC` | 40 | Clears one word and fills 12 subsequent words with `-1` |
+| `iObjectRestorePosition` | `0x80046598` | 116 | Expands three saved signed halfwords and tests Y against the `-32768` sentinel |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | 36 | Returns true for part IDs 46 or 25 |
 | `SniperModeHasCursor` | `0x8004AB40` | 48 | Tests nested mode value for 7 or 1 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
@@ -46,6 +47,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | 288 | Checks movement and rotation axes against stop thresholds |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `iMovementGobjUpdateMovement` | `0x8006852C` | 132 | Conditionally adds translation and rotation delta triples |
+| `imovementGobjIsFrozen` | `0x800685B0` | 104 | Combines owner-state tests and the movement freeze flag |
+| `MovementGobjRegisterCharacterFacing` | `0x8006969C` | 124 | Copies four direction words, then clears and normalizes a nonzero vertical component |
 | `NPCDeltaToPathPoint` | `0x8007C2B0` | 92 | Normalizes horizontal displacement to an indexed 12-byte path point |
 | `NPCPathDeltaToAction` | `0x8007C30C` | 76 | Normalizes the horizontal object-to-target displacement through the observed GTE helper |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
@@ -62,8 +65,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **3,852 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **6,544 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **4,196 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **6,888 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -96,6 +99,17 @@ The C uses signed 32-bit sums and division before the observed halfword
 stores, preserving negative odd-coordinate rounding rather than replacing
 division with an arithmetic shift.
 
+Round 28 adds `iObjectRestorePosition` (prototype `0x80046054`),
+`imovementGobjIsFrozen` (`0x80067D38`), and
+`MovementGobjRegisterCharacterFacing` (`0x80068DC4`). All three complete
+named intervals equal the uniquely located retail bodies, and all 344 bytes
+independently compile exactly on both discs. The position routine uses the
+pinned `gcc-2.7.2-psx` variant and zero-instruction constraints to preserve
+the signed stack reloads; the other two use the default CDK variant.
+All three entries are retail direct-call targets.
+Facing registration calls the same verified `GTEMath_VectorNormal` target
+as the NPC helpers, without adding the callee to matched-code credit.
+
 Rebuild against the local retail executable:
 
 ```sh
@@ -126,11 +140,9 @@ SF3 source and is documented in the shared-code batch.
 differs from retail instructions and remains local.
 The current `iSniperGetHighestSetMode` draft also remains local until its
 instruction bytes match.
-The current `imovementGobjIsFrozen`, `SetDrawTPage`,
-and `snd_GetRealMIDIStream` drafts remain local because their
+The current `SetDrawTPage` and `snd_GetRealMIDIStream` drafts remain local because their
 compiled bytes differ from retail.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
-The `iObjectRestorePosition` draft remains local until its full instruction
-span matches. `iTextGetWindowOffsets` was later independently matched using
+`iTextGetWindowOffsets` was later independently matched using
 SF3 source and is documented in the shared-code batch.
