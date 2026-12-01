@@ -170,6 +170,13 @@ uint32_t SaveVerifyData(const uint32_t *data);
 uint32_t EGSGeometry_GetDistancePoint2Plane(const uint32_t *point,
                                            const uint32_t *plane,
                                            uint32_t *output);
+uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
+                                          const uint32_t *normal,
+                                          uint32_t *output);
+uint32_t EGSGeometry_VectorReflectAboutUnitNormal(const uint32_t *vector,
+                                                  const uint32_t *normal,
+                                                  uint32_t *output);
+void iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output);
 SfAddress EGSDisplayGetPointSector(const uint8_t *display,
                                    const int32_t *position);
 void iDamageGetDir(const int32_t *source, const uint8_t *object, int32_t *output);

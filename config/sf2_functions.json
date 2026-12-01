@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Seventy-nine January 17 SF2 prototype names are attributed to reviewed retail intervals. Seventy-seven complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Eighty-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -163,6 +163,30 @@
       "target_sha256": "249b30040c6d4557743547412dd3f85d275e29f5858c14a637f7721912e9194a",
       "source_path": "src/recovered/core_round36.c",
       "sf2_prototype_address": "0x800274F8",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSGeometry_VectorReflectAboutUnitNormal",
+      "address": "0x80027520",
+      "size": 248,
+      "target_sha256": "e95484f2fe7164381b4383bfe5883d04c48273526b0b1a0dbd15efd1d65f1014",
+      "source_path": "src/recovered/core_round37.c",
+      "sf2_prototype_address": "0x800275A8",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSGeometry_VectorProjectOnPlane",
+      "address": "0x80027E9C",
+      "size": 244,
+      "target_sha256": "e5708faabad6155b4965ea57b8938e9a8a23145cb86bed4af882fa0f2844d5d1",
+      "source_path": "src/recovered/core_round37.c",
+      "sf2_prototype_address": "0x80027E90",
       "linker_symbols": {
         "EGSMathFIXMul": "0x80010654"
       },
@@ -564,6 +588,15 @@
       "target_sha256": "71073699d2c771c33e80e04cd338fcd1496fdf579aa58cff15dc56ae0c50c019",
       "source_path": "src/recovered/core_round7.c",
       "sf2_prototype_address": "0x8009AA24",
+      "assembler_flags": []
+    },
+    {
+      "name": "iAnimateFrameSaveOffLocalMatrix",
+      "address": "0x800A0BD4",
+      "size": 192,
+      "target_sha256": "5e189e1b3658402d597acf583fef690cb38cba3339068eb1d388408adf6735f2",
+      "source_path": "src/recovered/core_round37.c",
+      "sf2_prototype_address": "0x8009EE08",
       "assembler_flags": []
     },
     {

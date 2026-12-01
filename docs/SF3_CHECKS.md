@@ -138,6 +138,13 @@ original SF1 source lead's attribution. No new unimported hit remains.
 Two independently reconstructed SF2 checksum/geometry bodies are shared
 as new peer leads.
 
+Round 37 checks SF3 main `7c88a31`: 121 named intervals,
+94 unique SF2 hits, and no new unimported raw spans. Its new table-hook
+and system-initialization sources require independent SF2 data bindings;
+SF3's 24-byte initialization is not SF2's 16-byte interval. Neither is
+counted here. Three exact SF2 vector-plane and matrix-save sources are
+shared as new independent leads.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-four independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

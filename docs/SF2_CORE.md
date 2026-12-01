@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Seventy-nine January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Seventy-seven
+Eighty-two January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Eighty
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
 direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
@@ -29,6 +29,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
+| `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
+| `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
 | `GameCameraSetCollision` | `0x80035858` | 8 | Sets the camera's collision-state byte |
@@ -71,6 +73,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iDamageGetDir` | `0x80087D70` | 124 | Computes a direction vector from the source and an object position with inverted Y |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
+| `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | 192 | Copies a 32-byte local matrix and reflects its rotation and translation Y components |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `iUseUpdateStringData` | `0x800AA4F8` | 156 | Removes one parallel-array entry and fills the new-count slot with sentinels |
@@ -92,8 +95,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **6,992 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **9,956 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **7,676 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **10,640 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -241,6 +244,24 @@ keeps the first two products distinct through the third call.
 Both compile exactly on both discs with CDK. The separately imported
 208-byte point-sector query is documented in [shared code](SHARED_CODE.md).
 
+Round 37 adds three routines from `core_round37.c`, totaling 684 bytes.
+Each complete January interval has one aligned exact retail hit.
+Projection has direct callers at `0x80054EA0` and `0x80054EC0`; matrix save
+has direct callers at `0x800A1350`, `0x800A1374`, and `0x800A1398`.
+Reflection immediately follows the verified point-to-plane body in both
+the January map and retail. No in-scope direct caller was found for it,
+so no caller or runtime-use claim is made.
+
+Both vector helpers call the externally attributed `EGSMathFIXMul` six
+times. They preserve the original modular dot sum, stack coefficient
+reloads, and component load/store ordering. Reflection doubles the
+coefficient with a wrapping shift for each scaling call. Empty operand
+constraints retain the original value lifetimes and scheduling; they
+emit no instructions. Matrix save copies the matrix referenced at frame offset
+`0x20` through two 16-byte chunks, negates rotation halfwords 1/3/5/7
+and translation Y, and preserves the observed identity stores and
+padding halfword. All three compile exactly on both discs with CDK.
+
 Rebuild against the local retail executable:
 
 ```sh
@@ -267,8 +288,7 @@ The sector-light getter was also investigated from retail MIPS. Its initial C
 draft did not reproduce the full bytes and was not promoted into the verified
 source batch. The temporary face-proximity-bit routine was later matched using
 SF3 source and is documented in the shared-code batch.
-`SaveVerifyData` was investigated in an earlier round; its C draft still
-differs from retail instructions and remains local.
+The earlier `SaveVerifyData` draft was resolved and promoted in round 36.
 The current `iSniperGetHighestSetMode` draft also remains local until its
 instruction bytes match.
 The current `SetDrawTPage` and `snd_GetRealMIDIStream` drafts remain local

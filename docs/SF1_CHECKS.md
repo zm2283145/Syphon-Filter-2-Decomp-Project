@@ -101,3 +101,8 @@ independently verified adaptation, while retaining the original SF1 lead's
 attribution. SF1 separately certified its different 212-byte ABI/global
 variant at that commit; it is not claimed equivalent.
 Two new SF2 checksum/geometry sources are shared for independent checking.
+
+Round 37 checks SF1 main `47e3348` again: 182 exact ledger functions,
+20 unique SF2 hits, and no new unimported spans; its source ledger is
+current. Three independently exact SF2 vector-plane and matrix-save
+sources are shared for independent confirmation.
