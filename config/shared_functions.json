@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and five SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and six SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplaySetFogColor",
@@ -137,6 +137,16 @@
       "assembler_flags": []
     },
     {
+      "name": "iTranslateString",
+      "address": "0x800A58AC",
+      "size": 132,
+      "target_sha256": "45b9ce1f3e110300c1567c33aa5b1fff26e0eee795cfd877b78139269b5c4109",
+      "source_path": "src/recovered/sf3_shared.c",
+      "sf2_prototype_address": "0x800A0664",
+      "sf3_retail_address": "0x800A8464",
+      "assembler_flags": []
+    },
+    {
       "name": "TextSpriteInitialize",
       "address": "0x800A5AFC",
       "size": 76,
@@ -203,5 +213,5 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "11b362ab16bf41a261192566a410921d0f37b12c"
+  "sf3_source_commit": "e87ffc746a7c2992562b5593786722ca3d2dac26"
 }

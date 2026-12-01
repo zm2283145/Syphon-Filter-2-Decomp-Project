@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirty-two January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Thirty-four January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -55,6 +55,15 @@
       "target_sha256": "b8b7d018059d40106ea1f0512165c79e034fcf20535ff2ea11706d3e3d81acbe",
       "source_path": "src/recovered/core_round8.c",
       "sf2_prototype_address": "0x800259E0",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameVelocityToMilesPerHour",
+      "address": "0x8002D0E8",
+      "size": 76,
+      "target_sha256": "700bd11413a4578aa0c1cb95810e871a5f3a1d9e577c999678e439fc758f32ab",
+      "source_path": "src/recovered/core_round14.c",
+      "sf2_prototype_address": "0x8002D3A4",
       "assembler_flags": []
     },
     {
@@ -271,6 +280,15 @@
       "target_sha256": "ca97bb54edac0e68e757a06d6a25eb10c8fea745f5234450b15d0997d759bf42",
       "source_path": "src/recovered/core_round10.c",
       "sf2_prototype_address": "0x800F2780",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_GetDopplerPitchMod",
+      "address": "0x800F8744",
+      "size": 56,
+      "target_sha256": "fbe849cb8294cbd0cb292215ab245048ee983de70bfe69f826ffca6f7967ae71",
+      "source_path": "src/recovered/core_round14.c",
+      "sf2_prototype_address": "0x800F66A4",
       "assembler_flags": []
     },
     {

@@ -153,5 +153,8 @@ void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event);
 void TextSpriteInitialize(uint8_t *sprites, uint32_t count);
 void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
                                                  uint8_t *projection);
+int32_t GameVelocityToMilesPerHour(int32_t value);
+int32_t snd_GetDopplerPitchMod(int32_t value);
+void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
 
 #endif

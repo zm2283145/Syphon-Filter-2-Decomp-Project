@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirty-two January 17 SF2 prototype linker-map names have one aligned exact-byte
+Thirty-four January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -14,6 +14,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayGetHA` | `0x80015D84` | 68 | Finds a display HA item by type, or returns the first for a negative type |
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
+| `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
 | `iGameCameraFindFirstFixedCamWithMatchingCameraMode` | `0x80036C40` | 64 | Finds a fixed camera with the requested mode |
@@ -38,11 +39,12 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 | `GetTPage` | `0x800F4860` | 60 | Packs texture page mode and position bits; excludes trailing padding nop |
+| `snd_GetDopplerPitchMod` | `0x800F8744` | 56 | Scales a signed pitch value through the observed integer ratio |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **2,072 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **3,244 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **2,204 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **3,508 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -75,8 +77,10 @@ until their instruction bytes match.
 The `EGSDisplayBuildPoly3F`, `EGSDisplayBuildPoly3G`, and
 `EGSDisplayBuildLineG` drafts have the right lengths but different instruction
 ordering and also remain local.
-The current `imovementGobjIsFrozen`, `iTranslateString`, `SetDrawTPage`,
+The current `imovementGobjIsFrozen`, `SetDrawTPage`,
 and `snd_GetRealMIDIStream` drafts remain local because their
 compiled bytes differ from retail.
+`iTranslateString` was later matched using SF3 source and is documented in
+the shared-code batch.
 The `iObjectRestorePosition` and `iTextGetWindowOffsets` drafts also remain
 local until their full instruction spans match.
