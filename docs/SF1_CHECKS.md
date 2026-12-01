@@ -46,6 +46,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After the frozen-state, character-facing, and position helpers, Nov. 30, 2026 | `163ce1d` | 171 | 17 | 0 | SF1 source changed since its ledger; no new unique ledger hits |
 | During the GP setter batch, Nov. 30, 2026 | `163ce1d` | 178 | 20 | 1 | SF1 ledger source current; new point-source frame setter independently compiled here for 8 exact bytes on both discs |
 | After eight short SF2-specific routines, Nov. 30, 2026 | `163ce1d` | 178 | 20 | 0 | SF1 ledger source current; all unique hits already imported |
+| After the timer helper, Nov. 30, 2026 | `d0c6638` | 178 | 20 | 0 | SF1 ledger source current; relocated timer global independently bound and compiled, rather than counted as a raw cross-game byte hit |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global
@@ -66,3 +67,10 @@ against both actual SF2 retail executables, independently of the older SF1
 staged ledger. Their 88 bytes now count as verified SF2 C. The flashlight
 function's duplicate suffix and target disambiguation are documented in
 [the shared-code batch](SHARED_CODE.md).
+
+Round 31 independently imports SF1's `GameSysIsTime` after locating its full
+SF2 January mapped body and retail entry with the global-address relocation
+accounted for. The actual retail load names `gExeTick` at `0x8011F604`; both
+disc builds reproduce all 28 bytes. SF1's `getShift` and `_spu_getInTransfer`
+did not yield confirmed SF2 bodies, and its 24-byte joystick helper remains
+distinct from SF2's independently recovered 28-byte version.

@@ -225,6 +225,7 @@ extern uint32_t gCollideXZ;
 extern uint16_t gCollideY;
 extern uint32_t gFineCollideXZ;
 extern SfAddress gInfraredModel;
+extern volatile uint32_t gExeTick;
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
@@ -237,5 +238,6 @@ void JoystickDirInputDeactivate(const uint8_t *object, uint32_t value,
 void iJoystickUpdateLookState(const uint8_t *object);
 uint32_t MovementGobjGetPivotPointHeightAboveLowestPoint(const uint8_t *object);
 void PickupSetDataIDs(uint32_t packed, uint16_t *bit6, uint16_t *data_id);
+int32_t GameSysIsTime(uint32_t start, uint32_t duration);
 
 #endif

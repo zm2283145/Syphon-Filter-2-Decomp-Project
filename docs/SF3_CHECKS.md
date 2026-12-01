@@ -98,6 +98,11 @@ Round 30 checks the SF3 working tree at `06fe46c`: 93 named intervals,
 79 unique SF2 hits, and no new unimported spans. Eight newly reconstructed
 short SF2 routines were shared with the peer for independent confirmation.
 
+After round 31's timer import, the SF3 working tree at `1df6ade` supplied
+100 named intervals and 83 unique SF2 hits, with no new unimported spans.
+The peer's independently adapted frozen-state routine is 120 bytes, not
+SF2's 104-byte body; no cross-game equality or new SF2 match is claimed.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

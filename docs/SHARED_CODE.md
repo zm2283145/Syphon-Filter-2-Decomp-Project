@@ -2,13 +2,13 @@
 
 The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
-display helpers, followed by a point-source frame setter. Each imported
-function was independently located and named against SF2's prototype and
-retail evidence.
+display helpers, followed by a point-source frame setter and timer query.
+Each imported function was independently located and named against SF2's
+prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All nineteen matched exactly.
+bytes with the supplied SF2 retail bytes. All twenty matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -25,6 +25,7 @@ bytes with the supplied SF2 retail bytes. All nineteen matched exactly.
 | `EGSMath_VectorINTtoFIX` | `0x80022940` | 56 | main |
 | `EGSMathINT_Solve2LinearEquationsIn2Unknowns` | `0x80023508` | 148 | main |
 | `EGSHogGetBlockCount` | `0x80026D04` | 36 | main |
+| `GameSysIsTime` | `0x8002C7DC` | 28 | main |
 | `SpriteSetMultiXY` | `0x800568A4` | 120 | main |
 | `CobjAddCollisionBoxGobj` | `0x800975AC` | 80 | main |
 | `CobjRemoveCollisionBoxGobj` | `0x800975FC` | 32 | main |
@@ -32,7 +33,7 @@ bytes with the supplied SF2 retail bytes. All nineteen matched exactly.
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The eighteen main routines total **916 exact bytes**. The overlay routine adds
+The nineteen main routines total **944 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -80,8 +81,8 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **2,728 exact main-code bytes** in
-41 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **2,756 exact main-code bytes** in
+42 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -102,7 +103,8 @@ without host-C undefined shifts.
 Round 29 adds the SF1 point-source frame setter from the peer's current
 `upstream_named_reuse.c`, with its observed source-file hash recorded in the
 manifest. Its complete 8-byte January interval matches retail, and the
-adapted C independently compiles exactly on both discs.
+adapted C independently compiles exactly on both discs. SF1 subsequently
+pinned the source in `d0c6638`.
 
 The same round imports two collision setters from SF3 commit `06fe46c`.
 SF2's actual retail entry at `0x800F8598` reaches the 8-byte GP initialization
@@ -120,8 +122,24 @@ not complete original declarations. The manifest preserves startup
 fingerprints as attribution evidence; startup and data bytes receive no
 additional matching credit.
 
-Eleven main routines have corroborating names and exact spans in the SF1 and
-SF2 prototype maps. `SpriteSetMultiXY` is the useful exception: the older
+Round 31 imports `GameSysIsTime` from SF1 `d0c6638`, preserving unsigned
+32-bit elapsed-time wraparound. The January map names its complete 28-byte
+body at `0x8002CA64` and `gExeTick` at `0x8011D4AC`. The uniquely located
+retail interval at `0x8002C7DC` differs only in the global-load address;
+its adjacent initialization/table-hook/update sequence corroborates the
+entry, and it is a retail direct-call target. Decoding the actual retail
+load establishes `gExeTick = 0x8011F604`, also referenced by retail stores.
+This is GP plus `0x9A0`, versus prototype GP plus `0x9E0`: a single GP delta
+must not be applied blindly to other globals. A plain external volatile
+32-bit declaration and the verified linker binding compile to all 28 bytes
+on both discs. The default forced-G0 assembler path preserves this absolute
+load; the GP-relative collision setters use their explicit per-function
+override instead. Prototype bytes, data, and neighboring routines do not
+receive matching credit.
+
+In the initial SF1 batch, eleven main routines have corroborating names and
+exact spans in the SF1 and SF2 prototype maps. `SpriteSetMultiXY` is the
+useful exception: the older
 SF1 prototype had a different list-based implementation, while SF1 retail
 and SF2 retail have identical array-based code. Its SF2 January prototype
 map names the same routine. The overlay function is mapped to `init.text` in

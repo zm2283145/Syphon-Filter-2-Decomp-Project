@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Nineteen SF1-derived and twenty-three SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. The collision setters bind independently traced retail GP/global addresses, not another build's addresses. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty SF1-derived and twenty-three SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -477,7 +477,26 @@
       "sf1_retail_address": "0x800CD61C",
       "sf1_source_path": "src/recovered/upstream_named_reuse.c",
       "sf1_observed_source_sha256": "7cb391847c301ade393680e1fcdcb732b8e38745553f28927d4c0c580f5f3a8c",
+      "sf1_source_commit": "d0c663884e46849438a3646ca7e3829b50a3bc83",
       "sf2_prototype_address": "0x800174E0",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameSysIsTime",
+      "address": "0x8002C7DC",
+      "size": 28,
+      "target_sha256": "90bbd390c10572e6c33053f7078d1f922a66a5481d7363ba179689cc3bb1fcb7",
+      "source_path": "src/recovered/sf1_reuse_round31.c",
+      "sf1_retail_address": "0x80016AE0",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_source_commit": "d0c663884e46849438a3646ca7e3829b50a3bc83",
+      "sf2_prototype_address": "0x8002CA64",
+      "sf2_prototype_symbols": {
+        "gExeTick": "0x8011D4AC"
+      },
+      "linker_symbols": {
+        "gExeTick": "0x8011F604"
+      },
       "assembler_flags": []
     },
     {
