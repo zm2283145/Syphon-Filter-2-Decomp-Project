@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-four SF1-derived and thirty-seven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-four SF1-derived and thirty-eight SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -1431,6 +1431,97 @@
       "sf3_source_path": "src/recovered/display_request_animate_hmd.c",
       "sf3_source_git_blob": "1da0e00303bc8cd059895c06d0cc65d7deabffd9",
       "source_adaptation": "Pinned SF3 55faadb source; local include/minimum-view names and independently grounded SF2 data/callee bindings only."
+    },
+    {
+      "name": "ParticleInitLifeColor",
+      "address": "0x8006d4ec",
+      "size": 88,
+      "source_path": "src/recovered/particle_life_color.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "sf2_particle_life_color_word0": "0x8011f754",
+        "sf2_particle_life_color_word1": "0x8011f758",
+        "sf2_particle_life_color_word2": "0x8011f75c",
+        "sf2_particle_life_color_word3": "0x8011f760",
+        "gCameraArray": "0x80120900"
+      },
+      "target_sha256": "a3472940f0fa574d988ee46d3ac574c48f059284fbe9e731949608867b83e151",
+      "sf3_source_commit": "20298a8b8713269083902c3dd5202edaaa04ede8",
+      "sf2_prototype_address": "0x8006c910",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "6231cea5f96e2c4b1e7c9dcfaedc8cff3379b8c28efcd9454399877cf75e9a83",
+      "prototype_c_verified": true,
+      "behavior_notes": "Read canonical camera LHUflags+6 BEFORE life store. FULL life->word0; bit10 selects nonnegative signed byteRGBsum>>2<<8 for word1, otherwise FULL unmodified32bit color. Always zero BOTH word2/word3. Sum0..765 avoids signed overflow/negative shifts. Reuse existing incomplete camera address/min8 flag view and FOUR separately linked NoIR words; no sniper/weapon guard, invented alias/storage or companion credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x10",
+          "target_relative": "0x44"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x48"
+        }
+      ],
+      "genuine_call_bindings": [],
+      "gp_bindings": [
+        {
+          "offset": "0x8",
+          "symbol": "sf2_particle_life_color_word0",
+          "retail": "0x8011f754",
+          "prototype": "0x8011d5f0"
+        },
+        {
+          "offset": "0x38",
+          "symbol": "sf2_particle_life_color_word1",
+          "retail": "0x8011f758",
+          "prototype": "0x8011d5f4"
+        },
+        {
+          "offset": "0x44",
+          "symbol": "sf2_particle_life_color_word1",
+          "retail": "0x8011f758",
+          "prototype": "0x8011d5f4"
+        },
+        {
+          "offset": "0x48",
+          "symbol": "sf2_particle_life_color_word2",
+          "retail": "0x8011f75c",
+          "prototype": "0x8011d5f8"
+        },
+        {
+          "offset": "0x4c",
+          "symbol": "sf2_particle_life_color_word3",
+          "retail": "0x8011f760",
+          "prototype": "0x8011d5fc"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8006d4ec"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8006c910"
+      ],
+      "actual_main_jal_sites": [
+        "0x8006e44c",
+        "0x80071cec",
+        "0x80072524",
+        "0x80072594",
+        "0x800726cc",
+        "0x80073260",
+        "0x800737f0",
+        "0x80073dd0",
+        "0x80074c4c"
+      ],
+      "compiler_control": "Natural PSX C with existing profile/G8 controls only. These NEW bodies add no assembly, register constraints, volatile/barriers, padding, compiler sweeps or matcher-policy changes.",
+      "sf3_retail_address": "0x8006F95C",
+      "sf3_size": 88,
+      "sf3_source_path": "src/recovered/particle_life_color.c",
+      "sf3_source_git_blob": "b35621dea197de1b7792f9da180641128f520dbc",
+      "source_adaptation": "Pinned SF3 20298a8 source; include/global names and independently grounded canonical SF2 bindings only. Peer attributes only the RGBsum idea to PUBLIC SF1 f6 draft, not its private136 or whole SF1 C equivalence."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

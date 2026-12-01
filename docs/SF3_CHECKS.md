@@ -538,6 +538,22 @@ receive no extra C credit. Both new bodies use natural PSX C without
 assembly, constraints or matcher changes. SF1 remains at already-read
 `f6cc2a3`; no unchanged source cohort is rescanned.
 
-See the [shared-code batch](SHARED_CODE.md) for the thirty-seven independently
+Round 69 authenticates only the new source/header deltas at SF3
+`e095c90`, `c4b4205` and `20298a8`. The first two consume SF2's already
+canonical cache/pause and close/script sources and confer no duplicate
+credit. The new life/color88 independently matches both actual SF2
+inputs at `0x8006D4EC` and the complete named January original at
+`0x8006C910`, with the existing natural PSX/G8/SDA profile.
+
+Its camera LHU +6 bit `0x10`, pre-store flag read, nonnegative signed
+RGB sum, full non-IR color and both trailing clears are retained.
+The canonical incomplete camera address and four NoIR word bindings
+are reused; no sniper/weapon guard, original array layout or new storage
+is inferred. SF3's source credit is distinct from SF1's public RGB-sum
+lead and unconsumed private implementation. SF1's new `38635ff` model12
+is already canonical. Both actual peer heads are checked; unchanged
+cohorts and the peers' ongoing discoveries are not rescanned.
+
+See the [shared-code batch](SHARED_CODE.md) for the thirty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

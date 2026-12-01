@@ -371,3 +371,12 @@ There is no new source delta to authenticate or import; unchanged
 sources and the non-equivalent color72 body are not rescanned.
 The new native system wrappers and SF3 SDK ports retain their separate
 source attribution and independently verified SF2 boundaries.
+
+Round 69 authenticates and reads only SF1 `38635ff`'s new C/header
+and retained-source/dispatch delta. Its model-register12 is already
+canonical in SF2, so no additional function or SDK-neighbor credit is
+added. The new native queue/level routines are independently authored;
+the life/color88 port uses SF3's pinned `20298a8` body. SF1's public
+RGB-sum idea is not a claim to its private136 or whole-C equivalence.
+Both actual peer heads are checked at round end without rescanning
+unchanged sources.

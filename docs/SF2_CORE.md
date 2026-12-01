@@ -61,7 +61,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
 | `iSysCloseWindows` | `0x8002A300` | 56 | Forwards the full demo-window word unless it is -1, then stores -1 after removal |
+| `SysChangeLevel` | `0x8002A338` | 436 | Clears the measured rectangle, loads level resources, then pushes or halts and always updates the continue word |
 | `SysScriptEvent` | `0x8002A4EC` | 44 | Splits message word +12 into unsigned high/low halves for the genuine script-event call |
+| `SysCopyMsgQueue` | `0x8002AFA4` | 300 | Snapshots the signed count once, copies seven-word messages in five priority passes, then publishes counts |
 | `SysLoadTextureCacheOverlay` | `0x8002B354` | 132 | Clears an absent name or loads/copies a changed mutable cache name, ignoring loader status |
 | `iSysFinallyPause` | `0x8002B698` | 240 | Preserves native camera flags, reloaded multiplayer selection, object-mode call and final state pop |
 | `StallOverlayCallback` | `0x8002B788` | 16 | Sets the observed stall-loaded byte; identified by its genuine callback producer |
@@ -174,8 +176,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 161 routines add **18,156 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **22,580 main bytes** and **52 `INIT.OVL` bytes**.
+These 163 routines add **18,892 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **23,404 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1266,6 +1268,41 @@ signed-ABS PSX form has the correct size but different registers, and one
 bounded existing-CDK check is 468 bytes. Prior stream/HOG/overlay/fade
 and starter exclusions remain unchanged. The two newly verified SF3
 SDK ports are separately attributed in the shared ledger.
+
+Round 69 adds `SysCopyMsgQueue` at `0x8002AFA4` (300 bytes) and
+`SysChangeLevel` at `0x8002A338` (436 bytes), using natural PSX C.
+Both complete bodies independently match both actual discs. Only the
+queue copier also matches its whole named January interval; the level
+changer's 368-byte original is explicitly reference-only.
+
+The queue count is snapshotted once: its outer backedge targets the NOP
+after the initial count load, not that load. Five priority passes retain
+source order, type-zero filtering and conditional EOL suppression of
+types 9/15. The genuine `EGSMiscMemcpy` argument is seven words, not
+seven bytes; retaining that call preserves its block-copy and partial
+overlap behavior. Source type clearing follows the call, and input count
+clearing precedes output count publication. Header4/cursor8 are minimum
+biased access views, not array capacities or original message types.
+The helper's inspected 100 bytes confer no helper C credit.
+
+The native level changer has three full input words, a measured eight-byte
+rectangle/ClearImage/DrawSync prefix, unsigned level clamp at 43 and
+signed multiplayer split at 23. Both name lookups reload the signed
+level halfword. Existing heap/state functions retain their own credit;
+the multiplayer byte-address view reuses the canonical byte without
+allocating storage. After either Push12 or Halt4, the full continue
+word is always the inverse of the full second input. The original instead
+has two observed inputs, an extra song call and a conditional continue
+store, so it is not equated with the native C.
+
+The 200-byte native stack frame fixes the rectangle and three observed
+argument reservations without claiming original local types or string
+capacities. Format/name/destination bindings contain addresses only, no
+extracted payload. The sound-init and clear-below symbols are authored
+roles for genuine out-of-core call operands, paired with named original
+calls; no runtime overlay/file mapping, complete callee ABI or callee C
+implementation is claimed. Earlier loader/fade/starter timeboxes remain
+uncredited. The new SF3 life-color88 port is separately attributed.
 
 Rebuild against the local retail executable:
 

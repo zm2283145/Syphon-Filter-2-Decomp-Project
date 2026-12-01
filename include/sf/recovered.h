@@ -90,6 +90,16 @@ typedef struct SfSystemMessageView {
     uint8_t unknown_00[12];
     uint32_t event;
 } SfSystemMessageView;
+typedef struct SfSystemMessageQueueView {
+    int32_t count;
+} SfSystemMessageQueueView;
+typedef struct SfSystemMessageCursorView {
+    uint8_t unknown_00[4];
+    uint16_t type, priority;
+} SfSystemMessageCursorView;
+typedef struct SfRectangleView {
+    int16_t x, y, width, height;
+} SfRectangleView;
 typedef struct SfParticleAngleView {
     uint16_t half_00, half_02;
     uint32_t word_04;
@@ -399,9 +409,12 @@ extern uint32_t sf2_packet_area_word0, sf2_packet_area_word1;
 extern uint32_t sf2_packet_area_reserved, sf2_packet_area_base;
 extern uint32_t sf2_packet_area_current;
 int32_t DrawSync(int32_t mode);
+void ClearImage(const SfRectangleView *rectangle, uint32_t red,
+                uint32_t green, uint32_t blue);
 void ParticleInitAngle(uint32_t first, uint32_t second, uint32_t third);
 extern SfParticleAngleView sf2_particle_angle;
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
+void ParticleInitLifeColor(uint32_t life, uint32_t color);
 extern uint32_t sf2_particle_life_color_word0, sf2_particle_life_color_word1;
 extern uint32_t sf2_particle_life_color_word2, sf2_particle_life_color_word3;
 void iSysFinallyPause(void);
@@ -436,6 +449,23 @@ void iSysCloseWindows(void);
 extern int32_t mDemoWin;
 void SysScriptEvent(const SfSystemMessageView *message);
 void ScriptEvent(uint32_t first, uint32_t second);
+void SysCopyMsgQueue(uint8_t *input, uint8_t *output);
+extern uint8_t gInEOLState;
+void EGSMiscMemcpy(void *destination, const void *source, uint32_t words);
+void SysChangeLevel(int32_t level, uint32_t no_continue, uint32_t pushing);
+extern const SfRectangleView sf2_change_clear_rectangle;
+extern uint32_t gContinueLevel[];
+extern uint8_t sf2_change_multiplayer[];
+extern int16_t sf2_level_index[];
+extern const SfAddress sf2_level_names[];
+extern const char sf2_change_fog_format[], sf2_change_sound_format[];
+extern char sf2_change_overlay_name[];
+extern uint8_t sf2_change_overlay_destination[];
+extern SfAddress gLevelStartHeap[], gLevelPostSoundHeap[];
+void EGSFileOpenFog(char *name);
+void sf2_change_init_sound(char *name, uint32_t second, void *third,
+                           uint32_t fourth);
+void sf2_change_clear_heap(SfAddress heap);
 void TextInitialize(uint32_t value);
 extern const SfOffset4 sf2_text_camera_defaults;
 extern uint8_t sf2_text_camera_parameter;

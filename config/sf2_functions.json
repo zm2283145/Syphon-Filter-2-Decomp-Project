@@ -6834,6 +6834,302 @@
         "actual_pointer_word": "0x8010C62C",
         "limits": "Paired complete24B static carrier differs only in this function word. No dispatch consumer C, full table layout or direct-producer claim."
       }
+    },
+    {
+      "name": "SysCopyMsgQueue",
+      "address": "0x8002afa4",
+      "size": 300,
+      "source_path": "src/recovered/sys_copy_msg_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "7cd54774d9b6bca6f8cb07286089494962c3fc5aae9ed55436c8ee634310e587",
+      "linker_symbols": {
+        "gInEOLState": "0x8011F5AC",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "sf2_prototype_address": "0x8002b18c",
+      "sf2_prototype_size": 300,
+      "sf2_prototype_sha256": "aaf86efbe2a2baecb74ae6e6d4f78f4ef563e48cc76d0e93f5759f9fdf6c9e43",
+      "prototype_c_verified": true,
+      "behavior_notes": "Snapshot signed source count ONCE. Five priority passes0..4, ascending source order, unsigned type/priority halfwords at queue-relative cursor+4/+6, stride28. Skip type0 and, only while FULL EOL byte nonzero, types9/15. Genuine EGSMiscMemcpy copies7 WORDS/28B; increment local output count BEFORE call, clear source TYPE only AFTER. Preserve helper block-copy/partial-overlap behavior, no libc memcpy/memmove replacement. Clear source count THEN publish full output count; zero/negative count accesses no records. No capacity, null guard, filtering fallback or perpass count reload added.",
+      "native_control_edges": [
+        {
+          "offset": "0x44",
+          "target_relative": "0xf0"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0xe0"
+        },
+        {
+          "offset": "0x74",
+          "target_relative": "0xcc"
+        },
+        {
+          "offset": "0x84",
+          "target_relative": "0xcc"
+        },
+        {
+          "offset": "0x98",
+          "target_relative": "0xb0"
+        },
+        {
+          "offset": "0xa0",
+          "target_relative": "0xcc"
+        },
+        {
+          "offset": "0xa8",
+          "target_relative": "0xcc"
+        },
+        {
+          "offset": "0xd8",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0xe8",
+          "target_relative": "0x40"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0xc0",
+          "target": "0x80010750",
+          "symbol": "EGSMiscMemcpy",
+          "prototype_target": "0x80010750",
+          "prototype_mapped_name": "EGSMiscMemcpy"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_full_payload_hits": [
+        "0x8002afa4"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002b18c"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a9d4"
+      ],
+      "compiler_control": "Natural PSX C with existing profile/G8 controls only. These NEW bodies add no assembly, register constraints, volatile/barriers, padding, compiler sweeps or matcher-policy changes.",
+      "count_snapshot_evidence": {
+        "single_initial_load": "0x8002AFE0",
+        "outer_backedge": "0x8002B08C",
+        "backedge_target": "0x8002AFE4",
+        "limits": "Backedge skips the count LW even if the genuine copy helper aliases/mutates source header. Header4/cursor8 are minimum biased views only; copied record28 is not a declared array capacity."
+      },
+      "copy_helper_reference": {
+        "actual_and_original": "0x80010750",
+        "mapped_size": 100,
+        "word_count_argument": 7,
+        "copied_bytes": 28,
+        "limits": "Actual/reference loads/stores establish count units and overlap behavior only. No helper C credit."
+      }
+    },
+    {
+      "name": "SysChangeLevel",
+      "address": "0x8002a338",
+      "size": 436,
+      "source_path": "src/recovered/sys_change_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5589b6a18016811f52be01cd84f500a84938d5e3be0aa6e74e140db4eb266fd5",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_change_clear_rectangle": "0x8011EEBC",
+        "ClearImage": "0x800F1508",
+        "DrawSync": "0x800F1384",
+        "gContinueLevel": "0x8011F61C",
+        "sf2_level_index": "0x8012B02C",
+        "sf2_change_multiplayer": "0x8011F624",
+        "sf2_level_names": "0x8010C874",
+        "sf2_change_fog_format": "0x80109020",
+        "sf2_change_sound_format": "0x8010903C",
+        "sf2_change_overlay_name": "0x80109030",
+        "sf2_change_overlay_destination": "0x80158878",
+        "EGSFileOpenFog": "0x8002608C",
+        "SysLoadOverlay": "0x8002B4C4",
+        "gLevelStartHeap": "0x8011EF00",
+        "gLevelPostSoundHeap": "0x8011EF08",
+        "EGSMemSetHeap": "0x80025B48",
+        "EGSMemGetHeap": "0x80025B54",
+        "sprintf": "0x800F045C",
+        "sf2_change_init_sound": "0x80168298",
+        "sf2_change_clear_heap": "0x8015CF84",
+        "SysStatePush": "0x8002BC44",
+        "SysHalt": "0x8002BDC0"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x8002a59c",
+      "sf2_prototype_size": 368,
+      "sf2_prototype_sha256": "fedfec5866250262c3c31309b45a5402e127feb04c7978144f820d15627d8c49",
+      "prototype_c_verified": false,
+      "behavior_notes": "Copy measured8B alignment2 rectangle; ClearImage(rect,0,0,0), DrawSync0 BEFORE unsigned level>=43 clamp0. Clear full continue word, SH level and set canonical multiplayer BYTE from signed level>=23. RELOAD signed-halfword level for each of two indexed names; address-only formats/name/destination, statuses ignored. Fog/open-overlay/SetHeap/startheap; native four-word sound role with opaque stack argument, GetHeap/storepostheap/ClearHeapBelow role. FULL input2 chooses Push12/Halt4, then ALWAYS full continue=!FULLinput1. No old PlaySong call, fallback, filename/asset payload or overlay/callee C credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x68",
+          "target_relative": "0x78"
+        },
+        {
+          "offset": "0x88",
+          "target_relative": "0xa0"
+        },
+        {
+          "offset": "0x98",
+          "target_relative": "0xac"
+        },
+        {
+          "offset": "0x168",
+          "target_relative": "0x180"
+        },
+        {
+          "offset": "0x178",
+          "target_relative": "0x18c"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x54",
+          "target": "0x800f1508",
+          "symbol": "ClearImage",
+          "prototype_target": "0x800ef300",
+          "prototype_mapped_name": "ClearImage"
+        },
+        {
+          "offset": "0x5c",
+          "target": "0x800f1384",
+          "symbol": "DrawSync",
+          "prototype_target": "0x800ef17c",
+          "prototype_mapped_name": "DrawSync"
+        },
+        {
+          "offset": "0xd4",
+          "target": "0x800f045c",
+          "symbol": "sprintf",
+          "prototype_target": "0x800ee470",
+          "prototype_mapped_name": "sprintf"
+        },
+        {
+          "offset": "0xdc",
+          "target": "0x8002608c",
+          "symbol": "EGSFileOpenFog",
+          "prototype_target": "0x80026038",
+          "prototype_mapped_name": "EGSFileOpenFog"
+        },
+        {
+          "offset": "0xf4",
+          "target": "0x8002b4c4",
+          "symbol": "SysLoadOverlay",
+          "prototype_target": "0x8002b6ac",
+          "prototype_mapped_name": "SysLoadOverlay"
+        },
+        {
+          "offset": "0x104",
+          "target": "0x80025b48",
+          "symbol": "EGSMemSetHeap",
+          "prototype_target": "0x8002592c",
+          "prototype_mapped_name": "EGSMemSetHeap"
+        },
+        {
+          "offset": "0x130",
+          "target": "0x800f045c",
+          "symbol": "sprintf",
+          "prototype_target": "0x800ee470",
+          "prototype_mapped_name": "sprintf"
+        },
+        {
+          "offset": "0x144",
+          "target": "0x80168298",
+          "symbol": "sf2_change_init_sound",
+          "prototype_target": "0x80169a44",
+          "prototype_mapped_name": "SysInitSound",
+          "limits": "AUTHORED paired call role; genuine native JAL operand outside main scope. No runtime overlay/file mapping, contents or callee C implementation claimed."
+        },
+        {
+          "offset": "0x14c",
+          "target": "0x80025b54",
+          "symbol": "EGSMemGetHeap",
+          "prototype_target": "0x80025938",
+          "prototype_mapped_name": "EGSMemGetHeap"
+        },
+        {
+          "offset": "0x160",
+          "target": "0x8015cf84",
+          "symbol": "sf2_change_clear_heap",
+          "prototype_target": "0x8015e5ec",
+          "prototype_mapped_name": "ClearHeapBelow",
+          "limits": "AUTHORED paired call role; genuine native JAL operand outside main scope. No runtime overlay/file mapping, contents or callee C implementation claimed."
+        },
+        {
+          "offset": "0x170",
+          "target": "0x8002bc44",
+          "symbol": "SysStatePush",
+          "prototype_target": "0x8002bdcc",
+          "prototype_mapped_name": "SysStatePush"
+        },
+        {
+          "offset": "0x180",
+          "target": "0x8002bdc0",
+          "symbol": "SysHalt",
+          "prototype_target": "0x8002bfa4",
+          "prototype_mapped_name": "SysHalt"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_full_payload_hits": [
+        "0x8002a338"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002a59c"
+      ],
+      "actual_main_jal_sites": [],
+      "compiler_control": "Natural PSX C with existing profile/G8 controls only. These NEW bodies add no assembly, register constraints, volatile/barriers, padding, compiler sweeps or matcher-policy changes.",
+      "prototype_control_edges": [
+        {
+          "offset": "0x18",
+          "target_relative": "0x24"
+        },
+        {
+          "offset": "0x38",
+          "target_relative": "0x50"
+        },
+        {
+          "offset": "0x48",
+          "target_relative": "0x5c"
+        },
+        {
+          "offset": "0x128",
+          "target_relative": "0x140"
+        },
+        {
+          "offset": "0x138",
+          "target_relative": "0x154"
+        }
+      ],
+      "original_exclusion": "Complete mapped368B original is REFERENCE ONLY: no ClearImage/DrawSync prefix, has SysPlaySong(3,0,0,0), observed TWO inputs and continue=1 only on halt branch. Native436 has THREE full inputs and unconditional final inversion. Not compiled/equated from this native source.",
+      "minimum_data_evidence": {
+        "rectangle": {
+          "retail": "0x8011EEBC",
+          "bytes": 8,
+          "alignment": 2,
+          "address_producer": "0x8002A35C"
+        },
+        "mapped_original_roles": {
+          "gContinueLevel": "0x8011D4C4",
+          "sf2_level_index": "gSysInfo+0 at0x8012C5FC",
+          "sf2_level_names": "gLevelNames at0x8010A7C0",
+          "gLevelStartHeap": "0x8011CDC0",
+          "gLevelPostSoundHeap": "0x8011CDC8"
+        },
+        "multiplayer_alias": "Incomplete byte-address view reuses canonical gMultiPlayerFlag8011F624. No storage/alias/duplicate credit.",
+        "limits": "Array declarations are incomplete address views only, not original declarations/capacities. Formats/name/destination are address-only, with no extracted payload. Genuine observed runtime call operands do NOT establish overlay file mappings."
+      },
+      "stack_arguments": {
+        "frame": 200,
+        "rectangle": "sp+0x10",
+        "sound_name": "sp+0x18",
+        "opaque_sound_argument": "sp+0x38",
+        "fog_name": "sp+0x58",
+        "limits": "Pinned natural frame/argument addresses and 32/32/80-byte C reservations only; original local types, callee read/write lengths and string capacities are not asserted. No added initialization or filler."
+      }
     }
   ]
 }
