@@ -431,6 +431,22 @@ layout and original 340/native 308 assertion/lifetime distinction.
 These pinned sources are new independent SF3 leads; no regional or
 cross-game C match is inferred from shared names or field roles.
 
+Round 61 adds three native text placement/update C bodies, 636 bytes,
+as new independent SF3 leads. The triage overlap guard first excludes
+the already credited shared Translate132, whose source and inherited
+controls remain unchanged. Current January `0x800A3B90` and native
+`0x800A58AC` complete intervals independently agree, but receive no
+new source, import or alias credit. Place's signed alignment/next-glyph
+read order, Move's empty-string first-glyph behavior and MaybeUpdate's
+unsigned tick/external-call reloads are proved against SF2 itself.
+The 64-byte getter stays private/nonmatching. Before publication,
+the new actual `42b535c` delta is read: six source units containing
+eight independently confirmed consumers of SF2's earlier control/pool
+sources. They add no SF2 C credit. SF3's described 128-byte synchronous
+variant adds a conditional call and Unpause; it is not an unchanged
+import into the already complete, independently confirmed SF2
+104-byte body. SF3 retains that stalled variant's discovery ownership.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -63,6 +63,19 @@ typedef struct SfStreamPoolSlotView {
     SfStreamRequestView request;
     int32_t index_20;
 } SfStreamPoolSlotView;
+typedef struct SfTextGlyphView {
+    uint8_t unknown_00[8];
+    int16_t x, y;
+    uint8_t unknown_0c[2], width, unknown_0f;
+} SfTextGlyphView;
+typedef struct SfTextStringView {
+    SfAddress glyphs;
+    uint8_t unknown_04[8];
+    uint16_t count;
+    int16_t anchor_x;
+    uint8_t unknown_10[4], flags, generation, unknown_16[2];
+    SfAddress next;
+} SfTextStringView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
     uint32_t id;
@@ -315,6 +328,15 @@ void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
 int32_t GameVelocityToMilesPerHour(int32_t value);
 int32_t snd_GetDopplerPitchMod(int32_t value);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
+void iPlaceString(SfTextStringView *string);
+void iMoveString(SfTextStringView *string, int32_t x, int32_t y);
+void iMaybeTextUpdate(void);
+extern uint32_t gSystemTick[], mNextUpdate;
+extern uint8_t sf2_text_update_entry[];
+int32_t SysIsPaused(void);
+void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
+void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
+                    uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
 uint32_t MovementBasicInfoReset(uint32_t *movement, const SfOffset4 *initial);
 uint32_t MovementBasicInfoUpdate(uint32_t *movement, const SfOffset4 *position);
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);

@@ -122,6 +122,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iStopCD` | `0x800A410C` | 72 | Issues blocking commands 14/8 and sync through the actual separate SDK APIs |
 | `PauseTerrainStream` | `0x800A4A10` | 96 | Preserves the sentinel/current-node wait loop and pause-byte transition |
 | `FlushStreamRequests` | `0x800A4A84` | 252 | Cancels full-context requests with the original protected-dispatch identity |
+| `iMaybeTextUpdate` | `0x800A566C` | 172 | Tests wrapped unsigned ticks and low-byte pause state before queueing/posting the text update |
+| `iPlaceString` | `0x800A5758` | 340 | Aligns each monotonic-X glyph line using right/center/left flags and signed halfword positions |
+| `iMoveString` | `0x800A5930` | 124 | Places the first string, then translates linked glyph Y or writes the empty string's first glyph |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `iUseUpdateStringData` | `0x800AA4F8` | 156 | Removes one parallel-array entry and fills the new-count slot with sentinels |
@@ -147,8 +150,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **14,536 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **18,320 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **15,172 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **18,956 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1015,6 +1018,48 @@ the release frame/register allocation after an initial nonmatching
 292-byte form. DataStream's previous external-only metadata now
 references this separately credited body; no callee/caller bytes
 are counted twice.
+
+Round 61 reconstructs the cohesive text-placement/update family in
+`text_strings.c`: 340/124/172 bytes, all natural PSX C and independently
+exact on both actual retail executables. Complete named January intervals,
+unique native intervals, real boundaries, closed relative branches/jumps,
+three explicit absolute address pairs, three GP accesses and five genuine
+call bindings are separately checked. There are six in-scope direct calls
+to Place, one to Move and seven to MaybeUpdate in each actual image.
+
+The minimum observed string/glyph views are 28/16 bytes, not original
+declarations. Place reads signed halfword X and unsigned byte width;
+right flag `0x40` takes priority over center `0x08`, whose signed division
+by two truncates toward zero. It reads the next glyph X before checking
+the final-index bound. Line stores retain 16-bit truncation and mutable
+owner count/base reloads. A natural typed `glyph_base + (count - 1)`
+limit preserves the real arithmetic/load order; byte-offset
+reassociations left four nonmatching words and are not patched.
+
+Move caches the original glyph base, writes anchor X and reads the first
+signed Y before Place, even for an empty string. Its Y delta wraps as a
+32-bit word. It reloads count after Place, invokes the existing shared
+linked-node Translate132 only when nonzero, and otherwise reloads the
+glyph base and writes its first Y anyway. The shared implementation and
+its inherited controls stay unchanged and count once. Its complete
+132-byte January `0x800A3B90` interval is independently identical to native
+`0x800A58AC`; this does not add another callee or peer-import credit.
+
+MaybeUpdate masks only the pause result's low byte. Its overdue unsigned
+tick branch can run while paused; `tick + 1` retains word wrapping.
+`FFFFFFFF` skips only callback registration, not the eight-word
+`post(29,4,FFFE,FFFE,0,0,0,0)`. It reloads the tick after external calls
+before publishing `+1`. The registered TextUpdate address and the three
+minimum-observed external word-call ABIs are grounded by real paired
+calls/address construction; no standalone SDK/callback body equivalence
+or C credit is claimed.
+
+The overlap guard excluded the already credited Translate132 before
+reconstruction. The separate 64-byte getter remains private and uncredited:
+its best natural PSX common-result form still differs in three return
+carrier/delay words, while CDK and a return-register-hint trial also fail.
+No hint, assembly, barrier or dummy storage from those trials is present
+in the three promoted natural C bodies.
 
 Rebuild against the local retail executable:
 

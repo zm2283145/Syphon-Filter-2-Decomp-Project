@@ -303,3 +303,14 @@ SF2 `iMovementGobjUpdateMovement` helper; another actual target/ABI
 proof is required, not a name-based port. Fuzzy148 is already known
 peer material and receives no duplicate credit. SF1 retains its
 existing-source movement/current/particle discovery ownership.
+
+Round 61 continues native SF2 text placement/update discovery without
+duplicating SF1's existing-source geometry/current/particle work. The
+new 636 bytes are complete C matches on both actual SF2 executables,
+not inferred from SF1 names. The latest read `80f8873` movement lead
+has no unchanged full 228-byte signature at any aligned main-code
+position in either actual SF2 image. This is only a conservative
+prefilter, not an exclusion of adapted/relocated variants or a C match.
+The same scan finds the known Fuzzy148 at `0x800273DC` in both images
+and flags its existing source credit. No additional SF1 source or
+Fuzzy credit is introduced.

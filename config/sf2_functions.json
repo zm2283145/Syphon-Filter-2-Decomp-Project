@@ -506,18 +506,43 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0", "0x18", "0x48", "0x54"],
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x18",
+          "0x48",
+          "0x54"
+        ],
         "retail_direct_callers": [
-          "0x800127BC", "0x80012838", "0x800128B4", "0x80012D4C",
-          "0x800136FC", "0x80015F5C", "0x80016A84", "0x800175B8",
-          "0x800176D0", "0x80017D74", "0x8002C6A4", "0x80036C10",
-          "0x80036F00", "0x80042DAC", "0x80056964", "0x80061624",
-          "0x800A70A0", "0x800A7134", "0x800AF9D8", "0x800B3A04",
-          "0x800B3C8C", "0x800BE4D4", "0x800BEA58"
+          "0x800127BC",
+          "0x80012838",
+          "0x800128B4",
+          "0x80012D4C",
+          "0x800136FC",
+          "0x80015F5C",
+          "0x80016A84",
+          "0x800175B8",
+          "0x800176D0",
+          "0x80017D74",
+          "0x8002C6A4",
+          "0x80036C10",
+          "0x80036F00",
+          "0x80042DAC",
+          "0x80056964",
+          "0x80061624",
+          "0x800A70A0",
+          "0x800A7134",
+          "0x800AF9D8",
+          "0x800B3A04",
+          "0x800B3C8C",
+          "0x800BE4D4",
+          "0x800BEA58"
         ]
       },
       "behavior_notes": "Pops the free head and prepends it to the supplied list, then returns the reloaded head. The successor previous-link write is unconditional, as in the actual executable; the halfword count increment wraps.",
-      "assembler_flags": ["-G8", "--dont-force-G0"]
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSListAddToEnd",
@@ -539,12 +564,26 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0", "0x18", "0x80", "0x8C"],
-        "prototype_internal_jump_offsets": ["0x3C"],
-        "retail_direct_callers": ["0x800A3CE4", "0x800A6C34", "0x800A6E50"]
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x18",
+          "0x80",
+          "0x8C"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x3C"
+        ],
+        "retail_direct_callers": [
+          "0x800A3CE4",
+          "0x800A6C34",
+          "0x800A6E50"
+        ]
       },
       "behavior_notes": "Uses the supplied nonnull tail for a nonempty list, otherwise walks next links; an empty list receives the new head. The free successor is updated unconditionally, and the halfword count wraps.",
-      "assembler_flags": ["-G8", "--dont-force-G0"]
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSListRemove",
@@ -566,20 +605,50 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x84", "0x88", "0x8C", "0xA0"],
-        "prototype_internal_jump_offsets": ["0x64"],
+        "prototype_data_relocation_offsets": [
+          "0x84",
+          "0x88",
+          "0x8C",
+          "0xA0"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x64"
+        ],
         "retail_direct_callers": [
-          "0x80012804", "0x80012880", "0x800128FC", "0x80012DE8",
-          "0x800137AC", "0x800137CC", "0x80016044", "0x80017600",
-          "0x80017718", "0x80025E10", "0x8002C63C", "0x8002C700",
-          "0x8003531C", "0x80036F64", "0x80043BC4", "0x800620B8",
-          "0x800A408C", "0x800A47FC", "0x800A4828", "0x800A4B48",
-          "0x800A5C04", "0x800A5E20", "0x800A7DF0", "0x800A7E2C",
-          "0x800B3A50", "0x800B3AA8", "0x800BE56C"
+          "0x80012804",
+          "0x80012880",
+          "0x800128FC",
+          "0x80012DE8",
+          "0x800137AC",
+          "0x800137CC",
+          "0x80016044",
+          "0x80017600",
+          "0x80017718",
+          "0x80025E10",
+          "0x8002C63C",
+          "0x8002C700",
+          "0x8003531C",
+          "0x80036F64",
+          "0x80043BC4",
+          "0x800620B8",
+          "0x800A408C",
+          "0x800A47FC",
+          "0x800A4828",
+          "0x800A4B48",
+          "0x800A5C04",
+          "0x800A5E20",
+          "0x800A7DF0",
+          "0x800A7E2C",
+          "0x800B3A50",
+          "0x800B3AA8",
+          "0x800BE56C"
         ]
       },
       "behavior_notes": "After nonnull node/head checks, requires high byte 0x80, low 24 bits above 0xFFFF, address at most 0x801FF000, and four-byte alignment. No pool/list-membership check is inferred. Relinks neighbors, reloads node.previous for the successor, and unconditionally updates the old free head before decrementing the wrapping halfword count.",
-      "assembler_flags": ["-G8", "--dont-force-G0"]
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSListFlush",
@@ -597,10 +666,17 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_call_relocation_offsets": ["0x28"],
+        "prototype_call_relocation_offsets": [
+          "0x28"
+        ],
         "retail_direct_callers": [
-          "0x8001442C", "0x8001793C", "0x80017944", "0x8001794C",
-          "0x80017954", "0x800AF4C0", "0x800BEF5C"
+          "0x8001442C",
+          "0x8001793C",
+          "0x80017944",
+          "0x8001794C",
+          "0x80017954",
+          "0x800AF4C0",
+          "0x800BEF5C"
         ]
       },
       "behavior_notes": "Saves each next link before calling the independently matched remover and finally clears the head; it does not replace traversal with repeated head removal.",
@@ -627,8 +703,17 @@
       "entry_evidence": {
         "unique_complete_retail_interval": true,
         "unique_complete_normalized_prototype_interval": true,
-        "prototype_internal_jump_offsets": ["0x10", "0x40", "0x54", "0x7C", "0xA4"],
-        "retail_direct_callers": ["0x800AD934", "0x800ADB48"]
+        "prototype_internal_jump_offsets": [
+          "0x10",
+          "0x40",
+          "0x54",
+          "0x7C",
+          "0xA4"
+        ],
+        "retail_direct_callers": [
+          "0x800AD934",
+          "0x800ADB48"
+        ]
       },
       "behavior_notes": "Chooses 1/2/4-byte units from the OR of source/destination alignment bits. Copies forward while the signed bit count is positive, decrementing by 8/16/32; a final partial unit is copied whole. Not an exact-bit-tail or overlap-safe replacement.",
       "compiler": "gcc-2.7.2-psx",
@@ -643,73 +728,174 @@
       "sf2_prototype_address": "0x80025F10",
       "sf2_prototype_size": 248,
       "sf2_prototype_symbols": {
-        "_gp": "0x8011CACC", "gFogHeader": "0x8011CD08",
-        "strrchr": "0x800F4F58", "strcpy": "0x800F61B8",
-        "strchr": "0x800F6198", "strcmp": "0x800F61A8",
-        "CdIntToPos": "0x800F61C8", "CdSearchFile": "0x800F5818"
+        "_gp": "0x8011CACC",
+        "gFogHeader": "0x8011CD08",
+        "strrchr": "0x800F4F58",
+        "strcpy": "0x800F61B8",
+        "strchr": "0x800F6198",
+        "strcmp": "0x800F61A8",
+        "CdIntToPos": "0x800F61C8",
+        "CdSearchFile": "0x800F5818"
       },
       "linker_symbols": {
-        "_gp": "0x8011EC64", "gFogHeader": "0x8011EE68",
-        "strrchr": "0x800F6FF8", "strcpy": "0x800F8258",
-        "strchr": "0x800F8238", "strcmp": "0x800F8248",
-        "CdIntToPos": "0x800F8268", "CdSearchFile": "0x800F78B8"
+        "_gp": "0x8011EC64",
+        "gFogHeader": "0x8011EE68",
+        "strrchr": "0x800F6FF8",
+        "strcpy": "0x800F8258",
+        "strchr": "0x800F8238",
+        "strcmp": "0x800F8248",
+        "CdIntToPos": "0x800F8268",
+        "CdSearchFile": "0x800F78B8"
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0", "0x64", "0x80"],
-        "prototype_call_relocation_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"],
-        "prototype_internal_jump_offsets": ["0xA4", "0xB0"],
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x64",
+          "0x80"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x30",
+          "0x40",
+          "0x4C",
+          "0x70",
+          "0x8C",
+          "0xCC"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0xA4",
+          "0xB0"
+        ],
         "internal_jump_target_relative_offset": "0xD4",
-        "retail_direct_callers": ["0x800262B8", "0x8008CB60", "0x8008CBF4", "0x800A3DEC", "0x800A3F50"]
+        "retail_direct_callers": [
+          "0x800262B8",
+          "0x8008CB60",
+          "0x8008CBF4",
+          "0x800A3DEC",
+          "0x800A3F50"
+        ]
       },
       "callee_bindings": {
         "strrchr": {
-          "address": "0x800F6FF8", "sf2_prototype_address": "0x800F4F58",
+          "address": "0x800F6FF8",
+          "sf2_prototype_address": "0x800F4F58",
           "validated_size": 12,
           "target_sha256": "f67b5b90802b5f904a23edd8b73c9d27bb89dd8de7587332f701c9b96c327611",
-          "bios_a0_function": "0x1F", "unique_complete_retail_interval": true,
+          "bios_a0_function": "0x1F",
+          "unique_complete_retail_interval": true,
           "c_credit": false,
           "notes": "Genuine 12-byte BIOS wrapper, identical to the named prototype. The 1392-byte map gap contains other code and is not this wrapper's size."
         },
         "strchr": {
-          "address": "0x800F8238", "sf2_prototype_address": "0x800F6198",
+          "address": "0x800F8238",
+          "sf2_prototype_address": "0x800F6198",
           "validated_size": 12,
           "target_sha256": "45199c6cd00f00cd3a9304fabd30e00c33c4eaf25647c67aa0a6f28227b6ded6",
-          "bios_a0_function": "0x1E", "unique_complete_retail_interval": true,
+          "bios_a0_function": "0x1E",
+          "unique_complete_retail_interval": true,
           "c_credit": false
         },
         "strcmp": {
-          "address": "0x800F8248", "sf2_prototype_address": "0x800F61A8",
+          "address": "0x800F8248",
+          "sf2_prototype_address": "0x800F61A8",
           "validated_size": 12,
           "target_sha256": "06f1ee44ad98f3fdd7dba77c6b8d305cb0094517fb4c8c4b3553c75115f7fd6c",
-          "bios_a0_function": "0x17", "unique_complete_retail_interval": true,
+          "bios_a0_function": "0x17",
+          "unique_complete_retail_interval": true,
           "c_credit": false
         },
         "strcpy": {
-          "address": "0x800F8258", "sf2_prototype_address": "0x800F61B8",
+          "address": "0x800F8258",
+          "sf2_prototype_address": "0x800F61B8",
           "validated_size": 12,
           "target_sha256": "e920b48b8ffc89dc112ed9402a2880876d4654cbf215e0ecc3e47a016560f197",
-          "bios_a0_function": "0x19", "unique_complete_retail_interval": true,
+          "bios_a0_function": "0x19",
+          "unique_complete_retail_interval": true,
           "c_credit": false,
           "notes": "The adjacent strchr/strcmp/strcpy mapped spans each include four padding bytes; those bytes are not wrapper C."
         },
         "CdIntToPos": {
-          "address": "0x800F8268", "size": 260, "c_credit": true,
+          "address": "0x800F8268",
+          "size": 260,
+          "c_credit": true,
           "notes": "Already matched Round34 C, reused without additional bytes."
         },
         "CdSearchFile": {
-          "address": "0x800F78B8", "sf2_prototype_address": "0x800F5818",
+          "address": "0x800F78B8",
+          "sf2_prototype_address": "0x800F5818",
           "validated_size": 728,
           "target_sha256": "b1ef43bae84c620bb2ac1d6ae9d0d1f06977471556c7c7256d5361030aee7a7d",
           "unique_complete_retail_interval": true,
-          "prototype_data_low_relocation_offsets": ["0x4", "0xC", "0x54", "0x5C", "0x118", "0x12C", "0x154", "0x16C", "0x184", "0x19C", "0x1AC", "0x1C4", "0x1D8", "0x1F0", "0x214", "0x22C", "0x28C", "0x2A0"],
-          "prototype_call_relocation_offsets": ["0x40", "0xE4", "0x130", "0x170", "0x198", "0x1C8", "0x200", "0x230", "0x2A4"],
-          "prototype_internal_jump_offsets": ["0x70", "0x78", "0x138", "0x168", "0x1A0", "0x268"],
-          "internal_jump_target_relative_offsets": ["0x2B0", "0x108", "0x2B0", "0x2A4", "0x2B0", "0x2B0"],
-          "sdk_relative_helper_call_offsets": ["0x40", "0xE4", "0x170", "0x200"],
-          "printf_call_offsets": ["0x130", "0x198", "0x1C8", "0x230", "0x2A4"],
-          "printf_binding": {"prototype": "0x800F20C0", "retail": "0x800F41A0"},
-          "indexed_address_evidence": {"instruction_offset": "0x1F0", "constant_lui_offset": "0x1E8", "preserved_index_add_offset": "0x1EC", "index_register": "s1"},
+          "prototype_data_low_relocation_offsets": [
+            "0x4",
+            "0xC",
+            "0x54",
+            "0x5C",
+            "0x118",
+            "0x12C",
+            "0x154",
+            "0x16C",
+            "0x184",
+            "0x19C",
+            "0x1AC",
+            "0x1C4",
+            "0x1D8",
+            "0x1F0",
+            "0x214",
+            "0x22C",
+            "0x28C",
+            "0x2A0"
+          ],
+          "prototype_call_relocation_offsets": [
+            "0x40",
+            "0xE4",
+            "0x130",
+            "0x170",
+            "0x198",
+            "0x1C8",
+            "0x200",
+            "0x230",
+            "0x2A4"
+          ],
+          "prototype_internal_jump_offsets": [
+            "0x70",
+            "0x78",
+            "0x138",
+            "0x168",
+            "0x1A0",
+            "0x268"
+          ],
+          "internal_jump_target_relative_offsets": [
+            "0x2B0",
+            "0x108",
+            "0x2B0",
+            "0x2A4",
+            "0x2B0",
+            "0x2B0"
+          ],
+          "sdk_relative_helper_call_offsets": [
+            "0x40",
+            "0xE4",
+            "0x170",
+            "0x200"
+          ],
+          "printf_call_offsets": [
+            "0x130",
+            "0x198",
+            "0x1C8",
+            "0x230",
+            "0x2A4"
+          ],
+          "printf_binding": {
+            "prototype": "0x800F20C0",
+            "retail": "0x800F41A0"
+          },
+          "indexed_address_evidence": {
+            "instruction_offset": "0x1F0",
+            "constant_lui_offset": "0x1E8",
+            "preserved_index_add_offset": "0x1EC",
+            "index_register": "s1"
+          },
           "c_credit": false,
           "notes": "Genuine SDK body ends after JR/delay-slot stack restoration at +0x2D0/+0x2D4; the next prologue is +0x2D8. The 2416-byte mapped gap also contains separately called helpers and is NOT its function size. All other words agree: 18 low address fields have explicit LUI bases, including one preserved index add; repeated data bindings agree, six string-data pairs agree, four SDK helper calls preserve their cluster-relative targets, five call the named printf, and all six own J26 targets remain in this body. No SDK C or extra caller bytes are credited."
         }
@@ -717,7 +903,9 @@
       "bounded_view_notes": "The 40-byte scratch array occupies the observed stack window from +0x10 to the first saved register at +0x38 in an 80-byte frame; its original declaration is unknown. Fog entries begin at header+16 with a 28-byte stride and a literal count of 20. No original fog structure type is inferred.",
       "behavior_notes": "If a fog header is present, strips only the substring after the last backslash, then truncates at semicolon. Deliberately leaves the scratch buffer uninitialized when no backslash exists, as the original does. Reloads gFogHeader across calls/iterations. Matching entry calls CdIntToPos before checking sector count; zero sectors returns null with the location already written and size untouched. Otherwise stores sectors<<11 with unsigned wrap and returns the supplied descriptor. No match or no header forwards original arguments to the real SDK search. No new null checks or invented safe path.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "FileCloseFog",
@@ -741,9 +929,18 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0", "0x10", "0x1C"],
-        "prototype_call_relocation_offsets": ["0x14"],
-        "retail_direct_callers": ["0x80026098", "0x800A4314"]
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x10",
+          "0x1C"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x14"
+        ],
+        "retail_direct_callers": [
+          "0x80026098",
+          "0x800A4314"
+        ]
       },
       "callee_bindings": {
         "EGSFileClose": {
@@ -752,15 +949,24 @@
           "target_sha256": "805bc7e011133a14b895a429bcee254ba1832c59d5044866314b50249a85d854",
           "sf2_prototype_address": "0x800265FC",
           "unique_complete_retail_interval": true,
-          "prototype_data_relocation_offsets": ["0x2C", "0x3C"],
-          "prototype_internal_jump_offsets": ["0x24"],
-          "prototype_call_relocation_offsets": ["0x4C"],
+          "prototype_data_relocation_offsets": [
+            "0x2C",
+            "0x3C"
+          ],
+          "prototype_internal_jump_offsets": [
+            "0x24"
+          ],
+          "prototype_call_relocation_offsets": [
+            "0x4C"
+          ],
           "c_credit": true,
           "notes": "Independently promoted in Round 46; this binding record receives no additional bytes."
         }
       },
       "behavior_notes": "The two mapped globals are separate guest-address words, not one invented object. When the header is nonzero, closes through the address of the file-pointer word and clears the header regardless of the callee's return status. Callee bytes are binding evidence only.",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "FindFreeFile",
@@ -790,13 +996,24 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0", "0x14", "0x2C", "0x48"],
-        "prototype_internal_jump_offsets": ["0x60"],
-        "retail_direct_callers": ["0x80026284"]
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x14",
+          "0x2C",
+          "0x48"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x60"
+        ],
+        "retail_direct_callers": [
+          "0x80026284"
+        ]
       },
       "behavior_notes": "If the one-time byte is zero, sets it and writes only the five marker words in descending byte-offset order. Scans ascending for the first marker, clears just that word, and returns its slot address; returns zero when none is free. One empty tied-marker constraint retains constant-load order without emitting instructions.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "fileSetCdLocation",
@@ -816,8 +1033,15 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_call_relocation_offsets": ["0x3C", "0x54", "0x70"],
-        "retail_direct_callers": ["0x80026380", "0x80026610"]
+        "prototype_call_relocation_offsets": [
+          "0x3C",
+          "0x54",
+          "0x70"
+        ],
+        "retail_direct_callers": [
+          "0x80026380",
+          "0x80026610"
+        ]
       },
       "callee_bindings": {
         "CdControl": {
@@ -825,15 +1049,28 @@
           "sf2_prototype_address": "0x800F3CD0",
           "validated_size": 316,
           "target_sha256": "f7174f47d429ea672f099189428c0280715d352d2a8f32ee17808e4deb55739c",
-          "prototype_data_relocation_offsets": ["0x30", "0x3C", "0x64", "0x78", "0xD0", "0x100"],
-          "prototype_call_relocation_offsets": ["0x94", "0xBC", "0xE0"],
+          "prototype_data_relocation_offsets": [
+            "0x30",
+            "0x3C",
+            "0x64",
+            "0x78",
+            "0xD0",
+            "0x100"
+          ],
+          "prototype_call_relocation_offsets": [
+            "0x94",
+            "0xBC",
+            "0xE0"
+          ],
           "c_credit": false,
           "notes": "Complete named SDK interval agrees except decoded data/call relocations. Binding evidence only, not reconstructed C or extra matched bytes."
         }
       },
       "behavior_notes": "Natural status-first pretest attempts at most ten command2 calls with file+12 and null result. Command21/null/null follows only a return exactly1. Any final nonzero status is success0; zero retries, and ten unsuccessful attempts call the actual error callback with37 then return37.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSFileOpen",
@@ -865,12 +1102,34 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x30"],
-        "prototype_call_relocation_offsets": ["0x40", "0x50", "0x84", "0xB0", "0xD0", "0x14C", "0x168"],
-        "prototype_internal_jump_offsets": ["0x28", "0x60", "0xB8", "0x154"],
+        "prototype_data_relocation_offsets": [
+          "0x30"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x40",
+          "0x50",
+          "0x84",
+          "0xB0",
+          "0xD0",
+          "0x14C",
+          "0x168"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x28",
+          "0x60",
+          "0xB8",
+          "0x154"
+        ],
         "retail_direct_callers": [
-          "0x800260A4", "0x80026BBC", "0x80026CC8", "0x8002A67C",
-          "0x8002B148", "0x8002B16C", "0x8002B1A8", "0x8002B574", "0x8002C308"
+          "0x800260A4",
+          "0x80026BBC",
+          "0x80026CC8",
+          "0x8002A67C",
+          "0x8002B148",
+          "0x8002B16C",
+          "0x8002B1A8",
+          "0x8002B574",
+          "0x8002C308"
         ]
       },
       "callee_bindings": {
@@ -879,11 +1138,31 @@
           "sf2_prototype_address": "0x80025F10",
           "validated_size": 248,
           "target_sha256": "e74b17ab9955973eb9824747f52266ecc9e95f23c87ab51d1fea18a4a27b1a27",
-          "prototype_data_relocation_offsets": ["0x0", "0x64", "0x80"],
-          "prototype_call_relocation_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"],
-          "prototype_internal_jump_offsets": ["0xA4", "0xB0"],
-          "linker_symbols": {"_gp": "0x8011EC64", "gFogHeader": "0x8011EE68"},
-          "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gFogHeader": "0x8011CD08"},
+          "prototype_data_relocation_offsets": [
+            "0x0",
+            "0x64",
+            "0x80"
+          ],
+          "prototype_call_relocation_offsets": [
+            "0x30",
+            "0x40",
+            "0x4C",
+            "0x70",
+            "0x8C",
+            "0xCC"
+          ],
+          "prototype_internal_jump_offsets": [
+            "0xA4",
+            "0xB0"
+          ],
+          "linker_symbols": {
+            "_gp": "0x8011EC64",
+            "gFogHeader": "0x8011EE68"
+          },
+          "sf2_prototype_symbols": {
+            "_gp": "0x8011CACC",
+            "gFogHeader": "0x8011CD08"
+          },
           "c_credit": true,
           "notes": "Unique complete named callee agrees except decoded GP/call/relative own-jump relocations. Independently promoted to full C in Round52; this caller binding gets no additional bytes."
         }
@@ -892,7 +1171,9 @@
       "behavior_notes": "Null name/root returns1 without touching output; exact1 stream flag propagates full pause(0) error before allocation. Stores the allocated slot or zero, returns3 when full, searches status-first up to five times, and frees/clears the handle before callback5 on search failure or callback4 for zero size. Fills both locations, size and remaining, and computes word+8 as position + unsigned rounded sectors - 1. Returns seek status without freeing the allocated handle on seek failure.",
       "field_identity_note": "The initialization proves word+8 holds the computed end-sector value. Earlier tentative kind wording is not an original type/enum claim; subsequent signed tests inspect this stored word.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSFileGetBufferSize",
@@ -904,9 +1185,14 @@
       "sf2_prototype_size": 80,
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_internal_jump_offsets": ["0x24"],
+        "prototype_internal_jump_offsets": [
+          "0x24"
+        ],
         "retail_direct_callers": [
-          "0x80026A80", "0x8002B1D4", "0x8002B214", "0x8002B588"
+          "0x80026A80",
+          "0x8002B1D4",
+          "0x8002B214",
+          "0x8002B588"
         ]
       },
       "behavior_notes": "Returns one without writing for a null input or output pointer. Negative signed field+8 copies raw size word+4; otherwise rounds the unsigned word with wrapping +2047 then logical right/left shifts by11. Returns zero after writing; no original object type is inferred.",
@@ -944,12 +1230,33 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x80"],
-        "prototype_internal_jump_offsets": ["0x5C", "0x78", "0xA0", "0xC0", "0x158"],
-        "prototype_call_relocation_offsets": ["0x90", "0xF0", "0x108", "0x114", "0x134", "0x140", "0x164"],
+        "prototype_data_relocation_offsets": [
+          "0x80"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x5C",
+          "0x78",
+          "0xA0",
+          "0xC0",
+          "0x158"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x90",
+          "0xF0",
+          "0x108",
+          "0x114",
+          "0x134",
+          "0x140",
+          "0x164"
+        ],
         "retail_direct_callers": [
-          "0x800260C0", "0x80026AD4", "0x80026BDC", "0x80026C3C",
-          "0x80027258", "0x8002B254", "0x8002B5BC"
+          "0x800260C0",
+          "0x80026AD4",
+          "0x80026BDC",
+          "0x80026C3C",
+          "0x80027258",
+          "0x8002B254",
+          "0x8002B5BC"
         ]
       },
       "callee_bindings": {
@@ -964,9 +1271,32 @@
           "sf2_prototype_address": "0x800F54C8",
           "validated_size": 412,
           "target_sha256": "0b12228d18d1251a711eec279d4109656b29394706d3e3e381653df677401c75",
-          "prototype_data_relocation_offsets": ["0x1C", "0x80", "0xB0", "0xE8", "0xF4", "0x124"],
-          "prototype_call_relocation_offsets": ["0x3C", "0x54", "0xB8", "0x10C", "0x118", "0x138", "0x144", "0x150", "0x168", "0x170"],
-          "prototype_internal_jump_offsets": ["0xA4", "0xC4", "0xD0", "0xDC"],
+          "prototype_data_relocation_offsets": [
+            "0x1C",
+            "0x80",
+            "0xB0",
+            "0xE8",
+            "0xF4",
+            "0x124"
+          ],
+          "prototype_call_relocation_offsets": [
+            "0x3C",
+            "0x54",
+            "0xB8",
+            "0x10C",
+            "0x118",
+            "0x138",
+            "0x144",
+            "0x150",
+            "0x168",
+            "0x170"
+          ],
+          "prototype_internal_jump_offsets": [
+            "0xA4",
+            "0xC4",
+            "0xD0",
+            "0xDC"
+          ],
           "c_credit": false
         },
         "CdReadSync": {
@@ -974,9 +1304,18 @@
           "sf2_prototype_address": "0x800F5664",
           "validated_size": 260,
           "target_sha256": "0298e40e1272ed52767ca0f80609d079ca8607030c43b4e13b036b6f62412c6c",
-          "prototype_data_relocation_offsets": ["0x1C"],
-          "prototype_call_relocation_offsets": ["0x30", "0x60", "0x80", "0xC0"],
-          "prototype_internal_jump_offsets": ["0x8C"],
+          "prototype_data_relocation_offsets": [
+            "0x1C"
+          ],
+          "prototype_call_relocation_offsets": [
+            "0x30",
+            "0x60",
+            "0x80",
+            "0xC0"
+          ],
+          "prototype_internal_jump_offsets": [
+            "0x8C"
+          ],
           "c_credit": false
         },
         "CdPosToInt": {
@@ -999,7 +1338,9 @@
       "guest_null_output_note": "The original invalid-input path writes zero through the output pointer even when it is null. This unchecked guest-memory behavior is intentionally retained, not repaired or presented as a safe host API.",
       "matching_notes": "Existing PSX profile; one v0-bound final result with an empty tied-result constraint preserves the common-return block. No instructions are emitted by the constraint.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSFileRewind",
@@ -1023,14 +1364,26 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x34"],
-        "prototype_internal_jump_offsets": ["0x14", "0x2C"],
-        "prototype_call_relocation_offsets": ["0x44", "0x68"],
-        "retail_direct_callers": ["0x80026C24"]
+        "prototype_data_relocation_offsets": [
+          "0x34"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x14",
+          "0x2C"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x44",
+          "0x68"
+        ],
+        "retail_direct_callers": [
+          "0x80026C24"
+        ]
       },
       "behavior_notes": "Null file returns1; a negative word+8 returns4. Byte streaming flag exactly1 pauses with argument0 regardless of stream-pointer identity. After the call, copies four alignment-one location bytes0..3 to12..15, resets word+16 from size+4, and returns fileSetCdLocation's actual status. The four-byte view is not an inferred original structure type.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSFileClose",
@@ -1054,13 +1407,29 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x2C", "0x3C"],
-        "prototype_internal_jump_offsets": ["0x24"],
-        "prototype_call_relocation_offsets": ["0x4C"],
+        "prototype_data_relocation_offsets": [
+          "0x2C",
+          "0x3C"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x24"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x4C"
+        ],
         "retail_direct_callers": [
-          "0x80026070", "0x80026A94", "0x80026AE8", "0x80026AF8",
-          "0x80026C4C", "0x80026C60", "0x8002A6AC", "0x8002B23C",
-          "0x8002B260", "0x8002B5CC", "0x8002B668", "0x8002C3DC"
+          "0x80026070",
+          "0x80026A94",
+          "0x80026AE8",
+          "0x80026AF8",
+          "0x80026C4C",
+          "0x80026C60",
+          "0x8002A6AC",
+          "0x8002B23C",
+          "0x8002B260",
+          "0x8002B5CC",
+          "0x8002B668",
+          "0x8002C3DC"
         ]
       },
       "callee_bindings": {
@@ -1069,13 +1438,22 @@
           "sf2_prototype_address": "0x80026924",
           "validated_entry_prefix_size": 96,
           "entry_prefix_sha256": "32f2568e216e1456d63a6d78414b0ab64b866ea8b4157e3f08e5eff45175a71e",
-          "prototype_prefix_relocation_offsets": ["0x14", "0x30", "0x40", "0x48", "0x4C", "0x58"],
+          "prototype_prefix_relocation_offsets": [
+            "0x14",
+            "0x30",
+            "0x40",
+            "0x48",
+            "0x4C",
+            "0x58"
+          ],
           "c_credit": false,
           "notes": "Named call relocation and actual entry prefix agree; no complete-function equality or C credit is claimed for the pause helper."
         }
       },
       "behavior_notes": "Null root or handle returns one. Pauses with argument1 only for byte flag exactly1 and the matching stream handle. Reloads the handle after the call, marks only slot+4 with 0xCACACACA, clears the caller's handle word, and returns zero.",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "fileCallErrorCallback",
@@ -1095,14 +1473,22 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0"],
+        "prototype_data_relocation_offsets": [
+          "0x0"
+        ],
         "retail_direct_callers": [
-          "0x8002620C", "0x800262E4", "0x8002639C",
-          "0x80026578", "0x8002678C", "0x80026A34"
+          "0x8002620C",
+          "0x800262E4",
+          "0x8002639C",
+          "0x80026578",
+          "0x8002678C",
+          "0x80026A34"
         ]
       },
       "behavior_notes": "Invokes the separately mapped callback only when non-null, forwarding the full error word unchanged without byte narrowing or a fabricated default handler. The declared call-view does not recover an original callback-return prototype.",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSHogOpen_Common",
@@ -1115,15 +1501,41 @@
       "sf2_prototype_sha256": "5663e9eaf8c0ecd5ebdb8b4240c73bb92df2f4d85f15c6312b04d95b7eb07827",
       "linker_symbols": {
         "EGSFileGetBufferSize": "0x800263C4",
-        "EGSFileClose": "0x8002662C", "EGSFileRead": "0x80026414",
-        "EGSMemMalloc": "0x80025AD0", "EGSMemFree": "0x80025B3C"
+        "EGSFileClose": "0x8002662C",
+        "EGSFileRead": "0x80026414",
+        "EGSMemMalloc": "0x80025AD0",
+        "EGSMemFree": "0x80025B3C"
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "retail_internal_jump_offsets": ["0x3C", "0x64", "0x90", "0xB4", "0xEC"],
-        "retail_internal_jump_targets": ["0x104", "0x104", "0xAC", "0x104", "0x104"],
-        "retail_call_offsets": ["0x20", "0x34", "0x50", "0x74", "0x88", "0x98", "0xAC", "0xD4", "0xE4"],
-        "retail_main_direct_callers": ["0x80026CE4"],
+        "retail_internal_jump_offsets": [
+          "0x3C",
+          "0x64",
+          "0x90",
+          "0xB4",
+          "0xEC"
+        ],
+        "retail_internal_jump_targets": [
+          "0x104",
+          "0x104",
+          "0xAC",
+          "0x104",
+          "0x104"
+        ],
+        "retail_call_offsets": [
+          "0x20",
+          "0x34",
+          "0x50",
+          "0x74",
+          "0x88",
+          "0x98",
+          "0xAC",
+          "0xD4",
+          "0xE4"
+        ],
+        "retail_main_direct_callers": [
+          "0x80026CE4"
+        ],
         "variant_identity": "January has a provided-buffer-capacity assertion (EGSDebugAssert call +94, source line703), tracks its fifth argument in s3, and uses a48-byte frame. Retail omits that assertion/tracking and uses40 bytes. All nine genuine callees occur in the same order with independently verified native bindings. This is not whole-body raw or blanket-relocation equivalence.",
         "boundary": "Final JR+118/delay+11C; following DirectoryOnly prologue starts26B80. The tentative292-byte interval that swallowed that prologue is explicitly rejected.",
         "additional_payload_caller": "Executable copy-view1E1234 passes outputNULL, caller buffer in a3, and fifth word65536; its valid decoded call context corroborates optional output/provided-buffer use. No particular overlay file, runtime load address, or caller bytes are credited."
@@ -1142,15 +1554,34 @@
       "sf2_prototype_size": 328,
       "sf2_prototype_sha256": "ba59dd0f72e38dae5017cf100ed962de21573443d41b605d8123aa4f16955ecd",
       "linker_symbols": {
-        "EGSFileOpen": "0x80026234", "EGSFileClose": "0x8002662C",
-        "EGSFileRead": "0x80026414", "EGSFileRewind": "0x800265A8",
-        "EGSMemMalloc": "0x80025AD0", "EGSMemFree": "0x80025B3C"
+        "EGSFileOpen": "0x80026234",
+        "EGSFileClose": "0x8002662C",
+        "EGSFileRead": "0x80026414",
+        "EGSFileRewind": "0x800265A8",
+        "EGSMemMalloc": "0x80025AD0",
+        "EGSMemFree": "0x80025B3C"
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "retail_internal_jump_offsets": ["0x30", "0xD4"],
-        "retail_internal_jump_targets": ["0xEC", "0xEC"],
-        "retail_call_offsets": ["0x20", "0x3C", "0x5C", "0x90", "0x98", "0xA4", "0xBC", "0xCC", "0xE0"],
+        "retail_internal_jump_offsets": [
+          "0x30",
+          "0xD4"
+        ],
+        "retail_internal_jump_targets": [
+          "0xEC",
+          "0xEC"
+        ],
+        "retail_call_offsets": [
+          "0x20",
+          "0x3C",
+          "0x5C",
+          "0x90",
+          "0x98",
+          "0xA4",
+          "0xBC",
+          "0xCC",
+          "0xE0"
+        ],
         "retail_main_direct_callers": [],
         "variant_identity": "January retains two allocation assertions at +40/+D4 (source lines754/780); retail omits them and reallocates registers. All nine genuine callees retain ordered identities. Not whole-body raw or blanket-relocation equivalence.",
         "boundary": "Real prologue26B80, final JR+104/delay+108, followed by Open26C8C. Prior12-byte supposed Close is only this epilogue and is not named or credited.",
@@ -1176,30 +1607,51 @@
       "sf2_prototype_size": 120,
       "sf2_prototype_sha256": "62e659523b2036bacc7b18d031445aea93d38ff49182d90ff66f422cc1f75354",
       "sf2_prototype_symbols": {
-        "_gp": "0x8011CACC", "sf2_hog_name_sentinel": "0x8011CD10",
-        "EGSFileOpen": "0x80026204", "EGSHogOpen_Common": "0x80026A74"
+        "_gp": "0x8011CACC",
+        "sf2_hog_name_sentinel": "0x8011CD10",
+        "EGSFileOpen": "0x80026204",
+        "EGSHogOpen_Common": "0x80026A74"
       },
       "linker_symbols": {
-        "_gp": "0x8011EC64", "sf2_hog_name_sentinel": "0x8011EE70",
-        "EGSFileOpen": "0x80026234", "EGSHogOpen_Common": "0x80026A60"
+        "_gp": "0x8011EC64",
+        "sf2_hog_name_sentinel": "0x8011EE70",
+        "EGSFileOpen": "0x80026234",
+        "EGSHogOpen_Common": "0x80026A60"
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x1C"],
-        "prototype_internal_jump_offsets": ["0x30"],
+        "prototype_data_relocation_offsets": [
+          "0x1C"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x30"
+        ],
         "internal_jump_relative_target": "0x60",
-        "prototype_call_relocation_offsets": ["0x3C", "0x58"],
+        "prototype_call_relocation_offsets": [
+          "0x3C",
+          "0x58"
+        ],
         "other_prototype_bytes_identical": true,
         "retail_main_direct_callers": [],
-        "overlay_call_file_offsets": ["0x5A0", "0x4D1C", "0xFAAC"],
+        "overlay_call_file_offsets": [
+          "0x5A0",
+          "0x4D1C",
+          "0xFAAC"
+        ],
         "overlay_file": "BIN/INIT.OVL",
         "overlay_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-        "embedded_executable_call_addresses": ["0x801BCB30", "0x801C12AC", "0x801CC03C"],
+        "embedded_executable_call_addresses": [
+          "0x801BCB30",
+          "0x801C12AC",
+          "0x801CC03C"
+        ],
         "caller_notes": "Both-disc48-byte overlay contexts verified. First caller tests full status==0 with SLTIU; others dereference output handle then its data word, corroborating the double indirection. Copy-view addresses are not asserted runtime overlay loads; no caller credit."
       },
       "behavior_notes": "Returns1 for null name, ADDRESS IDENTITY with the GP-relative sentinel, or null output slot, before clearing output. Does not compare string contents or identify sentinel text. Clears the guest handle slot, propagates full Open status, then calls the genuine common helper with the second word unchanged, bufferNULL and fifth word0. sf2_hog_name_sentinel is an authored address-only scalar view with no data allocation or original-name/type claim. Natural PSX/backendG8, no assembly or constraints. Existing source extractor permits the real caller and callee to share this file without aliases.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "EGSFileReadHogDirectory",
@@ -1216,10 +1668,18 @@
       },
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "prototype_call_relocation_offsets": ["0x1C", "0x2C"],
+        "prototype_call_relocation_offsets": [
+          "0x1C",
+          "0x2C"
+        ],
         "other_prototype_bytes_identical": true,
-        "retail_main_direct_callers": ["0x8002C330"],
-        "trailer_store_offsets": ["0x34", "0x40"],
+        "retail_main_direct_callers": [
+          "0x8002C330"
+        ],
+        "trailer_store_offsets": [
+          "0x34",
+          "0x40"
+        ],
         "file_size_reload_offset": "0x38",
         "overlay_caller": {
           "target_file": "BIN/INIT.OVL",
@@ -1228,7 +1688,10 @@
           "embedded_executable_call_address": "0x801CAC18",
           "notes": "Both-disc96-byte context calls Open, this reader, Close, copies32 WORDS and consumes the directory view. Copy address is not a recovered runtime overlay load; no caller/copy-helper bytes credited."
         },
-        "additional_payload_call_views": ["0x801E4CF4", "0x801E4FB8"]
+        "additional_payload_call_views": [
+          "0x801E4CF4",
+          "0x801E4FB8"
+        ]
       },
       "behavior_notes": "Independent native C, natural default CDK. Read2048 into the sector header; nonzero status returns0 with no subsequent trailer stamping (the read itself can modify its buffer). No exact-byte-count/null guards or Close added. Success calls existing CdPosToInt on the file slot's leading location bytes, writes signed sector at+7F8, THEN reloads raw file-size word+4 into header+7FC and returns1. Both trailer stores/read order and alias possibilities retained. This independently grounds HeaderInfo's runtime tail-size word and separate minimum2048B view. Existing404B Read and128B CdPosToInt are reused, not counted again.",
       "assembler_flags": []
@@ -1241,13 +1704,21 @@
       "source_path": "src/recovered/hog_id_by_name.c",
       "sf2_prototype_address": "0x80026FD4",
       "sf2_prototype_size": 236,
-      "sf2_prototype_symbols": {"strcmp": "0x800F61A8"},
-      "linker_symbols": {"strcmp": "0x800F8248"},
+      "sf2_prototype_symbols": {
+        "strcmp": "0x800F61A8"
+      },
+      "linker_symbols": {
+        "strcmp": "0x800F8248"
+      },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_call_relocation_offsets": ["0x44"],
+        "prototype_call_relocation_offsets": [
+          "0x44"
+        ],
         "other_prototype_bytes_identical": true,
-        "retail_direct_callers": ["0x8002B42C"],
+        "retail_direct_callers": [
+          "0x8002B42C"
+        ],
         "caller_result_consumption": "Actual caller saves full v0 then BLTZ; only a nonnegative ID is passed to the separately matched size and block helpers."
       },
       "bounded_header_evidence": {
@@ -1292,8 +1763,14 @@
       "entry_evidence": {
         "unique_complete_retail_interval": true,
         "unique_complete_prototype_interval": true,
-        "prototype_internal_jump_offsets": ["0x20", "0x44"],
-        "internal_jump_relative_targets": ["0xC8", "0xC8"],
+        "prototype_internal_jump_offsets": [
+          "0x20",
+          "0x44"
+        ],
+        "internal_jump_relative_targets": [
+          "0xC8",
+          "0xC8"
+        ],
         "other_prototype_bytes_identical": true,
         "retail_main_direct_callers": [],
         "overlay_caller": {
@@ -1555,8 +2032,12 @@
       "source_path": "src/recovered/core_round50.c",
       "sf2_prototype_address": "0x8004F9E4",
       "sf2_prototype_size": 164,
-      "sf2_prototype_symbols": {"iJoystickGobjShouldAllowTurning": "0x800503D8"},
-      "linker_symbols": {"iJoystickGobjShouldAllowTurning": "0x80050B90"},
+      "sf2_prototype_symbols": {
+        "iJoystickGobjShouldAllowTurning": "0x800503D8"
+      },
+      "linker_symbols": {
+        "iJoystickGobjShouldAllowTurning": "0x80050B90"
+      },
       "source_lead": {
         "repo": "zm2283145/Syphon-Filter-Decompilation",
         "commit": "5227ab2e52075b5c8fe5ad3819e0c304c71f8ada",
@@ -1568,9 +2049,15 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_call_relocation_offsets": ["0x5C"],
+        "prototype_call_relocation_offsets": [
+          "0x5C"
+        ],
         "other_prototype_bytes_identical": true,
-        "retail_direct_callers": ["0x80051128", "0x800522C8", "0x80054E68"],
+        "retail_direct_callers": [
+          "0x80051128",
+          "0x800522C8",
+          "0x80054E68"
+        ],
         "caller_result_consumption": "All three actual callers ANDI the return with0xFF and then branch; the reconstructed result is0/1, not a recovered original bool declaration."
       },
       "callee_bindings": {
@@ -1825,8 +2312,12 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_call_relocation_offsets": ["0x8"],
-        "retail_direct_callers": ["0x8002C11C"],
+        "prototype_call_relocation_offsets": [
+          "0x8"
+        ],
+        "retail_direct_callers": [
+          "0x8002C11C"
+        ],
         "notes": "The actual direct caller overwrites V0 immediately after this call."
       },
       "behavior_notes": "Forwards the low argument byte to the actual signed-fullword SF2 clamp/store routine.",
@@ -1857,8 +2348,13 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_call_relocation_offsets": ["0xC", "0x38"],
-        "retail_direct_callers": ["0x8008E804"]
+        "prototype_call_relocation_offsets": [
+          "0xC",
+          "0x38"
+        ],
+        "retail_direct_callers": [
+          "0x8008E804"
+        ]
       },
       "behavior_notes": "Reads the complete word, subtracts five with 32-bit wrapping when target is lower, compares the updated signed value again, then narrows only before the actual setter call. No returned setter value or original return declaration is inferred.",
       "assembler_flags": []
@@ -2130,24 +2626,37 @@
       "sf2_prototype_size": 24,
       "sf2_prototype_sha256": "d0e8accfa9392971ab57fb4b7bbee4fca76015053a932379d4f774c55f830b9e",
       "sf2_prototype_symbols": {
-        "_gp": "0x8011CACC", "gTransfering": "0x8011D2A8",
+        "_gp": "0x8011CACC",
+        "gTransfering": "0x8011D2A8",
         "gTransferDoneCallback": "0x8011D2AC",
-        "gBankListHead": "0x8011D2B0", "gMIDIListHead": "0x8011D2B4"
+        "gBankListHead": "0x8011D2B0",
+        "gMIDIListHead": "0x8011D2B4"
       },
       "linker_symbols": {
-        "_gp": "0x8011EC64", "gTransfering": "0x8011F400",
+        "_gp": "0x8011EC64",
+        "gTransfering": "0x8011F400",
         "gTransferDoneCallback": "0x8011F404",
-        "gBankListHead": "0x8011F408", "gMIDIListHead": "0x8011F40C"
+        "gBankListHead": "0x8011F408",
+        "gMIDIListHead": "0x8011F40C"
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0", "0x4", "0x8", "0xC"],
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x4",
+          "0x8",
+          "0xC"
+        ],
         "other_prototype_bytes_identical": true,
-        "retail_direct_callers": ["0x800FACA4"],
+        "retail_direct_callers": [
+          "0x800FACA4"
+        ],
         "notes": "Sound initialization caller ignores the result. A second normalized four-word clear at FCE10 instead binds F430/F434/F438/F43C and is rejected: the genuine bank/MIDI heads are independently decoded from the complete named lookup family. Raw 24-byte body is unique. Embedded count/order is not inferred just from the clear pattern."
       },
       "behavior_notes": "Clears the four independently named words in original order. gTransfering spelling is retained from both MAP lists. Callback uses only an address-sized view; this reset does not invent a callback prototype or original variable types.",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "snd_FindMIDIBlock",
@@ -2158,13 +2667,23 @@
       "sf2_prototype_address": "0x800FA284",
       "sf2_prototype_size": 56,
       "sf2_prototype_sha256": "bd0fb1e224a0e0467b5853659e470a51c173a521a01c5df904d4a4fda80fb49c",
-      "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gMIDIListHead": "0x8011D2B4"},
-      "linker_symbols": {"_gp": "0x8011EC64", "gMIDIListHead": "0x8011F40C"},
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gMIDIListHead": "0x8011D2B4"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gMIDIListHead": "0x8011F40C"
+      },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x0"],
+        "prototype_data_relocation_offsets": [
+          "0x0"
+        ],
         "other_prototype_bytes_identical": true,
-        "retail_direct_callers": ["0x800FC64C"],
+        "retail_direct_callers": [
+          "0x800FC64C"
+        ],
         "caller_result_consumption": "Actual caller passes the full word at record+C and stores full v0 at record+1C. Result is a guest node address/zero, not an array index or boolean."
       },
       "behavior_notes": "Walks a linked list until null or the FIRST node with full-word ID at +8; next guest address is at +C. No six/sixteen-slot cap, halfword key, hole-skip rule, sentinel-array behavior, cycle detection or new null-node guard is invented. Minimum observed node view is 16 bytes, not an original declaration.",
@@ -2176,15 +2695,42 @@
       "excluded_family_candidates": {
         "c_credit": false,
         "intervals": [
-          {"name": "snd_FindBankByID", "address": "0x800FC6A8", "size": 64, "compiled_size": 56},
-          {"name": "snd_FindBankByNum", "address": "0x800FC6E8", "size": 64, "compiled_size": 60},
-          {"name": "snd_RegisterMIDI", "address": "0x800FC728", "size": 236, "compiled_size": 244},
-          {"name": "snd_UnregisterMIDI", "address": "0x800FC814", "size": 252, "compiled_size": 256},
-          {"name": "snd_InsertMIDIBlockInList", "address": "0x800FC948", "size": 76, "compiled_size": 80}
+          {
+            "name": "snd_FindBankByID",
+            "address": "0x800FC6A8",
+            "size": 64,
+            "compiled_size": 56
+          },
+          {
+            "name": "snd_FindBankByNum",
+            "address": "0x800FC6E8",
+            "size": 64,
+            "compiled_size": 60
+          },
+          {
+            "name": "snd_RegisterMIDI",
+            "address": "0x800FC728",
+            "size": 236,
+            "compiled_size": 244
+          },
+          {
+            "name": "snd_UnregisterMIDI",
+            "address": "0x800FC814",
+            "size": 252,
+            "compiled_size": 256
+          },
+          {
+            "name": "snd_InsertMIDIBlockInList",
+            "address": "0x800FC948",
+            "size": 76,
+            "compiled_size": 80
+          }
         ],
         "notes": "Complete prototype/native entries are grounded but these C drafts remain private and nonmatching after a bounded timebox. Return merging, dispatcher allocation, GP-store hazard and epilogue placement are concrete residuals, not confirmed source. Do not extrapolate this 80-byte C batch to the neighborhood."
       },
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "DataStreamCallback",
@@ -2195,11 +2741,20 @@
       "sf2_prototype_address": "0x800A2084",
       "sf2_prototype_size": 92,
       "sf2_prototype_sha256": "32e96f702c1a249b771f7a10e72cc074c136d2a7fb1ab443abc9665df83718bb",
-      "linker_symbols": {"tcOverlay": "0x8010C60C"},
+      "linker_symbols": {
+        "tcOverlay": "0x8010C60C"
+      },
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "prototype_data_relocation_offsets": ["0x44"],
-        "data_access_pair": {"lui_offset": "0x40", "store_offset": "0x44", "prototype_address": "0x8010A558", "retail_address": "0x8010C60C"},
+        "prototype_data_relocation_offsets": [
+          "0x44"
+        ],
+        "data_access_pair": {
+          "lui_offset": "0x40",
+          "store_offset": "0x44",
+          "prototype_address": "0x8010A558",
+          "retail_address": "0x8010C60C"
+        },
         "other_prototype_bytes_identical": true,
         "code_pointer_producer": "Native DataStream+0C/+10 constructs this entry and supplies it as StreamRequest argument5, not a direct JAL or data allocation."
       },
@@ -2253,14 +2808,26 @@
       "sf2_prototype_address": "0x800A2184",
       "sf2_prototype_size": 180,
       "sf2_prototype_sha256": "459df6626656c27fef23a9fea9830dddeb365024ee6091fd9bc46298c5a644f3",
-      "linker_symbols": {"EGSFileSearchCD": "0x80025F64", "CdPosToInt": "0x800F836C", "DataStream": "0x800A3D78"},
+      "linker_symbols": {
+        "EGSFileSearchCD": "0x80025F64",
+        "CdPosToInt": "0x800F836C",
+        "DataStream": "0x800A3D78"
+      },
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "prototype_call_relocation_offsets": ["0x34", "0x64", "0x7C"],
-        "prototype_internal_jump_offsets": ["0x84"],
+        "prototype_call_relocation_offsets": [
+          "0x34",
+          "0x64",
+          "0x7C"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x84"
+        ],
         "internal_jump_relative_target": "0x90",
         "other_prototype_bytes_identical": true,
-        "retail_main_direct_callers": ["0x8002B320"]
+        "retail_main_direct_callers": [
+          "0x8002B320"
+        ]
       },
       "behavior_notes": "Natural PSX. Search into an uninitialized minimum24-byte CD entry; missing returns0. Load actual file size, round UP to2048 with uint32 wrap, reject unsigned capacity below that rounded size. Queue DataStream at CdPosToInt(entry), rounded sector count, full context/completion; ignore its result and return1. No overflow rejection or rounding-before-wrap repair. Separate assignment to the real rounded variable preserves the observed saved-register load without artificial instructions.",
       "compiler": "gcc-2.7.2-psx",
@@ -2275,20 +2842,42 @@
       "sf2_prototype_address": "0x800A2304",
       "sf2_prototype_size": 88,
       "sf2_prototype_sha256": "f63543687d46bdd4d350060b00a35ba30d4685e3416214cd0df51d25035442e5",
-      "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gHogHeader": "0x8011D82C", "gHogPos": "0x8011D828"},
-      "linker_symbols": {"_gp": "0x8011EC64", "gHogHeader": "0x8011F9A8", "gHogPos": "0x8011F9A4", "EGSFileSearchCD": "0x80025F64", "CdPosToInt": "0x800F836C"},
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gHogHeader": "0x8011D82C",
+        "gHogPos": "0x8011D828"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gHogHeader": "0x8011F9A8",
+        "gHogPos": "0x8011F9A4",
+        "EGSFileSearchCD": "0x80025F64",
+        "CdPosToInt": "0x800F836C"
+      },
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "prototype_call_relocation_offsets": ["0x18", "0x2C"],
-        "prototype_data_relocation_offsets": ["0x28", "0x34"],
-        "prototype_internal_jump_offsets": ["0x38"],
+        "prototype_call_relocation_offsets": [
+          "0x18",
+          "0x2C"
+        ],
+        "prototype_data_relocation_offsets": [
+          "0x28",
+          "0x34"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x38"
+        ],
         "internal_jump_relative_target": "0x44",
         "other_prototype_bytes_identical": true,
-        "retail_main_direct_callers": ["0x800B0238"]
+        "retail_main_direct_callers": [
+          "0x800B0238"
+        ]
       },
       "behavior_notes": "Searches into a24-byte CD entry; failure returns5 without either global store. Success publishes the supplied guest header address, then converts the location and writes gHogPos before returning0. Header is not null-checked. Both mapped global names independently decoded from original/runtime GP access pairs, not a blanket data shift. PSX/backendG8; one local v0 result carrier and one empty tied constraint reproduce common-result control flow and emit NO instructions. Unconstrained80/84-byte drafts are not separately counted.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "StreamHogBlock",
@@ -2299,20 +2888,43 @@
       "sf2_prototype_address": "0x800A235C",
       "sf2_prototype_size": 200,
       "sf2_prototype_sha256": "24d8c8d30d6e5984438148e4adab06346f89c760947504ef741a0f6fe8d453b4",
-      "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gHogHeader": "0x8011D82C", "gHogPos": "0x8011D828"},
-      "linker_symbols": {"_gp": "0x8011EC64", "gHogHeader": "0x8011F9A8", "gHogPos": "0x8011F9A4", "DataStream": "0x800A3D78", "EGSHogGetBlockInfoFromHeader": "0x8002710C"},
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gHogHeader": "0x8011D82C",
+        "gHogPos": "0x8011D828"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gHogHeader": "0x8011F9A8",
+        "gHogPos": "0x8011F9A4",
+        "DataStream": "0x800A3D78",
+        "EGSHogGetBlockInfoFromHeader": "0x8002710C"
+      },
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "prototype_call_relocation_offsets": ["0x34", "0x9C"],
-        "prototype_data_relocation_offsets": ["0x20", "0x88"],
-        "prototype_internal_jump_offsets": ["0x48", "0x70"],
+        "prototype_call_relocation_offsets": [
+          "0x34",
+          "0x9C"
+        ],
+        "prototype_data_relocation_offsets": [
+          "0x20",
+          "0x88"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x48",
+          "0x70"
+        ],
         "internal_jump_relative_target": "0xA8",
         "other_prototype_bytes_identical": true,
-        "retail_main_direct_callers": ["0x800B02B8"]
+        "retail_main_direct_callers": [
+          "0x800B02B8"
+        ]
       },
       "behavior_notes": "Natural PSX/backendG8. Uses mapped global header and tests ONLY the low byte of HeaderInfo's result; missing returns5. ContextCD00CD00 overrides returned size with caller capacity; otherwise insufficient UNSIGNED capacity returns31. Queue at gHogPos+(relative_byte_offset>>11) with byte size>>11, preserving truncation, uint32 base wrap, full context and completion. Ignore queue return and report0. No extra block-alignment/null/overflow guard or duplicate callee credit.",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0"]
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "FlushStreamReqList",
@@ -3784,6 +4396,344 @@
       "source_path": "src/recovered/core_round33.c",
       "sf2_prototype_address": "0x800FE970",
       "assembler_flags": []
+    },
+    {
+      "name": "iPlaceString",
+      "address": "0x800A5758",
+      "size": 340,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_strings.c",
+      "target_sha256": "2af1b0c196f58faa4156dd743b5821876ce736d8b819b687478fad24fc0277ad",
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a3a3c",
+      "sf2_prototype_size": 340,
+      "sf2_prototype_sha256": "a2fecace5593a210879e5c00897a7ecbfa953bc8d89acc97a6b06d4ad5995829",
+      "native_control_edges": [
+        {
+          "offset": "0x1c",
+          "target_relative": "0x14c"
+        },
+        {
+          "offset": "0x38",
+          "target_relative": "0x84"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0x84"
+        },
+        {
+          "offset": "0x7c",
+          "target_relative": "0x58"
+        },
+        {
+          "offset": "0x90",
+          "target_relative": "0xb0"
+        },
+        {
+          "offset": "0xa8",
+          "target_relative": "0xf4"
+        },
+        {
+          "offset": "0xb0",
+          "target_relative": "0xe4"
+        },
+        {
+          "offset": "0xdc",
+          "target_relative": "0xec"
+        },
+        {
+          "offset": "0xf4",
+          "target_relative": "0x128"
+        },
+        {
+          "offset": "0xfc",
+          "target_relative": "0x12c"
+        },
+        {
+          "offset": "0x118",
+          "target_relative": "0x104"
+        },
+        {
+          "offset": "0x120",
+          "target_relative": "0x130"
+        },
+        {
+          "offset": "0x144",
+          "target_relative": "0x28"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x1c",
+          "target_relative": "0x14c"
+        },
+        {
+          "offset": "0x38",
+          "target_relative": "0x84"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0x84"
+        },
+        {
+          "offset": "0x7c",
+          "target_relative": "0x58"
+        },
+        {
+          "offset": "0x90",
+          "target_relative": "0xb0"
+        },
+        {
+          "offset": "0xa8",
+          "target_relative": "0xf4"
+        },
+        {
+          "offset": "0xb0",
+          "target_relative": "0xe4"
+        },
+        {
+          "offset": "0xdc",
+          "target_relative": "0xec"
+        },
+        {
+          "offset": "0xf4",
+          "target_relative": "0x128"
+        },
+        {
+          "offset": "0xfc",
+          "target_relative": "0x12c"
+        },
+        {
+          "offset": "0x118",
+          "target_relative": "0x104"
+        },
+        {
+          "offset": "0x120",
+          "target_relative": "0x130"
+        },
+        {
+          "offset": "0x144",
+          "target_relative": "0x28"
+        }
+      ],
+      "genuine_call_bindings": [],
+      "data_pairs": [],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x800a5958",
+        "0x800a6cb0",
+        "0x800a6f3c",
+        "0x800a6fe8",
+        "0x800a7498",
+        "0x800a83e8"
+      ],
+      "other_prototype_bytes_identical": true,
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes. Existing shared iTranslateString132 is unchanged and counted once, not part of this source batch.",
+      "external_only_bindings": "SysIsPaused, EGSDisplayQueueInterrupt and SysPostMessage are genuine paired JAL targets with minimum observed word-call ABIs; no standalone whole-callee equivalence or C credit is claimed. sf2_text_update_entry is the registered code address paired to named original TextUpdate, not a reconstructed or separately matched callback body.",
+      "behavior_notes": "Minimum observed string28/glyph16 views, not original declarations. Signed glyph X and anchor X, unsigned byte width; right40 precedes center08; signed division by two truncates toward zero. It reads the next glyph X before the last-index bound, moves each line with 16-bit stores and reloads mutable owner count/base after stores."
+    },
+    {
+      "name": "iMoveString",
+      "address": "0x800A5930",
+      "size": 124,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_strings.c",
+      "target_sha256": "3c07d5ff148e888883ea980a584b3b2fc2256ed4c841d29b6a990edbfda00940",
+      "linker_symbols": {
+        "iPlaceString": "0x800A5758",
+        "iTranslateString": "0x800A58AC"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800a3c14",
+      "sf2_prototype_size": 124,
+      "sf2_prototype_sha256": "6e42ff9e07fc7555c39248be3d0126b3e656c81bfcab2c134f4070001082d58e",
+      "native_control_edges": [
+        {
+          "offset": "0x38",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0x60"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x38",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0x60"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x28",
+          "prototype": "0x800a3a3c",
+          "prototype_name": "iPlaceString",
+          "retail": "0x800a5758"
+        },
+        {
+          "offset": "0x44",
+          "prototype": "0x800a3b90",
+          "prototype_name": "iTranslateString",
+          "retail": "0x800a58ac"
+        }
+      ],
+      "data_pairs": [],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x800a7410"
+      ],
+      "other_prototype_bytes_identical": true,
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes. Existing shared iTranslateString132 is unchanged and counted once, not part of this source batch.",
+      "external_only_bindings": "SysIsPaused, EGSDisplayQueueInterrupt and SysPostMessage are genuine paired JAL targets with minimum observed word-call ABIs; no standalone whole-callee equivalence or C credit is claimed. sf2_text_update_entry is the registered code address paired to named original TextUpdate, not a reconstructed or separately matched callback body.",
+      "behavior_notes": "No owner/null/empty guard: cache glyph base, store anchor X, read first signed Y and calculate uint32 wrapping delta BEFORE Place. Reload count after Place; nonzero invokes unchanged linked-node Translate132, zero reloads base and writes first Y anyway.",
+      "unchanged_callee_evidence": {
+        "name": "iTranslateString",
+        "retail": "0x800A58AC",
+        "size": 132,
+        "january_original": "0x800A3B90",
+        "source_path": "src/recovered/sf3_shared.c",
+        "target_sha256": "45b9ce1f3e110300c1567c33aa5b1fff26e0eee795cfd877b78139269b5c4109",
+        "additional_C_credit": false
+      }
+    },
+    {
+      "name": "iMaybeTextUpdate",
+      "address": "0x800A566C",
+      "size": 172,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_strings.c",
+      "target_sha256": "d48a6a30bab99bde4397cf2104efc09154aec5aabd02f12f5fc63491407461da",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSystemTick": "0x8011F668",
+        "mNextUpdate": "0x8011F9C0",
+        "sf2_text_update_entry": "0x800A7A78",
+        "SysIsPaused": "0x8002BCF4",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x800a3950",
+      "sf2_prototype_size": 172,
+      "sf2_prototype_sha256": "9e8967b1a6cf91b2e3e297e162e2bab2babc7823472c1427c1441f05ed3c2839",
+      "native_control_edges": [
+        {
+          "offset": "0x28",
+          "target_relative": "0x38"
+        },
+        {
+          "offset": "0x30",
+          "target_relative": "0x48"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x9c"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0x64"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x28",
+          "target_relative": "0x38"
+        },
+        {
+          "offset": "0x30",
+          "target_relative": "0x48"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x9c"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0x64"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x8",
+          "prototype": "0x8002bed8",
+          "prototype_name": "SysIsPaused",
+          "retail": "0x8002bcf4"
+        },
+        {
+          "offset": "0x5c",
+          "prototype": "0x8001359c",
+          "prototype_name": "EGSDisplayQueueInterrupt",
+          "retail": "0x80013610"
+        },
+        {
+          "offset": "0x80",
+          "prototype": "0x8002ae70",
+          "prototype_name": "SysPostMessage",
+          "retail": "0x8002ac88"
+        }
+      ],
+      "data_pairs": [
+        {
+          "high": "0x14",
+          "low": "0x18",
+          "prototype": "0x8011d508",
+          "prototype_name": "gSystemTick",
+          "retail": "0x8011f668"
+        },
+        {
+          "high": "0x54",
+          "low": "0x58",
+          "prototype": "0x800a5d2c",
+          "prototype_name": "TextUpdate",
+          "retail": "0x800a7a78"
+        },
+        {
+          "high": "0x88",
+          "low": "0x8c",
+          "prototype": "0x8011d508",
+          "prototype_name": "gSystemTick",
+          "retail": "0x8011f668"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x1c",
+          "prototype": "0x8011d844",
+          "prototype_name": "mNextUpdate",
+          "retail": "0x8011f9c0"
+        },
+        {
+          "offset": "0x44",
+          "prototype": "0x8011d844",
+          "prototype_name": "mNextUpdate",
+          "retail": "0x8011f9c0"
+        },
+        {
+          "offset": "0x98",
+          "prototype": "0x8011d844",
+          "prototype_name": "mNextUpdate",
+          "retail": "0x8011f9c0"
+        }
+      ],
+      "actual_main_jal_sites": [
+        "0x800a5d9c",
+        "0x800a5e68",
+        "0x800a6200",
+        "0x800a6a7c",
+        "0x800a718c",
+        "0x800a7914",
+        "0x800a8044"
+      ],
+      "other_prototype_bytes_identical": true,
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes. Existing shared iTranslateString132 is unchanged and counted once, not part of this source batch.",
+      "external_only_bindings": "SysIsPaused, EGSDisplayQueueInterrupt and SysPostMessage are genuine paired JAL targets with minimum observed word-call ABIs; no standalone whole-callee equivalence or C credit is claimed. sf2_text_update_entry is the registered code address paired to named original TextUpdate, not a reconstructed or separately matched callback body.",
+      "behavior_notes": "Mask SysIsPaused low byte only. Unsigned wrapped tick+1/next tests; overdue branch is independent of pause. FFFFFFFF skips only queue registration, not the eight-word post(29,4,FFFE,FFFE,0,0,0,0). Reload system tick after the external calls before publishing +1. Callback address-only and all three external callees receive no C credit."
     }
   ]
 }
