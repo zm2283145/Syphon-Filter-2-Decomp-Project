@@ -258,3 +258,11 @@ six-slot halfword-key MIDI index lookup and first-empty descriptor
 array are distinct APIs; no shared credit is inferred from names.
 The checked SF1 HEAD remains `e035e85`, so its unchanged cohort is
 not redundantly rescanned. The new SF1 MIDI work is still unpinned.
+
+Round 56 switches from the timeboxed audio residuals to the related
+Hog-open family, independently confirming three native bodies/676
+bytes. These are new SF2 C leads, not imported SF1 APIs. The actual
+handle-versus-raw-header outputs, assertion-free retail variants and
+original allocation/error behavior are grounded before sharing.
+The checked SF1 HEAD remains `e035e85`; no unchanged cohort rescan
+or unpinned MIDI-source attribution is performed.

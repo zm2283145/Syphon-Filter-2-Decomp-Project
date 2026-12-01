@@ -360,6 +360,17 @@ delta was inspected; it yields no additional SF2 credit. SF3
 owns the 304-byte header-info reconstruction, avoiding duplicate
 discovery work while consumers retain their own actual-image checks.
 
+Round 56 independently reconstructs the common/directory/public
+Hog-open family, 288/268/120 bytes, for 676 exact SF2 bytes.
+SF3's `ad929c5` triage also listed the public 120-byte candidate,
+but no sibling Open C was read or imported. Discovery ownership
+keeps SF3's 304-byte header-info reconstruction separate while
+these native sources, callee bindings and output distinctions are
+shared for independent checking. Assertion-bearing regions must not
+be credited with the assertion-free retail C by resemblance.
+The checked peer HEAD remains `ad929c5`; no unchanged cohort
+rescan or additional peer-credit assumption is made.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

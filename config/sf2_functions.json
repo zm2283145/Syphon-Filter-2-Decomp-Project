@@ -1105,6 +1105,103 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "EGSHogOpen_Common",
+      "address": "0x80026A60",
+      "size": 288,
+      "target_sha256": "9738982b88dd0d60734f3824e59ccfd5b90336cd8d022348461edfa5e0cf0e58",
+      "source_path": "src/recovered/hog_open.c",
+      "sf2_prototype_address": "0x80026A74",
+      "sf2_prototype_size": 344,
+      "sf2_prototype_sha256": "5663e9eaf8c0ecd5ebdb8b4240c73bb92df2f4d85f15c6312b04d95b7eb07827",
+      "linker_symbols": {
+        "EGSFileGetBufferSize": "0x800263C4",
+        "EGSFileClose": "0x8002662C", "EGSFileRead": "0x80026414",
+        "EGSMemMalloc": "0x80025AD0", "EGSMemFree": "0x80025B3C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "retail_internal_jump_offsets": ["0x3C", "0x64", "0x90", "0xB4", "0xEC"],
+        "retail_internal_jump_targets": ["0x104", "0x104", "0xAC", "0x104", "0x104"],
+        "retail_call_offsets": ["0x20", "0x34", "0x50", "0x74", "0x88", "0x98", "0xAC", "0xD4", "0xE4"],
+        "retail_main_direct_callers": ["0x80026CE4"],
+        "variant_identity": "January has a provided-buffer-capacity assertion (EGSDebugAssert call +94, source line703), tracks its fifth argument in s3, and uses a48-byte frame. Retail omits that assertion/tracking and uses40 bytes. All nine genuine callees occur in the same order with independently verified native bindings. This is not whole-body raw or blanket-relocation equivalence.",
+        "boundary": "Final JR+118/delay+11C; following DirectoryOnly prologue starts26B80. The tentative292-byte interval that swallowed that prologue is explicitly rejected.",
+        "additional_payload_caller": "Executable copy-view1E1234 passes outputNULL, caller buffer in a3, and fifth word65536; its valid decoded call context corroborates optional output/provided-buffer use. No particular overlay file, runtime load address, or caller bytes are credited."
+      },
+      "behavior_notes": "Gets rounded file size, closes on initial status failure, uses a provided buffer or allocates it, reads and closes with original error precedence. Read failure retains its status even if Close fails; cleanup frees even a caller-provided buffer. First buffer allocation failure returns3 WITHOUT closing the file. A null output is allowed and does not free successful data. A nonnull output slot holds a guest address of an eight-byte allocated handle, whose observed first word receives the data address; this is not the raw directory-output API. Allocation failure stores zero to the slot, frees data and returns3. The second and fifth input words are unused in this retail body, but the five-argument call-view is preserved. Natural PSX pointer view and explicit shared cleanup, no assembly or constraints.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSHogOpenDirectoryOnly",
+      "address": "0x80026B80",
+      "size": 268,
+      "target_sha256": "2992d480c3469590f188c56a6192f5a0b98bd1547008c5ec7a7ce9aabd34b078",
+      "source_path": "src/recovered/hog_open.c",
+      "sf2_prototype_address": "0x80026BCC",
+      "sf2_prototype_size": 328,
+      "sf2_prototype_sha256": "ba59dd0f72e38dae5017cf100ed962de21573443d41b605d8123aa4f16955ecd",
+      "linker_symbols": {
+        "EGSFileOpen": "0x80026234", "EGSFileClose": "0x8002662C",
+        "EGSFileRead": "0x80026414", "EGSFileRewind": "0x800265A8",
+        "EGSMemMalloc": "0x80025AD0", "EGSMemFree": "0x80025B3C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "retail_internal_jump_offsets": ["0x30", "0xD4"],
+        "retail_internal_jump_targets": ["0xEC", "0xEC"],
+        "retail_call_offsets": ["0x20", "0x3C", "0x5C", "0x90", "0x98", "0xA4", "0xBC", "0xCC", "0xE0"],
+        "retail_main_direct_callers": [],
+        "variant_identity": "January retains two allocation assertions at +40/+D4 (source lines754/780); retail omits them and reallocates registers. All nine genuine callees retain ordered identities. Not whole-body raw or blanket-relocation equivalence.",
+        "boundary": "Real prologue26B80, final JR+104/delay+108, followed by Open26C8C. Prior12-byte supposed Close is only this epilogue and is not named or credited.",
+        "overlay_caller": {
+          "target_file": "BIN/INIT.OVL",
+          "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+          "call_file_offset": "0xA000",
+          "embedded_executable_call_address": "0x801C6590",
+          "notes": "Both-disc48-byte context is identical. Caller ignores status, reads the raw output header's names_offset/count. Copy-view address is not an asserted runtime overlay load."
+        }
+      },
+      "behavior_notes": "Allocates2048 BEFORE checking null name or opening, with no allocation-null checks or cleanup of early name/open failures. Reads2048 and uses SIGNED max(2048, header data_offset at+10); values with sign bit set do not trigger growth. Larger directories free/reallocate, rewind, then reread. No output-null guard, exact-read-count test or new buffer free on read/rewind failure is invented. Those failures close and return4; success writes RAW header address, ignores Close status and returns0. Distinct from Open's allocated-handle output. Natural PSX, explicit error-before-success cleanup layout, no assembly or constraints.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSHogOpen",
+      "address": "0x80026C8C",
+      "size": 120,
+      "target_sha256": "b7b6420c87cd6484db381af8702705951066cffad269cd6249f063664162e189",
+      "source_path": "src/recovered/hog_open.c",
+      "sf2_prototype_address": "0x80026D14",
+      "sf2_prototype_size": 120,
+      "sf2_prototype_sha256": "62e659523b2036bacc7b18d031445aea93d38ff49182d90ff66f422cc1f75354",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC", "sf2_hog_name_sentinel": "0x8011CD10",
+        "EGSFileOpen": "0x80026204", "EGSHogOpen_Common": "0x80026A74"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64", "sf2_hog_name_sentinel": "0x8011EE70",
+        "EGSFileOpen": "0x80026234", "EGSHogOpen_Common": "0x80026A60"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x1C"],
+        "prototype_internal_jump_offsets": ["0x30"],
+        "internal_jump_relative_target": "0x60",
+        "prototype_call_relocation_offsets": ["0x3C", "0x58"],
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": [],
+        "overlay_call_file_offsets": ["0x5A0", "0x4D1C", "0xFAAC"],
+        "overlay_file": "BIN/INIT.OVL",
+        "overlay_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+        "embedded_executable_call_addresses": ["0x801BCB30", "0x801C12AC", "0x801CC03C"],
+        "caller_notes": "Both-disc48-byte overlay contexts verified. First caller tests full status==0 with SLTIU; others dereference output handle then its data word, corroborating the double indirection. Copy-view addresses are not asserted runtime overlay loads; no caller credit."
+      },
+      "behavior_notes": "Returns1 for null name, ADDRESS IDENTITY with the GP-relative sentinel, or null output slot, before clearing output. Does not compare string contents or identify sentinel text. Clears the guest handle slot, propagates full Open status, then calls the genuine common helper with the second word unchanged, bufferNULL and fifth word0. sf2_hog_name_sentinel is an authored address-only scalar view with no data allocation or original-name/type claim. Natural PSX/backendG8, no assembly or constraints. Existing source extractor permits the real caller and callee to share this file without aliases.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "EGSHogGetIdByName",
       "address": "0x80026F4C",
       "size": 236,

@@ -51,6 +51,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSFileRewind` | `0x800265A8` | 132 | Checks the word at offset 8, conditionally pauses, copies the four-byte location, resets remaining size, and returns the seek status |
 | `EGSFileClose` | `0x8002662C` | 128 | Conditionally pauses the matching stream, reloads and marks the slot free, then clears the caller's handle |
 | `fileCallErrorCallback` | `0x800266AC` | 40 | Forwards the unchanged error word through a non-null mapped callback |
+| `EGSHogOpen_Common` | `0x80026A60` | 288 | Reads/closes into a provided or allocated buffer and optionally publishes an allocated handle |
+| `EGSHogOpenDirectoryOnly` | `0x80026B80` | 268 | Reads the signed directory extent and publishes its raw data address, retaining original error behavior |
+| `EGSHogOpen` | `0x80026C8C` | 120 | Checks name/address sentinel/output, opens the file and invokes the real common helper |
 | `EGSHogGetIdByName` | `0x80026F4C` | 236 | Scans sequential zero-terminated names with signed count gates, returning the full index or -1 |
 | `EGSHogGetBlockName` | `0x80027038` | 212 | Validates the signed index and returns the guest address of the indexed zero-terminated name |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
@@ -129,8 +132,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **11,944 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **15,424 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **12,620 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **16,100 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -793,6 +796,59 @@ the unique definition rather than counting calls, permitting natural
 cohesive and recursive source files without artificial callee aliases.
 Focused regressions cover recursion, prototypes/conditional calls,
 and rejection of actual duplicate definitions.
+
+Round 56 reconstructs the cohesive 676-byte native Hog-open family
+in one source file: common `0x80026A60`/288, directory-only
+`0x80026B80`/268, and public open `0x80026C8C`/120. All three are
+complete C-exact on both actual discs using the natural PSX profile,
+without assembly or constraints. Reusing the real file/memory APIs
+and definition-aware extractor avoids callee aliases or duplicate
+credit. Explicit cleanup flow and a buffer-pointer view retain the
+observed status precedence, register allocation and output shapes.
+
+The January common helper is 344 bytes and checks the provided
+buffer's fifth-argument capacity with an assertion at source line
+703. Retail omits that check, fifth-word tracking and its saved
+register, reducing the frame from 48 to 40. January's 328-byte
+directory helper has two allocation assertions (lines 754/780);
+retail omits both and reallocates registers. These are native
+reconstructions, not blanket-relocation equality. All nine genuine
+callees of each remain in the independently verified original order;
+all native jumps/conditional branches stay inside their full bodies.
+The public 120-byte wrapper differs only at two genuine calls,
+one GP address field and one closed jump. Its address-only sentinel
+is January `0x8011CD10`, retail `0x8011EE70`; comparison is pointer
+identity, not string contents or an invented sentinel value.
+
+Common's output slot holds the guest address of an eight-byte
+allocated handle; only that handle's first data-pointer word is
+observed. It accepts a null output and a provided buffer. Read
+failure keeps its status even if close fails; cleanup frees even
+provided data. Initial data-allocation failure returns 3 without
+closing, and successful null-output operation does not free data.
+Retail ignores input words two/five, but callers' five-word ABI is
+kept. Public Open clears the handle slot, propagates status, and
+passes the second word unchanged plus buffer/fifth word zero.
+
+Directory-only instead publishes the raw header address. Allocation
+of 2048 precedes the null-name check/open and is never null-checked.
+It grows to the SIGNED maximum of 2048 and header data offset `+0x10`,
+then reallocates, rewinds and rereads. No new output guard, capacity
+check, exact-count check or error-path buffer free is invented.
+Read/rewind failure closes and returns 4; success ignores close
+status and returns zero. Early failures retain original leaks.
+
+The contiguous boundaries are real return-delay/prologue boundaries;
+a tentative split that swallowed the next prologue is rejected.
+The supposed 12-byte close routine is only directory's epilogue,
+not a named function or extra credit. Verified `INIT.OVL` callers
+occur at file offsets `0xA000` for directory and
+`0x5A0/0x4D1C/0xFAAC` for public Open; consumers distinguish raw
+header from handle/data indirection. Embedded executable addresses
+are copy views, not recovered runtime overlay load addresses.
+The additional decoded common caller at copy view `0x801E1234`
+corroborates null output/provided data/capacity 65536, without
+attributing an unknown overlay file or crediting any caller bytes.
 
 Rebuild against the local retail executable:
 

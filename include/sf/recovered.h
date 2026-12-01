@@ -145,6 +145,11 @@ int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
 int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
 int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
+int32_t EGSHogOpen(const char *name, uint32_t parameter, SfAddress *hog);
+int32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t parameter,
+                               SfAddress *header);
+int32_t EGSHogOpen_Common(SfAddress file, uint32_t parameter, SfAddress *hog,
+                         uint8_t *buffer, uint32_t reserved);
 int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input, uint32_t *output);
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
@@ -347,6 +352,7 @@ extern uint32_t gTransfering;
 extern SfAddress gTransferDoneCallback;
 extern SfAddress gFogFilePtr;
 extern SfAddress gFogHeader;
+extern const char sf2_hog_name_sentinel;
 extern SfAddress gStreamFilePointer;
 extern uint8_t gIsStreamingFlag;
 extern SfFileSlot gFileArray[5];
