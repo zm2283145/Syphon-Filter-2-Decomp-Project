@@ -1152,6 +1152,34 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSHogGetBlockName",
+      "address": "0x80027038",
+      "size": 212,
+      "target_sha256": "6e0ea99a20a5ebb6ad381f2f69fb7dc50f0e59d278e24a6accd3ea54bebfc1c4",
+      "source_path": "src/recovered/hog_block_name.c",
+      "sf2_prototype_address": "0x800270C0",
+      "sf2_prototype_size": 212,
+      "sf2_prototype_sha256": "163c8569b9c5f834d134cfc6cafbe48b4ede733d3a4ebb22f0798b23a103d0ed",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "prototype_internal_jump_offsets": ["0x20", "0x44"],
+        "internal_jump_relative_targets": ["0xC8", "0xC8"],
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": [],
+        "overlay_caller": {
+          "target_file": "BIN/INIT.OVL",
+          "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+          "call_file_offset": "0xE738",
+          "embedded_executable_call_address": "0x801CACC8",
+          "notes": "Both actual discs have the same decoded 36-byte loop slice at overlay file offset E72C. The existing count getter bounds a signed ascending index; name output is stack+38 and status is ignored. The embedded executable address is a copy location, not an asserted runtime overlay load address or main-code caller. No caller/overlay bytes receive new C credit."
+        }
+      },
+      "behavior_notes": "Null hog, guest header or output pointer returns 1 without writing output; these gates precede the negative or signed-count index failure returning 14. Traverses sequential zero-terminated names, counting each terminator including empty strings, using a wrapping unsigned byte offset. Returns 0 after writing the guest name address, not a copied string. Preserves observed header/name-base reloads and the original eight-byte leaf frame. Natural inline guest views avoid an unnecessary long-lived local header pointer; no assembly, register constraints, fixed registers, dummy stack objects or caller bytes are used.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSGeometry_GetDistancePoint2Plane",
       "address": "0x80027470",
       "size": 176,

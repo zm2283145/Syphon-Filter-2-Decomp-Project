@@ -52,6 +52,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSFileClose` | `0x8002662C` | 128 | Conditionally pauses the matching stream, reloads and marks the slot free, then clears the caller's handle |
 | `fileCallErrorCallback` | `0x800266AC` | 40 | Forwards the unchanged error word through a non-null mapped callback |
 | `EGSHogGetIdByName` | `0x80026F4C` | 236 | Scans sequential zero-terminated names with signed count gates, returning the full index or -1 |
+| `EGSHogGetBlockName` | `0x80027038` | 212 | Validates the signed index and returns the guest address of the indexed zero-terminated name |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
@@ -126,8 +127,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **11,652 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **15,132 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **11,864 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **15,344 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -734,6 +735,31 @@ independently grounded, but its C draft still differs and stays
 private, outside all source/accounting claims. Its distinct
 invalid/not-found API is not conflated with the signed ID result.
 The genuine BIOS comparison wrapper receives no C or padding credit.
+
+Round 54 independently reconstructs the complete 212-byte
+`EGSHogGetBlockName` at `0x80027038`, named January `0x800270C0`.
+Both full intervals are unique; their only differences are the two
+internal jumps at `0x20` and `0x44`, each retaining relative target
+`0xC8`. Both actual discs match natural PSX C with no assembly or
+constraints. Inline guest views, rather than a long-lived local
+header pointer, preserve the original allocation and eight-byte
+leaf frame without dummy stack objects.
+
+Null hog, guest header or output pointer returns 1 before the signed
+index tests; a negative index or one at/above the signed count returns
+14. Neither failure writes output. The loop advances a wrapping byte
+offset over each sequential name including its terminator, even for
+an empty name. Success writes the guest string address and returns 0;
+it neither copies a string nor invents bounds absent from the target.
+The minimum header/name-table view and observed reloads are retained.
+
+No direct caller appears within the verified main-code scope. A real
+count-bounded loop in both actual `INIT.OVL` files calls the function
+at file offset `0xE738`, passing index and output `sp+0x38`, and ignores
+status. The identical embedded executable call is at `0x801CACC8`;
+that is a copy location, not a recovered runtime overlay load address.
+No caller or overlay bytes receive extra credit. The separate 332-byte
+block-by-name draft remains private and nonmatching.
 
 Rebuild against the local retail executable:
 

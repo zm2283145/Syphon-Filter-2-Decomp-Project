@@ -238,3 +238,13 @@ larger block-by-name draft is not published as matching C.
 The fresh scan reads 193 active functions at HEAD `5227ab2`,
 with a current local ledger, 20 unique raw hits and none new.
 The two active additions are not attributed to that published pin.
+
+Round 54's independently authored 212-byte SF2 Hog name accessor
+matches both actual discs and is another concrete source lead.
+The fresh SF1 scan now sees the published 193-function `e035e85`
+pin, with a current local ledger, 20 unique raw hits and none new.
+Its new 72-byte ID/number sound-bank array lookups are concrete
+leads for the next independently bounded SF2 check, not imports.
+The signed index/null-output contract, sequential name walk and
+overlay caller are independently grounded in SF2; no SF1 match
+or new peer attribution follows from this result.

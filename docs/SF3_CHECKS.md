@@ -336,6 +336,16 @@ do not establish matching C in either game.
 The fresh `3f746b9` scan remains 162 active candidates, 101
 unique raw hits and only the known unrelated getter as new.
 
+Round 54 adds the independently authored 212-byte SF2 Hog name
+accessor, not an imported SF3 body. The fresh scan sees the
+published `25497df` search adaptation: 163 active candidates,
+101 unique raw hits and only the known unrelated SDK getter.
+That search confirmation adds no new SF2 credit. The new name
+accessor's signed index, sequential terminator walk and observed
+overlay caller are shared for independent checking. The peer's
+136-byte Fog-open C remains unpromoted; no return-allocation
+experiment or neighboring block-by-name draft is counted.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

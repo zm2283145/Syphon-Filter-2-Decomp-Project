@@ -139,6 +139,7 @@ uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
 int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
+int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
 int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input, uint32_t *output);
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
