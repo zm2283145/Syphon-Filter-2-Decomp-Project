@@ -1,19 +1,24 @@
 # Shared C batches from SF1 and SF3
 
-The SF1 decomp's exact-build ledger contains 166 reconstructed functions in
-the local snapshot examined here. Their original SF1 retail bytes were scanned
-against the supplied SF2 NTSC-U retail executable. Thirteen had one aligned exact
-hit in SF2; the compiled SF1 C fingerprint matched each SF2 target span.
+The initial SF1 exact-build ledger supplied thirteen shared functions from
+166 reconstructed functions; a later peer round supplied five more small
+display helpers. Each imported function was independently located and named
+against SF2's prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All thirteen matched exactly.
+bytes with the supplied SF2 retail bytes. All eighteen matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
+| `EGSDisplayDeleteMovie` | `0x80012794` | 24 | main |
+| `EGSDisplayFogOn` | `0x80015CB4` | 16 | main |
 | `EGSDisplaySetFogColor` | `0x80015CC4` | 56 | main |
 | `EGSDisplayGetHAWithType` | `0x80015DC8` | 68 | main |
 | `EndFlash` | `0x80016BC0` | 32 | main |
+| `EGSDisplayPointSourceInit` | `0x8001755C` | 20 | main |
+| `EGSDisplayPointSourceParams` | `0x80017578` | 12 | main |
+| `EGSDisplayFlashlightParams` | `0x8001768C` | 16 | main |
 | `EGSAnimGetBox` | `0x80017E3C` | 80 | main |
 | `EGSMath_VectorINTtoFIX` | `0x80022940` | 56 | main |
 | `EGSMathINT_Solve2LinearEquationsIn2Unknowns` | `0x80023508` | 148 | main |
@@ -25,15 +30,24 @@ bytes with the supplied SF2 retail bytes. All thirteen matched exactly.
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The twelve main routines total **820 exact bytes**. The overlay routine adds
+The seventeen main routines total **908 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
 the target used in this batch. The four shared retail overlays are identical
 between Disc 1 and Disc 2, so this code evidence applies to both discs.
 
+The five round-25 display helpers were adapted from SF1's
+`src/recovered/upstream_named_reuse.c`, then compiled against both SF2 discs
+for 88 exact bytes. Their SF2 January map names confirm the boundaries.
+`EGSDisplayFlashlightParams` also occurs as an internal suffix at
+`0x80012C9C`, which is not a retail direct-call entry. Its attributed entry
+`0x8001768C` is a direct-call target and sits in a 120-byte exact mapped
+`FlashlightInit`/`FlashlightFrame`/`FlashlightParams` neighborhood.
+No unique-byte-hit claim is made for that 16-byte function alone.
+
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Fourteen additional functions have one aligned exact SF2 hit. Their C
+main code. Fifteen additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
@@ -49,15 +63,18 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `MovementBasicInfoUpdateCurrent` | `0x800689DC` | `0x80066588` | 136 |
 | `iTranslateString` | `0x800A8464` | `0x800A58AC` | 132 |
 | `TextSpriteInitialize` | `0x800A86B4` | `0x800A5AFC` | 76 |
+| `iTextGetWindowOffsets` | `0x800A96CC` | `0x800A6AE0` | 156 |
 | `ShadowCalculateProjectionMatrixTranslation` | `0x800B2488` | `0x800AF91C` | 100 |
 | `iFaceCollisionClearOutTempProximityBits` | `0x800B7230` | `0x800B4000` | 52 |
 | `AddPrim` | `0x800F6F20` | `0x800F41B0` | 60 |
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
 
-Together, the SF1 and SF3 imports account for **2,328 exact main-code bytes** in
-26 functions, plus **52 overlay bytes** in one function. All fourteen SF3 sources
-are present in SF3 commit `45735b7` and were independently verified against
-SF2 retail.
+Together, the SF1 and SF3 imports account for **2,572 exact main-code bytes** in
+32 functions, plus **52 overlay bytes** in one function. The original fourteen
+SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
+from `4ac8236` and preserves the byte sign extension and LO dependency needed
+for the full 156-byte retail match. All were independently verified against
+SF2 retail on both discs.
 `AddPrim` excludes a trailing padding nop from its mapped prototype interval.
 All three movement intervals also match the named SF1 November 1998 and SF2
 January 2000 prototype code byte for byte.

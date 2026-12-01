@@ -40,6 +40,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After three more display packet functions, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer worktree ledger source current; no new exact C hits |
 | After translucent packet and NPC path helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer worktree ledger source current; no new exact C hits |
 | After movement accumulation and NPC path-point helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer source changed since its ledger; five newly reported display helpers remain leads pending independent SF2 builds |
+| After independently importing five peer display helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1's staged ledger still predates its peer-reported batch; all five adapted bodies independently match both SF2 discs for 88 bytes |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global
@@ -51,3 +52,12 @@ The new SF1 hits were `EGSDisplaySetFogColor`, `EGSDisplayGetHAWithType`,
 from SF1 source and independently compiled to exact SF2 retail bytes on both
 discs before it was added to the shared-code manifest. The follow-up check
 found no remaining new hits.
+
+The round-25 peer check supplied `EGSDisplayDeleteMovie`, `EGSDisplayFogOn`,
+`EGSDisplayPointSourceInit`, `EGSDisplayPointSourceParams`, and
+`EGSDisplayFlashlightParams` from SF1's authored upstream-reuse source.
+All five were separately located with SF2 prototype symbols and rebuilt
+against both actual SF2 retail executables, independently of the older SF1
+staged ledger. Their 88 bytes now count as verified SF2 C. The flashlight
+function's duplicate suffix and target disambiguation are documented in
+[the shared-code batch](SHARED_CODE.md).

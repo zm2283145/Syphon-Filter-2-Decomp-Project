@@ -2,8 +2,58 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and fourteen SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Eighteen SF1-derived and fifteen SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
+    {
+      "name": "EGSDisplayDeleteMovie",
+      "address": "0x80012794",
+      "size": 24,
+      "target_sha256": "2dd4f00c0a92d8106b771b5e0228b04f35a08f165456a83c90be1c35f8083847",
+      "source_path": "src/recovered/sf1_reuse_round25.c",
+      "sf1_retail_address": "0x800C7A8C",
+      "sf2_prototype_address": "0x80012734",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayFogOn",
+      "address": "0x80015CB4",
+      "size": 16,
+      "target_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+      "source_path": "src/recovered/sf1_reuse_round25.c",
+      "sf1_retail_address": "0x800CB570",
+      "sf2_prototype_address": "0x80015C20",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayPointSourceInit",
+      "address": "0x8001755C",
+      "size": 20,
+      "target_sha256": "1725d73f62d96b8ce6037d707f23cc757b553805e23bebb07050c2d41b12363c",
+      "source_path": "src/recovered/sf1_reuse_round25.c",
+      "sf1_retail_address": "0x800CD608",
+      "sf2_prototype_address": "0x800174CC",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayPointSourceParams",
+      "address": "0x80017578",
+      "size": 12,
+      "target_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+      "source_path": "src/recovered/sf1_reuse_round25.c",
+      "sf1_retail_address": "0x800CD624",
+      "sf2_prototype_address": "0x800174E8",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayFlashlightParams",
+      "address": "0x8001768C",
+      "size": 16,
+      "target_sha256": "58757d389dd1f17d07f828b47335378956cd4625b3a879c2968efdbaf2d30732",
+      "source_path": "src/recovered/sf1_reuse_round25.c",
+      "sf1_retail_address": "0x800CD724",
+      "sf2_prototype_address": "0x800175FC",
+      "assembler_flags": []
+    },
     {
       "name": "a_prim",
       "address": "0x80013000",
@@ -275,6 +325,17 @@
       "source_path": "src/recovered/sf3_shared.c",
       "sf2_prototype_address": "0x800F86F0",
       "sf3_retail_address": "0x800FCB1C",
+      "assembler_flags": []
+    },
+    {
+      "name": "iTextGetWindowOffsets",
+      "address": "0x800A6AE0",
+      "size": 156,
+      "target_sha256": "6b770810820db4114825c08de7ee33e32f97a2abd9193d41416e3964e74048e2",
+      "source_path": "src/recovered/text_window_offsets.c",
+      "sf3_retail_address": "0x800A96CC",
+      "sf3_source_commit": "4ac8236b540aad2b73e3073b90bbca9674475ecb",
+      "sf2_prototype_address": "0x800A4DAC",
       "assembler_flags": []
     },
     {

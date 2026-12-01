@@ -64,6 +64,11 @@ SF2 hits and one unimported lead, `iTextGetWindowOffsets` at `0x800A6AE0`
 (156 bytes). The peer subsequently reported matching C in `4ac8236`;
 this remains a lead until compiled independently against SF2 retail.
 
-See the [shared-code batch](SHARED_CODE.md) for the fourteen independently
+Round 25 independently compiled that `4ac8236` text-window source to all
+156 SF2 bytes on both retail discs. The follow-up active-peer check at
+`0c11ab6` scanned 74 named intervals, found 63 unique SF2 hits, and had no
+new unimported spans. The helper is now counted as verified SF2 C.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
