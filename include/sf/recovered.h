@@ -82,6 +82,18 @@ typedef struct SfTextWindowView {
     int16_t x, y, width, height;
     SfAddress background, strings;
 } SfTextWindowView;
+typedef struct SfDisplayHaView {
+    SfAddress node;
+    int16_t type;
+    uint8_t unknown_06[2];
+    uint32_t flags;
+    uint8_t unknown_0c[16];
+    SfAddress callback;
+    int32_t state_20;
+    uint32_t word_24;
+    uint8_t unknown_28[4];
+    int32_t state_2c;
+} SfDisplayHaView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
     uint32_t id;
@@ -286,6 +298,7 @@ void npcForcePath(const uint8_t *gobj, uint8_t path);
 void EGSDisplayBuildLineF(uint8_t *packet, uint32_t color, uint32_t xy0, uint32_t xy1);
 void EGSDisplayBuildTile1(uint8_t *packet, uint32_t color, uint32_t xy);
 uint8_t *EGSDisplayGetHA(const uint8_t *gobj, int32_t type);
+int32_t EGSDisplayHAStop(uint8_t *owner, int32_t type);
 uint8_t *iGameCameraFindFirstFixedCamWithMatchingCameraMode(const uint8_t *camera,
                                                             uint32_t mode);
 uint8_t *iGameCameraFindFixedCamListEntry(const uint8_t *camera, uint32_t mode,
@@ -347,6 +360,12 @@ void SysReallyHalt(void);
 void SysHalt(uint32_t state);
 void SysStartLevel(void);
 void SysStatePush(uint32_t state);
+void SysStatePop(void);
+extern uint32_t mSystemStateDepth, mSystemStateStack[];
+void iSysStartState(uint32_t state, uint32_t pushing);
+void RestoreIRMode(void);
+extern uint8_t gCameraArray[];
+void EGSDisplayInfraredOn(uint8_t *camera, uint32_t mode);
 void TitleSaveScreen(uint32_t value);
 void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 void SysStopAllSongs(void);

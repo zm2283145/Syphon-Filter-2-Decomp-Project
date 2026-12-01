@@ -60,6 +60,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
+| `RestoreIRMode` | `0x8002B980` | 40 | Forwards the original named camera-array address and full word3 to the actual infrared helper |
+| `SysStatePush` | `0x8002BC44` | 60 | Increments/stores depth, writes the full new state to its indexed slot, then starts it in push mode |
+| `SysStatePop` | `0x8002BC80` | 60 | Decrements/stores depth before loading the selected state, then starts it in pop mode |
 | `SysSaveScreen` | `0x8002BCBC` | 56 | Pauses terrain, pushes state4 and forwards the unchanged word to the paired title-screen target |
 | `SysReallyHalt` | `0x8002BD24` | 156 | Uses the cached halt byte to stop vibration/audio, optionally close windows, push state2 and initialize text |
 | `SysHalt` | `0x8002BDC0` | 12 | Stores the input word's low byte as the halt state |
@@ -164,8 +167,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 151 routines add **17,108 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **21,072 main bytes** and **52 `INIT.OVL` bytes**.
+These 154 routines add **17,268 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **21,392 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1158,8 +1161,27 @@ The movie getter reads only byte `+3` of an authored aligned four-byte
 anchor and returns 0..255, not a boolean or a word load. The strict
 aligned-symbol policy is unchanged. All new data declarations are
 minimum linked views, not allocated storage or original object claims.
-The earlier system-parent notes now identify the separately credited
-initializer; no child or alias is counted twice.
+System-parent notes refer to the canonical ledgers for separately
+credited children rather than duplicating their credit.
+
+Round 65 adds the native state-stack pair and its related IR callback
+for 160 bytes. Both actual executables match all three complete public
+C bodies. The 60-byte Push/Pop variants are not equated with their
+116/96-byte assertion-bearing originals. Original names, full
+reference hashes, independently paired GP depth/absolute stack bases,
+genuine starter calls and ten/eleven direct native callers establish
+their roles. Only the 40-byte IR callback also has a complete original
+C match; its actual function-pointer producer is independently decoded.
+
+The depth uses an unsigned four-byte view for explicit native wrap.
+There is no invented retail bounds check or stack-capacity claim.
+Pop stores its decremented depth BEFORE loading the slot, unlike the
+prototype's post-load store. `iSysStartState` remains external-only:
+its 668-byte native dispatcher uses a generated 15-case jump table
+at `0x801090B0`. Reproducing and independently placing/checking that
+table needs more than the current text-only linker placement; no
+partial body, computed-goto workaround or new matcher exception is
+promoted. The infrared callee likewise gets no extra SDK/C credit.
 
 Rebuild against the local retail executable:
 

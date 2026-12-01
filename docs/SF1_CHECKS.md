@@ -348,3 +348,13 @@ claim. Both quotients precede both SH stores; the returned second
 quotient remains a full word. Existing native divide expansion
 preserves the zero-divisor trap without a success-shaped fallback.
 SF1 retains source credit, while GetHA stays canonical and counted once.
+
+Round 65 reads only the new `2bc0ef2` source additions. Hip76 is the
+existing canonical SF3-sourced SF2 body at `0x80015E0C`, not a new
+import. HAStop160 is independently located at `0x80015FF0`; its
+adapted public C matches both actual discs and the full named SF2
+original. Full selector, negative signed state gate, three-word
+callback, post-callback node reload and exact clear/mask ordering are
+preserved through a minimum mutable payload view. Existing native
+GetHA68/ListRemove172 keep their own provenance; no SF1 child-body
+equivalence, callback implementation or duplicate Hip credit is added.

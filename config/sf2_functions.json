@@ -5598,7 +5598,7 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Preserve the full uninterpreted input word across existing PauseTerrainStream96, push state4, then forward that same word to the paired TitleSaveScreen JAL target. Returns are ignored; no title-callee body or overlay-location proof/credit.",
-      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
+      "external_only_bindings": "Parent-only credit. Paired child targets/minimum word-call ABI are evidence, not extra child C credit; separately matched children are in the canonical manifests. TitleSaveScreen80154054 is a decoded JAL operand, not an asserted runtime-overlay file/address mapping."
     },
     {
       "name": "SysReallyHalt",
@@ -5717,7 +5717,7 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Cache LOWBYTE halt state BEFORE both vibrate(2,0,0,0) and vibrate(2,4,0,0) calls. Cached3 stops all songs; cached4 skips StopSound; all other values stop sound. Cached5 additionally closes windows. Then push2 and TextInitialize0. Do not reload mutable halt byte after callees.",
-      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
+      "external_only_bindings": "Parent-only credit. Paired child targets/minimum word-call ABI are evidence, not extra child C credit; separately matched children are in the canonical manifests. TitleSaveScreen80154054 is a decoded JAL operand, not an asserted runtime-overlay file/address mapping."
     },
     {
       "name": "SysHalt",
@@ -5757,7 +5757,7 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Store only LOWBYTE of full input word at the mapped halt-state byte; preserve adjacent bytes.",
-      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
+      "external_only_bindings": "Parent-only credit. Paired child targets/minimum word-call ABI are evidence, not extra child C credit; separately matched children are in the canonical manifests. TitleSaveScreen80154054 is a decoded JAL operand, not an asserted runtime-overlay file/address mapping."
     },
     {
       "name": "SysStartLevel",
@@ -5797,7 +5797,7 @@
       "actual_main_jal_sites": [],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Store byte1 to independently paired gLevelReady BEFORE SysStopMovie; no clearing of adjacent bytes or added branch.",
-      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
+      "external_only_bindings": "Parent-only credit. Paired child targets/minimum word-call ABI are evidence, not extra child C credit; separately matched children are in the canonical manifests. TitleSaveScreen80154054 is a decoded JAL operand, not an asserted runtime-overlay file/address mapping."
     },
     {
       "name": "TextInitialize",
@@ -6015,6 +6015,188 @@
       ],
       "compiler_control": "Natural PSX C; existing assembler profiles only, no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
       "external_only_bindings": "Parent bodies only. EGSCameraCreate has a genuine paired JAL and minimum eight-word caller ABI with ignored return; no whole-callee equivalence or C credit. TextSpriteInitialize76 already credited once, not credited again. No callers, defaults bytes, new allocated data or SDK credit."
+    },
+    {
+      "name": "SysStatePush",
+      "address": "0x8002bc44",
+      "size": 60,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6ad711539792c835a1e5957a689e18a37feacff3aca6fc32da53a0977616bfa6",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSystemStateDepth": "0x8011EE8C",
+        "mSystemStateStack": "0x8010C5E4",
+        "iSysStartState": "0x8002B9A8"
+      },
+      "sf2_prototype_address": "0x8002bdcc",
+      "sf2_prototype_size": 116,
+      "sf2_prototype_sha256": "d48082943ca89baecf7dee742abaab8eb25177ec7ea999c4f3d1fc02664fcec6",
+      "behavior_notes": "Increment/store the observed depth word with explicit uint32 wrapping BEFORE indexing/storing the full input word, then iSysStartState(same_input,1). No retail range guard, clamp, saved-old-state substitution or original116B assertion-body equivalence.",
+      "native_control_edges": [],
+      "prototype_c_verified": false,
+      "data_pairs": [
+        {
+          "symbol": "mSystemStateStack",
+          "prototype": "0x8010A530",
+          "retail": "0x8010C5E4",
+          "high": "0x18",
+          "low": "0x20",
+          "indexed": "Native indexv0<<2 through adduat; Pop prototype instead usesv1 and a later depth store."
+        }
+      ],
+      "gp_bindings": [
+        {
+          "symbol": "mSystemStateDepth",
+          "prototype": "0x8011CD2C",
+          "retail": "0x8011EE8C",
+          "prototype_displacement": "0x260",
+          "native_displacement": "0x228"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x24",
+          "prototype": "0x8002BB14",
+          "retail": "0x8002B9A8",
+          "name": "iSysStartState"
+        }
+      ],
+      "original_exclusion": "Complete mapped116/96B assertion-bearing reference retained for names/data/callee provenance only. No original C check or whole equivalence; assertion guards/error path and differing pop store order are absent from this native60B credit.",
+      "minimum_view_evidence": "Linked depth4B unsigned view preserves native addiu wrap; incomplete indexed word-array view has no asserted capacity, added bounds guard or allocated storage.",
+      "actual_main_jal_sites": [
+        "0x800297b4",
+        "0x8002a4a8",
+        "0x8002a7b4",
+        "0x8002b814",
+        "0x8002bcd0",
+        "0x8002bd9c",
+        "0x8002c114",
+        "0x8002d83c",
+        "0x8005006c",
+        "0x800a4534"
+      ],
+      "compiler_control": "First natural PSX C with existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "Whole parent only; iSysStartState and EGSDisplayInfraredOn have genuine paired targets/minimum word-call ABI, not callee equivalence or C credit. No caller/SDK/data/alias credit. The668B native starter and generated15-case table remain uncredited."
+    },
+    {
+      "name": "SysStatePop",
+      "address": "0x8002bc80",
+      "size": 60,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "966af418e779ebe43f150611063cdcfca430097a7521d8ee74bd564b0dee3148",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSystemStateDepth": "0x8011EE8C",
+        "mSystemStateStack": "0x8010C5E4",
+        "iSysStartState": "0x8002B9A8"
+      },
+      "sf2_prototype_address": "0x8002be40",
+      "sf2_prototype_size": 96,
+      "sf2_prototype_sha256": "9618eed808909f6b4eb7530dfd878108b0b5a85391424686200a44c7d5a232ff",
+      "behavior_notes": "Decrement/store the observed depth word with explicit uint32 wrapping BEFORE reading the selected stack word, then iSysStartState(loaded_word,0). The complete96B prototype has an assertion and writes depth AFTER the slot read; its full body is NOT claimed equivalent or C-exact.",
+      "native_control_edges": [],
+      "prototype_c_verified": false,
+      "data_pairs": [
+        {
+          "symbol": "mSystemStateStack",
+          "prototype": "0x8010A530",
+          "retail": "0x8010C5E4",
+          "high": "0x18",
+          "low": "0x20",
+          "indexed": "Native indexv0<<2 through adduat; Pop prototype instead usesv1 and a later depth store."
+        }
+      ],
+      "gp_bindings": [
+        {
+          "symbol": "mSystemStateDepth",
+          "prototype": "0x8011CD2C",
+          "retail": "0x8011EE8C",
+          "prototype_displacement": "0x260",
+          "native_displacement": "0x228"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x24",
+          "prototype": "0x8002BB14",
+          "retail": "0x8002B9A8",
+          "name": "iSysStartState"
+        }
+      ],
+      "original_exclusion": "Complete mapped116/96B assertion-bearing reference retained for names/data/callee provenance only. No original C check or whole equivalence; assertion guards/error path and differing pop store order are absent from this native60B credit.",
+      "minimum_view_evidence": "Linked depth4B unsigned view preserves native addiu wrap; incomplete indexed word-array view has no asserted capacity, added bounds guard or allocated storage.",
+      "actual_main_jal_sites": [
+        "0x80029790",
+        "0x80029a14",
+        "0x80029cf0",
+        "0x80029e1c",
+        "0x80029f64",
+        "0x8002b770",
+        "0x8002bee4",
+        "0x8002c1a8",
+        "0x8002c2a8",
+        "0x8004f7c8",
+        "0x800a4190"
+      ],
+      "compiler_control": "First natural PSX C with existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "Whole parent only; iSysStartState and EGSDisplayInfraredOn have genuine paired targets/minimum word-call ABI, not callee equivalence or C credit. No caller/SDK/data/alias credit. The668B native starter and generated15-case table remain uncredited."
+    },
+    {
+      "name": "RestoreIRMode",
+      "address": "0x8002B980",
+      "size": 40,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "999534e6f70b554a8db1017374c36a78785bf0ccf9b73848ae922a59bbcd1d5d",
+      "linker_symbols": {
+        "gCameraArray": "0x80120900",
+        "EGSDisplayInfraredOn": "0x80019410"
+      },
+      "sf2_prototype_address": "0x8002baec",
+      "sf2_prototype_size": 40,
+      "sf2_prototype_sha256": "83d2d2e00d204a2fb18549bab107f9d13bd4a92b04f987af75087b51b0d5a530",
+      "behavior_notes": "Forward the independently paired gCameraArray address and full word3 to the actual EGSDisplayInfraredOn target. Child result is ignored; the callback's40B parent alone is credited.",
+      "native_control_edges": [],
+      "prototype_c_verified": true,
+      "data_pairs": [
+        {
+          "symbol": "gCameraArray",
+          "prototype": "0x8011E788",
+          "retail": "0x80120900",
+          "high": "0x8",
+          "low": "0xc"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x10",
+          "prototype": "0x80018EA4",
+          "retail": "0x80019410",
+          "name": "EGSDisplayInfraredOn"
+        }
+      ],
+      "actual_callback_producer": {
+        "parent_entry": "0x8002B9A8",
+        "high": "0x8002BA64",
+        "low": "0x8002BA68",
+        "consumer_jal": "0x8002BA6C",
+        "limits": "Reviewed genuine parent callback argument, not parent C/SDK/runtime-overlay credit."
+      },
+      "minimum_view_evidence": "gCameraArray is an address-only incomplete byte view of the original named root, not allocated storage or an inferred camera-array layout.",
+      "actual_main_jal_sites": [],
+      "compiler_control": "First natural PSX C with existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "Whole parent only; iSysStartState and EGSDisplayInfraredOn have genuine paired targets/minimum word-call ABI, not callee equivalence or C credit. No caller/SDK/data/alias credit. The668B native starter and generated15-case table remain uncredited."
     }
   ]
 }

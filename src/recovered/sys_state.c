@@ -41,3 +41,21 @@ void SysStartLevel(void)
     gLevelReady = 1;
     SysStopMovie();
 }
+
+void RestoreIRMode(void)
+{
+    EGSDisplayInfraredOn(gCameraArray, 3);
+}
+
+void SysStatePush(uint32_t state)
+{
+    ++mSystemStateDepth;
+    mSystemStateStack[mSystemStateDepth] = state;
+    iSysStartState(state, 1);
+}
+
+void SysStatePop(void)
+{
+    --mSystemStateDepth;
+    iSysStartState(mSystemStateStack[mSystemStateDepth], 0);
+}

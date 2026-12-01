@@ -3,13 +3,13 @@
 The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
 display helpers, followed by a point-source frame setter, timer query,
-memory query, terrain resume helper, and radar-radius adaptation.
+memory query, terrain resume helper, radar-radius adaptation, and HA-stop parent.
 Each imported function was independently located and named against SF2's
 prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All twenty-three matched exactly.
+bytes with the supplied SF2 retail bytes. All twenty-four matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -17,6 +17,7 @@ bytes with the supplied SF2 retail bytes. All twenty-three matched exactly.
 | `EGSDisplayFogOn` | `0x80015CB4` | 16 | main |
 | `EGSDisplaySetFogColor` | `0x80015CC4` | 56 | main |
 | `EGSDisplayGetHAWithType` | `0x80015DC8` | 68 | main |
+| `EGSDisplayHAStop` | `0x80015FF0` | 160 | main |
 | `EndFlash` | `0x80016BC0` | 32 | main |
 | `EGSDisplayPointSourceInit` | `0x8001755C` | 20 | main |
 | `EGSDisplayPointSourceFrame` | `0x80017570` | 8 | main |
@@ -37,7 +38,7 @@ bytes with the supplied SF2 retail bytes. All twenty-three matched exactly.
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The twenty-two main routines total **1,112 exact bytes**. The overlay routine adds
+The twenty-three main routines total **1,272 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -63,6 +64,16 @@ shift, both signed divisions before both stores, and the full second
 quotient return. Native divide traps remain; no fallback is introduced.
 No 124-byte cross-game byte equivalence or original array declaration
 is asserted.
+
+Round 65 adapts only the new HA-stop source from SF1 `2bc0ef2`.
+The 160-byte parent independently matches both actual SF2 executables
+and its full named January interval using existing GetHA/ListRemove
+bindings. A mutable minimum 48-byte payload view preserves the optional
+three-word callback, full word at `+36`, post-callback node reload,
+signed-halfword invalidation and flags mask. Absent lookup returns 45;
+success returns zero. Existing SF2 GetHA68/ListRemove172 and canonical
+Hip76 stay unchanged and counted once; SF1's different list-remover
+bodies and the callback receive no extra C credit.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
 main code. Twenty-five additional functions have one aligned exact SF2 hit;
@@ -109,8 +120,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **3,964 exact main-code bytes** in
-54 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **4,124 exact main-code bytes** in
+55 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against

@@ -487,6 +487,15 @@ address. The two newly native text-initializer/movie-status bodies
 remain independent SF2 discoveries; SF3's consumption of earlier
 system-state sources adds no duplicate SF2 credit.
 
+Round 65 reads only the material new `d245f28` save-screen source
+delta. SF3's 88-byte form reloads the same HOG-footer gate byte after
+pause/push and selects two authored external targets. That conditional
+dispatch is absent from the independently exact 56-byte SF2 parent
+and is not imported. The other reported state consumers confer no
+new SF2 credit. Native Push/Pop/IR recovery remains independently
+grounded here, with the old assertion bodies and uncredited starter
+table explicitly excluded.
+
 See the [shared-code batch](SHARED_CODE.md) for the thirty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

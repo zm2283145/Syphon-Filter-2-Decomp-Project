@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.070307,
+    "fuzzy_match_percent": 2.1017468,
     "total_code": "1017820",
-    "matched_code": "21072",
-    "matched_code_percent": 2.0703073,
+    "matched_code": "21392",
+    "matched_code_percent": 2.101747,
     "matched_data_percent": 100.0,
-    "total_functions": 1932,
-    "matched_functions": 205,
-    "matched_functions_percent": 10.610766,
+    "total_functions": 1933,
+    "matched_functions": 209,
+    "matched_functions_percent": 10.812209,
     "complete_data_percent": 100.0,
-    "total_units": 305
+    "total_units": 311
   },
   "units": [
     {
@@ -1157,18 +1157,18 @@
       }
     },
     {
-      "name": "Unrecovered_80015E58_80016BC0",
+      "name": "Unrecovered_80015E58_80015FF0",
       "measures": {
-        "total_code": "3432",
+        "total_code": "408",
         "matched_data_percent": 100.0,
-        "total_functions": 12,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3432",
+          "size": "408",
           "metadata": {}
         }
       ],
@@ -1178,72 +1178,123 @@
           "size": "408",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDisplayHAStop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80015FF0",
+          "name": ".text",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayHAStop",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "408"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/ha_stop.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80016090_80016BC0",
+      "measures": {
+        "total_code": "2864",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2864",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80016090",
           "size": "372",
           "metadata": {},
-          "address": "568"
+          "address": "0"
         },
         {
           "name": "Unknown_80016204",
           "size": "164",
           "metadata": {},
-          "address": "940"
+          "address": "372"
         },
         {
           "name": "Unknown_800162A8",
           "size": "592",
           "metadata": {},
-          "address": "1104"
+          "address": "536"
         },
         {
           "name": "Unknown_800164F8",
           "size": "640",
           "metadata": {},
-          "address": "1696"
+          "address": "1128"
         },
         {
           "name": "Unknown_80016778",
           "size": "504",
           "metadata": {},
-          "address": "2336"
+          "address": "1768"
         },
         {
           "name": "Unknown_80016970",
           "size": "88",
           "metadata": {},
-          "address": "2840"
+          "address": "2272"
         },
         {
           "name": "Unknown_800169C8",
           "size": "44",
           "metadata": {},
-          "address": "2928"
+          "address": "2360"
         },
         {
           "name": "Unknown_800169F4",
           "size": "200",
           "metadata": {},
-          "address": "2972"
+          "address": "2404"
         },
         {
           "name": "Unknown_80016ABC",
           "size": "104",
           "metadata": {},
-          "address": "3172"
+          "address": "2604"
         },
         {
           "name": "Unknown_80016B24",
           "size": "156",
           "metadata": {},
-          "address": "3276"
+          "address": "2708"
         }
       ],
       "metadata": {
@@ -4503,18 +4554,18 @@
       }
     },
     {
-      "name": "Unrecovered_80027F90_8002BCBC",
+      "name": "Unrecovered_80027F90_8002B980",
       "measures": {
-        "total_code": "15660",
+        "total_code": "14832",
         "matched_data_percent": 100.0,
-        "total_functions": 36,
+        "total_functions": 33,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15660",
+          "size": "14832",
           "metadata": {}
         }
       ],
@@ -4713,31 +4764,146 @@
         },
         {
           "name": "Unknown_8002B8D0",
-          "size": "216",
+          "size": "176",
           "metadata": {},
           "address": "14656"
-        },
-        {
-          "name": "Unknown_8002B9A8",
-          "size": "668",
-          "metadata": {},
-          "address": "14872"
-        },
-        {
-          "name": "Unknown_8002BC44",
-          "size": "60",
-          "metadata": {},
-          "address": "15540"
-        },
-        {
-          "name": "Unknown_8002BC80",
-          "size": "60",
-          "metadata": {},
-          "address": "15600"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "RestoreIRMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "RestoreIRMode",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_state.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8002B9A8_8002BC44",
+      "measures": {
+        "total_code": "668",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "668",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_8002B9A8",
+          "size": "668",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SysStatePush",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStatePush",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_state.c"
+      }
+    },
+    {
+      "name": "SysStatePop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStatePop",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_state.c"
       }
     },
     {
