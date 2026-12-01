@@ -45,6 +45,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After six short SF3 imports, Nov. 30, 2026 | `100209b` | 171 | 17 | 0 | SF1 peer ledger source current; no new unique hits |
 | After the frozen-state, character-facing, and position helpers, Nov. 30, 2026 | `163ce1d` | 171 | 17 | 0 | SF1 source changed since its ledger; no new unique ledger hits |
 | During the GP setter batch, Nov. 30, 2026 | `163ce1d` | 178 | 20 | 1 | SF1 ledger source current; new point-source frame setter independently compiled here for 8 exact bytes on both discs |
+| After eight short SF2-specific routines, Nov. 30, 2026 | `163ce1d` | 178 | 20 | 0 | SF1 ledger source current; all unique hits already imported |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global

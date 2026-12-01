@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Fifty-four January 17 SF2 prototype names are attributed to reviewed retail intervals. Fifty-three intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Sixty-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Sixty-one intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -85,6 +85,15 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSDisplaySetScreenWashOutBrightness",
+      "address": "0x80013AD0",
+      "size": 8,
+      "target_sha256": "e9c2ff1eef813fe088e6151976740e125f2ad633741588bb2acd791be7132f07",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x80013A48",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSCameraSetReferenceAnim",
       "address": "0x80015C8C",
       "size": 40,
@@ -110,6 +119,24 @@
       "source_path": "src/recovered/core_round10.c",
       "sf2_prototype_address": "0x80017594",
       "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "address": "0x80019840",
+      "size": 12,
+      "target_sha256": "ccebcfce3544ced5a2b6ff42d494f49f17cbeb0bcf4ea1b1c2698f2b52535abe",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x8001A278",
+      "sf2_prototype_symbols": {
+        "gInfraredModel": "0x8011CC08"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gInfraredModel": "0x8011EDA0"
+      }
     },
     {
       "name": "EGSListFind",
@@ -145,6 +172,15 @@
       "target_sha256": "3c2929e6300230ec0137bd189e4733cb6306bde4f685518509ee85fd304fce10",
       "source_path": "src/recovered/core_round16.c",
       "sf2_prototype_address": "0x8002D3F0",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameCameraSetCollision",
+      "address": "0x80035858",
+      "size": 8,
+      "target_sha256": "157737bb7afdca14674d203b8a34979a023e35620dce8705cc6554219205cb5d",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x80035B08",
       "assembler_flags": []
     },
     {
@@ -275,6 +311,15 @@
       "assembler_flags": []
     },
     {
+      "name": "SniperModeHasZoomScope",
+      "address": "0x8004AB70",
+      "size": 28,
+      "target_sha256": "311811b96227d48fcbd017c0c5a1023697b7f9589262b674b16954498d000d26",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x8004A630",
+      "assembler_flags": []
+    },
+    {
       "name": "SniperModeHasScope",
       "address": "0x8004AB8C",
       "size": 56,
@@ -284,12 +329,30 @@
       "assembler_flags": []
     },
     {
+      "name": "JoystickDirInputDeactivate",
+      "address": "0x80050180",
+      "size": 28,
+      "target_sha256": "bcef590436e2bd7511a9fb0ef3aa8d1be9b597194f8db3a972874b98d2322197",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x8004F9C8",
+      "assembler_flags": []
+    },
+    {
       "name": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
       "address": "0x800502CC",
       "size": 56,
       "target_sha256": "d985d1aa2e1b430e7f4876b5c228bc6b69e5847b87af7260d50c540d0cd35f03",
       "source_path": "src/recovered/joystick_strafe.c",
       "sf2_prototype_address": "0x8004FB14",
+      "assembler_flags": []
+    },
+    {
+      "name": "iJoystickUpdateLookState",
+      "address": "0x80051738",
+      "size": 20,
+      "target_sha256": "df1136e7e14b53d9984e39cb9e4ef16e39daf47d701534fe2763382f0a57c905",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x80051080",
       "assembler_flags": []
     },
     {
@@ -308,6 +371,15 @@
       "target_sha256": "702f395fa417fb68171ad563011c8c7677869f5616958595e2bd509dab82ec35",
       "source_path": "src/recovered/core_round7.c",
       "sf2_prototype_address": "0x80062800",
+      "assembler_flags": []
+    },
+    {
+      "name": "MovementGobjGetPivotPointHeightAboveLowestPoint",
+      "address": "0x8006601C",
+      "size": 28,
+      "target_sha256": "b2181308b857d16a81171815a49fee74446252d92730f2bff7f5930bf7c58e1a",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x800657DC",
       "assembler_flags": []
     },
     {
@@ -443,6 +515,15 @@
       "target_sha256": "e92e3598a06a310480acd205a7d879adc4ce4418560fd3926cfe8863b4c8efab",
       "source_path": "src/recovered/core_round17.c",
       "sf2_prototype_address": "0x800A6734",
+      "assembler_flags": []
+    },
+    {
+      "name": "PickupSetDataIDs",
+      "address": "0x800AB584",
+      "size": 24,
+      "target_sha256": "26f3d0b7a291e8f0b7d37ba2ccece75354ed30f11b20efb4f2db6c16717fd316",
+      "source_path": "src/recovered/core_round30.c",
+      "sf2_prototype_address": "0x800A9808",
       "assembler_flags": []
     },
     {

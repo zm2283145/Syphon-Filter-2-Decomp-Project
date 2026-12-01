@@ -94,6 +94,10 @@ and two new collision setters. Their C independently matches all 28 retail
 bytes on both discs after separately tracing SF2's actual GP initialization
 and January global-symbol offsets. No SF3 absolute data address is reused.
 
+Round 30 checks the SF3 working tree at `06fe46c`: 93 named intervals,
+79 unique SF2 hits, and no new unimported spans. Eight newly reconstructed
+short SF2 routines were shared with the peer for independent confirmation.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

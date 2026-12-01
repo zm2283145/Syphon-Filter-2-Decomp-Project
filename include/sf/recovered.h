@@ -224,8 +224,18 @@ void MovementGobjRegisterCharacterFacing(const uint8_t *object,
 extern uint32_t gCollideXZ;
 extern uint16_t gCollideY;
 extern uint32_t gFineCollideXZ;
+extern SfAddress gInfraredModel;
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
+void EGSDisplaySetScreenWashOutBrightness(uint8_t *display, uint8_t brightness);
+void EGSDisplayRegisterInfraredModel(SfAddress model);
+void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
+uint32_t SniperModeHasZoomScope(const SfSniperOwner *owner);
+void JoystickDirInputDeactivate(const uint8_t *object, uint32_t value,
+                                  uint8_t state);
+void iJoystickUpdateLookState(const uint8_t *object);
+uint32_t MovementGobjGetPivotPointHeightAboveLowestPoint(const uint8_t *object);
+void PickupSetDataIDs(uint32_t packed, uint16_t *bit6, uint16_t *data_id);
 
 #endif
