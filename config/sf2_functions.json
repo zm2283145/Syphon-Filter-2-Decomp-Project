@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Sixty-eight January 17 SF2 prototype names are attributed to reviewed retail intervals. Sixty-seven intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval; TransMatrix excludes three.",
+  "evidence": "Seventy-three January 17 SF2 prototype names are attributed to reviewed retail intervals. Seventy-one complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -463,6 +463,18 @@
       "assembler_flags": []
     },
     {
+      "name": "npcIsPosInThisDirection",
+      "address": "0x80077C00",
+      "size": 148,
+      "target_sha256": "153abd0fec6b2a4dfbb9c0994e6844c35f2a766669afffea35833a4dc42029ff",
+      "source_path": "src/recovered/core_round34.c",
+      "sf2_prototype_address": "0x80076D4C",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "assembler_flags": []
+    },
+    {
       "name": "NPCDeltaToPathPoint",
       "address": "0x8007C2B0",
       "size": 92,
@@ -602,12 +614,48 @@
       "assembler_flags": []
     },
     {
+      "name": "CdIntToPos",
+      "address": "0x800F8268",
+      "size": 260,
+      "target_sha256": "0a1c7f9f7ebeb18dbab609cb4fd849c837d080e6c69147c0b0ae91235a9d8c9b",
+      "source_path": "src/recovered/core_round34.c",
+      "sf2_prototype_address": "0x800F61C8",
+      "assembler_flags": []
+    },
+    {
+      "name": "CdPosToInt",
+      "address": "0x800F836C",
+      "size": 128,
+      "target_sha256": "91ea1fb723b4ee635699703080fc31c086af6ade091e87f0fb3c93316bdfecf2",
+      "source_path": "src/recovered/core_round34.c",
+      "sf2_prototype_address": "0x800F62CC",
+      "assembler_flags": []
+    },
+    {
       "name": "snd_GetDopplerPitchMod",
       "address": "0x800F8744",
       "size": 56,
       "target_sha256": "fbe849cb8294cbd0cb292215ab245048ee983de70bfe69f826ffca6f7967ae71",
       "source_path": "src/recovered/core_round14.c",
       "sf2_prototype_address": "0x800F66A4",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_CDPosToLong",
+      "address": "0x800F9A94",
+      "size": 128,
+      "target_sha256": "91ea1fb723b4ee635699703080fc31c086af6ade091e87f0fb3c93316bdfecf2",
+      "source_path": "src/recovered/core_round34.c",
+      "sf2_prototype_address": "0x800F79F4",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_CDLongToPos",
+      "address": "0x800F9B14",
+      "size": 216,
+      "target_sha256": "6599a279a1a312f8e447ec2265904f1f99f2868b54289503486e6356f54bc8c5",
+      "source_path": "src/recovered/core_round34.c",
+      "sf2_prototype_address": "0x800F7A74",
       "assembler_flags": []
     },
     {

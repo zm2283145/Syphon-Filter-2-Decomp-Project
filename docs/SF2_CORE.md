@@ -1,9 +1,11 @@
 # SF2-specific core batches
 
-Sixty-eight January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Sixty-seven
-have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
-differs only by a relocated internal jump. Their MIPS code was
+Seventy-three January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Seventy-one
+complete prototype intervals have one aligned exact retail hit.
+`snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
+direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
+internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
 the retail function bytes. Each function matched in full on both retail discs.
@@ -58,6 +60,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iMovementGobjUpdateMovement` | `0x8006852C` | 132 | Conditionally adds translation and rotation delta triples |
 | `imovementGobjIsFrozen` | `0x800685B0` | 104 | Combines owner-state tests and the movement freeze flag |
 | `MovementGobjRegisterCharacterFacing` | `0x8006969C` | 124 | Copies four direction words, then clears and normalizes a nonzero vertical component |
+| `npcIsPosInThisDirection` | `0x80077C00` | 148 | Normalizes a horizontal displacement and returns its wrapped dot product with a direction |
 | `NPCDeltaToPathPoint` | `0x8007C2B0` | 92 | Normalizes horizontal displacement to an indexed 12-byte path point |
 | `NPCPathDeltaToAction` | `0x8007C30C` | 76 | Normalizes the horizontal object-to-target displacement through the observed GTE helper |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
@@ -74,13 +77,17 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 | `GetTPage` | `0x800F4860` | 60 | Packs texture page mode and position bits; excludes trailing padding nop |
 | `TransposeMatrix` | `0x800F6364` | 64 | Transposes nine halfwords through the observed packed-word and halfword writes |
+| `CdIntToPos` | `0x800F8268` | 260 | Converts a signed sector count plus 150 to three BCD position bytes |
+| `CdPosToInt` | `0x800F836C` | 128 | Decodes three BCD position bytes and subtracts 150 |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | 56 | Scales a signed pitch value through the observed integer ratio |
+| `snd_CDPosToLong` | `0x800F9A94` | 128 | Separately mapped sound copy of the BCD-position decoder |
+| `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **5,068 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **7,824 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **5,948 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **8,704 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -163,6 +170,30 @@ declarations. `TransMatrix` ends at exclusive address `0x80100D94`, after
 its return delay slot; the following 12 zero alignment bytes before the next mapped
 entry are excluded from authored-C credit. Its complete 48-byte prototype
 interval still equals retail, but only the 36-byte function is counted.
+
+Round 34 adds five routines from `core_round34.c`, totaling 880 bytes.
+Both CD-position encoders retain their distinct signed/unsigned division
+and modulo semantics and the observed modular addition of 150. The four
+conversion functions use plain C with the default CDK compiler.
+`CdPosToInt`'s 140-byte mapped interval includes 12 trailing zero padding
+bytes; its complete 128-byte body is counted without that padding.
+
+The same decoder body also occurs at `0x800F9A94`. This is a genuine second
+entry, not a suffix hit: January names it `snd_CDPosToLong` at `0x800F79F4`,
+immediately before the independently unique `snd_CDLongToPos` interval,
+and retail directly calls it from `0x8008CB70` and `0x8008CC10`.
+The SDK copy likewise follows the uniquely matched `CdIntToPos` interval.
+The two decoder definitions therefore intentionally compile to the same
+128-byte hash at distinct verified entries; no uniqueness claim is made
+for their shared body.
+
+The NPC routine calls the same independently attributed
+`GTEMath_VectorNormal` as earlier NPC helpers. That callee reads and writes
+only the three supplied vector words; it is still not recovered-C credit.
+A zero-instruction memory constraint preserves the intermediate Y-delta
+write before zeroing it. Widened signed products and unsigned accumulation
+retain the observed low-word dot product without signed-overflow assumptions.
+All five routines independently match both actual retail executables.
 
 Rebuild against the local retail executable:
 

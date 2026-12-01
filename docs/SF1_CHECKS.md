@@ -83,3 +83,7 @@ not evidence of an SF1 match.
 Round 33 again checks SF1 `d0c6638`: 178 functions, 20 unique SF2 hits,
 and no new unimported spans. The four new SF2 camera/input/matrix sources
 are supplied as leads for independent upstream-aware peer confirmation.
+
+Round 34 checks the active SF1 tree at `906068a`: 178 verified functions,
+20 unique SF2 hits, and no new unimported spans. The CD-position and NPC
+sources are shared as independently confirmed SF2 leads.

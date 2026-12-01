@@ -152,6 +152,13 @@ uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
 void EGSDisplayFlashlightInit(uint32_t *light);
 uint32_t GetTPage(uint32_t type, uint32_t abr, uint32_t x, uint32_t y);
 uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
+int32_t CdPosToInt(const uint8_t *position);
+uint8_t *CdIntToPos(int32_t sector, uint8_t *position);
+int32_t snd_CDPosToLong(const uint8_t *position);
+uint8_t *snd_CDLongToPos(uint32_t sector, uint8_t *position);
+int32_t npcIsPosInThisDirection(const int32_t *position,
+                                const int32_t *direction,
+                                const int32_t *origin);
 void snd_ResetControllers(uint8_t *state);
 void SpriteInit(uint8_t *sprite, int32_t count);
 void iDamageGetDir(const int32_t *source, const uint8_t *object, int32_t *output);

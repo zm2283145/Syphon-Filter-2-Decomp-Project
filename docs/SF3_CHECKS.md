@@ -115,6 +115,12 @@ timer query binds SF3's own actual counter address; that relocated body is
 not additional SF2 credit. The four new SF2 camera/input/matrix bodies are
 shared as independent source leads.
 
+Round 34 checks SF3 `04bf6ea`: 105 named intervals, 84 unique SF2 hits,
+and no new unimported spans. Its independent collision-box import is
+unchanged; its fake-face helper instead uses owner offset `0x120`, not
+SF2's `0x108`. Neither result adds new SF2 credit. Five new SF2 CD-position
+and NPC sources are shared for independent validation.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
