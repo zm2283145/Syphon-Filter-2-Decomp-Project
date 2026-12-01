@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Eighty-four January 17 SF2 prototype linker-map names are attributed to
+The initial eighty-four January 17 SF2 prototype linker-map names are attributed to
 reviewed intervals in the supplied NTSC-U retail main executable. Eighty-two
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
@@ -63,6 +63,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `SysSaveScreen` | `0x8002BCBC` | 56 | Pauses terrain, pushes state4 and forwards the unchanged word to the paired title-screen target |
 | `SysReallyHalt` | `0x8002BD24` | 156 | Uses the cached halt byte to stop vibration/audio, optionally close windows, push state2 and initialize text |
 | `SysHalt` | `0x8002BDC0` | 12 | Stores the input word's low byte as the halt state |
+| `SysGetMovieStatus` | `0x8002BDCC` | 16 | Returns the observed unsigned status byte as a full zero-extended word |
 | `SysStartLevel` | `0x8002BE3C` | 44 | Sets the level-ready byte before stopping the movie |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
@@ -129,6 +130,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iMaybeTextUpdate` | `0x800A566C` | 172 | Tests wrapped unsigned ticks and low-byte pause state before queueing/posting the text update |
 | `iPlaceString` | `0x800A5758` | 340 | Aligns each monotonic-X glyph line using right/center/left flags and signed halfword positions |
 | `iMoveString` | `0x800A5930` | 124 | Places the first string, then translates linked glyph Y or writes the empty string's first glyph |
+| `TextInitialize` | `0x800A59AC` | 336 | Optionally creates the text camera, resets window/string caches and initializes the existing sprite cache |
 | `TextAddWindow` | `0x800A5B48` | 416 | Reuses matching geometry and expires strings, or initializes the first free window without clearing its list |
 | `iTextRemoveWindow` | `0x800A5CE8` | 128 | Marks a window's strings for removal, retaining its upper-bound-only pointer guard |
 | `TextRemoveWindow` | `0x800A5D68` | 100 | Updates text even for an invalid index, then returns the low-byte removal status |
@@ -162,8 +164,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **16,756 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **20,588 main bytes** and **52 `INIT.OVL` bytes**.
+These 151 routines add **17,108 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **21,072 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1133,6 +1135,31 @@ The cross-manifest exclusion guard rejects four already credited Hog
 helpers before promotion; their existing source and inherited controls
 remain untouched. No duplicate Hog bytes or natural-C replacement credit
 is introduced by exploratory recompilation.
+
+Round 64 reconstructs `TextInitialize` at `0x800A59AC` and
+`SysGetMovieStatus` at `0x8002BDCC`, adding 352 native bytes. Both
+complete C bodies match both actual discs and their full named January
+intervals; all control edges and address/call operands are independently
+reviewed. Unnamed data operands explain the earlier name-only prefilter
+misses, not a missing or merely similar implementation.
+
+The initializer always copies a linked read-only 16-byte view to its
+stack before testing the full input word; no original template bytes
+are embedded. Nonzero input invokes the genuine eight-word
+`EGSCameraCreate` binding, then reloads the camera and ORs mask `0x0001`
+into halfword `+6`. Eight 24-byte windows and 64 28-byte strings reuse
+the proven layouts. String clears preserve anchor, opaque words,
+generation and padding rather than zeroing whole records. The
+persistent head clears after both loops; the existing 76-byte sprite
+initializer is called with 175 and remains counted once. Camera-create
+has only observed caller-ABI evidence, not new callee C credit.
+
+The movie getter reads only byte `+3` of an authored aligned four-byte
+anchor and returns 0..255, not a boolean or a word load. The strict
+aligned-symbol policy is unchanged. All new data declarations are
+minimum linked views, not allocated storage or original object claims.
+The earlier system-parent notes now identify the separately credited
+initializer; no child or alias is counted twice.
 
 Rebuild against the local retail executable:
 

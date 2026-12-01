@@ -337,3 +337,14 @@ this is still not an SF2 C match or credited import.
 SF1 retains existing-source display/backlog discovery. The new native
 system-control family is independently grounded in SF2, not borrowed
 from either display lead.
+
+Round 64 independently adapts the pinned `969baeb` radar C into a
+132-byte SF2 body at `0x80057DF8`. Six fresh public-source comparisons
+against the two actual discs and three complete named-original checks
+cover the radar plus the native text initializer and movie getter.
+The radar's actual signed-halfword pair at `0x8011470C/+2` uses an
+aligned minimum view, not SF1's SDA addresses or an original-array
+claim. Both quotients precede both SH stores; the returned second
+quotient remains a full word. Existing native divide expansion
+preserves the zero-divisor trap without a success-shaped fallback.
+SF1 retains source credit, while GetHA stays canonical and counted once.

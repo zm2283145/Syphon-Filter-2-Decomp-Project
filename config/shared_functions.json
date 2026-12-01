@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-two SF1-derived and thirty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-three SF1-derived and thirty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -856,11 +856,113 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Pinned SF3 body with scalar-binding/include wiring only. Unsigned state-5 test; fullword0 for states0/5/6/9, otherwise1. Scalar4B SDA alias is exactly existing gSystemState[0], not allocated storage or alias C credit; retain the old incomplete-array declaration for existing ABS code.",
-      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants.",
+      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only.",
       "sf3_retail_address": "0x8002C7BC",
       "sf3_source_commit": "7d32c5def4d827a8d3ff2b342cf1d111f348cee6",
       "sf3_source_path": "src/recovered/sys_is_paused.c",
       "sf3_target_sha256": "79150facbd89ff1bf7be41996350b02bb072450be738ebbb2df24a246ae2d144"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "address": "0x80057df8",
+      "size": 132,
+      "source_path": "src/recovered/interface_radar.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "83db9a070db66fbe1c38a3c3b5e1e61040654ee8cedac1f6711ddd1f46eeee40",
+      "linker_symbols": {
+        "sf2_radar_scales": "0x8011470c"
+      },
+      "sf2_prototype_address": "0x8005768c",
+      "sf2_prototype_size": 132,
+      "sf2_prototype_sha256": "a48845fd4a78dfa43b4db29f992442edc890cf05736c8dbe3550108356128197",
+      "native_control_edges": [
+        {
+          "offset": "0x10",
+          "target_relative": "0x1c"
+        },
+        {
+          "offset": "0x20",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0x50"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0x68"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x10",
+          "target_relative": "0x1c"
+        },
+        {
+          "offset": "0x20",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x34"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0x50"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0x68"
+        }
+      ],
+      "data_pairs": [
+        {
+          "symbol": "sf2_radar_scales",
+          "access_offset": 0,
+          "high": "0x6c",
+          "low": "0x70",
+          "prototype": "0x80112578",
+          "retail": "0x8011470c",
+          "prototype_name": null
+        },
+        {
+          "symbol": "sf2_radar_scales",
+          "access_offset": 2,
+          "high": "0x74",
+          "low": "0x78",
+          "prototype": "0x8011257a",
+          "retail": "0x8011470e",
+          "prototype_name": null
+        }
+      ],
+      "genuine_call_bindings": [],
+      "gp_bindings": [],
+      "behavior_notes": "Adapt pinned SF1 arithmetic and return contract with independently traced SF2 ABS stores. divisor is signed32(uint32(radius)<<5), quotients98304/divisor and-81920/divisor BOTH computed before the two SH stores at aligned4B view+0/+2. Return full second quotient, not its stored low16 bits. Native signed-divide BREAK7/6 paths retained through existing --expand-div; no zero fallback or explicit assembly.",
+      "minimum_view_evidence": "Authored int16[2] minimum4B view8011470C (original80112578), exactly two adjacent SH destinations. ABS, not GP stores; no new allocation, original variable-name/type claim or alias credit.",
+      "actual_main_jal_sites": [],
+      "compiler_control": "Natural PSX C; existing assembler profiles only, no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "Parent bodies only. EGSCameraCreate has a genuine paired JAL and minimum eight-word caller ABI with ignored return; no whole-callee equivalence or C credit. TextSpriteInitialize76 already credited once, not credited again. No callers, defaults bytes, new allocated data or SDK credit.",
+      "sf1_retail_address": "0x8003B2A4",
+      "sf1_retail_size": 124,
+      "sf1_source_commit": "969baeb2b1c8b845e5b9fc9738676b22a39a2550",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "source_adaptation": "Pinned SF1 algorithm; omit build marker/nonmatching-only host guard, bind one independently observed SF2 short-pair view instead of SF1 SDA fields. Both native and full named SF2 bodies132B, not unchanged124B cross-game byte equivalence."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

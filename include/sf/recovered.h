@@ -353,6 +353,19 @@ void SysStopAllSongs(void);
 void SysStopSound(void);
 void iSysCloseWindows(void);
 void TextInitialize(uint32_t value);
+extern const SfOffset4 sf2_text_camera_defaults;
+extern uint8_t sf2_text_camera_parameter;
+extern uint32_t mCurSpriteIndex, mCurStringIndex;
+extern SfAddress mPersistentText;
+extern SfTextStringView mStringCache[];
+extern uint8_t mTextSpriteCache[];
+void EGSCameraCreate(uint32_t first, const SfOffset4 *defaults, uint32_t third,
+                     uint8_t *fourth, uint32_t fifth, uint32_t sixth,
+                     uint32_t seventh, SfAddress *output);
+uint32_t SysGetMovieStatus(void);
+extern uint8_t sf2_movie_status_bytes[4];
+int32_t InterfaceSetRadarWorldRadius(int32_t radius);
+extern int16_t sf2_radar_scales[2];
 void SysStopMovie(void);
 void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
 void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,

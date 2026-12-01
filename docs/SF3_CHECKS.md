@@ -479,6 +479,14 @@ is nonzero, unlike the independently complete unconditional SF2 152-byte
 body. Its regional mini exclusion is likewise not an SF2 behavior change.
 These consumers add no SF2 source credit or inferred regional equivalence.
 
+Round 64 reads only SF3's new `5d249d1` radar source delta. Its
+independent 132-byte adaptation of SF1 `969baeb` agrees with the ABS
+short-pair pattern already independently compiled here. SF2's new
+radar retains SF1 attribution, not an SF3 import or inferred shared
+address. The two newly native text-initializer/movie-status bodies
+remain independent SF2 discoveries; SF3's consumption of earlier
+system-state sources adds no duplicate SF2 credit.
+
 See the [shared-code batch](SHARED_CODE.md) for the thirty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -3,13 +3,13 @@
 The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
 display helpers, followed by a point-source frame setter, timer query,
-memory query, and terrain resume helper.
+memory query, terrain resume helper, and radar-radius adaptation.
 Each imported function was independently located and named against SF2's
 prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All twenty-two matched exactly.
+bytes with the supplied SF2 retail bytes. All twenty-three matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -29,6 +29,7 @@ bytes with the supplied SF2 retail bytes. All twenty-two matched exactly.
 | `EGSHogGetBlockCount` | `0x80026D04` | 36 | main |
 | `GameSysIsTime` | `0x8002C7DC` | 28 | main |
 | `SpriteSetMultiXY` | `0x800568A4` | 120 | main |
+| `InterfaceSetRadarWorldRadius` | `0x80057DF8` | 132 | main |
 | `CobjAddCollisionBoxGobj` | `0x800975AC` | 80 | main |
 | `CobjRemoveCollisionBoxGobj` | `0x800975FC` | 32 | main |
 | `AddFaceToFaceList` | `0x8009AF88` | 64 | main |
@@ -36,7 +37,7 @@ bytes with the supplied SF2 retail bytes. All twenty-two matched exactly.
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The twenty-one main routines total **980 exact bytes**. The overlay routine adds
+The twenty-two main routines total **1,112 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -52,6 +53,16 @@ for 88 exact bytes. Their SF2 January map names confirm the boundaries.
 `0x8001768C` is a direct-call target and sits in a 120-byte exact mapped
 `FlashlightInit`/`FlashlightFrame`/`FlashlightParams` neighborhood.
 No unique-byte-hit claim is made for that 16-byte function alone.
+
+Round 64 adapts the radar arithmetic from pinned SF1 `969baeb`:
+`src/recovered/interface_radar.c` independently matches SF2's complete
+132-byte native and named January bodies. Its two absolute SH stores,
+not SF1's GP stores, explain the eight-byte difference. A minimum
+four-byte short-pair view preserves adjacent fields, wrapped radius
+shift, both signed divisions before both stores, and the full second
+quotient return. Native divide traps remain; no fallback is introduced.
+No 124-byte cross-game byte equivalence or original array declaration
+is asserted.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
 main code. Twenty-five additional functions have one aligned exact SF2 hit;
@@ -98,8 +109,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **3,832 exact main-code bytes** in
-53 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **3,964 exact main-code bytes** in
+54 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against

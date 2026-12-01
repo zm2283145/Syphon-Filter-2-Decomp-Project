@@ -5598,7 +5598,7 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Preserve the full uninterpreted input word across existing PauseTerrainStream96, push state4, then forward that same word to the paired TitleSaveScreen JAL target. Returns are ignored; no title-callee body or overlay-location proof/credit.",
-      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
     },
     {
       "name": "SysReallyHalt",
@@ -5717,7 +5717,7 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Cache LOWBYTE halt state BEFORE both vibrate(2,0,0,0) and vibrate(2,4,0,0) calls. Cached3 stops all songs; cached4 skips StopSound; all other values stop sound. Cached5 additionally closes windows. Then push2 and TextInitialize0. Do not reload mutable halt byte after callees.",
-      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
     },
     {
       "name": "SysHalt",
@@ -5757,7 +5757,7 @@
       ],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Store only LOWBYTE of full input word at the mapped halt-state byte; preserve adjacent bytes.",
-      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
     },
     {
       "name": "SysStartLevel",
@@ -5797,7 +5797,224 @@
       "actual_main_jal_sites": [],
       "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
       "behavior_notes": "Store byte1 to independently paired gLevelReady BEFORE SysStopMovie; no clearing of adjacent bytes or added branch.",
-      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+      "external_only_bindings": "Only whole parent bodies are credited here. Child targets have paired JAL/observed word-call ABI evidence, not extra callee C credit. PauseTerrainStream96 was already credited; TextInitialize336 is separately credited in round64. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. SysStatePush remains external-only."
+    },
+    {
+      "name": "TextInitialize",
+      "address": "0x800a59ac",
+      "size": 336,
+      "source_path": "src/recovered/text_initialize.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6859178c27c64fb04925448b4c734554bd3e422bc39959bf843e95365b3d3ca7",
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "sf2_text_camera_defaults": "0x8010ad84",
+        "sf2_text_camera_parameter": "0x8011f2d0",
+        "mWindowList": "0x80138204",
+        "mStringCache": "0x80137b04",
+        "mTextSpriteCache": "0x80137014",
+        "mCurSpriteIndex": "0x8011f258",
+        "mCurStringIndex": "0x8011f25c",
+        "mPersistentText": "0x8011f260",
+        "mNextUpdate": "0x8011f9c0",
+        "gTextCamera": "0x8011f9c4",
+        "EGSCameraCreate": "0x80015960",
+        "TextSpriteInitialize": "0x800a5afc"
+      },
+      "sf2_prototype_address": "0x800a3c90",
+      "sf2_prototype_size": 336,
+      "sf2_prototype_sha256": "85a43431ca8bac1ac9c4c2013df1fcc8e46dfc1b21970edbdb5ea10dbc45fabf",
+      "native_control_edges": [
+        {
+          "offset": "0x4c",
+          "target_relative": "0x94"
+        },
+        {
+          "offset": "0xe8",
+          "target_relative": "0xb0"
+        },
+        {
+          "offset": "0x11c",
+          "target_relative": "0xf8"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x4c",
+          "target_relative": "0x94"
+        },
+        {
+          "offset": "0xe8",
+          "target_relative": "0xb0"
+        },
+        {
+          "offset": "0x11c",
+          "target_relative": "0xf8"
+        }
+      ],
+      "data_pairs": [
+        {
+          "symbol": "sf2_text_camera_defaults",
+          "access_offset": 0,
+          "high": "0x10",
+          "low": "0x14",
+          "prototype": "0x80108bf0",
+          "retail": "0x8010ad84",
+          "prototype_name": null
+        },
+        {
+          "symbol": "mWindowList",
+          "access_offset": 0,
+          "high": "0x3c",
+          "low": "0x40",
+          "prototype": "0x801397a4",
+          "retail": "0x80138204",
+          "prototype_name": "mWindowList"
+        },
+        {
+          "symbol": "mStringCache",
+          "access_offset": 0,
+          "high": "0x44",
+          "low": "0x48",
+          "prototype": "0x801390a4",
+          "retail": "0x80137b04",
+          "prototype_name": "mStringCache"
+        },
+        {
+          "symbol": "mTextSpriteCache",
+          "access_offset": 0,
+          "high": "0x128",
+          "low": "0x12c",
+          "prototype": "0x801385b4",
+          "retail": "0x80137014",
+          "prototype_name": "mTextSpriteCache"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "symbol": "EGSCameraCreate",
+          "access_offset": 0,
+          "offset": "0x74",
+          "prototype": "0x800158c4",
+          "retail": "0x80015960",
+          "prototype_name": "EGSCameraCreate"
+        },
+        {
+          "symbol": "TextSpriteInitialize",
+          "access_offset": 0,
+          "offset": "0x130",
+          "prototype": "0x800a3de0",
+          "retail": "0x800a5afc",
+          "prototype_name": "TextSpriteInitialize"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "symbol": "gTextCamera",
+          "access_offset": 0,
+          "offset": "0x64",
+          "prototype": "0x8011d848",
+          "retail": "0x8011f9c4",
+          "prototype_name": "gTextCamera"
+        },
+        {
+          "symbol": "sf2_text_camera_parameter",
+          "access_offset": 0,
+          "offset": "0x6c",
+          "prototype": "0x8011d17c",
+          "retail": "0x8011f2d0",
+          "prototype_name": null
+        },
+        {
+          "symbol": "gTextCamera",
+          "access_offset": 0,
+          "offset": "0x7c",
+          "prototype": "0x8011d848",
+          "retail": "0x8011f9c4",
+          "prototype_name": "gTextCamera"
+        },
+        {
+          "symbol": "mCurSpriteIndex",
+          "access_offset": 0,
+          "offset": "0xa4",
+          "prototype": "0x8011d104",
+          "retail": "0x8011f258",
+          "prototype_name": "mCurSpriteIndex"
+        },
+        {
+          "symbol": "mCurStringIndex",
+          "access_offset": 0,
+          "offset": "0xa8",
+          "prototype": "0x8011d108",
+          "retail": "0x8011f25c",
+          "prototype_name": "mCurStringIndex"
+        },
+        {
+          "symbol": "mNextUpdate",
+          "access_offset": 0,
+          "offset": "0xac",
+          "prototype": "0x8011d844",
+          "retail": "0x8011f9c0",
+          "prototype_name": "mNextUpdate"
+        },
+        {
+          "symbol": "mPersistentText",
+          "access_offset": 0,
+          "offset": "0x124",
+          "prototype": "0x8011d10c",
+          "retail": "0x8011f260",
+          "prototype_name": "mPersistentText"
+        }
+      ],
+      "behavior_notes": "Always copy the externally bound16B default view to stack BEFORE the fullword value test; no original template bytes are embedded. Nonzero calls EGSCameraCreate with eight observed words then reloads gTextCamera and ORs mask0x0001 into halfword+6. Reset two index words and next-update FFFFFFFF; eight24B windows preserve exact SH/SW/SB ordering,64x28B strings clear only count/deadline/word4/glyphs/next/flags, preserving anchors/generation/padding. Clear persistent head after both loops, then existing TextSpriteInitialize(cache,175).",
+      "minimum_view_evidence": "External read-only defaults view16B; camera parameter address-only with unknown original type/extent; eight24B window and64x28B string views reuse proven layouts. Index/persistent/camera slots are linked4B views, not allocated storage.175x16B sprite-cache extent follows observed count/stride and existing76B initializer, not new child credit.",
+      "actual_main_jal_sites": [
+        "0x8002bda4",
+        "0x8002c990",
+        "0x8004f9e4"
+      ],
+      "compiler_control": "Natural PSX C; existing assembler profiles only, no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "Parent bodies only. EGSCameraCreate has a genuine paired JAL and minimum eight-word caller ABI with ignored return; no whole-callee equivalence or C credit. TextSpriteInitialize76 already credited once, not credited again. No callers, defaults bytes, new allocated data or SDK credit."
+    },
+    {
+      "name": "SysGetMovieStatus",
+      "address": "0x8002bdcc",
+      "size": 16,
+      "source_path": "src/recovered/sys_movie_status.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "0cb4fbb784cf3a9d9865d5b42bab5115344cec4c2d008abe89472195affdff38",
+      "linker_symbols": {
+        "sf2_movie_status_bytes": "0x801279a8"
+      },
+      "sf2_prototype_address": "0x8002bfb0",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "874618698050144715e74ce235f2978e3732eed2177072e4755102ecc7d6ba17",
+      "native_control_edges": [],
+      "prototype_control_edges": [],
+      "data_pairs": [
+        {
+          "symbol": "sf2_movie_status_bytes",
+          "access_offset": 3,
+          "high": "0x0",
+          "low": "0x4",
+          "prototype": "0x8012568b",
+          "retail": "0x801279ab",
+          "prototype_name": null
+        }
+      ],
+      "genuine_call_bindings": [],
+      "gp_bindings": [],
+      "behavior_notes": "Read only the unsigned byte at authored aligned anchor+3 and return its full zero-extended0..255 word. No bool conversion, neighbor read/clear, four-byte access, allocation or original object/type claim.",
+      "minimum_view_evidence": "Authored aligned uint8[4] anchor801279A8 (original80125688) permits the existing strict aligned-symbol policy; only byte+3 is accessed. No tool-policy exception or inferred word-level status.",
+      "actual_main_jal_sites": [
+        "0x800299f8"
+      ],
+      "compiler_control": "Natural PSX C; existing assembler profiles only, no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "Parent bodies only. EGSCameraCreate has a genuine paired JAL and minimum eight-word caller ABI with ignored return; no whole-callee equivalence or C credit. TextSpriteInitialize76 already credited once, not credited again. No callers, defaults bytes, new allocated data or SDK credit."
     }
   ]
 }
