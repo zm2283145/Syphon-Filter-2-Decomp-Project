@@ -204,3 +204,14 @@ The final recheck after SF1 published `5227ab2` still finds 20 raw
 hits and none new. Its memory initializer is already independently
 reconstructed here; the new 104-byte joystick source lead is queued
 for an independent SF2 relocation/source check, with no credit yet.
+
+Round 50 independently resolves that `5227ab2` lead: the named SF2
+counterpart is 164 bytes, not SF1's 104, with an object argument,
+per-object input state, and an additional inverse-low-byte turning
+predicate. Natural C reconstructed from the complete SF2 body is exact
+on both actual discs; the SF1 pinned common-result source form is
+attributed, but no unchanged SF1 import or ABI match is credited.
+Its actual three callers, one relocated call, and state fields are
+recorded in the core manifest. The source-current 191-entry SF1 raw
+scan still has 20 hits and none new; the existing initializer is not
+double-counted.

@@ -75,6 +75,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `SniperModeHasZoomScope` | `0x8004AB70` | 28 | Tests nested mode value for 2 or 3 |
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
 | `JoystickDirInputDeactivate` | `0x80050180` | 28 | Writes the observed joystick input word and state byte |
+| `JoystickIsDirInputDeactivated` | `0x8005019C` | 164 | Checks actual per-object state and the low byte of the existing turning helper |
 | `JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall` | `0x80050240` | 140 | Combines observed input, action-state, and movement-flag conditions |
 | `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` | `0x800502CC` | 56 | Checks strafe key state and one of two movement modes |
 | `JoystickGobjIsInFastWalkBack` | `0x800503B4` | 148 | Requires an eligible type-1 actor, a nonzero low-byte full-retreat result, and input byte `+0x211` other than 2 |
@@ -123,8 +124,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **11,004 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **14,268 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **11,168 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **14,432 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -637,6 +638,28 @@ The separately named 248-byte search callee at `0x80025F64`, January
 `gFogHeader` GP accesses, six calls, and two relative own-jumps.
 It remains external binding evidence, not reconstructed C or additional
 matched bytes. Other promoted helpers are reused without new credit.
+
+Round 50 follows SF1's pinned `5227ab2` source lead but independently
+reconstructs the different 164-byte SF2 `JoystickIsDirInputDeactivated`
+at `0x8005019C`, named January `0x8004F9E4`. The complete prototype
+differs only by its call at offset `0x5C` to the already confirmed
+248-byte turning helper. The full retail body is unique and the
+natural CDK C is exact on both actual discs without assembly or constraints.
+
+Unlike SF1's 104-byte no-argument/global-state body, SF2 accepts an
+object and loads its owner at offset `0x20`, then the input pointer
+at owner offset `0xDC`. The exact predicate checks a nonzero full
+word at input `0x1FC`, an unsigned byte exactly one at `0x200`,
+the full mode word at offset 8 equal to 5 or 7, a zero unsigned
+low byte from the real turning helper, or a byte exactly one at
+`0x14`. That final byte is read after the call through the retained
+input pointer. No global-layout, original enum, or return-bool type
+is inferred.
+
+The pinned SF1 common-result source form is credited as the lead,
+not counted as unchanged imported C or a shared ABI. All three
+actual SF2 callers mask the result with `0xFF` before branching.
+The existing turning C receives no additional bytes.
 
 Rebuild against the local retail executable:
 

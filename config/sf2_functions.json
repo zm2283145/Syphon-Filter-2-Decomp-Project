@@ -1259,6 +1259,42 @@
       "assembler_flags": []
     },
     {
+      "name": "JoystickIsDirInputDeactivated",
+      "address": "0x8005019C",
+      "size": 164,
+      "target_sha256": "365fe179b8b310621f0ff4545e7f48fffb59753aed056b7f1d7e523c6a4cef55",
+      "source_path": "src/recovered/core_round50.c",
+      "sf2_prototype_address": "0x8004F9E4",
+      "sf2_prototype_size": 164,
+      "sf2_prototype_symbols": {"iJoystickGobjShouldAllowTurning": "0x800503D8"},
+      "linker_symbols": {"iJoystickGobjShouldAllowTurning": "0x80050B90"},
+      "source_lead": {
+        "repo": "zm2283145/Syphon-Filter-Decompilation",
+        "commit": "5227ab2e52075b5c8fe5ad3819e0c304c71f8ada",
+        "source_path": "src/recovered/upstream_named_reuse.c",
+        "name": "JoystickIsDirInputDeactivated",
+        "address": "0x80035524",
+        "size": 104,
+        "notes": "Pinned SF1 common-result source form guided the comparison. SF2 accepts an object, derives per-object state, and additionally tests the inverse low byte of its real turning helper. This is a separately reconstructed SF2 variant, not unchanged imported C or an ABI-equivalence claim."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_call_relocation_offsets": ["0x5C"],
+        "other_prototype_bytes_identical": true,
+        "retail_direct_callers": ["0x80051128", "0x800522C8", "0x80054E68"],
+        "caller_result_consumption": "All three actual callers ANDI the return with0xFF and then branch; the reconstructed result is0/1, not a recovered original bool declaration."
+      },
+      "callee_bindings": {
+        "iJoystickGobjShouldAllowTurning": {
+          "address": "0x80050B90",
+          "c_credit": true,
+          "notes": "Already confirmed Round39 full248-byte C entry; reused without additional credit."
+        }
+      },
+      "behavior_notes": "Derives owner from object+0x20, then input from owner+0xDC. Deactivated if full word+0x1FC is nonzero, unsigned byte+0x200 equals1, full word+8 equals5/7, the turning helper's unsigned low byte is zero, or unsigned byte+0x14 equals1. The final byte is read only after the actual call; the input pointer is retained across it. No speculative null checks, generic-byte truth tests, or original enum names are introduced.",
+      "assembler_flags": []
+    },
+    {
       "name": "JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall",
       "address": "0x80050240",
       "size": 140,

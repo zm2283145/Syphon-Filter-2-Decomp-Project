@@ -265,6 +265,15 @@ in the raw scan. The own natural-C 400-byte SF2 opener is shared next,
 with actual bindings, cleanup-before-callback behavior, five attempts,
 and end-sector initialization rather than a guessed kind enum.
 
+Round 50 rechecks the published 159-entry SF3 manifest at `ee14984`,
+including its new independently authored Hog block/size sources.
+The only new raw hit remains the unrelated getter. The two Hog
+sources are queued for separate SF2 relocation/source verification,
+without credit yet. The own 164-byte SF2 joystick variant following
+SF1's new source lead is shared with its actual object/owner offsets,
+additional turning predicate, original named interval and both-disc
+C proof. No unchanged SF1/SF3 import is claimed.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
