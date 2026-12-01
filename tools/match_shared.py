@@ -31,13 +31,21 @@ def relative(path):
 
 def source_body(path, name):
     source = path.read_text(encoding="utf-8")
-    matches = list(re.finditer(r"\b" + re.escape(name) + r"\s*\(", source))
-    if len(matches) != 1:
+    definitions = []
+    for match in re.finditer(r"\b" + re.escape(name) + r"\s*\(", source):
+        cursor, depth = match.end(), 1
+        while cursor < len(source) and depth:
+            depth += (source[cursor] == "(") - (source[cursor] == ")")
+            cursor += 1
+        if depth:
+            continue
+        body = re.match(r"\s*\{", source[cursor:])
+        if body is not None:
+            definitions.append((match.start(), cursor + body.end() - 1))
+    if len(definitions) != 1:
         raise ValueError(f"Expected one source definition for {name}")
-    start = source.rfind("\n", 0, matches[0].start()) + 1
-    opening = source.find("{", matches[0].end())
-    if opening < 0 or ";" in source[matches[0].end():opening]:
-        raise ValueError(f"No function body for {name}")
+    declaration, opening = definitions[0]
+    start = source.rfind("\n", 0, declaration) + 1
     depth = 0
     for index in range(opening, len(source)):
         if source[index] == "{":

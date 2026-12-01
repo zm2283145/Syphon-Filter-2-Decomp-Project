@@ -44,6 +44,11 @@ typedef struct SfHogHeader {
     uint32_t names_offset;
     uint32_t data_offset;
 } SfHogHeader;
+typedef struct SfMidiNode {
+    uint8_t unknown_00[8];
+    uint32_t id;
+    SfAddress next;
+} SfMidiNode;
 typedef struct SfCollisionBoxOwner12 {
     uint32_t opaque_00[2];
     uint32_t pointer_08;
@@ -336,6 +341,10 @@ extern SfListNode tempList[880];
 extern SfAddress listCache;
 extern uint16_t listCount;
 extern int32_t sf2_global_excite;
+extern SfAddress gBankListHead;
+extern SfAddress gMIDIListHead;
+extern uint32_t gTransfering;
+extern SfAddress gTransferDoneCallback;
 extern SfAddress gFogFilePtr;
 extern SfAddress gFogHeader;
 extern SfAddress gStreamFilePointer;
@@ -375,6 +384,8 @@ void *memset(void *destination, int32_t value, uint32_t count);
 void UnpauseTerrainStream(void);
 void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
+void snd_InitLoader(void);
+SfAddress snd_FindMIDIBlock(uint32_t id);
 void SysSetMusicExciteLevel(uint8_t value);
 void SysUpdateMusicExciteLevel(int32_t target);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);

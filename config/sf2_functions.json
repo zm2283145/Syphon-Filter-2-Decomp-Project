@@ -1992,6 +1992,72 @@
       "assembler_flags": []
     },
     {
+      "name": "snd_InitLoader",
+      "address": "0x800FC124",
+      "size": 24,
+      "target_sha256": "a87af133bab82856112ca1b0a23f5826b7fcd7e4aa756efde44ec7a0323d9ea2",
+      "source_path": "src/recovered/sound_bank_midi.c",
+      "sf2_prototype_address": "0x800F9A98",
+      "sf2_prototype_size": 24,
+      "sf2_prototype_sha256": "d0e8accfa9392971ab57fb4b7bbee4fca76015053a932379d4f774c55f830b9e",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC", "gTransfering": "0x8011D2A8",
+        "gTransferDoneCallback": "0x8011D2AC",
+        "gBankListHead": "0x8011D2B0", "gMIDIListHead": "0x8011D2B4"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64", "gTransfering": "0x8011F400",
+        "gTransferDoneCallback": "0x8011F404",
+        "gBankListHead": "0x8011F408", "gMIDIListHead": "0x8011F40C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0", "0x4", "0x8", "0xC"],
+        "other_prototype_bytes_identical": true,
+        "retail_direct_callers": ["0x800FACA4"],
+        "notes": "Sound initialization caller ignores the result. A second normalized four-word clear at FCE10 instead binds F430/F434/F438/F43C and is rejected: the genuine bank/MIDI heads are independently decoded from the complete named lookup family. Raw 24-byte body is unique. Embedded count/order is not inferred just from the clear pattern."
+      },
+      "behavior_notes": "Clears the four independently named words in original order. gTransfering spelling is retained from both MAP lists. Callback uses only an address-sized view; this reset does not invent a callback prototype or original variable types.",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
+      "name": "snd_FindMIDIBlock",
+      "address": "0x800FC910",
+      "size": 56,
+      "target_sha256": "15f24ef2e21faed459da4594f1454f30f085530d03cb73d4c58915f56e43de3c",
+      "source_path": "src/recovered/sound_bank_midi.c",
+      "sf2_prototype_address": "0x800FA284",
+      "sf2_prototype_size": 56,
+      "sf2_prototype_sha256": "bd0fb1e224a0e0467b5853659e470a51c173a521a01c5df904d4a4fda80fb49c",
+      "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gMIDIListHead": "0x8011D2B4"},
+      "linker_symbols": {"_gp": "0x8011EC64", "gMIDIListHead": "0x8011F40C"},
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0"],
+        "other_prototype_bytes_identical": true,
+        "retail_direct_callers": ["0x800FC64C"],
+        "caller_result_consumption": "Actual caller passes the full word at record+C and stores full v0 at record+1C. Result is a guest node address/zero, not an array index or boolean."
+      },
+      "behavior_notes": "Walks a linked list until null or the FIRST node with full-word ID at +8; next guest address is at +C. No six/sixteen-slot cap, halfword key, hole-skip rule, sentinel-array behavior, cycle detection or new null-node guard is invented. Minimum observed node view is 16 bytes, not an original declaration.",
+      "discovery_lead": {
+        "repository": "zm2283145/Syphon-Filter-Decompilation",
+        "source_commit": "e035e85896a7e1685386481f1dd80c6607b0cec5",
+        "notes": "New SF1 sound-bank sources prompted cohesive audio-family triage. SF2 named bank ID/number variants use linked nodes instead of SF1 sixteen-slot arrays; this MIDI lookup is independently authored, not imported SF1 C. SF1's subsequent MIDI array APIs also differ."
+      },
+      "excluded_family_candidates": {
+        "c_credit": false,
+        "intervals": [
+          {"name": "snd_FindBankByID", "address": "0x800FC6A8", "size": 64, "compiled_size": 56},
+          {"name": "snd_FindBankByNum", "address": "0x800FC6E8", "size": 64, "compiled_size": 60},
+          {"name": "snd_RegisterMIDI", "address": "0x800FC728", "size": 236, "compiled_size": 244},
+          {"name": "snd_UnregisterMIDI", "address": "0x800FC814", "size": 252, "compiled_size": 256},
+          {"name": "snd_InsertMIDIBlockInList", "address": "0x800FC948", "size": 76, "compiled_size": 80}
+        ],
+        "notes": "Complete prototype/native entries are grounded but these C drafts remain private and nonmatching after a bounded timebox. Return merging, dispatcher allocation, GP-store hazard and epilogue placement are concrete residuals, not confirmed source. Do not extrapolate this 80-byte C batch to the neighborhood."
+      },
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "ReadVarLen",
       "address": "0x800FE4B0",
       "size": 72,

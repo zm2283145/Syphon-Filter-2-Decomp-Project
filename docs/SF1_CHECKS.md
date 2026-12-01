@@ -248,3 +248,13 @@ leads for the next independently bounded SF2 check, not imports.
 The signed index/null-output contract, sequential name walk and
 overlay caller are independently grounded in SF2; no SF1 match
 or new peer attribution follows from this result.
+
+Round 55 checks the newly pinned `e035e85` sound-bank source and
+then triages SF2's related native audio family. Only the 24-byte
+loader reset and 56-byte linked MIDI lookup become exact SF2 C.
+The native bank variants and larger MIDI bodies remain private
+nonmatches, not unchanged imports. SF1's sixteen-slot bank arrays,
+six-slot halfword-key MIDI index lookup and first-empty descriptor
+array are distinct APIs; no shared credit is inferred from names.
+The checked SF1 HEAD remains `e035e85`, so its unchanged cohort is
+not redundantly rescanned. The new SF1 MIDI work is still unpinned.

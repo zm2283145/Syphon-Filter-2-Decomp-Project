@@ -123,12 +123,14 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetGlobalExcite` | `0x800F9238` | 12 | Reads the complete excitation word, not SF1's unsigned low-byte API |
 | `snd_CDPosToLong` | `0x800F9A94` | 128 | Separately mapped sound copy of the BCD-position decoder |
 | `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
+| `snd_InitLoader` | `0x800FC124` | 24 | Clears the independently named transfer state, callback and bank/MIDI list heads |
+| `snd_FindMIDIBlock` | `0x800FC910` | 56 | Returns the first linked MIDI node with a matching full-word ID, or zero |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **11,864 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **15,344 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **11,944 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **15,424 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -760,6 +762,37 @@ status. The identical embedded executable call is at `0x801CACC8`;
 that is a copy location, not a recovered runtime overlay load address.
 No caller or overlay bytes receive extra credit. The separate 332-byte
 block-by-name draft remains private and nonmatching.
+
+Round 55 triages the related native sound-bank/MIDI family together,
+following SF1's pinned `e035e85` discovery lead without importing its
+different array-based APIs. Only `snd_InitLoader` at `0x800FC124`/24
+and `snd_FindMIDIBlock` at `0x800FC910`/56 match complete C on both
+actual discs. Both use the existing CDK/backend-G8 profile with no
+assembly or constraints. January `0x800F9A98` and `0x800FA284`
+respectively differ only at four GP store fields and one GP load.
+
+The original named words `gTransfering`, `gTransferDoneCallback`,
+`gBankListHead`, `gMIDIListHead` independently bind retail
+`0x8011F400/04/08/0C`. The other normalized four-word clear at
+`0x800FCE10` binds different words and is rejected. The actual
+initialization caller `0x800FACA4` ignores its result. The MIDI
+lookup walks nodes via guest link `+0x0C`, compares the full ID
+at `+8`, and returns the first matching guest address or zero.
+Its actual caller `0x800FC64C` stores that full result at record
+`+0x1C`. This is not an index result, bounded slot array, halfword
+key or first-empty-slot search. The minimum node view is 16 bytes.
+
+Five larger related source drafts are explicitly timeboxed and
+excluded: the 64-byte ID/number bank lookups, 236-byte registration,
+252-byte unregistration and 76-byte insertion. Their complete
+entry identities do not make nonmatching C into a confirmed family.
+Concrete blockers remain return merging, dispatcher allocation,
+GP-store hazard and epilogue placement; none is patched with opcodes.
+Exploration checks only affected functions. The extractor now finds
+the unique definition rather than counting calls, permitting natural
+cohesive and recursive source files without artificial callee aliases.
+Focused regressions cover recursion, prototypes/conditional calls,
+and rejection of actual duplicate definitions.
 
 Rebuild against the local retail executable:
 

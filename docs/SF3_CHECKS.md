@@ -346,6 +346,20 @@ overlay caller are shared for independent checking. The peer's
 136-byte Fog-open C remains unpromoted; no return-allocation
 experiment or neighboring block-by-name draft is counted.
 
+Round 55 keeps native sound-bank/MIDI discovery ownership in SF2
+while SF3 retains its existing investigations. Only the 24-byte
+loader reset and 56-byte full-word-ID linked lookup become SF2 C;
+their sources and independently decoded heads are leads for SF3,
+not automatic cross-game matches. The checked peer HEAD remains
+`25497df`, so its unchanged cohort is not redundantly rescanned.
+Nonmatching sibling bodies and the peer's Fog-open work stay
+uncredited. Hosted CI overlaps the next investigation.
+The peer subsequently publishes `ad929c5`, independently adapting
+the prior SF2 Hog ID/name sources. Only that new pinned source
+delta was inspected; it yields no additional SF2 credit. SF3
+owns the 304-byte header-info reconstruction, avoiding duplicate
+discovery work while consumers retain their own actual-image checks.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
