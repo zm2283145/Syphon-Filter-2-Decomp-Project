@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and fifty-three SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and fifty-four SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -3280,6 +3280,140 @@
         "limits": "Independently grounded actualSF2/BOTHactual+January before reading publicSF3 C. Both names in BOTHMAPorders; setter20+closedgetter16 entire36 context unique, genericgetter NOT unique alone. Only explicitdecoded genuine address fields compared as relocation carriers, everyotherword exact/no generic policy or C masks. Getter4reachable instructions/JR8+NOP12, following12 zeroNOPs unreachable and EXCLUDED fromC, no setter/data/global/tail/padding credit. Preserve FULLmutable32word/loadreturn/no normalization/status/enum/ABI claims."
       },
       "behavior_notes": "Full mutable32bit word load and full raw32 return/no normalization/status/modeenum/initialvalue/SDKglobalname/owner/type/allocation/hostABI claim. Authored sf_video_mode_word alias binds independently proven minimum4 actual8011CF38/January8011AA90; mutableextern/no dataemission, notconst/volatile. Genericgetter has3actual/2January shapehits, NOT identityalone: entire namedsetter20+closedgetter16 unique in everyinput/three decoded realLUI+LW/SW co-bound pairs/allotherwords exact. GetterJR8+NOP12 closed16; eachMAPspan28 has following12unreachablezeroNOPs EXCLUDED fromC. Setter20 JR12+FULLA0SWdelay16 REFERENCEONLY/no setter API/body/C/privatepeerbody read. No callee/data/global/alignment/padding C credit."
+    },
+    {
+      "name": "EGSMathArccos",
+      "address": "0x800295d4",
+      "size": 80,
+      "target_sha256": "ed4cac9c91b2db735e6aeb347a7046ef027f106908783fc9a6fbae16b63b17e0",
+      "source_path": "src/recovered/math_arccos.c",
+      "linker_symbols": {
+        "SquareRoot12": "0x800f6434",
+        "ratan2": "0x800f02ac"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "dbe5e4dda027030cbef32d69986f4728bb6bef37",
+      "sf3_retail_address": "0x80029E88",
+      "sf3_size": 80,
+      "sf3_source_path": "src/recovered/math_arccos.c",
+      "sf3_source_git_blob": "9d1685f840839391436b68cf30991afa88b057a0",
+      "sf3_header_git_blob": "801d2088c587e74d3add58b43ccd6da789412acd",
+      "sf2_prototype_address": "0x800295c8",
+      "sf2_prototype_size": 80,
+      "sf2_prototype_sha256": "28d52b8a7a50487426fa1ec835a44fe096831cd5e985233af419725fe2ea66b9",
+      "sf2_prototype_symbols": {
+        "SquareRoot12": "0x800f4394",
+        "ratan2": "0x800ee2c0"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLY include path changed, whole-source equality to pinned publicSF3 C. Identical EXISTING signedwide/lowword product macro reusedunchanged. Rootprototype frompublicheader, twoSDKexternprototypes alreadyinPUBLICsource additionallymadeavailableinSF2header because selectedbodyextractor drops precedingfiledecls; onlyredundant extern keyword omitted to follow existingheaderstyle. No newtypes/guest/private/vendor source.",
+      "compiler_control": "FIRST mechanicallyincludeONLY adapted private and identical FIRSTpublic C exact wholeBOTHactual+wholeJanuary unchanged defaultCDK/G8/G0; no flags/profilegrid/assembly/qualifiers/barriers/constraints/padding/ABI forcing/matcher changes.",
+      "native_identity_context": {
+        "name": "EGSMathArccos",
+        "original": "0x800295c8",
+        "actual": "0x800295d4",
+        "size": 80,
+        "target_sha256": "ed4cac9c91b2db735e6aeb347a7046ef027f106908783fc9a6fbae16b63b17e0",
+        "original_sha256": "28d52b8a7a50487426fa1ec835a44fe096831cd5e985233af419725fe2ea66b9",
+        "whole80_only_real_jal_fields_hits": [
+          [
+            "0x800295c8"
+          ],
+          [
+            "0x800295d4"
+          ],
+          [
+            "0x800295d4"
+          ]
+        ],
+        "limits": "BEFOREpeerCbody read, wholeunique80/all3 onlytwo genuineJAL fields qualified; everyotherword exact/all20wordsreachable/JR72+NOP76/SPbeforeJR68. InitialprematureSPdelayepilogue assertion refused BEFOREC, replacedonlyafter realoriginal/actual disassembly; no matcher weakening. Two genuinenamedSDKtargets each independently wholeuniquenormalclosed148/372 all3 with real signedindexedLH carrierchains+closedJ sameoffset; mapped12zero tails unreach/excluded/no callee/table C. Preserve signedMULTlow32 then signeddivide4096towardzero/negativeLOW+4095 beforeSRA12, subtractfrom4096, fullsqrtresult then originalFULLinput to ratan2/fullret. No C/API/import/units/domain/guard/clamp/status/ABIclaim yet.",
+        "qualified_sdk_native_references_only": [
+          {
+            "name": "SquareRoot12",
+            "site_offset": 40,
+            "original": "0x800f4394",
+            "actual": "0x800f6434",
+            "mapped_size": 160,
+            "closed_bytes": 148,
+            "original_sha256": "d1a9b0a3911ffec7f23c437aa2b3aedc82eca6d48ce392b3011882241604669d",
+            "target_sha256": "5683abea71edd05fb0feeaf88aa753132ec321ed3fa9b7882cdbb971bf68f47d",
+            "whole_closed_unique_hits": [
+              [
+                "0x800f4394"
+              ],
+              [
+                "0x800f6434"
+              ],
+              [
+                "0x800f6434"
+              ]
+            ],
+            "real_signed_indexed_table_pairs": [
+              {
+                "high_site": 92,
+                "indexed_addu_site": 96,
+                "signed_lh_site": 100,
+                "original_base": "0x8011b33c",
+                "actual_base": "0x8011d4d4",
+                "original_map_name": "SQRT",
+                "limits": "Decoded real LUI+indexedADDU+signedLH base only; no table type/extent/owner/contents/capacity/unit or data C."
+              }
+            ],
+            "same_offset_internal_jump_sites": [],
+            "excluded_unreachable_zero_bytes": 12,
+            "limits": "Full unique normalclosed SDK148/372 native referenceONLY, including real returndelay. Allremaining instructions/branches fixed; ONLY signedindexedLH lowfield and genuine internalJ same-offsetfields relocate. Mapped160/384 adds12unreachablezeroNOPs EXCLUDED/no SDK C/table/data/owner/alignment credit. MIPS divide-error BREAK paths retained unchanged in ratan2."
+          },
+          {
+            "name": "ratan2",
+            "site_offset": 52,
+            "original": "0x800ee2c0",
+            "actual": "0x800f02ac",
+            "mapped_size": 384,
+            "closed_bytes": 372,
+            "original_sha256": "c8d6888560f9b7d1b03ac76b164501b14cc280badd26c8691234fb332f253fdf",
+            "target_sha256": "c56d6c8826e16698f05aa932c989c7cbeee35d5424bec9597a3bcf1d358fa87e",
+            "whole_closed_unique_hits": [
+              [
+                "0x800ee2c0"
+              ],
+              [
+                "0x800f02ac"
+              ],
+              [
+                "0x800f02ac"
+              ]
+            ],
+            "real_signed_indexed_table_pairs": [
+              {
+                "high_site": 180,
+                "indexed_addu_site": 184,
+                "signed_lh_site": 188,
+                "original_base": "0x80114ef0",
+                "actual_base": "0x80117088",
+                "original_map_name": "ratan_tbl",
+                "limits": "Decoded real LUI+indexedADDU+signedLH base only; no table type/extent/owner/contents/capacity/unit or data C."
+              },
+              {
+                "high_site": 316,
+                "indexed_addu_site": 320,
+                "signed_lh_site": 324,
+                "original_base": "0x80114ef0",
+                "actual_base": "0x80117088",
+                "original_map_name": "ratan_tbl",
+                "limits": "Decoded real LUI+indexedADDU+signedLH base only; no table type/extent/owner/contents/capacity/unit or data C."
+              }
+            ],
+            "same_offset_internal_jump_sites": [
+              120,
+              192,
+              256
+            ],
+            "excluded_unreachable_zero_bytes": 12,
+            "limits": "Full unique normalclosed SDK148/372 native referenceONLY, including real returndelay. Allremaining instructions/branches fixed; ONLY signedindexedLH lowfield and genuine internalJ same-offsetfields relocate. Mapped160/384 adds12unreachablezeroNOPs EXCLUDED/no SDK C/table/data/owner/alignment credit. MIPS divide-error BREAK paths retained unchanged in ratan2."
+          }
+        ]
+      },
+      "behavior_notes": "Preserve FULLsignedinput, signedMULTlow32 then signeddivide4096towardzero (negativeLOWword+4095 thenSRA12), subtractfrom4096, callgenuineSDKSquareRoot12 withFULLcomputedword then ratan2(FULLsqrtreturn,originalFULLinput), FULLret. ReuseEXISTINGSF_LINEAR_PRODUCT signedwide thenuint32low/targetint32cast avoids signed-productUB; not naiveSRA12 onnegativeLOW. No clamp/domain/inputguard/units/outputstatus or originalformalABIclaim. Whole80closedSP68/JR72+NOP76/all20instructions reachable. SDKsqrtmapped160 isclosed148+12unreachablezeroNOPs; ratan2mapped384 closed372+12unreachablezeroNOPs; alltailsEXCLUDED/SDKreferenceONLY. Three signedindexedLH tablecarrierchains SQRT/ratan_tbl plus3realSDKJ same-offsets independentlyqualified; no SDKcallee/table/type/extent/owner/contents/data/alignment C. Entireown182/21364 and all260oldrows/bodies/APIs unchanged; privateholds notread/retried."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

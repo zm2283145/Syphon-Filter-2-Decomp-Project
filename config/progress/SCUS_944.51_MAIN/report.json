@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6582303,
+    "fuzzy_match_percent": 2.6660903,
     "total_code": "1017820",
-    "matched_code": "27056",
-    "matched_code_percent": 2.6582303,
+    "matched_code": "27136",
+    "matched_code_percent": 2.6660903,
     "matched_data_percent": 100.0,
     "total_functions": 1947,
-    "matched_functions": 259,
-    "matched_functions_percent": 13.302517,
+    "matched_functions": 260,
+    "matched_functions_percent": 13.353878,
     "complete_data_percent": 100.0,
-    "total_units": 385
+    "total_units": 387
   },
   "units": [
     {
@@ -5667,18 +5667,18 @@
       }
     },
     {
-      "name": "Unrecovered_80027F90_8002A050",
+      "name": "Unrecovered_80027F90_800295D4",
       "measures": {
-        "total_code": "8384",
+        "total_code": "5700",
         "matched_data_percent": 100.0,
-        "total_functions": 19,
+        "total_functions": 16,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8384",
+          "size": "5700",
           "metadata": {}
         }
       ],
@@ -5778,24 +5778,75 @@
           "size": "516",
           "metadata": {},
           "address": "5184"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSMathArccos",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "80",
+        "matched_code": "80",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800295D4",
+          "name": ".text",
           "size": "80",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMathArccos",
+          "size": "80",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5700"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/math_arccos.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80029624_8002A050",
+      "measures": {
+        "total_code": "2604",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2604",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80029624",
           "size": "220",
           "metadata": {},
-          "address": "5780"
+          "address": "0"
         },
         {
           "name": "Unknown_80029700",
           "size": "2384",
           "metadata": {},
-          "address": "6000"
+          "address": "220"
         }
       ],
       "metadata": {

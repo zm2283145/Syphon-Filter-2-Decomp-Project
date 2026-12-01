@@ -196,7 +196,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 182 routines add **21,364 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,056 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,136 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1863,6 +1863,13 @@ The closed496-byte handler, native unlock80, callees, startup and
 data bindings remain reference-only, with no C or padding credit.
 All259 previous rows, bodies and APIs and the shared78 ledger stay
 unchanged; stopped lock48 and earlier private drafts are not retried.
+
+Round 99 independently imports only public SF3 `dbe5e4d`'s complete
+`EGSMathArccos`80 after its SF2 native body and both genuine SDK
+targets are qualified. The entire182-function own ledger /21,364 bytes,
+including the sound initializer72 and getter12, remains unchanged
+and counted once. SDK SquareRoot12/ratan2 bodies, tables and
+unreachable12-byte tails remain reference-only, not own C.
 
 Rebuild against the local retail executable:
 

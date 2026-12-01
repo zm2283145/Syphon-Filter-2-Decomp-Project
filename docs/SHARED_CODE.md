@@ -89,8 +89,9 @@ and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
-and one176-byte local-axes reader, then the204-byte position setter.
-All fifty-three C bodies were adapted under SF3's MIT license
+and one176-byte local-axes reader, then the204-byte position setter,
+the16-byte SDK video getter and80-byte arccos.
+All fifty-four C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -122,6 +123,7 @@ the resulting bytes exactly.
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
 | `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027D88` | `0x800273DC` | 148 |
+| `EGSMathArccos` | `0x80029E88` | `0x800295D4` | 80 |
 | `SysIsPaused` | `0x8002C7BC` | `0x8002BCF4` | 48 |
 | `GameSysTableHook` | `0x8002D2BC` | `0x8002C7F8` | 24 |
 | `GameCameraGetPrimaryGobj` | `0x800321EC` | `0x80031724` | 12 |
@@ -150,8 +152,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **5,692 exact main-code bytes** in
-77 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,772 exact main-code bytes** in
+78 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against

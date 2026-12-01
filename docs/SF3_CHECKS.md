@@ -1004,6 +1004,49 @@ remain unchanged. New public `dbe5e4d` arccos80 source/header metadata
 `9d1685f8`/`801d2088` is authenticated only and queued for independent
 SF2 native preflight, not read or compiled as C and not automatic credit.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty-three independently
+Round 99 independently imports public SF3 `dbe5e4d`
+`math_arccos.c`/blob `9d1685f8` and the required declaration from
+header `801d2088`. BEFORE reading the C, whole80 is uniquely located
+at actual `0x800295D4` / named January `0x800295C8` in all three
+inputs, with only genuine JAL40/52 fields relocated. An early guessed
+SP-delay epilogue assertion refuses before C; actual SP68/JR72/NOP76
+is re-read and strictly verified, without any matcher-policy change.
+All20 native instructions are reachable.
+
+Both real SDK targets are independently qualified as whole unique
+closed entries in all three inputs. SquareRoot12 actual `0x800F6434`
+/ January `0x800F4394` is148 closed bytes, not its160-byte MAP span.
+Its LUI92 / indexed ADDU96 / signed LH100 binds original `SQRT`
+base `0x8011B33C` to actual `0x8011D4D4`.
+Ratan2 actual `0x800F02AC` / January `0x800EE2C0` is372 closed
+bytes, not384; two genuine indexed signed-LH carrier chains bind
+original `ratan_tbl` `0x80114EF0` to actual `0x80117088`.
+Three real SDK J destinations retain their exact in-span offsets.
+Each mapped span's12 following zero NOPs is unreachable and EXCLUDED.
+SDK bodies, tables and their type, extent, owner, contents, allocation
+and padding receive no C or data credit.
+
+Only the source include path changes, verified by whole-source
+equality. The existing identical signed-wide/low-word product macro
+is reused unchanged. The two typed SDK externs already present in
+the public C, plus its public-header root prototype, are made
+available to SF2's selected-body extractor; no unrelated header
+or private source is imported and no new type or macro is added.
+FIRST private and identical FIRST public C reproduce the complete80
+on both actual inputs and the whole January original under unchanged
+default CDK/G8/G0.
+
+Preserve the FULL signed input, signed MULT low32, SIGNED division
+by4096 toward zero, subtraction from4096, genuine SDK sqrt call,
+then ratan2 with the FULL sqrt result and original FULL input.
+Negative low products require the native4095 correction before
+SRA12, not a naive arithmetic shift. The existing wide product and
+unsigned-low cast avoid signed-product overflow UB. There is no
+invented guard, clamp, domain, angle unit, status, original formal
+ABI or extra SDK/table claim. All260 previous rows, bodies, APIs
+and the complete own182 ledger /21,364 bytes stay unchanged.
+Only80 adds SF3 credit: now54 main functions /4,388 bytes.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty-four independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

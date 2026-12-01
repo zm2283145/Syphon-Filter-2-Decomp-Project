@@ -560,3 +560,9 @@ private/nonmatching; only independently reconstructed own SF2
 grounding and both actual/January C proofs. Public SF1 `65db222`
 remains canonically excluded; all25 SF1-derived records, bodies,
 APIs and byte credits stay unchanged.
+
+Round 99 imports only public SF3 `dbe5e4d` arccos80 after whole
+independent SF2 original/actual and SDK-target qualification.
+Public SF1 `65db222` remains canonically excluded before body import
+or compilation. All25 SF1-derived records, bodies, APIs and byte
+credits remain unchanged.

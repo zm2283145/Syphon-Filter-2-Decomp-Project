@@ -642,7 +642,10 @@ int32_t EGSMathFIXMul(int32_t value, int32_t factor);
 int32_t EGSMathFIXDiv(int32_t numerator, int32_t denominator);
 int32_t rsin(int32_t value);
 int32_t rcos(int32_t value);
+int32_t SquareRoot12(int32_t value);
+int32_t ratan2(int32_t first, int32_t second);
 uint32_t EGSMath_ValueTan(int32_t value, int32_t *output);
+int32_t EGSMathArccos(int32_t value);
 uint32_t EGSMath_MatrixInvert(const SfMatrixTranslation32View *input,
                              SfMatrixTranslation32View *output);
 uint32_t EGSMath_VectorApplyReverseMatrix(const uint32_t *vector,
