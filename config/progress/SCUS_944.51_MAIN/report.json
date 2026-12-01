@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.6207188,
+    "fuzzy_match_percent": 1.6820263,
     "total_code": "1017820",
-    "matched_code": "16496",
-    "matched_code_percent": 1.6207188,
+    "matched_code": "17120",
+    "matched_code_percent": 1.6820263,
     "matched_data_percent": 100.0,
-    "total_functions": 1924,
-    "matched_functions": 172,
-    "matched_functions_percent": 8.939709,
+    "total_functions": 1925,
+    "matched_functions": 177,
+    "matched_functions_percent": 9.194805,
     "complete_data_percent": 100.0,
-    "total_units": 268
+    "total_units": 275
   },
   "units": [
     {
@@ -12877,18 +12877,18 @@
       }
     },
     {
-      "name": "Unrecovered_800A0C94_800A4A70",
+      "name": "Unrecovered_800A0C94_800A3D1C",
       "measures": {
-        "total_code": "15836",
+        "total_code": "12424",
         "matched_data_percent": 100.0,
-        "total_functions": 42,
+        "total_functions": 29,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15836",
+          "size": "12424",
           "metadata": {}
         }
       ],
@@ -13063,87 +13063,282 @@
         },
         {
           "name": "Unknown_800A3BE8",
-          "size": "400",
+          "size": "308",
           "metadata": {},
           "address": "12116"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "DataStreamCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800A3D78",
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DataStreamCallback",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "DataStream",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "64",
+        "matched_code": "64",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "64",
-          "metadata": {},
-          "address": "12516"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800A3DB8",
-          "size": "180",
+          "name": "DataStream",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "12580"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "StreamOverlay",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "180",
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StreamOverlay",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800A3E6C_800A3F38",
+      "measures": {
+        "total_code": "204",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "204",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800A3E6C",
           "size": "100",
           "metadata": {},
-          "address": "12760"
+          "address": "0"
         },
         {
           "name": "Unknown_800A3ED0",
           "size": "104",
           "metadata": {},
-          "address": "12860"
-        },
+          "address": "100"
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "OpenHogForStreaming",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800A3F38",
+          "name": ".text",
           "size": "88",
-          "metadata": {},
-          "address": "12964"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800A3F90",
-          "size": "200",
+          "name": "OpenHogForStreaming",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "13052"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "StreamHogBlock",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "200",
+        "matched_code": "200",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StreamHogBlock",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800A4058_800A4A70",
+      "measures": {
+        "total_code": "2584",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2584",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800A4058",
           "size": "180",
           "metadata": {},
-          "address": "13252"
+          "address": "0"
         },
         {
           "name": "Unknown_800A410C",
           "size": "72",
           "metadata": {},
-          "address": "13432"
+          "address": "180"
         },
         {
           "name": "Unknown_800A4154",
           "size": "88",
           "metadata": {},
-          "address": "13504"
+          "address": "252"
         },
         {
           "name": "Unknown_800A41AC",
           "size": "676",
           "metadata": {},
-          "address": "13592"
+          "address": "340"
         },
         {
           "name": "Unknown_800A4450",
           "size": "272",
           "metadata": {},
-          "address": "14268"
+          "address": "1016"
         },
         {
           "name": "Unknown_800A4560",
           "size": "1200",
           "metadata": {},
-          "address": "14540"
+          "address": "1288"
         },
         {
           "name": "Unknown_800A4A10",
           "size": "96",
           "metadata": {},
-          "address": "15740"
+          "address": "2488"
         }
       ],
       "metadata": {

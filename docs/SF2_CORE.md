@@ -108,6 +108,11 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | 192 | Copies a 32-byte local matrix and reflects its rotation and translation Y components |
+| `DataStreamCallback` | `0x800A3D1C` | 92 | Invokes completion, reloads context and publishes its tagged low byte |
+| `DataStream` | `0x800A3D78` | 64 | Queues the actual dispatcher callback and installs the guest completion |
+| `StreamOverlay` | `0x800A3DB8` | 180 | Searches, rounds a file extent and queues a capacity-checked sector transfer |
+| `OpenHogForStreaming` | `0x800A3F38` | 88 | Publishes the supplied directory and independently decoded start-sector globals |
+| `StreamHogBlock` | `0x800A3F90` | 200 | Queues a named relative block with the original sentinel override and status ABI |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `iUseUpdateStringData` | `0x800AA4F8` | 156 | Removes one parallel-array entry and fills the new-count slot with sentinels |
@@ -133,8 +138,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **12,712 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **16,496 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **13,336 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **17,120 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -873,6 +878,41 @@ natural PSX gets the native branch edge but not the 48-byte frame/
 register allocation; other source shapes remain nonmatching. It is
 private, never patched or counted. The round publishes the useful
 396-byte producer/consumer pair rather than holding it for that lead.
+
+Round 58 uses the newly confirmed HeaderInfo dependency to reconstruct
+five related streaming functions/624 bytes in `streaming_hog.c`.
+Nine-member strict prototype triage takes 0.009 seconds and yields
+three full candidates, without C credit from the scan. Native
+callback/dispatcher proof supplies the other two. All five full
+bodies independently match both actual discs; existing Search,
+CdPosToInt and HeaderInfo callees are not counted again.
+
+The callback observes a minimum 28-byte request view, invokes a
+nonzero guest completion with the full context, then reloads that
+context before testing its upper byte for `0xFF` and writing its
+low byte to `tcOverlay`. The original named object `0x8010A558`
+independently binds retail `0x8010C60C` through the real LUI/store
+pair. Its full 92-byte body otherwise agrees with January.
+The 64-byte DataStream constructor forwards six real request
+arguments, then unconditionally installs completion at `+0x14`.
+January's 164-byte form retains a sentinel/assertion at line 141
+and additional save liveness; it is not blanket-relocation equal.
+The actual 308-byte request allocator and its 36-byte record stride
+are grounded but remain external-only; the minimum view is not
+an original allocation-size declaration or new allocator credit.
+No new null guard repairs its possible zero return.
+
+Overlay streaming rounds the file byte size upward with wrapping
+32-bit arithmetic and rejects insufficient unsigned capacity.
+Hog streaming preserves low-byte-only found testing, status 5/31,
+the `0xCD00CD00` capacity override, truncating byte-to-sector shifts,
+wrapping base addition and ignored queue result. The mapped words
+`gHogHeader/gHogPos` independently bind `0x8011F9A8/0x8011F9A4`;
+no common data shift or header-null check is assumed.
+Four bodies are natural C. The 88-byte open wrapper uses the
+repository's established local `v0` result carrier/one empty tie
+to retain its common-result edge, with no emitted instructions.
+Other nonmatching 80/84-byte forms receive no credit.
 
 Rebuild against the local retail executable:
 

@@ -398,6 +398,18 @@ do-loop gets the correct initial branch but not frame/register
 allocation, complementary to SF3's reported one-edge residual.
 Neither partial result is promoted or opcode-patched.
 
+Round 58 follows the now independently verified HeaderInfo
+dependency into five native streaming routines/624 bytes.
+Actual Search/HeaderInfo/CdPosToInt bindings, both mapped Hog
+globals, the absolute `tcOverlay` byte and six-word request
+callback ABI are grounded against SF2 before publication.
+The 164-byte asserted constructor is not equated wholesale
+with its 64-byte release body; no allocator/caller credit is
+added. Four functions are natural C, while the open wrapper
+transparently uses one established empty result tie.
+These are new pinned source leads for SF3's own validation,
+not inferred cross-game matches or a rescan of unchanged C.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

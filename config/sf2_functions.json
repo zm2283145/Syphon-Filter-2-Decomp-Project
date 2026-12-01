@@ -2187,6 +2187,123 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "DataStreamCallback",
+      "address": "0x800A3D1C",
+      "size": 92,
+      "target_sha256": "746e4796583355128a846660c1a0bb2014ca4c1892493179f983e25ddcf2b3e7",
+      "source_path": "src/recovered/streaming_hog.c",
+      "sf2_prototype_address": "0x800A2084",
+      "sf2_prototype_size": 92,
+      "sf2_prototype_sha256": "32e96f702c1a249b771f7a10e72cc074c136d2a7fb1ab443abc9665df83718bb",
+      "linker_symbols": {"tcOverlay": "0x8010C60C"},
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "prototype_data_relocation_offsets": ["0x44"],
+        "data_access_pair": {"lui_offset": "0x40", "store_offset": "0x44", "prototype_address": "0x8010A558", "retail_address": "0x8010C60C"},
+        "other_prototype_bytes_identical": true,
+        "code_pointer_producer": "Native DataStream+0C/+10 constructs this entry and supplies it as StreamRequest argument5, not a direct JAL or data allocation."
+      },
+      "behavior_notes": "Natural CDK. Bounded request view observes guest completion word+14 and context word+18. If completion nonzero, calls it with the FULL context word, then RELOADS context after possible mutation by that callback. If its upper byte isFF, stores its low byte to mapped tcOverlay. No request-null guard or stale pre-call context is introduced. Minimum28-byte view is not an original allocation-size claim; the external allocator independently uses36-byte stride.",
+      "assembler_flags": []
+    },
+    {
+      "name": "DataStream",
+      "address": "0x800A3D78",
+      "size": 64,
+      "target_sha256": "f229ac76ee6f238b6fb4975ff6e0f0e832802e7824a0f35cb8428ced8a62bd42",
+      "source_path": "src/recovered/streaming_hog.c",
+      "sf2_prototype_address": "0x800A20E0",
+      "sf2_prototype_size": 164,
+      "sf2_prototype_sha256": "3518593abd72ecdfc6fbdf0e34bc340b84cf311d1b53ab5e29baf2e3db8da488",
+      "linker_symbols": {"StreamRequest": "0x800A3BE8", "DataStreamCallback": "0x800A3D1C"},
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_genuine_request_call_offset": "0x74",
+        "retail_request_call_offset": "0x20",
+        "retail_main_direct_callers": ["0x800A3E34", "0x800A402C"],
+        "variant_identity": "January has a GP-word CACA sentinel check and EGSDebugAssert source-line141 call at+50. Retail omits that assertion/check and argument-saving liveness, frame48 becomes32. Not raw/blanket-relocation equality.",
+        "external_request_allocator": {
+          "name": "StreamRequest", "address": "0x800A3BE8", "size": 308,
+          "target_sha256": "ffe77476c05468249117593426e841000a66e24e7fe8fae6ec527df987309299",
+          "prototype_address": "0x800A1F30", "prototype_size": 340,
+          "notes": "Full unique native interval independently inspected, real JR/delay before Callback. Six-word ABI stores supplied dispatch callback at+10 and context at+18; returned request address can be zero. No C credit or full prototype-relocation claim for this external allocator."
+        }
+      },
+      "behavior_notes": "Natural PSX. Forwards destination/sector/count to the real six-argument StreamRequest with kind0, the actual DataStreamCallback entry, and the full context word. Unconditionally stores fifth-argument guest completion at returned request+14 and returns that pointer. No guard is added for the external allocator's possible zero result. Newly reconstructed64-byte body only; allocator/caller bytes are excluded.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "StreamOverlay",
+      "address": "0x800A3DB8",
+      "size": 180,
+      "target_sha256": "5afe3302ea939411c0664f2085b251575ea48fe05614c6d028953029a2a4be91",
+      "source_path": "src/recovered/streaming_hog.c",
+      "sf2_prototype_address": "0x800A2184",
+      "sf2_prototype_size": 180,
+      "sf2_prototype_sha256": "459df6626656c27fef23a9fea9830dddeb365024ee6091fd9bc46298c5a644f3",
+      "linker_symbols": {"EGSFileSearchCD": "0x80025F64", "CdPosToInt": "0x800F836C", "DataStream": "0x800A3D78"},
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "prototype_call_relocation_offsets": ["0x34", "0x64", "0x7C"],
+        "prototype_internal_jump_offsets": ["0x84"],
+        "internal_jump_relative_target": "0x90",
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": ["0x8002B320"]
+      },
+      "behavior_notes": "Natural PSX. Search into an uninitialized minimum24-byte CD entry; missing returns0. Load actual file size, round UP to2048 with uint32 wrap, reject unsigned capacity below that rounded size. Queue DataStream at CdPosToInt(entry), rounded sector count, full context/completion; ignore its result and return1. No overflow rejection or rounding-before-wrap repair. Separate assignment to the real rounded variable preserves the observed saved-register load without artificial instructions.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "OpenHogForStreaming",
+      "address": "0x800A3F38",
+      "size": 88,
+      "target_sha256": "a4419d4a34d98e6d38c6b7a7d5ed882a37f3c9aa84b974765374d48bb9098d1c",
+      "source_path": "src/recovered/streaming_hog.c",
+      "sf2_prototype_address": "0x800A2304",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "f63543687d46bdd4d350060b00a35ba30d4685e3416214cd0df51d25035442e5",
+      "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gHogHeader": "0x8011D82C", "gHogPos": "0x8011D828"},
+      "linker_symbols": {"_gp": "0x8011EC64", "gHogHeader": "0x8011F9A8", "gHogPos": "0x8011F9A4", "EGSFileSearchCD": "0x80025F64", "CdPosToInt": "0x800F836C"},
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "prototype_call_relocation_offsets": ["0x18", "0x2C"],
+        "prototype_data_relocation_offsets": ["0x28", "0x34"],
+        "prototype_internal_jump_offsets": ["0x38"],
+        "internal_jump_relative_target": "0x44",
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": ["0x800B0238"]
+      },
+      "behavior_notes": "Searches into a24-byte CD entry; failure returns5 without either global store. Success publishes the supplied guest header address, then converts the location and writes gHogPos before returning0. Header is not null-checked. Both mapped global names independently decoded from original/runtime GP access pairs, not a blanket data shift. PSX/backendG8; one local v0 result carrier and one empty tied constraint reproduce common-result control flow and emit NO instructions. Unconstrained80/84-byte drafts are not separately counted.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
+      "name": "StreamHogBlock",
+      "address": "0x800A3F90",
+      "size": 200,
+      "target_sha256": "5b4d10f348c31076f1fe7b0e2fbdd2a536b020068a6599a50c59cb3bd53f3e93",
+      "source_path": "src/recovered/streaming_hog.c",
+      "sf2_prototype_address": "0x800A235C",
+      "sf2_prototype_size": 200,
+      "sf2_prototype_sha256": "24d8c8d30d6e5984438148e4adab06346f89c760947504ef741a0f6fe8d453b4",
+      "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gHogHeader": "0x8011D82C", "gHogPos": "0x8011D828"},
+      "linker_symbols": {"_gp": "0x8011EC64", "gHogHeader": "0x8011F9A8", "gHogPos": "0x8011F9A4", "DataStream": "0x800A3D78", "EGSHogGetBlockInfoFromHeader": "0x8002710C"},
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "prototype_call_relocation_offsets": ["0x34", "0x9C"],
+        "prototype_data_relocation_offsets": ["0x20", "0x88"],
+        "prototype_internal_jump_offsets": ["0x48", "0x70"],
+        "internal_jump_relative_target": "0xA8",
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": ["0x800B02B8"]
+      },
+      "behavior_notes": "Natural PSX/backendG8. Uses mapped global header and tests ONLY the low byte of HeaderInfo's result; missing returns5. ContextCD00CD00 overrides returned size with caller capacity; otherwise insufficient UNSIGNED capacity returns31. Queue at gHogPos+(relative_byte_offset>>11) with byte size>>11, preserving truncation, uint32 base wrap, full context and completion. Ignore queue return and report0. No extra block-alignment/null/overflow guard or duplicate callee credit.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "ReadVarLen",
       "address": "0x800FE4B0",
       "size": 72,

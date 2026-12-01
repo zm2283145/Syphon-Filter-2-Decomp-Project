@@ -50,6 +50,11 @@ typedef struct SfHogSectorHeaderView {
     int32_t start_sector;
     uint32_t tail_size_word;
 } SfHogSectorHeaderView;
+typedef struct SfStreamRequestView {
+    uint8_t unknown_00[20];
+    SfAddress completion;
+    uint32_t context;
+} SfStreamRequestView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
     uint32_t id;
@@ -155,6 +160,19 @@ int32_t EGSHogGetBlockInfoFromHeader(SfHogSectorHeaderView *header,
                                     const char *name, uint32_t *offset,
                                     uint32_t *size);
 int32_t EGSFileReadHogDirectory(SfFileSlot *file, SfHogSectorHeaderView *header);
+SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
+                                   uint32_t sectors, uint32_t kind,
+                                   void (*done)(SfStreamRequestView *),
+                                   uint32_t context);
+void DataStreamCallback(SfStreamRequestView *request);
+SfStreamRequestView *DataStream(SfAddress destination, uint32_t sector,
+                                uint32_t sectors, uint32_t context,
+                                SfAddress completion);
+int32_t StreamOverlay(const char *name, SfAddress destination, uint32_t capacity,
+                      uint32_t context, SfAddress completion);
+int32_t OpenHogForStreaming(const char *name, SfHogSectorHeaderView *header);
+int32_t StreamHogBlock(const char *name, SfAddress destination, uint32_t capacity,
+                       uint32_t context, SfAddress completion);
 int32_t EGSHogOpen(const char *name, uint32_t parameter, SfAddress *hog);
 int32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t parameter,
                                SfAddress *header);
@@ -363,6 +381,9 @@ extern SfAddress gTransferDoneCallback;
 extern SfAddress gFogFilePtr;
 extern SfAddress gFogHeader;
 extern const char sf2_hog_name_sentinel;
+extern SfAddress gHogHeader;
+extern uint32_t gHogPos;
+extern uint8_t tcOverlay;
 extern SfAddress gStreamFilePointer;
 extern uint8_t gIsStreamingFlag;
 extern SfFileSlot gFileArray[5];
