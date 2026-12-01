@@ -187,6 +187,17 @@ model/request136 context disambiguate equal-looking GP setters.
 Earlier model exclusions used the wrong label and did not establish
 semantic identity. The authenticated SF3 `20e211d` Copy300/Change452
 delta consumes already-canonical SF2 functions and adds no shared C.
+Rounds 72-73 read only the newly published SF1 `1c2717d` sniffer-setter
+delta and SF3 `cff560c` Post / `9ebcdd3` callback deltas. The SF1 context
+is not an established SF2 setter; the two SF3 bodies are already
+canonical here. No shared routine or duplicate bytes are added.
+The private native initializer712 remains uncredited. Its three own
+SF2 helpers debug12, clock52 and relocation68 independently match both
+actual inputs and their complete named originals, adding 132 core
+bytes only. Minimal data views and static address producers do not
+credit a callback, dispatch stub, SDK service or parent implementation.
+The newly authenticated SF3 `87c0cb5` sort-offset112 source is a next-round
+lead only; its different January132 reference is not asserted equivalent.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,

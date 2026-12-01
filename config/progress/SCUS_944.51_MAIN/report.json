@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.3827395,
+    "fuzzy_match_percent": 2.3957086,
     "total_code": "1017820",
-    "matched_code": "24252",
-    "matched_code_percent": 2.3827395,
+    "matched_code": "24384",
+    "matched_code_percent": 2.3957086,
     "matched_data_percent": 100.0,
-    "total_functions": 1940,
-    "matched_functions": 227,
-    "matched_functions_percent": 11.701031,
+    "total_functions": 1941,
+    "matched_functions": 230,
+    "matched_functions_percent": 11.849562,
     "complete_data_percent": 100.0,
-    "total_units": 338
+    "total_units": 342
   },
   "units": [
     {
@@ -2324,18 +2324,18 @@
       }
     },
     {
-      "name": "Unrecovered_8001A7BC_80022940",
+      "name": "Unrecovered_8001A7BC_800226A0",
       "measures": {
-        "total_code": "33156",
+        "total_code": "32484",
         "matched_data_percent": 100.0,
-        "total_functions": 60,
+        "total_functions": 54,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "33156",
+          "size": "32484",
           "metadata": {}
         }
       ],
@@ -2663,42 +2663,93 @@
           "size": "632",
           "metadata": {},
           "address": "31852"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "52",
+        "matched_code": "52",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800226A0",
+          "name": ".text",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "32484"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/system_init_helpers.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800226D4_80022940",
+      "measures": {
+        "total_code": "620",
+        "matched_data_percent": 100.0,
+        "total_functions": 5,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "620",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800226D4",
           "size": "168",
           "metadata": {},
-          "address": "32536"
+          "address": "0"
         },
         {
           "name": "Unknown_8002277C",
           "size": "172",
           "metadata": {},
-          "address": "32704"
+          "address": "168"
         },
         {
           "name": "Unknown_80022828",
           "size": "48",
           "metadata": {},
-          "address": "32876"
+          "address": "340"
         },
         {
           "name": "Unknown_80022858",
           "size": "132",
           "metadata": {},
-          "address": "32924"
+          "address": "388"
         },
         {
           "name": "Unknown_800228DC",
           "size": "100",
           "metadata": {},
-          "address": "33056"
+          "address": "520"
         }
       ],
       "metadata": {
@@ -3656,11 +3707,16 @@
       }
     },
     {
-      "name": "Unrecovered_80025F58_80025F64",
+      "name": "EGSDebugInit",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -3668,19 +3724,21 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80025F58",
+          "name": "EGSDebugInit",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
-        "auto_generated": true
+        "source_path": "src/recovered/system_init_helpers.c"
       }
     },
     {
@@ -4742,18 +4800,18 @@
       }
     },
     {
-      "name": "Unrecovered_80027F90_8002A300",
+      "name": "Unrecovered_80027F90_8002A050",
       "measures": {
-        "total_code": "9072",
+        "total_code": "8384",
         "matched_data_percent": 100.0,
-        "total_functions": 21,
+        "total_functions": 19,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "9072",
+          "size": "8384",
           "metadata": {}
         }
       ],
@@ -4871,18 +4929,75 @@
           "size": "2384",
           "metadata": {},
           "address": "6000"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SYSRelocInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "68",
+        "matched_code": "68",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8002A050",
-          "size": "260",
+          "name": ".text",
+          "size": "68",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SYSRelocInit",
+          "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8384"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/system_init_helpers.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8002A094_8002A300",
+      "measures": {
+        "total_code": "620",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "620",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_8002A094",
+          "size": "192",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_8002A154",
           "size": "428",
           "metadata": {},
-          "address": "8644"
+          "address": "192"
         }
       ],
       "metadata": {

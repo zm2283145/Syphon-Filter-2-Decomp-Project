@@ -7503,6 +7503,135 @@
       },
       "source_provenance": "Own pre-existing round30 assignment body retained, re-bound to independently proven TRUE model entry/word. Peers' model sources are corroborating leads, not borrowed or extra shared C credit.",
       "net_new_credit": 12
+    },
+    {
+      "name": "EGSDebugInit",
+      "address": "0x80025f58",
+      "size": 12,
+      "source_path": "src/recovered/system_init_helpers.c",
+      "target_sha256": "986b07d140053ccecb3bd94bebd301e2fb6bf7e22090052e43277bc2e0a1f658",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_debug_flags": "0x8011EE3C"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x80025e1c",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "1f75610ae9770dd60d60e3d8d98a5033cfa6706e03a8653c31cf39601daa4afe",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_debug_flags": "0x8011CCDC"
+      },
+      "prototype_c_verified": true,
+      "complete_relocated_shape_hits": [
+        "0x80025f58"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a53c",
+        "0x8002a550"
+      ],
+      "source_provenance": "Own native reconstruction from complete actual and named January references, not a peer source import.",
+      "compiler_control": "Existing natural default CDK for debug12; PSX for clock52/reloc68. No assembly, constraints, barriers, invented padding, new flags or matcher-policy changes.",
+      "limits": "Full function C credit only. Referenced initializer, callback/service, SDK and relocation handlers are not additional C/runtime/overlay/ABI credit.",
+      "behavior_notes": "Store low8, without boolean normalization, at aligned minimum3B view+2; preserve other bytes and return fullword0.",
+      "native_identity_context": {
+        "actual_caller_bracket": "0x8002A53C",
+        "original_caller_bracket": "0x8002A75C",
+        "bytes": 32,
+        "proof": "Debug0/MemInit801FF000/Debug0 plus stage-mask word; only3 genuine JAL targets relocate. Heap initializer already independently canonical.",
+        "actual_byte": "0x8011EE3E",
+        "original_named_byte": "gDebugFlag@0x8011CCDE",
+        "minimum_view": "Aligned bases8011EE3C/8011CCDC plus observed byte2; extern view allocates nothing.",
+        "following_entry": "Native following entry25F64 is already canonical FileSearchCD, NOT original DebugAssert25E28. No false adjacent-consumer equivalence."
+      }
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "address": "0x800226a0",
+      "size": 52,
+      "source_path": "src/recovered/system_init_helpers.c",
+      "target_sha256": "700ece3b523da9aad8e7e8dfcaae9f2460a14815dc146ffc1973aabb2ca2a3d0",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_clock_counter_word": "0x8011F51C",
+        "gCounterCallbackList": "0x8011F520",
+        "gIsCounterCallbackCodeInProgress": "0x8011F524",
+        "sf2_clock_callback_entry": "0x80022584",
+        "VSyncCallback": "0x800F4C50"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "sf2_prototype_address": "0x800223e8",
+      "sf2_prototype_size": 52,
+      "sf2_prototype_sha256": "b59be97da5e725ca93f2544d52e6ae10f60429daf6bd7c11eef50211d0738b87",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_clock_counter_word": "0x8011D3C4",
+        "gCounterCallbackList": "0x8011D3C8",
+        "gIsCounterCallbackCodeInProgress": "0x8011D3CC",
+        "sf2_clock_callback_entry": "0x80021FEC",
+        "VSyncCallback": "0x800F2B70"
+      },
+      "prototype_c_verified": true,
+      "complete_relocated_shape_hits": [
+        "0x800226a0"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a660"
+      ],
+      "source_provenance": "Own native reconstruction from complete actual and named January references, not a peer source import.",
+      "compiler_control": "Existing natural default CDK for debug12; PSX for clock52/reloc68. No assembly, constraints, barriers, invented padding, new flags or matcher-policy changes.",
+      "limits": "Full function C credit only. Referenced initializer, callback/service, SDK and relocation handlers are not additional C/runtime/overlay/ABI credit.",
+      "behavior_notes": "Clear fullwordF51C, fullwordgCounterCallbackListF520, bytegIsCounterCallbackCodeInProgressF524 in order; pass actualServiceCallbacks code ADDRESS22584 to real VSyncCallbackF4C50, ignore old callback result, return0.",
+      "native_identity_context": {
+        "initializer_call": "0x8002A660",
+        "original_initializer_call": "0x8002A878",
+        "callback_address": "0x80022584",
+        "original_named_callback": "ServiceCallbacks@0x80021FEC",
+        "callback_library_target": "0x800F4C50",
+        "original_named_library_target": "VSyncCallback@0x800F2B70",
+        "unnamed_word": "JanuaryD3C4 has NO symbol. Preceding gSystemClockD3C0 does NOT establish shared allocation,64-bit layout or time units.",
+        "limits": "Three separately linked minimum words/byte and address-only code view; no callback implementation or callback signature/return convention recovery."
+      }
+    },
+    {
+      "name": "SYSRelocInit",
+      "address": "0x8002a050",
+      "size": 68,
+      "source_path": "src/recovered/system_init_helpers.c",
+      "target_sha256": "1a894f4075b8a024ef367c7ea2d49c55e744ef9ad5a3cc6ffa3c1104b45e233c",
+      "linker_symbols": {
+        "gDispatchFunctions": "0x8010C3D4"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "sf2_prototype_address": "0x80029f6c",
+      "sf2_prototype_size": 68,
+      "sf2_prototype_sha256": "0237f06149f00b0842492b42d35a0491dc9b14c90c77ac95bceddf040775cb67",
+      "sf2_prototype_symbols": {
+        "gDispatchFunctions": "0x8010A320"
+      },
+      "prototype_c_verified": true,
+      "complete_relocated_shape_hits": [
+        "0x8002a050"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a704"
+      ],
+      "source_provenance": "Own native reconstruction from complete actual and named January references, not a peer source import.",
+      "compiler_control": "Existing natural default CDK for debug12; PSX for clock52/reloc68. No assembly, constraints, barriers, invented padding, new flags or matcher-policy changes.",
+      "limits": "Full function C credit only. Referenced initializer, callback/service, SDK and relocation handlers are not additional C/runtime/overlay/ABI credit.",
+      "behavior_notes": "For exactly132 entries of canonical gDispatchFunctions, mandatory pointer/+20 read; write fullword0 ONLY when fullword equals1, preserving all other values. No null guard.",
+      "native_identity_context": {
+        "table": "0x8010C3D4",
+        "original_named_table": "gDispatchFunctions@0x8010A320",
+        "reused_owner": "Existing canonical table from Post796; minimum24B word20 view of each code address, not a new table/allocation/full stub/header type.",
+        "limits": "132 touched slots is not original table capacity. No handler/thunk/runtime overlay C or ABI credit."
+      }
     }
   ]
 }

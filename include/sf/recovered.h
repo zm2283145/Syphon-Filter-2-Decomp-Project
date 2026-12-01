@@ -116,6 +116,13 @@ typedef struct SfSystemTablePointerView {
     uint32_t unknown_00;
     SfAddress table;
 } SfSystemTablePointerView;
+typedef struct SfDebugFlagView {
+    uint8_t unknown_00[2], flag_02;
+} SfDebugFlagView;
+typedef struct SfDispatchWord20View {
+    uint8_t unknown_00[20];
+    uint32_t word_14;
+} SfDispatchWord20View;
 typedef struct SfRectangleView {
     int16_t x, y, width, height;
 } SfRectangleView;
@@ -657,6 +664,15 @@ int32_t iJoystickGobjShouldAllowTurning(const uint8_t *object);
 int32_t JoystickIsDirInputDeactivated(const uint8_t *object);
 int32_t JoystickGobjIsInFastWalkBack(const uint8_t *object);
 uint32_t EGSMemAvail(void);
+uint32_t EGSDebugInit(uint32_t value);
+extern SfDebugFlagView sf2_debug_flags;
+uint32_t EGSDeviceCounterInitSystemClock(void);
+extern uint32_t sf2_clock_counter_word;
+extern SfAddress gCounterCallbackList;
+extern uint8_t gIsCounterCallbackCodeInProgress;
+extern uint8_t sf2_clock_callback_entry[];
+SfAddress VSyncCallback(SfAddress callback);
+void SYSRelocInit(void);
 void EGSMemInit(SfAddress end);
 void EGSMemRegisterVariableOverlayEnd(SfAddress end);
 SfAddress EGSMemMalloc(int32_t size);

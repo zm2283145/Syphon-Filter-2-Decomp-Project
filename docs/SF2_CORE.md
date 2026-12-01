@@ -27,6 +27,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | 12 | Stores the full callback-address word; corrects the former infrared-model misidentification |
 | `EGSDisplayRegisterInfraredModel` | `0x8001A734` | 12 | Stores the independently identified infrared-model address word |
+| `EGSDeviceCounterInitSystemClock` | `0x800226A0` | 52 | Clears two callback-related words and one byte, passes the genuine callback address to `VSyncCallback`, and returns zero |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
 | `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
@@ -42,6 +43,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSListFlush` | `0x80025DE8` | 88 | Saves each next link before removal and finally clears the head |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSMiscBitCopy` | `0x80025E84` | 212 | Copies forward in alignment-selected 1/2/4-byte units, rounding a positive bit remainder up to a whole unit |
+| `EGSDebugInit` | `0x80025F58` | 12 | Stores the input's low byte in the independently identified debug flag and returns zero |
 | `EGSFileSearchCD` | `0x80025F64` | 248 | Searches the observed 20-entry fog directory before forwarding to the real SDK search |
 | `FileCloseFog` | `0x8002605C` | 48 | Closes through the mapped fog file-pointer word when its separate header word is nonzero, then clears the header |
 | `FindFreeFile` | `0x80026114` | 136 | Initializes five free markers once, claims the first free slot, or returns zero |
@@ -61,6 +63,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
+| `SYSRelocInit` | `0x8002A050` | 68 | Visits 132 mandatory dispatch pointers and clears each observed word at +20 only when it equals one |
 | `iSysCloseWindows` | `0x8002A300` | 56 | Forwards the full demo-window word unless it is -1, then stores -1 after removal |
 | `SysChangeLevel` | `0x8002A338` | 436 | Clears the measured rectangle, loads level resources, then pushes or halts and always updates the continue word |
 | `SysScriptEvent` | `0x8002A4EC` | 44 | Splits message word +12 into unsigned high/low halves for the genuine script-event call |
@@ -178,8 +181,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 165 routines add **19,700 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **24,252 main bytes** and **52 `INIT.OVL` bytes**.
+These 168 routines add **19,832 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **24,384 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1370,6 +1373,55 @@ No assembly, constraints, matcher changes, additional storage or peer
 C credit are introduced. The old callback12 bytes remain counted once;
 only the true model12 adds bytes. Native initializer712 / original708
 remain reference-only and are not asserted equivalent.
+
+Round 72 timeboxes the native `SysInit`712 reconstruction: none of the
+bounded natural source forms reproduces its complete bytes, so it remains
+private and adds no C credit. The January708 body is not an equivalent
+substitute; graphics reset, actor-clear lengths (2744 versus 2504) and
+the final window stores differ. No new window alias or allocation is
+inferred from those differences.
+
+Round 73 independently reconstructs three of its callees in
+`system_init_helpers.c`, adding 132 native bytes. All three public bodies
+compile exactly against both actual discs and all three complete named
+January originals (nine focused whole-function C checks). Debug12 uses
+the existing default CDK/SDA profile; clock52 and relocation68 use natural
+PSX, with SDA retained for clock52. The indexed relocation loop replaces
+a same-size nonmatching cursor draft without assembly, constraints,
+barriers, invented padding, new flags or matcher changes.
+
+`EGSDebugInit` at `0x80025F58` pairs with January `0x80025E1C`. It stores
+the low eight input bits at `0x8011EE3E` (named January `gDebugFlag` at
+`0x8011CCDE`) and returns a full zero word, without boolean normalization.
+Its aligned extern view accesses only byte two of a minimum three-byte
+span. An independent complete 32-byte initializer bracket calls
+debug-zero, the already-canonical heap initializer with `0x801FF000`,
+then debug-zero; only the three genuine call operands relocate.
+Native's following entry is the already-canonical `EGSFileSearchCD`,
+not January's following `DebugAssert`. No false adjacent-consumer
+equivalence is used.
+
+`EGSDeviceCounterInitSystemClock` at `0x800226A0` pairs with January
+`0x800223E8`. It clears word `0x8011F51C`, the callback-list word at
+`0x8011F520`, and the progress byte at `0x8011F524`, then supplies code
+address `0x80022584` to `VSyncCallback` at `0x800F4C50` and returns zero.
+The January addresses are `0x8011D3C4/8/C`,
+`ServiceCallbacks` at `0x80021FEC`, and `VSyncCallback` at `0x800F2B70`.
+The first word is deliberately unnamed: proximity to mapped
+`gSystemClock` at `0x8011D3C0` does not prove a shared allocation,
+64-bit layout or time units. The code address is a producer only;
+the different service-reference spans receive no callback C,
+signature, runtime-execution or whole-body-equivalence credit.
+
+`SYSRelocInit` at `0x8002A050` pairs with January `0x80029F6C` and reuses
+canonical `gDispatchFunctions` at `0x8010C3D4` / January `0x8010A320`.
+For exactly 132 mandatory entries it reads the word at pointer +20 and
+writes zero only when that full word equals one; other values remain
+unchanged. There is no null guard. The minimum 24-byte view describes
+observed accesses through these code addresses, not a new allocation,
+complete record/stub/header type or original table capacity.
+No dispatch-handler, service, SDK callee, overlay or parent-initializer
+implementation is credited by these three helpers.
 
 Rebuild against the local retail executable:
 

@@ -397,3 +397,13 @@ data owner and unique full model/request136 context. Earlier exclusions
 under the old label did not prove its identity. No SF1 implementation,
 SDK neighbor or regional-only source receives additional credit here;
 SF1's separately validated model entry is unaffected.
+
+Rounds 72-73 authenticate SF1's new sniffer-setter source/header delta at
+`1c2717d`. Its independently established model/sniffer/HMD260 context is
+a lead, not an automatic SF2 match. January SF2 maps `gSnifferAnim` at
+`0x8011CC10` but no exact named setter, while the known SF2 model12 is
+immediately followed by canonical request124. This excludes only that
+adjacent context, not an unnamed function elsewhere. No source is
+imported or credited. Native initializer712 remains timeboxed without C;
+the three independently reconstructed SF2 helpers12/52/68 add 132 own
+bytes, not SF1 reuse or neighboring/callee credit.

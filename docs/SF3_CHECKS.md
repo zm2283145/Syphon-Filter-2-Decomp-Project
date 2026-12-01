@@ -586,6 +586,21 @@ establish that identity. SF3's separately established model entry is
 unaffected, and no new SF3 C credit is taken. SF1's actual head remains
 `165a2c3`, with no new source delta.
 
+Rounds 72-73 authenticate only the new Post796 source at `cff560c` and
+corrected callback12 source at `9ebcdd3`, plus required declaration
+deltas. Both functions are already canonical in SF2 and are excluded
+before matching. SF3 retains a full-word Post API with byte-truncated
+locals; that observation is not a new SF2 routine or silent API change.
+Its callback initializer offset is independently `+0xD4`, not blindly
+SF2's `+0xD8`, reinforcing the need for local role validation.
+No unchanged cohort is rescanned. The new SF2 debug12, clock52 and
+relocation68 bodies are own reconstructions; the private initializer712
+timebox and referenced services/stubs receive zero additional credit.
+Round 73 also authenticates the new sort-offset112 source/header delta
+at `87c0cb5`. Its SF2 counterpart is queued for independent validation,
+not credited here; the January132 reference's additional byte guard
+precludes assuming whole-C equivalence from the SF3 native interval.
+
 See the [shared-code batch](SHARED_CODE.md) for the thirty-nine independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
