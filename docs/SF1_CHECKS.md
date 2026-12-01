@@ -292,3 +292,14 @@ Unpause source is reused unchanged, including its barriers and
 same pause-byte binding; it receives no duplicate source credit.
 New map-address triage results remain leads until complete actual
 boundary/callee/data proof and compiled-C comparison.
+
+Round 60 continues the owned native queue family, adding 396
+independently confirmed SF2 bytes. Indexed pool relocations,
+marker lifecycle, duplicate word-key checks and the assertion-stripped
+308-byte variant are native proofs, not an SF1 import. Before
+publication, the new actual `80f8873` movement/Fuzzy source delta is
+read. Its 228-byte movement API is not the already credited 132-byte
+SF2 `iMovementGobjUpdateMovement` helper; another actual target/ABI
+proof is required, not a name-based port. Fuzzy148 is already known
+peer material and receives no duplicate credit. SF1 retains its
+existing-source movement/current/particle discovery ownership.

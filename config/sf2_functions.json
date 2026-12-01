@@ -2215,18 +2215,29 @@
       "sf2_prototype_address": "0x800A20E0",
       "sf2_prototype_size": 164,
       "sf2_prototype_sha256": "3518593abd72ecdfc6fbdf0e34bc340b84cf311d1b53ab5e29baf2e3db8da488",
-      "linker_symbols": {"StreamRequest": "0x800A3BE8", "DataStreamCallback": "0x800A3D1C"},
+      "linker_symbols": {
+        "StreamRequest": "0x800A3BE8",
+        "DataStreamCallback": "0x800A3D1C"
+      },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
         "prototype_genuine_request_call_offset": "0x74",
         "retail_request_call_offset": "0x20",
-        "retail_main_direct_callers": ["0x800A3E34", "0x800A402C"],
+        "retail_main_direct_callers": [
+          "0x800A3E34",
+          "0x800A402C"
+        ],
         "variant_identity": "January has a GP-word CACA sentinel check and EGSDebugAssert source-line141 call at+50. Retail omits that assertion/check and argument-saving liveness, frame48 becomes32. Not raw/blanket-relocation equality.",
         "external_request_allocator": {
-          "name": "StreamRequest", "address": "0x800A3BE8", "size": 308,
+          "name": "StreamRequest",
+          "address": "0x800A3BE8",
+          "size": 308,
           "target_sha256": "ffe77476c05468249117593426e841000a66e24e7fe8fae6ec527df987309299",
-          "prototype_address": "0x800A1F30", "prototype_size": 340,
-          "notes": "Full unique native interval independently inspected, real JR/delay before Callback. Six-word ABI stores supplied dispatch callback at+10 and context at+18; returned request address can be zero. No C credit or full prototype-relocation claim for this external allocator."
+          "prototype_address": "0x800A1F30",
+          "prototype_size": 340,
+          "notes": "Initially external-only in Round58. Round60 independently reconstructs complete native308-byte C, credited ONCE in its own manifest row. Original340-byte asserted variant is not blanket-relocation or C-equivalent. Same six-word ABI and actual36-byte pool stride.",
+          "source_path": "src/recovered/streaming_queue.c",
+          "credited_separately": true
         }
       },
       "behavior_notes": "Natural PSX. Forwards destination/sector/count to the real six-argument StreamRequest with kind0, the actual DataStreamCallback entry, and the full context word. Unconditionally stores fifth-argument guest completion at returned request+14 and returns that pointer. No guard is added for the external allocator's possible zero result. Newly reconstructed64-byte body only; allocator/caller bytes are excluded.",
@@ -3582,6 +3593,170 @@
         "notes": "Two bounded C observation-order trials give88 PSX/84 CDK, not exact. Absolute window-word/system-mode load scheduling remains unresolved; timeboxed private, no source/padding/neighbor credit."
       },
       "behavior_notes": "Natural PSX. Capture selected list head before inspecting current node. Matching full-context current request is cancelled unless dispatch equals the raw AckVram-derived identity: replace dispatch with actual FlushedStreamCallback, mark+1C=-1 and clear global current. Walk cached head with saved next/request across EGSListRemove; full-context matches select list AGAIN from current full system word, remove node, then mark request. Do not invoke completion, filter low bytes, reread overwritten links, or invent current/CACA/null guards. AckVram-derived constant is comparison-only, not a proved retail runtime-overlay entry."
+    },
+    {
+      "name": "InitStreamRequests",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A3B90",
+      "size": 88,
+      "source_path": "src/recovered/streaming_queue.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStreamReqs": "0x80136BDC",
+        "gCurrentStreamReq": "0x8011F208",
+        "gStreamReqListRun": "0x8011F998",
+        "gStreamReqListPause": "0x8011F9AC",
+        "gTextureCache": "0x8011F984",
+        "sf2_texture_cache_base": "0x80142150"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "bc54ac2e8960bc62bff478db6998283490e44a28fd293d855c8760d34f0e2c99",
+      "sf2_prototype_address": "0x800a1ed8",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "e29ed5943471e0397d68e62003bb32791f1d74a9363773aa1b275f3196c1a668",
+      "behavior_notes": "Natural PSX. Publish texture-cache base, clear current-node/Run/Pause HEAD WORDS (NOT terrain-pause byte), then initialize exactly30 slots at stride36, writing only marker+1C=-1 and index+20=0..29. Preserve all other bytes. Indexed absolute pairs change BOTH high and low immediates: prototype8014/signed8198,819C -> native8013/positive6BF8,6BFC, not a blanket low-half relocation.",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_closed_relative_edges": {
+          "0x48": "0x28"
+        },
+        "prototype_closed_relative_edges": {
+          "0x48": "0x28"
+        },
+        "retail_main_direct_callers": [],
+        "data_access_pairs": [
+          {
+            "high": "0xc",
+            "low": "0x10",
+            "prototype": "0x801436c0",
+            "retail": "0x80142150",
+            "indexed": false
+          },
+          {
+            "high": "0x14",
+            "low": "0x18",
+            "prototype": "0x8011d808",
+            "retail": "0x8011f984",
+            "indexed": false
+          },
+          {
+            "high": "0x28",
+            "low": "0x30",
+            "prototype": "0x80138198",
+            "retail": "0x80136bf8",
+            "indexed": true
+          },
+          {
+            "high": "0x34",
+            "low": "0x3c",
+            "prototype": "0x8013819c",
+            "retail": "0x80136bfc",
+            "indexed": true
+          }
+        ],
+        "other_prototype_bytes_identical": true,
+        "initializer_count": 30,
+        "observed_slot_stride": 36,
+        "marker_offset": "0x1C",
+        "index_offset": "0x20",
+        "texture_cache_view": "Original mapped gTextureCache word at8011D808 -> actual8011F984. Incomplete linked word view, not original array/type or allocation claim.",
+        "cache_base_identity": "Original801436C0 has _bss_orgend and tcache/heap aliases; actual assigned constant80142150 is address-only. No overlay runtime entry, buffer allocation size or extra bytes inferred."
+      }
+    },
+    {
+      "name": "StreamRequest",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A3BE8",
+      "size": 308,
+      "source_path": "src/recovered/streaming_queue.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStreamReqs": "0x80136BDC",
+        "gSystemState": "0x8011EE90",
+        "gStreamReqListRun": "0x8011F998",
+        "gStreamReqListPause": "0x8011F9AC",
+        "EGSListAddToEnd": "0x80025CA0",
+        "CheckStreamRequests": "0x800A4560"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "ffe77476c05468249117593426e841000a66e24e7fe8fae6ec527df987309299",
+      "sf2_prototype_address": "0x800a1f30",
+      "sf2_prototype_size": 340,
+      "sf2_prototype_sha256": "3fbd461906bb36ba2ab77d99f402e735bc91e6ef01f955f53a6559da4b121f4f",
+      "behavior_notes": "Natural PSX. Six-word API; initial selected list scanned for FIRST matching FULL destination+context, returning0 only on duplicate. Cache last node. Scan exactly30 real36-byte slots for FIRST NONZERO marker (not just-1); initialize destination/sector/sectors/context/dispatch, completion0, marker0 and only LOWBYTE kind, preserving padding/index. Reselect full-word mode and append through existing ListAddToEnd, then RELOAD stored kind and Check(0) if nonzero. Pool exhaustion deliberately still appendsNULL then reads kind at+C; no invented failure guard or asserted340-byte C credit. Post-scan request lifetime and mode-specific append branches retain native code naturally, no constraints.",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_closed_relative_edges": {
+          "0x1c": "0x60",
+          "0x28": "0x64",
+          "0x58": "0xd8",
+          "0x68": "0xa8",
+          "0x80": "0x98",
+          "0x90": "0x120",
+          "0xa0": "0x70",
+          "0xc4": "0x30",
+          "0xd0": "0xb4",
+          "0xe4": "0xf8",
+          "0xf0": "0xfc",
+          "0x10c": "0x120"
+        },
+        "prototype_closed_relative_edges": {
+          "0x1c": "0x60",
+          "0x28": "0x64",
+          "0x58": "0xd8",
+          "0x68": "0xa8",
+          "0x80": "0x98",
+          "0x90": "0x13c",
+          "0xa0": "0x70",
+          "0xc4": "0x30",
+          "0xd0": "0xb4",
+          "0xd8": "0xf4",
+          "0x100": "0x114",
+          "0x10c": "0x118",
+          "0x128": "0x13c"
+        },
+        "retail_main_direct_callers": [
+          "0x800a2188",
+          "0x800a3604",
+          "0x800a3d98"
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0x118",
+            "prototype_name": "EGSListAddToEnd",
+            "prototype": "0x80025a84",
+            "retail_offset": "0xfc",
+            "retail": "0x80025ca0"
+          },
+          {
+            "prototype_offset": "0x130",
+            "prototype_name": "CheckStreamRequests",
+            "prototype": "0x800a2830",
+            "retail_offset": "0x114",
+            "retail": "0x800a4560"
+          }
+        ],
+        "variant_identity": "Original340 has NULL-pool assertion at+EC/source111, removed in native308. Assertion-spanning last-node S1 lifetime/frame32 disappear; native retains last in argument register and sector separately, frame24. Extra S1 restore removed. Not blanket relocation equality.",
+        "existing_callees": {
+          "EGSListAddToEnd": {
+            "address": "0x80025CA0",
+            "size": 156,
+            "credited_separately": true
+          },
+          "CheckStreamRequests": {
+            "address": "0x800A4560",
+            "validated_size": 1200,
+            "c_credit": false,
+            "notes": "Same complete original/native external reference grounded in Round59; no additional Check C credit."
+          }
+        }
+      }
     },
     {
       "name": "ReadVarLen",

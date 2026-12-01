@@ -109,6 +109,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | 192 | Copies a 32-byte local matrix and reflects its rotation and translation Y components |
 | `DataStreamCallback` | `0x800A3D1C` | 92 | Invokes completion, reloads context and publishes its tagged low byte |
+| `InitStreamRequests` | `0x800A3B90` | 88 | Publishes the cache base and initializes thirty 36-byte slot markers/indices |
+| `StreamRequest` | `0x800A3BE8` | 308 | Rejects duplicate destination/context, claims the first free slot and appends to the reselected list |
 | `DataStream` | `0x800A3D78` | 64 | Queues the actual dispatcher callback and installs the guest completion |
 | `StreamOverlay` | `0x800A3DB8` | 180 | Searches, rounds a file extent and queues a capacity-checked sector transfer |
 | `StreamLock` | `0x800A3E6C` | 100 | Calls pause and returns one only when the selected list is empty and pause was clear |
@@ -145,8 +147,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **14,140 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **17,924 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **14,536 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **18,320 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -905,8 +907,9 @@ arguments, then unconditionally installs completion at `+0x14`.
 January's 164-byte form retains a sentinel/assertion at line 141
 and additional save liveness; it is not blanket-relocation equal.
 The actual 308-byte request allocator and its 36-byte record stride
-are grounded but remain external-only; the minimum view is not
-an original allocation-size declaration or new allocator credit.
+were grounded as external-only in this round; Round 60 separately
+credits that allocator once. The minimum view is not an original
+allocation-size declaration or duplicate allocator credit.
 No new null guard repairs its possible zero return.
 
 Overlay streaming rounds the file byte size upward with wrapping
@@ -974,6 +977,44 @@ forms agree on the table/callback/status bindings and nested
 CD_cw/CD_sync targets. All real return delays are retained;
 no SDK C bytes are credited. The 88-byte SwapCancel draft remains
 private after bounded 88-byte PSX/84-byte CDK scheduling mismatches.
+
+Round 60 follows the new marker consumers back to their actual
+pool initializer and allocator: 88/308 bytes in `streaming_queue.c`,
+both natural PSX and independently exact on both retail discs.
+Initializer is the complete named January 88-byte form after
+explicit GP and absolute pairs. Its indexed marker/index pairs
+change BOTH high and low halves (`8014/8198,819C` to
+`8013/6BF8,6BFC`), retaining the intervening base-plus-index
+instructions, thirty iterations and 36-byte stride. Adjacent-only
+triage correctly did not certify these unknown indexed fields.
+
+The original mapped `gTextureCache` word at `0x8011D808` independently
+binds `0x8011F984`. Its assigned `0x80142150` constant corresponds
+to January's `0x801436C0` BSS-end/tcache/heap aliases; the linked
+byte alias is address-only, not an allocated buffer or inferred
+runtime overlay entry. Initialization clears only current/Run/Pause
+head words, not the terrain-pause byte, and only writes marker
+`-1`/index `0..29` in the thirty slots. Other request bytes persist.
+The 32-byte request prefix now names its observed destination,
+sector/count and kind byte; the slot view adds index at `+0x20`
+for the independently observed 36-byte stride, not an original-type
+claim.
+
+The allocator preserves duplicate FULL destination/context rejection,
+the last-node cache, first NONZERO-marker claim, wrapping word stores,
+low-byte-only kind write and untouched padding/index. Mode is
+reloaded when appending, and stored kind is reloaded after the
+existing list helper before optional Check(0). Exhaustion deliberately
+still appends a null request and reads its kind; no new success-shaped
+fallback or null guard repairs that retail behavior. Only a duplicate
+returns null early. The original 340-byte routine has a null-pool
+assertion at source line 111 and extra saved-tail liveness; it is not
+blanket-relocation/C equivalent to release 308. Natural post-scan
+request lifetime and separate mode-specific append branches retain
+the release frame/register allocation after an initial nonmatching
+292-byte form. DataStream's previous external-only metadata now
+references this separately credited body; no callee/caller bytes
+are counted twice.
 
 Rebuild against the local retail executable:
 

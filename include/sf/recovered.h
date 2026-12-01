@@ -51,12 +51,18 @@ typedef struct SfHogSectorHeaderView {
     uint32_t tail_size_word;
 } SfHogSectorHeaderView;
 typedef struct SfStreamRequestView {
-    uint8_t unknown_00[16];
+    SfAddress destination;
+    uint32_t sector, sectors;
+    uint8_t kind, unknown_0d[3];
     SfAddress dispatch;
     SfAddress completion;
     uint32_t context;
     int32_t marker_1c;
 } SfStreamRequestView;
+typedef struct SfStreamPoolSlotView {
+    SfStreamRequestView request;
+    int32_t index_20;
+} SfStreamPoolSlotView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
     uint32_t id;
@@ -166,6 +172,10 @@ SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
                                    uint32_t sectors, uint32_t kind,
                                    void (*done)(SfStreamRequestView *),
                                    uint32_t context);
+void InitStreamRequests(void);
+extern SfStreamPoolSlotView gStreamReqs[];
+extern SfAddress gTextureCache[];
+extern uint8_t sf2_texture_cache_base[];
 void DataStreamCallback(SfStreamRequestView *request);
 SfStreamRequestView *DataStream(SfAddress destination, uint32_t sector,
                                 uint32_t sectors, uint32_t context,

@@ -422,6 +422,15 @@ return-delay side effects independently grounded before sharing.
 The existing Unpause source remains unchanged and counted once.
 The 88-byte swap and 332-byte named-block drafts stay uncredited.
 
+Round 60 reads only the new `b12cadf` streaming-source delta:
+its independent ports of SF2's earlier 624-byte batch add no SF2
+credit. SF3 explicitly leaves initializer/allocator discovery here.
+The two newly reconstructed native SF2 bodies add 396 bytes after
+both actual discs confirm, including the actual thirty-slot/indexed
+layout and original 340/native 308 assertion/lifetime distinction.
+These pinned sources are new independent SF3 leads; no regional or
+cross-game C match is inferred from shared names or field roles.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
