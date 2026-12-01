@@ -31,6 +31,8 @@ def aligned_hits(haystack, needle, base):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sf3-root", required=True, type=Path)
+    parser.add_argument("--sf3-exe", type=Path,
+                        help="Explicit retail input when using a source-only SF3 worktree")
     parser.add_argument("--sf2-exe", type=Path,
                         default=ROOT / "analysis/disc1/extracted/SCUS_944.51")
     parser.add_argument("--out", type=Path)
@@ -38,7 +40,8 @@ def main():
     sf3_root = args.sf3_root.resolve()
     sf3_manifest_raw = (sf3_root / "config/shared_functions.json").read_bytes()
     sf3_manifest = json.loads(sf3_manifest_raw)
-    sf3_exe = (sf3_root / "analysis/retail/extracted/SCUS_946.40").read_bytes()
+    sf3_exe_path = args.sf3_exe or sf3_root / "analysis/retail/extracted/SCUS_946.40"
+    sf3_exe = sf3_exe_path.read_bytes()
     if not sf3_exe.startswith(b"PS-X EXE") or sha(sf3_exe) != sf3_manifest["target_executable_sha256"]:
         raise ValueError("SF3 executable does not match its manifest")
     sf2_exe = args.sf2_exe.read_bytes()

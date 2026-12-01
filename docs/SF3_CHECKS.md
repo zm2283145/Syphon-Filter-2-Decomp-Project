@@ -7,6 +7,10 @@ python tools/check_sf3_reuse.py --sf3-root path/to/SF3 \
   --out analysis/sf3_check.json
 ```
 
+For a source-only peer worktree, pass `--sf3-exe path/to/SCUS_946.40`
+explicitly to read the same hash-validated retail input from separate local
+reference storage.
+
 The script validates the SF3 retail executable and each named target's byte
 fingerprint, then searches the SF2 retail main-code range for one aligned exact
 occurrence. Its optional JSON output remains local and contains metadata and
@@ -53,6 +57,12 @@ The round-23 check after the translucent packet and NPC path helpers again
 found 60 unique hits and only the unverified `SpriteRecenterMulti` span.
 The active peer's `6e96b15` packet adaptations also require SF3-specific
 initialization and do not supply a new exact SF2 body.
+
+Round 24 checked the active SF3 worktree at `6e96b15` with its separate,
+hash-validated retail executable. Its 71 named intervals yielded 60 unique
+SF2 hits and one unimported lead, `iTextGetWindowOffsets` at `0x800A6AE0`
+(156 bytes). The peer subsequently reported matching C in `4ac8236`;
+this remains a lead until compiled independently against SF2 retail.
 
 See the [shared-code batch](SHARED_CODE.md) for the fourteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and

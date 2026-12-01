@@ -194,5 +194,9 @@ void EGSDisplayBuildPoly4FTrans(uint8_t *packet, uint32_t color, uint32_t xy0,
 int32_t GTEMath_VectorNormal(const uint32_t *direction, uint32_t *output);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
                              const uint32_t *target, uint32_t *output);
+int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
+                            uint32_t index, uint32_t *output);
+void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
+                                  uint8_t rotate);
 
 #endif

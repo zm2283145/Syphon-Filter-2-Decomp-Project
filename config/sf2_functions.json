@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Forty-eight January 17 SF2 prototype names are attributed to reviewed retail intervals. Forty-seven intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Fifty January 17 SF2 prototype names are attributed to reviewed retail intervals. Forty-nine intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -329,6 +329,27 @@
       "linker_symbols": {
         "GTEMath_VectorNormal": "0x80010B14"
       }
+    },
+    {
+      "name": "NPCDeltaToPathPoint",
+      "address": "0x8007C2B0",
+      "size": 92,
+      "target_sha256": "6a5805b9110928764c55928741129220367736de73c78fef76126dc06e64bbc4",
+      "source_path": "src/recovered/core_round24.c",
+      "sf2_prototype_address": "0x8007B084",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14"
+      }
+    },
+    {
+      "name": "iMovementGobjUpdateMovement",
+      "address": "0x8006852C",
+      "size": 132,
+      "target_sha256": "3543f93ff7ec73912b5767653e247e79e0da24cdc82e8bb75de08ce93a8532a1",
+      "source_path": "src/recovered/core_round24.c",
+      "sf2_prototype_address": "0x80067CB4",
+      "assembler_flags": []
     },
     {
       "name": "npcForcePath",

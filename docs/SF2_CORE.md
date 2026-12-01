@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Forty-eight January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Forty-seven
+Fifty January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Forty-nine
 have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
 differs only by a relocated internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
@@ -44,6 +44,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | 288 | Checks movement and rotation axes against stop thresholds |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
+| `iMovementGobjUpdateMovement` | `0x8006852C` | 132 | Conditionally adds translation and rotation delta triples |
+| `NPCDeltaToPathPoint` | `0x8007C2B0` | 92 | Normalizes horizontal displacement to an indexed 12-byte path point |
 | `NPCPathDeltaToAction` | `0x8007C30C` | 76 | Normalizes the horizontal object-to-target displacement through the observed GTE helper |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
@@ -59,8 +61,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **3,484 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **5,812 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **3,708 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **6,036 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -80,6 +82,12 @@ call target. That callee's 304-byte body differs only in its lookup-table
 reference: prototype `_nrm_dat` at `0x800BC288` moves to retail `0x800BE254`,
 with all 384 table bytes unchanged. The callee and table are attribution
 evidence, not additional recovered C or matched-code credit.
+
+Round 24 adds `NPCDeltaToPathPoint` (prototype `0x8007B084`) and
+`iMovementGobjUpdateMovement` (prototype `0x80067CB4`), both exact through
+their prototype and retail intervals. The path helper uses the same
+symbol-attributed GTE callee as `NPCPathDeltaToAction`; its point stride
+and coordinate widths describe observed accesses, not a complete path type.
 
 Rebuild against the local retail executable:
 
