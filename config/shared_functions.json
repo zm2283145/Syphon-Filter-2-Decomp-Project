@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and thirteen SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and fourteen SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "a_prim",
@@ -99,6 +99,16 @@
       "sf1_retail_address": "0x800DFCD0",
       "sf1_prototype_address": "0x800D995C",
       "sf2_prototype_address": "0x80026D8C",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "address": "0x800273DC",
+      "size": 148,
+      "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "source_path": "src/recovered/geometry_fuzzy_distance.c",
+      "sf2_prototype_address": "0x80027464",
+      "sf3_retail_address": "0x80027D88",
       "assembler_flags": []
     },
     {
@@ -283,5 +293,5 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "dca5f2a4f6d05419ebe7dde4fddb2ea9b614aa1a"
+  "sf3_source_commit": "45735b72bb77fe709413f62209cf4e8c1e7d3d5f"
 }

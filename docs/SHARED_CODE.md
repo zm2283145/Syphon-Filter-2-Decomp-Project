@@ -33,7 +33,7 @@ the target used in this batch. The four shared retail overlays are identical
 between Disc 1 and Disc 2, so this code evidence applies to both discs.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Thirteen additional functions have one aligned exact SF2 hit. Their C
+main code. Fourteen additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
@@ -41,6 +41,7 @@ addresses. Both retail discs match the resulting bytes exactly.
 | --- | --- | --- | ---: |
 | `a_prim` | `0x80013114` | `0x80013000` | 64 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
+| `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027D88` | `0x800273DC` | 148 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x80052FF4` | `0x80051A94` | 112 |
 | `movementGobjIsStopMoving` | `0x800686C4` | `0x80066270` | 144 |
 | `MovementBasicInfoReset` | `0x80068874` | `0x80066420` | 156 |
@@ -53,9 +54,9 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `AddPrim` | `0x800F6F20` | `0x800F41B0` | 60 |
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
 
-Together, the SF1 and SF3 imports account for **2,180 exact main-code bytes** in
-25 functions, plus **52 overlay bytes** in one function. All thirteen SF3 sources
-are present in SF3 commit `dca5f2a` and were independently verified against
+Together, the SF1 and SF3 imports account for **2,328 exact main-code bytes** in
+26 functions, plus **52 overlay bytes** in one function. All fourteen SF3 sources
+are present in SF3 commit `45735b7` and were independently verified against
 SF2 retail.
 `AddPrim` excludes a trailing padding nop from its mapped prototype interval.
 All three movement intervals also match the named SF1 November 1998 and SF2
