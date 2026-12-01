@@ -776,6 +776,7 @@ void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
 void snd_InitLoader(void);
 SfAddress snd_FindMIDIBlock(uint32_t id);
+SfAddress snd_GetVoiceStatusPtr(uint32_t voice);
 void SysSetMusicExciteLevel(uint8_t value);
 void SysUpdateMusicExciteLevel(int32_t target);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);

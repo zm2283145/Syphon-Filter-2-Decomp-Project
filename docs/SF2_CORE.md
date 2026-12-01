@@ -187,13 +187,14 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
 | `snd_InitLoader` | `0x800FC124` | 24 | Clears the independently named transfer state, callback and bank/MIDI list heads |
 | `snd_FindMIDIBlock` | `0x800FC910` | 56 | Returns the first linked MIDI node with a matching full-word ID, or zero |
+| `snd_GetVoiceStatusPtr` | `0x800FD584` | 28 | Returns the full SDK channel-base address plus the full input times 72, modulo 32 bits, without dereferencing or checking the index |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `SetDrawMove` | `0x80100200` | 96 | Builds the observed move packet, preserving its leading three bytes and still writing all command words for zero extents |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 179 routines add **21,252 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,928 main bytes** and **52 `INIT.OVL` bytes**.
+These 180 routines add **21,280 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **26,956 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1739,6 +1740,45 @@ at genuine branch-specific call sites; that canonical implementation,
 the new SDK draw-move96, and the entire179-function own ledger
 /21,252 bytes remain unchanged and counted once. No new own,
 SDK, caller or private-provider source is imported or credited.
+
+Round 93's `SetDrawArea`128 remains private and uncredited. Ordinary
+typed void C emits132 bytes with SP restoration before JR/NOP rather
+than the native JR/SP delay slot; the unchanged existing PSX control
+emits144 nonmatching bytes. No return-ABI, qualifier, padding, flag or
+instruction forcing is used, and the provisional packet view is removed.
+The two genuine unnamed SDK152 entries and their anonymous adjacent
+bounds halfwords are references only, not named SDK globals or extra C.
+
+Round 94 adds only own `snd_GetVoiceStatusPtr` at actual
+`0x800FD584`/28, named January `0x800FAEF8`/28. Before C, both complete
+entries and the complete named `snd_InitVoiceAllocator`72
+(actual `0x800FCDE0`, January `0x800FA754`) are independently unique
+in all three inputs. Both original MAP orders name `gChannelStatus`
+at `0x80142830`; the getter and initializer independently materialize
+its actual base `0x801412C0`. Only decoded real LUI/ADDIU address fields
+and genuine initializer SWzero/GP fields relocate; all other words
+match, without changing any matching policy.
+
+The FIRST ordinary private C and identical FIRST public C reproduce
+the whole getter under unchanged default CDK/G8/G0 on both actual
+inputs and the complete January original. It uses the FULL unsigned
+input times72 modulo32, adds the full base modulo32, and returns the
+complete address word. JR20's genuine ADDU delay24 is included.
+There is no index guard, narrowing, dereference, write or voice-validity
+claim. The function-local incomplete byte-array declaration is only
+an address view, not an original SDK type, capacity or host ABI.
+The initializer's reverse24 word0 stores at72 stride prove context,
+not total allocation, array capacity, initialized record tails or
+extra initializer/global/data C. All256 previous rows, bodies, APIs
+and the entire77-record shared ledger remain unchanged; no new
+types, qualifiers, assembly, constraints, barriers, padding, flags,
+ABI forcing or tool changes are needed.
+
+The previously documented uncredited MIDI88/volume124 leads were
+also independently re-drafted without reading earlier private C.
+Both same-sized first CDK/PSX results remain NONMATCH; one ordinary
+positive-success form emits84/128 nonmatching bytes. They remain
+stopped/private, with their provisional views removed and no credit.
 
 Rebuild against the local retail executable:
 

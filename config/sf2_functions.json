@@ -8580,6 +8580,136 @@
         "behavior": "Observed A0 writablepacket min24, A1 rectangle min8: signedLH4/6 choosebyte3=5 iff BOTHnonzero, else0; allotherwrites stillhappen includingzero/negativeextents. Preservepacketbytes0..2; SW01000000 at4/SW80000000 at8; LWrect0->packet12, packedlow16(A2)/low16(A3)->packet16, laterLWrect4->packet20. Reads/stores remain ordered; no zeroextents earlyreturn, normalization, GPUsubmission/runtime success/originalfulltype/allocation/SDKformalreturn ABI claim."
       },
       "behavior_notes": "Void C packet builder with genuine natural scratchV0, no fabricated status/zero return or originalSDK formalreturn claim. Signedhalfword width/height zero test shortcircuits; byte3 is5 iff BOTHnonzero, else0, includingnegative extents asnonzero. Allremainingstores still occur forzero extents; no earlyreturn or added guards. Preservebytes0..2; words4=01000000/8=80000000; later current fullword rectangle0->packet12, low16x/low16y->packet16, then currentfullword rectangle4->packet20. Preserve native read/write order/alias rereads, no snapshots/normalization/portable overlap/GPUsubmission/runtime success/fulloriginaltypes/allocation/capacity claim."
+    },
+    {
+      "name": "snd_GetVoiceStatusPtr",
+      "address": "0x800fd584",
+      "size": 28,
+      "target_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+      "source_path": "src/recovered/sound_voice_pointer.c",
+      "linker_symbols": {
+        "gChannelStatus": "0x801412c0"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800faef8",
+      "sf2_prototype_size": 28,
+      "sf2_prototype_sha256": "2cd0e7eaafbcf061f7a09e5aff11cc559ab7655659f379ee81f1f6b83467297c",
+      "sf2_prototype_symbols": {
+        "gChannelStatus": "0x80142830"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both-order named January SDK snd_GetVoiceStatusPtr and gChannelStatus, independently unique complete actual SF2 entry plus complete named initializer72 proving shared SDK array address and observed72 stride. No peer or vendor SDK source imported.",
+      "compiler_control": "FIRST ordinary rawaddress/unsignedwrap private C and identical FIRSTpublic C EXACT under unchanged defaultCDK/G8/G0, wholeBOTHactual+wholeJanuary. No source alternatives, PSX control, qualifiers, assembly, constraints, barriers, artificial uses, padding, flags, ABI forcing, tool or matcher changes for this routine. Distinct GetRealMIDIStream88/GetSoundVol124 trials remain stopped PRIVATE/NONMATCH and uncredited.",
+      "native_identity_context": {
+        "getter": {
+          "name": "snd_GetVoiceStatusPtr",
+          "original": "0x800faef8",
+          "actual": "0x800fd584",
+          "size": 28,
+          "target_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+          "original_sha256": "2cd0e7eaafbcf061f7a09e5aff11cc559ab7655659f379ee81f1f6b83467297c",
+          "unique_closed_shape_hits": [
+            [
+              "0x800faef8"
+            ],
+            [
+              "0x800fd584"
+            ],
+            [
+              "0x800fd584"
+            ]
+          ],
+          "gChannelStatus": {
+            "original": "0x80142830",
+            "actual": "0x801412c0"
+          },
+          "gp_references_only": [],
+          "limits": "Both complete named roots uniquely qualified ALLthree scopes before C; only decoded LUI+ADDIU address fields and genuine SWzero/GP fields compared as explicit relocation carriers. Every other instruction exact, no generic address/GP policy changes. SDK array name appears BOTH MAP orders and both independent roots materialize same full base. Getter28 uses FULLinput modulo32*72 and FULLaddress return/JR20+realADDU24; no guards/capacity/type/contents claims. Initializer72 is REFERENCEONLY: reverse24 stores word0 at stride72 starting+1656, JR64+NOP68/all18words reachable; NOT evidence of total allocation/capacity, no initializer/global/data C credit."
+        },
+        "initializer_reference_only": {
+          "name": "snd_InitVoiceAllocator",
+          "original": "0x800fa754",
+          "actual": "0x800fcde0",
+          "size": 72,
+          "target_sha256": "271fcd23681e857025c29732cb4ac8189acda9a6d98bed3d04831aa0493cf474",
+          "original_sha256": "b35985c63d3ead7db85e5859e31d7c0a7109216104c59c55d8e7524558d942b6",
+          "unique_closed_shape_hits": [
+            [
+              "0x800fa754"
+            ],
+            [
+              "0x800fcde0"
+            ],
+            [
+              "0x800fcde0"
+            ]
+          ],
+          "gChannelStatus": {
+            "original": "0x80142830",
+            "actual": "0x801412c0"
+          },
+          "gp_references_only": [
+            {
+              "site_offset": 16,
+              "original": "0x8011d2d0",
+              "actual": "0x8011f428",
+              "original_map_name": "gNeedsAllocator",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 20,
+              "original": "0x8011d2c8",
+              "actual": "0x8011f420",
+              "original_map_name": "gVoiceAllocationBlocked",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 24,
+              "original": "0x8011d2c4",
+              "actual": "0x8011f41c",
+              "original_map_name": "gTickAttentionNeeded",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 44,
+              "original": "0x8011d2d4",
+              "actual": "0x8011f42c",
+              "original_map_name": "gAwaitingKeyOn",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 48,
+              "original": "0x8011d2d8",
+              "actual": "0x8011f430",
+              "original_map_name": "gAwaitingKeyOff",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 52,
+              "original": "0x8011d2dc",
+              "actual": "0x8011f434",
+              "original_map_name": "gKeyedOnVoices",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 56,
+              "original": "0x8011d2e0",
+              "actual": "0x8011f438",
+              "original_map_name": "gKeyedOffVoices",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            },
+            {
+              "site_offset": 60,
+              "original": "0x8011d2e4",
+              "actual": "0x8011f43c",
+              "original_map_name": "gReverbVoices",
+              "limits": "Decoded genuine SWzero/GP field in complete initializer REFERENCEONLY; no global source/type/owner C credit."
+            }
+          ],
+          "limits": "Both complete named roots uniquely qualified ALLthree scopes before C; only decoded LUI+ADDIU address fields and genuine SWzero/GP fields compared as explicit relocation carriers. Every other instruction exact, no generic address/GP policy changes. SDK array name appears BOTH MAP orders and both independent roots materialize same full base. Getter28 uses FULLinput modulo32*72 and FULLaddress return/JR20+realADDU24; no guards/capacity/type/contents claims. Initializer72 is REFERENCEONLY: reverse24 stores word0 at stride72 starting+1656, JR64+NOP68/all18words reachable; NOT evidence of total allocation/capacity, no initializer/global/data C credit."
+        }
+      },
+      "behavior_notes": "Full32 input scales by72 modulo32 and adds full SDK gChannelStatus address modulo32, returning the complete raw address word. No index narrowing/guard, clamping, memory dereference, writes or runtime voice-validity claim. Native JR20 has genuine return ADDU delay24, all28 bytes reachable/no alignment. SDK array named BOTH original MAP orders; getter and independently unique closed initializer72 materialize original80142830/actual801412C0. Initializer reverse24 word0 stores at72 stride are reference-only, not evidence of total capacity/allocation/original record type or data contents; no initializer/global/data C credit. Function-local incomplete byte-array declaration is an address-only view, not original SDK type or host ABI."
     }
   ]
 }

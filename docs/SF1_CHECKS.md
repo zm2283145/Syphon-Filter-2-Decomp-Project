@@ -532,3 +532,13 @@ complete native entry, both genuine calls and mutable node reloads
 before compiling. No SF1 file, guest adapter or retained/private
 setter source is read or imported; all25 SF1-derived entries and
 byte credits remain unchanged.
+
+Rounds 93-94 add no SF1 imports. The new SF1 `65db222` Tan100
+source/header blobs `c5296d99`/`653bdcee` are authenticated as metadata;
+`EGSMath_ValueTan`100 is already canonical own SF2 C and is excluded
+before body import or compilation. The corrected engine-division
+184-byte mapped context remains148 closed bytes plus a separate
+36-byte entry, not an extra C claim or automatic SDK identity.
+The new SDK voice-pointer28 is reconstructed from SF2's own
+original/actual getter and initializer references, not peer source.
+All25 SF1-derived records, bodies, APIs and byte credits stay unchanged.

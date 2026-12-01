@@ -938,6 +938,22 @@ SDK draw-move96 stay unchanged. No new types, assembly, constraints,
 code-generation qualifiers, barriers, padding, flags, ABI forcing,
 matcher changes or private frame/SDK drafts are used.
 
+Rounds 93-94 authenticate SF3 `ca88872`'s new draw-move source/header
+metadata `383db8c4`/`cc7db576`. Its96-byte SDK routine is already
+canonical own SF2 C and is excluded before body import or compilation.
+The private SF3 parent60 and offset64/unnamed-helper28 nonmatches
+remain reference-only; no private bodies are read or retried.
+SF2's independent area128 and previously documented sound-query
+nonmatches remain private and uncredited. Only own voice-pointer28
+adds C, grounded through SF2's complete original/actual SDK entries
+and mapped array owner, without new types or peer source. All52
+SF3-derived records, bodies, APIs and byte credits stay unchanged.
+New public `97ceb08` video-mode source/header metadata
+`b942c1d0`/`8eed8a6e` is authenticated and queued for independent
+SF2 grounding in the next round, not automatic C credit. Its reported
+16-byte closed entry versus28-byte mapped span is a boundary lead,
+not permission to count the trailing12 bytes or generic getter hits.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

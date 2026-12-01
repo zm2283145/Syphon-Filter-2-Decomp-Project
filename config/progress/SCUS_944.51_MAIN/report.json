@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6456544,
+    "fuzzy_match_percent": 2.6484053,
     "total_code": "1017820",
-    "matched_code": "26928",
-    "matched_code_percent": 2.6456544,
+    "matched_code": "26956",
+    "matched_code_percent": 2.6484053,
     "matched_data_percent": 100.0,
     "total_functions": 1946,
-    "matched_functions": 255,
-    "matched_functions_percent": 13.103803,
+    "matched_functions": 256,
+    "matched_functions_percent": 13.15519,
     "complete_data_percent": 100.0,
-    "total_units": 377
+    "total_units": 379
   },
   "units": [
     {
@@ -20256,18 +20256,18 @@
       }
     },
     {
-      "name": "Unrecovered_800FC948_800FDBD0",
+      "name": "Unrecovered_800FC948_800FD584",
       "measures": {
-        "total_code": "4744",
+        "total_code": "3132",
         "matched_data_percent": 100.0,
-        "total_functions": 26,
+        "total_functions": 15,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4744",
+          "size": "3132",
           "metadata": {}
         }
       ],
@@ -20361,72 +20361,123 @@
           "size": "196",
           "metadata": {},
           "address": "2936"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "snd_GetVoiceStatusPtr",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800FD584",
+          "name": ".text",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_GetVoiceStatusPtr",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3132"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_voice_pointer.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800FD5A0_800FDBD0",
+      "measures": {
+        "total_code": "1584",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1584",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800FD5A0",
           "size": "56",
           "metadata": {},
-          "address": "3160"
+          "address": "0"
         },
         {
           "name": "Unknown_800FD5D8",
           "size": "56",
           "metadata": {},
-          "address": "3216"
+          "address": "56"
         },
         {
           "name": "Unknown_800FD610",
           "size": "148",
           "metadata": {},
-          "address": "3272"
+          "address": "112"
         },
         {
           "name": "Unknown_800FD6A4",
           "size": "208",
           "metadata": {},
-          "address": "3420"
+          "address": "260"
         },
         {
           "name": "Unknown_800FD774",
           "size": "144",
           "metadata": {},
-          "address": "3628"
+          "address": "468"
         },
         {
           "name": "Unknown_800FD804",
           "size": "200",
           "metadata": {},
-          "address": "3772"
+          "address": "612"
         },
         {
           "name": "Unknown_800FD8CC",
           "size": "224",
           "metadata": {},
-          "address": "3972"
+          "address": "812"
         },
         {
           "name": "Unknown_800FD9AC",
           "size": "160",
           "metadata": {},
-          "address": "4196"
+          "address": "1036"
         },
         {
           "name": "Unknown_800FDA4C",
           "size": "252",
           "metadata": {},
-          "address": "4356"
+          "address": "1196"
         },
         {
           "name": "Unknown_800FDB48",
           "size": "136",
           "metadata": {},
-          "address": "4608"
+          "address": "1448"
         }
       ],
       "metadata": {
