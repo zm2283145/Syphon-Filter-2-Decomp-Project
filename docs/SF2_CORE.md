@@ -60,6 +60,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
+| `iSysCloseWindows` | `0x8002A300` | 56 | Forwards the full demo-window word unless it is -1, then stores -1 after removal |
+| `SysScriptEvent` | `0x8002A4EC` | 44 | Splits message word +12 into unsigned high/low halves for the genuine script-event call |
 | `SysLoadTextureCacheOverlay` | `0x8002B354` | 132 | Clears an absent name or loads/copies a changed mutable cache name, ignoring loader status |
 | `iSysFinallyPause` | `0x8002B698` | 240 | Preserves native camera flags, reloaded multiplayer selection, object-mode call and final state pop |
 | `StallOverlayCallback` | `0x8002B788` | 16 | Sets the observed stall-loaded byte; identified by its genuine callback producer |
@@ -172,8 +174,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 159 routines add **18,056 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **22,336 main bytes** and **52 `INIT.OVL` bytes**.
+These 161 routines add **18,156 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **22,580 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1242,6 +1244,28 @@ The native-only two-word object-mode target has an authored role name,
 not an invented MAP name or callee match. The newly imported IR-off52
 and packet-free80 are separately credited once in the shared ledger.
 SDK/model/caller aliases confer no additional credit.
+
+Round 68 adds `iSysCloseWindows` at `0x8002A300` (56 bytes) and
+`SysScriptEvent` at `0x8002A4EC` (44 bytes). Both complete public C bodies
+independently match both actual discs and their full named January
+intervals. The former uses the existing natural PSX profile, preserves
+the full signed `mDemoWin` word, skips only -1 and invalidates it only
+after removal. It adds neither an index guard nor another text-body credit.
+
+The script wrapper uses the existing default CDK profile; its PSX draft
+was 40 bytes and is not certified. A minimum read-only 16-byte message
+prefix exposes only the word at +12. Unsigned high/low halves are passed
+as two full words. Its actual static carrier at `0x8010C61C` corresponds
+to mapped `sysTable` at `0x8010A568`; the function word is at +16 in both.
+This establishes a callback carrier, not a direct address producer,
+complete message/table declaration, formal callback return convention
+or implementation of the script engine.
+
+The complete 464-byte data-loader draft remains private: its wrap-safe
+signed-ABS PSX form has the correct size but different registers, and one
+bounded existing-CDK check is 468 bytes. Prior stream/HOG/overlay/fade
+and starter exclusions remain unchanged. The two newly verified SF3
+SDK ports are separately attributed in the shared ledger.
 
 Rebuild against the local retail executable:
 

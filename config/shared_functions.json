@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-four SF1-derived and thirty-five SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-four SF1-derived and thirty-seven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -1287,6 +1287,150 @@
       "sf3_source_path": "src/recovered/display_packet_area_free.c",
       "sf3_source_git_blob": "6a031e8339bda8f0308ebd22478cc5ac9d8321d2",
       "source_adaptation": "Pinned SF3 8c0b570 source with independently bound SF2 scalar words/calls. Packet-free removes the absent28B state4/Push6 tail; no108B whole equivalence."
+    },
+    {
+      "name": "ParticleInitAngle",
+      "address": "0x8006d4c0",
+      "size": 20,
+      "source_path": "src/recovered/particle_init_angle.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "sf2_particle_angle": "0x8011f784"
+      },
+      "target_sha256": "a41e7152c7eddf8fb6b3a9632485bf8ec0a1b35da9c33498de7920ebb510fb9b",
+      "sf3_source_commit": "55faadb47b9d3d7ac72f87eeecc87ebc454819fc",
+      "sf2_prototype_address": "0x8006c8e4",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "08687503b4c8bfa065350758c093729de69777bf1e51e3981680cce5fa5db3c1",
+      "prototype_c_verified": true,
+      "behavior_notes": "Store low16 of input0/input1 to two adjacent halfwords and FULL input2 to the word at+4 of a minimum8B SDA scalar view. No units, signedness of stored halves, original whole type/storage or extra companion credit.",
+      "native_control_edges": [],
+      "genuine_call_bindings": [],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "symbol": "sf2_particle_angle",
+          "member_offset": "0x0",
+          "retail": "0x8011f784",
+          "prototype": "0x8011d620"
+        },
+        {
+          "offset": "0x4",
+          "symbol": "sf2_particle_angle",
+          "member_offset": "0x2",
+          "retail": "0x8011f786",
+          "prototype": "0x8011d622"
+        },
+        {
+          "offset": "0x8",
+          "symbol": "sf2_particle_angle",
+          "member_offset": "0x4",
+          "retail": "0x8011f788",
+          "prototype": "0x8011d624"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8006d4c0"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8006c8e4"
+      ],
+      "actual_main_jal_sites": [
+        "0x8006f97c",
+        "0x8006fbc4",
+        "0x8006fd3c",
+        "0x8006fecc",
+        "0x80072238",
+        "0x800723f0",
+        "0x80072514",
+        "0x80072584",
+        "0x800726bc",
+        "0x80072730",
+        "0x8007323c",
+        "0x800737c0",
+        "0x80073870",
+        "0x80073dc0",
+        "0x80073e44",
+        "0x80074c34"
+      ],
+      "minimum_view_evidence": "Read/store footprints only: message16, angle8, HMD root40/state44 and signed demo-window4. Unknown gaps preserved; externally linked views allocate no storage and claim no original type/capacity or runtime overlay identity.",
+      "compiler_control": "Natural PSX C with existing G8/dont-force-G0 only; no assembly, register constraints, barriers, dummy storage or matcher changes.",
+      "sf3_retail_address": "0x8006F930",
+      "sf3_size": 20,
+      "sf3_source_path": "src/recovered/particle_init_angle.c",
+      "sf3_source_git_blob": "de806a0f6c6651f1be6ba7989378fc097a7844e9",
+      "source_adaptation": "Pinned SF3 55faadb source; local include/minimum-view names and independently grounded SF2 data/callee bindings only."
+    },
+    {
+      "name": "EGSDisplayRequestAnimateHMD",
+      "address": "0x8001a740",
+      "size": 124,
+      "source_path": "src/recovered/display_request_animate_hmd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAnimateHMD": "0x8001a7bc"
+      },
+      "target_sha256": "098bde605abd1069d4f2c4a4e3cef9d68c5a52021a11e5be0178fc6e28cc1dd6",
+      "sf3_source_commit": "55faadb47b9d3d7ac72f87eeecc87ebc454819fc",
+      "sf2_prototype_address": "0x8001a284",
+      "sf2_prototype_size": 124,
+      "sf2_prototype_sha256": "aa6b98a8c489db9548b6b395426eae6777284c9c4bb22c39e7707a6ae20de096",
+      "prototype_c_verified": true,
+      "behavior_notes": "Mandatory root+10 dereference and cached linked flags+28 BEFORE pointer tests. Require00400000, nonzero root+18/+24, byte+8 bit08 CLEAR and CACHED02000000 CLEAR; then genuine AnimateHMD(root). Does NOT write/clear flags, reload them or null-guard root/state. Minimum root40/state44, no callee C credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x1c",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0x2c",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0x3c",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0x50",
+          "target_relative": "0x6c"
+        },
+        {
+          "offset": "0x5c",
+          "target_relative": "0x6c"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x64",
+          "target": "0x8001a7bc",
+          "symbol": "EGSDisplayAnimateHMD",
+          "prototype_target": "0x8001a300"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_full_payload_hits": [
+        "0x8001a740"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8001a284"
+      ],
+      "actual_main_jal_sites": [
+        "0x80068c6c"
+      ],
+      "minimum_view_evidence": "Read/store footprints only: message16, angle8, HMD root40/state44 and signed demo-window4. Unknown gaps preserved; externally linked views allocate no storage and claim no original type/capacity or runtime overlay identity.",
+      "compiler_control": "Natural PSX C with existing G8/dont-force-G0 only; no assembly, register constraints, barriers, dummy storage or matcher changes.",
+      "sf3_retail_address": "0x8001AAA8",
+      "sf3_size": 124,
+      "sf3_source_path": "src/recovered/display_request_animate_hmd.c",
+      "sf3_source_git_blob": "1da0e00303bc8cd059895c06d0cc65d7deabffd9",
+      "source_adaptation": "Pinned SF3 55faadb source; local include/minimum-view names and independently grounded SF2 data/callee bindings only."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

@@ -521,6 +521,23 @@ do not replace SF2's separately exact mode11/176-byte variants.
 Both selected SF3 address producers resolving to its existing cache
 base is not new SF2 storage, alias or C credit.
 
-See the [shared-code batch](SHARED_CODE.md) for the thirty-five independently
+Round 68 authenticates and reads only the two new C sources/header delta
+at SF3 `55faadb`, after checking both peer heads. The 20-byte angle setter
+independently matches SF2 `0x8006D4C0` using a minimum eight-byte SDA view:
+two low-halfword stores followed by a full-word store. No angle units,
+original allocation or additional no-IR companion credit are inferred.
+
+The 124-byte HMD request is independently located at `0x8001A740` by its
+complete named-original shape and genuine call to `0x8001A7BC`, not by
+assuming it follows the existing model-register entry. Its public C
+matches both actual inputs and the full named original. Mandatory
+linked-state access, cached flags and all pointer/bit tests are retained;
+the tested bits must already be clear and are not written. Root40/state44
+are minimum views only. The animation callee and canonical model12
+receive no extra C credit. Both new bodies use natural PSX C without
+assembly, constraints or matcher changes. SF1 remains at already-read
+`f6cc2a3`; no unchanged source cohort is rescanned.
+
+See the [shared-code batch](SHARED_CODE.md) for the thirty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

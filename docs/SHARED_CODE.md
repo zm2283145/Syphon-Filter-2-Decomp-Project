@@ -82,7 +82,8 @@ SF2-specific relocations and observed field adaptations. Three Hog helpers
 also require genuine closed-jump/call relocation and alias-sensitive views.
 A later pause predicate uses an independently bound scalar view of an existing
 SF2 state word. Three later SDK imports include a separately adapted
-80-byte packet-free variant. All thirty-five C bodies were adapted under SF3's MIT license
+80-byte packet-free variant. Two later ports add the 20-byte angle setter
+and 124-byte HMD request. All thirty-seven C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -96,6 +97,7 @@ the resulting bytes exactly.
 | `EGSDisplaySetCollideXZ` | `0x80017C50` | `0x800177F4` | 16 |
 | `EGSDisplaySetCollideY` | `0x80017C60` | `0x80017804` | 12 |
 | `EGSDisplayInfraredOff` | `0x800198C0` | `0x800194F8` | 52 |
+| `EGSDisplayRequestAnimateHMD` | `0x8001AAA8` | `0x8001A740` | 124 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -112,6 +114,7 @@ the resulting bytes exactly.
 | `MovementBasicInfoReset` | `0x80068874` | `0x80066420` | 156 |
 | `MovementBasicInfoUpdate` | `0x80068910` | `0x800664BC` | 204 |
 | `MovementBasicInfoUpdateCurrent` | `0x800689DC` | `0x80066588` | 136 |
+| `ParticleInitAngle` | `0x8006F930` | `0x8006D4C0` | 20 |
 | `ParticleInitLifeColorNoInfrared` | `0x8006F944` | `0x8006D4D4` | 24 |
 | `iTranslateString` | `0x800A8464` | `0x800A58AC` | 132 |
 | `TextSpriteInitialize` | `0x800A86B4` | `0x800A5AFC` | 76 |
@@ -124,8 +127,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **4,280 exact main-code bytes** in
-58 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **4,424 exact main-code bytes** in
+60 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -134,13 +137,25 @@ Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against
 both actual SF2 executables and all three whole named January bodies.
 The particle entry is established in the complete mapped 44-byte
-Angle20/NoIR24 reference context; the angle helper gets no C credit.
+Angle20/NoIR24 reference context; the angle helper was reference-only in that round.
 IR-off retains the full active word and flags read before the clear.
 Packet-free preserves both wrapping counters and base/current words,
 but has no SF3 state4/Push6 tail: 80 bytes are not equated with 108.
 All scalar views are separately linked minimum words, not inferred
 arrays or storage. The new model-register12 source is already canonical
 SF2 core credit and is not imported or counted again.
+Round 68 authenticates the two new source blobs at SF3 `55faadb`.
+Their independently adapted public C matches both actual SF2 executables
+and both complete named January intervals, adding 144 bytes once.
+The angle setter now has its own complete 20-byte proof; its minimum
+eight-byte scalar SDA view stores two low halves and one full word.
+The 124-byte request at `0x8001A740` uses minimum root40/state44 views,
+reads linked flags before all optional pointer tests and calls the genuine
+animation entry only when all gates pass. Its clear-bit conditions do
+not modify flags. Native placement is independently established rather
+than copied from SF3's adjacent model/request pair. No units, complete
+layout/allocation, model alias, animation callee or additional no-IR
+body is credited.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,

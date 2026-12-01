@@ -86,6 +86,26 @@ typedef struct SfCameraFlagsView {
     uint8_t unknown_00[6];
     uint16_t flags;
 } SfCameraFlagsView;
+typedef struct SfSystemMessageView {
+    uint8_t unknown_00[12];
+    uint32_t event;
+} SfSystemMessageView;
+typedef struct SfParticleAngleView {
+    uint16_t half_00, half_02;
+    uint32_t word_04;
+} SfParticleAngleView;
+typedef struct SfDisplayHmdRequestStateView {
+    uint8_t unknown_00[40];
+    uint32_t flags_28;
+} SfDisplayHmdRequestStateView;
+typedef struct SfDisplayHmdRequestView {
+    uint8_t unknown_00[8], flags_08, unknown_09[7];
+    SfAddress state_10;
+    uint32_t unknown_14;
+    SfAddress pointer_18;
+    uint32_t unknown_1c[2];
+    SfAddress pointer_24;
+} SfDisplayHmdRequestView;
 typedef struct SfDisplayHaView {
     SfAddress node;
     int16_t type;
@@ -371,12 +391,16 @@ void RestoreIRMode(void);
 extern uint8_t gCameraArray[];
 void EGSDisplayInfraredOn(uint8_t *camera, uint32_t mode);
 void EGSDisplayInfraredOff(uint8_t *camera);
+void EGSDisplayRequestAnimateHMD(SfDisplayHmdRequestView *display);
+void EGSDisplayAnimateHMD(SfDisplayHmdRequestView *display);
 extern uint32_t sf2_infrared_active;
 void EGSDisplayPacketAreaFree(void);
 extern uint32_t sf2_packet_area_word0, sf2_packet_area_word1;
 extern uint32_t sf2_packet_area_reserved, sf2_packet_area_base;
 extern uint32_t sf2_packet_area_current;
 int32_t DrawSync(int32_t mode);
+void ParticleInitAngle(uint32_t first, uint32_t second, uint32_t third);
+extern SfParticleAngleView sf2_particle_angle;
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
 extern uint32_t sf2_particle_life_color_word0, sf2_particle_life_color_word1;
 extern uint32_t sf2_particle_life_color_word2, sf2_particle_life_color_word3;
@@ -409,6 +433,9 @@ void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 void SysStopAllSongs(void);
 void SysStopSound(void);
 void iSysCloseWindows(void);
+extern int32_t mDemoWin;
+void SysScriptEvent(const SfSystemMessageView *message);
+void ScriptEvent(uint32_t first, uint32_t second);
 void TextInitialize(uint32_t value);
 extern const SfOffset4 sf2_text_camera_defaults;
 extern uint8_t sf2_text_camera_parameter;

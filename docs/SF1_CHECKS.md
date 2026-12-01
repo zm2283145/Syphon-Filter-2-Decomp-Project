@@ -365,3 +365,9 @@ returns the selected guest address. SF2 already has a separately exact
 68-byte method over eight 24-byte slots, so this is not imported or
 counted again. The SF2 loader/pause and independently verified new SF3
 SDK sources remain separately attributed.
+
+Round 68 checks the actual SF1 remote head, still `f6cc2a3`.
+There is no new source delta to authenticate or import; unchanged
+sources and the non-equivalent color72 body are not rescanned.
+The new native system wrappers and SF3 SDK ports retain their separate
+source attribution and independently verified SF2 boundaries.

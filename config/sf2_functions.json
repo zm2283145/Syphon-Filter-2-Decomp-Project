@@ -6725,6 +6725,115 @@
         "canonical_actor0_word": "0x8012A574",
         "limits": "8B flag views; primary address reuses canonical gCameraArray and actor0 reuses existing sf2_joystick_actor_0. No new alias/storage credit."
       }
+    },
+    {
+      "name": "iSysCloseWindows",
+      "address": "0x8002a300",
+      "size": 56,
+      "target_sha256": "cddfb8ad6caab9b37b17661f0191ede63262636389da78617766077fce154874",
+      "source_path": "src/recovered/sys_close_windows.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mDemoWin": "0x8011EEA8",
+        "TextRemoveWindow": "0x800A5D68"
+      },
+      "sf2_prototype_address": "0x8002a564",
+      "sf2_prototype_size": 56,
+      "sf2_prototype_sha256": "575435e7ac79afacbd7554663b14913b6128387db777cc55ffc031f21bd229f4",
+      "prototype_c_verified": true,
+      "behavior_notes": "Read full signed mDemoWin; ONLY -1 skips. Forward any other full word to existing TextRemoveWindow, THEN store -1. No added index guard, loop, narrowing or child-body credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x10",
+          "target_relative": "0x24"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x18",
+          "target": "0x800a5d68",
+          "symbol": "TextRemoveWindow",
+          "prototype_target": "0x800A404C"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "symbol": "mDemoWin",
+          "member_offset": "0x0",
+          "retail": "0x8011eea8",
+          "prototype": "0x8011cd48"
+        },
+        {
+          "offset": "0x20",
+          "symbol": "mDemoWin",
+          "member_offset": "0x0",
+          "retail": "0x8011eea8",
+          "prototype": "0x8011cd48"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8002a300"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002a564"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002bd94"
+      ],
+      "minimum_view_evidence": "Read/store footprints only: message16, angle8, HMD root40/state44 and signed demo-window4. Unknown gaps preserved; externally linked views allocate no storage and claim no original type/capacity or runtime overlay identity.",
+      "compiler_control": "Natural PSX C with existing G8/dont-force-G0 only; no assembly, register constraints, barriers, dummy storage or matcher changes."
+    },
+    {
+      "name": "SysScriptEvent",
+      "address": "0x8002a4ec",
+      "size": 44,
+      "target_sha256": "205da742322ece7c0165c919770313637d1ba2325bcb6d354d484b67b78f4113",
+      "source_path": "src/recovered/sys_script_event.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ScriptEvent": "0x800B38B0"
+      },
+      "sf2_prototype_address": "0x8002a70c",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "095b387b38a129fd778e370875db5d92ddc22106b9c1fe152f72eae9907db307",
+      "prototype_c_verified": true,
+      "behavior_notes": "Read packed full word at message+12 through a minimum16B read-only prefix; forward its unsigned upper16 and lower16 as two full words to genuine ScriptEvent. Static sysTable+10 carries the callback, not a discovered direct address producer. No complete message/table type, formal callback return convention or ScriptEvent C implementation claimed.",
+      "native_control_edges": [],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x14",
+          "target": "0x800b38b0",
+          "symbol": "ScriptEvent",
+          "prototype_target": "0x800B1CCC"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_full_payload_hits": [
+        "0x8002a4ec"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002a70c"
+      ],
+      "actual_main_jal_sites": [],
+      "minimum_view_evidence": "Read/store footprints only: message16, angle8, HMD root40/state44 and signed demo-window4. Unknown gaps preserved; externally linked views allocate no storage and claim no original type/capacity or runtime overlay identity.",
+      "compiler_control": "Natural existing default CDK C, existing dont-force-G0 only; PSX40 was nonmatching. No ABI narrowing, assembly, register constraints, barriers or matcher changes.",
+      "actual_callback_carrier": {
+        "prototype_mapped_name": "sysTable",
+        "minimum_corresponding_bytes": 24,
+        "prototype_table": "0x8010A568",
+        "actual_table": "0x8010C61C",
+        "slot_offset": "0x10",
+        "prototype_pointer_word": "0x8010A578",
+        "actual_pointer_word": "0x8010C62C",
+        "limits": "Paired complete24B static carrier differs only in this function word. No dispatch consumer C, full table layout or direct-producer claim."
+      }
     }
   ]
 }
