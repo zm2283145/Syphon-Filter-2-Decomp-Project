@@ -97,6 +97,25 @@ typedef struct SfSystemMessageCursorView {
     uint8_t unknown_00[4];
     uint16_t type, priority;
 } SfSystemMessageCursorView;
+typedef struct SfSystemMessageSlotView {
+    uint16_t type, priority;
+    uint32_t first, second;
+    uint32_t argument0, argument1, argument2, argument3;
+} SfSystemMessageSlotView;
+typedef void (*SfSystemMessageDispatch)(SfSystemMessageSlotView *);
+typedef void (*SfSystemMessagePrepare)(SfSystemMessageSlotView *, uint32_t,
+                                       uint32_t, uint32_t, uint32_t);
+typedef void (*SfSystemMessageObjectDispatch)(SfSystemMessageSlotView *,
+                                              uint32_t, SfAddress, uint32_t);
+typedef struct SfSystemDispatchView {
+    uint32_t unknown_00;
+    SfSystemMessageDispatch dispatch;
+    SfSystemMessagePrepare prepare;
+} SfSystemDispatchView;
+typedef struct SfSystemTablePointerView {
+    uint32_t unknown_00;
+    SfAddress table;
+} SfSystemTablePointerView;
 typedef struct SfRectangleView {
     int16_t x, y, width, height;
 } SfRectangleView;
@@ -415,6 +434,9 @@ void ParticleInitAngle(uint32_t first, uint32_t second, uint32_t third);
 extern SfParticleAngleView sf2_particle_angle;
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
 void ParticleInitLifeColor(uint32_t life, uint32_t color);
+void ParticleInitDirectionZero(void);
+extern uint32_t sf2_particle_direction_word0, sf2_particle_direction_word1;
+extern uint32_t sf2_particle_direction_vector[];
 extern uint32_t sf2_particle_life_color_word0, sf2_particle_life_color_word1;
 extern uint32_t sf2_particle_life_color_word2, sf2_particle_life_color_word3;
 void iSysFinallyPause(void);
@@ -482,8 +504,14 @@ int32_t InterfaceSetRadarWorldRadius(int32_t radius);
 extern int16_t sf2_radar_scales[2];
 void SysStopMovie(void);
 void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
-void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
+void SysPostMessage(uint8_t arg0, uint8_t arg1, uint32_t arg2, uint32_t arg3,
                     uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
+extern uint8_t sysMsgQueue[];
+extern SfSystemMessageSlotView sf2_sys_messages[];
+extern SfSystemDispatchView sysTable[];
+extern uint8_t *gameObjectsInfo;
+extern SfAddress *gGobjArray;
+extern SfSystemMessageObjectDispatch gDispatchFunctions[];
 extern SfTextWindowView mWindowList[];
 extern SfAddress gTextCamera;
 static __inline__ SfTextWindowView *sf2_text_window_for_index(uint32_t index)

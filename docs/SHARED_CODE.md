@@ -84,7 +84,7 @@ A later pause predicate uses an independently bound scalar view of an existing
 SF2 state word. Three later SDK imports include a separately adapted
 80-byte packet-free variant. Two later ports add the 20-byte angle setter
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
-initializer. All thirty-eight C bodies were adapted under SF3's MIT license
+initializer and 40-byte direction reset. All thirty-nine C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -118,6 +118,7 @@ the resulting bytes exactly.
 | `ParticleInitAngle` | `0x8006F930` | `0x8006D4C0` | 20 |
 | `ParticleInitLifeColorNoInfrared` | `0x8006F944` | `0x8006D4D4` | 24 |
 | `ParticleInitLifeColor` | `0x8006F95C` | `0x8006D4EC` | 88 |
+| `ParticleInitDirectionZero` | `0x8006FA78` | `0x8006D68C` | 40 |
 | `iTranslateString` | `0x800A8464` | `0x800A58AC` | 132 |
 | `TextSpriteInitialize` | `0x800A86B4` | `0x800A5AFC` | 76 |
 | `iTextGetWindowOffsets` | `0x800A96CC` | `0x800A6AE0` | 156 |
@@ -129,8 +130,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **4,512 exact main-code bytes** in
-61 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **4,552 exact main-code bytes** in
+62 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -168,6 +169,14 @@ The existing minimum camera view and four NoIR words are reused without
 storage, alias or companion credit. Source attribution is SF3's pinned
 body; SF1's public draft supplied only an RGB-sum idea, not its private
 136-byte implementation or whole-C equivalence.
+Round 70 authenticates the new direction-reset source at SF3 `69255b9`.
+Its complete 40-byte relocated shape is unique in SF2 main code at
+`0x8006D68C`; the adapted C independently matches both actual inputs
+and the full named January body. Two SDA words and three absolute
+array elements receive full 32-bit zero stores. The two four-byte
+scalar views and incomplete array's minimum twelve-byte access do not
+assert original allocation, type, capacity or units. The different
+masked/fade neighborhood is reference context only and adds no C credit.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,

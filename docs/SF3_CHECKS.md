@@ -554,6 +554,21 @@ lead and unconsumed private implementation. SF1's new `38635ff` model12
 is already canonical. Both actual peer heads are checked; unchanged
 cohorts and the peers' ongoing discoveries are not rescanned.
 
-See the [shared-code batch](SHARED_CODE.md) for the thirty-eight independently
+Round 70 authenticates only the new source/header delta at SF3 `69255b9`.
+The 40-byte direction reset independently matches SF2 `0x8006D68C`
+and named January `0x8006CAB0`, then both complete actual-disc C checks.
+The full-shape search relocates genuine GP and absolute LUI/SW operands,
+not arbitrary stores or function boundaries; native identity is not
+assumed from adjacency. All five stores remain full words, using two
+SDA scalars and an incomplete minimum twelve-byte array view.
+
+SF2's 328-byte color-to-direction gap is not equated with SF3's
+196-byte gap. Those masked/fade helpers remain reference-only here;
+no peer private source, extra C or whole-image absence is inferred.
+The new native 796-byte message producer is independently authored,
+not imported from SF3's previously external-only reference. SF1's
+`165a2c3` region-only delta has no new C/header source to import.
+
+See the [shared-code batch](SHARED_CODE.md) for the thirty-nine independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

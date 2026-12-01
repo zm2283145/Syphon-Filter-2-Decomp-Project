@@ -7130,6 +7130,292 @@
         "fog_name": "sp+0x58",
         "limits": "Pinned natural frame/argument addresses and 32/32/80-byte C reservations only; original local types, callee read/write lengths and string capacities are not asserted. No added initialization or filler."
       }
+    },
+    {
+      "name": "SysPostMessage",
+      "address": "0x8002ac88",
+      "size": 796,
+      "source_path": "src/recovered/sys_post_message.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "sysMsgQueue": "0x80126358",
+        "sf2_sys_messages": "0x8012635C",
+        "sysTable": "0x8010C61C",
+        "sf2_level_index": "0x8012B02C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "gDispatchFunctions": "0x8010C3D4"
+      },
+      "target_sha256": "defddf4cefd99e8c676bf98a310325c6ac20a8c617fa4cd88906eb7a2d494256",
+      "sf2_prototype_address": "0x8002ae70",
+      "sf2_prototype_size": 796,
+      "sf2_prototype_sha256": "5140ef382b36932f34fdc1e9cc5115a9468d9931fdbc6fec47d42ae2d8ef49ae",
+      "prototype_c_verified": true,
+      "native_control_edges": [
+        {
+          "offset": "0x4c",
+          "target_relative": "0x2e8"
+        },
+        {
+          "offset": "0x68",
+          "target_relative": "0x2e8"
+        },
+        {
+          "offset": "0x90",
+          "target_relative": "0xd8"
+        },
+        {
+          "offset": "0xb4",
+          "target_relative": "0x128"
+        },
+        {
+          "offset": "0xd0",
+          "target_relative": "0x11c"
+        },
+        {
+          "offset": "0xdc",
+          "target_relative": "0x12c"
+        },
+        {
+          "offset": "0x104",
+          "target_relative": "0x128"
+        },
+        {
+          "offset": "0x130",
+          "target_relative": "0x224"
+        },
+        {
+          "offset": "0x138",
+          "target_relative": "0x168"
+        },
+        {
+          "offset": "0x160",
+          "target_relative": "0x190"
+        },
+        {
+          "offset": "0x168",
+          "target_relative": "0x1a4"
+        },
+        {
+          "offset": "0x19c",
+          "target_relative": "0x2e8"
+        },
+        {
+          "offset": "0x208",
+          "target_relative": "0x2e8"
+        },
+        {
+          "offset": "0x21c",
+          "target_relative": "0x2e8"
+        },
+        {
+          "offset": "0x230",
+          "target_relative": "0x2b4"
+        },
+        {
+          "offset": "0x264",
+          "target_relative": "0x2a4"
+        },
+        {
+          "offset": "0x27c",
+          "target_relative": "0x2a4"
+        },
+        {
+          "offset": "0x294",
+          "target_relative": "0x2a4"
+        },
+        {
+          "offset": "0x29c",
+          "target_relative": "0x2e8"
+        },
+        {
+          "offset": "0x2ac",
+          "target_relative": "0x254"
+        }
+      ],
+      "indirect_call_sites": [
+        {
+          "offset": "0x120",
+          "target_register": 2
+        },
+        {
+          "offset": "0x194",
+          "target_register": 2
+        },
+        {
+          "offset": "0x214",
+          "target_register": 3
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8002ac88"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a834",
+        "0x8002c018",
+        "0x8002c08c",
+        "0x8002c79c",
+        "0x8002c888",
+        "0x8002e594",
+        "0x80038b3c",
+        "0x80038b80",
+        "0x80038c04",
+        "0x80039554",
+        "0x800395d0",
+        "0x8003adbc",
+        "0x8003af08",
+        "0x8003af88",
+        "0x8003b748",
+        "0x8003ba70",
+        "0x8003c668",
+        "0x8003cc58",
+        "0x8003ce3c",
+        "0x8003ce74",
+        "0x8003f42c",
+        "0x8003f7a0",
+        "0x8003ff24",
+        "0x80040aa0",
+        "0x80040af4",
+        "0x80040f4c",
+        "0x80040f88",
+        "0x800413f4",
+        "0x80043674",
+        "0x8004393c",
+        "0x80043a34",
+        "0x80043c90",
+        "0x800448dc",
+        "0x800457e0",
+        "0x80045808",
+        "0x80045fa4",
+        "0x800464bc",
+        "0x80047c8c",
+        "0x8004fbc8",
+        "0x8005c9d4",
+        "0x80064494",
+        "0x80076a74",
+        "0x80076e2c",
+        "0x80077354",
+        "0x8007984c",
+        "0x8007b058",
+        "0x8007babc",
+        "0x8007bb40",
+        "0x8007c490",
+        "0x8007c5c8",
+        "0x8007e680",
+        "0x8007f610",
+        "0x8007f6a8",
+        "0x80080140",
+        "0x80082154",
+        "0x80083a04",
+        "0x8008417c",
+        "0x800869e4",
+        "0x80087100",
+        "0x8008721c",
+        "0x80087288",
+        "0x80089394",
+        "0x8008995c",
+        "0x800899f8",
+        "0x80089a28",
+        "0x80089bf8",
+        "0x80089c28",
+        "0x80089f48",
+        "0x80089f78",
+        "0x8008a5c0",
+        "0x8008b80c",
+        "0x8008bab0",
+        "0x8008d864",
+        "0x8008d99c",
+        "0x8008d9d8",
+        "0x8008db8c",
+        "0x8008df30",
+        "0x8008dfb0",
+        "0x8008dff4",
+        "0x8008e270",
+        "0x80094a58",
+        "0x80097c68",
+        "0x8009c6fc",
+        "0x800a202c",
+        "0x800a2298",
+        "0x800a24e0",
+        "0x800a2548",
+        "0x800a2dc4",
+        "0x800a2f60",
+        "0x800a30a4",
+        "0x800a4e10",
+        "0x800a4f7c",
+        "0x800a514c",
+        "0x800a5184",
+        "0x800a51e4",
+        "0x800a5244",
+        "0x800a52e8",
+        "0x800a56ec",
+        "0x800a7b4c",
+        "0x800a9734",
+        "0x800ab0a0",
+        "0x800ab230",
+        "0x800ab368",
+        "0x800ab418",
+        "0x800ab93c",
+        "0x800ac864",
+        "0x800ac9b8",
+        "0x800acc48",
+        "0x800acd18",
+        "0x800ad814",
+        "0x800ad88c",
+        "0x800adc70",
+        "0x800adcd0",
+        "0x800adcfc",
+        "0x800afe30",
+        "0x800b1b10",
+        "0x800b1b74",
+        "0x800b1e4c",
+        "0x800b2730",
+        "0x800b276c",
+        "0x800b27a8",
+        "0x800b27e4",
+        "0x800b2820",
+        "0x800b291c",
+        "0x800b2998",
+        "0x800b7fb0",
+        "0x800c3218",
+        "0x800c3260"
+      ],
+      "compiler_control": "Natural PSX with existing G8/profile controls only. No assembly, register constraints, volatile/barriers, padding, profile sweep or matcher-policy changes in these NEW bodies.",
+      "relocated_data_operand_offsets": [
+        "0x58",
+        "0xac",
+        "0xcc",
+        "0xf0",
+        "0x15c",
+        "0x180",
+        "0x1b4",
+        "0x1c4",
+        "0x1e0",
+        "0x228",
+        "0x25c",
+        "0x274",
+        "0x28c",
+        "0x2c4"
+      ],
+      "input_contract": "EIGHT ABI word slots: first TWO consume low8 only, six remaining full32; no original formal types or callback return ABI asserted. Existing iTranslateString caller passes constants29/4; all previous complete bodies remain subject to fresh full actual rebuild.",
+      "behavior_notes": "Type0 or SIGNED count>=100 returns before payload writes; no lower-bound/capacity guard added. Reserve queue+4+28*INITIALcount, prefill four payload words BEFORE optional five-argument preparer selected by FULLfirst FFFF/default or FFFE/runtime. Preparers may mutate globals/slot: preserve original reserved pointer, post-call count reload, table reloads and selective re-store of argument0 ONLY. Priority5: FULLsecond FFFF/default and FFFE/runtime invoke unguarded one-argument dispatch; otherwise construct ALL28 local bytes and optionally call object handler(local,0,fullobjectword,kind). Normal scan uses post-prepare signed count, compares only type/first/second, suppresses ordinary duplicates but exempts FULLsecond FFFE/FFFF; no priority/payload key. Append stores header/first/second/argument0, keeps other preparer payload changes and increments FRESH queue count with 32bit wrap. No normalization, negative-count guard, callback null guard/fallback, eager full header initialization or queue revalidation added.",
+      "minimum_views": {
+        "message_slot": "28B, two halfwords plus six full words; numeric role names, not original declaration.",
+        "dispatch_entry": "12B stride; unknownword0/oneargdispatch+4/fiveargprepare+8; array incomplete, not capacity.",
+        "runtime_table": "Guest ADDRESSword gSysInfo+4 via existing canonical sf2_level_index base and minimum8 view, not a new scalar/alias.",
+        "payload_alias": "Incomplete28B slot-array address view at sysMsgQueue+4; same underlying queue, no allocation/capacity/alias credit. Preserves genuine absolute indexed data operands.",
+        "object_dispatch": "Only pointer WORD owners gameObjectsInfo/gGobjArray and incomplete gDispatchFunctions table. Header pitch76, bytekind+42 and parallel fullword stride4 observed; no complete object layout/allocation.",
+        "stack": "Frame104, full temporary28B at sp+24 and outgoing fifth preparer word sp+16; no filler or manufactured capacity."
+      },
+      "indirect_call_limits": "Three genuine JALR sites preserve optional prepare, unguarded default/runtime dispatch and optional object handler. Only observed caller argument widths/counts, no callback implementation/return convention/runtime overlay/file mapping or extra child C credit.",
+      "script_carrier_producer": {
+        "actual_carrier": "0x8010c62c",
+        "prototype_carrier": "0x8010a578",
+        "addressing_load": "0x8002ADE4",
+        "shared_indirect_call": "0x8002AE1C",
+        "conditions": "Low8type1/priority5/FULLsecondFFFF selects sysTable+12+4, the previously observed ScriptEvent carrier.",
+        "limits": "Conditional address producer and on-disk value only. Table is mutable/preparer may run; not an unconditional runtime ScriptEvent call or new wrapper/child credit."
+      }
     }
   ]
 }

@@ -380,3 +380,9 @@ the life/color88 port uses SF3's pinned `20298a8` body. SF1's public
 RGB-sum idea is not a claim to its private136 or whole-C equivalence.
 Both actual peer heads are checked at round end without rescanning
 unchanged sources.
+
+Round 70 compares SF1 `165a2c3` with already-read `38635ff`.
+The region-only commit changes no C/header source and adds no unique
+main C, so unchanged main sources are not rescanned or imported.
+The independently reconstructed SF2 Post796 and new pinned SF3
+direction-zero40 retain their separate provenance.

@@ -63,6 +63,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iSysCloseWindows` | `0x8002A300` | 56 | Forwards the full demo-window word unless it is -1, then stores -1 after removal |
 | `SysChangeLevel` | `0x8002A338` | 436 | Clears the measured rectangle, loads level resources, then pushes or halts and always updates the continue word |
 | `SysScriptEvent` | `0x8002A4EC` | 44 | Splits message word +12 into unsigned high/low halves for the genuine script-event call |
+| `SysPostMessage` | `0x8002AC88` | 796 | Preserves optional preparers, synchronous dispatch and selective three-key duplicate suppression |
 | `SysCopyMsgQueue` | `0x8002AFA4` | 300 | Snapshots the signed count once, copies seven-word messages in five priority passes, then publishes counts |
 | `SysLoadTextureCacheOverlay` | `0x8002B354` | 132 | Clears an absent name or loads/copies a changed mutable cache name, ignoring loader status |
 | `iSysFinallyPause` | `0x8002B698` | 240 | Preserves native camera flags, reloaded multiplayer selection, object-mode call and final state pop |
@@ -176,8 +177,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 163 routines add **18,892 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **23,404 main bytes** and **52 `INIT.OVL` bytes**.
+These 164 routines add **19,688 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **24,240 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1303,6 +1304,45 @@ roles for genuine out-of-core call operands, paired with named original
 calls; no runtime overlay/file mapping, complete callee ABI or callee C
 implementation is claimed. Earlier loader/fade/starter timeboxes remain
 uncredited. The new SF3 life-color88 port is separately attributed.
+
+Round 70 adds the complete `SysPostMessage` at `0x8002AC88` (796 bytes).
+Its natural PSX C independently matches both actual discs and the whole
+named January original. It has eight ABI word slots: the first two
+consume low bytes, while the other six retain their full words.
+The existing translated-string caller passes constants 29/4; its
+unchanged complete body remains covered by the full actual rebuild.
+No original formal types or callback return convention are asserted.
+
+Type zero or signed count at least 100 skips posting; there is no added
+negative-count or capacity guard. The original slot pointer is reserved
+before four payload stores and any optional five-argument preparer.
+Full selector `0xFFFF` chooses the default table and `0xFFFE` the
+runtime table. Preparers can change the slot and global state: preserve
+the reserved pointer, post-call count/table reads and selective re-store
+of only the first payload word.
+
+Priority five dispatches immediately. The two sentinel dispatch calls
+remain unguarded; ordinary object dispatch constructs all 28 local bytes
+and optionally passes the full object word and byte kind. Other priorities
+scan only type and the two full selectors, not priority or payload.
+Ordinary duplicates are suppressed, but the second selector's two full
+sentinels are exempt. The final count increment reloads the global word
+and retains 32-bit wrapping. No callback implementation is credited.
+
+The minimum slot28/dispatch12/runtime-pointer8 views describe observed
+PS1 accesses, not original declarations or capacities. The incomplete
+slot-array view aliases the existing queue at +4 and allocates nothing.
+The runtime table uses the existing `gSysInfo` address view; object-header
+pitch 76, byte kind +42 and parallel pointer-word stride four do not
+establish a complete object layout. Its 104-byte frame contains a
+28-byte temporary, with no manufactured filler.
+
+The default-table load now supplies a conditional address producer for
+the earlier script callback carrier: type one/priority five/full second
+selector `0xFFFF` selects `sysTable+16`. The table remains mutable, so
+this is not an unconditional runtime script call, callback-return proof
+or additional wrapper credit. The new SF3 direction-zero40 import is
+separately attributed; prior private timeboxes remain unchanged.
 
 Rebuild against the local retail executable:
 
