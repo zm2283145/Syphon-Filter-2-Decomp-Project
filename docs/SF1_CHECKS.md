@@ -448,3 +448,9 @@ copy and duplicate declaration were removed before promotion. The original
 row, body, declaration and SF1 attribution remain unchanged and counted
 once, with no before-compiler-exclusion claim. The only new C is own
 tangent100, not an SF1 import.
+
+Round 79 checks SF1 still at `837a8b8` and imports only SF3 `a8329ff`'s
+four independently verified graphics controls. The upstream SF1 getter
+and unverified setter-algorithm attribution remain ancestry, not a new
+SF1 C certificate or import. All twenty-five canonical SF1-derived
+functions, source bodies and APIs remain unchanged and counted once.

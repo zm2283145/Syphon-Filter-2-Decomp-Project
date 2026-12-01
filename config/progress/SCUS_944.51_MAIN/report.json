@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.4798098,
+    "fuzzy_match_percent": 2.4927788,
     "total_code": "1017820",
-    "matched_code": "25240",
-    "matched_code_percent": 2.4798098,
+    "matched_code": "25372",
+    "matched_code_percent": 2.4927788,
     "matched_data_percent": 100.0,
-    "total_functions": 1942,
-    "matched_functions": 239,
-    "matched_functions_percent": 12.3069,
+    "total_functions": 1943,
+    "matched_functions": 243,
+    "matched_functions_percent": 12.506433,
     "complete_data_percent": 100.0,
-    "total_units": 353
+    "total_units": 358
   },
   "units": [
     {
@@ -2674,18 +2674,18 @@
       }
     },
     {
-      "name": "Unrecovered_80021404_800226A0",
+      "name": "Unrecovered_80021404_80021780",
       "measures": {
-        "total_code": "4764",
+        "total_code": "892",
         "matched_data_percent": 100.0,
-        "total_functions": 15,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4764",
+          "size": "892",
           "metadata": {}
         }
       ],
@@ -2719,66 +2719,210 @@
           "size": "184",
           "metadata": {},
           "address": "708"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDeviceGraphicsSetColorMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80021780",
-          "size": "64",
+          "name": ".text",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceGraphicsSetColorMode",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "892"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_graphics_controls.c"
+      }
+    },
+    {
+      "name": "EGSDeviceGraphicsGetColorMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800217C0",
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceGraphicsGetColorMode",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_graphics_controls.c"
+      }
+    },
+    {
+      "name": "EGSDeviceGraphicsSetResolution",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "36",
-          "metadata": {},
-          "address": "956"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800217E4",
-          "size": "32",
+          "name": "EGSDeviceGraphicsSetResolution",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "992"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_graphics_controls.c"
+      }
+    },
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceGraphicsGetResolution",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_graphics_controls.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80021804_800226A0",
+      "measures": {
+        "total_code": "3740",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3740",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80021804",
           "size": "76",
           "metadata": {},
-          "address": "1024"
+          "address": "0"
         },
         {
           "name": "Unknown_80021850",
           "size": "72",
           "metadata": {},
-          "address": "1100"
+          "address": "76"
         },
         {
           "name": "Unknown_80021898",
           "size": "2204",
           "metadata": {},
-          "address": "1172"
+          "address": "148"
         },
         {
           "name": "Unknown_80022134",
           "size": "392",
           "metadata": {},
-          "address": "3376"
+          "address": "2352"
         },
         {
           "name": "Unknown_800222BC",
           "size": "56",
           "metadata": {},
-          "address": "3768"
+          "address": "2744"
         },
         {
           "name": "Unknown_800222F4",
           "size": "308",
           "metadata": {},
-          "address": "3824"
+          "address": "2800"
         },
         {
           "name": "Unknown_80022428",
           "size": "632",
           "metadata": {},
-          "address": "4132"
+          "address": "3108"
         }
       ],
       "metadata": {

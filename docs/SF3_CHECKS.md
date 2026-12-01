@@ -657,6 +657,47 @@ whole-function and compiler validation; no automatic C credit is taken.
 SF1's unverified setter-algorithm attribution in that source is not an SF1
 C certificate. The new SF2 tangent100 is own work, not SF3 reuse.
 
-See the [shared-code batch](SHARED_CODE.md) for the forty-two independently
+Round 79 independently adapts only SF3 `a8329ff`'s pinned
+`graphics_controls.c` blob `06ea686a9a7144c5f1d19aa0187cfe115849c125`.
+SetColorMode44/GetColorMode20/SetResolution36/GetResolution32 match
+both actual SF2 inputs at `0x80021780`/`0x800217AC`/`0x800217C0`/
+`0x800217E4`, and every complete named January counterpart at
+`0x800210DC`/`0x80021108`/`0x8002111C`/`0x80021140`.
+All four names and intervals were excluded against both ledgers before
+compilation. The initial private link omitted the already-canonical
+`_gp` binding and failed before byte comparison. Correcting only that
+binding gives all eight complete original/actual C compilations exact
+with unchanged first source and existing default CDK/G8/SDA profile.
+There is no claim of an error-free first attempt, new compiler/assembler
+flags, assembly, constraints, volatile access, barrier or padding.
+
+The complete 132-byte control group has one native relocated-shape hit,
+not an unsupported tiny-getter uniqueness claim. Both named MAP orders,
+six coherent accesses and full genuine `ReInit`220 at actual
+`0x800215EC` / January `0x80020F48` independently establish the data
+owners. Current width/height are `0x8011F50E`/`0x8011F510`, via an aligned
+minimum-six-byte view at `0x8011F50C` with untouched opaque prefix.
+Color is the separate full word `0x8011EDC0`. No storage, full state
+type, capacity or original formal ABI is inferred.
+
+SetColorMode passes signed16 current dimensions and the full mode;
+SetResolution passes both full input words and current full color.
+Both forward the genuine callee's full word. GetColorMode writes the
+full color to mandatory output and returns zero. GetResolution preserves
+ordered LHU/SH/LHU/SH and zero return with ordinary mutable reads.
+The full ReInit reference corroborates these owners and full V0 zero;
+its three genuine SDK/clear-screen calls and two absolute position
+stores are binding evidence only, not additional C. `gScreenOffset`
+is a halfword pair and `POSITION` is four bytes before `GsDISPENV`,
+not an assumed member. No extra alias or layout is added.
+
+All 240 previous rows/C bodies and original APIs remain unchanged;
+the own 173-function ledger is untouched. Only these four add132 bytes,
+taking verified SF3-derived C to 46 functions / 3,684 main bytes.
+SF3 `31b82fd`'s newly authenticated frame-node32 source/header delta
+is a separate queued lead, not a match. Its private ReInit attempt is
+not imported, reconstructed or credited here.
+
+See the [shared-code batch](SHARED_CODE.md) for the forty-six independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

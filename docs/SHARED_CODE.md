@@ -87,8 +87,8 @@ SF2 state word. Three later SDK imports include a separately adapted
 80-byte packet-free variant. Two later ports add the 20-byte angle setter
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
-88/72-byte point-source controls.
-All forty-two C bodies were adapted under SF3's MIT license
+88/72-byte point-source controls and four graphics controls totaling132.
+All forty-six C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -106,6 +106,10 @@ the resulting bytes exactly.
 | `EGSDisplayInfraredOff` | `0x800198C0` | `0x800194F8` | 52 |
 | `EGSDisplayHMDSortOffset` | `0x80019B94` | `0x800197D0` | 112 |
 | `EGSDisplayRequestAnimateHMD` | `0x8001AAA8` | `0x8001A740` | 124 |
+| `EGSDeviceGraphicsSetColorMode` | `0x80021F24` | `0x80021780` | 44 |
+| `EGSDeviceGraphicsGetColorMode` | `0x80021F50` | `0x800217AC` | 20 |
+| `EGSDeviceGraphicsSetResolution` | `0x80021F64` | `0x800217C0` | 36 |
+| `EGSDeviceGraphicsGetResolution` | `0x80021F88` | `0x800217E4` | 32 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -137,8 +141,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **4,936 exact main-code bytes** in
-66 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,068 exact main-code bytes** in
+70 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -268,6 +272,23 @@ zero for an absent node; otherwise it calls Remove, then clears the
 node and returns one. No allocation/removal-success check, null-light
 guard, reordered clear or altered return contract is introduced.
 The minimum eight-byte light accesses do not claim a full original type.
+
+Round 79 adapts only SF3 `a8329ff`'s public graphics-control source,
+with include/data-symbol names changed. Complete C bodies of44/20/36/32
+bytes independently reproduce both actual SF2 inputs and all four
+whole named January originals. The initial private linker error was
+an omitted canonical GP binding, not a source nonmatch; correcting
+only that binding leaves the first C and natural CDK/G8/SDA profile
+unchanged. No assembly, barriers, new flags or matcher changes are used.
+
+The unique complete132 context and full reference-only ReInit220
+corroborate signed16 setter dimension reads, unsigned16 getter reads,
+the separate full color word, and genuine full-word callee forwarding.
+The aligned six-byte dimensions extern leaves its opaque two-byte
+prefix untouched and allocates nothing. ReInit, SDK callees, screen
+offset/position views, original container types and formal ABI receive
+no C credit. Upstream SF1 unverified algorithm ancestry is not an SF1
+C certificate; these132 bytes are counted once as SF3-derived.
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as
 SF3-derived C, not duplicated in the SF1 or native-core totals.

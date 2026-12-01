@@ -119,6 +119,10 @@ typedef struct SfSystemTablePointerView {
 typedef struct SfDebugFlagView {
     uint8_t unknown_00[2], flag_02;
 } SfDebugFlagView;
+typedef struct SfGraphicsDimensionsView {
+    uint8_t unknown_00[2];
+    uint16_t width, height;
+} SfGraphicsDimensionsView;
 typedef struct SfGsMatrixWords32 {
     uint32_t words[8];
 } SfGsMatrixWords32;
@@ -698,6 +702,13 @@ uint32_t EGSDeviceCounterSetPeriodicCallback(SfAddress callback, uint32_t value,
                                            SfAddress *output);
 uint32_t EGSDeviceGraphicsGetDrawingEnvironment(SfAddress *output);
 extern uint8_t GsDRAWENV[];
+int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, uint32_t mode);
+extern SfGraphicsDimensionsView sf2_graphics_dimensions;
+extern uint32_t sf2_graphics_color_mode;
+int32_t EGSDeviceGraphicsSetColorMode(uint32_t mode);
+uint32_t EGSDeviceGraphicsGetColorMode(uint32_t *output);
+int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
+uint32_t EGSDeviceGraphicsGetResolution(uint16_t *width, uint16_t *height);
 uint32_t EGSDeviceCdInit(void);
 void SYSRelocInit(void);
 void GsInitCoordinate2(uint32_t parent, uint32_t output_word);

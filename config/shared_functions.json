@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and forty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and forty-six SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -1836,6 +1836,190 @@
         "known_helpers": "ActualAdd25C3C/100 andRemove25D3C/172 unchanged/countedonce; true named originalcall operands25A20/25B20 are references, not extra callee C/wholecallee equivalence."
       },
       "behavior_notes": "Absentnode returns0 without frame read. Otherwise pass cachedfullnode to knownRemove, THEN clear lightnode0 and return1. No remove-success inference or addednullguard."
+    },
+    {
+      "name": "EGSDeviceGraphicsSetColorMode",
+      "address": "0x80021780",
+      "size": 44,
+      "source_path": "src/recovered/device_graphics_controls.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_graphics_dimensions": "0x8011F50C",
+        "EGSDeviceGraphicsReInit": "0x800215EC"
+      },
+      "target_sha256": "1c4b03c0d8e042486ad333fa1ddeeb7b9f73d608206f783e992523823abc5c22",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf3_source_commit": "a8329ff760b6cfcfd3ecd8c588fe5635f4be33a0",
+      "sf3_retail_address": "0x80021f24",
+      "sf3_size": 44,
+      "sf3_source_path": "src/recovered/graphics_controls.c",
+      "sf3_source_git_blob": "06ea686a9a7144c5f1d19aa0187cfe115849c125",
+      "sf2_prototype_address": "0x800210dc",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "04aa933acdea4a0a7ca2f27fe4be34b1cf8d05aa51edcf1083362e50ecc97d94",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_graphics_dimensions": "0x8011D3B4",
+        "EGSDeviceGraphicsReInit": "0x80020F48"
+      },
+      "prototype_c_verified": true,
+      "actual_main_jal_sites": [
+        "0x8002beb0",
+        "0x8002c1d4"
+      ],
+      "source_adaptation": "Pinned SF3 verified public C; include/data-symbol names only. Upstream SF1 getter/UNVERIFIED setter-algorithm attribution is not an SF1 C certificate or extra SF1 credit.",
+      "compiler_control": "Unchanged initial C and existing defaultCDK/G8/SDA profile exact whole bothactual and whole true named originals after correcting the private manifest's omitted canonical _gp binding. Initial link errored before byte comparison; no source, assembly, constraints, volatile/barriers, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Aligned base8011F50C min6B view has opaque2 then uint16 width/height; only offsets2/4 accessed, opaque prefix untouched. Color8011EDC0 is separate fullword. Extern views allocate nothing; no complete state/container/array/capacity/type or original formal ABI claim.",
+      "native_identity_context": {
+        "complete_controls_context": "Unique whole132 original210DC..21160 maps to actual21780..21804; not tiny-getter-only or blanket-GP identity. Both named MAP orders and coherent six GP accesses checked.",
+        "reinit_original": "0x80020F48",
+        "reinit_actual": "0x800215EC",
+        "reinit_reference_bytes": 220,
+        "reinit_original_sha256": "dc3b5b02d9106c3e56d7eb5005cbb1c6d0529dfd28578c8c9fe197d9d0f9a3d0",
+        "reinit_actual_sha256": "99c5df27519a6df99baf20d0181573e2256e53551a44af5388b670e0cea79401",
+        "reinit_role": "Whole220 only genuine GP operands, three JALs and two absolute POSITION halfword-store offsets relocate. Same width/height/color read-writes and fullV0zero corroborate owners/word return. Reference-only/no ReInit, ClearScreen or SDK C.",
+        "other_owners_reference_only": "gScreenOffset old8011CC70/native8011EDE0 is two LHU halfwords. POSITION old8013FC18/native8013E6A8 is4B BEFORE GsDISPENV, not an assumed member. No extra public alias/layout/C credit."
+      },
+      "behavior_notes": "Pass signed16 current dimensions and FULL input mode to genuine ReInit; forward fullword result."
+    },
+    {
+      "name": "EGSDeviceGraphicsGetColorMode",
+      "address": "0x800217ac",
+      "size": 20,
+      "source_path": "src/recovered/device_graphics_controls.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_graphics_color_mode": "0x8011EDC0"
+      },
+      "target_sha256": "8d58c8d9ddd66645beb7c72d7eef0815cbf3d6c15fbc9d93c59018626c1fb34d",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf3_source_commit": "a8329ff760b6cfcfd3ecd8c588fe5635f4be33a0",
+      "sf3_retail_address": "0x80021f50",
+      "sf3_size": 20,
+      "sf3_source_path": "src/recovered/graphics_controls.c",
+      "sf3_source_git_blob": "06ea686a9a7144c5f1d19aa0187cfe115849c125",
+      "sf2_prototype_address": "0x80021108",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "6557ad560e0cbb299db2579afb6529c04c5928b3275f5d762e4f87be5c44b05a",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_graphics_color_mode": "0x8011CC50"
+      },
+      "prototype_c_verified": true,
+      "actual_main_jal_sites": [],
+      "source_adaptation": "Pinned SF3 verified public C; include/data-symbol names only. Upstream SF1 getter/UNVERIFIED setter-algorithm attribution is not an SF1 C certificate or extra SF1 credit.",
+      "compiler_control": "Unchanged initial C and existing defaultCDK/G8/SDA profile exact whole bothactual and whole true named originals after correcting the private manifest's omitted canonical _gp binding. Initial link errored before byte comparison; no source, assembly, constraints, volatile/barriers, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Aligned base8011F50C min6B view has opaque2 then uint16 width/height; only offsets2/4 accessed, opaque prefix untouched. Color8011EDC0 is separate fullword. Extern views allocate nothing; no complete state/container/array/capacity/type or original formal ABI claim.",
+      "native_identity_context": {
+        "complete_controls_context": "Unique whole132 original210DC..21160 maps to actual21780..21804; not tiny-getter-only or blanket-GP identity. Both named MAP orders and coherent six GP accesses checked.",
+        "reinit_original": "0x80020F48",
+        "reinit_actual": "0x800215EC",
+        "reinit_reference_bytes": 220,
+        "reinit_original_sha256": "dc3b5b02d9106c3e56d7eb5005cbb1c6d0529dfd28578c8c9fe197d9d0f9a3d0",
+        "reinit_actual_sha256": "99c5df27519a6df99baf20d0181573e2256e53551a44af5388b670e0cea79401",
+        "reinit_role": "Whole220 only genuine GP operands, three JALs and two absolute POSITION halfword-store offsets relocate. Same width/height/color read-writes and fullV0zero corroborate owners/word return. Reference-only/no ReInit, ClearScreen or SDK C.",
+        "other_owners_reference_only": "gScreenOffset old8011CC70/native8011EDE0 is two LHU halfwords. POSITION old8013FC18/native8013E6A8 is4B BEFORE GsDISPENV, not an assumed member. No extra public alias/layout/C credit."
+      },
+      "behavior_notes": "Mandatory output receives current FULL color word; return0, not color-as-return."
+    },
+    {
+      "name": "EGSDeviceGraphicsSetResolution",
+      "address": "0x800217c0",
+      "size": 36,
+      "source_path": "src/recovered/device_graphics_controls.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_graphics_color_mode": "0x8011EDC0",
+        "EGSDeviceGraphicsReInit": "0x800215EC"
+      },
+      "target_sha256": "8f6973de1ab9ab21ad0414fd800f1147fe387c6ab5eee851c74cda6170d29667",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf3_source_commit": "a8329ff760b6cfcfd3ecd8c588fe5635f4be33a0",
+      "sf3_retail_address": "0x80021f64",
+      "sf3_size": 36,
+      "sf3_source_path": "src/recovered/graphics_controls.c",
+      "sf3_source_git_blob": "06ea686a9a7144c5f1d19aa0187cfe115849c125",
+      "sf2_prototype_address": "0x8002111c",
+      "sf2_prototype_size": 36,
+      "sf2_prototype_sha256": "03011fa2a7bf16dbd2bd9c2577cbe01a231e9af41340245e34227fc94cb1803f",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_graphics_color_mode": "0x8011CC50",
+        "EGSDeviceGraphicsReInit": "0x80020F48"
+      },
+      "prototype_c_verified": true,
+      "actual_main_jal_sites": [
+        "0x8002bea8",
+        "0x8002c148"
+      ],
+      "source_adaptation": "Pinned SF3 verified public C; include/data-symbol names only. Upstream SF1 getter/UNVERIFIED setter-algorithm attribution is not an SF1 C certificate or extra SF1 credit.",
+      "compiler_control": "Unchanged initial C and existing defaultCDK/G8/SDA profile exact whole bothactual and whole true named originals after correcting the private manifest's omitted canonical _gp binding. Initial link errored before byte comparison; no source, assembly, constraints, volatile/barriers, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Aligned base8011F50C min6B view has opaque2 then uint16 width/height; only offsets2/4 accessed, opaque prefix untouched. Color8011EDC0 is separate fullword. Extern views allocate nothing; no complete state/container/array/capacity/type or original formal ABI claim.",
+      "native_identity_context": {
+        "complete_controls_context": "Unique whole132 original210DC..21160 maps to actual21780..21804; not tiny-getter-only or blanket-GP identity. Both named MAP orders and coherent six GP accesses checked.",
+        "reinit_original": "0x80020F48",
+        "reinit_actual": "0x800215EC",
+        "reinit_reference_bytes": 220,
+        "reinit_original_sha256": "dc3b5b02d9106c3e56d7eb5005cbb1c6d0529dfd28578c8c9fe197d9d0f9a3d0",
+        "reinit_actual_sha256": "99c5df27519a6df99baf20d0181573e2256e53551a44af5388b670e0cea79401",
+        "reinit_role": "Whole220 only genuine GP operands, three JALs and two absolute POSITION halfword-store offsets relocate. Same width/height/color read-writes and fullV0zero corroborate owners/word return. Reference-only/no ReInit, ClearScreen or SDK C.",
+        "other_owners_reference_only": "gScreenOffset old8011CC70/native8011EDE0 is two LHU halfwords. POSITION old8013FC18/native8013E6A8 is4B BEFORE GsDISPENV, not an assumed member. No extra public alias/layout/C credit."
+      },
+      "behavior_notes": "Pass FULL two input words and current FULL color to genuine ReInit; forward fullword result."
+    },
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "address": "0x800217e4",
+      "size": 32,
+      "source_path": "src/recovered/device_graphics_controls.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_graphics_dimensions": "0x8011F50C"
+      },
+      "target_sha256": "a5e3696e44237762520251b31d86f1be95c4de224c7b7413d0f217ac5d4ce26a",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf3_source_commit": "a8329ff760b6cfcfd3ecd8c588fe5635f4be33a0",
+      "sf3_retail_address": "0x80021f88",
+      "sf3_size": 32,
+      "sf3_source_path": "src/recovered/graphics_controls.c",
+      "sf3_source_git_blob": "06ea686a9a7144c5f1d19aa0187cfe115849c125",
+      "sf2_prototype_address": "0x80021140",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "fd284467602324b0b501b12d4521c0807058043cdd89f00ab588c7fa87c9224a",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_graphics_dimensions": "0x8011D3B4"
+      },
+      "prototype_c_verified": true,
+      "actual_main_jal_sites": [
+        "0x80012e1c",
+        "0x80014f6c",
+        "0x80015468",
+        "0x80015b90",
+        "0x80029ebc"
+      ],
+      "source_adaptation": "Pinned SF3 verified public C; include/data-symbol names only. Upstream SF1 getter/UNVERIFIED setter-algorithm attribution is not an SF1 C certificate or extra SF1 credit.",
+      "compiler_control": "Unchanged initial C and existing defaultCDK/G8/SDA profile exact whole bothactual and whole true named originals after correcting the private manifest's omitted canonical _gp binding. Initial link errored before byte comparison; no source, assembly, constraints, volatile/barriers, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Aligned base8011F50C min6B view has opaque2 then uint16 width/height; only offsets2/4 accessed, opaque prefix untouched. Color8011EDC0 is separate fullword. Extern views allocate nothing; no complete state/container/array/capacity/type or original formal ABI claim.",
+      "native_identity_context": {
+        "complete_controls_context": "Unique whole132 original210DC..21160 maps to actual21780..21804; not tiny-getter-only or blanket-GP identity. Both named MAP orders and coherent six GP accesses checked.",
+        "reinit_original": "0x80020F48",
+        "reinit_actual": "0x800215EC",
+        "reinit_reference_bytes": 220,
+        "reinit_original_sha256": "dc3b5b02d9106c3e56d7eb5005cbb1c6d0529dfd28578c8c9fe197d9d0f9a3d0",
+        "reinit_actual_sha256": "99c5df27519a6df99baf20d0181573e2256e53551a44af5388b670e0cea79401",
+        "reinit_role": "Whole220 only genuine GP operands, three JALs and two absolute POSITION halfword-store offsets relocate. Same width/height/color read-writes and fullV0zero corroborate owners/word return. Reference-only/no ReInit, ClearScreen or SDK C.",
+        "other_owners_reference_only": "gScreenOffset old8011CC70/native8011EDE0 is two LHU halfwords. POSITION old8013FC18/native8013E6A8 is4B BEFORE GsDISPENV, not an assumed member. No extra public alias/layout/C credit."
+      },
+      "behavior_notes": "Ordered LHUwidth/SHout then LHUheight/SHout, return0; ordinary nonvolatile mutable reads."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
