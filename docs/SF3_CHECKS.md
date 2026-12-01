@@ -324,6 +324,18 @@ The subsequent `3f746b9` pin publishes the prior 164-byte joystick
 adaptation. A fresh scan again yields 101 unique hits and the same
 unrelated getter; that peer confirmation adds no new SF2 C.
 
+Round 53 independently reconstructs the SF2 Hog ID lookup,
+not new SF3 source: the earlier block/size imports suggested
+the module, but no sibling ID C was read or imported. The
+236-byte complete body now matches both actual discs and
+identifies header word `0x0C` as the relative name-table offset.
+The adjacent 332-byte block-by-name source is still nonmatching,
+private and uncredited. SF3's independently grounded FogOpen
+lead also remains unpromoted; inspection or equal body lengths
+do not establish matching C in either game.
+The fresh `3f746b9` scan remains 162 active candidates, 101
+unique raw hits and only the known unrelated getter as new.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

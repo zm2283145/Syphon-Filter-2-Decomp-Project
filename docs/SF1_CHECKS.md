@@ -229,3 +229,12 @@ independently bound. The active 191-entry `5227ab2` cohort still
 gives 20 unique raw hits and none new, but its source ledger reports
 unrebuilt local changes. Those changes are not treated as pinned
 or newly verified C.
+
+Round 53 checks both peers after the independently authored
+236-byte SF2 Hog ID lookup. Its signed result, no-null-check
+contract, live header reloads and relative name-table field are
+shared as concrete source leads, not an SF1 match claim. The
+larger block-by-name draft is not published as matching C.
+The fresh scan reads 193 active functions at HEAD `5227ab2`,
+with a current local ledger, 20 unique raw hits and none new.
+The two active additions are not attributed to that published pin.

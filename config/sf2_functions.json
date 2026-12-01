@@ -1105,6 +1105,53 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "EGSHogGetIdByName",
+      "address": "0x80026F4C",
+      "size": 236,
+      "target_sha256": "9cc5fb526e9851df885ae4b33b971f6d00b440df14d10394064f685c5c435b72",
+      "source_path": "src/recovered/hog_id_by_name.c",
+      "sf2_prototype_address": "0x80026FD4",
+      "sf2_prototype_size": 236,
+      "sf2_prototype_symbols": {"strcmp": "0x800F61A8"},
+      "linker_symbols": {"strcmp": "0x800F8248"},
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_call_relocation_offsets": ["0x44"],
+        "other_prototype_bytes_identical": true,
+        "retail_direct_callers": ["0x8002B42C"],
+        "caller_result_consumption": "Actual caller saves full v0 then BLTZ; only a nonnegative ID is passed to the separately matched size and block helpers."
+      },
+      "bounded_header_evidence": {
+        "minimum_size": 20,
+        "names_offset_field": "0x0C",
+        "name_storage": "Guest header address plus unsigned relative field, sequential zero-terminated strings. Post-increment skips each terminator, including an empty string. Not a fixed-stride or case-folded table.",
+        "notes": "This observed relative offset replaces the previously unknown four-byte field in the minimum view; no original structure declaration is claimed."
+      },
+      "callee_bindings": {
+        "strcmp": {
+          "address": "0x800F8248",
+          "sf2_prototype_address": "0x800F61A8",
+          "validated_size": 12,
+          "target_sha256": "06f1ee44ad98f3fdd7dba77c6b8d305cb0094517fb4c8c4b3553c75115f7fd6c",
+          "bios_a0_function": "0x17",
+          "c_credit": false,
+          "notes": "Same genuine BIOS entry independently bound in Round52; no wrapper C or padding credit."
+        }
+      },
+      "behavior_notes": "Deliberately has no null checks for hog, header or name. Iterates only while the signed index is less than the SIGNED header count. Reloads header/name base after failed comparisons, advances a wrapping unsigned byte offset through each terminating zero, and rereads the final count. Returns the full signed found index or -1. Mutable guest views preserve actual reloads with this old compiler; original const qualifiers are unknown. One local v0-bound result and empty tied constraint retain the common return without emitting any instructions.",
+      "excluded_adjacent_candidate": {
+        "name": "EGSHogGetBlockByName",
+        "address": "0x80026E00",
+        "size": 332,
+        "target_sha256": "7d3f5b117f33795d38f1110e652e6ffefefc9129b9bf82ca20b502a2480e6a0a",
+        "sf2_prototype_address": "0x80026E88",
+        "c_credit": false,
+        "notes": "Complete named entry and call/J26 correspondence are independently grounded, but C remains nonmatching. Draft stays private and is excluded from sources and matched bytes."
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSGeometry_GetDistancePoint2Plane",
       "address": "0x80027470",
       "size": 176,
