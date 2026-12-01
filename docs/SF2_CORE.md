@@ -56,6 +56,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `JoystickDirInputDeactivate` | `0x80050180` | 28 | Writes the observed joystick input word and state byte |
 | `JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall` | `0x80050240` | 140 | Combines observed input, action-state, and movement-flag conditions |
 | `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` | `0x800502CC` | 56 | Checks strafe key state and one of two movement modes |
+| `JoystickGobjIsInFastWalkBack` | `0x800503B4` | 148 | Requires an eligible type-1 actor, a nonzero low-byte full-retreat result, and input byte `+0x211` other than 2 |
 | `iJoystickGobjShouldAllowTurning` | `0x80050B90` | 248 | Rejects types 5/16 and the observed bit-29/41/40 combination, including unaligned flag pointers |
 | `iJoystickUpdateLookState` | `0x80051738` | 20 | Clears the observed joystick look-state word |
 | `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
@@ -97,8 +98,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **8,084 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **11,248 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **8,232 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **11,432 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -288,6 +289,19 @@ full flag structure. Empty comparison/result constraints preserve the
 original register lifetimes and common return without emitting code.
 CDK reproduces every byte on both discs. Two separately named retreat
 imports are documented in [shared code](SHARED_CODE.md).
+
+Round 40 adds `JoystickGobjIsInFastWalkBack` from `core_round40.c`.
+Its complete 148-byte January interval at `0x8004FBFC` uniquely locates
+retail `0x800503B4`, with direct callers at `0x8005064C` and `0x8005074C`.
+Only the two eligible-object data immediates and the call to the already
+recovered full-retreat routine differ from January. It retains the
+observed type-1 check, explicitly tests the low byte of that call's result,
+and follows object `+0x20`, owner `+0xDC`, then input byte `+0x211`.
+That final byte must differ from 2. Narrow empty call-result, comparison,
+and return constraints preserve the original lifetimes and delay slots;
+they emit no instructions. CDK independently matches both actual discs.
+Two small SF1-derived memory/terrain helpers and the credited SF3
+scheduling adaptation are documented in [shared code](SHARED_CODE.md).
 
 Rebuild against the local retail executable:
 

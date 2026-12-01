@@ -2,13 +2,14 @@
 
 The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
-display helpers, followed by a point-source frame setter and timer query.
+display helpers, followed by a point-source frame setter, timer query,
+memory query, and terrain resume helper.
 Each imported function was independently located and named against SF2's
 prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All twenty matched exactly.
+bytes with the supplied SF2 retail bytes. All twenty-two matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -24,16 +25,18 @@ bytes with the supplied SF2 retail bytes. All twenty matched exactly.
 | `EGSAnimGetBox` | `0x80017E3C` | 80 | main |
 | `EGSMath_VectorINTtoFIX` | `0x80022940` | 56 | main |
 | `EGSMathINT_Solve2LinearEquationsIn2Unknowns` | `0x80023508` | 148 | main |
+| `EGSMemAvail` | `0x80025AC0` | 16 | main |
 | `EGSHogGetBlockCount` | `0x80026D04` | 36 | main |
 | `GameSysIsTime` | `0x8002C7DC` | 28 | main |
 | `SpriteSetMultiXY` | `0x800568A4` | 120 | main |
 | `CobjAddCollisionBoxGobj` | `0x800975AC` | 80 | main |
 | `CobjRemoveCollisionBoxGobj` | `0x800975FC` | 32 | main |
 | `AddFaceToFaceList` | `0x8009AF88` | 64 | main |
+| `UnpauseTerrainStream` | `0x800A4A70` | 20 | main |
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The nineteen main routines total **944 exact bytes**. The overlay routine adds
+The twenty-one main routines total **980 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -87,8 +90,8 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **3,164 exact main-code bytes** in
-46 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **3,200 exact main-code bytes** in
+48 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -183,6 +186,29 @@ an invariant array stride. Each complete January interval differs only
 in its two data immediates and internal jump at `+0x44` to its own
 `+0x50` return. Both CDK C bodies independently match both actual discs,
 including their distinct relocated jumps and empty return delay slots.
+
+Round 40 imports `EGSMemAvail` and `UnpauseTerrainStream` from SF1
+`1e7c97e`. Both complete SF2 retail intervals are unique and have direct
+callers: two for the 16-byte memory query and six for the 20-byte terrain
+helper. January names their entries at `0x80025844` and `0x800A2D54`;
+retail uses `0x80025AC0` and `0x800A4A70`.
+Actual retail loads establish scalar words `gStaticChunkCurrent` at
+`0x8011EE2C` and `gStaticChunk` at `0x8011EE28`, offsets `0x1C8` and
+`0x1C4` from the proven runtime GP. The unsigned subtraction is current
+minus base modulo 32 bits, not pointer subtraction or a dereference.
+CDK with real `-G8` assembly reproduces all 16 bytes.
+
+The terrain helper clears only the low byte of `gTerrainStreamPause`
+at `0x8011F20C` (GP `+0x5A8`), then the byte at `cdError` `0x801150D4`.
+These byte declarations are observed RAM views, not complete original
+object types. SF3 `b3e404a` supplied the independently credited PSX-profile
+and two-empty-memory-barrier adaptation that preserves the GP/absolute
+store order and empty return delay slot without emitting instructions.
+Both bodies compile exactly against both actual SF2 discs with their
+own retail bindings. January's separate addresses and relocation offsets
+are recorded in the manifest; no data or prototype bytes receive credit.
+SF1's 36-byte MIDI-clear lead still has no independently established SF2
+counterpart and remains unpromoted.
 
 In the initial SF1 batch, eleven main routines have corroborating names and
 exact spans in the SF1 and SF2 prototype maps. `SpriteSetMultiXY` is the

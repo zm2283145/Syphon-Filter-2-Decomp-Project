@@ -610,6 +610,86 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSMemAvail",
+      "address": "0x80025AC0",
+      "size": 16,
+      "target_sha256": "3eb30d809f09c668fcdb5a64c8e9411aeae759c89ef922c671a652c57e70559e",
+      "source_path": "src/recovered/sf1_reuse_round40.c",
+      "sf2_prototype_address": "0x80025844",
+      "sf1_retail_address": "0x800DE3FC",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_source_commit": "1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gStaticChunkCurrent": "0x8011CCCC",
+        "gStaticChunk": "0x8011CCC8"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gStaticChunkCurrent": "0x8011EE2C",
+        "gStaticChunk": "0x8011EE28"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x4"
+        ],
+        "retail_direct_callers": [
+          "0x80029C68",
+          "0x8002BBF0"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "address": "0x800A4A70",
+      "size": 20,
+      "target_sha256": "b3b490aefcc6f5362eb89c4213a68a315910c15c75b995af8a846f5ff1cd5d95",
+      "source_path": "src/recovered/sf1_reuse_round40.c",
+      "sf2_prototype_address": "0x800A2D54",
+      "sf1_retail_address": "0x80082EC0",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_source_commit": "1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2",
+      "sf3_matching_adaptation": {
+        "source_path": "src/recovered/unpause_terrain.c",
+        "source_commit": "b3e404ab75d44e83c07ccfc821be4499fb8443f6",
+        "notes": "PSX compiler and two empty memory barriers retain GP/absolute byte-store order and the empty return delay slot."
+      },
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gTerrainStreamPause": "0x8011D0C0",
+        "cdError": "0x80112F3C"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTerrainStreamPause": "0x8011F20C",
+        "cdError": "0x801150D4"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0x8"
+        ],
+        "retail_direct_callers": [
+          "0x8002A6DC",
+          "0x8002BA48",
+          "0x8002BEC4",
+          "0x8002BECC",
+          "0x8002C4A4",
+          "0x8008CCDC"
+        ]
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSFrameLinkParent",
       "scope": "init_overlay",
       "address": "0x801CA40C",

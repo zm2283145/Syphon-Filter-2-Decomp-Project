@@ -284,6 +284,10 @@ extern uint8_t gameSysTable[];
 extern SfAddress sf2_game_sys_table_slot;
 extern SfAddress sf2_joystick_actor_0;
 extern SfAddress sf2_joystick_actor_1;
+extern uint32_t gStaticChunkCurrent;
+extern uint32_t gStaticChunk;
+extern uint8_t gTerrainStreamPause;
+extern uint8_t cdError[];
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
@@ -301,5 +305,8 @@ void GameSysTableHook(void);
 int32_t JoystickGobjIsInRetreat(const uint8_t *object);
 int32_t JoystickGobjIsInFullRetreat(const uint8_t *object);
 int32_t iJoystickGobjShouldAllowTurning(const uint8_t *object);
+int32_t JoystickGobjIsInFastWalkBack(const uint8_t *object);
+uint32_t EGSMemAvail(void);
+void UnpauseTerrainStream(void);
 
 #endif

@@ -428,6 +428,39 @@
       "assembler_flags": []
     },
     {
+      "name": "JoystickGobjIsInFastWalkBack",
+      "address": "0x800503B4",
+      "size": 148,
+      "target_sha256": "b9c7930ab36b88fe83d2364cda6dd1856403d2ff8d7bda3e5b0e7d4fd0bc0405",
+      "source_path": "src/recovered/core_round40.c",
+      "sf2_prototype_address": "0x8004FBFC",
+      "sf2_prototype_symbols": {
+        "sf2_joystick_actor_0": "0x8012BC34",
+        "sf2_joystick_actor_1": "0x8012C118",
+        "JoystickGobjIsInFullRetreat": "0x8004FBA4"
+      },
+      "linker_symbols": {
+        "sf2_joystick_actor_0": "0x8012A574",
+        "sf2_joystick_actor_1": "0x8012AAD0",
+        "JoystickGobjIsInFullRetreat": "0x8005035C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x4",
+          "0x20"
+        ],
+        "prototype_call_relocation_offsets": [
+          "0x48"
+        ],
+        "retail_direct_callers": [
+          "0x8005064C",
+          "0x8005074C"
+        ]
+      },
+      "assembler_flags": []
+    },
+    {
       "name": "iJoystickGobjShouldAllowTurning",
       "address": "0x80050B90",
       "size": 248,

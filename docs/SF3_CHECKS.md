@@ -165,6 +165,15 @@ unchanged in `31f7fe5`, but did not promote a reflection equivalent;
 this adds no SF2 credit. The new exact turning predicate is shared
 as an independent source lead.
 
+Round 40 checks SF3 `b3e404a`: 131 named intervals, 98 unique SF2 main-code
+hits, and no new unimported raw spans. Its new memory/terrain imports
+retain their original SF1 `1e7c97e` attribution. The terrain helper's
+PSX compiler and two empty memory barriers also reproduce SF2's
+independently bound 20-byte interval exactly on both discs; this
+matching adaptation is credited separately, without double-counting
+the SF1-derived function. The new exact SF2 148-byte fast-walk-back
+source is shared for independent checking.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

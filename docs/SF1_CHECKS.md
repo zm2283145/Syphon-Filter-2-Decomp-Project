@@ -117,3 +117,14 @@ Round 39 checks SF1 `1e7c97e`: 185 exact ledger functions,
 20 unique SF2 hits, and no new unimported raw spans; the source ledger
 is current. The exact SF2 turning predicate and independently adapted
 retreat pair are shared for independent upstream-aware checking.
+
+Round 40 checks the SF1 tree at `1e7c97e`: 185 ledger functions,
+20 unique SF2 hits, and no new unimported raw spans. Its current sources
+differ from the ledger's recorded build, so this scan does not certify
+those edits. The pinned memory-query and terrain-resume sources from
+that commit independently compile to 36 exact SF2 bytes with actual
+SF2 bindings; relocated bodies need not appear as raw byte hits.
+The terrain scheduling adaptation is separately credited to SF3
+`b3e404a`. The MIDI-clear lead remains unpromoted without an independently
+established SF2 interval. The new exact SF2 148-byte fast-walk-back
+source is shared for independent peer checking.
