@@ -50,7 +50,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
 These routines add **2,916 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **4,972 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **5,096 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

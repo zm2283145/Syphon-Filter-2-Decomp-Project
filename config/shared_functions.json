@@ -2,8 +2,18 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and eleven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and thirteen SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
+    {
+      "name": "a_prim",
+      "address": "0x80013000",
+      "size": 64,
+      "target_sha256": "e5226fee361ccf9844d03796174780accf8aafe9f9d8e21e1a70650a52059e04",
+      "source_path": "src/recovered/primitive_links.c",
+      "sf2_prototype_address": "0x80012F80",
+      "sf3_retail_address": "0x80013114",
+      "assembler_flags": []
+    },
     {
       "name": "EGSDisplaySetFogColor",
       "address": "0x80015CC4",
@@ -238,6 +248,16 @@
       "assembler_flags": []
     },
     {
+      "name": "AddPrim",
+      "address": "0x800F41B0",
+      "size": 60,
+      "target_sha256": "1c2e33c9e0ddfcd56385916112089fab3d7d343336e2514633a70260ef7d4064",
+      "source_path": "src/recovered/primitive_links.c",
+      "sf2_prototype_address": "0x800F20D0",
+      "sf3_retail_address": "0x800F6F20",
+      "assembler_flags": []
+    },
+    {
       "name": "snd_ToneOwnerProc",
       "address": "0x800FA7AC",
       "size": 48,
@@ -263,5 +283,5 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "a209c1646bfd3fef11abef19978ea2db89400650"
+  "sf3_source_commit": "dca5f2a4f6d05419ebe7dde4fddb2ea9b614aa1a"
 }

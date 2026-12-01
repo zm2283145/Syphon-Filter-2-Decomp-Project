@@ -33,12 +33,13 @@ the target used in this batch. The four shared retail overlays are identical
 between Disc 1 and Disc 2, so this code evidence applies to both discs.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Eleven additional functions have one aligned exact SF2 hit. Their C
+main code. Thirteen additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
 | SF3-derived function | SF3 retail | SF2 retail | Exact bytes |
 | --- | --- | --- | ---: |
+| `a_prim` | `0x80013114` | `0x80013000` | 64 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x80052FF4` | `0x80051A94` | 112 |
 | `movementGobjIsStopMoving` | `0x800686C4` | `0x80066270` | 144 |
@@ -49,12 +50,14 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `TextSpriteInitialize` | `0x800A86B4` | `0x800A5AFC` | 76 |
 | `ShadowCalculateProjectionMatrixTranslation` | `0x800B2488` | `0x800AF91C` | 100 |
 | `iFaceCollisionClearOutTempProximityBits` | `0x800B7230` | `0x800B4000` | 52 |
+| `AddPrim` | `0x800F6F20` | `0x800F41B0` | 60 |
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
 
-Together, the SF1 and SF3 imports account for **2,056 exact main-code bytes** in
-23 functions, plus **52 overlay bytes** in one function. All eleven SF3 sources
-are present in SF3 commit `a209c16`. All were independently verified against
+Together, the SF1 and SF3 imports account for **2,180 exact main-code bytes** in
+25 functions, plus **52 overlay bytes** in one function. All thirteen SF3 sources
+are present in SF3 commit `dca5f2a` and were independently verified against
 SF2 retail.
+`AddPrim` excludes a trailing padding nop from its mapped prototype interval.
 All three movement intervals also match the named SF1 November 1998 and SF2
 January 2000 prototype code byte for byte.
 

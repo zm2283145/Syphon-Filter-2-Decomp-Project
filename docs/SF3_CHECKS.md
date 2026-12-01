@@ -25,6 +25,14 @@ candidate: `snd_GetRealMIDIStream`, 88 bytes at `0x800FDB48`. SF3's current
 source for it is an unverified local draft, and an SF2 adaptation did not
 compile to exact retail bytes. It remains outside the tracked matches.
 
-See the [shared-code batch](SHARED_CODE.md) for the eleven independently
+A subsequent SF3 working tree check found 57 unique SF2 spans, including
+`a_prim` and `AddPrim`. Both were independently compiled at their SF2 retail
+addresses and now count as exact matches. An `iUseUpdateStringData` draft was
+also investigated but did not reproduce the SF2 instructions.
+
+SF3 commit `dca5f2a` now contains both primitive sources. The follow-up check
+found 58 unique SF2 spans and no remaining new candidates.
+
+See the [shared-code batch](SHARED_CODE.md) for the thirteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
