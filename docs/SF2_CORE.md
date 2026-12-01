@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Forty-three January 17 SF2 prototype linker-map names have one aligned exact-byte
+Forty-six January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -9,7 +9,10 @@ the retail function bytes. Each function matched in full on both retail discs.
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
 | `EGSDisplayBuildPoly3F` | `0x80012920` | 52 | Builds a flat triangle packet from color and coordinates |
+| `EGSDisplayBuildPoly3FT` | `0x80012954` | 76 | Builds a flat textured triangle packet from color, coordinates, and packed UV words |
 | `EGSDisplayBuildPoly3G` | `0x800129A0` | 68 | Builds a shaded triangle packet with three colors and coordinates |
+| `EGSDisplayBuildPoly4F` | `0x800129E4` | 60 | Builds a flat quadrilateral packet from color and four coordinates |
+| `EGSDisplayBuildPoly4G` | `0x80012BF8` | 84 | Builds a shaded quadrilateral packet with four colors and coordinates |
 | `EGSDisplayBuildLineG` | `0x80012C4C` | 52 | Builds a shaded line packet with two colors and coordinates |
 | `EGSDisplayBuildLineF` | `0x80012C80` | 44 | Initializes a flat line packet's header, color, and coordinates |
 | `EGSDisplayBuildTile1` | `0x80012CAC` | 40 | Initializes a tile packet's header, color, and coordinate |
@@ -52,11 +55,19 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **3,088 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **5,416 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **3,308 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **5,636 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
+
+The three latest packet builders retain the January 17 `SYPHON.MAP` names
+at prototype addresses `0x800128F4`, `0x80012984`, and `0x80012B98`.
+Their complete intervals match both retail executables, including the
+return delay slots. `Poly3FT` and `Poly4F` are retail direct-call targets;
+`Poly4G` has no in-scope direct caller in the current inventory, so no
+caller or runtime-use claim is made for it. Parameter names describe
+observed packet fields, not recovered original variable symbols.
 
 Rebuild against the local retail executable:
 

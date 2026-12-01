@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Forty-three January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Forty-six January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -13,12 +13,39 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSDisplayBuildPoly3FT",
+      "address": "0x80012954",
+      "size": 76,
+      "target_sha256": "05593c0f826e80781f8f79e09aaf870b8912dad1ad9cd1545b1a9db5b21f8414",
+      "source_path": "src/recovered/display_packets_round22.c",
+      "sf2_prototype_address": "0x800128F4",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSDisplayBuildPoly3G",
       "address": "0x800129A0",
       "size": 68,
       "target_sha256": "6ea20a1f640c63102d11f4570e29a8e3e133f11a9f38ad5999c489a4a7185d10",
       "source_path": "src/recovered/display_packets_round21.c",
       "sf2_prototype_address": "0x80012940",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayBuildPoly4F",
+      "address": "0x800129E4",
+      "size": 60,
+      "target_sha256": "1adab796748734c41732f2771d97630a9a7c8ad74bd6c25d77ec31e26f34141c",
+      "source_path": "src/recovered/display_packets_round22.c",
+      "sf2_prototype_address": "0x80012984",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayBuildPoly4G",
+      "address": "0x80012BF8",
+      "size": 84,
+      "target_sha256": "f0b45f6f356d1e019433771ca829325fcdee5a44d640f06fe5b8276a7e756668",
+      "source_path": "src/recovered/display_packets_round22.c",
+      "sf2_prototype_address": "0x80012B98",
       "assembler_flags": []
     },
     {

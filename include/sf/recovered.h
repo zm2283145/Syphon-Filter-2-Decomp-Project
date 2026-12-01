@@ -180,5 +180,13 @@ void EGSDisplayBuildLineG(uint8_t *packet, uint32_t color0, uint32_t xy0,
 void EGSDisplayBuildPoly3G(uint8_t *packet, uint32_t color0, uint32_t xy0,
                            uint32_t xy1, uint32_t xy2, uint32_t color1,
                            uint32_t color2);
+void EGSDisplayBuildPoly3FT(uint8_t *packet, uint32_t color, uint32_t xy0,
+                            uint32_t uv0, uint32_t xy1, uint32_t uv1,
+                            uint32_t xy2, uint32_t uv2);
+void EGSDisplayBuildPoly4F(uint8_t *packet, uint32_t color, uint32_t xy0,
+                           uint32_t xy1, uint32_t xy2, uint32_t xy3);
+void EGSDisplayBuildPoly4G(uint8_t *packet, uint32_t color0, uint32_t xy0,
+                           uint32_t xy1, uint32_t xy2, uint32_t xy3,
+                           uint32_t color1, uint32_t color2, uint32_t color3);
 
 #endif

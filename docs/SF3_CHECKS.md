@@ -41,6 +41,14 @@ The next SF3 working tree check found a byte-identical 212-byte
 `SpriteRecenterMulti` span. Its available C draft did not compile to exact SF2
 retail bytes, so it remains outside the tracked match count.
 
+After the three additional SF2 packet builders (`Poly3FT`, `Poly4F`, and
+`Poly4G`), the read-only SF3 reference check at `45735b7` scanned 63 named
+spans and found 60 unique SF2 hits. The only unimported span remains
+`SpriteRecenterMulti`; it is not promoted without an exact SF2 C build.
+The active SF3 peer also reported its independent adaptation of the
+previous three SF2 packet builders in `499d762`. Those SF3 bodies have
+different packet initialization instructions, not new exact SF2 matches.
+
 See the [shared-code batch](SHARED_CODE.md) for the fourteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
