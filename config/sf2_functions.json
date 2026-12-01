@@ -121,21 +121,69 @@
       "assembler_flags": []
     },
     {
-      "name": "EGSDisplayRegisterInfraredModel",
+      "name": "EGSHMDSetAnimationFinishedCallback",
       "address": "0x80019840",
       "size": 12,
-      "target_sha256": "ccebcfce3544ced5a2b6ff42d494f49f17cbeb0bcf4ea1b1c2698f2b52535abe",
       "source_path": "src/recovered/core_round30.c",
-      "sf2_prototype_address": "0x8001A278",
-      "sf2_prototype_symbols": {
-        "gInfraredModel": "0x8011CC08"
-      },
       "assembler_flags": [
         "--dont-force-G0"
       ],
       "linker_symbols": {
-        "_gp": "0x8011EC64",
-        "gInfraredModel": "0x8011EDA0"
+        "_gp": "0x8011ec64",
+        "mEGSHMDAnimationFinishedCallback": "0x8011eda0"
+      },
+      "target_sha256": "ccebcfce3544ced5a2b6ff42d494f49f17cbeb0bcf4ea1b1c2698f2b52535abe",
+      "sf2_prototype_address": "0x80019330",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "c0d0f0af89e44f7393ef348ae4056789d9089f6713313b1e71e872c62337ba95",
+      "sf2_prototype_symbols": {
+        "mEGSHMDAnimationFinishedCallback": "0x8011cc30"
+      },
+      "prototype_c_verified": true,
+      "actual_full_payload_hits": [
+        "0x80019840"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a5f0"
+      ],
+      "compiler_control": "Natural existing default CDK/G8/dont-force-G0. Full-word assignment, no mask, boolean normalization, assembly, constraints or matcher-policy changes.",
+      "behavior_notes": "Copy full32 input into one separately linked minimum4B word. Names/data owners corroborated by mapped originals AND role-specific caller/context, not equal GP displacement alone.",
+      "identity_correction": {
+        "previous_name": "EGSDisplayRegisterInfraredModel",
+        "previous_prototype_address": "0x8001A278",
+        "previous_wrong_native_data_owner": "gInfraredModel at0x8011EDA0",
+        "cause": "OldModel12 bytes equal nativeCallback12 because BOTH encode GP+13C, but layouts give DIFFERENT semantic owners. Tiny raw GP displacement equality is not semantic identity.",
+        "correct_role_evidence": [
+          {
+            "kind": "native",
+            "callback": "0x80019840",
+            "callback_word": "0x8011eda0",
+            "initializer_call": "0x8002a5f0",
+            "following_hmd_interval": {
+              "start": "0x8001984c",
+              "size": 3816
+            },
+            "callback_word_reads": [
+              "0x80019c3c"
+            ],
+            "limits": "Named original SysInit and following HMD reference interval corroborate owner; no initializer/sort/runtime callback C credit."
+          },
+          {
+            "kind": "original",
+            "callback": "0x80019330",
+            "callback_word": "0x8011cc30",
+            "initializer_call": "0x8002a810",
+            "following_hmd_interval": {
+              "start": "0x8001933c",
+              "size": 3900
+            },
+            "callback_word_reads": [
+              "0x80019708"
+            ],
+            "limits": "Named original SysInit and following HMD reference interval corroborate owner; no initializer/sort/runtime callback C credit."
+          }
+        ],
+        "credit": "UNCHANGED existing19840/12 byte credit retained ONCE; corrected name/owner/source only. No extra callback implementation credit."
       }
     },
     {
@@ -7416,6 +7464,45 @@
         "conditions": "Low8type1/priority5/FULLsecondFFFF selects sysTable+12+4, the previously observed ScriptEvent carrier.",
         "limits": "Conditional address producer and on-disk value only. Table is mutable/preparer may run; not an unconditional runtime ScriptEvent call or new wrapper/child credit."
       }
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "address": "0x8001a734",
+      "size": 12,
+      "source_path": "src/recovered/core_round30.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "gInfraredModel": "0x8011ed78"
+      },
+      "target_sha256": "b0651fced13b088c194de201aa476cecc8ef6c5b9eec0488d70a7a1af0cb1e90",
+      "sf2_prototype_address": "0x8001a278",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "ccebcfce3544ced5a2b6ff42d494f49f17cbeb0bcf4ea1b1c2698f2b52535abe",
+      "sf2_prototype_symbols": {
+        "gInfraredModel": "0x8011cc08"
+      },
+      "prototype_c_verified": true,
+      "actual_full_payload_hits": [
+        "0x8001a734"
+      ],
+      "actual_main_jal_sites": [],
+      "compiler_control": "Natural existing default CDK/G8/dont-force-G0. Full-word assignment, no mask, boolean normalization, assembly, constraints or matcher-policy changes.",
+      "behavior_notes": "Copy full32 input into one separately linked minimum4B word. Names/data owners corroborated by mapped originals AND role-specific caller/context, not equal GP displacement alone.",
+      "native_identity_context": {
+        "actual_start": "0x8001A734",
+        "original_start": "0x8001A278",
+        "bytes": 136,
+        "complete_relocated_shape_hits": [
+          "0x8001a734"
+        ],
+        "actual_sha256": "fb2d83bf248fc2b0db9261460793a3d2a400c294e79c6378994439084f71348a",
+        "limits": "Model12 + already canonical Request124 context only. Request/animation callee not credited again."
+      },
+      "source_provenance": "Own pre-existing round30 assignment body retained, re-bound to independently proven TRUE model entry/word. Peers' model sources are corroborating leads, not borrowed or extra shared C credit.",
+      "net_new_credit": 12
     }
   ]
 }

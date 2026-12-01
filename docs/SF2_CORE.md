@@ -25,7 +25,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSCameraSetReferenceAnim` | `0x80015C8C` | 40 | Sets the reference animation, flag, and initial frame word |
 | `EGSDisplayGetHA` | `0x80015D84` | 68 | Finds a display HA item by type, or returns the first for a negative type |
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
-| `EGSDisplayRegisterInfraredModel` | `0x80019840` | 12 | Registers the observed infrared-model address |
+| `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | 12 | Stores the full callback-address word; corrects the former infrared-model misidentification |
+| `EGSDisplayRegisterInfraredModel` | `0x8001A734` | 12 | Stores the independently identified infrared-model address word |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
 | `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
@@ -177,8 +178,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 164 routines add **19,688 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **24,240 main bytes** and **52 `INIT.OVL` bytes**.
+These 165 routines add **19,700 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **24,252 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -222,16 +223,14 @@ All three entries are retail direct-call targets.
 Facing registration calls the same verified `GTEMath_VectorNormal` target
 as the NPC helpers, without adding the callee to matched-code credit.
 
-Round 30 adds eight short game-specific routines, totaling 156 bytes.
-Every complete January named interval has one aligned retail hit and a
-retail direct caller, and each authored C body independently matches both
-discs. These short intervals were checked separately from the original
-32-byte-minimum candidate inventory. The map places `gInfraredModel` at
-`0x8011CC08`, or `0x13C` above the independently established January GP.
-The same GP-relative retail store therefore names `0x8011EDA0` using the
-verified retail GP, not a copied prototype or peer absolute address.
-Its plain external address declaration uses the existing small-data
-linker workflow; the other seven functions need no inline assembly.
+Round 30 originally byte-credited eight short routines, totaling 156 bytes,
+outside the original 32-byte-minimum candidate inventory. Round 71 corrects
+one semantic identity: the 12 bytes at `0x80019840` are the animation-finished
+callback setter, not the infrared-model setter. Equal encoded GP offsets
+across different layouts did not establish the same data owner. That old
+12-byte credit is retained once under its correct name; the other seven
+source bodies are unchanged. The true model setter is separately proven
+and adds only 12 new bytes in round 71, as detailed below.
 
 Round 32 adds `iCollisionAugmentBox` (prototype `0x800B23DC`) and
 `CollisionClearFakeFaces` (`0x800B6FE4`). Their complete 160- and 152-byte
@@ -1343,6 +1342,34 @@ selector `0xFFFF` selects `sysTable+16`. The table remains mutable, so
 this is not an unconditional runtime script call, callback-return proof
 or additional wrapper credit. The new SF3 direction-zero40 import is
 separately attributed; prior private timeboxes remain unchanged.
+
+Round 71 corrects the old callback/model identity error before continuing
+the system initializer. Native `EGSHMDSetAnimationFinishedCallback` is
+`0x80019840`/12 and writes the full word at `0x8011EDA0`; the true named
+January counterpart is `0x80019330`, writing
+`mEGSHMDAnimationFinishedCallback` at `0x8011CC30`. Both initializer
+references call their respective setter at offset `+0xD8`, and the
+following HMD reference intervals read the same callback word at
+native `0x80019C3C` / January `0x80019708`. These references establish
+the owner without crediting initializer, sort or runtime callback C.
+
+The true `EGSDisplayRegisterInfraredModel` is `0x8001A734`/12, writing
+`0x8011ED78` (native GP `+0x114`). January's `0x8001A278` writes named
+`gInfraredModel` at `0x8011CC08` (January GP `+0x13C`).
+The complete 136-byte model12/request124 context has one relocated
+native hit: only the model's real GP operand and the request's genuine
+animation-call target require relocation. The existing request is not
+credited again, and the model has no direct caller in the main-code
+inventory; adjacency/context does not establish runtime use.
+
+Both corrected public 12-byte bodies independently compile exactly
+against both actual discs and both complete true named originals,
+using the existing natural default CDK/G8/SDA profile. The own round-30
+model assignment is retained for its now-correct entry and binding.
+No assembly, constraints, matcher changes, additional storage or peer
+C credit are introduced. The old callback12 bytes remain counted once;
+only the true model12 adds bytes. Native initializer712 / original708
+remain reference-only and are not asserted equivalent.
 
 Rebuild against the local retail executable:
 

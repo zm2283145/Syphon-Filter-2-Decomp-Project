@@ -373,9 +373,10 @@ The new native system wrappers and SF3 SDK ports retain their separate
 source attribution and independently verified SF2 boundaries.
 
 Round 69 authenticates and reads only SF1 `38635ff`'s new C/header
-and retained-source/dispatch delta. Its model-register12 is already
-canonical in SF2, so no additional function or SDK-neighbor credit is
-added. The new native queue/level routines are independently authored;
+and retained-source/dispatch delta. Its model-register12 was excluded
+under the then-current SF2 canonical label (corrected in round 71), so
+no additional function or SDK-neighbor credit was added in that round.
+The new native queue/level routines are independently authored;
 the life/color88 port uses SF3's pinned `20298a8` body. SF1's public
 RGB-sum idea is not a claim to its private136 or whole-C equivalence.
 Both actual peer heads are checked at round end without rescanning
@@ -386,3 +387,13 @@ The region-only commit changes no C/header source and adds no unique
 main C, so unchanged main sources are not rescanned or imported.
 The independently reconstructed SF2 Post796 and new pinned SF3
 direction-zero40 retain their separate provenance.
+
+Round 71 checks actual SF1 main still at `165a2c3`, without rescanning
+unchanged sources. The old SF2 model label at `0x80019840` was wrong:
+it is the animation-finished callback setter. That 12-byte credit is
+renamed once, while the true model setter at `0x8001A734` independently
+adds 12 bytes using the own retained assignment body, correct mapped
+data owner and unique full model/request136 context. Earlier exclusions
+under the old label did not prove its identity. No SF1 implementation,
+SDK neighbor or regional-only source receives additional credit here;
+SF1's separately validated model entry is unaffected.

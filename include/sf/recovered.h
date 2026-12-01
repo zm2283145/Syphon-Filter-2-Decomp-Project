@@ -640,6 +640,8 @@ void EGSDisplaySetCollideY(uint16_t collide);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
 void EGSDisplaySetScreenWashOutBrightness(uint8_t *display, uint8_t brightness);
 void EGSDisplayRegisterInfraredModel(SfAddress model);
+void EGSHMDSetAnimationFinishedCallback(SfAddress callback);
+extern SfAddress mEGSHMDAnimationFinishedCallback;
 void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
 uint32_t SniperModeHasZoomScope(const SfSniperOwner *owner);
 void JoystickDirInputDeactivate(const uint8_t *object, uint32_t value,

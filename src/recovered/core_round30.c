@@ -10,6 +10,11 @@ void EGSDisplayRegisterInfraredModel(SfAddress model)
     gInfraredModel = model;
 }
 
+void EGSHMDSetAnimationFinishedCallback(SfAddress callback)
+{
+    mEGSHMDAnimationFinishedCallback = callback;
+}
+
 void GameCameraSetCollision(uint8_t *camera, uint8_t collision)
 {
     camera[0x1298] = collision;

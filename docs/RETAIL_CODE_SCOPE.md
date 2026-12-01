@@ -23,7 +23,7 @@ recovered C functions and unrecovered gaps. It rebuilds each C function with
 the pinned PS1 toolchain against the retail bytes, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
-The current report matches **24,240 bytes**, about **2.382%** of the scope.
+The current report matches **24,252 bytes**, about **2.383%** of the scope.
 
 The first report treated each entire unrecovered gap as a single function,
 which displayed a misleading total of 38, then 49 as more exact functions
@@ -32,7 +32,7 @@ were added. The revised report scans all four-byte-aligned words in retail
 and keeps unique destinations inside the code range. This yields **1,887
 direct-call targets**. Unknown gaps are subdivided at these targets; known
 exact functions retain their own entries. The resulting objdiff report has
-**1,939 candidate entries**; the count can change when a recovered function
+**1,940 candidate entries**; the count can change when a recovered function
 splits a gap or resolves a candidate boundary. The address inventory is tracked
 as metadata in `config/retail_call_targets.json` and rechecked against the
 local retail executable when the report is regenerated.

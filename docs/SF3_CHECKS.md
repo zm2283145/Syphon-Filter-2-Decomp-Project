@@ -514,7 +514,8 @@ genuine packet-free entry is 80 bytes, not SF3's 108: removing the
 absent state4/Push6 tail yields a natural PSX body that also independently
 matches both actual inputs and the whole named 80-byte original.
 This is an attributed source adaptation, not cross-game byte equivalence.
-The model-register12 is already canonical and remains counted once.
+The model-register12 lead was excluded under the then-current canonical
+label; round 71 corrects that label and independently proves the true entry.
 The subsequent `1feae09` stall source/header delta is authenticated
 and read: its mode12 starter and footer-selected 196-byte checker
 do not replace SF2's separately exact mode11/176-byte variants.
@@ -533,8 +534,8 @@ assuming it follows the existing model-register entry. Its public C
 matches both actual inputs and the full named original. Mandatory
 linked-state access, cached flags and all pointer/bit tests are retained;
 the tested bits must already be clear and are not written. Root40/state44
-are minimum views only. The animation callee and canonical model12
-receive no extra C credit. Both new bodies use natural PSX C without
+are minimum views only. The animation callee and model12 lead
+receive no extra C credit in that round. Both new bodies use natural PSX C without
 assembly, constraints or matcher changes. SF1 remains at already-read
 `f6cc2a3`; no unchanged source cohort is rescanned.
 
@@ -551,7 +552,8 @@ The canonical incomplete camera address and four NoIR word bindings
 are reused; no sniper/weapon guard, original array layout or new storage
 is inferred. SF3's source credit is distinct from SF1's public RGB-sum
 lead and unconsumed private implementation. SF1's new `38635ff` model12
-is already canonical. Both actual peer heads are checked; unchanged
+was excluded under the then-current model label (corrected in round 71).
+Both actual peer heads are checked; unchanged
 cohorts and the peers' ongoing discoveries are not rescanned.
 
 Round 70 authenticates only the new source/header delta at SF3 `69255b9`.
@@ -568,6 +570,21 @@ no peer private source, extra C or whole-image absence is inferred.
 The new native 796-byte message producer is independently authored,
 not imported from SF3's previously external-only reference. SF1's
 `165a2c3` region-only delta has no new C/header source to import.
+
+Round 71 authenticates only the new Copy300/Change452 source and required
+header delta at SF3 `20e211d`. Both functions are already independently
+canonical SF2 C: SF3's extra context-selected fog argument and different
+level thresholds do not replace SF2's exact 436-byte level routine.
+No duplicate import or unchanged-cohort scan is performed.
+
+The old SF2 `0x80019840` model label is corrected to the callback setter.
+The true model12 at `0x8001A734` is independently proved using mapped
+data owners and the full model/request136 context, retaining the own
+round-30 assignment body and adding only 12 native bytes. Earlier model
+lead exclusions above used the wrong canonical label; they did not
+establish that identity. SF3's separately established model entry is
+unaffected, and no new SF3 C credit is taken. SF1's actual head remains
+`165a2c3`, with no new source delta.
 
 See the [shared-code batch](SHARED_CODE.md) for the thirty-nine independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and

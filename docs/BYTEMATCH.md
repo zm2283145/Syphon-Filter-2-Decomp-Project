@@ -7,8 +7,8 @@ main executables on Disc 1 and Disc 2. Overlays and game data are outside this
 version's planned scope.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
-of **1,017,820 bytes**. Pinned PS1 builds reproduce **24,240 main-code bytes**
-from authored C, or about **2.382%**. The remaining code bytes are present as
+of **1,017,820 bytes**. Pinned PS1 builds reproduce **24,252 main-code bytes**
+from authored C, or about **2.383%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. Another 52 matched bytes in `INIT.OVL`
 are outside this version. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.
@@ -54,3 +54,9 @@ The report's `matched_code` must come from exact linked C bytes against the
 retail target. A prototype map name, a raw byte scan, a behavior test, or a
 fuzzy objdiff score is insufficient. The tracker will use the full scoped
 code-byte denominator, including unrecovered ranges.
+
+For short GP-relative setters, matching encoded offsets across builds
+does not identify the same data owner. Establish the mapped owner and
+independent caller/consumer or complete neighboring-function context
+before assigning a semantic name. Round 71's callback/model correction
+is documented in [the core batch](SF2_CORE.md).

@@ -145,8 +145,9 @@ IR-off retains the full active word and flags read before the clear.
 Packet-free preserves both wrapping counters and base/current words,
 but has no SF3 state4/Push6 tail: 80 bytes are not equated with 108.
 All scalar views are separately linked minimum words, not inferred
-arrays or storage. The new model-register12 source is already canonical
-SF2 core credit and is not imported or counted again.
+arrays or storage. The model-register12 source was excluded under the
+then-current canonical label, corrected in round 71; no peer C import
+or additional model credit was taken in that round.
 Round 68 authenticates the two new source blobs at SF3 `55faadb`.
 Their independently adapted public C matches both actual SF2 executables
 and both complete named January intervals, adding 144 bytes once.
@@ -177,6 +178,15 @@ array elements receive full 32-bit zero stores. The two four-byte
 scalar views and incomplete array's minimum twelve-byte access do not
 assert original allocation, type, capacity or units. The different
 masked/fade neighborhood is reference context only and adds no C credit.
+Round 71 corrects an own-core identity error, not shared C attribution:
+`0x80019840`/12 is the callback setter, while the true model setter is
+`0x8001A734`/12. The former retains its existing byte credit once; the
+latter adds only 12 native bytes using the own retained assignment body.
+Mapped data owners, paired initializer calls/HMD reads and the complete
+model/request136 context disambiguate equal-looking GP setters.
+Earlier model exclusions used the wrong label and did not establish
+semantic identity. The authenticated SF3 `20e211d` Copy300/Change452
+delta consumes already-canonical SF2 functions and adds no shared C.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,
