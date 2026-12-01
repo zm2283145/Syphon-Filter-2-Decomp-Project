@@ -478,3 +478,15 @@ verified SF3 `d6705ce` local-rotation36 source. No SF1 source cohort,
 point92/76 variant, private SDK draft or unverified frame parent is
 imported or rescanned. The new SF3 orientation/local-Z report remains a
 separate queued lead; it is not an SF1 or SF2 C certificate by similarity.
+
+Round 84 checks actual SF1 `e4a31f7`: its new regional On92/Off76 proofs
+add no unique native C or header/API. Commit path metadata confirms no
+native/header changes and the exact `b89358d` point-source blob unchanged;
+no source body or unchanged cohort is reread. SF1's held callback
+nonmatches remain private and unconsumed.
+
+The two new80-byte frame readers are adapted directly from authenticated
+SF3 `3c569cf`, which credits pinned SF1 `dfe9c8a` native ancestry.
+No SF1 source or guest/volatile adapter is read, imported or independently
+certified here; each complete reader is independently compiled against
+SF2 and counted once as SF3-derived, not again in the SF1 or own totals.

@@ -11,6 +11,11 @@ typedef struct SfMatrixTranslation32View {
     uint8_t opaque_00[20];
     SfVector3Words12 translation;
 } SfMatrixTranslation32View;
+typedef struct SfMatrixRotation32View {
+    uint16_t rotation[9];
+    uint16_t unknown_12;
+    uint32_t translation[3];
+} SfMatrixRotation32View;
 typedef struct SfFileSlot { uint32_t word[5]; } SfFileSlot;
 typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation;
 typedef struct SfCdFileInfo {
@@ -325,6 +330,12 @@ int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
 int32_t EGSFrameRotateLocalYXZ(SfFrame *frame, const void *rotation);
 int32_t EGSFrameRotateYXZ(SfFrame *frame, SfFrame *reference,
                           const void *rotation);
+int32_t EGSFrameGetOrientation(const SfFrame *frame, const SfFrame *relative,
+                                SfVector3Words12 *orientation);
+int32_t EGSFrameGetLocalZ(const SfFrame *frame, const SfFrame *relative,
+                           SfVector3Words12 *output);
+int32_t EGSFrameGetRotationMatrix(const SfFrame *frame, const SfFrame *relative,
+                                   SfMatrixRotation32View *output);
 int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t EndFlash(uint8_t *flash);

@@ -88,8 +88,8 @@ SF2 state word. Three later SDK imports include a separately adapted
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
-and32/36-byte frame-node/local-rotation wrappers.
-All forty-eight C bodies were adapted under SF3's MIT license
+and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers.
+All fifty C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -113,6 +113,8 @@ the resulting bytes exactly.
 | `EGSDeviceGraphicsGetResolution` | `0x80021F88` | `0x800217E4` | 32 |
 | `EGSFrameUpdateNode` | `0x80024C14` | `0x80024470` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x8002504C` | `0x800248A8` | 36 |
+| `EGSFrameGetOrientation` | `0x80025758` | `0x80024FB4` | 80 |
+| `EGSFrameGetLocalZ` | `0x800259DC` | `0x80025238` | 80 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -327,6 +329,20 @@ All247 previous rows/C bodies/APIs remain unchanged, including own
 matrix320 and canonical transpose64. Only36 adds SF3 credit, now
 forty-eight functions /3,752 main bytes. SF3 `3c569cf`'s public orientation
 and local-Z sources are authenticated future leads, not automatic matches.
+
+Round 84 independently adapts only those two published SF3 `3c569cf`
+80-byte readers. Include and minimum-view identifiers change, reusing
+the existing real12-byte vector instead of adding another type.
+The32-byte matrix local is required by the actual provider's SW+28,
+not inferred stack padding. Signed halfwords+4/+10/+16 are written as
+three full words+0/+4/+8; orientation preserves the full provider result
+while local-Z ignores it and returns zero. Initial natural CDK/G8/G0
+public C matches both actual inputs and both complete named originals.
+All248 previous rows, bodies and APIs remain unchanged. Provider500
+and canonical transpose64 gain no credit, and no guest/volatile adapter,
+angle units, full original layout or private parent source is imported.
+SF1 native ancestry is retained without duplicate source credit.
+Only160 adds SF3 credit, now fifty functions /3,912 main bytes.
 
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as

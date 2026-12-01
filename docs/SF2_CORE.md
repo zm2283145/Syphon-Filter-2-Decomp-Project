@@ -189,7 +189,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 175 routines add **20,624 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **25,760 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **25,920 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1611,6 +1611,14 @@ Round 83's independently verified local-rotation36 wrapper is SF3-derived
 shared C, not a third own matrix function. The entire175-function own
 ledger, both matrix bodies, canonical transpose64 and SDK148+36 metadata
 remain unchanged and counted once.
+
+Round 84 adds only two SF3-derived80-byte frame readers. The existing
+real12-byte `SfVector3Words12` is reused rather than duplicated or expanded.
+A separate bounded32-byte rotation view preserves the actual provider's
+write at+28; this does not change the earlier opaque matrix view or any
+own API. The provider500 remains reference-only, and all175 own records
+and bodies, matrix320, canonical transpose64 and SDK148+36 metadata
+remain unchanged.
 
 Rebuild against the local retail executable:
 

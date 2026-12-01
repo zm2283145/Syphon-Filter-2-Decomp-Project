@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and forty-eight SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and fifty SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -2496,6 +2496,318 @@
         "limits": "Complete224 helper, independently unique full roots and true SDK mapped contexts establish whole36 wrapper identity, not generic JAL-wrapper shape/fixed offset. No helper/root/SDK C, original type/ABI/units, parent60 or other private-source work."
       },
       "behavior_notes": "Forward FULL frame pointer twice and FULL opaque rotation pointer to independently grounded genuine RotateYXZ224; forward FULL returned word. No null guard, units/angle-field/layout assumption, narrowing, status filtering or helper/root/SDK C credit. Engine identity18 relationship and SDK packed rcossin table are binding evidence only, distinct from SDK GsIDMATRIX; no table contents/capacity/immutability/runtime claim."
+    },
+    {
+      "name": "EGSFrameGetOrientation",
+      "address": "0x80024fb4",
+      "size": 80,
+      "target_sha256": "4c2a37cf0fa1baff9e16425012467ad30409e8ae062dc8d530f859b209204f3b",
+      "source_path": "src/recovered/frame_get_orientation.c",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024490"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "3c569cfa218ef84b640699137c2c418522c37725",
+      "sf3_retail_address": "0x80025758",
+      "sf3_size": 80,
+      "sf3_source_path": "src/recovered/frame_get_orientation.c",
+      "sf3_source_git_blob": "9c5deef91da2ff9850b2c46088b7432e21ac1a60",
+      "sf3_header_git_blob": "af34cc2ca96a4a7d19f4fec8db5cc4c6b106be07",
+      "sf1_ancestry": "SF3 credits pinned SF1dfe9 native GetOrientation/LocalZ source; not separately read/imported/certified here. Direct adapted source is pinned SF3 only/count once, no guest or volatile adapter.",
+      "sf2_prototype_address": "0x80024cfc",
+      "sf2_prototype_size": 80,
+      "sf2_prototype_sha256": "c2ad5091c026244544e6c9a6344ebaf36ecbf1c0e8224108bd2abb2df75915cf",
+      "sf2_prototype_symbols": {
+        "EGSFrameGetRotationMatrix": "0x800241d8"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "Include and minimum-view type identifiers ONLY changed: reuse existing real12-byte SfVector3Words12, new observed min32 SfMatrixRotation32View. All casts, signed reads, output ordering and fullword return logic unchanged; no original full frame/layout claim.",
+      "compiler_control": "Initial mechanically adapted public C exact whole bothactual+whole namedoriginal under SAME existing defaultCDK/G8/G0. No assembly, constraints, volatile, barriers, padding, profile grid, ABI forcing, new flags or matcher changes.",
+      "native_identity_context": {
+        "provider": {
+          "name": "EGSFrameGetRotationMatrix",
+          "original": "0x800241d8",
+          "actual": "0x80024490",
+          "size": 500,
+          "original_sha256": "6df2c74b8d8ef40621bfbab83eda6ff4cb37c802499f619c893839d76a29c332",
+          "actual_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+          "unique_complete_shape_hits": [
+            "0x80024490"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 304,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 348,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 388,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 172,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 288,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 340,
+              "target_offset": 396
+            }
+          ],
+          "explicit_data_address_relocations": [
+            {
+              "site_offset": 40,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            },
+            {
+              "site_offset": 56,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a302",
+              "actual": "0x8010c3b6"
+            },
+            {
+              "site_offset": 72,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a304",
+              "actual": "0x8010c3b8"
+            },
+            {
+              "site_offset": 88,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a306",
+              "actual": "0x8010c3ba"
+            },
+            {
+              "site_offset": 104,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a308",
+              "actual": "0x8010c3bc"
+            },
+            {
+              "site_offset": 120,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30a",
+              "actual": "0x8010c3be"
+            },
+            {
+              "site_offset": 136,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30c",
+              "actual": "0x8010c3c0"
+            },
+            {
+              "site_offset": 152,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30e",
+              "actual": "0x8010c3c2"
+            },
+            {
+              "site_offset": 168,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a310",
+              "actual": "0x8010c3c4"
+            }
+          ]
+        },
+        "wrapper": {
+          "name": "EGSFrameGetOrientation",
+          "original": "0x80024cfc",
+          "actual": "0x80024fb4",
+          "size": 80,
+          "original_sha256": "c2ad5091c026244544e6c9a6344ebaf36ecbf1c0e8224108bd2abb2df75915cf",
+          "actual_sha256": "4c2a37cf0fa1baff9e16425012467ad30409e8ae062dc8d530f859b209204f3b",
+          "unique_complete_hit_with_genuine_provider": [
+            "0x80024fb4"
+          ],
+          "matrix_local": "SP+16 actual min32 via genuine provider SW28, not guessed stack padding",
+          "signed_halfword_offsets": [
+            4,
+            10,
+            16
+          ],
+          "fullword_output_offsets": [
+            0,
+            4,
+            8
+          ]
+        },
+        "limits": "Reference provider500 only/no C; min32matrix+real12wordoutput proven by stores, no padding, full original layout, Euler/angle units, allocation or formal ABI claim.",
+        "independent_proof": "R83 complete500 root/SDK64 and MulMatrix0 context independently verified and actual+wholeoriginal bytes rechecked; no unchanged source cohort or private code reread.",
+        "engine_identity": "Named min18 address relationship old8010A300/actual8010C3B4, distinct SDK GsIDMATRIX; no file/runtime contents or immutability claim. Canonical Transpose64 reused and counted once, no provider500/SDK C."
+      },
+      "behavior_notes": "Genuine provider500 receives unchanged full frame/relative and min32 local, supported by actual providerSW28 not stack padding. Signed LH4/10/16 become three FULL32 output words0/4/8 to mandatory real12 output; no added guard, narrowing, Euler/angle units, success, allocation or capacity. Preserve FULL returned provider word even if observed provider currently returns zero; do not replace/filter it."
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "address": "0x80025238",
+      "size": 80,
+      "target_sha256": "7d91c64a3528a9a907d28be6744ae886f9d6cb8ddb486b5d2ac5687f75ce10ae",
+      "source_path": "src/recovered/frame_get_local_z.c",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024490"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "3c569cfa218ef84b640699137c2c418522c37725",
+      "sf3_retail_address": "0x800259DC",
+      "sf3_size": 80,
+      "sf3_source_path": "src/recovered/frame_get_local_z.c",
+      "sf3_source_git_blob": "788009fa02ffe037826ea1d2aa1975ae41db632d",
+      "sf3_header_git_blob": "af34cc2ca96a4a7d19f4fec8db5cc4c6b106be07",
+      "sf1_ancestry": "SF3 credits pinned SF1dfe9 native GetOrientation/LocalZ source; not separately read/imported/certified here. Direct adapted source is pinned SF3 only/count once, no guest or volatile adapter.",
+      "sf2_prototype_address": "0x80024f80",
+      "sf2_prototype_size": 80,
+      "sf2_prototype_sha256": "fe3319bcd556a5ae7f7862827921af9b48f13f12a4b438f72250a7c8869650d1",
+      "sf2_prototype_symbols": {
+        "EGSFrameGetRotationMatrix": "0x800241d8"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "Include and minimum-view type identifiers ONLY changed: reuse existing real12-byte SfVector3Words12, new observed min32 SfMatrixRotation32View. All casts, signed reads, output ordering and fullword return logic unchanged; no original full frame/layout claim.",
+      "compiler_control": "Initial mechanically adapted public C exact whole bothactual+whole namedoriginal under SAME existing defaultCDK/G8/G0. No assembly, constraints, volatile, barriers, padding, profile grid, ABI forcing, new flags or matcher changes.",
+      "native_identity_context": {
+        "provider": {
+          "name": "EGSFrameGetRotationMatrix",
+          "original": "0x800241d8",
+          "actual": "0x80024490",
+          "size": 500,
+          "original_sha256": "6df2c74b8d8ef40621bfbab83eda6ff4cb37c802499f619c893839d76a29c332",
+          "actual_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+          "unique_complete_shape_hits": [
+            "0x80024490"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 304,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 348,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 388,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 172,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 288,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 340,
+              "target_offset": 396
+            }
+          ],
+          "explicit_data_address_relocations": [
+            {
+              "site_offset": 40,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            },
+            {
+              "site_offset": 56,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a302",
+              "actual": "0x8010c3b6"
+            },
+            {
+              "site_offset": 72,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a304",
+              "actual": "0x8010c3b8"
+            },
+            {
+              "site_offset": 88,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a306",
+              "actual": "0x8010c3ba"
+            },
+            {
+              "site_offset": 104,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a308",
+              "actual": "0x8010c3bc"
+            },
+            {
+              "site_offset": 120,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30a",
+              "actual": "0x8010c3be"
+            },
+            {
+              "site_offset": 136,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30c",
+              "actual": "0x8010c3c0"
+            },
+            {
+              "site_offset": 152,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30e",
+              "actual": "0x8010c3c2"
+            },
+            {
+              "site_offset": 168,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a310",
+              "actual": "0x8010c3c4"
+            }
+          ]
+        },
+        "wrapper": {
+          "name": "EGSFrameGetLocalZ",
+          "original": "0x80024f80",
+          "actual": "0x80025238",
+          "size": 80,
+          "original_sha256": "fe3319bcd556a5ae7f7862827921af9b48f13f12a4b438f72250a7c8869650d1",
+          "actual_sha256": "7d91c64a3528a9a907d28be6744ae886f9d6cb8ddb486b5d2ac5687f75ce10ae",
+          "unique_complete_hit_with_genuine_provider": [
+            "0x80025238"
+          ],
+          "matrix_local": "SP+16 actual min32 via genuine provider SW28, not guessed stack padding",
+          "signed_halfword_offsets": [
+            4,
+            10,
+            16
+          ],
+          "fullword_output_offsets": [
+            0,
+            4,
+            8
+          ]
+        },
+        "limits": "Reference provider500 only/no C; min32matrix+real12wordoutput proven by stores, no padding, full original layout, Euler/angle units, allocation or formal ABI claim.",
+        "independent_proof": "R83 complete500 root/SDK64 and MulMatrix0 context independently verified and actual+wholeoriginal bytes rechecked; no unchanged source cohort or private code reread.",
+        "engine_identity": "Named min18 address relationship old8010A300/actual8010C3B4, distinct SDK GsIDMATRIX; no file/runtime contents or immutability claim. Canonical Transpose64 reused and counted once, no provider500/SDK C."
+      },
+      "behavior_notes": "Genuine provider500 receives unchanged full frame/relative and min32 local, supported by actual providerSW28 not stack padding. Signed LH4/10/16 become three FULL32 output words0/4/8 to mandatory real12 output; no added guard, narrowing, Euler/angle units, success, allocation or capacity. Ignore provider returned word and return zero, not a new success guarantee."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

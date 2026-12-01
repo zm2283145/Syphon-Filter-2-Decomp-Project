@@ -782,6 +782,43 @@ SF3 `3c569cf`'s two newly authenticated public orientation/local-Z bodies
 and required header delta are queued for separate native validation, not
 automatic C; held parent60/private SDK sources remain untouched.
 
-See the [shared-code batch](SHARED_CODE.md) for the forty-eight independently
+Round 84 adapts only SF3 `3c569cf`'s public `frame_get_orientation.c`
+blob `9c5deef91da2ff9850b2c46088b7432e21ac1a60` and
+`frame_get_local_z.c` blob `788009fa02ffe037826ea1d2aa1975ae41db632d`,
+with required authenticated header `af34cc2ca96a4a7d19f4fec8db5cc4c6b106be07`.
+Source changes are the include and minimum-view type identifiers only:
+the existing12-byte `SfVector3Words12` is reused, and a bounded32-byte
+rotation view exposes only the observed halfwords and translation words.
+The older opaque matrix view and every existing API stay unchanged.
+
+The two complete80-byte functions are independently unique at actual
+`0x80024FB4` / January `0x80024CFC` and actual `0x80025238` /
+January `0x80024F80`, with both-order named map boundaries and genuine
+provider500 operands verified BEFORE compilation. The previously grounded
+full provider500 is rechecked on both actual inputs and the complete
+original; its real SW+28 proves the32-byte local, not stack-padding guesses.
+The actual readers use signed LH+4/+10/+16 and three full output
+SW+0/+4/+8, supporting the existing real12-byte output rather than a
+fourth vector component. Orientation forwards the FULL provider word;
+local-Z ignores it and returns zero. Neither gains guards, status filtering,
+units, Euler-angle semantics, original full layouts or a success guarantee.
+
+Both first mechanically adapted public bodies match both actual inputs
+and their complete named January originals under unchanged natural
+CDK/G8/G0. No assembly, constraints, volatile, barriers, padding, profile
+grid, flags, ABI forcing or matcher changes are introduced.
+All248 previous rows/C bodies/APIs and the entire own175 ledger remain
+unchanged. Provider500 remains reference-only, canonical transpose64 is
+counted once, and corrected SDK148+36 metadata is retained. SF3's pinned
+SF1 native ancestry is credited without reading a guest/volatile adapter
+or adding duplicate SF1 credit. Only160 adds SF3 C, now50 functions /3,912 bytes.
+
+The newer SF3 `d1db642` path/blob metadata is authenticated without reading
+its matrix bodies: both complete routines are already canonical own SF2
+`975e86a`, excluded BEFORE any compiler/import or duplicate count.
+SF1 `e4a31f7` has no new native/header source to import. No unchanged
+cohort or private parent/SDK source is consumed.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
