@@ -322,6 +322,9 @@ void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);
 int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 int32_t EGSFrameUpdateNode(SfFrame *frame);
 int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
+int32_t EGSFrameRotateLocalYXZ(SfFrame *frame, const void *rotation);
+int32_t EGSFrameRotateYXZ(SfFrame *frame, SfFrame *reference,
+                          const void *rotation);
 int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t EndFlash(uint8_t *flash);

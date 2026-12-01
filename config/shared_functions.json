@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and forty-seven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and forty-eight SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -2089,6 +2089,413 @@
         "limits": "Entire unique316 helper context, closed internal J targets292/292/208, genuine recursiveJAL and byte-identical mapped CompMatrixLV592 context independently identify the callee. Wrapper32 is unique with that real call target, not genericJAL32/fixed-offset naming. No helper/SDK C, inferred SDK function boundary or full frame/ABI claim."
       },
       "behavior_notes": "Forward unchanged nullable frame pointer/A0 to genuine helper and forward FULL returned word; no null guard, status filtering, return narrowing, state allocation or extra call."
+    },
+    {
+      "name": "EGSFrameRotateLocalYXZ",
+      "address": "0x800248a8",
+      "size": 36,
+      "target_sha256": "5db8cea3fc2c7e89e84859ea2ac52e90bb715f6051214b903a68228fefc31c6e",
+      "source_path": "src/recovered/frame_rotate_local_yxz.c",
+      "linker_symbols": {
+        "EGSFrameRotateYXZ": "0x800247c8"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "d6705cef18a582072dfa5b3582450cb205c3ec61",
+      "sf3_retail_address": "0x8002504C",
+      "sf3_size": 36,
+      "sf3_source_path": "src/recovered/frame_rotate_local_yxz.c",
+      "sf3_source_git_blob": "65c0dad945e6223bde210f4e25a67b17b9ac30af",
+      "sf3_header_git_blob": "08c78944c0a6b65ab9ca7be0d0d38422594005b2",
+      "sf2_prototype_address": "0x800245f0",
+      "sf2_prototype_size": 36,
+      "sf2_prototype_sha256": "20fc0c0ad5bf47fc274fb383ccfbfe6727401e89b955be447051b724f73a0166",
+      "sf2_prototype_symbols": {
+        "EGSFrameRotateYXZ": "0x80024510"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLY independently verified published SF3 local36 source and required header declarations; include changed only. Existing SfFrame pointer is forwarded without field access or layout expansion. No private Parent60 or other held code read.",
+      "compiler_control": "Initial unchanged public C exact whole bothactual+whole namedoriginal under existing defaultCDK/G8/G0. No assembly, constraints, barriers, volatile, padding, profile grid, ABI forcing, new flags or matcher changes.",
+      "native_identity_context": {
+        "helper": {
+          "name": "EGSFrameRotateYXZ",
+          "original": "0x80024510",
+          "actual": "0x800247c8",
+          "size": 224,
+          "original_sha256": "ed9c99277dc3aaf9d2797ac99019c47d7a0d66bd6ad8aede30845ed2eea96660",
+          "actual_sha256": "d152fe422b9e77e55fc81024871acd947d32d84e19fdf8f7b6d1d4ce54260578",
+          "unique_complete_shape_hits": [
+            "0x800247c8"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 36,
+              "name": "EGSFrameGetRotationMatrix",
+              "original": "0x800241d8",
+              "actual": "0x80024490"
+            },
+            {
+              "site_offset": 56,
+              "name": "memset",
+              "original": "0x800f20b0",
+              "actual": "0x800f4190"
+            },
+            {
+              "site_offset": 132,
+              "name": "RotMatrixYXZ",
+              "original": "0x800f4ac8",
+              "actual": "0x800f6b68"
+            },
+            {
+              "site_offset": 148,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            },
+            {
+              "site_offset": 168,
+              "name": "EGSFrameSetRotationMatrix",
+              "original": "0x8002473c",
+              "actual": "0x800249f4"
+            },
+            {
+              "site_offset": 180,
+              "name": "EGSFrameRotationMatrixOrthonormalize",
+              "original": "0x80024c94",
+              "actual": "0x80024f4c"
+            }
+          ],
+          "closed_internal_jumps": [],
+          "explicit_data_address_relocations": []
+        },
+        "independent_roots": [
+          {
+            "name": "EGSFrameGetRotationMatrix",
+            "original": "0x800241d8",
+            "actual": "0x80024490",
+            "size": 500,
+            "original_sha256": "6df2c74b8d8ef40621bfbab83eda6ff4cb37c802499f619c893839d76a29c332",
+            "actual_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+            "unique_complete_shape_hits": [
+              "0x80024490"
+            ],
+            "real_calls": [
+              {
+                "site_offset": 304,
+                "name": "TransposeMatrix",
+                "original": "0x800f42c4",
+                "actual": "0x800f6364"
+              },
+              {
+                "site_offset": 348,
+                "name": "TransposeMatrix",
+                "original": "0x800f42c4",
+                "actual": "0x800f6364"
+              },
+              {
+                "site_offset": 388,
+                "name": "MulMatrix0",
+                "original": "0x800f4d58",
+                "actual": "0x800f6df8"
+              }
+            ],
+            "closed_internal_jumps": [
+              {
+                "site_offset": 172,
+                "target_offset": 396
+              },
+              {
+                "site_offset": 288,
+                "target_offset": 396
+              },
+              {
+                "site_offset": 340,
+                "target_offset": 396
+              }
+            ],
+            "explicit_data_address_relocations": [
+              {
+                "site_offset": 40,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a300",
+                "actual": "0x8010c3b4"
+              },
+              {
+                "site_offset": 56,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a302",
+                "actual": "0x8010c3b6"
+              },
+              {
+                "site_offset": 72,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a304",
+                "actual": "0x8010c3b8"
+              },
+              {
+                "site_offset": 88,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a306",
+                "actual": "0x8010c3ba"
+              },
+              {
+                "site_offset": 104,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a308",
+                "actual": "0x8010c3bc"
+              },
+              {
+                "site_offset": 120,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a30a",
+                "actual": "0x8010c3be"
+              },
+              {
+                "site_offset": 136,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a30c",
+                "actual": "0x8010c3c0"
+              },
+              {
+                "site_offset": 152,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a30e",
+                "actual": "0x8010c3c2"
+              },
+              {
+                "site_offset": 168,
+                "name": "gEGSIdentityMatrix",
+                "original": "0x8010a310",
+                "actual": "0x8010c3c4"
+              }
+            ]
+          },
+          {
+            "name": "EGSFrameSetRotationMatrix",
+            "original": "0x8002473c",
+            "actual": "0x800249f4",
+            "size": 792,
+            "original_sha256": "c9d542e7d5ed102e68a5b4ba4cb1537de7b840408b64f4f6718415aeab92e072",
+            "actual_sha256": "3c3c57f19ee9dfa83c873e30fe6874c38fa8dd254a2891c7097adfc2a8398325",
+            "unique_complete_shape_hits": [
+              "0x800249f4"
+            ],
+            "real_calls": [
+              {
+                "site_offset": 288,
+                "name": "TransposeMatrix",
+                "original": "0x800f42c4",
+                "actual": "0x800f6364"
+              },
+              {
+                "site_offset": 420,
+                "name": "MulMatrix0",
+                "original": "0x800f4d58",
+                "actual": "0x800f6df8"
+              },
+              {
+                "site_offset": 440,
+                "name": "TransposeMatrix",
+                "original": "0x800f42c4",
+                "actual": "0x800f6364"
+              },
+              {
+                "site_offset": 540,
+                "name": "MulMatrix0",
+                "original": "0x800f4d58",
+                "actual": "0x800f6df8"
+              },
+              {
+                "site_offset": 576,
+                "name": "MulMatrix0",
+                "original": "0x800f4d58",
+                "actual": "0x800f6df8"
+              }
+            ],
+            "closed_internal_jumps": [
+              {
+                "site_offset": 32,
+                "target_offset": 764
+              },
+              {
+                "site_offset": 264,
+                "target_offset": 548
+              },
+              {
+                "site_offset": 384,
+                "target_offset": 540
+              },
+              {
+                "site_offset": 400,
+                "target_offset": 540
+              },
+              {
+                "site_offset": 556,
+                "target_offset": 700
+              },
+              {
+                "site_offset": 584,
+                "target_offset": 704
+              }
+            ],
+            "explicit_data_address_relocations": []
+          },
+          {
+            "name": "EGSFrameRotationMatrixOrthonormalize",
+            "original": "0x80024c94",
+            "actual": "0x80024f4c",
+            "size": 104,
+            "original_sha256": "da86f21d309d5117a40892da29a8530488af0aa29fce83b528000c1efc467463",
+            "actual_sha256": "db25b3f435ab14538433213aa8982635fb15f7251140dbeb8a7ffcf97d040d4c",
+            "unique_complete_shape_hits": [
+              "0x80024f4c"
+            ],
+            "real_calls": [
+              {
+                "site_offset": 44,
+                "name": "MatrixNormal_0",
+                "original": "0x800f475c",
+                "actual": "0x800f67fc"
+              },
+              {
+                "site_offset": 72,
+                "name": "MatrixNormal_0",
+                "original": "0x800f475c",
+                "actual": "0x800f67fc"
+              }
+            ],
+            "closed_internal_jumps": [
+              {
+                "site_offset": 20,
+                "target_offset": 84
+              },
+              {
+                "site_offset": 60,
+                "target_offset": 80
+              }
+            ],
+            "explicit_data_address_relocations": []
+          }
+        ],
+        "sdk_references": [
+          {
+            "name": "memset",
+            "original": "0x800f20b0",
+            "actual": "0x800f4190",
+            "size": 16,
+            "original_sha256": "b37fa2b9db10059f918f356ec2d8e6130006a52a972c8c07b335c8ac9cc07f58",
+            "actual_sha256": "b37fa2b9db10059f918f356ec2d8e6130006a52a972c8c07b335c8ac9cc07f58",
+            "unique_complete_shape_hits": [
+              "0x800f4190"
+            ],
+            "real_calls": [],
+            "closed_internal_jumps": [],
+            "explicit_data_address_relocations": [],
+            "mapped_reference_bytes": 16,
+            "limits": "Whole mapped SDK binding context only; no new callee C, automatic single-function boundary, formal ABI or allocation claim."
+          },
+          {
+            "name": "RotMatrixYXZ",
+            "original": "0x800f4ac8",
+            "actual": "0x800f6b68",
+            "size": 656,
+            "original_sha256": "c79a9d3213f690060e895bc245860b461ca519568d8f2c336aa90baacad6ab9c",
+            "actual_sha256": "178ef986afeddd1c7347790e8dba6203eb703c905405697cc2a9aa5b65cef02e",
+            "unique_complete_shape_hits": [
+              "0x800f6b68"
+            ],
+            "real_calls": [],
+            "closed_internal_jumps": [
+              {
+                "site_offset": 60,
+                "target_offset": 104
+              },
+              {
+                "site_offset": 164,
+                "target_offset": 204
+              },
+              {
+                "site_offset": 300,
+                "target_offset": 352
+              }
+            ],
+            "explicit_data_address_relocations": [
+              {
+                "site_offset": 40,
+                "name": "rcossin_tbl",
+                "original": "0x801158f0",
+                "actual": "0x80117d98",
+                "limits": "Decoded indexed fullword load base only; distinct packed SDK table, no contents/capacity/immutability/runtime or C credit."
+              },
+              {
+                "site_offset": 80,
+                "name": "rcossin_tbl",
+                "original": "0x801158f0",
+                "actual": "0x80117d98",
+                "limits": "Decoded indexed fullword load base only; distinct packed SDK table, no contents/capacity/immutability/runtime or C credit."
+              },
+              {
+                "site_offset": 144,
+                "name": "rcossin_tbl",
+                "original": "0x801158f0",
+                "actual": "0x80117d98",
+                "limits": "Decoded indexed fullword load base only; distinct packed SDK table, no contents/capacity/immutability/runtime or C credit."
+              },
+              {
+                "site_offset": 184,
+                "name": "rcossin_tbl",
+                "original": "0x801158f0",
+                "actual": "0x80117d98",
+                "limits": "Decoded indexed fullword load base only; distinct packed SDK table, no contents/capacity/immutability/runtime or C credit."
+              },
+              {
+                "site_offset": 280,
+                "name": "rcossin_tbl",
+                "original": "0x801158f0",
+                "actual": "0x80117d98",
+                "limits": "Decoded indexed fullword load base only; distinct packed SDK table, no contents/capacity/immutability/runtime or C credit."
+              },
+              {
+                "site_offset": 332,
+                "name": "rcossin_tbl",
+                "original": "0x801158f0",
+                "actual": "0x80117d98",
+                "limits": "Decoded indexed fullword load base only; distinct packed SDK table, no contents/capacity/immutability/runtime or C credit."
+              }
+            ],
+            "mapped_reference_bytes": 656,
+            "limits": "Whole mapped SDK binding context only; no new callee C, automatic single-function boundary, formal ABI or allocation claim."
+          },
+          {
+            "name": "MulMatrix0",
+            "original": "0x800f4d58",
+            "actual": "0x800f6df8",
+            "size": 272,
+            "original_sha256": "7a49e69bb3a862fd80e3ad3cfb677ca2a9a1700cb4b77c185d22661a19ebbef4",
+            "actual_sha256": "7a49e69bb3a862fd80e3ad3cfb677ca2a9a1700cb4b77c185d22661a19ebbef4",
+            "unique_complete_shape_hits": [
+              "0x800f6df8"
+            ],
+            "real_calls": [],
+            "closed_internal_jumps": [],
+            "explicit_data_address_relocations": [],
+            "mapped_reference_bytes": 272,
+            "limits": "Whole mapped SDK binding context only; no new callee C, automatic single-function boundary, formal ABI or allocation claim."
+          }
+        ],
+        "wrapper": {
+          "name": "EGSFrameRotateLocalYXZ",
+          "original": "0x800245f0",
+          "actual": "0x800248a8",
+          "size": 36,
+          "original_sha256": "20fc0c0ad5bf47fc274fb383ccfbfe6727401e89b955be447051b724f73a0166",
+          "actual_sha256": "5db8cea3fc2c7e89e84859ea2ac52e90bb715f6051214b903a68228fefc31c6e",
+          "unique_complete_hit_with_genuine_helper": [
+            "0x800248a8"
+          ]
+        },
+        "limits": "Complete224 helper, independently unique full roots and true SDK mapped contexts establish whole36 wrapper identity, not generic JAL-wrapper shape/fixed offset. No helper/root/SDK C, original type/ABI/units, parent60 or other private-source work."
+      },
+      "behavior_notes": "Forward FULL frame pointer twice and FULL opaque rotation pointer to independently grounded genuine RotateYXZ224; forward FULL returned word. No null guard, units/angle-field/layout assumption, narrowing, status filtering or helper/root/SDK C credit. Engine identity18 relationship and SDK packed rcossin table are binding evidence only, distinct from SDK GsIDMATRIX; no table contents/capacity/immutability/runtime claim."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

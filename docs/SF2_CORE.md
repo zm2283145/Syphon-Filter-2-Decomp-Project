@@ -189,7 +189,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 175 routines add **20,624 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **25,724 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **25,760 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1606,6 +1606,11 @@ January originals. All245 prior C bodies, rows, byte credits and APIs remain
 unchanged, including the corrected fixed-division148+separate36 metadata.
 Only these two complete own routines add320 bytes, taking the own ledger
 to175 functions /20,624 bytes.
+
+Round 83's independently verified local-rotation36 wrapper is SF3-derived
+shared C, not a third own matrix function. The entire175-function own
+ledger, both matrix bodies, canonical transpose64 and SDK148+36 metadata
+remain unchanged and counted once.
 
 Rebuild against the local retail executable:
 

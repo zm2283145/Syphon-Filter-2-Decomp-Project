@@ -88,8 +88,8 @@ SF2 state word. Three later SDK imports include a separately adapted
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
-and a32-byte frame-node update wrapper.
-All forty-seven C bodies were adapted under SF3's MIT license
+and32/36-byte frame-node/local-rotation wrappers.
+All forty-eight C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -112,6 +112,7 @@ the resulting bytes exactly.
 | `EGSDeviceGraphicsSetResolution` | `0x80021F64` | `0x800217C0` | 36 |
 | `EGSDeviceGraphicsGetResolution` | `0x80021F88` | `0x800217E4` | 32 |
 | `EGSFrameUpdateNode` | `0x80024C14` | `0x80024470` | 32 |
+| `EGSFrameRotateLocalYXZ` | `0x8002504C` | `0x800248A8` | 36 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -311,6 +312,21 @@ additional C or a guessed16-byte layout. Newly authenticated SF3 `d6705ce`
 local-rotation36 remains a queued lead pending independent SF2 grounding.
 No private peer source is consumed and no cross-game similarity alone
 receives credit.
+
+Round 83 adapts only SF3 `d6705ce`'s published local-rotation36 body and
+required declarations; its include is the only source-body change.
+Complete public C matches both actual SF2 inputs and the whole named
+January entry under the first unchanged natural CDK/G8/G0 profile.
+Full224-byte helper identity is established before the wrapper by unique
+500/792/104-byte engine references and mapped SDK16/656/272 contexts.
+Only specifically decoded data/call/jump relocations differ; no helper,
+SDK, table, parent60 or extra source is credited. The same full frame
+pointer is passed twice, the opaque rotation pointer unchanged, and the
+full returned word forwarded without guards, narrowing or layout growth.
+All247 previous rows/C bodies/APIs remain unchanged, including own
+matrix320 and canonical transpose64. Only36 adds SF3 credit, now
+forty-eight functions /3,752 main bytes. SF3 `3c569cf`'s public orientation
+and local-Z sources are authenticated future leads, not automatic matches.
 
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as

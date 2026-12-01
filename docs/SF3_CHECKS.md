@@ -742,6 +742,46 @@ and is reused without changing its byte-pointer API or adding credit;
 footprint evidence only, not extra SDK C. All forty-seven SF3-derived
 rows, source bodies and APIs remain unchanged and counted once.
 
-See the [shared-code batch](SHARED_CODE.md) for the forty-seven independently
+Round 83 adapts only authenticated SF3 `d6705ce`
+`frame_rotate_local_yxz.c` blob
+`65c0dad945e6223bde210f4e25a67b17b9ac30af` and required declarations from
+authenticated header blob `08c78944c0a6b65ab9ca7be0d0d38422594005b2`.
+The include is the only C-body change. The complete36-byte function
+matches native `0x800248A8` on both actual inputs and whole named January
+`0x800245F0` under the initial unchanged natural CDK/G8/G0 profile.
+The name and interval are excluded against both ledgers before compilation.
+
+Identity is not generic wrapper matching or an address shift.
+The entire `EGSFrameRotateYXZ`224 at actual `0x800247C8` / January
+`0x80024510` has one complete relocated shape. Its six genuine call
+operands independently lead to full `GetRotationMatrix`500,
+`SetRotationMatrix`792 and `RotationMatrixOrthonormalize`104 references
+and mapped SDK `memset`16, `RotMatrixYXZ`656 and `MulMatrix0`272 contexts.
+The complete wrapper has one hit only after binding that real helper.
+No helper or SDK interval becomes new C or an inferred SDK function boundary.
+
+The strict J-only preflight correctly finds no Get500 or SDK656 hit.
+The complete Get500 differs only in genuine calls/jumps and nine decoded
+LHU addresses into the named engine identity view, January `0x8010A300`
+to actual `0x8010C3B4`, at the same halfword offsets0..16.
+This is distinct from SDK `GsIDMATRIX`; no identity contents, immutability,
+runtime value or allocation is inferred. SDK656 differs only in closed
+relative jumps and six indexed LW table-base operands, named
+`rcossin_tbl` January `0x801158F0` to actual `0x80117D98`.
+Those exact instruction/data roles are checked independently on both
+actual inputs; no arbitrary masking or C-matcher policy changes are made.
+
+The existing frame pointer is passed twice without dereferencing any
+fields; the full opaque rotation pointer and full returned word are
+preserved. There is no guard, status filtering, units, rotation layout,
+return/argument narrowing or original formal ABI claim. No new assembly,
+constraints, volatile, barriers, padding or flags are introduced.
+All247 prior records/C bodies/APIs and the entire own175 ledger remain
+unchanged. Only36 adds credit, now48 SF3-derived routines /3,752 main bytes.
+SF3 `3c569cf`'s two newly authenticated public orientation/local-Z bodies
+and required header delta are queued for separate native validation, not
+automatic C; held parent60/private SDK sources remain untouched.
+
+See the [shared-code batch](SHARED_CODE.md) for the forty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

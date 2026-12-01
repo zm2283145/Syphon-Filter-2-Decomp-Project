@@ -472,3 +472,9 @@ matrix136/184 callers are own SF2 reconstructions, not SF1 imports.
 The existing SF1-derived solver at `0x80023508` corroborates inverse's
 boundary but keeps its original source, API, row and sole credit.
 All twenty-five SF1-derived routines remain unchanged and counted once.
+
+Round 83 checks SF1 still at `dfe9c8a` and imports only the independently
+verified SF3 `d6705ce` local-rotation36 source. No SF1 source cohort,
+point92/76 variant, private SDK draft or unverified frame parent is
+imported or rescanned. The new SF3 orientation/local-Z report remains a
+separate queued lead; it is not an SF1 or SF2 C certificate by similarity.
