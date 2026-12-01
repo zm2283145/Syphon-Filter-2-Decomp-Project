@@ -714,6 +714,43 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "fileSetCdLocation",
+      "address": "0x8002619C",
+      "size": 152,
+      "target_sha256": "9513b84a8a0723e5534c66ad5df79246443e9bc777c676851f3afc893bbea70a",
+      "source_path": "src/recovered/file_cd_location.c",
+      "sf2_prototype_address": "0x8002616C",
+      "sf2_prototype_size": 152,
+      "sf2_prototype_symbols": {
+        "CdControl": "0x800F3CD0",
+        "fileCallErrorCallback": "0x8002667C"
+      },
+      "linker_symbols": {
+        "CdControl": "0x800F5DB0",
+        "fileCallErrorCallback": "0x800266AC"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_call_relocation_offsets": ["0x3C", "0x54", "0x70"],
+        "retail_direct_callers": ["0x80026380", "0x80026610"]
+      },
+      "callee_bindings": {
+        "CdControl": {
+          "address": "0x800F5DB0",
+          "sf2_prototype_address": "0x800F3CD0",
+          "validated_size": 316,
+          "target_sha256": "f7174f47d429ea672f099189428c0280715d352d2a8f32ee17808e4deb55739c",
+          "prototype_data_relocation_offsets": ["0x30", "0x3C", "0x64", "0x78", "0xD0", "0x100"],
+          "prototype_call_relocation_offsets": ["0x94", "0xBC", "0xE0"],
+          "c_credit": false,
+          "notes": "Complete named SDK interval agrees except decoded data/call relocations. Binding evidence only, not reconstructed C or extra matched bytes."
+        }
+      },
+      "behavior_notes": "Natural status-first pretest attempts at most ten command2 calls with file+12 and null result. Command21/null/null follows only a return exactly1. Any final nonzero status is success0; zero retries, and ten unsuccessful attempts call the actual error callback with37 then return37.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "EGSFileGetBufferSize",
       "address": "0x800263C4",
       "size": 80,
@@ -730,6 +767,37 @@
       },
       "behavior_notes": "Returns one without writing for a null input or output pointer. Negative signed field+8 copies raw size word+4; otherwise rounds the unsigned word with wrapping +2047 then logical right/left shifts by11. Returns zero after writing; no original object type is inferred.",
       "assembler_flags": []
+    },
+    {
+      "name": "EGSFileRewind",
+      "address": "0x800265A8",
+      "size": 132,
+      "target_sha256": "1728a783a78257c10e230073254679831e68e033630cb937f111a4d1c10074cf",
+      "source_path": "src/recovered/core_round47.c",
+      "sf2_prototype_address": "0x80026578",
+      "sf2_prototype_size": 132,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gIsStreamingFlag": "0x8011CCF0",
+        "EGSFileStreamPause": "0x80026924",
+        "fileSetCdLocation": "0x8002616C"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gIsStreamingFlag": "0x8011EE50",
+        "EGSFileStreamPause": "0x80026910",
+        "fileSetCdLocation": "0x8002619C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x34"],
+        "prototype_internal_jump_offsets": ["0x14", "0x2C"],
+        "prototype_call_relocation_offsets": ["0x44", "0x68"],
+        "retail_direct_callers": ["0x80026C24"]
+      },
+      "behavior_notes": "Null file returns1; a negative kind word+8 returns4. Byte streaming flag exactly1 pauses with argument0 regardless of stream-pointer identity. After the call, copies four alignment-one location bytes0..3 to12..15, resets word+16 from size+4, and returns fileSetCdLocation's actual status. The four-byte view is not an inferred original structure type.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
     },
     {
       "name": "EGSFileClose",
@@ -774,6 +842,33 @@
         }
       },
       "behavior_notes": "Null root or handle returns one. Pauses with argument1 only for byte flag exactly1 and the matching stream handle. Reloads the handle after the call, marks only slot+4 with 0xCACACACA, clears the caller's handle word, and returns zero.",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
+      "name": "fileCallErrorCallback",
+      "address": "0x800266AC",
+      "size": 40,
+      "target_sha256": "eb3ec2804cfd0ccab208de72c752fbacbb4a5604751e81c03360bcdca0edc2a9",
+      "source_path": "src/recovered/core_round47.c",
+      "sf2_prototype_address": "0x8002667C",
+      "sf2_prototype_size": 40,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gFileErrorCallback": "0x8011CD00"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gFileErrorCallback": "0x8011EE60"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0"],
+        "retail_direct_callers": [
+          "0x8002620C", "0x800262E4", "0x8002639C",
+          "0x80026578", "0x8002678C", "0x80026A34"
+        ]
+      },
+      "behavior_notes": "Invokes the separately mapped callback only when non-null, forwarding the full error word unchanged without byte narrowing or a fabricated default handler. The declared call-view does not recover an original callback-return prototype.",
       "assembler_flags": ["--dont-force-G0"]
     },
     {

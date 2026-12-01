@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.2909945,
+    "fuzzy_match_percent": 1.3228272,
     "total_code": "1017820",
-    "matched_code": "13140",
-    "matched_code_percent": 1.2909945,
+    "matched_code": "13464",
+    "matched_code_percent": 1.3228272,
     "matched_data_percent": 100.0,
-    "total_functions": 1919,
-    "matched_functions": 154,
-    "matched_functions_percent": 8.025013,
+    "total_functions": 1920,
+    "matched_functions": 157,
+    "matched_functions_percent": 8.177083,
     "complete_data_percent": 100.0,
-    "total_units": 250
+    "total_units": 253
   },
   "units": [
     {
@@ -3549,33 +3549,62 @@
       }
     },
     {
-      "name": "Unrecovered_8002619C_800263C4",
+      "name": "fileSetCdLocation",
       "measures": {
-        "total_code": "552",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "552",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8002619C",
+          "name": "fileSetCdLocation",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/file_cd_location.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80026234_800263C4",
+      "measures": {
+        "total_code": "400",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "400",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80026234",
           "size": "400",
           "metadata": {},
-          "address": "152"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -3618,18 +3647,18 @@
       }
     },
     {
-      "name": "Unrecovered_80026414_8002662C",
+      "name": "Unrecovered_80026414_800265A8",
       "measures": {
-        "total_code": "536",
+        "total_code": "404",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "536",
+          "size": "404",
           "metadata": {}
         }
       ],
@@ -3639,16 +3668,45 @@
           "size": "404",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_800265A8",
-          "size": "132",
-          "metadata": {},
-          "address": "404"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSFileRewind",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "132",
+        "matched_code": "132",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "132",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSFileRewind",
+          "size": "132",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round47.c"
       }
     },
     {
@@ -3687,9 +3745,44 @@
       }
     },
     {
-      "name": "Unrecovered_800266AC_80026D04",
+      "name": "fileCallErrorCallback",
       "measures": {
-        "total_code": "1624",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "fileCallErrorCallback",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round47.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800266D4_80026D04",
+      "measures": {
+        "total_code": "1584",
         "matched_data_percent": 100.0,
         "total_functions": 3,
         "complete_data_percent": 100.0,
@@ -3698,14 +3791,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1624",
+          "size": "1584",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800266AC",
-          "size": "612",
+          "name": "Unknown_800266D4",
+          "size": "572",
           "metadata": {},
           "address": "0"
         },
@@ -3713,13 +3806,13 @@
           "name": "Unknown_80026910",
           "size": "336",
           "metadata": {},
-          "address": "612"
+          "address": "572"
         },
         {
           "name": "Unknown_80026A60",
           "size": "676",
           "metadata": {},
-          "address": "948"
+          "address": "908"
         }
       ],
       "metadata": {

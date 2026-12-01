@@ -7,6 +7,7 @@
 typedef uint32_t SfAddress;
 typedef struct SfOffset4 { uint32_t word[4]; } SfOffset4;
 typedef struct SfFileSlot { uint32_t word[5]; } SfFileSlot;
+typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation;
 typedef struct SfListNode {
     uint32_t value;
     SfAddress previous, next;
@@ -167,6 +168,10 @@ void FileCloseFog(void);
 uint32_t EGSFileGetBufferSize(const uint8_t *file, uint32_t *size);
 int32_t EGSFileClose(SfAddress *file);
 SfAddress FindFreeFile(void);
+int32_t fileSetCdLocation(SfFileSlot *file);
+int32_t EGSFileRewind(SfFileSlot *file);
+void fileCallErrorCallback(int32_t error);
+int32_t CdControl(uint8_t command, const SfCdLocation *parameters, uint8_t *result);
 void EGSFileStreamPause(int32_t mode);
 void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
@@ -315,6 +320,7 @@ extern SfAddress gStreamFilePointer;
 extern uint8_t gIsStreamingFlag;
 extern SfFileSlot gFileArray[5];
 extern uint8_t sf2_files_initialized;
+extern void (*gFileErrorCallback)(int32_t error);
 extern uint8_t gTerrainStreamPause;
 extern uint8_t cdError[];
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);

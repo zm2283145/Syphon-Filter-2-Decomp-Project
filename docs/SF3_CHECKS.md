@@ -242,6 +242,14 @@ The independent SF2 close and five-slot allocation source is shared
 with complete intervals and per-global bindings; the pause helper
 is external binding evidence only, not a C promotion or SF3 import.
 
+Round 47 refreshes published SF3 `fa736ba`: its two file-helper
+confirmations derive from already published SF2 Round 45, not new
+SF2 imports. The 152-entry scan leaves only the known wrong-global
+getter new. Own SF2 location-retry, rewind, and optional error-callback
+C is shared next; exact stream-byte tests, four-byte location copying,
+ten-attempt failure behavior, and original per-global identities
+must be checked independently rather than inferred from the module order.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

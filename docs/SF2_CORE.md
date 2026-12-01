@@ -43,8 +43,11 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSMiscBitCopy` | `0x80025E84` | 212 | Copies forward in alignment-selected 1/2/4-byte units, rounding a positive bit remainder up to a whole unit |
 | `FileCloseFog` | `0x8002605C` | 48 | Closes through the mapped fog file-pointer word when its separate header word is nonzero, then clears the header |
 | `FindFreeFile` | `0x80026114` | 136 | Initializes five free markers once, claims the first free slot, or returns zero |
+| `fileSetCdLocation` | `0x8002619C` | 152 | Retries the original CD-location/seek sequence up to ten times and surfaces failure through the error callback |
 | `EGSFileGetBufferSize` | `0x800263C4` | 80 | Copies the raw size for a negative kind word, otherwise rounds the unsigned size to 2 KiB with wrapping arithmetic |
+| `EGSFileRewind` | `0x800265A8` | 132 | Checks kind, conditionally pauses, copies the four-byte location, resets remaining size, and returns the seek status |
 | `EGSFileClose` | `0x8002662C` | 128 | Conditionally pauses the matching stream, reloads and marks the slot free, then clears the caller's handle |
+| `fileCallErrorCallback` | `0x800266AC` | 40 | Forwards the unchanged error word through a non-null mapped callback |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
@@ -118,8 +121,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **9,876 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **13,140 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **10,200 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **13,464 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -534,6 +537,43 @@ order before the loop counter initialization. It emits no instructions,
 uses no fixed registers, and does not change any tool. The bounded
 five-word slot view describes the measured stride, not an original
 structure declaration.
+
+Round 47 adds three complete file-module bodies, 324 bytes, exact on
+both actual discs. All three are natural C: the existing PSX profile
+matches `fileSetCdLocation` and `EGSFileRewind`, while the default CDK
+profile matches `fileCallErrorCallback`. No inline assembly or constraints
+are used in this round.
+
+The 152-byte location helper has the original status-first condition
+`while (!status && attempt++ < 10)`. It retries command 2 with file
+offset 12 and a null result pointer, and issues command 21 with null
+arguments only when the first call returned exactly one. Any nonzero
+final status returns success zero; ten unsuccessful attempts call
+the actual error dispatcher with 37 and return 37. Reordering the
+short-circuit operands or rewriting this as an unconditional loop
+with a break changes the old compiler's control flow and does not
+reproduce the executable.
+
+The external SDK `CdControl` binding at `0x800F5DB0` is independently
+grounded against the complete named January 316-byte body at
+`0x800F3CD0`: six data-address and three call relocations are the
+only differences. That reference evidence receives no C-match bytes.
+
+The 132-byte rewind body at `0x800265A8`, January `0x80026578`,
+returns one for null and four for a negative kind word at offset 8.
+A streaming byte exactly one invokes pause with zero, without the
+stream-handle equality test used by close. It then copies exactly four
+alignment-one bytes from offset 0 to 12, producing the observed
+LWL/LWR and SWL/SWR pairs, copies size offset 4 to offset 16,
+and propagates the actual location helper's status.
+
+The 40-byte dispatcher at `0x800266AC`, January `0x8002667C`,
+loads the separately named `gFileErrorCallback` at `0x8011EE60`,
+versus January `0x8011CD00`. A null pointer does nothing; otherwise
+the full error argument is forwarded without byte narrowing.
+Its six actual direct callers and both other complete entry/caller
+proofs are recorded in the manifest. The bounded location byte-view
+and callback call-view do not claim original structure or return types.
 
 Rebuild against the local retail executable:
 

@@ -182,3 +182,10 @@ warning is not treated as fresh C-match evidence. No SF1 C import is credited.
 The independently reconstructed file-close and five-slot allocator
 are shared with complete source, actual stream/global bindings,
 marker semantics, and both-disc exact comparisons.
+
+Round 47 refreshes the active SF1 ledger at HEAD `c62bcad`: 191
+entries, now source-current, still 20 unique SF2 raw hits and no
+new spans. Pending ledger entries are not attributed to the old
+published commit, and this scan grants no new SF2 C credit.
+The independently reconstructed location-retry, rewind, and error
+dispatcher are shared as new source leads with their actual bindings.
