@@ -553,3 +553,10 @@ actual/January native and first-C proofs, not imported SF1 source.
 The public `65db222` Tan100 cohort remains canonical and excluded
 before body import or compilation. All25 SF1-derived rows, bodies,
 APIs and byte credits remain unchanged.
+
+Rounds 97-98 add no SF1 imports. The allocator-lock48 timebox remains
+private/nonmatching; only independently reconstructed own SF2
+`snd_GetTick`12 receives new C credit after whole native producer/getter
+grounding and both actual/January C proofs. Public SF1 `65db222`
+remains canonically excluded; all25 SF1-derived records, bodies,
+APIs and byte credits stay unchanged.

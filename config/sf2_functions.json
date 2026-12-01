@@ -8863,6 +8863,228 @@
         "limits": "Initializer72 was reference-only R94, now separately C-verified R96 after FIRSTpublicactual+January proof. Wholeuniquepaired28/72 roots and BOTHMAPorder names before C; all8 actualGPstores decoded individually, no blindglobaldelta/GP-only identity. Getter28/bootGP/data bindings do NOT add C thisround."
       },
       "behavior_notes": "Preserve fullwordzero stores gNeedsAllocator, gVoiceAllocationBlocked, gTickAttentionNeeded BEFORE reverseindices23..0 word0 stores at72 stride, THEN gAwaitingKeyOn, gAwaitingKeyOff, gKeyedOnVoices, gKeyedOffVoices, gReverbVoices. No other word/byte/tail/SDKglobal touched; no gVoiceAllocatorInUse clear/extra guard/callee or fabricated returnstatus. VoidC retains natural nativeV0scratch/no originalformalreturnABI claim. 24 observed touched positions do NOT establish totalcapacity/allocation/original record type or initialize68byte tails. Compatibleexisting incompletebytearray addressview, alignedword stores/no newtypes or dataemission. Eight named GPword externs are observed minimum4 views, not originaltypes/flagmeaning/runtimevalidity claims. Closed72/JR64+NOP68/all18instructions reachable; canonical getter28/boot/data remain unchanged/countonce/no extra credit."
+    },
+    {
+      "name": "snd_GetTick",
+      "address": "0x80104d30",
+      "size": 12,
+      "target_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642",
+      "source_path": "src/recovered/sound_tick.c",
+      "linker_symbols": {
+        "sf_sound_tick_word": "0x8011f464",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x80102930",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c",
+      "sf2_prototype_symbols": {
+        "sf_sound_tick_word": "0x8011d30c",
+        "_gp": "0x8011CACC"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both-order named January snd_GetTick12 and complete uniquely qualified paired snd_SoundTickHandler496 context508. ActualgenuineUnlock80 JAL identifies same496entry independently; canonicalInit72/getter28 data and established bootGP corroborated. No peer/vendor/private SDK source imported.",
+      "compiler_control": "FIRST ordinary private and identical FIRSTpublic C EXACT wholeBOTHactual+wholeJanuary. DefaultCDK/G8 with EXISTING nativeSDA dont-force-G0 and explicit _gp for the genuine GP-relative LW. No alternatives/compilergrid/newflags/qualifiers/asm/barriers/constraints/artificial uses/padding/ABI forcing/matcherchanges.",
+      "native_identity_context": {
+        "name": "snd_GetTick",
+        "original": "0x80102930",
+        "actual": "0x80104d30",
+        "size": 12,
+        "target_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642",
+        "original_sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c",
+        "word_original": "0x8011d30c",
+        "word_actual": "0x8011f464",
+        "whole_paired_handler496_getter12_unique_hits": [
+          [
+            "0x80102740"
+          ],
+          [
+            "0x80104b40"
+          ],
+          [
+            "0x80104b40"
+          ]
+        ],
+        "handler_reference_only": {
+          "name": "snd_SoundTickHandler",
+          "original": "0x80102740",
+          "actual": "0x80104b40",
+          "size": 496,
+          "target_sha256": "8b845075cbda97f09bcf9c34b2d2c6cd0ba072cfdc8050fd4e17b9b5d6dd351f",
+          "original_sha256": "5ada1d66049ab739aa0984cdd1cfd22eb4061ab9042b83da1359e1529744559d",
+          "decoded_adjacent_absolute_pairs": [
+            {
+              "high_site": 64,
+              "low_site": 68,
+              "original": "0x8011d2cc",
+              "actual": "0x8011f424",
+              "original_map_name": "gVoiceAllocatorInUse"
+            },
+            {
+              "high_site": 84,
+              "low_site": 88,
+              "original": "0x8011d2c4",
+              "actual": "0x8011f41c",
+              "original_map_name": "gTickAttentionNeeded"
+            },
+            {
+              "high_site": 124,
+              "low_site": 128,
+              "original": "0x80142fe0",
+              "actual": "0x80141a70",
+              "original_map_name": "gEnvelopeStatus"
+            },
+            {
+              "high_site": 132,
+              "low_site": 136,
+              "original": "0x80142fc8",
+              "actual": "0x80141a58",
+              "original_map_name": "gAutoFreeState"
+            },
+            {
+              "high_site": 140,
+              "low_site": 144,
+              "original": "0x80142830",
+              "actual": "0x801412c0",
+              "original_map_name": "gChannelStatus"
+            },
+            {
+              "high_site": 164,
+              "low_site": 168,
+              "original": "0x8011d2d4",
+              "actual": "0x8011f42c",
+              "original_map_name": "gAwaitingKeyOn"
+            },
+            {
+              "high_site": 216,
+              "low_site": 220,
+              "original": "0x8011d2e0",
+              "actual": "0x8011f438",
+              "original_map_name": "gKeyedOffVoices"
+            },
+            {
+              "high_site": 256,
+              "low_site": 260,
+              "original": "0x8011d2dc",
+              "actual": "0x8011f434",
+              "original_map_name": "gKeyedOnVoices"
+            }
+          ],
+          "decoded_gp_bindings": [
+            {
+              "site_offset": 32,
+              "original": "0x8011d31c",
+              "actual": "0x8011f474",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 48,
+              "original": "0x8011d318",
+              "actual": "0x8011f470",
+              "original_map_name": "gLockMasterTick"
+            },
+            {
+              "site_offset": 72,
+              "original": "0x8011d31c",
+              "actual": "0x8011f474",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 100,
+              "original": "0x8011d30c",
+              "actual": "0x8011f464",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 112,
+              "original": "0x8011d30c",
+              "actual": "0x8011f464",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 384,
+              "original": "0x8011d310",
+              "actual": "0x8011f468",
+              "original_map_name": "g_sndproc_MIDITickProc"
+            },
+            {
+              "site_offset": 408,
+              "original": "0x8011d314",
+              "actual": "0x8011f46c",
+              "original_map_name": "g_sndproc_XATickProc"
+            },
+            {
+              "site_offset": 448,
+              "original": "0x8011d31c",
+              "actual": "0x8011f474",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 496,
+              "original": "0x8011d30c",
+              "actual": "0x8011f464",
+              "original_map_name": null
+            }
+          ],
+          "genuine_jal_fields": [
+            {
+              "site_offset": 24,
+              "original": "0x80102f00",
+              "actual": "0x80105300"
+            },
+            {
+              "site_offset": 116,
+              "original": "0x800fad00",
+              "actual": "0x800fd38c"
+            },
+            {
+              "site_offset": 192,
+              "original": "0x8010580c",
+              "actual": "0x80107c0c"
+            },
+            {
+              "site_offset": 240,
+              "original": "0x800fac80",
+              "actual": "0x800fd30c"
+            },
+            {
+              "site_offset": 332,
+              "original": "0x800fada4",
+              "actual": "0x800fd430"
+            },
+            {
+              "site_offset": 376,
+              "original": "0x80102a50",
+              "actual": "0x80104e50"
+            },
+            {
+              "site_offset": 432,
+              "original": "0x800fabcc",
+              "actual": "0x800fd258"
+            },
+            {
+              "site_offset": 440,
+              "original": "0x800fab40",
+              "actual": "0x800fd1cc"
+            },
+            {
+              "site_offset": 452,
+              "original": "0x80102f18",
+              "actual": "0x80105318"
+            }
+          ],
+          "internal_jump_sites": [
+            92,
+            248,
+            296
+          ],
+          "limits": "Wholeclosed496/JR488+SPdelay492 native context ONLY/no handler/callee/data C. All124 nativeinstructions reachable reviewed CFG; allbranchimmediates unchanged and genuineJ destinations same in-spanoffsets; two realJALR not normalized. Only explicit adjacentLUI+lowpairs, realGPfields and genuineJAL fields relocate. Canonicalinitializer/getter array and GPword roles independently corroborate absolute references. Paired508 nongeneric identity, not generic12getter or GP delta."
+        },
+        "limits": "FIRSTpublic getter12 now separately C-verified BOTHactual+wholeJanuary. Whole508 nativehandler496/getter12 nongenericcontext BEFOREC; originalBOTHMAPnames/explicitrelocationfields/canonicalSDKdata co-bindings/startupGP verified. Handler496, Unlock80, bootGP/data/callees remain REFERENCEONLY/no extraC. Generic12 shape or GP delta alone NOT identity."
+      },
+      "behavior_notes": "Return FULL mutableword at original8011D30C/actual8011F464 without normalization, narrowing, status or timeunit/rate/wallclock claims. Authored sf_sound_tick_word alias is anonymous minimum4 addressview, NOT originalSDKglobalname/type/owner/allocation/initialvalue/enum/ABI; no dataemission. Handler100LW/108ADDIU1/112SW and getter496LW independently co-bind sameword, but handler increments only onpath after its earlier checks. GetterCLOSED12/JR4+NOP8/all3instructions reachable/no alignmentcredit. Handler496closed/JR488+SPdelay492 and callerUnlock80 only nativecontext, no APIs/C/callee/arraydata credit. All259 priorrows/C/APIs/shared78 unchanged; R97SDKLock48 nonmatch remains private and is not retried this round."
     }
   ]
 }

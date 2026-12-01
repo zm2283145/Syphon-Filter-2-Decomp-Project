@@ -193,9 +193,10 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `SetDrawMove` | `0x80100200` | 96 | Builds the observed move packet, preserving its leading three bytes and still writing all command words for zero extents |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
+| `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 181 routines add **21,352 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,044 main bytes** and **52 `INIT.OVL` bytes**.
+These 182 routines add **21,364 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **27,056 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1822,6 +1823,46 @@ Only the new initializer72 receives credit. Getter28, startup GP,
 data bindings and all258 previous rows, bodies and APIs remain
 unchanged and counted once; the shared78 ledger is unchanged.
 Previously stopped GPU, frame and sound-query drafts remain private.
+
+Round 97's newly inspected `snd_LockVoiceAllocator`48 remains private
+and uncredited. The FIRST ordinary CDK source emits48 nonmatching
+bytes: a merged return and J replace the two native returns. One
+unchanged-source existing PSX control emits52 nonmatching bytes.
+No source variants, qualifier, padding, flag or ABI forcing follow.
+The full nonzero input is stored to `gNeedsAllocator` when busy;
+it is not narrowed or assumed boolean. The native unlock later loads,
+clears and indirectly calls that full word, but no original callback
+type or ABI is inferred. No public lock/unlock API is added.
+
+Round 98 adds only `snd_GetTick`12 at actual `0x80104D30`, named
+January `0x80102930`. BEFORE C, the complete adjacent
+`snd_SoundTickHandler`496 plus getter12 forms a unique508-byte
+context in all three inputs. Both original MAP orders name both
+entries. Only eight explicit adjacent LUI/low address pairs, genuine
+GP-relative fields and genuine JAL fields relocate; the three real
+internal J destinations retain their exact in-span offsets. All
+branch fields and both indirect calls remain exact. Canonical SDK
+initializer72/getter28 data roles and real startup GP are independently
+rechecked. No generic getter shape or GP delta alone establishes identity.
+
+The handler's real LW100 / wrapping increment108 / SW112 and the
+getter's LW at496 co-bind the anonymous word at January `0x8011D30C`
+/ actual `0x8011F464`. Authored `sf_sound_tick_word` is only a mutable
+minimum4 address view, not an official SDK global name, original type,
+owner, allocation, initial value or time unit. The handler increments
+only on the path after its earlier checks; no clock rate, wall-clock,
+normalization, valid-state or original ABI claim is made.
+
+FIRST ordinary private and identical FIRST public C reproduce the
+complete12 on both actual inputs and the whole January original,
+using default CDK/G8 and the existing native SDA path with explicit
+`_gp`. JR4/NOP8 closes12 bytes; all three instructions are reachable.
+No source alternatives, new flags, types, data emission, qualifiers,
+assembly, constraints, barriers, padding or instruction forcing are used.
+The closed496-byte handler, native unlock80, callees, startup and
+data bindings remain reference-only, with no C or padding credit.
+All259 previous rows, bodies and APIs and the shared78 ledger stay
+unchanged; stopped lock48 and earlier private drafts are not retried.
 
 Rebuild against the local retail executable:
 

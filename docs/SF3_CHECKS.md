@@ -996,6 +996,14 @@ credited once. SF3's private GetDispEnv52 nonmatch is a reference-only
 report, not a source import or retry. All53 SF3-derived rows, bodies,
 APIs and4,308 main bytes, and the complete shared78 ledger, stay unchanged.
 
+Rounds 97-98 add no SF3 imports. The own lock48 timebox remains
+private/nonmatching; only own `snd_GetTick`12 receives C credit
+after the complete native handler496/getter12 context is independently
+grounded. All53 SF3-derived records, bodies, APIs and4,308 main bytes
+remain unchanged. New public `dbe5e4d` arccos80 source/header metadata
+`9d1685f8`/`801d2088` is authenticated only and queued for independent
+SF2 native preflight, not read or compiled as C and not automatic credit.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
