@@ -86,8 +86,9 @@ A later pause predicate uses an independently bound scalar view of an existing
 SF2 state word. Three later SDK imports include a separately adapted
 80-byte packet-free variant. Two later ports add the 20-byte angle setter
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
-initializer, 40-byte direction reset and 112-byte HMD sort offset.
-All forty C bodies were adapted under SF3's MIT license
+initializer, 40-byte direction reset, 112-byte HMD sort offset and
+88/72-byte point-source controls.
+All forty-two C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -97,6 +98,8 @@ the resulting bytes exactly.
 | `EGSDisplayPacketAreaFree` | `0x80015D50` (108-byte variant) | `0x80015910` | 80 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
 | `EGSDisplayGetPointSector` | `0x80017108` | `0x80016CAC` | 208 |
+| `EGSDisplayPointSourceOn` | `0x800179E0` | `0x80017584` | 88 |
+| `EGSDisplayPointSourceOff` | `0x80017A38` | `0x800175DC` | 72 |
 | `EGSDisplayFlashlightFrame` | `0x80017AD4` | `0x80017678` | 20 |
 | `EGSDisplaySetCollideXZ` | `0x80017C50` | `0x800177F4` | 16 |
 | `EGSDisplaySetCollideY` | `0x80017C60` | `0x80017804` | 12 |
@@ -134,8 +137,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **4,776 exact main-code bytes** in
-64 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **4,936 exact main-code bytes** in
+66 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -243,6 +246,29 @@ constraints, barriers, new flags or matcher changes. Five final public
 whole-C checks cover both actual inputs and the equivalent January
 coordinate112 only; no extra callee, neighbor, overlay or native-core
 credit is taken.
+Round 75 adapts only SF3 `3d82a19`'s point-source controls, retaining
+the public function bodies with include/head names changed. The 88-byte
+On at `0x80017584` and 72-byte Off at `0x800175DC` reproduce both actual
+inputs and complete named January `0x800174F4` / `0x8001754C` bodies
+with first natural PSX/G8/SDA C (six final whole-function checks).
+The known params12 ends at On, and Off ends at known FlashlightInit,
+corroborating the complete 160-byte interval. Both real call operands
+reuse native ListAdd100 / ListRemove172; no child implementation or
+whole cross-build callee equivalence is inferred.
+
+The genuine GP+0x40 address producers bind actual `gPointSourceList`
+at `0x8011ECA4` / named January `0x8011CB0C`. This is a minimum four-byte
+extern view, not allocated storage or an inferred list capacity.
+On's combined node-nonzero OR frame-zero guard returns zero. Otherwise
+it passes the full light address to Add, stores the returned full node
+word and returns one even when that node result is zero. Off returns
+zero for an absent node; otherwise it calls Remove, then clears the
+node and returns one. No allocation/removal-success check, null-light
+guard, reordered clear or altered return contract is introduced.
+The minimum eight-byte light accesses do not claim a full original type.
+SF3 credits an unverified retained SF1 algorithm lead for On, not an
+SF1 exact C implementation; these two ports are counted only as
+SF3-derived C, not duplicated in the SF1 or native-core totals.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,

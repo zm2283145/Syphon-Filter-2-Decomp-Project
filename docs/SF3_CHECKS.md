@@ -614,6 +614,24 @@ added. The newly authenticated `3d82a19` point-source160 delta is queued
 for the next bounded round without automatic credit. SF1's new `f73e24b`
 coordinate112 is separately attributed after independent SF2 validation.
 
-See the [shared-code batch](SHARED_CODE.md) for the forty independently
+Round 75 resolves the queued `3d82a19` point-source160 source. Both final
+public bodies independently match both actual inputs and both complete
+named January originals with first natural PSX/SDA. Known params and
+flashlight boundaries, full call shapes, canonical native Add100/Remove172
+and the mapped head owner corroborate the interval, not GP+0x40 alone.
+On preserves the combined negative guard and returns one even after an
+Add result of zero; Off removes before clearing the node. Separate
+minimum head4/light8 access views allocate nothing or assert capacities.
+The source's retained SF1 algorithm attribution is not an SF1 C import.
+
+Only the three newly published helper-source/header deltas at `3beee39`
+are authenticated next. All are already canonical SF2 routines, so they
+are excluded before compiler work. SF3's genuine relocation count133
+does not replace SF2's independently verified132 or establish January
+whole-C equivalence; its distinct debug-call bracket/adjacency likewise
+does not alter SF2's local evidence. No unchanged cohort or duplicate
+helper credit is added.
+
+See the [shared-code batch](SHARED_CODE.md) for the forty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

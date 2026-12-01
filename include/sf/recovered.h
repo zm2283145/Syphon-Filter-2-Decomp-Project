@@ -597,6 +597,9 @@ void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
 int32_t EGSDisplayFogOn(uint8_t *display);
 void EGSDisplayPointSourceInit(uint8_t *light);
+uint32_t EGSDisplayPointSourceOn(uint32_t *light);
+uint32_t EGSDisplayPointSourceOff(uint32_t *light);
+extern SfAddress gPointSourceList;
 void EGSDisplayPointSourceParams(uint8_t *light, int16_t parameter,
                                   uint32_t value);
 void EGSDisplayFlashlightParams(uint32_t *light, uint32_t x, uint32_t y,

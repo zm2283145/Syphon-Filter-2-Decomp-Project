@@ -420,3 +420,9 @@ The authored void API does not claim scratch V0, an original full type,
 portable overlap semantics or SF1's separate host/guest compatibility
 contract. Only 112 new SF1-derived bytes are added; the separately
 imported SF3 sort112 and previous native helpers retain their attribution.
+
+Round 75 checks SF1 still at `f73e24b`; the coordinate112 is already
+canonical and not imported twice. The new SF3 point-On source attributes
+an algorithm idea to an unverified retained SF1 draft. That is not an
+SF1 C certificate or extra SF1 reuse: both independently validated SF2
+point controls are pinned to SF3 `3d82a19`, with the SF1 count unchanged.

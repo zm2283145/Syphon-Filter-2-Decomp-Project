@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and forty SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and forty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -1740,6 +1740,102 @@
         "return_and_overlap_limits": "Void API authored, not scratchV0 or original formal ABI proof. Exact pinned PS1 code retains ordered3/3/2 copies, not memmove/whole32B snapshot or portable partial-overlap C promise; no host compatibility model introduced.",
         "limits": "No SDK neighbor/callee C, full original declaration, allocation/capacity or runtime parent-tree claim."
       }
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "address": "0x80017584",
+      "size": 88,
+      "source_path": "src/recovered/point_source_control.c",
+      "target_sha256": "bde98b08c8e32afb0bcdd5ef781cf9eb81295a8ebb489064389cd7cb53984091",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "gPointSourceList": "0x8011eca4",
+        "EGSListAdd": "0x80025c3c"
+      },
+      "sf3_source_commit": "3d82a19cb5fad47a90bc5a01cc775d82aee72fc2",
+      "sf3_retail_address": "0x800179E0",
+      "sf3_size": 88,
+      "sf3_source_path": "src/recovered/point_source_control.c",
+      "sf3_source_git_blob": "08e211c15335efe357294dc750308d6257c71f0a",
+      "sf2_prototype_address": "0x800174f4",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "838c0a17e49c3b654c6daf523a3d20f84542216d5b7eb47953cdbe7de8cbd4e2",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011cacc",
+        "gPointSourceList": "0x8011cb0c",
+        "EGSListAdd": "0x80025a20"
+      },
+      "prototype_c_verified": true,
+      "actual_full_payload_hits": [
+        "0x80017584"
+      ],
+      "actual_main_jal_sites": [
+        "0x8006e504",
+        "0x800717ac",
+        "0x800720b0",
+        "0x80076b64"
+      ],
+      "source_adaptation": "Pinned SF3 verified public source; include and head-symbol names only. On algorithm lineage includes an unverified SF1 retained draft, NOT an SF1 C certificate/import or duplicate count.",
+      "compiler_control": "First natural PSX/G8/SDA C exact whole bothactual and whole true named originals. No assembly, constraints, volatile/barriers, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Mandatory8B light node/frame word accesses and separately linked4B head view only. No original full light/list type, allocation, capacity or neighboring/callee C credit.",
+      "native_identity_context": {
+        "known_boundary_context": "CanonicalParams17578/12 ends17584; On88 thenOff72 end at knownFlashlightInit17624. True named originals174F4/1754C.",
+        "mapped_owner": "NamedgPointSourceList old8011CB0C/current8011ECA4, both genuineGP+40 address producers; full functions and known neighbors/callees corroborate owner, not GP offset alone.",
+        "known_helpers": "ActualAdd25C3C/100 andRemove25D3C/172 unchanged/countedonce; true named originalcall operands25A20/25B20 are references, not extra callee C/wholecallee equivalence."
+      },
+      "behavior_notes": "Combined node-nonzero OR frame-zero guard returns0. Otherwise pass full light ADDRESS to knownListAdd and store returnedfullwordnode, then return1 EVEN IF node result is0. No success-shaped allocation fallback or addednullguard."
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "address": "0x800175dc",
+      "size": 72,
+      "source_path": "src/recovered/point_source_control.c",
+      "target_sha256": "789ac96ec1b7003ad1995f1dd1a77d321331ca9431721efb859a83c58ab6d32b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "gPointSourceList": "0x8011eca4",
+        "EGSListRemove": "0x80025d3c"
+      },
+      "sf3_source_commit": "3d82a19cb5fad47a90bc5a01cc775d82aee72fc2",
+      "sf3_retail_address": "0x80017A38",
+      "sf3_size": 72,
+      "sf3_source_path": "src/recovered/point_source_control.c",
+      "sf3_source_git_blob": "08e211c15335efe357294dc750308d6257c71f0a",
+      "sf2_prototype_address": "0x8001754c",
+      "sf2_prototype_size": 72,
+      "sf2_prototype_sha256": "34b0953e2a91ffc8154fd2b53cde5b546005df07aac17938afe3867318493351",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011cacc",
+        "gPointSourceList": "0x8011cb0c",
+        "EGSListRemove": "0x80025b20"
+      },
+      "prototype_c_verified": true,
+      "actual_full_payload_hits": [
+        "0x800175dc"
+      ],
+      "actual_main_jal_sites": [
+        "0x8006e094",
+        "0x80076cdc",
+        "0x80076f34",
+        "0x800771fc"
+      ],
+      "source_adaptation": "Pinned SF3 verified public source; include and head-symbol names only. On algorithm lineage includes an unverified SF1 retained draft, NOT an SF1 C certificate/import or duplicate count.",
+      "compiler_control": "First natural PSX/G8/SDA C exact whole bothactual and whole true named originals. No assembly, constraints, volatile/barriers, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Mandatory8B light node/frame word accesses and separately linked4B head view only. No original full light/list type, allocation, capacity or neighboring/callee C credit.",
+      "native_identity_context": {
+        "known_boundary_context": "CanonicalParams17578/12 ends17584; On88 thenOff72 end at knownFlashlightInit17624. True named originals174F4/1754C.",
+        "mapped_owner": "NamedgPointSourceList old8011CB0C/current8011ECA4, both genuineGP+40 address producers; full functions and known neighbors/callees corroborate owner, not GP offset alone.",
+        "known_helpers": "ActualAdd25C3C/100 andRemove25D3C/172 unchanged/countedonce; true named originalcall operands25A20/25B20 are references, not extra callee C/wholecallee equivalence."
+      },
+      "behavior_notes": "Absentnode returns0 without frame read. Otherwise pass cachedfullnode to knownRemove, THEN clear lightnode0 and return1. No remove-success inference or addednullguard."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
