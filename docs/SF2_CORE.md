@@ -60,6 +60,10 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
+| `SysSaveScreen` | `0x8002BCBC` | 56 | Pauses terrain, pushes state4 and forwards the unchanged word to the paired title-screen target |
+| `SysReallyHalt` | `0x8002BD24` | 156 | Uses the cached halt byte to stop vibration/audio, optionally close windows, push state2 and initialize text |
+| `SysHalt` | `0x8002BDC0` | 12 | Stores the input word's low byte as the halt state |
+| `SysStartLevel` | `0x8002BE3C` | 44 | Sets the level-ready byte before stopping the movie |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
 | `GameCameraSetCollision` | `0x80035858` | 8 | Sets the camera's collision-state byte |
@@ -158,8 +162,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **16,488 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **20,272 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **16,756 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **20,588 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1102,6 +1106,33 @@ lands beside original `mContactLianXingMsg`; no message access or alias
 credit is inferred. ActivateAllWindows460 was timeboxed at a nonmatching
 464-byte safe unsigned-cursor form and remains private/uncredited; its
 API/global and all failed compiler exploration are excluded.
+
+Round 63 adds four native system-control bodies in `sys_state.c`, **268 bytes**,
+alongside the separately attributed 48-byte SF3 pause predicate. All five
+fresh C bodies independently match both actual retail executables and every
+complete named January original. Closed control edges, exact boundaries,
+unique intervals and each paired JAL/GP/absolute operand are checked.
+
+SaveScreen preserves its full input word across the existing, once-counted
+PauseTerrainStream96, pushes4, then forwards the word to TitleSaveScreen.
+The latter is only the decoded paired JAL target with a minimum word-call
+ABI: no standalone title body or runtime-overlay file/address mapping is
+asserted. Other external declarations likewise describe observed calls,
+not recovered original prototypes or additional SDK C credit.
+
+ReallyHalt caches the unsigned halt byte BEFORE either controller call.
+It sends `(2,0,0,0)` and `(2,4,0,0)`; cached3 stops all songs, cached4 skips
+StopSound, other values stop sound, and cached5 additionally closes windows.
+It then pushes2 and initializes text with0. Reloading the halt byte after
+the calls would change retail behavior. Halt stores only the input's low
+byte; StartLevel stores byte1 before StopMovie and does not clear adjacent
+storage. The state-push and text-initializer targets remain external-only,
+not whole-callee equivalence claims.
+
+The cross-manifest exclusion guard rejects four already credited Hog
+helpers before promotion; their existing source and inherited controls
+remain untouched. No duplicate Hog bytes or natural-C replacement credit
+is introduced by exploratory recompilation.
 
 Rebuild against the local retail executable:
 

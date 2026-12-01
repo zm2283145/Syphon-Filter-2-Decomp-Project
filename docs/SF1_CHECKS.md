@@ -323,3 +323,17 @@ The existing SF2 source and metadata remain canonical; this is not a new
 port or another 136-byte credit. SF1 retains existing-source display/backlog
 discovery. The eight new native SF2 window methods are independent
 1,316-byte source leads, not inferred SF1 matches.
+
+Round 63 reads only the new `969baeb` display/radar source delta.
+GetHA68 is already canonical SF2 core C at `0x80015D84`, with the same
+`2d118b57...` full fingerprint; it receives no additional import credit.
+The reported full-word selector and signed payload halfword agree, unlike
+the separate word-at40 GetHAWithType API. Radar124 remains a lead: the
+132-byte January-shaped name-only prefilter initially finds no candidate.
+Explicitly reviewing its two unnamed absolute SH address pairs then
+finds a complete 132-byte native-shape lead at `0x80057DF8`. The two
+absolute stores account for eight bytes beyond SF1's GP-store form;
+this is still not an SF2 C match or credited import.
+SF1 retains existing-source display/backlog discovery. The new native
+system-control family is independently grounded in SF2, not borrowed
+from either display lead.

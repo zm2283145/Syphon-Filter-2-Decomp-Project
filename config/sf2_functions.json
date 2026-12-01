@@ -5552,6 +5552,252 @@
       "compiler_control": "Natural PSX C; shared ordinary inline guard-first lookup, no assembly, register constraints, barriers, dummy storage or tool-policy changes. Inline lookup receives no standalone credit.",
       "behavior_notes": "Compare all eight geometries regardless flags; fullword inputs against signed16 fields. Reuse sets3; unsigned tick>=deadline expires strings, saving next BEFORE DeleteString and removing ORIGINAL node. New-slot scan reads flags BEFORE index<8, including adjacent word when all busy; return -1 if full. New slot writes RGB80 in 6/5/4 order, SH geometry, background0/byte7zero/flags3, but DOES NOT clear strings.",
       "external_only_bindings": "RemoveString, DeleteString and DeletePoly are genuine paired calls with minimum observed ABIs, not separately reconstructed or credited. Existing Poly4F60, ListRemove172 and MaybeUpdate172 remain counted once. Table24/slot8 is a minimum observed view; upper bound table+192 maps beside original mContactLianXingMsg, not a message access or alias credit."
+    },
+    {
+      "name": "SysSaveScreen",
+      "address": "0x8002bcbc",
+      "size": 56,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5e2aaff6738b49e20645f657299992fb8d09c3ee9a84b2564976a196a9abafaa",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PauseTerrainStream": "0x800A4A10",
+        "SysStatePush": "0x8002BC44",
+        "TitleSaveScreen": "0x80154054"
+      },
+      "sf2_prototype_address": "0x8002bea0",
+      "sf2_prototype_size": 56,
+      "sf2_prototype_sha256": "9ccff12ed177f776886379acf306c76983c20ea9f7583667166bdc70329596ad",
+      "native_control_edges": [],
+      "prototype_control_edges": [],
+      "data_pairs": [],
+      "genuine_call_bindings": [
+        {
+          "offset": "0xc",
+          "prototype": "0x800a2cf4",
+          "retail": "0x800a4a10",
+          "prototype_name": "PauseTerrainStream"
+        },
+        {
+          "offset": "0x14",
+          "prototype": "0x8002bdcc",
+          "retail": "0x8002bc44",
+          "prototype_name": "SysStatePush"
+        },
+        {
+          "offset": "0x1c",
+          "prototype": "0x8015527c",
+          "retail": "0x80154054",
+          "prototype_name": "TitleSaveScreen"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [
+        "0x8002ca24"
+      ],
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
+      "behavior_notes": "Preserve the full uninterpreted input word across existing PauseTerrainStream96, push state4, then forward that same word to the paired TitleSaveScreen JAL target. Returns are ignored; no title-callee body or overlay-location proof/credit.",
+      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+    },
+    {
+      "name": "SysReallyHalt",
+      "address": "0x8002bd24",
+      "size": 156,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f96dfcd3bc339113d1f969ffaf43f5667c55537a7a34cc09fab9ba2b16367740",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSysHaltState": "0x8011EE94",
+        "EGSDeviceControllerVibrate": "0x80022428",
+        "SysStopAllSongs": "0x8008D59C",
+        "SysStopSound": "0x8008CCF4",
+        "iSysCloseWindows": "0x8002A300",
+        "SysStatePush": "0x8002BC44",
+        "TextInitialize": "0x800A59AC"
+      },
+      "sf2_prototype_address": "0x8002bf08",
+      "sf2_prototype_size": 156,
+      "sf2_prototype_sha256": "9a70aca7880a79e8a44312bc467666ef1f0d5abfd0c7c2e5868d6f6ab27b0362",
+      "native_control_edges": [
+        {
+          "offset": "0x3c",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x68",
+          "target_relative": "0x78"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x3c",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x4c",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x54",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x68",
+          "target_relative": "0x78"
+        }
+      ],
+      "data_pairs": [],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x1c",
+          "prototype": "0x80021da4",
+          "retail": "0x80022428",
+          "prototype_name": "EGSDeviceControllerVibrate"
+        },
+        {
+          "offset": "0x30",
+          "prototype": "0x80021da4",
+          "retail": "0x80022428",
+          "prototype_name": "EGSDeviceControllerVibrate"
+        },
+        {
+          "offset": "0x44",
+          "prototype": "0x8008bc78",
+          "retail": "0x8008d59c",
+          "prototype_name": "SysStopAllSongs"
+        },
+        {
+          "offset": "0x5c",
+          "prototype": "0x8008b424",
+          "retail": "0x8008ccf4",
+          "prototype_name": "SysStopSound"
+        },
+        {
+          "offset": "0x70",
+          "prototype": "0x8002a564",
+          "retail": "0x8002a300",
+          "prototype_name": "iSysCloseWindows"
+        },
+        {
+          "offset": "0x78",
+          "prototype": "0x8002bdcc",
+          "retail": "0x8002bc44",
+          "prototype_name": "SysStatePush"
+        },
+        {
+          "offset": "0x80",
+          "prototype": "0x800a3c90",
+          "retail": "0x800a59ac",
+          "prototype_name": "TextInitialize"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x14",
+          "prototype": "0x8011cd34",
+          "retail": "0x8011ee94",
+          "prototype_name": "gSysHaltState"
+        }
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a018"
+      ],
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
+      "behavior_notes": "Cache LOWBYTE halt state BEFORE both vibrate(2,0,0,0) and vibrate(2,4,0,0) calls. Cached3 stops all songs; cached4 skips StopSound; all other values stop sound. Cached5 additionally closes windows. Then push2 and TextInitialize0. Do not reload mutable halt byte after callees.",
+      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+    },
+    {
+      "name": "SysHalt",
+      "address": "0x8002bdc0",
+      "size": 12,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f29532b03d05156a48b2b810589b479798e6561028deb85d3fc33ecd877e4a74",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSysHaltState": "0x8011EE94"
+      },
+      "sf2_prototype_address": "0x8002bfa4",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "67901575cbe6ca0f57a9c2d6c8314ee853d3f321b0247b74b491e172a14244e8",
+      "native_control_edges": [],
+      "prototype_control_edges": [],
+      "data_pairs": [],
+      "genuine_call_bindings": [],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "prototype": "0x8011cd34",
+          "retail": "0x8011ee94",
+          "prototype_name": "gSysHaltState"
+        }
+      ],
+      "actual_main_jal_sites": [
+        "0x80029a38",
+        "0x8002a4b8",
+        "0x8002ca44",
+        "0x8002d8fc",
+        "0x8004f7d0"
+      ],
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
+      "behavior_notes": "Store only LOWBYTE of full input word at the mapped halt-state byte; preserve adjacent bytes.",
+      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
+    },
+    {
+      "name": "SysStartLevel",
+      "address": "0x8002be3c",
+      "size": 44,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f4385c1fc9e29d1df919f7d30e820c242511593bcd0328b9431106a60e07dfaf",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelReady": "0x8011F628",
+        "SysStopMovie": "0x8002BE68"
+      },
+      "sf2_prototype_address": "0x8002c020",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "4e9e467a78dc8663724f7e61a082eb9bc9b3d11bf26b33006b923e4d3b7b54c5",
+      "native_control_edges": [],
+      "prototype_control_edges": [],
+      "data_pairs": [
+        {
+          "high": "0xc",
+          "low": "0x10",
+          "prototype": "0x8011d4d0",
+          "retail": "0x8011f628",
+          "prototype_name": "gLevelReady"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x14",
+          "prototype": "0x8002c04c",
+          "retail": "0x8002be68",
+          "prototype_name": "SysStopMovie"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_main_jal_sites": [],
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
+      "behavior_notes": "Store byte1 to independently paired gLevelReady BEFORE SysStopMovie; no clearing of adjacent bytes or added branch.",
+      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants."
     }
   ]
 }

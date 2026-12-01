@@ -457,6 +457,28 @@ listings. Their fifth-word forwarding and post-Free handle reload remain
 independent SF2 target/ABI leads, not accepted matches. SF3 retains its own
 HOG-gap discovery; SF2 retains window-family reconstruction.
 
-See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
+Round 63 independently imports the newly pinned `7d32c5d` SysIsPaused48
+body into SF2 `0x8002BCF4`. Fresh C matches both actual retail executables
+and the complete named January `0x8002BED8` body. The unsigned state test
+returns fullword0 for0/5/6/9, otherwise1. Its scalar four-byte SDA view
+binds independently to `0x8011EE90`, exactly existing gSystemState[0];
+the original incomplete-array declaration remains for existing ABS code.
+No new storage, blanket GP shift or alias C credit is introduced.
+
+Four native neighboring control methods add268 separately attributed
+bytes. Their whole parent bodies are checked; existing PauseTerrainStream
+counts once, while child state/audio/text/title calls gain no standalone
+credit. The other three `7d32c5d` text methods consume SF2's earlier
+636-byte source and add no SF2 credit. All four revisited Hog helpers
+are already canonical SF1/SF3 imports, including HeaderInfo304 from
+`6a7291f`; their source remains unchanged and is not promoted twice.
+
+Before publication, only the material new `a2f26e0` background source delta
+is read. SF3's 168-byte form skips both builder and SH7 when packet word0
+is nonzero, unlike the independently complete unconditional SF2 152-byte
+body. Its regional mini exclusion is likewise not an SF2 behavior change.
+These consumers add no SF2 source credit or inferred regional equivalence.
+
+See the [shared-code batch](SHARED_CODE.md) for the thirty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

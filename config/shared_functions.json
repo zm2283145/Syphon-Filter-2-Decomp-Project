@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-two SF1-derived and thirty-one SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-two SF1-derived and thirty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -800,6 +800,67 @@
       "sf1_retail_address": "0x800CBF10",
       "sf2_prototype_address": "0x80167FD8",
       "assembler_flags": []
+    },
+    {
+      "name": "SysIsPaused",
+      "address": "0x8002bcf4",
+      "size": 48,
+      "source_path": "src/recovered/sys_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6bafc7cec071f4006f670362ae9db9b68542cb9985d820aac97784aebd2dbd62",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_system_state": "0x8011EE90"
+      },
+      "sf2_prototype_address": "0x8002bed8",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_sha256": "3b7b00f941bb1a2d31f743a3ce8b8cb7f521a377a862848fd40c3341d268b40b",
+      "native_control_edges": [
+        {
+          "offset": "0x8",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x18",
+          "target_relative": "0x28"
+        }
+      ],
+      "prototype_control_edges": [
+        {
+          "offset": "0x8",
+          "target_relative": "0x28"
+        },
+        {
+          "offset": "0x18",
+          "target_relative": "0x28"
+        }
+      ],
+      "data_pairs": [],
+      "genuine_call_bindings": [],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "prototype": "0x8011cd30",
+          "retail": "0x8011ee90",
+          "prototype_name": "gSystemState"
+        }
+      ],
+      "actual_main_jal_sites": [
+        "0x80029f08",
+        "0x8002b1b8",
+        "0x800a5674",
+        "0x800a7b18"
+      ],
+      "compiler_control": "Natural PSX C; no assembly, register constraints, barriers, dummy storage or tool-policy changes.",
+      "behavior_notes": "Pinned SF3 body with scalar-binding/include wiring only. Unsigned state-5 test; fullword0 for states0/5/6/9, otherwise1. Scalar4B SDA alias is exactly existing gSystemState[0], not allocated storage or alias C credit; retain the old incomplete-array declaration for existing ABS code.",
+      "external_only_bindings": "Only whole parent bodies are credited. Except separately existing PauseTerrainStream96, child targets have paired JAL/observed word-call ABI evidence, not standalone equivalence or C credit. TitleSaveScreen80154054 is the decoded target operand, not an asserted runtime-overlay file/address mapping. TextInitialize and SysStatePush remain uncredited variants.",
+      "sf3_retail_address": "0x8002C7BC",
+      "sf3_source_commit": "7d32c5def4d827a8d3ff2b342cf1d111f348cee6",
+      "sf3_source_path": "src/recovered/sys_is_paused.c",
+      "sf3_target_sha256": "79150facbd89ff1bf7be41996350b02bb072450be738ebbb2df24a246ae2d144"
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

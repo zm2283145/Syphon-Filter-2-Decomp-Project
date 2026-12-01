@@ -58,8 +58,10 @@ main code. Twenty-five additional functions have one aligned exact SF2 hit;
 a later table-hook import and two retreat predicates instead require
 SF2-specific relocations and observed field adaptations. Three Hog helpers
 also require genuine closed-jump/call relocation and alias-sensitive views.
-All thirty-one C bodies were adapted under SF3's MIT license and independently
-compiled at the SF2 addresses. Both retail discs match the resulting bytes exactly.
+A later pause predicate uses an independently bound scalar view of an existing
+SF2 state word. All thirty-two C bodies were adapted under SF3's MIT license
+and independently compiled at the SF2 addresses. Both retail discs match
+the resulting bytes exactly.
 
 | SF3-derived function | SF3 retail | SF2 retail | Exact bytes |
 | --- | --- | --- | ---: |
@@ -73,6 +75,7 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
 | `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027D88` | `0x800273DC` | 148 |
+| `SysIsPaused` | `0x8002C7BC` | `0x8002BCF4` | 48 |
 | `GameSysTableHook` | `0x8002D2BC` | `0x8002C7F8` | 24 |
 | `GameCameraGetPrimaryGobj` | `0x800321EC` | `0x80031724` | 12 |
 | `GameCameraRequestCut` | `0x8003636C` | `0x8003584C` | 12 |
@@ -95,8 +98,8 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **3,784 exact main-code bytes** in
-52 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **3,832 exact main-code bytes** in
+53 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
