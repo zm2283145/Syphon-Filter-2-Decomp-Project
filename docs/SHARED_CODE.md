@@ -353,6 +353,13 @@ is imported. All75 shared records, bodies, APIs and credits stay unchanged:
 50 SF3-derived main functions /3,912 bytes,24 SF1-derived main
 functions /1,384 bytes and one SF1-derived overlay function /52 bytes.
 
+Round 88's own position getter300 adds no shared source or credit.
+All75 shared records/bodies/APIs remain unchanged and counted once.
+SF3 `87a0a93`'s newly published LocalAxes176 source and required
+header delta are authenticated future leads only, pending independent
+SF2 whole-function and native five-argument evidence. Its unverified
+SF1 algorithm ancestry is not an SF1 or SF2 match certificate.
+
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as
 SF3-derived C, not duplicated in the SF1 or native-core totals.

@@ -36,6 +36,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSMath_VectorApplyReverseMatrix` | `0x80023220` | 136 | Calls the genuine inverse and SDK vector transform, then adds three current translation words with wrapping arithmetic |
 | `EGSMath_MatrixInvert` | `0x80023450` | 184 | Calls canonical transpose, preserves ordered translation copies and wrapping negations, and applies the genuine SDK transform in place |
+| `EGSFrameGetPosition` | `0x80025004` | 300 | Handles four observed frame/reference cases, preserves ordered output publication and in-place SDK application, then negates output Y modulo 32 bits |
 | `EGSFrameTransformPoint` | `0x80025620` | 144 | Obtains the full matrix, applies the SDK transform, adds three current translation words modulo 32 bits, and returns the full provider result |
 | `EGSFrameTransformVector` | `0x800256B0` | 88 | Obtains the rotation matrix, applies the SDK transform without translation adds, and returns the full provider result |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
@@ -190,8 +191,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 177 routines add **20,856 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,152 main bytes** and **52 `INIT.OVL` bytes**.
+These 178 routines add **21,156 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **26,452 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1655,6 +1656,42 @@ unchanged. The providers and mapped SDK352/592 contexts gain no C
 credit; inverse184 and transpose64 remain counted once. No peer
 transform body, private provider draft, assembly, constraints, volatile,
 barrier, flag, ABI forcing or matcher change is used.
+
+Round 88 adds only own `EGSFrameGetPosition` at `0x80025004`/300,
+January `0x80024D4C`/300. Its whole unique shape, closed internal
+jumps and all three real call operands are independently established
+before C. Both calls to canonical own inverse184 and the genuine SDK
+`ApplyMatrixLV`352 producer are rechecked against both actual inputs
+and the named original; neither gains duplicate C credit.
+
+The four observed cases are preserved: equal frame pointers INCLUDING
+both null write three zero words; null relative frame streams the
+frame's words20/24/28; null input frame inverts the relative frame into
+a local and streams its three translations; both nonnull first publish
+the frame's three translation words BEFORE inverse, apply the SDK using
+the output as BOTH input and output, then add three current local
+translations modulo32. Every path finally negates output Y modulo32
+and returns zero, not a new success guarantee. Ordered stores and
+alias-sensitive rereads are retained, without a snapshot, portable
+overlap guarantee, added guards or inferred coordinate units.
+
+Existing frame fields and the minimum32-byte translation view are
+reused. The actual calls use separate branch-local addresses SP+16
+and SP+48; the genuine inverse writes through+28. Two branch-scoped
+minimum32-byte objects reproduce that evidence, not a guessed64-byte
+matrix,16-byte vector or filler stack padding. Output requires three
+full words; no original full frame/layout/allocation or formal ABI is
+claimed. The private provider324 and parent60 nonmatches remain
+uncredited and are not dependencies or source imports.
+
+Initial ordinary private C and identical first public C both match
+under unchanged default CDK/G8/G0; public C matches both actual
+inputs and the whole named January original. Only300 adds own C,
+now178 functions /21,156 bytes. All252 previous rows, bodies and APIs,
+the entire75-record shared ledger, canonical inverse184 and transpose64
+remain unchanged and counted once. No new types, assembly, constraints,
+qualifiers, barriers, padding, flags, ABI forcing or matcher changes
+are introduced.
 
 Rebuild against the local retail executable:
 

@@ -840,6 +840,16 @@ not inferred function-boundary or C credit; no counts or match intervals
 change. The point provider's mapped SDK `CompMatrixLV`592 likewise
 stays reference-only without an inferred single-function boundary.
 
+Round 88 adds only an independently authored SF2 position getter300,
+not shared C. All50 SF3-derived routines /3,912 bytes and APIs remain
+unchanged. SF3's new public `87a0a93` LocalAxes176 source blob
+`cfb87b0ad55f06505127232b56f60bc43d184610` and required header
+`55b55d2bb3bab31e12a1fd31c95ee35979b9ab7e` are authenticated as a
+future lead, not imported or counted here. Its five-argument native
+call evidence and full provider context require independent SF2 checks.
+Only the new public source/header delta is read; no unchanged cohort,
+guest adapter or private provider/parent/SDK draft is consumed.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

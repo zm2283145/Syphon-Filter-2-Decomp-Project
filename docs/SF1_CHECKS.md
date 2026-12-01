@@ -497,3 +497,11 @@ unchanged cohort or held callback draft is reread. The new complete
 point144/vector88 transforms are own SF2 reconstructions from actual
 code and named originals, using earlier own matrix C as prior art.
 The25 SF1-derived records, source bodies and APIs remain unchanged.
+
+Round 88 rechecks SF1 `e4a31f7`, still with no new native/header source
+delta. The complete300-byte position getter is reconstructed directly
+from SF2's actual code and named original, using canonical own inverse
+and SDK context, not a new SF1 import. All SF1-derived credits and APIs
+remain unchanged. The new SF3 LocalAxes176 public algorithm credits
+an unverified SF1 lead; it is only queued for separate SF2 validation,
+not an SF1 or SF2 C certificate.

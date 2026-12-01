@@ -8443,6 +8443,96 @@
         "limits": "Whole144/88 unique with BOTH genuine operand roles, not genericJAL/fixedoffset names. SDKmapped592/352 are context ONLY/no newfunctionboundary/helper/SDK C. Canonical inverse184 and Transpose64 remain unchanged/count once."
       },
       "behavior_notes": "Actual FOUR FULL arguments are vector FIRST, then frame, relative frame, output. Frames forwarded unchanged, mandatory3word vector/output; min32 locals reuse existing views, no new types or fullframe/layout/units/formalABI. Genuine GetRotationMatrix500 fills different local rotation view, ApplyLV uses it; NO translation adds. Ignore SDK output-pointer result and preserve FULL rotation-provider word, not literal zero or transformed-address result. No guard."
+    },
+    {
+      "name": "EGSFrameGetPosition",
+      "address": "0x80025004",
+      "size": 300,
+      "target_sha256": "48d66def190aef5314323873d95ee22172fcf68169da7cacc2fd5ddbbd90a801",
+      "source_path": "src/recovered/frame_get_position.c",
+      "linker_symbols": {
+        "EGSMath_MatrixInvert": "0x80023450",
+        "ApplyMatrixLV": "0x800f0f4c"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x80024d4c",
+      "sf2_prototype_size": 300,
+      "sf2_prototype_sha256": "75cb9f02a92c69bafc0ea1fb1f9d7d13bf3e8a3099965cd8331a579ec8316cdf",
+      "sf2_prototype_symbols": {
+        "EGSMath_MatrixInvert": "0x80023198",
+        "ApplyMatrixLV": "0x800eee10"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from complete uniquely located actual SF2 and both-order named January references, not imported peer bodies. Existing frame fields/min32 translation view and canonical own matrix APIs reused unchanged.",
+      "compiler_control": "Initial ordinary private C and identical first public C both exact under unchanged defaultCDK/G8/G0; whole public C independently matches BOTHactual and trueJanuary. No assembly/constraints/qualifiers/barriers/padding/flags/profilegrid/ABI forcing/matcher changes.",
+      "native_identity_context": {
+        "complete_function": {
+          "name": "EGSFrameGetPosition",
+          "original": "0x80024d4c",
+          "actual": "0x80025004",
+          "size": 300,
+          "original_sha256": "75cb9f02a92c69bafc0ea1fb1f9d7d13bf3e8a3099965cd8331a579ec8316cdf",
+          "actual_sha256": "48d66def190aef5314323873d95ee22172fcf68169da7cacc2fd5ddbbd90a801",
+          "unique_complete_shape_hits": [
+            "0x80025004"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 100,
+              "name": "EGSMath_MatrixInvert",
+              "original": "0x80023198",
+              "actual": "0x80023450"
+            },
+            {
+              "site_offset": 176,
+              "name": "EGSMath_MatrixInvert",
+              "original": "0x80023198",
+              "actual": "0x80023450"
+            },
+            {
+              "site_offset": 192,
+              "name": "ApplyMatrixLV",
+              "original": "0x800eee10",
+              "actual": "0x800f0f4c"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 40,
+              "target_offset": 260
+            },
+            {
+              "site_offset": 84,
+              "target_offset": 260
+            },
+            {
+              "site_offset": 136,
+              "target_offset": 260
+            }
+          ],
+          "limits": "Whole actual+original identity only; callees still require independent confirmation BEFORE C; no confirmed C or new API/layout claim."
+        },
+        "canonical_inverse": {
+          "name": "EGSMath_MatrixInvert",
+          "actual": "0x80023450",
+          "size": 184,
+          "actual_sha256": "452b8761fb7dc9e62dd041e29c5e3805f5225c5c33ea3b207c0d7ff6c6768e72",
+          "original": "0x80023198",
+          "original_sha256": "b53b901bc6ecd65f41d1d88edc5bf9ad5ef33c671867b272f525267758f74a0e",
+          "limits": "Already matched own184 exactactual+January independently rechecked BEFOREC; unchanged/countedonce/no extra callee C."
+        },
+        "sdk_reference": {
+          "name": "ApplyMatrixLV",
+          "original": "0x800eee10",
+          "native": "0x800f0f4c",
+          "mapped_reference_bytes": 352,
+          "sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+          "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+        },
+        "minimum_views": "Existing SfFrame fields20/24/28, outputthreefullwords/min12. Two real independent branch-scoped32matrixlocals use actual addressesSP16/SP48, backed by genuine32byte inverse producer; no64byte matrix/16byte vector/stackpadding or originalfullframe/type/allocation claim.",
+        "limits": "Whole300 unique with allthree realJAL roles and closed internal jumps; no heldGetMatrix324/parent/private500/LocalAxes source consumed or new helper/SDK C."
+      },
+      "behavior_notes": "Four observed paths: equalframe pointers INCLUDINGbothnull writeszero3; relative0 streams frame words20/24/28 to output; frame0 inverts realrelative into own min32 local then streams its translation3; bothnonnull publishes frame translation3 BEFORE Invert into separate local, Apply uses outputSAMEin/out, then unsigned32 wrapping adds each current local translation. Allpaths then negate outputY modulo32 and return0. Ignore genuinecallee results/no success guarantee or added guards. Preserve order/alias rereads/no snapshot or portable-overlap claim."
     }
   ]
 }
