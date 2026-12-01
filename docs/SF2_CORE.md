@@ -32,6 +32,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDeviceCounterSetPeriodicCallback` | `0x800226D4` | 168 | Claims a real callback slot, stores full argument words, links the head, publishes the output word, and restores the raw progress byte |
 | `EGSDeviceGraphicsGetDrawingEnvironment` | `0x80022814` | 20 | Stores the SDK drawing-environment address into the output word and returns zero |
 | `EGSDeviceCdInit` | `0x80022828` | 48 | Calls the genuine CD initializer/control APIs with the observed literal arguments, ignores both results, and returns zero |
+| `EGSMath_ValueTan` | `0x800228DC` | 100 | Calls the genuine sine/cosine APIs, writes zero/status seven for zero cosine, otherwise stores the fixed-division result/status zero |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
 | `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
@@ -185,8 +186,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 172 routines add **20,204 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **25,140 main bytes** and **52 `INIT.OVL` bytes**.
+These 173 routines add **20,304 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **25,240 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1505,6 +1506,38 @@ sequence. Bounded natural compiler controls did not resolve either. Neither
 gets a public API, manufactured instruction sequence or match credit.
 Only finder136/setter168 add 304 bytes, taking the own ledger to
 172 functions / 20,204 bytes.
+
+Round 78 reconstructs only `EGSMath_ValueTan` at `0x800228DC`/100 in
+`src/recovered/math_value_tan.c`. The entire public body independently
+matches both actual inputs and complete named January `0x80022624`.
+The full input word reaches genuine `rsin` and then `rcos`. A zero cosine
+writes zero to the mandatory output and returns seven without division;
+otherwise genuine `EGSMathFIXDiv(sine, cosine)` is stored and zero returned.
+No null-output guard, argument narrowing, angle units or original formal
+SDK ABI is inferred.
+
+The complete `rsin`60, `rcos`160 and fixed-division184 references are
+independently checked for binding identity. Actual targets are `0x800F6574`,
+`0x800F64D4` and `0x80010698`; true named January targets are `0x800F44D4`,
+`0x800F4434` and `0x80010698`. Only genuine jumps/calls and consistently
+relocated table-load offsets differ; division184 is byte-identical.
+These are reference evidence, not extra SDK/core C, table contents,
+capacity, immutability or whole-game runtime credit.
+
+The initial positive-cosine source was a same-size100 branch/block-order
+nonmatch. An evidence-led zero-cosine early guard gives the full exact100
+under the same existing default CDK/G8/defaultG0 profile. There is no
+first-source claim, new assembly, barrier, padding, flag or matcher change.
+
+The neighboring vector conversion56 was also compiled independently,
+but the final ledger duplicate guard identified the already canonical
+SF1-derived `EGSMath_VectorINTtoFIX` in `position.c`. Its temporary own
+definition and duplicate declaration were removed before promotion.
+The original SF1 row, source and declaration remain unchanged and counted
+once; this was not a before-compiler exclusion. It and canonical
+normalize160 establish the following boundaries. All 239 previous rows
+and source bodies are preserved, with the shared ledger unchanged.
+Only tangent100 adds bytes, taking the own ledger to 173 / 20,304 bytes.
 
 Rebuild against the local retail executable:
 

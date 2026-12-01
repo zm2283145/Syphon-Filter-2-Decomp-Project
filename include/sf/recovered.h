@@ -587,6 +587,10 @@ void EGSDisplayBuildPoly4FTrans(uint8_t *packet, uint32_t color, uint32_t xy0,
                                 uint32_t blend_mode);
 int32_t GTEMath_VectorNormal(const uint32_t *direction, uint32_t *output);
 int32_t EGSMathFIXMul(int32_t value, int32_t factor);
+int32_t EGSMathFIXDiv(int32_t numerator, int32_t denominator);
+int32_t rsin(int32_t value);
+int32_t rcos(int32_t value);
+uint32_t EGSMath_ValueTan(int32_t value, int32_t *output);
 uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
                                              uint32_t *normal);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,

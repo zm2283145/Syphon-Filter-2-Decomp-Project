@@ -7790,6 +7790,72 @@
         "minimum_view": "Mandatory16B returned-slot prefix and4B output; named factory independently whole-C136 exact.",
         "known_boundary_context": "Canonicalclock226A0/52 ends226D4; Setter168 ends2277C. Following Unset152 is reference-only and remains NONMATCH/private."
       }
+    },
+    {
+      "name": "EGSMath_ValueTan",
+      "address": "0x800228dc",
+      "size": 100,
+      "source_path": "src/recovered/math_value_tan.c",
+      "linker_symbols": {
+        "rsin": "0x800F6574",
+        "rcos": "0x800F64D4",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "target_sha256": "783af183e7d76e1f1f81c0bdca7f74c5562b6dbbbe6e59eb32d1458d52f783d5",
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x80022624",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "9b05cdec3f87a63d706dba4b1d7364d38507b9a539c52f136e1228cfcdd47b0e",
+      "sf2_prototype_symbols": {
+        "rsin": "0x800F44D4",
+        "rcos": "0x800F4434",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "prototype_c_verified": true,
+      "complete_relocated_shape_hits": [
+        "0x800228dc"
+      ],
+      "actual_main_jal_sites": [
+        "0x8001547c"
+      ],
+      "source_provenance": "Own reconstruction from entire actual and named January references, not a peer source import.",
+      "compiler_control": "Existing natural default CDK/G8/defaultG0 unchanged. No assembly, constraints, barriers, padding, new flags, profile grid or matcher-policy changes.",
+      "limits": "Only this complete wrapper/conversion C is credited. No parent, SDK/core callee, data table, original full vector type, angle units, original formal ABI or whole-game runtime equivalence.",
+      "behavior_notes": "Full value to real rsin THEN rcos; if cosine0, write fulloutput0 and return7 WITHOUT division. Otherwise genuine EGSMathFIXDiv(sine,cosine) result to mandatory output and return0. No null output guard, argument narrowing or inferred angle units.",
+      "native_identity_context": {
+        "whole_callees": [
+          {
+            "name": "rcos",
+            "original": "0x800f4434",
+            "actual": "0x800f64d4",
+            "reference_bytes": 160,
+            "original_sha256": "b197ff5dcfb42a9637c5afcad7769d196b899b3433665e2b82e51b80c888f986",
+            "actual_sha256": "14038cd2b1fdd8a212e4501b20d41d72a5227f8521b0642cc6467e3b5385b3a4",
+            "limits": "Entire named SDK/core reference, only real LHtable offsets and genuine internal/external J/JAL relocate; binding evidence ONLY/no extra C, data-table capacity/immutability, runtime or original ABI credit."
+          },
+          {
+            "name": "rsin",
+            "original": "0x800f44d4",
+            "actual": "0x800f6574",
+            "reference_bytes": 60,
+            "original_sha256": "3f3072032bcdefb986c218aba13c14db726472e77714bb44d5b617ce967e88a1",
+            "actual_sha256": "837397c6777f9112b23d5a00de1aa156cbd2ec81fc7147074b5d193985202ab2",
+            "limits": "Entire named SDK/core reference, only real LHtable offsets and genuine internal/external J/JAL relocate; binding evidence ONLY/no extra C, data-table capacity/immutability, runtime or original ABI credit."
+          },
+          {
+            "name": "EGSMathFIXDiv",
+            "original": "0x80010698",
+            "actual": "0x80010698",
+            "reference_bytes": 184,
+            "original_sha256": "ed3183e8647c39cf1e52ef1cc34ab53c27020015f5481d2e10a6523e6377efb4",
+            "actual_sha256": "ed3183e8647c39cf1e52ef1cc34ab53c27020015f5481d2e10a6523e6377efb4",
+            "limits": "Entire named SDK/core reference, only real LHtable offsets and genuine internal/external J/JAL relocate; binding evidence ONLY/no extra C, data-table capacity/immutability, runtime or original ABI credit."
+          }
+        ],
+        "neighbor_context": "Tan100 ends at already canonical SF1-derived INTtoFIX22940/56, followed by canonical own Normalize22978/160. True named originals22624/22688/226C0.",
+        "source_control": "Initial positive-cosine100 had reversed branch/block order and was NONMATCH. Evidence-led zero-cosine early guard gives full100 exact under SAME existing default compiler; no first-source claim.",
+        "duplicate_exclusion": "The independently matching vector56 candidate was caught by final ledger duplicate guard before any promotion. Its temporary own definition/duplicate declaration were removed; canonical SF1 row, position.c body and original declaration remain unchanged. No before-compiler-exclusion or new vector credit claim."
+      }
     }
   ]
 }

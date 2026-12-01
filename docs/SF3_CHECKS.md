@@ -649,6 +649,14 @@ SF2's local evidence. Its private SDK coordinate/TPage timeboxes are not
 imported or treated as certificates. The new SF2 callback finder136/setter168
 are own native matches, while unset152/modulus132 remain private nonmatches.
 
+Round 78 authenticates only the new source/header deltas at SF3 `a8329ff`
+and `878bd4f`. The latter's finder136/setter168 are already canonical own
+SF2 work and are not imported or counted again. The former's four graphics
+controls132 are new source leads queued for independent SF2 owner,
+whole-function and compiler validation; no automatic C credit is taken.
+SF1's unverified setter-algorithm attribution in that source is not an SF1
+C certificate. The new SF2 tangent100 is own work, not SF3 reuse.
+
 See the [shared-code batch](SHARED_CODE.md) for the forty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

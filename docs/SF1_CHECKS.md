@@ -440,3 +440,11 @@ or attribution change is made. SF1's retained body and host adapter are not
 silently substituted for SF2's native callback producer. The newly verified
 SF2 finder136/setter168 are own reconstructions; unset/modulus nonmatches
 remain private and receive no reuse credit.
+
+Round 78 checks SF1 still at `837a8b8`. The independently byte-matching
+vector conversion56 candidate was caught by the final ledger duplicate
+guard as already canonical SF1-derived `position.c`; the temporary own
+copy and duplicate declaration were removed before promotion. The original
+row, body, declaration and SF1 attribution remain unchanged and counted
+once, with no before-compiler-exclusion claim. The only new C is own
+tangent100, not an SF1 import.
