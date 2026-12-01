@@ -125,7 +125,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These routines add **11,168 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **14,432 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **14,648 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -660,6 +660,15 @@ The pinned SF1 common-result source form is credited as the lead,
 not counted as unchanged imported C or a shared ABI. All three
 actual SF2 callers mask the result with `0xFF` before branching.
 The existing turning C receives no additional bytes.
+
+Round 51 independently confirms SF3's pinned `ee14984` Hog block and
+size C against the complete named SF2 intervals on both actual discs.
+These 216 bytes are attributed shared-source imports, not additional
+core reconstructions. The existing 36-byte count getter stays separately
+credited once. The minimum header view now covers the observed offset
+table and data offsets, while leaving its word at `0x0C` unknown.
+See [the SF3 check](SF3_CHECKS.md) for the full-body relocation proof
+and deliberately different output-pointer checks.
 
 Rebuild against the local retail executable:
 

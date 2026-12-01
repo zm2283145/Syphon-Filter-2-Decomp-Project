@@ -215,3 +215,9 @@ Its actual three callers, one relocated call, and state fields are
 recorded in the core manifest. The source-current 191-entry SF1 raw
 scan still has 20 hits and none new; the existing initializer is not
 double-counted.
+
+Round 51 rechecks the source-current SF1 `5227ab2` manifest after
+the two SF3 Hog imports. Its 191 functions still yield 20 unique
+raw SF2 hits and none new. The independently confirmed Hog sources,
+their actual SF2 addresses and signed-count/output-pointer distinctions
+are shared with SF1 as new leads, not as SF1 match claims.

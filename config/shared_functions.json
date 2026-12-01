@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-two SF1-derived and twenty-eight SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-two SF1-derived and thirty SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The two Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -170,6 +170,56 @@
       "sf1_retail_address": "0x800DFCD0",
       "sf1_prototype_address": "0x800D995C",
       "sf2_prototype_address": "0x80026D8C",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSHogGetBlock",
+      "address": "0x80026D28",
+      "size": 112,
+      "target_sha256": "84ba7897e6ff394bd4243a8f22c52b92c95c5f1762def12f0e69ed1fb2e6092d",
+      "source_path": "src/recovered/hog_blocks.c",
+      "sf2_prototype_address": "0x80026DB0",
+      "sf2_prototype_size": 112,
+      "sf3_retail_address": "0x800276D4",
+      "sf3_source_commit": "ee149848875a1d5c0852f8aa594414349083a837",
+      "sf3_source_path": "src/recovered/hog_blocks.c",
+      "sf3_target_sha256": "165fc2e73c772238ab035183eaa2c279ad056d3ca66b278c0e5aa8b957634d2f",
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "retail_direct_callers": ["0x8002B454", "0x800AFDA8"],
+        "prototype_relocations": [
+          {"instruction_offset": "0x3C", "kind": "internal_j26", "target_relative_offset": "0x68", "prototype_target": "0x80026E18", "retail_target": "0x80026D90"}
+        ],
+        "other_prototype_bytes_identical": true,
+        "sf3_relocation_instruction_offsets": ["0x3C"],
+        "caller_outputs": "The paired caller uses stack outputs for size and block after finding a nonnegative ID. The separate caller requests block zero into an actual GP-relative word and then consumes that word as a guest pointer."
+      },
+      "behavior_notes": "Null hog, null header or null output returns 1. Negative signed index or index at least the signed header count returns 14. Success stores guest header address plus unsigned data offset at +0x10 plus the indexed unsigned offset from the table at header+word8, with 32-bit modular arithmetic, and returns 0. Header +0x0C remains unknown in the minimum 20-byte view.",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSHogGetBlockSize",
+      "address": "0x80026D98",
+      "size": 104,
+      "target_sha256": "78152c569fa1710cbc10fffa67eea2579005cc460de48156bf039c17176acceb",
+      "source_path": "src/recovered/hog_blocks.c",
+      "sf2_prototype_address": "0x80026E20",
+      "sf2_prototype_size": 104,
+      "sf3_retail_address": "0x80027744",
+      "sf3_source_commit": "ee149848875a1d5c0852f8aa594414349083a837",
+      "sf3_source_path": "src/recovered/hog_blocks.c",
+      "sf3_target_sha256": "2ef7635c47bb79bc2510e41ae2a6301aa44db4d121490eb326746106c0134664",
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "retail_direct_callers": ["0x8002B444"],
+        "prototype_relocations": [
+          {"instruction_offset": "0x34", "kind": "internal_j26", "target_relative_offset": "0x60", "prototype_target": "0x80026E80", "retail_target": "0x80026DF8"}
+        ],
+        "other_prototype_bytes_identical": true,
+        "sf3_relocation_instruction_offsets": ["0x34"],
+        "caller_outputs": "The actual paired caller passes a nonnegative found ID and stack+0x10, then obtains the block pointer separately and uses the size for allocation/copy."
+      },
+      "behavior_notes": "Null hog/header returns 1; negative index or index at least the SIGNED header count returns 14. The successful path deliberately has no output-pointer null check. Reads current and successor unsigned offsets from header+word8, stores their wrapping difference, and returns 0. The pinned SF3 local v1 carrier and two empty tied constraints are retained; they emit no instructions.",
       "assembler_flags": []
     },
     {

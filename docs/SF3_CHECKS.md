@@ -274,6 +274,41 @@ SF1's new source lead is shared with its actual object/owner offsets,
 additional turning predicate, original named interval and both-disc
 C proof. No unchanged SF1/SF3 import is claimed.
 
+Round 51 independently confirms both `ee14984` Hog C sources:
+`EGSHogGetBlock` at `0x80026D28` (112 bytes) and
+`EGSHogGetBlockSize` at `0x80026D98` (104 bytes). The complete
+named January intervals start at `0x80026DB0` and `0x80026E20`.
+Every non-jump byte agrees; the sole changed J26 instructions are
+at offsets `0x3C` and `0x34`, preserving the original in-function
+return targets at relative offsets `0x68` and `0x60`. These complete
+relocation-aware intervals are unique in the actual SF2 main code.
+Instruction offsets and jump destinations are distinct, not a
+blanket jump-bit mask or a borrowed neighborhood.
+
+The pinned source algorithm/profile is retained, adapting only the
+project include and SF2's existing zero null-literal convention.
+Both bodies compile exactly on both actual discs with default CDK.
+The size helper retains SF3's local v1 carrier and two empty ties,
+which emit no instructions; the block helper has no constraints.
+The minimum header is 20 bytes, with word `0x0C` still unknown.
+Both index checks compare against the **signed** count. Block
+checks its output pointer; size deliberately does not, and reads
+current then successor offsets before storing their unsigned
+wrapping difference. No host-safe null guard is invented.
+
+The genuine paired calls at `0x8002B444`/`0x8002B454` use a found
+nonnegative ID and separate size/block stack outputs. Another
+block call at `0x800AFDA8` requests index zero and consumes the
+guest pointer written to an actual GP-relative word. No new GP
+or data-object binding is needed by these two leaf bodies.
+The prior 36-byte Hog count getter is not double-counted.
+
+The round-end scan reads the active 161-entry SF3 tree at HEAD
+`ee14984`; its pending additions are not attributed to that pin.
+It still yields 101 raw unique hits and only the known unrelated
+getter as a new raw hit. These two relocated Hog C matches are
+established by the independent checks above, not that raw scan.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

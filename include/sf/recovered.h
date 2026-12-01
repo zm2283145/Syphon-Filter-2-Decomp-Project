@@ -40,6 +40,9 @@ typedef struct SfHog { SfAddress header; } SfHog;
 typedef struct SfHogHeader {
     uint8_t unknown_00[4];
     uint32_t block_count;
+    uint32_t offsets_offset;
+    uint8_t unknown_0c[4];
+    uint32_t data_offset;
 } SfHogHeader;
 typedef struct SfCollisionBoxOwner12 {
     uint32_t opaque_00[2];
@@ -133,6 +136,8 @@ int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
 int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
 int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
+int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
+int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
 int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input, uint32_t *output);
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
