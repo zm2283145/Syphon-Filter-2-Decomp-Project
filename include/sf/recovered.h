@@ -156,5 +156,8 @@ void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
 int32_t GameVelocityToMilesPerHour(int32_t value);
 int32_t snd_GetDopplerPitchMod(int32_t value);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
+uint32_t MovementBasicInfoReset(uint32_t *movement, const SfOffset4 *initial);
+uint32_t MovementBasicInfoUpdate(uint32_t *movement, const SfOffset4 *position);
+uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);
 
 #endif

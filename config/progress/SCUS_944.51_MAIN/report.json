@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.3446582,
+    "fuzzy_match_percent": 0.3933898,
     "total_code": "1017820",
-    "matched_code": "3508",
-    "matched_code_percent": 0.3446582,
+    "matched_code": "4004",
+    "matched_code_percent": 0.39338976,
     "matched_data_percent": 100.0,
     "total_functions": 1903,
-    "matched_functions": 52,
-    "matched_functions_percent": 2.7325277,
+    "matched_functions": 55,
+    "matched_functions_percent": 2.8901734,
     "complete_data_percent": 100.0,
-    "total_units": 98
+    "total_units": 102
   },
   "units": [
     {
@@ -6109,18 +6109,18 @@
       }
     },
     {
-      "name": "Unrecovered_80063044_80066AEC",
+      "name": "Unrecovered_80063044_80066420",
       "measures": {
-        "total_code": "15016",
+        "total_code": "13276",
         "matched_data_percent": 100.0,
-        "total_functions": 36,
+        "total_functions": 30,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15016",
+          "size": "13276",
           "metadata": {}
         }
       ],
@@ -6304,42 +6304,151 @@
           "size": "288",
           "metadata": {},
           "address": "12988"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "MovementBasicInfoReset",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80066420",
+          "name": ".text",
           "size": "156",
-          "metadata": {},
-          "address": "13276"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800664BC",
+          "name": "MovementBasicInfoReset",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/movement_basic.c"
+      }
+    },
+    {
+      "name": "MovementBasicInfoUpdate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "204",
+        "matched_code": "204",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "204",
-          "metadata": {},
-          "address": "13432"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_80066588",
-          "size": "136",
+          "name": "MovementBasicInfoUpdate",
+          "size": "204",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "13636"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/movement_basic.c"
+      }
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MovementBasicInfoUpdateCurrent",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/movement_basic.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80066610_80066AEC",
+      "measures": {
+        "total_code": "1244",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1244",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80066610",
           "size": "752",
           "metadata": {},
-          "address": "13772"
+          "address": "0"
         },
         {
           "name": "Unknown_80066900",
           "size": "36",
           "metadata": {},
-          "address": "14524"
+          "address": "752"
         },
         {
           "name": "Unknown_80066924",
           "size": "456",
           "metadata": {},
-          "address": "14560"
+          "address": "788"
         }
       ],
       "metadata": {

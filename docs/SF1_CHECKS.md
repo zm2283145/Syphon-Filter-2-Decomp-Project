@@ -30,6 +30,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After SF3 shared-code import, Nov. 30, 2026 | `1b22859` | 166 | 13 | 0 | SF1 working tree changed since its exact-build ledger; no new ledger hits |
 | After shadow projection shared-code import, Nov. 30, 2026 | `1b22859` | 166 | 13 | 0 | SF1 working tree changed since its exact-build ledger; no new ledger hits |
 | After two SF2 core functions and SF3 string translation, Nov. 30, 2026 | `1b22859` | 166 | 13 | 0 | SF1 working tree changed since its exact-build ledger; no new ledger hits |
+| After three shared movement functions, Nov. 30, 2026 | `1b22859` | 166 | 13 | 0 | SF1 working tree changed since its exact-build ledger; the three functions match SF1 prototype bytes but are not in its exact C ledger |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global

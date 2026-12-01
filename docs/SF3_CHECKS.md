@@ -13,12 +13,13 @@ occurrence. Its optional JSON output remains local and contains metadata and
 hashes only. A new hit is a candidate until its source is reviewed and
 independently compiled against SF2 retail at the SF2 address.
 
-On November 30, 2026, SF3 commit `e87ffc7` had 48 named retail candidates.
-The check found 45 unique SF2 main-code matches and no remaining new matches
-after importing six SF3-derived C functions. This counts byte-identical
-spans, including functions already reconstructed in SF2; it does not imply
-that all 45 have been independently compiled here from SF3 source.
+On November 30, 2026, SF3 commit `e87ffc7` plus its active worktree had 51
+named retail candidates. The check found 48 unique SF2 main-code matches and
+no remaining new matches after importing nine SF3-derived C functions. This
+counts byte-identical spans, including functions already reconstructed in SF2;
+it does not imply that all 48 have been independently compiled here from SF3
+source.
 
-See the [shared-code batch](SHARED_CODE.md) for the six independently
+See the [shared-code batch](SHARED_CODE.md) for the nine independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

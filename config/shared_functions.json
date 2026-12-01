@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and six SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and nine SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplaySetFogColor",
@@ -103,6 +103,36 @@
       "assembler_flags": [
         "--expand-div"
       ]
+    },
+    {
+      "name": "MovementBasicInfoReset",
+      "address": "0x80066420",
+      "size": 156,
+      "target_sha256": "fe9469edf2d1b8bbdcd572363ba1d15f7aed5bd121e9106f1972928707ebf36e",
+      "source_path": "src/recovered/movement_basic.c",
+      "sf2_prototype_address": "0x80065B14",
+      "sf3_retail_address": "0x80068874",
+      "assembler_flags": []
+    },
+    {
+      "name": "MovementBasicInfoUpdate",
+      "address": "0x800664BC",
+      "size": 204,
+      "target_sha256": "177c0e99bd7f8a07e265809f31bc8b4db45c91e37a9b61a228e88d57b9817440",
+      "source_path": "src/recovered/movement_basic.c",
+      "sf2_prototype_address": "0x80065BB0",
+      "sf3_retail_address": "0x80068910",
+      "assembler_flags": []
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "address": "0x80066588",
+      "size": 136,
+      "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "source_path": "src/recovered/movement_basic.c",
+      "sf2_prototype_address": "0x80065C7C",
+      "sf3_retail_address": "0x800689DC",
+      "assembler_flags": []
     },
     {
       "name": "CobjAddCollisionBoxGobj",
@@ -213,5 +243,10 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "e87ffc746a7c2992562b5593786722ca3d2dac26"
+  "sf3_source_commit": "e87ffc746a7c2992562b5593786722ca3d2dac26",
+  "sf3_worktree_source_names": [
+    "MovementBasicInfoReset",
+    "MovementBasicInfoUpdate",
+    "MovementBasicInfoUpdateCurrent"
+  ]
 }
