@@ -103,6 +103,12 @@ After round 31's timer import, the SF3 working tree at `1df6ade` supplied
 The peer's independently adapted frozen-state routine is 120 bytes, not
 SF2's 104-byte body; no cross-game equality or new SF2 match is claimed.
 
+Round 32 checks the active SF3 tree based on `fe54abc`: 101 named intervals,
+83 unique SF2 hits, and no new unimported spans. Its published short-helper
+adaptations change zoom-state and joystick-owner offsets where SF3 differs;
+they do not replace the independently exact SF2 layouts. SF2's two new
+collision sources are shared for independent peer confirmation.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

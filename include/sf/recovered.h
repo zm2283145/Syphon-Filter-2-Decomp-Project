@@ -128,6 +128,8 @@ void ObjectSpecialLightDataInit(uint32_t *block, uint32_t a1, uint32_t a2, uint3
 void iMovementInfoInitPathInfo(uint32_t *movement);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
 void CollisionGetHumanSphereCenter(const uint8_t *gobj, uint32_t height, int32_t *output);
+void iCollisionAugmentBox(const int32_t *delta, uint32_t *box);
+void CollisionClearFakeFaces(const uint8_t *object);
 uint32_t IsWideDoor(const uint8_t *gobj);
 uint32_t iBonesModGetSkeletonState(uint8_t a0, uint8_t a1, uint8_t a2,
                                    uint8_t a3, uint8_t a4, uint8_t a5);

@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Sixty-two January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Sixty-one
+Sixty-four January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Sixty-three
 have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
 differs only by a relocated internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
@@ -67,14 +67,16 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `PickupSetDataIDs` | `0x800AB584` | 24 | Splits low six packed bits and bit 6 into separate halfwords |
 | `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
+| `iCollisionAugmentBox` | `0x800B3F60` | 160 | Extends lower bounds by negative deltas and upper bounds by positive deltas |
+| `CollisionClearFakeFaces` | `0x800B8E8C` | 152 | Unlinks recorded fake faces from a face list, then clears their count |
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 | `GetTPage` | `0x800F4860` | 60 | Packs texture page mode and position bits; excludes trailing padding nop |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | 56 | Scales a signed pitch value through the observed integer ratio |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **4,352 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **7,108 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **4,664 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **7,420 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -128,6 +130,19 @@ The same GP-relative retail store therefore names `0x8011EDA0` using the
 verified retail GP, not a copied prototype or peer absolute address.
 Its plain external address declaration uses the existing small-data
 linker workflow; the other seven functions need no inline assembly.
+
+Round 32 adds `iCollisionAugmentBox` (prototype `0x800B23DC`) and
+`CollisionClearFakeFaces` (`0x800B6FE4`). Their complete 160- and 152-byte
+mapped intervals each have one aligned retail hit and an in-scope direct
+caller (`0x800B70A8` and `0x800A9AFC`, respectively). Both authored C bodies
+independently match both discs. Box augmentation preserves 32-bit modular
+addition, the untouched word between lower and upper triples, and every
+reload/store. Zero-instruction operand constraints retain its branchless
+masks under the CDK compiler; no target instructions are embedded.
+Fake-face removal uses the PSX compiler and a preincrement loop condition
+to retain the observed count reload and counter ordering. Its 48-byte
+record stride and next-link offset four are observed accesses, not a
+claim about complete face layouts.
 
 Rebuild against the local retail executable:
 

@@ -74,3 +74,8 @@ accounted for. The actual retail load names `gExeTick` at `0x8011F604`; both
 disc builds reproduce all 28 bytes. SF1's `getShift` and `_spu_getInTransfer`
 did not yield confirmed SF2 bodies, and its 24-byte joystick helper remains
 distinct from SF2's independently recovered 28-byte version.
+
+After round 32's two collision routines, SF1 main `d0c6638` still supplied
+178 verified functions and 20 unique SF2 hits, with no new unimported spans.
+The independently reconstructed SF2 collision sources are shared as leads,
+not evidence of an SF1 match.
