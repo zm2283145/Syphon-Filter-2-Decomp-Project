@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Thirty-five January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Thirty-eight January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildLineF",
@@ -100,6 +100,15 @@
       "target_sha256": "a81453ea8f88014fdf7b3210fd194a2c56a6889b3d84bb1019460dd4a811a66d",
       "source_path": "src/recovered/core_round9.c",
       "sf2_prototype_address": "0x80036DDC",
+      "assembler_flags": []
+    },
+    {
+      "name": "iGameCameraScriptedCamCollapsePathToSinglePoint",
+      "address": "0x800384C0",
+      "size": 76,
+      "target_sha256": "3ddea58c2207bd95d3957dcb9f2631bb89dd4d19426cef605bc1b2e6eb892c62",
+      "source_path": "src/recovered/core_round17.c",
+      "sf2_prototype_address": "0x8003865C",
       "assembler_flags": []
     },
     {
@@ -202,6 +211,15 @@
       "assembler_flags": []
     },
     {
+      "name": "movementGobjIsStopMovingAndRotating",
+      "address": "0x80066300",
+      "size": 288,
+      "target_sha256": "7102295dbba9b89c2e8a73cdbfcbde7f0c2f88eb0195f1ed1fa9ce03ef6082d1",
+      "source_path": "src/recovered/core_round17.c",
+      "sf2_prototype_address": "0x800659F4",
+      "assembler_flags": []
+    },
+    {
       "name": "iMovementInfoInitPathInfo",
       "address": "0x80066AEC",
       "size": 44,
@@ -262,6 +280,15 @@
       "target_sha256": "087885a9c468acba931e5a37379159a2521dc558da58723d1ba512122af8e33a",
       "source_path": "src/recovered/text_strlen.c",
       "sf2_prototype_address": "0x800A451C",
+      "assembler_flags": []
+    },
+    {
+      "name": "iTextAnimateStringOff",
+      "address": "0x800A8444",
+      "size": 116,
+      "target_sha256": "e92e3598a06a310480acd205a7d879adc4ce4418560fd3926cfe8863b4c8efab",
+      "source_path": "src/recovered/core_round17.c",
+      "sf2_prototype_address": "0x800A6734",
       "assembler_flags": []
     },
     {

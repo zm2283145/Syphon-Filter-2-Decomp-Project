@@ -161,5 +161,10 @@ uint32_t MovementBasicInfoUpdate(uint32_t *movement, const SfOffset4 *position);
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);
 int32_t GetHighestSetState(const uint8_t *flags, int32_t count);
 int32_t movementGobjIsStopMoving(uint8_t *object);
+void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
+                                                      int32_t count);
+void iTextAnimateStringOff(uint8_t *node);
+int32_t movementGobjIsStopMovingAndRotating(uint8_t *object);
+int32_t iJoystickGobjIsInRegularOrFallingRunAnimation(uint8_t *object);
 
 #endif

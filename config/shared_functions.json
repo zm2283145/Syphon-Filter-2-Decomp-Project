@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Thirteen SF1-derived and ten SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Thirteen SF1-derived and eleven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Each has one aligned retail code hit; mapped prototype names corroborate most boundaries. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplaySetFogColor",
@@ -89,6 +89,16 @@
       "sf1_retail_address": "0x800DFCD0",
       "sf1_prototype_address": "0x800D995C",
       "sf2_prototype_address": "0x80026D8C",
+      "assembler_flags": []
+    },
+    {
+      "name": "iJoystickGobjIsInRegularOrFallingRunAnimation",
+      "address": "0x80051A94",
+      "size": 112,
+      "target_sha256": "a919a42bed9740206c99d710a13ad712e973ec436a9f9bee72544e12044d693b",
+      "source_path": "src/recovered/joystick_run_animation.c",
+      "sf2_prototype_address": "0x800513DC",
+      "sf3_retail_address": "0x80052FF4",
       "assembler_flags": []
     },
     {
@@ -253,5 +263,8 @@
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
-  "sf3_source_commit": "e44a94cd269fdc49bcf8fc37d8d45a74cbb3eddc"
+  "sf3_source_commit": "e44a94cd269fdc49bcf8fc37d8d45a74cbb3eddc",
+  "sf3_worktree_source_names": [
+    "iJoystickGobjIsInRegularOrFallingRunAnimation"
+  ]
 }

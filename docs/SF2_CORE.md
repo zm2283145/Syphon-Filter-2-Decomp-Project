@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Thirty-five January 17 SF2 prototype linker-map names have one aligned exact-byte
+Thirty-eight January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -19,6 +19,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
 | `iGameCameraFindFirstFixedCamWithMatchingCameraMode` | `0x80036C40` | 64 | Finds a fixed camera with the requested mode |
+| `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | 76 | Copies the first path point into all later entries |
 | `BFSet` | `0x80041D04` | 60 | ORs bitfield words from source into destination |
 | `BFCompEQ` | `0x80041D40` | 88 | Tests whether all masked bits are present across the bitfield |
 | `BFCompNZ` | `0x80041D98` | 76 | Counts bitfield words with any masked bit set |
@@ -30,6 +31,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `SniperModeHasScope` | `0x8004AB8C` | 56 | Tests nested mode value for 2, 3, or 6 |
 | `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
+| `movementGobjIsStopMovingAndRotating` | `0x80066300` | 288 | Checks movement and rotation axes against stop thresholds |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
@@ -37,6 +39,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
+| `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
 | `iBonesModGetSkeletonState` | `0x800C06FC` | 88 | Selects the highest enabled skeleton state among six inputs |
 | `GetTPage` | `0x800F4860` | 60 | Packs texture page mode and position bits; excludes trailing padding nop |
@@ -44,8 +47,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **2,312 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **4,256 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **2,792 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **4,848 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
