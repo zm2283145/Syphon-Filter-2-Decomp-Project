@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.1632705,
+    "fuzzy_match_percent": 1.2139671,
     "total_code": "1017820",
-    "matched_code": "11840",
-    "matched_code_percent": 1.1632705,
+    "matched_code": "12356",
+    "matched_code_percent": 1.2139672,
     "matched_data_percent": 100.0,
     "total_functions": 1919,
-    "matched_functions": 142,
-    "matched_functions_percent": 7.3996873,
+    "matched_functions": 146,
+    "matched_functions_percent": 7.608129,
     "complete_data_percent": 100.0,
-    "total_units": 233
+    "total_units": 236
   },
   "units": [
     {
@@ -3207,49 +3207,143 @@
       }
     },
     {
-      "name": "Unrecovered_80025C3C_80025E40",
+      "name": "EGSListAdd",
       "measures": {
-        "total_code": "516",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "516",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80025C3C",
+          "name": "EGSListAdd",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_80025CA0",
-          "size": "156",
-          "metadata": {},
-          "address": "100"
-        },
-        {
-          "name": "Unknown_80025D3C",
-          "size": "172",
-          "metadata": {},
-          "address": "256"
-        },
-        {
-          "name": "Unknown_80025DE8",
-          "size": "88",
-          "metadata": {},
-          "address": "428"
         }
       ],
       "metadata": {
-        "auto_generated": true
+        "source_path": "src/recovered/core_round43.c"
+      }
+    },
+    {
+      "name": "EGSListAddToEnd",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListAddToEnd",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round43.c"
+      }
+    },
+    {
+      "name": "EGSListRemove",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "172",
+        "matched_code": "172",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListRemove",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round43.c"
+      }
+    },
+    {
+      "name": "EGSListFlush",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListFlush",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/list_flush.c"
       }
     },
     {

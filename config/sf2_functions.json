@@ -487,6 +487,127 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSListAdd",
+      "address": "0x80025C3C",
+      "size": 100,
+      "target_sha256": "8310debcfa61069dd9a390b0468d66a1c510c866c4731e68cfb87bd25ea4d0b6",
+      "source_path": "src/recovered/core_round43.c",
+      "sf2_prototype_address": "0x80025A20",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "listCache": "0x8011CCD8",
+        "listCount": "0x8011CCDC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "listCache": "0x8011EE38",
+        "listCount": "0x8011EE3C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0", "0x18", "0x48", "0x54"],
+        "retail_direct_callers": [
+          "0x800127BC", "0x80012838", "0x800128B4", "0x80012D4C",
+          "0x800136FC", "0x80015F5C", "0x80016A84", "0x800175B8",
+          "0x800176D0", "0x80017D74", "0x8002C6A4", "0x80036C10",
+          "0x80036F00", "0x80042DAC", "0x80056964", "0x80061624",
+          "0x800A70A0", "0x800A7134", "0x800AF9D8", "0x800B3A04",
+          "0x800B3C8C", "0x800BE4D4", "0x800BEA58"
+        ]
+      },
+      "behavior_notes": "Pops the free head and prepends it to the supplied list, then returns the reloaded head. The successor previous-link write is unconditional, as in the actual executable; the halfword count increment wraps.",
+      "assembler_flags": ["-G8", "--dont-force-G0"]
+    },
+    {
+      "name": "EGSListAddToEnd",
+      "address": "0x80025CA0",
+      "size": 156,
+      "target_sha256": "59939119ee137361908785a653b9832545c1b7dd77bce231febdb46244c2fadf",
+      "source_path": "src/recovered/core_round43.c",
+      "sf2_prototype_address": "0x80025A84",
+      "sf2_prototype_size": 156,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "listCache": "0x8011CCD8",
+        "listCount": "0x8011CCDC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "listCache": "0x8011EE38",
+        "listCount": "0x8011EE3C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0", "0x18", "0x80", "0x8C"],
+        "prototype_internal_jump_offsets": ["0x3C"],
+        "retail_direct_callers": ["0x800A3CE4", "0x800A6C34", "0x800A6E50"]
+      },
+      "behavior_notes": "Uses the supplied nonnull tail for a nonempty list, otherwise walks next links; an empty list receives the new head. The free successor is updated unconditionally, and the halfword count wraps.",
+      "assembler_flags": ["-G8", "--dont-force-G0"]
+    },
+    {
+      "name": "EGSListRemove",
+      "address": "0x80025D3C",
+      "size": 172,
+      "target_sha256": "52256ca714d3dc06c27e62cb798e24f0b2ba663873b6bff466332ae310e9d788",
+      "source_path": "src/recovered/core_round43.c",
+      "sf2_prototype_address": "0x80025B20",
+      "sf2_prototype_size": 172,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "listCache": "0x8011CCD8",
+        "listCount": "0x8011CCDC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "listCache": "0x8011EE38",
+        "listCount": "0x8011EE3C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x84", "0x88", "0x8C", "0xA0"],
+        "prototype_internal_jump_offsets": ["0x64"],
+        "retail_direct_callers": [
+          "0x80012804", "0x80012880", "0x800128FC", "0x80012DE8",
+          "0x800137AC", "0x800137CC", "0x80016044", "0x80017600",
+          "0x80017718", "0x80025E10", "0x8002C63C", "0x8002C700",
+          "0x8003531C", "0x80036F64", "0x80043BC4", "0x800620B8",
+          "0x800A408C", "0x800A47FC", "0x800A4828", "0x800A4B48",
+          "0x800A5C04", "0x800A5E20", "0x800A7DF0", "0x800A7E2C",
+          "0x800B3A50", "0x800B3AA8", "0x800BE56C"
+        ]
+      },
+      "behavior_notes": "After nonnull node/head checks, requires high byte 0x80, low 24 bits above 0xFFFF, address at most 0x801FF000, and four-byte alignment. No pool/list-membership check is inferred. Relinks neighbors, reloads node.previous for the successor, and unconditionally updates the old free head before decrementing the wrapping halfword count.",
+      "assembler_flags": ["-G8", "--dont-force-G0"]
+    },
+    {
+      "name": "EGSListFlush",
+      "address": "0x80025DE8",
+      "size": 88,
+      "target_sha256": "f8172ec796efc50a7bc457336382e2653311a0c5d2229dd3f060abb32cb4208b",
+      "source_path": "src/recovered/list_flush.c",
+      "sf2_prototype_address": "0x80025BCC",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_symbols": {
+        "EGSListRemove": "0x80025B20"
+      },
+      "linker_symbols": {
+        "EGSListRemove": "0x80025D3C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_call_relocation_offsets": ["0x28"],
+        "retail_direct_callers": [
+          "0x8001442C", "0x8001793C", "0x80017944", "0x8001794C",
+          "0x80017954", "0x800AF4C0", "0x800BEF5C"
+        ]
+      },
+      "behavior_notes": "Saves each next link before calling the independently matched remover and finally clears the head; it does not replace traversal with repeated head removal.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSMiscMemset",
       "address": "0x80025E40",
       "size": 68,

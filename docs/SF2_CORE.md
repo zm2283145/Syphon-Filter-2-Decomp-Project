@@ -35,6 +35,10 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSMemGetHeap` | `0x80025B54` | 12 | Returns the current heap guest address |
 | `EGSListInit` | `0x80025B60` | 156 | Initializes the observed 880-node doubly linked free pool, clears values/count, and publishes its head |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
+| `EGSListAdd` | `0x80025C3C` | 100 | Pops a free node, prepends it, and returns the reloaded list head |
+| `EGSListAddToEnd` | `0x80025CA0` | 156 | Appends using a supplied tail or a next-link walk |
+| `EGSListRemove` | `0x80025D3C` | 172 | Applies the observed guest-address checks, relinks neighbors, and returns the node to the free head |
+| `EGSListFlush` | `0x80025DE8` | 88 | Saves each next link before removal and finally clears the head |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
@@ -107,8 +111,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **8,640 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **11,840 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **9,156 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **12,356 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -386,6 +390,40 @@ Both CDK C bodies use real `-G8` assembly; the setter's empty memory
 barrier retains the store before the empty return delay slot.
 SF3 independently published its own corresponding API variant in
 `706b3b3`; no SF3 C or binding was copied here.
+
+Round 43 independently reconstructs four adjacent list operations, totaling
+516 bytes. The complete January intervals at `0x80025A20`, `0x80025A84`,
+`0x80025B20`, and `0x80025BCC` uniquely locate the retail entries above.
+All opcode/register/control-flow differences are the recorded GP immediates,
+two internal jumps, and Flush's call to the independently matched remover.
+All four C bodies match both actual retail discs, with no emitted assembly
+or tool changes. The first three use CDK; Flush uses the existing PSX profile.
+`core_round43.c` and `list_flush.c` are separate so the existing single-body
+extractor can distinguish the remover's definition from its caller.
+
+The shared free-head and count bindings are independently consistent with
+Round 42's initializer. `LHU`/`SH` establish the observed unsigned
+halfword counter view: increments and decrements retain modulo-65536
+wrapping. Add and AddToEnd preserve their unconditional write to the new
+free head's previous link, and return a reloaded list head rather than
+substituting the allocated node. AddToEnd accepts a supplied tail for a
+nonempty list; only a null tail triggers traversal.
+
+Remove first checks the node and list head, then requires high byte `0x80`,
+low 24 bits above `0xFFFF`, an address no greater than `0x801FF000`, and
+four-byte alignment. These are not pool-ownership or list-membership checks.
+It preserves the successor's reload of the removed node's previous link,
+the unconditional old-free-head update, and the counter decrement. Flush
+saves each next link before the remover can overwrite it; it does not
+silently replace that walk with repeated removal of the current head.
+
+Explicit assembler flags `-G8 --dont-force-G0` let the existing extern-aware
+adapter recognize small-data stores while scheduling load delays. Merely
+allowing GNU as's default G8 leaves the adapter at G0 and misses the
+load-to-store delay nop in both insertion bodies. The explicit supported
+profile reproduces those instructions without a source nop, opcode emission,
+or assembler modification. Full hashes, relocations, and direct JAL sites
+are recorded in the core manifest.
 
 Rebuild against the local retail executable:
 

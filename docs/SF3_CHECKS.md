@@ -198,6 +198,18 @@ or SF3 C import. The new exact 156-byte SF2 list initializer is shared
 for SF3's own layout and bound checks; SF3's reported following interval
 is a different size and must not be assumed equivalent.
 
+Round 43 checks the active SF3 tree at `a3ff45e`: 141 candidate intervals,
+100 unique SF2 raw hits, and the same previously rejected getter candidate.
+No new SF3 C import is credited. Four independently reconstructed SF2
+list-operation bodies are shared with complete prototype/retail intervals,
+actual GP bindings, observed unsigned halfword count behavior, and the
+explicit G8 assembler profile required by the two insertion routines.
+SF3 must independently check its own layouts, bounds, and variants.
+During this round SF3 published `34481b9`, independently confirming its
+164-byte initializer by adapting SF2's Round 42 source/profile. Its
+910 nodes and `0xBADBADFF` value differ from SF2's 880 nodes and zero
+value; neither those constants nor its data bindings are imported here.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

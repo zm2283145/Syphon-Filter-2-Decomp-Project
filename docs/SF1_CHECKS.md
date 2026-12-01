@@ -149,3 +149,11 @@ getter. Complete SF2 prototype intervals, actual data and callers,
 and two-disc exact C comparisons establish the distinct 40/12-byte pair.
 The new independently exact 156-byte list initializer is also shared
 as a source lead with its measured pool layout and bounds.
+
+Round 43 checks the active SF1 tree at `cf2d4cd`: 189 current-source
+ledger entries, 20 unique SF2 raw hits, and no new unimported spans.
+This describes the active ledger, not a claim that additional entries
+are already in that published commit. The four newly reconstructed
+SF2 list operations are shared as independent source leads, including
+their actual node fields, range gates, wrapping halfword count, and
+explicit G8 assembler profile. No SF1 C import is credited this round.
