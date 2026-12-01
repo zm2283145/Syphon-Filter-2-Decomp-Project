@@ -371,6 +371,33 @@ be credited with the assertion-free retail C by resemblance.
 The checked peer HEAD remains `ad929c5`; no unchanged cohort
 rescan or additional peer-credit assumption is made.
 
+Round 57 consumes only the new SF3 `6a7291f` HeaderInfo source
+delta. Its complete 304-byte C body independently matches SF2
+`0x8002710C` on both actual discs using natural PSX, with only
+include/declaration wiring. The full January `0x80027194` interval
+differs at the genuine strcmp call `+0x58` and closed jumps
+`+0xA0` to `+0x104` / `+0xE4` to `+0xFC`; all other bytes agree.
+No sibling address is blindly transplanted.
+
+Unsigned count, no null guards, cached names/table bases, boolean
+result and RELATIVE BYTE output are preserved. Mutable header and
+table are required because the first output can alias them; count
+and current entries reload afterward. The final block uses the
+runtime tail word minus current offset minus 2048 with wrapping
+arithmetic, not a repaired or rounded size calculation. SF2's real
+caller `0x800A3FC4` masks the result, checks unsigned byte capacity,
+and shifts both output words right 11 before its sector operation.
+
+The cohesive batch also independently reconstructs SF2's adjacent
+92-byte directory reader, whose Read/CdPosToInt calls and runtime
+trailer stores ground the separate 2048-byte view. SF3 retains
+source credit for HeaderInfo; the producer is newly authored SF2
+C, and existing callees/callers receive no duplicate credit.
+The 332-byte named-block draft remains private: SF2's natural
+do-loop gets the correct initial branch but not frame/register
+allocation, complementary to SF3's reported one-edge residual.
+Neither partial result is promoted or opcode-patched.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

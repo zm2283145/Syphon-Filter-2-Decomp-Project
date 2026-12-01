@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-two SF1-derived and thirty SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The two Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-two SF1-derived and thirty-one SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -220,6 +220,34 @@
         "caller_outputs": "The actual paired caller passes a nonnegative found ID and stack+0x10, then obtains the block pointer separately and uses the size for allocation/copy."
       },
       "behavior_notes": "Null hog/header returns 1; negative index or index at least the SIGNED header count returns 14. The successful path deliberately has no output-pointer null check. Reads current and successor unsigned offsets from header+word8, stores their wrapping difference, and returns 0. The pinned SF3 local v1 carrier and two empty tied constraints are retained; they emit no instructions.",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSHogGetBlockInfoFromHeader",
+      "address": "0x8002710C",
+      "size": 304,
+      "target_sha256": "37bf9721344ce33ce825a4ec4ee27e84fd0dd7cfe440577a1960d26e344cadd5",
+      "source_path": "src/recovered/hog_header_info.c",
+      "sf2_prototype_address": "0x80027194",
+      "sf2_prototype_size": 304,
+      "sf2_prototype_sha256": "a83a2f485a8d009387b97c2d497cf9269bbbc0cc5b7b055a7f4d870652daa747",
+      "sf3_retail_address": "0x80027AB8",
+      "sf3_source_commit": "6a7291f3506c91a322bbdb865ec29688fba2a1f1",
+      "sf3_source_path": "src/recovered/hog_header_info.c",
+      "sf3_target_sha256": "014df30d9fe048398731d208b2a888567c39ddb125fae2f991b4c414b8125627",
+      "linker_symbols": {"strcmp": "0x800F8248"},
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "prototype_call_relocation_offsets": ["0x58"],
+        "prototype_internal_jump_offsets": ["0xA0", "0xE4"],
+        "internal_jump_relative_targets": ["0x104", "0xFC"],
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": ["0x800A3FC4"],
+        "caller_outputs": "Actual caller masks the boolean low byte, checks byte size against its unsigned capacity, then shifts both relative byte offset and chosen size right11 before a sector operation. This is independently observed in SF2, not inferred from SF3's caller.",
+        "sector_tail_producer": "Independently reconstructed EGSFileReadHogDirectory2723C/92 reads2048 then stamps CdPosToInt(file) at+7F8 and reloaded file word+4 at+7FC. Separate minimum2048B view leaves the existing20B header prefix unchanged; the on-disc trailer is not assumed to supply those runtime values."
+      },
+      "behavior_notes": "Pinned SF3 function body retained with include/declaration wiring only. Unsigned count/index and no null guards. Cache names/table bases, scan sequential NUL strings; missing returns0 without explicit output writes, found returns1. First output is RELATIVE BYTE offset data_offset+entry, not guest address. Store can alias header/table, so mutable count/current-entry reloads remain essential. Last size is tail_size_word-entry-2048, otherwise successor-current; uint32 wrap retained. No const strengthening, sector-rounding repair, extra count limit or SDK/caller credit. Natural PSX, no assembly or constraints.",
+      "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
     },
     {

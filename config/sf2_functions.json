@@ -1202,6 +1202,38 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "EGSFileReadHogDirectory",
+      "address": "0x8002723C",
+      "size": 92,
+      "target_sha256": "cad3409d0c87967207f7e1d77562ce85af7da77d8465f2d395434bc9443e31f4",
+      "source_path": "src/recovered/file_read_hog_directory.c",
+      "sf2_prototype_address": "0x800272C4",
+      "sf2_prototype_size": 92,
+      "sf2_prototype_sha256": "523f02b99f8753e82bc6c1f3cbed3ab048ca86c10d2333658e1b89e3108aa944",
+      "linker_symbols": {
+        "EGSFileRead": "0x80026414",
+        "CdPosToInt": "0x800F836C"
+      },
+      "entry_evidence": {
+        "unique_complete_relocated_interval": true,
+        "prototype_call_relocation_offsets": ["0x1C", "0x2C"],
+        "other_prototype_bytes_identical": true,
+        "retail_main_direct_callers": ["0x8002C330"],
+        "trailer_store_offsets": ["0x34", "0x40"],
+        "file_size_reload_offset": "0x38",
+        "overlay_caller": {
+          "target_file": "BIN/INIT.OVL",
+          "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+          "call_file_offset": "0xE688",
+          "embedded_executable_call_address": "0x801CAC18",
+          "notes": "Both-disc96-byte context calls Open, this reader, Close, copies32 WORDS and consumes the directory view. Copy address is not a recovered runtime overlay load; no caller/copy-helper bytes credited."
+        },
+        "additional_payload_call_views": ["0x801E4CF4", "0x801E4FB8"]
+      },
+      "behavior_notes": "Independent native C, natural default CDK. Read2048 into the sector header; nonzero status returns0 with no subsequent trailer stamping (the read itself can modify its buffer). No exact-byte-count/null guards or Close added. Success calls existing CdPosToInt on the file slot's leading location bytes, writes signed sector at+7F8, THEN reloads raw file-size word+4 into header+7FC and returns1. Both trailer stores/read order and alias possibilities retained. This independently grounds HeaderInfo's runtime tail-size word and separate minimum2048B view. Existing404B Read and128B CdPosToInt are reused, not counted again.",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSHogGetIdByName",
       "address": "0x80026F4C",
       "size": 236,

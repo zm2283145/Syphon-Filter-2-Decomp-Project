@@ -54,6 +54,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSHogOpen_Common` | `0x80026A60` | 288 | Reads/closes into a provided or allocated buffer and optionally publishes an allocated handle |
 | `EGSHogOpenDirectoryOnly` | `0x80026B80` | 268 | Reads the signed directory extent and publishes its raw data address, retaining original error behavior |
 | `EGSHogOpen` | `0x80026C8C` | 120 | Checks name/address sentinel/output, opens the file and invokes the real common helper |
+| `EGSFileReadHogDirectory` | `0x8002723C` | 92 | Reads a sector and stamps its runtime start-sector/file-size trailer |
 | `EGSHogGetIdByName` | `0x80026F4C` | 236 | Scans sequential zero-terminated names with signed count gates, returning the full index or -1 |
 | `EGSHogGetBlockName` | `0x80027038` | 212 | Validates the signed index and returns the guest address of the indexed zero-terminated name |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
@@ -132,8 +133,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **12,620 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **16,100 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **12,712 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **16,496 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -849,6 +850,29 @@ are copy views, not recovered runtime overlay load addresses.
 The additional decoded common caller at copy view `0x801E1234`
 corroborates null output/provided data/capacity 65536, without
 attributing an unknown overlay file or crediting any caller bytes.
+
+Round 57 independently reconstructs `EGSFileReadHogDirectory` at
+`0x8002723C`/92 bytes while confirming SF3's newly pinned 304-byte
+HeaderInfo consumer. Its complete January `0x800272C4` interval differs
+only in genuine calls to already verified Read and CdPosToInt. First
+natural CDK C is exact on both discs. It reads 2048 bytes, returns
+zero on error, otherwise writes the file's converted start sector to
+header `+0x7F8`, then RELOADS raw file-size word `+4` into `+0x7FC`
+and returns one. No null/full-read-count check, close, or extra callee
+credit is added. A failed read can itself modify the buffer even
+though no later trailer stamping occurs.
+
+This producer independently grounds the sector view and HeaderInfo's
+last-block arithmetic; the existing 20-byte header prefix is not
+enlarged. Main caller `0x8002C330` and the both-disc `INIT.OVL` call
+at file `0xE688` corroborate the directory API. The latter closes the
+file and copies 32 WORDS before consuming the directory; embedded
+copy addresses and those callers receive no extra code credit.
+The remaining 332-byte named-block draft is explicitly timeboxed:
+natural PSX gets the native branch edge but not the 48-byte frame/
+register allocation; other source shapes remain nonmatching. It is
+private, never patched or counted. The round publishes the useful
+396-byte producer/consumer pair rather than holding it for that lead.
 
 Rebuild against the local retail executable:
 

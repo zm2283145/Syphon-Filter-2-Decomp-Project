@@ -266,3 +266,12 @@ handle-versus-raw-header outputs, assertion-free retail variants and
 original allocation/error behavior are grounded before sharing.
 The checked SF1 HEAD remains `e035e85`; no unchanged cohort rescan
 or unpinned MIDI-source attribution is performed.
+
+Round 57 checks only SF1's newly published `227e852` MIDI-source
+delta. Its 72-byte signed-halfword six-slot/index API and 76-byte
+first-empty descriptor-array API are not SF2's independently
+verified linked-node word-ID/guest-result search. Neither is
+promoted by naming similarity or peer success. SF1's private
+event residual is not imported. The round instead confirms a
+396-byte Hog sector producer/consumer family, with the new
+SF2-authored 92-byte producer shared for independent checking.

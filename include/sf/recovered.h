@@ -44,6 +44,12 @@ typedef struct SfHogHeader {
     uint32_t names_offset;
     uint32_t data_offset;
 } SfHogHeader;
+typedef struct SfHogSectorHeaderView {
+    SfHogHeader prefix;
+    uint8_t unknown_14[2020];
+    int32_t start_sector;
+    uint32_t tail_size_word;
+} SfHogSectorHeaderView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
     uint32_t id;
@@ -145,6 +151,10 @@ int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
 int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
 int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
+int32_t EGSHogGetBlockInfoFromHeader(SfHogSectorHeaderView *header,
+                                    const char *name, uint32_t *offset,
+                                    uint32_t *size);
+int32_t EGSFileReadHogDirectory(SfFileSlot *file, SfHogSectorHeaderView *header);
 int32_t EGSHogOpen(const char *name, uint32_t parameter, SfAddress *hog);
 int32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t parameter,
                                SfAddress *header);
