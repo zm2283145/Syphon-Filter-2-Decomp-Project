@@ -60,6 +60,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
+| `SysLoadTextureCacheOverlay` | `0x8002B354` | 132 | Clears an absent name or loads/copies a changed mutable cache name, ignoring loader status |
+| `iSysFinallyPause` | `0x8002B698` | 240 | Preserves native camera flags, reloaded multiplayer selection, object-mode call and final state pop |
 | `StallOverlayCallback` | `0x8002B788` | 16 | Sets the observed stall-loaded byte; identified by its genuine callback producer |
 | `SysStall` | `0x8002B7F0` | 224 | Guards state9, reloads state for the native fade bypass and starts the original overlay sequence |
 | `SysStallCheck` | `0x8002B8D0` | 176 | Advances the wrapping signed-halfword counter and preserves timeout/repeated-callback behavior |
@@ -170,8 +172,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 157 routines add **17,684 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **21,808 main bytes** and **52 `INIT.OVL` bytes**.
+These 159 routines add **18,056 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **22,336 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1216,6 +1218,30 @@ was observed; no larger invented view, volatile/barrier, register
 constraint or matcher change is used to force it. Other loader,
 interface, audio and SDK targets remain external-only; Push retains
 its existing canonical credit.
+
+Round 67 adds the complete 132-byte texture-cache loader and 240-byte
+pause-completion callback. Both public C bodies independently match both
+actual executables; only the cache loader also matches its whole named
+January body. A real A2 producer at `0x8002BC18/0x8002BC1C`, consumed by
+the stall call at `0x8002BC20`, identifies the callback. Its 164-byte
+original lacks the native second-camera and object-mode paths and is
+reference-only, not a C-equivalent body.
+
+The cache loader passes the low byte of its full flag word, ignores the
+loader result and copies the potentially modified name even on failure.
+Its incomplete string view shares the existing `tcOverlay` byte address;
+neither declaration claims storage or an original array extent.
+The external overlay loader's observed mutable name/full-word return API
+is retained without claiming its C implementation. Natural private
+stream180, HOG236 and overlay468 drafts remain nonmatching and uncredited.
+
+Pause completion uses only eight-byte camera flag views, reloads primary
+flags after IR-off and multiplayer before its final object-mode choice,
+and reuses canonical `gCameraArray` and `sf2_joystick_actor_0` bindings.
+The native-only two-word object-mode target has an authored role name,
+not an invented MAP name or callee match. The newly imported IR-off52
+and packet-free80 are separately credited once in the shared ledger.
+SDK/model/caller aliases confer no additional credit.
 
 Rebuild against the local retail executable:
 

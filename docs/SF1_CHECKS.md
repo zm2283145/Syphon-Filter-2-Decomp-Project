@@ -358,3 +358,10 @@ callback, post-callback node reload and exact clear/mask ordering are
 preserved through a minimum mutable payload view. Existing native
 GetHA68/ListRemove172 keep their own provenance; no SF1 child-body
 equivalence, callback implementation or duplicate Hip credit is added.
+
+Round 67 checks the new SF1 `f6cc2a3` source/header delta with Git-blob
+authentication. Its 72-byte color method uses seven 20-byte slots and
+returns the selected guest address. SF2 already has a separately exact
+68-byte method over eight 24-byte slots, so this is not imported or
+counted again. The SF2 loader/pause and independently verified new SF3
+SDK sources remain separately attributed.

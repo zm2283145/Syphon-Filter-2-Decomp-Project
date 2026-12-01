@@ -507,6 +507,20 @@ SF1 remains at the already-consumed `2bc0ef2` pin at this check.
 The native SF2 stall family is independently reconstructed rather
 than borrowed from these consumer changes.
 
-See the [shared-code batch](SHARED_CODE.md) for the thirty-two independently
+Round 67 authenticates and reads only the new source/header delta at
+SF3 `8c0b570`. Its IR-off52 and no-IR particle24 sources independently
+match both actual SF2 inputs and their full named originals. SF2's
+genuine packet-free entry is 80 bytes, not SF3's 108: removing the
+absent state4/Push6 tail yields a natural PSX body that also independently
+matches both actual inputs and the whole named 80-byte original.
+This is an attributed source adaptation, not cross-game byte equivalence.
+The model-register12 is already canonical and remains counted once.
+The subsequent `1feae09` stall source/header delta is authenticated
+and read: its mode12 starter and footer-selected 196-byte checker
+do not replace SF2's separately exact mode11/176-byte variants.
+Both selected SF3 address producers resolving to its existing cache
+base is not new SF2 storage, alias or C credit.
+
+See the [shared-code batch](SHARED_CODE.md) for the thirty-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

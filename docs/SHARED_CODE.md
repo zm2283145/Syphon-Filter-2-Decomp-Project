@@ -81,18 +81,21 @@ a later table-hook import and two retreat predicates instead require
 SF2-specific relocations and observed field adaptations. Three Hog helpers
 also require genuine closed-jump/call relocation and alias-sensitive views.
 A later pause predicate uses an independently bound scalar view of an existing
-SF2 state word. All thirty-two C bodies were adapted under SF3's MIT license
+SF2 state word. Three later SDK imports include a separately adapted
+80-byte packet-free variant. All thirty-five C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
 | SF3-derived function | SF3 retail | SF2 retail | Exact bytes |
 | --- | --- | --- | ---: |
 | `a_prim` | `0x80013114` | `0x80013000` | 64 |
+| `EGSDisplayPacketAreaFree` | `0x80015D50` (108-byte variant) | `0x80015910` | 80 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
 | `EGSDisplayGetPointSector` | `0x80017108` | `0x80016CAC` | 208 |
 | `EGSDisplayFlashlightFrame` | `0x80017AD4` | `0x80017678` | 20 |
 | `EGSDisplaySetCollideXZ` | `0x80017C50` | `0x800177F4` | 16 |
 | `EGSDisplaySetCollideY` | `0x80017C60` | `0x80017804` | 12 |
+| `EGSDisplayInfraredOff` | `0x800198C0` | `0x800194F8` | 52 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -109,6 +112,7 @@ the resulting bytes exactly.
 | `MovementBasicInfoReset` | `0x80068874` | `0x80066420` | 156 |
 | `MovementBasicInfoUpdate` | `0x80068910` | `0x800664BC` | 204 |
 | `MovementBasicInfoUpdateCurrent` | `0x800689DC` | `0x80066588` | 136 |
+| `ParticleInitLifeColorNoInfrared` | `0x8006F944` | `0x8006D4D4` | 24 |
 | `iTranslateString` | `0x800A8464` | `0x800A58AC` | 132 |
 | `TextSpriteInitialize` | `0x800A86B4` | `0x800A5AFC` | 76 |
 | `iTextGetWindowOffsets` | `0x800A96CC` | `0x800A6AE0` | 156 |
@@ -120,12 +124,23 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **4,124 exact main-code bytes** in
-55 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **4,280 exact main-code bytes** in
+58 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
 SF2 retail on both discs.
+Round 67 authenticates SF3 `8c0b570` source blobs and independently
+compiles IR-off52, no-IR particle24 and an adapted packet-free80 against
+both actual SF2 executables and all three whole named January bodies.
+The particle entry is established in the complete mapped 44-byte
+Angle20/NoIR24 reference context; the angle helper gets no C credit.
+IR-off retains the full active word and flags read before the clear.
+Packet-free preserves both wrapping counters and base/current words,
+but has no SF3 state4/Push6 tail: 80 bytes are not equated with 108.
+All scalar views are separately linked minimum words, not inferred
+arrays or storage. The new model-register12 source is already canonical
+SF2 core credit and is not imported or counted again.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,

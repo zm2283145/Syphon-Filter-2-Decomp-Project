@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-four SF1-derived and thirty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-four SF1-derived and thirty-five SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -1036,6 +1036,257 @@
       "minimum_view_evidence": "Owner minimum36B follows known GetHA/head+32; payload minimum48B covers through word+44. Opaque bytes stay opaque; callback only observed3word ABI/ignored result, no callback C or complete original object/type claim.",
       "compiler_control": "First natural PSX/default C, no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
       "external_only_bindings": "Existing independently credited SF2 GetHA68/ListRemove172 remain canonical and countedonce; no SF1 ListRemove164/112 equivalence, callback/caller/SDK/data or alias credit."
+    },
+    {
+      "name": "EGSDisplayInfraredOff",
+      "address": "0x800194f8",
+      "size": 52,
+      "source_path": "src/recovered/display_infrared_off.c",
+      "target_sha256": "2f172dc7337efda2aef144ee665f4936fd8cd46bd3d84220becedee1bc2da528",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "EGSDisplayPacketAreaFree": "0x80015910",
+        "sf2_infrared_active": "0x8011ed98"
+      },
+      "sf3_source_commit": "8c0b570155bff2ebcaba674896eb61e8f72e8c97",
+      "sf2_prototype_address": "0x80018fd4",
+      "sf2_prototype_size": 52,
+      "sf2_prototype_sha256": "b52c8b2d80733d9fce323b91c4b6bebf29e4755899272e3c633690ee98bf1180",
+      "prototype_c_verified": true,
+      "behavior_notes": "Test FULL active word; load unsigned flags+6 BEFORE clearing active, clear10 in that halfword, then call genuine PacketAreaFree with no arguments. Zero active does nothing. No narrowing of active or additional SDK child credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x8",
+          "target_relative": "0x24"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x1c",
+          "target": "0x80015910",
+          "symbol": "EGSDisplayPacketAreaFree",
+          "prototype_target": "0x80015874"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "symbol": "sf2_infrared_active",
+          "retail": "0x8011ed98",
+          "prototype": "0x8011cc28"
+        },
+        {
+          "offset": "0x14",
+          "symbol": "sf2_infrared_active",
+          "retail": "0x8011ed98",
+          "prototype": "0x8011cc28"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x800194f8"
+      ],
+      "prototype_full_payload_hits": [
+        "0x80018fd4"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002b6cc",
+        "0x8002b7c0",
+        "0x80062180"
+      ],
+      "minimum_view_evidence": "Externally linked minimum byte/halfword/full-word or incomplete string/address views only. No allocated storage, original types/capacities/contents, runtime overlay mapping, alias or companion/caller credit.",
+      "compiler_control": "Natural PSX C with existing G8/profile controls only; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "sf3_retail_address": "0x800198C0",
+      "sf3_size": 52,
+      "sf3_source_path": "src/recovered/display_infrared_off.c",
+      "sf3_source_git_blob": "5aa433b18e0747e7ba571f87d0241d961fc560e8",
+      "source_adaptation": "Pinned SF3 8c0b570 source; include/global names and independently proved SF2 bindings only."
+    },
+    {
+      "name": "ParticleInitLifeColorNoInfrared",
+      "address": "0x8006d4d4",
+      "size": 24,
+      "source_path": "src/recovered/particle_life_color_no_infrared.c",
+      "target_sha256": "64a92a14dab4c2c13d0d1d302c163944839162951823bf08014715b503d585e1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "sf2_particle_life_color_word0": "0x8011f754",
+        "sf2_particle_life_color_word1": "0x8011f758",
+        "sf2_particle_life_color_word2": "0x8011f75c",
+        "sf2_particle_life_color_word3": "0x8011f760"
+      },
+      "sf3_source_commit": "8c0b570155bff2ebcaba674896eb61e8f72e8c97",
+      "sf2_prototype_address": "0x8006c8f8",
+      "sf2_prototype_size": 24,
+      "sf2_prototype_sha256": "7c41d7222578f1eb9e0c5ce8b79f70bbc597bce96fc4639054d446275b2d0aa2",
+      "prototype_c_verified": true,
+      "behavior_notes": "Forward BOTH FULL input words into their linked scalar words and zero the next two separately bound words. Complete44B mapped Angle20/NoIR24 reference context establishes identity; no angle/caller C credit or array/allocation claim.",
+      "native_control_edges": [],
+      "genuine_call_bindings": [],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "symbol": "sf2_particle_life_color_word0",
+          "retail": "0x8011f754",
+          "prototype": "0x8011d5f0"
+        },
+        {
+          "offset": "0x4",
+          "symbol": "sf2_particle_life_color_word1",
+          "retail": "0x8011f758",
+          "prototype": "0x8011d5f4"
+        },
+        {
+          "offset": "0x8",
+          "symbol": "sf2_particle_life_color_word2",
+          "retail": "0x8011f75c",
+          "prototype": "0x8011d5f8"
+        },
+        {
+          "offset": "0xc",
+          "symbol": "sf2_particle_life_color_word3",
+          "retail": "0x8011f760",
+          "prototype": "0x8011d5fc"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8006d4d4"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8006c8f8"
+      ],
+      "actual_main_jal_sites": [
+        "0x80070588",
+        "0x8007087c",
+        "0x80070a9c",
+        "0x80070b78",
+        "0x80070bb4",
+        "0x80070bd8",
+        "0x80070e2c",
+        "0x800717fc",
+        "0x80071994",
+        "0x80071a04"
+      ],
+      "minimum_view_evidence": "Externally linked minimum byte/halfword/full-word or incomplete string/address views only. No allocated storage, original types/capacities/contents, runtime overlay mapping, alias or companion/caller credit.",
+      "compiler_control": "Natural PSX C with existing G8/profile controls only; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "sf3_retail_address": "0x8006F944",
+      "sf3_size": 24,
+      "sf3_source_path": "src/recovered/particle_life_color_no_infrared.c",
+      "sf3_source_git_blob": "5d500790fd573d8e5f107d116312f61b3d1d2ae4",
+      "source_adaptation": "Pinned SF3 8c0b570 source; include/global names and independently proved SF2 bindings only."
+    },
+    {
+      "name": "EGSDisplayPacketAreaFree",
+      "address": "0x80015910",
+      "size": 80,
+      "source_path": "src/recovered/display_packet_area_free.c",
+      "target_sha256": "1f17c9d9ef2b1b8850435a329b798518f6ae8311c0db786da9d9b08ceeede424",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "DrawSync": "0x800F1384",
+        "sf2_packet_area_reserved": "0x8011ecd8",
+        "sf2_packet_area_word0": "0x8011ecd0",
+        "sf2_packet_area_word1": "0x8011ecd4",
+        "sf2_packet_area_base": "0x8011f4a0",
+        "sf2_packet_area_current": "0x8011f4a4"
+      },
+      "sf3_source_commit": "8c0b570155bff2ebcaba674896eb61e8f72e8c97",
+      "sf2_prototype_address": "0x80015874",
+      "sf2_prototype_size": 80,
+      "sf2_prototype_sha256": "36bcebd8f3da5debe77e7b4a738072108d0ea9167c96243535fb855c200418af",
+      "prototype_c_verified": true,
+      "behavior_notes": "Capture FULL reserved word; only if nonzero clear it, add captured word to both independent counters with uint32 wrap, set current=base+updated first counter, then DrawSync(0). Native80 has NO SF3 reload-state4/Push6 tail. No invented clipping, signed arithmetic, storage extent or implicit SDK C credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x8",
+          "target_relative": "0x40"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x38",
+          "target": "0x800f1384",
+          "symbol": "DrawSync",
+          "prototype_target": "0x800EF17C"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "symbol": "sf2_packet_area_reserved",
+          "retail": "0x8011ecd8",
+          "prototype": "0x8011cb40"
+        },
+        {
+          "offset": "0x10",
+          "symbol": "sf2_packet_area_word0",
+          "retail": "0x8011ecd0",
+          "prototype": "0x8011cb38"
+        },
+        {
+          "offset": "0x14",
+          "symbol": "sf2_packet_area_word1",
+          "retail": "0x8011ecd4",
+          "prototype": "0x8011cb3c"
+        },
+        {
+          "offset": "0x18",
+          "symbol": "sf2_packet_area_base",
+          "retail": "0x8011f4a0",
+          "prototype": "0x8011d348"
+        },
+        {
+          "offset": "0x1c",
+          "symbol": "sf2_packet_area_reserved",
+          "retail": "0x8011ecd8",
+          "prototype": "0x8011cb40"
+        },
+        {
+          "offset": "0x2c",
+          "symbol": "sf2_packet_area_current",
+          "retail": "0x8011f4a4",
+          "prototype": "0x8011d34c"
+        },
+        {
+          "offset": "0x30",
+          "symbol": "sf2_packet_area_word0",
+          "retail": "0x8011ecd0",
+          "prototype": "0x8011cb38"
+        },
+        {
+          "offset": "0x34",
+          "symbol": "sf2_packet_area_word1",
+          "retail": "0x8011ecd4",
+          "prototype": "0x8011cb3c"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x80015910"
+      ],
+      "prototype_full_payload_hits": [
+        "0x80015874"
+      ],
+      "actual_main_jal_sites": [
+        "0x80019514"
+      ],
+      "minimum_view_evidence": "Externally linked minimum byte/halfword/full-word or incomplete string/address views only. No allocated storage, original types/capacities/contents, runtime overlay mapping, alias or companion/caller credit.",
+      "compiler_control": "Natural PSX C with existing G8/profile controls only; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "sf3_retail_address": "0x80015D50",
+      "sf3_size": 108,
+      "sf3_source_path": "src/recovered/display_packet_area_free.c",
+      "sf3_source_git_blob": "6a031e8339bda8f0308ebd22478cc5ac9d8321d2",
+      "source_adaptation": "Pinned SF3 8c0b570 source with independently bound SF2 scalar words/calls. Packet-free removes the absent28B state4/Push6 tail; no108B whole equivalence."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

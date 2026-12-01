@@ -6557,6 +6557,174 @@
       "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
       "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
       "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
+    },
+    {
+      "name": "SysLoadTextureCacheOverlay",
+      "address": "0x8002b354",
+      "size": 132,
+      "source_path": "src/recovered/sys_load_texture_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "c0bbd7ee8ee3cc88de749b542f873e17e92c0f5fb444af5ec7e6c2a9fb12edf4",
+      "linker_symbols": {
+        "sf2_texture_overlay_name": "0x8010C60C",
+        "strcmp": "0x800F8248",
+        "strcpy": "0x800F8258",
+        "sf2_texture_cache_base": "0x80142150",
+        "SysLoadOverlay": "0x8002B4C4"
+      },
+      "sf2_prototype_address": "0x8002b53c",
+      "sf2_prototype_size": 132,
+      "sf2_prototype_sha256": "b24234966d51a642984fc9b92f9fdb7b7ca81ebd326e16a433cd234b9e91348a",
+      "prototype_c_verified": true,
+      "behavior_notes": "Null name clears ONLY cache byte0. Unequal strcmp calls SysLoadOverlay with canonical tcache destination and LOWBYTE(full flags), ignores its result and copies the possibly modified name even on loader failure. Equal name performs neither call. Mutable name acknowledges the genuine loader/HOG path's in-place semicolon stripping; no success fallback, content/extent claim or loader C credit.",
+      "native_control_edges": [
+        {
+          "offset": "0x18",
+          "target_relative": "0x30"
+        },
+        {
+          "offset": "0x28",
+          "target_relative": "0x68"
+        },
+        {
+          "offset": "0x44",
+          "target_relative": "0x68"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x3c",
+          "target": "0x800f8248",
+          "symbol": "strcmp",
+          "prototype_target": "0x800F61A8"
+        },
+        {
+          "offset": "0x54",
+          "target": "0x8002b4c4",
+          "symbol": "SysLoadOverlay",
+          "prototype_target": "0x8002B6AC"
+        },
+        {
+          "offset": "0x60",
+          "target": "0x800f8258",
+          "symbol": "strcpy",
+          "prototype_target": "0x800F61B8"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_full_payload_hits": [
+        "0x8002b354"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002b53c"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002a658",
+        "0x8002bbb4",
+        "0x800a2194"
+      ],
+      "minimum_view_evidence": "Externally linked minimum byte/halfword/full-word or incomplete string/address views only. No allocated storage, original types/capacities/contents, runtime overlay mapping, alias or companion/caller credit.",
+      "compiler_control": "Natural PSX C with existing G8/profile controls only; no assembly, register constraints, barriers, dummy storage or matcher-policy changes."
+    },
+    {
+      "name": "iSysFinallyPause",
+      "address": "0x8002b698",
+      "size": 240,
+      "source_path": "src/recovered/sys_finally_pause.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "b545fac9b701862823232d43b71b91d19de0422a2e1fda52d590915e5d7e7513",
+      "linker_symbols": {
+        "InterfaceForceOff": "0x800579AC",
+        "sf2_pause_camera": "0x80120900",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayInfraredOff": "0x800194F8",
+        "gMultiPlayerFlag": "0x8011F624",
+        "sf2_pause_title_display": "0x8012ABB0",
+        "sf2_pause_second_camera": "0x80120EA0",
+        "sf2_pause_object_mode": "0x80064A74",
+        "SysStatePop": "0x8002BC80",
+        "sf2_joystick_actor_0": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x8002b880",
+      "sf2_prototype_size": 164,
+      "sf2_prototype_sha256": "2306d23be302500717d34413c9173383c2aa1b69d2ed9529e17974f29ebdd51f",
+      "prototype_c_verified": false,
+      "behavior_notes": "InterfaceForceOff(0,0); primary flags bit10 calls InfraredOff using canonical opaque camera ADDRESS, then RELOADS flags and sets100. Nonzero multiplayer follows the guest word at observed display pointer+0 and clears camera bit0; zero multiplayer conditionally replaces second-camera bit0 with400. RELOAD multiplayer before authored native-only object-mode(actor0,0), then Pop. All byte/halfword/full-word widths and opaque gaps preserved.",
+      "native_control_edges": [
+        {
+          "offset": "0x24",
+          "target_relative": "0x54"
+        },
+        {
+          "offset": "0x60",
+          "target_relative": "0x90"
+        },
+        {
+          "offset": "0x88",
+          "target_relative": "0xb4"
+        },
+        {
+          "offset": "0xa0",
+          "target_relative": "0xb4"
+        },
+        {
+          "offset": "0xc0",
+          "target_relative": "0xd8"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0xc",
+          "target": "0x800579ac",
+          "symbol": "InterfaceForceOff",
+          "prototype_target": "0x80057240"
+        },
+        {
+          "offset": "0x34",
+          "target": "0x800194f8",
+          "symbol": "EGSDisplayInfraredOff",
+          "prototype_target": "0x80018FD4"
+        },
+        {
+          "offset": "0xd0",
+          "target": "0x80064a74",
+          "symbol": "sf2_pause_object_mode",
+          "name_evidence": "AUTHORED observed two-word native call role; no mapped old name or callee C claim."
+        },
+        {
+          "offset": "0xd8",
+          "target": "0x8002bc80",
+          "symbol": "SysStatePop",
+          "prototype_target": "0x8002BE40"
+        }
+      ],
+      "gp_bindings": [],
+      "actual_full_payload_hits": [
+        "0x8002b698"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002b880"
+      ],
+      "actual_main_jal_sites": [],
+      "minimum_view_evidence": "Externally linked minimum byte/halfword/full-word or incomplete string/address views only. No allocated storage, original types/capacities/contents, runtime overlay mapping, alias or companion/caller credit.",
+      "compiler_control": "Natural PSX C with existing G8/profile controls only; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "actual_callback_producer": {
+        "parent": "0x8002B9A8",
+        "high": "0x8002BC18",
+        "low": "0x8002BC1C",
+        "argument": "a2",
+        "consumer": "0x8002BC20",
+        "callee": "0x8002B7F0"
+      },
+      "original_exclusion": "Mapped164B old body lacks native second-camera and object-mode paths. Full reference/name only; NOT compiled from native240 source or equated.",
+      "absolute_data_roles": {
+        "primary_flags": "0x80120906",
+        "second_flags": "0x80120EA6",
+        "multiplayer_byte": "0x8011F624",
+        "display_guest_pointer": "0x8012ABB0",
+        "canonical_actor0_word": "0x8012A574",
+        "limits": "8B flag views; primary address reuses canonical gCameraArray and actor0 reuses existing sf2_joystick_actor_0. No new alias/storage credit."
+      }
     }
   ]
 }
