@@ -309,6 +309,21 @@ It still yields 101 raw unique hits and only the known unrelated
 getter as a new raw hit. These two relocated Hog C matches are
 established by the independent checks above, not that raw scan.
 
+Round 52 checks SF3's published `42c4eed`, which independently
+adapts the earlier SF2 Open/Read sources. Its new end-sector proof
+supports the same field distinction; it adds no SF2 C or bytes.
+SF2 now supplies its separately reconstructed full 248-byte fog-backed
+search C, including the original uninitialized-buffer path, zero-sector
+side effect, real BIOS string callees and separately bounded SDK
+entry. SF3's external search proof remains its own evidence until
+that source is independently compiled there.
+The initial read-only scan sees 162 active entries at that HEAD,
+not 162 published entries: pending additions are not attributed
+to the pin. Its 101 unique raw hits still add only the unrelated getter.
+The subsequent `3f746b9` pin publishes the prior 164-byte joystick
+adaptation. A fresh scan again yields 101 unique hits and the same
+unrelated getter; that peer confirmation adds no new SF2 C.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

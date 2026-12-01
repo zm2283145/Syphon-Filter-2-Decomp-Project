@@ -221,3 +221,11 @@ the two SF3 Hog imports. Its 191 functions still yield 20 unique
 raw SF2 hits and none new. The independently confirmed Hog sources,
 their actual SF2 addresses and signed-count/output-pointer distinctions
 are shared with SF1 as new leads, not as SF1 match claims.
+
+Round 52 checks both peers again after the full 248-byte SF2 fog-backed
+file-search reconstruction. No SF1 source is borrowed for this body;
+its original named interval, guest global and actual callees are
+independently bound. The active 191-entry `5227ab2` cohort still
+gives 20 unique raw hits and none new, but its source ledger reports
+unrebuilt local changes. Those changes are not treated as pinned
+or newly verified C.

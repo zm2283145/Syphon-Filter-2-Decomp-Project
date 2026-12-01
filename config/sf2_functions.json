@@ -635,6 +635,91 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSFileSearchCD",
+      "address": "0x80025F64",
+      "size": 248,
+      "target_sha256": "e74b17ab9955973eb9824747f52266ecc9e95f23c87ab51d1fea18a4a27b1a27",
+      "source_path": "src/recovered/file_search_cd.c",
+      "sf2_prototype_address": "0x80025F10",
+      "sf2_prototype_size": 248,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC", "gFogHeader": "0x8011CD08",
+        "strrchr": "0x800F4F58", "strcpy": "0x800F61B8",
+        "strchr": "0x800F6198", "strcmp": "0x800F61A8",
+        "CdIntToPos": "0x800F61C8", "CdSearchFile": "0x800F5818"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64", "gFogHeader": "0x8011EE68",
+        "strrchr": "0x800F6FF8", "strcpy": "0x800F8258",
+        "strchr": "0x800F8238", "strcmp": "0x800F8248",
+        "CdIntToPos": "0x800F8268", "CdSearchFile": "0x800F78B8"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0", "0x64", "0x80"],
+        "prototype_call_relocation_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"],
+        "prototype_internal_jump_offsets": ["0xA4", "0xB0"],
+        "internal_jump_target_relative_offset": "0xD4",
+        "retail_direct_callers": ["0x800262B8", "0x8008CB60", "0x8008CBF4", "0x800A3DEC", "0x800A3F50"]
+      },
+      "callee_bindings": {
+        "strrchr": {
+          "address": "0x800F6FF8", "sf2_prototype_address": "0x800F4F58",
+          "validated_size": 12,
+          "target_sha256": "f67b5b90802b5f904a23edd8b73c9d27bb89dd8de7587332f701c9b96c327611",
+          "bios_a0_function": "0x1F", "unique_complete_retail_interval": true,
+          "c_credit": false,
+          "notes": "Genuine 12-byte BIOS wrapper, identical to the named prototype. The 1392-byte map gap contains other code and is not this wrapper's size."
+        },
+        "strchr": {
+          "address": "0x800F8238", "sf2_prototype_address": "0x800F6198",
+          "validated_size": 12,
+          "target_sha256": "45199c6cd00f00cd3a9304fabd30e00c33c4eaf25647c67aa0a6f28227b6ded6",
+          "bios_a0_function": "0x1E", "unique_complete_retail_interval": true,
+          "c_credit": false
+        },
+        "strcmp": {
+          "address": "0x800F8248", "sf2_prototype_address": "0x800F61A8",
+          "validated_size": 12,
+          "target_sha256": "06f1ee44ad98f3fdd7dba77c6b8d305cb0094517fb4c8c4b3553c75115f7fd6c",
+          "bios_a0_function": "0x17", "unique_complete_retail_interval": true,
+          "c_credit": false
+        },
+        "strcpy": {
+          "address": "0x800F8258", "sf2_prototype_address": "0x800F61B8",
+          "validated_size": 12,
+          "target_sha256": "e920b48b8ffc89dc112ed9402a2880876d4654cbf215e0ecc3e47a016560f197",
+          "bios_a0_function": "0x19", "unique_complete_retail_interval": true,
+          "c_credit": false,
+          "notes": "The adjacent strchr/strcmp/strcpy mapped spans each include four padding bytes; those bytes are not wrapper C."
+        },
+        "CdIntToPos": {
+          "address": "0x800F8268", "size": 260, "c_credit": true,
+          "notes": "Already matched Round34 C, reused without additional bytes."
+        },
+        "CdSearchFile": {
+          "address": "0x800F78B8", "sf2_prototype_address": "0x800F5818",
+          "validated_size": 728,
+          "target_sha256": "b1ef43bae84c620bb2ac1d6ae9d0d1f06977471556c7c7256d5361030aee7a7d",
+          "unique_complete_retail_interval": true,
+          "prototype_data_low_relocation_offsets": ["0x4", "0xC", "0x54", "0x5C", "0x118", "0x12C", "0x154", "0x16C", "0x184", "0x19C", "0x1AC", "0x1C4", "0x1D8", "0x1F0", "0x214", "0x22C", "0x28C", "0x2A0"],
+          "prototype_call_relocation_offsets": ["0x40", "0xE4", "0x130", "0x170", "0x198", "0x1C8", "0x200", "0x230", "0x2A4"],
+          "prototype_internal_jump_offsets": ["0x70", "0x78", "0x138", "0x168", "0x1A0", "0x268"],
+          "internal_jump_target_relative_offsets": ["0x2B0", "0x108", "0x2B0", "0x2A4", "0x2B0", "0x2B0"],
+          "sdk_relative_helper_call_offsets": ["0x40", "0xE4", "0x170", "0x200"],
+          "printf_call_offsets": ["0x130", "0x198", "0x1C8", "0x230", "0x2A4"],
+          "printf_binding": {"prototype": "0x800F20C0", "retail": "0x800F41A0"},
+          "indexed_address_evidence": {"instruction_offset": "0x1F0", "constant_lui_offset": "0x1E8", "preserved_index_add_offset": "0x1EC", "index_register": "s1"},
+          "c_credit": false,
+          "notes": "Genuine SDK body ends after JR/delay-slot stack restoration at +0x2D0/+0x2D4; the next prologue is +0x2D8. The 2416-byte mapped gap also contains separately called helpers and is NOT its function size. All other words agree: 18 low address fields have explicit LUI bases, including one preserved index add; repeated data bindings agree, six string-data pairs agree, four SDK helper calls preserve their cluster-relative targets, five call the named printf, and all six own J26 targets remain in this body. No SDK C or extra caller bytes are credited."
+        }
+      },
+      "bounded_view_notes": "The 40-byte scratch array occupies the observed stack window from +0x10 to the first saved register at +0x38 in an 80-byte frame; its original declaration is unknown. Fog entries begin at header+16 with a 28-byte stride and a literal count of 20. No original fog structure type is inferred.",
+      "behavior_notes": "If a fog header is present, strips only the substring after the last backslash, then truncates at semicolon. Deliberately leaves the scratch buffer uninitialized when no backslash exists, as the original does. Reloads gFogHeader across calls/iterations. Matching entry calls CdIntToPos before checking sector count; zero sectors returns null with the location already written and size untouched. Otherwise stores sectors<<11 with unsigned wrap and returns the supplied descriptor. No match or no header forwards original arguments to the real SDK search. No new null checks or invented safe path.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "FileCloseFog",
       "address": "0x8002605C",
       "size": 48,
@@ -799,8 +884,8 @@
           "prototype_internal_jump_offsets": ["0xA4", "0xB0"],
           "linker_symbols": {"_gp": "0x8011EC64", "gFogHeader": "0x8011EE68"},
           "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gFogHeader": "0x8011CD08"},
-          "c_credit": false,
-          "notes": "Unique complete named callee agrees except decoded GP/call/relative own-jump relocations. Binding only, no reconstructed search C or extra matched bytes."
+          "c_credit": true,
+          "notes": "Unique complete named callee agrees except decoded GP/call/relative own-jump relocations. Independently promoted to full C in Round52; this caller binding gets no additional bytes."
         }
       },
       "descriptor_notes": "Observed 24-byte local output view: four alignment-one location bytes, size word+4, and an untyped 16-byte tail. Only the search return's nullness is consumed; fields are read from the caller-supplied local descriptor, not from its returned address.",

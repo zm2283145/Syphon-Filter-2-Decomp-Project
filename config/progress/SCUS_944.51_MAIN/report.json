@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.4391543,
+    "fuzzy_match_percent": 1.46352,
     "total_code": "1017820",
-    "matched_code": "14648",
-    "matched_code_percent": 1.4391543,
+    "matched_code": "14896",
+    "matched_code_percent": 1.46352,
     "matched_data_percent": 100.0,
     "total_functions": 1920,
-    "matched_functions": 162,
-    "matched_functions_percent": 8.4375,
+    "matched_functions": 163,
+    "matched_functions_percent": 8.489583,
     "complete_data_percent": 100.0,
-    "total_units": 255
+    "total_units": 256
   },
   "units": [
     {
@@ -3417,18 +3417,18 @@
       }
     },
     {
-      "name": "Unrecovered_80025F58_8002605C",
+      "name": "Unrecovered_80025F58_80025F64",
       "measures": {
-        "total_code": "260",
+        "total_code": "12",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "260",
+          "size": "12",
           "metadata": {}
         }
       ],
@@ -3438,16 +3438,45 @@
           "size": "12",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_80025F64",
-          "size": "248",
-          "metadata": {},
-          "address": "12"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSFileSearchCD",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "248",
+        "matched_code": "248",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSFileSearchCD",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/file_search_cd.c"
       }
     },
     {

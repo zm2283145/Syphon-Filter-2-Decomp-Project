@@ -41,6 +41,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSListFlush` | `0x80025DE8` | 88 | Saves each next link before removal and finally clears the head |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSMiscBitCopy` | `0x80025E84` | 212 | Copies forward in alignment-selected 1/2/4-byte units, rounding a positive bit remainder up to a whole unit |
+| `EGSFileSearchCD` | `0x80025F64` | 248 | Searches the observed 20-entry fog directory before forwarding to the real SDK search |
 | `FileCloseFog` | `0x8002605C` | 48 | Closes through the mapped fog file-pointer word when its separate header word is nonzero, then clears the header |
 | `FindFreeFile` | `0x80026114` | 136 | Initializes five free markers once, claims the first free slot, or returns zero |
 | `fileSetCdLocation` | `0x8002619C` | 152 | Retries the original CD-location/seek sequence up to ten times and surfaces failure through the error callback |
@@ -124,8 +125,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **11,168 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **14,648 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **11,416 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **14,896 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -669,6 +670,43 @@ credited once. The minimum header view now covers the observed offset
 table and data offsets, while leaving its word at `0x0C` unknown.
 See [the SF3 check](SF3_CHECKS.md) for the full-body relocation proof
 and deliberately different output-pointer checks.
+
+Round 52 independently reconstructs the complete 248-byte
+`EGSFileSearchCD` at `0x80025F64`, named January `0x80025F10`.
+Natural PSX C matches both actual discs without assembly or constraints.
+The full unique interval has exactly three independently decoded accesses
+to the existing `gFogHeader` word, six callee relocations and two own
+J26 instructions with the same relative return target. Its five actual
+direct callers corroborate the entry. The earlier Open binding is now
+promoted, not counted a second time.
+
+With a header present, search takes the part after the last backslash,
+truncates it at semicolon, and compares against 20 entries beginning
+at header+16 with a 28-byte stride. The original does not initialize
+its scratch buffer if no backslash is present; that behavior is
+preserved, not advertised as a host-safe path. The authored 40-byte
+array models the observed stack window, not a recovered original
+declaration. The header word is reloaded across calls/iterations.
+On a match, location conversion uses header word+8 plus entry word+20
+**before** testing entry sector count+24. A zero count returns null
+after writing location but without writing size. Otherwise unsigned
+`count << 11` is stored and the supplied descriptor is returned.
+No match/header forwards both original arguments to the real SDK.
+
+The four string callees are individually verified genuine 12-byte
+BIOS-A0 wrappers with their own named January counterparts. In
+particular, the 1,392-byte `strrchr` map gap is not a function size;
+the adjacent wrappers' four padding bytes are also excluded.
+The SDK `CdSearchFile` binding has a separately proven 728-byte
+body ending at its actual JR/stack-restoration delay slot, rather
+than the 2,416-byte map gap containing separately callable helpers.
+Every other SDK word agrees after 18 explicit low-address fields,
+nine calls and six closed own-J26 relocations; repeated data bindings
+and six string-data pairs agree. One address combines its LUI base
+with an unchanged index add before the low-field access, which is
+tracked explicitly rather than mistaken for a direct LUI/LO pair.
+These remain external binding proofs, not SDK C or extra matched
+bytes. Existing `CdIntToPos` C is reused without additional credit.
 
 Rebuild against the local retail executable:
 
