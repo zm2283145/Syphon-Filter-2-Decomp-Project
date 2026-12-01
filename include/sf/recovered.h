@@ -51,9 +51,11 @@ typedef struct SfHogSectorHeaderView {
     uint32_t tail_size_word;
 } SfHogSectorHeaderView;
 typedef struct SfStreamRequestView {
-    uint8_t unknown_00[20];
+    uint8_t unknown_00[16];
+    SfAddress dispatch;
     SfAddress completion;
     uint32_t context;
+    int32_t marker_1c;
 } SfStreamRequestView;
 typedef struct SfMidiNode {
     uint8_t unknown_00[8];
@@ -173,6 +175,21 @@ int32_t StreamOverlay(const char *name, SfAddress destination, uint32_t capacity
 int32_t OpenHogForStreaming(const char *name, SfHogSectorHeaderView *header);
 int32_t StreamHogBlock(const char *name, SfAddress destination, uint32_t capacity,
                        uint32_t context, SfAddress completion);
+void FlushStreamReqList(SfAddress *list);
+void FlushAllStreamRequests(void);
+void iStopCD(void);
+void PauseTerrainStream(void);
+int32_t StreamLock(void);
+void StreamSynchronous(void);
+void FlushStreamRequests(uint32_t context);
+void CheckStreamRequests(int32_t mode);
+void FlushedStreamCallback(SfStreamRequestView *request);
+int32_t CdControlF(uint8_t command, const uint8_t *parameters);
+int32_t CdControlB(uint8_t command, const uint8_t *parameters, uint8_t *result);
+int32_t CdSync(int32_t mode, uint8_t *result);
+extern int32_t gSystemState[];
+extern SfAddress gStreamReqListRun, gStreamReqListPause, gCurrentStreamReq;
+extern uint8_t cdResult[8], sf2_ack_vram_identity[];
 int32_t EGSHogOpen(const char *name, uint32_t parameter, SfAddress *hog);
 int32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t parameter,
                                SfAddress *header);

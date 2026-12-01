@@ -283,3 +283,12 @@ SF2 discs. HeaderInfo dependency reuse unlocks the real sector
 consumer and completion callback; no additional SF1 source
 credit follows from these names. The checked `227e852` MIDI
 delta remains distinct from SF2's linked-node ABI.
+
+Round 59 checks personal main `227e852` unchanged, without another
+whole-source scan. SF1 retains geometry discovery ownership.
+Seven native cancellation/flush/lock C bodies add 804 independently
+confirmed bytes on both SF2 discs. The existing shared 20-byte
+Unpause source is reused unchanged, including its barriers and
+same pause-byte binding; it receives no duplicate source credit.
+New map-address triage results remain leads until complete actual
+boundary/callee/data proof and compiled-C comparison.

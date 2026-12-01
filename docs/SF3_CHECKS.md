@@ -410,6 +410,18 @@ transparently uses one established empty result tie.
 These are new pinned source leads for SF3's own validation,
 not inferred cross-game matches or a rescan of unchanged C.
 
+Round 59 reads only SF3's new `926c1c2` Common360 source delta.
+Its captured pre-close sector/size and conditional trailer stamping
+are absent from SF2's already confirmed 288-byte Common; they are
+not imported by function-name similarity or added to SF2 credit.
+SF3's independent confirmations of SF2's earlier sources are not
+counted again. Seven new SF2 cancellation/flush/lock bodies add
+804 bytes, with original/native marker differences, actual separate
+SDK F/B/Sync entries, full-word mode/context checks and callback
+return-delay side effects independently grounded before sharing.
+The existing Unpause source remains unchanged and counted once.
+The 88-byte swap and 332-byte named-block drafts stay uncredited.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

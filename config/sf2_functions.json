@@ -2304,6 +2304,1286 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "FlushStreamReqList",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A4058",
+      "size": 104,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "EGSListRemove": "0x80025D3C"
+      },
+      "assembler_flags": [],
+      "target_sha256": "2fa476084ffd13a10d2adbf4096314d6ecbdf4a0865b1552e0d74d70c6f6efd0",
+      "sf2_prototype_address": "0x800a2424",
+      "sf2_prototype_size": 84,
+      "sf2_prototype_sha256": "040b20b008ae1809ddd58b17e7a32a691bec2e0334c5bac2f881c1a6a09b390b",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [
+          {
+            "offset": "0x24",
+            "target_relative": "0x48"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x2c"
+          }
+        ],
+        "prototype_control_edges": [
+          {
+            "offset": "0x1c",
+            "target_relative": "0x3c"
+          },
+          {
+            "offset": "0x34",
+            "target_relative": "0x24"
+          }
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0x28",
+            "retail_offset": "0x34",
+            "prototype": "0x80025b20",
+            "prototype_name": "EGSListRemove",
+            "retail": "0x80025d3c"
+          }
+        ],
+        "data_access_pairs": [],
+        "gp_access_bindings": [],
+        "retail_main_direct_callers": [
+          "0x8002c910",
+          "0x800a40ec",
+          "0x800a45b0"
+        ],
+        "variant_identity": "Native additionally captures request before Remove and marks its word+1C=-1 AFTER removal; original84 omits it. Frame32->40/register allocation differs, not whole-body relocation equivalence."
+      },
+      "behavior_notes": "Natural PSX. Save node.next AND guest request pointer before existing EGSListRemove mutates the list/free links, then unconditionally set request+1C=-1 AFTER removal. Native104 deliberately adds marker behavior absent in January84, not an unchanged prototype import. Minimum request view grows28->32 preserving+14/+18 offsets, not the allocator's actual36-byte stride."
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A40C0",
+      "size": 76,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSystemState": "0x8011EE90",
+        "gStreamReqListRun": "0x8011F998",
+        "gStreamReqListPause": "0x8011F9AC",
+        "gCurrentStreamReq": "0x8011F208",
+        "gTerrainStreamPause": "0x8011F20C",
+        "CdControlF": "0x800F5EEC",
+        "FlushStreamReqList": "0x800A4058"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "54d594ca88acf72186c2a3fff9e2567db0bd39622c03f614106a29a3641de4bf",
+      "sf2_prototype_address": "0x800a2478",
+      "sf2_prototype_size": 76,
+      "sf2_prototype_sha256": "de612c5a5622a4698f20472b9fc3dfa88a6c24a2ec3ef2ac3ce69a352aff676b",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [
+          {
+            "offset": "0x20",
+            "target_relative": "0x2c"
+          }
+        ],
+        "prototype_control_edges": [
+          {
+            "offset": "0x20",
+            "target_relative": "0x2c"
+          }
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0xc",
+            "retail_offset": "0xc",
+            "prototype": "0x800f3e0c",
+            "prototype_name": "CdControlF",
+            "retail": "0x800f5eec"
+          },
+          {
+            "prototype_offset": "0x2c",
+            "retail_offset": "0x2c",
+            "prototype": "0x800a2424",
+            "prototype_name": "FlushStreamReqList",
+            "retail": "0x800a4058"
+          }
+        ],
+        "data_access_pairs": [
+          {
+            "high": "0x14",
+            "low": "0x18",
+            "prototype": "0x8011cd30",
+            "prototype_name": "gSystemState",
+            "retail": "0x8011ee90"
+          }
+        ],
+        "gp_access_bindings": [
+          {
+            "offset": "0x1c",
+            "prototype": "0x8011d830",
+            "prototype_name": "gStreamReqListPause",
+            "retail": "0x8011f9ac"
+          },
+          {
+            "offset": "0x28",
+            "prototype": "0x8011d81c",
+            "prototype_name": "gStreamReqListRun",
+            "retail": "0x8011f998"
+          },
+          {
+            "offset": "0x34",
+            "prototype": "0x8011d0bc",
+            "prototype_name": "gCurrentStreamReq",
+            "retail": "0x8011f208"
+          },
+          {
+            "offset": "0x38",
+            "prototype": "0x8011d0c0",
+            "prototype_name": "gTerrainStreamPause",
+            "retail": "0x8011f20c"
+          }
+        ],
+        "retail_main_direct_callers": [],
+        "other_prototype_bytes_identical": true
+      },
+      "callee_bindings": {
+        "CdControlF": {
+          "address": "0x800f5eec",
+          "sf2_prototype_address": "0x800f3e0c",
+          "validated_size": 308,
+          "target_sha256": "415c745c3e8cc861eeecbfff44212cd96332b5f14463a5ff72def060615a08a4",
+          "prototype_sha256": "87fadda4052ab8230bbaf2300e0540b83c8efdbbde5294d473bc18420c0f4c44",
+          "data_access_pairs": [
+            {
+              "lui_offset": "0x2c",
+              "low_offset": "0x30",
+              "prototype": "0x8011aa10",
+              "retail": "0x8011ceb8"
+            },
+            {
+              "lui_offset": "0x38",
+              "low_offset": "0x3c",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            },
+            {
+              "lui_offset": "0x60",
+              "low_offset": "0x68",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            },
+            {
+              "lui_offset": "0x6c",
+              "low_offset": "0x70",
+              "prototype": "0x8011b030",
+              "retail": "0x8011d1c8"
+            },
+            {
+              "lui_offset": "0xc4",
+              "low_offset": "0xc8",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            },
+            {
+              "lui_offset": "0xf4",
+              "low_offset": "0xf8",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            }
+          ],
+          "nested_call_bindings": [
+            {
+              "offset": "0x8c",
+              "prototype_name": "CD_cw",
+              "prototype": "0x80101568",
+              "retail": "0x80103968"
+            },
+            {
+              "offset": "0xb4",
+              "prototype_name": "CD_cw",
+              "prototype": "0x80101568",
+              "retail": "0x80103968"
+            },
+            {
+              "offset": "0xd8",
+              "prototype_name": "CD_cw",
+              "prototype": "0x80101568",
+              "retail": "0x80103968"
+            }
+          ],
+          "native_control_edges": [
+            {
+              "offset": "0x64",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x7c",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x94",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xa4",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xbc",
+              "target_relative": "0xe8"
+            },
+            {
+              "offset": "0xe0",
+              "target_relative": "0x104"
+            },
+            {
+              "offset": "0xec",
+              "target_relative": "0x60"
+            }
+          ],
+          "prototype_control_edges": [
+            {
+              "offset": "0x64",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x7c",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x94",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xa4",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xbc",
+              "target_relative": "0xe8"
+            },
+            {
+              "offset": "0xe0",
+              "target_relative": "0x104"
+            },
+            {
+              "offset": "0xec",
+              "target_relative": "0x60"
+            }
+          ],
+          "c_credit": false,
+          "notes": "Complete unique SDK interval, real JR/delay and next named original boundary; explicit LUI/low access pairs include nonadjacent branch-delay stores. Separate F/B/Sync APIs, NOT the existing316-byte CdControl. Nested SDK targets/data agree across these complete bodies; binding evidence only, no SDK C credit."
+        }
+      },
+      "behavior_notes": "Natural PSX. Ignore CdControlF(9,NULL) result; choose Run ONLY when the full system-state word is0, otherwise Pause, flush that one list, then clear current-node word and terrain-pause byte. Other list is not flushed. Actual F is308 bytes and is NOT CdControl316 or blocking B332."
+    },
+    {
+      "name": "iStopCD",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A410C",
+      "size": 72,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "cdResult": "0x8011F99C",
+        "CdControlB": "0x800F6020",
+        "CdSync": "0x800F5D48"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "3410961de2a69717688af5c02f05785f94aab26b8a88375ed6a6fae103a848a2",
+      "sf2_prototype_address": "0x800a24c4",
+      "sf2_prototype_size": 72,
+      "sf2_prototype_sha256": "b2549c5e91b7f72abbc35cc9052236acbd259a93c1d20be3b6836f82c03323e3",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [],
+        "prototype_control_edges": [],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0x14",
+            "retail_offset": "0x14",
+            "prototype": "0x800f3f40",
+            "prototype_name": "CdControlB",
+            "retail": "0x800f6020"
+          },
+          {
+            "prototype_offset": "0x24",
+            "retail_offset": "0x24",
+            "prototype": "0x800f3f40",
+            "prototype_name": "CdControlB",
+            "retail": "0x800f6020"
+          },
+          {
+            "prototype_offset": "0x30",
+            "retail_offset": "0x30",
+            "prototype": "0x800f3c68",
+            "prototype_name": "CdSync",
+            "retail": "0x800f5d48"
+          }
+        ],
+        "data_access_pairs": [],
+        "gp_access_bindings": [
+          {
+            "offset": "0xc",
+            "prototype": "0x8011d820",
+            "prototype_name": "cdResult",
+            "retail": "0x8011f99c"
+          },
+          {
+            "offset": "0x20",
+            "prototype": "0x8011d820",
+            "prototype_name": "cdResult",
+            "retail": "0x8011f99c"
+          },
+          {
+            "offset": "0x2c",
+            "prototype": "0x8011d820",
+            "prototype_name": "cdResult",
+            "retail": "0x8011f99c"
+          }
+        ],
+        "retail_main_direct_callers": [
+          "0x800a4364"
+        ],
+        "other_prototype_bytes_identical": true
+      },
+      "callee_bindings": {
+        "CdControlB": {
+          "address": "0x800f6020",
+          "sf2_prototype_address": "0x800f3f40",
+          "validated_size": 332,
+          "target_sha256": "55cd47768f6c768e8ef6e02606f1110eb672b7a9e45bf0f821b84d34a5a1befc",
+          "prototype_sha256": "369829a423b8fadf2c4175ae27ed28d5f323934a39441172927447345bacb5a4",
+          "data_access_pairs": [
+            {
+              "lui_offset": "0x34",
+              "low_offset": "0x38",
+              "prototype": "0x8011aa10",
+              "retail": "0x8011ceb8"
+            },
+            {
+              "lui_offset": "0x40",
+              "low_offset": "0x44",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            },
+            {
+              "lui_offset": "0x60",
+              "low_offset": "0x68",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            },
+            {
+              "lui_offset": "0x6c",
+              "low_offset": "0x70",
+              "prototype": "0x8011b030",
+              "retail": "0x8011d1c8"
+            },
+            {
+              "lui_offset": "0xc4",
+              "low_offset": "0xc8",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            },
+            {
+              "lui_offset": "0xf4",
+              "low_offset": "0xf8",
+              "prototype": "0x8011b024",
+              "retail": "0x8011d1bc"
+            }
+          ],
+          "nested_call_bindings": [
+            {
+              "offset": "0x8c",
+              "prototype_name": "CD_cw",
+              "prototype": "0x80101568",
+              "retail": "0x80103968"
+            },
+            {
+              "offset": "0xb4",
+              "prototype_name": "CD_cw",
+              "prototype": "0x80101568",
+              "retail": "0x80103968"
+            },
+            {
+              "offset": "0xd8",
+              "prototype_name": "CD_cw",
+              "prototype": "0x80101568",
+              "retail": "0x80103968"
+            },
+            {
+              "offset": "0x104",
+              "prototype_name": "CD_sync",
+              "prototype": "0x80101020",
+              "retail": "0x80103420"
+            }
+          ],
+          "native_control_edges": [
+            {
+              "offset": "0x64",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x7c",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x94",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xa4",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xbc",
+              "target_relative": "0xe8"
+            },
+            {
+              "offset": "0xe0",
+              "target_relative": "0xfc"
+            },
+            {
+              "offset": "0xec",
+              "target_relative": "0x60"
+            },
+            {
+              "offset": "0xfc",
+              "target_relative": "0x118"
+            },
+            {
+              "offset": "0x110",
+              "target_relative": "0x11c"
+            }
+          ],
+          "prototype_control_edges": [
+            {
+              "offset": "0x64",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x7c",
+              "target_relative": "0x94"
+            },
+            {
+              "offset": "0x94",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xa4",
+              "target_relative": "0xc4"
+            },
+            {
+              "offset": "0xbc",
+              "target_relative": "0xe8"
+            },
+            {
+              "offset": "0xe0",
+              "target_relative": "0xfc"
+            },
+            {
+              "offset": "0xec",
+              "target_relative": "0x60"
+            },
+            {
+              "offset": "0xfc",
+              "target_relative": "0x118"
+            },
+            {
+              "offset": "0x110",
+              "target_relative": "0x11c"
+            }
+          ],
+          "c_credit": false,
+          "notes": "Complete unique SDK interval, real JR/delay and next named original boundary; explicit LUI/low access pairs include nonadjacent branch-delay stores. Separate F/B/Sync APIs, NOT the existing316-byte CdControl. Nested SDK targets/data agree across these complete bodies; binding evidence only, no SDK C credit."
+        },
+        "CdSync": {
+          "address": "0x800f5d48",
+          "sf2_prototype_address": "0x800f3c68",
+          "validated_size": 32,
+          "target_sha256": "870158fa644b453af09cf5ad351d140048f87512807cc0a7d156ab2c6fe0e03c",
+          "prototype_sha256": "1fd43b963ff396c3da9d4f93c435b2d2ea44f7b7cad0dc73a590211ee5535a35",
+          "data_access_pairs": [],
+          "nested_call_bindings": [
+            {
+              "offset": "0x8",
+              "prototype_name": "CD_sync",
+              "prototype": "0x80101020",
+              "retail": "0x80103420"
+            }
+          ],
+          "native_control_edges": [],
+          "prototype_control_edges": [],
+          "c_credit": false,
+          "notes": "Complete unique SDK interval, real JR/delay and next named original boundary; explicit LUI/low access pairs include nonadjacent branch-delay stores. Separate F/B/Sync APIs, NOT the existing316-byte CdControl. Nested SDK targets/data agree across these complete bodies; binding evidence only, no SDK C credit."
+        }
+      },
+      "behavior_notes": "Natural PSX. One initialized-zero stack byte is passed to the actual blocking CdControlB for commands14 then8, both with the same8-byte small-data result object, then CdSync(0,result). Results ignored. B/F/control remain distinct ABI-bound external SDK bodies, no SDK C credit."
+    },
+    {
+      "name": "PauseTerrainStream",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A4A10",
+      "size": 96,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gCurrentStreamReq": "0x8011F208",
+        "gTerrainStreamPause": "0x8011F20C",
+        "CheckStreamRequests": "0x800A4560"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "4c42fe44a87fcd4ead0bc60901148ad353fd413b5965fa1a89e92f2371e10233",
+      "sf2_prototype_address": "0x800a2cf4",
+      "sf2_prototype_size": 96,
+      "sf2_prototype_sha256": "1ba8ed242c5b9865ec67a37fca7ff6db9d065614ba613159e0c21cdea02e544b",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [
+          {
+            "offset": "0x10",
+            "target_relative": "0x4c"
+          },
+          {
+            "offset": "0x20",
+            "target_relative": "0x4c"
+          },
+          {
+            "offset": "0x28",
+            "target_relative": "0x48"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x30"
+          }
+        ],
+        "prototype_control_edges": [
+          {
+            "offset": "0x10",
+            "target_relative": "0x4c"
+          },
+          {
+            "offset": "0x20",
+            "target_relative": "0x4c"
+          },
+          {
+            "offset": "0x28",
+            "target_relative": "0x48"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x30"
+          }
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0x30",
+            "retail_offset": "0x30",
+            "prototype": "0x800a2830",
+            "prototype_name": "CheckStreamRequests",
+            "retail": "0x800a4560"
+          }
+        ],
+        "data_access_pairs": [],
+        "gp_access_bindings": [
+          {
+            "offset": "0x0",
+            "prototype": "0x8011d0c0",
+            "prototype_name": "gTerrainStreamPause",
+            "retail": "0x8011f20c"
+          },
+          {
+            "offset": "0xc",
+            "prototype": "0x8011d0bc",
+            "prototype_name": "gCurrentStreamReq",
+            "retail": "0x8011f208"
+          },
+          {
+            "offset": "0x38",
+            "prototype": "0x8011d0bc",
+            "prototype_name": "gCurrentStreamReq",
+            "retail": "0x8011f208"
+          },
+          {
+            "offset": "0x48",
+            "prototype": "0x8011d0c0",
+            "prototype_name": "gTerrainStreamPause",
+            "retail": "0x8011f20c"
+          }
+        ],
+        "retail_main_direct_callers": [
+          "0x8002a6d4",
+          "0x8002baa4",
+          "0x8002bcc8",
+          "0x8002c49c",
+          "0x800a3eac"
+        ],
+        "other_prototype_bytes_identical": true,
+        "existing_pause_word_identity": "Same byte8011F20C as unchanged shared UnpauseTerrainStream20; no second unpause body or credit."
+      },
+      "callee_bindings": {
+        "CheckStreamRequests": {
+          "address": "0x800a4560",
+          "validated_size": 1200,
+          "target_sha256": "0532a199fa1ea2cea4152643eda0c4310ad79ac3dbbcea9240c1bc222742d33d",
+          "sf2_prototype_address": "0x800a2830",
+          "sf2_prototype_size": 1220,
+          "sf2_prototype_sha256": "d251974adf4a220a76c13856513b1cf68a8380c1f0e26196de76a13b089ddf60",
+          "c_credit": false,
+          "native_control_edges": [
+            {
+              "offset": "0x30",
+              "target_relative": "0x70"
+            },
+            {
+              "offset": "0x44",
+              "target_relative": "0x58"
+            },
+            {
+              "offset": "0x78",
+              "target_relative": "0x9c"
+            },
+            {
+              "offset": "0x88",
+              "target_relative": "0x9c"
+            },
+            {
+              "offset": "0x94",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0xa4",
+              "target_relative": "0x1ac"
+            },
+            {
+              "offset": "0xb8",
+              "target_relative": "0xd8"
+            },
+            {
+              "offset": "0xc8",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0xd0",
+              "target_relative": "0xe8"
+            },
+            {
+              "offset": "0xe0",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0xf4",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x128",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x13c",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x154",
+              "target_relative": "0x90"
+            },
+            {
+              "offset": "0x174",
+              "target_relative": "0x90"
+            },
+            {
+              "offset": "0x1a4",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x1b0",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x1cc",
+              "target_relative": "0x32c"
+            },
+            {
+              "offset": "0x1fc",
+              "target_relative": "0x144"
+            },
+            {
+              "offset": "0x214",
+              "target_relative": "0x90"
+            },
+            {
+              "offset": "0x21c",
+              "target_relative": "0x2e4"
+            },
+            {
+              "offset": "0x240",
+              "target_relative": "0x15c"
+            },
+            {
+              "offset": "0x250",
+              "target_relative": "0x278"
+            },
+            {
+              "offset": "0x260",
+              "target_relative": "0x2ac"
+            },
+            {
+              "offset": "0x270",
+              "target_relative": "0x2ac"
+            },
+            {
+              "offset": "0x28c",
+              "target_relative": "0x298"
+            },
+            {
+              "offset": "0x2a4",
+              "target_relative": "0x90"
+            },
+            {
+              "offset": "0x2b8",
+              "target_relative": "0x2c4"
+            },
+            {
+              "offset": "0x2dc",
+              "target_relative": "0x304"
+            },
+            {
+              "offset": "0x2e4",
+              "target_relative": "0x90"
+            },
+            {
+              "offset": "0x2f4",
+              "target_relative": "0x480"
+            },
+            {
+              "offset": "0x2fc",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x30c",
+              "target_relative": "0x32c"
+            },
+            {
+              "offset": "0x324",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x338",
+              "target_relative": "0x358"
+            },
+            {
+              "offset": "0x348",
+              "target_relative": "0x368"
+            },
+            {
+              "offset": "0x350",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x360",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x368",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x380",
+              "target_relative": "0x3b4"
+            },
+            {
+              "offset": "0x390",
+              "target_relative": "0x17c"
+            },
+            {
+              "offset": "0x3ac",
+              "target_relative": "0x488"
+            },
+            {
+              "offset": "0x3b8",
+              "target_relative": "0x3e4"
+            },
+            {
+              "offset": "0x3ec",
+              "target_relative": "0x420"
+            },
+            {
+              "offset": "0x400",
+              "target_relative": "0x414"
+            },
+            {
+              "offset": "0x40c",
+              "target_relative": "0x418"
+            },
+            {
+              "offset": "0x470",
+              "target_relative": "0x480"
+            },
+            {
+              "offset": "0x480",
+              "target_relative": "0x1c4"
+            }
+          ],
+          "notes": "Complete unique actual interval ending immediately before independently exact PauseTerrainStream; original1220 differs from native1200 and is NOT asserted relocation-equivalent. Calls here observe only one mode argument, return ignored. No reconstructed C/caller bytes credited."
+        }
+      },
+      "behavior_notes": "Natural PSX. Cache the full current LIST-NODE guest word, not its request. If pause byte nonzero OR cached word equals CACA sentinel, do nothing. Nonzero valid-looking current always executes CheckStreamRequests(1) at least once and repeats while the reloaded GLOBAL current node equals the cached node; then sets pause byte1. No sentinel/null fixes or timeout added; Check1200 remains external-only."
+    },
+    {
+      "name": "StreamLock",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A3E6C",
+      "size": 100,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSystemState": "0x8011EE90",
+        "gStreamReqListRun": "0x8011F998",
+        "gStreamReqListPause": "0x8011F9AC",
+        "gTerrainStreamPause": "0x8011F20C",
+        "PauseTerrainStream": "0x800A4A10"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "ef7418753a0c82f44cbb18fbd4ae9041c9862e1a35b8104d4de4c8019ba4a695",
+      "sf2_prototype_address": "0x800a2238",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "2215c3b9b9883f6bbb4f9e4fd64b33103e61bfbc2278ed8c16e84c3ef5ea7aee",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [
+          {
+            "offset": "0x8",
+            "target_relative": "0x50"
+          },
+          {
+            "offset": "0x1c",
+            "target_relative": "0x30"
+          },
+          {
+            "offset": "0x28",
+            "target_relative": "0x34"
+          },
+          {
+            "offset": "0x38",
+            "target_relative": "0x54"
+          },
+          {
+            "offset": "0x48",
+            "target_relative": "0x54"
+          }
+        ],
+        "prototype_control_edges": [
+          {
+            "offset": "0x8",
+            "target_relative": "0x50"
+          },
+          {
+            "offset": "0x1c",
+            "target_relative": "0x30"
+          },
+          {
+            "offset": "0x28",
+            "target_relative": "0x34"
+          },
+          {
+            "offset": "0x38",
+            "target_relative": "0x54"
+          },
+          {
+            "offset": "0x48",
+            "target_relative": "0x54"
+          }
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0x40",
+            "retail_offset": "0x40",
+            "prototype": "0x800a2cf4",
+            "prototype_name": "PauseTerrainStream",
+            "retail": "0x800a4a10"
+          }
+        ],
+        "data_access_pairs": [
+          {
+            "high": "0x10",
+            "low": "0x14",
+            "prototype": "0x8011cd30",
+            "prototype_name": "gSystemState",
+            "retail": "0x8011ee90"
+          }
+        ],
+        "gp_access_bindings": [
+          {
+            "offset": "0x0",
+            "prototype": "0x8011d0c0",
+            "prototype_name": "gTerrainStreamPause",
+            "retail": "0x8011f20c"
+          },
+          {
+            "offset": "0x24",
+            "prototype": "0x8011d81c",
+            "prototype_name": "gStreamReqListRun",
+            "retail": "0x8011f998"
+          },
+          {
+            "offset": "0x30",
+            "prototype": "0x8011d830",
+            "prototype_name": "gStreamReqListPause",
+            "retail": "0x8011f9ac"
+          }
+        ],
+        "retail_main_direct_callers": [
+          "0x8002c464",
+          "0x8002c4ac",
+          "0x8008dc94"
+        ],
+        "other_prototype_bytes_identical": true
+      },
+      "behavior_notes": "Natural PSX. Nonzero pause byte returns0; otherwise select Run for FULL system-state word0 or Pause for any other word. Nonempty selected list returns0; empty list calls PauseTerrainStream then returns1 EVEN IF sentinel makes Pause a no-op. No byte-mode truncation or synthesized success test."
+    },
+    {
+      "name": "StreamSynchronous",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A3ED0",
+      "size": 104,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSystemState": "0x8011EE90",
+        "gStreamReqListRun": "0x8011F998",
+        "gStreamReqListPause": "0x8011F9AC",
+        "CheckStreamRequests": "0x800A4560"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "76b47bc9d98f1d4ba1a37c1b9a3580cbf03406b85abe4731dbed8eb8f1bd28df",
+      "sf2_prototype_address": "0x800a229c",
+      "sf2_prototype_size": 104,
+      "sf2_prototype_sha256": "755cb5394a679444e73cf7ce352062b9d43bee4dccece11a9875bade05027895",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [
+          {
+            "offset": "0xc",
+            "target_relative": "0x3c"
+          },
+          {
+            "offset": "0x1c",
+            "target_relative": "0x58"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x14"
+          },
+          {
+            "offset": "0x50",
+            "target_relative": "0x24"
+          }
+        ],
+        "prototype_control_edges": [
+          {
+            "offset": "0xc",
+            "target_relative": "0x3c"
+          },
+          {
+            "offset": "0x1c",
+            "target_relative": "0x58"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x14"
+          },
+          {
+            "offset": "0x50",
+            "target_relative": "0x24"
+          }
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0x24",
+            "retail_offset": "0x24",
+            "prototype": "0x800a2830",
+            "prototype_name": "CheckStreamRequests",
+            "retail": "0x800a4560"
+          },
+          {
+            "prototype_offset": "0x2c",
+            "retail_offset": "0x2c",
+            "prototype": "0x800a2830",
+            "prototype_name": "CheckStreamRequests",
+            "retail": "0x800a4560"
+          }
+        ],
+        "data_access_pairs": [
+          {
+            "high": "0x0",
+            "low": "0x4",
+            "prototype": "0x8011cd30",
+            "prototype_name": "gSystemState",
+            "retail": "0x8011ee90"
+          },
+          {
+            "high": "0x34",
+            "low": "0x38",
+            "prototype": "0x8011cd30",
+            "prototype_name": "gSystemState",
+            "retail": "0x8011ee90"
+          }
+        ],
+        "gp_access_bindings": [
+          {
+            "offset": "0x14",
+            "prototype": "0x8011d830",
+            "prototype_name": "gStreamReqListPause",
+            "retail": "0x8011f9ac"
+          },
+          {
+            "offset": "0x48",
+            "prototype": "0x8011d81c",
+            "prototype_name": "gStreamReqListRun",
+            "retail": "0x8011f998"
+          }
+        ],
+        "retail_main_direct_callers": [
+          "0x80029ad8",
+          "0x8002bac4",
+          "0x8002bb60",
+          "0x8002bf84",
+          "0x800a3130",
+          "0x800a3844",
+          "0x800a3b5c",
+          "0x800b02d0"
+        ],
+        "other_prototype_bytes_identical": true,
+        "external_check_binding": "Same complete1200-byte actual CheckStreamRequests bound by PauseTerrainStream; not reconstructed C."
+      },
+      "behavior_notes": "Natural PSX. While the currently selected Run/Pause list head is nonzero, calls CheckStreamRequests(0) TWICE, then reselects from the reloaded full system-state word. No single-call coalescing, cached mode/head, timeout or added pause operation."
+    },
+    {
+      "name": "FlushStreamRequests",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800A4A84",
+      "size": 252,
+      "source_path": "src/recovered/streaming_control.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSystemState": "0x8011EE90",
+        "gStreamReqListRun": "0x8011F998",
+        "gStreamReqListPause": "0x8011F9AC",
+        "gCurrentStreamReq": "0x8011F208",
+        "sf2_ack_vram_identity": "0x80162514",
+        "FlushedStreamCallback": "0x800A2368",
+        "EGSListRemove": "0x80025D3C"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2d42bdb579232479967e0c20d6411f1fa0115f9536760991c1e0977bcc394271",
+      "sf2_prototype_address": "0x800a2d68",
+      "sf2_prototype_size": 252,
+      "sf2_prototype_sha256": "6b1a33049d7359bc55af8935d157b6b9a1015dd2f28333eb69ad66254fd717ef",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_prototype_interval": true,
+        "native_control_edges": [
+          {
+            "offset": "0x20",
+            "target_relative": "0x34"
+          },
+          {
+            "offset": "0x2c",
+            "target_relative": "0x38"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x8c"
+          },
+          {
+            "offset": "0x58",
+            "target_relative": "0x8c"
+          },
+          {
+            "offset": "0x6c",
+            "target_relative": "0x8c"
+          },
+          {
+            "offset": "0x8c",
+            "target_relative": "0xdc"
+          },
+          {
+            "offset": "0xa4",
+            "target_relative": "0xd0"
+          },
+          {
+            "offset": "0xb8",
+            "target_relative": "0xc4"
+          },
+          {
+            "offset": "0xd4",
+            "target_relative": "0x94"
+          }
+        ],
+        "prototype_control_edges": [
+          {
+            "offset": "0x20",
+            "target_relative": "0x34"
+          },
+          {
+            "offset": "0x2c",
+            "target_relative": "0x38"
+          },
+          {
+            "offset": "0x40",
+            "target_relative": "0x8c"
+          },
+          {
+            "offset": "0x58",
+            "target_relative": "0x8c"
+          },
+          {
+            "offset": "0x6c",
+            "target_relative": "0x8c"
+          },
+          {
+            "offset": "0x8c",
+            "target_relative": "0xdc"
+          },
+          {
+            "offset": "0xa4",
+            "target_relative": "0xd0"
+          },
+          {
+            "offset": "0xb8",
+            "target_relative": "0xc4"
+          },
+          {
+            "offset": "0xd4",
+            "target_relative": "0x94"
+          }
+        ],
+        "genuine_call_bindings": [
+          {
+            "prototype_offset": "0xc4",
+            "retail_offset": "0xc4",
+            "prototype": "0x80025b20",
+            "prototype_name": "EGSListRemove",
+            "retail": "0x80025d3c"
+          }
+        ],
+        "data_access_pairs": [
+          {
+            "high": "0x0",
+            "low": "0x4",
+            "prototype": "0x8011cd30",
+            "prototype_name": "gSystemState",
+            "retail": "0x8011ee90"
+          },
+          {
+            "high": "0x64",
+            "low": "0x68",
+            "prototype": "0x80163d10",
+            "prototype_name": "AckVram",
+            "retail": "0x80162514"
+          },
+          {
+            "high": "0x74",
+            "low": "0x78",
+            "prototype": "0x800a0638",
+            "prototype_name": "FlushedStreamCallback",
+            "retail": "0x800a2368"
+          },
+          {
+            "high": "0xac",
+            "low": "0xb0",
+            "prototype": "0x8011cd30",
+            "prototype_name": "gSystemState",
+            "retail": "0x8011ee90"
+          }
+        ],
+        "gp_access_bindings": [
+          {
+            "offset": "0x28",
+            "prototype": "0x8011d81c",
+            "prototype_name": "gStreamReqListRun",
+            "retail": "0x8011f998"
+          },
+          {
+            "offset": "0x34",
+            "prototype": "0x8011d830",
+            "prototype_name": "gStreamReqListPause",
+            "retail": "0x8011f9ac"
+          },
+          {
+            "offset": "0x38",
+            "prototype": "0x8011d0bc",
+            "prototype_name": "gCurrentStreamReq",
+            "retail": "0x8011f208"
+          },
+          {
+            "offset": "0x88",
+            "prototype": "0x8011d0bc",
+            "prototype_name": "gCurrentStreamReq",
+            "retail": "0x8011f208"
+          },
+          {
+            "offset": "0xb4",
+            "prototype": "0x8011d830",
+            "prototype_name": "gStreamReqListPause",
+            "retail": "0x8011f9ac"
+          },
+          {
+            "offset": "0xc0",
+            "prototype": "0x8011d81c",
+            "prototype_name": "gStreamReqListRun",
+            "retail": "0x8011f998"
+          }
+        ],
+        "retail_main_direct_callers": [
+          "0x800a3744"
+        ],
+        "other_prototype_bytes_identical": true,
+        "comparison_only_identity": {
+          "authored_name": "sf2_ack_vram_identity",
+          "prototype_map_name": "AckVram",
+          "prototype": "0x80163D10",
+          "retail": "0x80162514",
+          "notes": "Raw compared pointer constant from explicit+64/+68 pair. No runtime overlay load/entry or callback C credit inferred."
+        },
+        "flushed_callback_identity": {
+          "prototype": "0x800A0638",
+          "retail": "0x800A2368",
+          "size": 8,
+          "c_credit": false,
+          "notes": "Full mapped8-byte JR ra/store-zero-to-request+18 body agrees with both actual inputs; real next prologue is+8. The delay slot CLEARS CONTEXT, not an empty callback. Identity is corroborated by enclosing unique252-byte function's explicit+74/+78 pointer pair; no independent short-byte uniqueness or callback C credit claimed."
+        }
+      },
+      "excluded_adjacent_candidate": {
+        "name": "SwapCancel",
+        "address": "0x800A4154",
+        "size": 88,
+        "c_credit": false,
+        "notes": "Two bounded C observation-order trials give88 PSX/84 CDK, not exact. Absolute window-word/system-mode load scheduling remains unresolved; timeboxed private, no source/padding/neighbor credit."
+      },
+      "behavior_notes": "Natural PSX. Capture selected list head before inspecting current node. Matching full-context current request is cancelled unless dispatch equals the raw AckVram-derived identity: replace dispatch with actual FlushedStreamCallback, mark+1C=-1 and clear global current. Walk cached head with saved next/request across EGSListRemove; full-context matches select list AGAIN from current full system word, remove node, then mark request. Do not invoke completion, filter low bytes, reread overwritten links, or invent current/CACA/null guards. AckVram-derived constant is comparison-only, not a proved retail runtime-overlay entry."
+    },
+    {
       "name": "ReadVarLen",
       "address": "0x800FE4B0",
       "size": 72,

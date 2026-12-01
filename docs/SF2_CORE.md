@@ -111,8 +111,15 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `DataStreamCallback` | `0x800A3D1C` | 92 | Invokes completion, reloads context and publishes its tagged low byte |
 | `DataStream` | `0x800A3D78` | 64 | Queues the actual dispatcher callback and installs the guest completion |
 | `StreamOverlay` | `0x800A3DB8` | 180 | Searches, rounds a file extent and queues a capacity-checked sector transfer |
+| `StreamLock` | `0x800A3E6C` | 100 | Calls pause and returns one only when the selected list is empty and pause was clear |
+| `StreamSynchronous` | `0x800A3ED0` | 104 | Drains the reselected list with two dispatcher calls per iteration |
 | `OpenHogForStreaming` | `0x800A3F38` | 88 | Publishes the supplied directory and independently decoded start-sector globals |
 | `StreamHogBlock` | `0x800A3F90` | 200 | Queues a named relative block with the original sentinel override and status ABI |
+| `FlushStreamReqList` | `0x800A4058` | 104 | Removes each saved node and marks its captured request after removal |
+| `FlushAllStreamRequests` | `0x800A40C0` | 76 | Sends the original CD command and flushes only the mode-selected list |
+| `iStopCD` | `0x800A410C` | 72 | Issues blocking commands 14/8 and sync through the actual separate SDK APIs |
+| `PauseTerrainStream` | `0x800A4A10` | 96 | Preserves the sentinel/current-node wait loop and pause-byte transition |
+| `FlushStreamRequests` | `0x800A4A84` | 252 | Cancels full-context requests with the original protected-dispatch identity |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
 | `iUseUpdateStringData` | `0x800AA4F8` | 156 | Removes one parallel-array entry and fills the new-count slot with sentinels |
@@ -138,8 +145,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **13,336 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **17,120 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **14,140 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **17,924 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -913,6 +920,60 @@ Four bodies are natural C. The 88-byte open wrapper uses the
 repository's established local `v0` result carrier/one empty tie
 to retain its common-result edge, with no emitted instructions.
 Other nonmatching 80/84-byte forms receive no credit.
+
+Round 59 reconstructs seven cohesive cancellation/flush/lock bodies,
+804 bytes in `streaming_control.c`. All seven first natural PSX
+reconstructions match both actual discs; no assembly, constraints,
+fixed registers, cache-only certification or toolchain changes are used.
+The existing 20-byte shared Unpause source and its two empty barriers
+are unchanged and counted once. Its pause byte independently agrees
+with the new routines at `0x8011F20C`.
+
+Conservative private triage now optionally recognizes adjacent
+LUI/signed-low pairs only when the complete original address has an
+exact January-map name. Opcodes/registers and closed relative jumps
+remain checked; computed native addresses must be in PS1 RAM.
+The scan explicitly flags declared-match overlaps, not new C credit.
+It finds five of ten cancellation candidates in 0.036 seconds,
+versus two in 0.010 seconds without those pairs, and additionally
+finds Lock/Synchronous in the previous nine-member shortlist.
+These are different scan modes, not a measured compilation speedup.
+The native 104-byte list flusher is separately reconstructed:
+January's 84 bytes lack its post-removal request-marker store and
+use a different frame/register allocation.
+
+The request view grows from 28 to 32 observed bytes, preserving
+completion/context at `+0x14/+0x18` and exposing dispatch at `+0x10`
+and marker at `+0x1C`. This is still not the allocator's 36-byte
+allocation declaration. Both flush loops save next/request before
+the existing remover overwrites node links, then mark the request.
+Context flush captures its initial head but reselects the removal
+list from the current full system-state word for each matching node.
+Its protected dispatch is only a compared constant: January names
+`AckVram` at `0x80163D10`, while the actual constant is `0x80162514`.
+No runtime overlay entry/body is inferred. The replacement's full
+mapped eight bytes agree at `0x800A2368`; its JR delay slot clears
+request context at `+0x18`, so it is NOT an empty callback. It
+remains external-only, with identity corroborated by the complete
+252-byte caller's pointer-construction pair.
+
+Pause caches the current list-node address, skips an existing pause
+or `0xCACACACA`, and otherwise polls Check(1) until the reloaded
+global changes, then sets pause to one. Lock returns one after
+calling Pause even when the sentinel makes that call do nothing.
+Synchronous calls Check(0) twice per loop and reloads the full mode;
+no timeout or single-call simplification is added. The complete
+native 1,200-byte Check and its different 1,220-byte original are
+grounded but are not claimed relocation-equivalent or reconstructed C.
+
+SDK F/B/Sync are distinct from the earlier 316-byte CdControl.
+Their complete 308/332/32-byte mapped intervals uniquely agree with
+both actual discs after explicit access/call/J26 relocations,
+including nonadjacent LUI/branch-delay store pairs. Both control
+forms agree on the table/callback/status bindings and nested
+CD_cw/CD_sync targets. All real return delays are retained;
+no SDK C bytes are credited. The 88-byte SwapCancel draft remains
+private after bounded 88-byte PSX/84-byte CDK scheduling mismatches.
 
 Rebuild against the local retail executable:
 
