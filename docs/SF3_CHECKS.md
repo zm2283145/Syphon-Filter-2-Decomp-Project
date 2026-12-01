@@ -37,6 +37,10 @@ SF3 commit `45735b7` adds `EGSGeometry_GetFuzzyDistancePoint2Point`. Its 148
 bytes were independently compiled at the SF2 retail address and matched on
 both discs. The follow-up check found 59 unique SF2 spans and no new candidates.
 
+The next SF3 working tree check found a byte-identical 212-byte
+`SpriteRecenterMulti` span. Its available C draft did not compile to exact SF2
+retail bytes, so it remains outside the tracked match count.
+
 See the [shared-code batch](SHARED_CODE.md) for the fourteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -1,8 +1,35 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Forty January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Forty-three January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
+    {
+      "name": "EGSDisplayBuildPoly3F",
+      "address": "0x80012920",
+      "size": 52,
+      "target_sha256": "71108c873bf8568630c93c626749291abe6b4e55d575454b7f33d65a3cfcd1ea",
+      "source_path": "src/recovered/display_packets_round21.c",
+      "sf2_prototype_address": "0x800128C0",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayBuildPoly3G",
+      "address": "0x800129A0",
+      "size": 68,
+      "target_sha256": "6ea20a1f640c63102d11f4570e29a8e3e133f11a9f38ad5999c489a4a7185d10",
+      "source_path": "src/recovered/display_packets_round21.c",
+      "sf2_prototype_address": "0x80012940",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayBuildLineG",
+      "address": "0x80012C4C",
+      "size": 52,
+      "target_sha256": "20b06b18f3f4dc1d4343f35e4729fa04a0dd3fd2f4f1c97926c5498a06abfa4a",
+      "source_path": "src/recovered/display_packets_round21.c",
+      "sf2_prototype_address": "0x80012BEC",
+      "assembler_flags": []
+    },
     {
       "name": "EGSDisplayBuildLineF",
       "address": "0x80012C80",

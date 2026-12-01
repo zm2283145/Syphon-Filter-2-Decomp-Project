@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-Forty January 17 SF2 prototype linker-map names have one aligned exact-byte
+Forty-three January 17 SF2 prototype linker-map names have one aligned exact-byte
 interval in the supplied NTSC-U retail main executable. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
@@ -8,6 +8,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
+| `EGSDisplayBuildPoly3F` | `0x80012920` | 52 | Builds a flat triangle packet from color and coordinates |
+| `EGSDisplayBuildPoly3G` | `0x800129A0` | 68 | Builds a shaded triangle packet with three colors and coordinates |
+| `EGSDisplayBuildLineG` | `0x80012C4C` | 52 | Builds a shaded line packet with two colors and coordinates |
 | `EGSDisplayBuildLineF` | `0x80012C80` | 44 | Initializes a flat line packet's header, color, and coordinates |
 | `EGSDisplayBuildTile1` | `0x80012CAC` | 40 | Initializes a tile packet's header, color, and coordinate |
 | `EGSCameraSetReferenceAnim` | `0x80015C8C` | 40 | Sets the reference animation, flag, and initial frame word |
@@ -49,8 +52,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **2,916 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **5,244 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **3,088 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **5,416 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -79,9 +82,6 @@ SF3 source and is documented in the shared-code batch.
 differs from retail instructions and remains local.
 The current `iSniperGetHighestSetMode` draft also remains local until its
 instruction bytes match.
-The `EGSDisplayBuildPoly3F`, `EGSDisplayBuildPoly3G`, and
-`EGSDisplayBuildLineG` drafts have the right lengths but different instruction
-ordering and also remain local.
 The current `imovementGobjIsFrozen`, `SetDrawTPage`,
 and `snd_GetRealMIDIStream` drafts remain local because their
 compiled bytes differ from retail.

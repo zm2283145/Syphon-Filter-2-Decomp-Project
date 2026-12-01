@@ -173,5 +173,12 @@ void AddPrim(uint32_t *primitive, uint32_t *head);
 int32_t EGSGeometry_GetFuzzyDistancePoint2Point(const int32_t *left,
                                                 const int32_t *right,
                                                 int32_t *output);
+void EGSDisplayBuildPoly3F(uint8_t *packet, uint32_t color, uint32_t xy0,
+                           uint32_t xy1, uint32_t xy2);
+void EGSDisplayBuildLineG(uint8_t *packet, uint32_t color0, uint32_t xy0,
+                          uint32_t color1, uint32_t xy1);
+void EGSDisplayBuildPoly3G(uint8_t *packet, uint32_t color0, uint32_t xy0,
+                           uint32_t xy1, uint32_t xy2, uint32_t color1,
+                           uint32_t color2);
 
 #endif
