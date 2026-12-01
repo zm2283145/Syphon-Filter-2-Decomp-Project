@@ -219,6 +219,21 @@ updater uses a full word getter, signed comparisons, explicit wrapping
 subtraction, and narrowing only at the setter; SF3 must independently
 check its own complete intervals and API contracts.
 
-See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
+Round 45 checks SF3 `a8fd167`: 143 candidate intervals, 101 unique
+SF2 raw hits, and two new raw candidates. Its complete 64-byte
+`iSniperGetHighestSetMode` is independently promoted unchanged from
+that pinned source after actual two-disc C comparison, unique full
+interval proof, named January identity, and three result-consuming
+SF2 callers. SF2's caller substate offset is `+0x200`, not SF3's
+`+0x218`. The other raw candidate is still the previously rejected
+different-global getter at `0x80104D30`; no credit is added for it.
+Two independent file-helper reconstructions are shared as new leads.
+The follow-up check at SF3 `7589608` has 147 candidates, 101 unique
+SF2 raw hits, and only the already rejected getter left new. SF3
+independently promoted three of SF2's list bodies and a distinct
+240-byte remover with an added membership-finder call. SF2's verified
+172-byte remover has no such call; that SF3 behavior is not imported.
+
+See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

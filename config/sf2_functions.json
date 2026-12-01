@@ -635,6 +635,66 @@
       "assembler_flags": []
     },
     {
+      "name": "FileCloseFog",
+      "address": "0x8002605C",
+      "size": 48,
+      "target_sha256": "3f2e63849bf8f27b242034f874564ce16d09ad50f48bce4fc19004d3d7f5f767",
+      "source_path": "src/recovered/core_round45.c",
+      "sf2_prototype_address": "0x80026008",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gFogFilePtr": "0x8011CD04",
+        "gFogHeader": "0x8011CD08",
+        "EGSFileClose": "0x800265FC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gFogFilePtr": "0x8011EE64",
+        "gFogHeader": "0x8011EE68",
+        "EGSFileClose": "0x8002662C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x0", "0x10", "0x1C"],
+        "prototype_call_relocation_offsets": ["0x14"],
+        "retail_direct_callers": ["0x80026098", "0x800A4314"]
+      },
+      "callee_bindings": {
+        "EGSFileClose": {
+          "address": "0x8002662C",
+          "size": 128,
+          "target_sha256": "805bc7e011133a14b895a429bcee254ba1832c59d5044866314b50249a85d854",
+          "sf2_prototype_address": "0x800265FC",
+          "unique_complete_retail_interval": true,
+          "prototype_data_relocation_offsets": ["0x2C", "0x3C"],
+          "prototype_internal_jump_offsets": ["0x24"],
+          "prototype_call_relocation_offsets": ["0x4C"],
+          "c_credit": false
+        }
+      },
+      "behavior_notes": "The two mapped globals are separate guest-address words, not one invented object. When the header is nonzero, closes through the address of the file-pointer word and clears the header regardless of the callee's return status. Callee bytes are binding evidence only.",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
+      "name": "EGSFileGetBufferSize",
+      "address": "0x800263C4",
+      "size": 80,
+      "target_sha256": "1364625f1a47af2238e8b96548633958befa7502752e809ad4df15f7c39c2011",
+      "source_path": "src/recovered/core_round45.c",
+      "sf2_prototype_address": "0x80026394",
+      "sf2_prototype_size": 80,
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_internal_jump_offsets": ["0x24"],
+        "retail_direct_callers": [
+          "0x80026A80", "0x8002B1D4", "0x8002B214", "0x8002B588"
+        ]
+      },
+      "behavior_notes": "Returns one without writing for a null input or output pointer. Negative signed field+8 copies raw size word+4; otherwise rounds the unsigned word with wrapping +2047 then logical right/left shifts by11. Returns zero after writing; no original object type is inferred.",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSGeometry_GetDistancePoint2Plane",
       "address": "0x80027470",
       "size": 176,

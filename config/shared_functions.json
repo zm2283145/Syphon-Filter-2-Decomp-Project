@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty SF1-derived and twenty-seven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-two SF1-derived and twenty-eight SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -688,6 +688,26 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "iSniperGetHighestSetMode",
+      "address": "0x80048548",
+      "size": 64,
+      "target_sha256": "4c6b9090de3398976f5c895fb013710cc6b1a7252eb72252808add09944f5798",
+      "source_path": "src/recovered/sf3_reuse_round45.c",
+      "sf3_retail_address": "0x800496CC",
+      "sf3_source_path": "src/recovered/sniper_highest_mode.c",
+      "sf3_source_commit": "a8fd167c4671e2df090ef9263841d71f736e453b",
+      "sf2_prototype_address": "0x80048328",
+      "sf2_prototype_size": 64,
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "complete_sf2_prototype_byte_identity": true,
+        "retail_direct_callers": ["0x800485D4", "0x80048B54", "0x80048DFC"],
+        "notes": "All three actual callers consume the result; observed SF2 substate is owner+0x200, not SF3's +0x218. The last clears a selected bit before querying again."
+      },
+      "source_notes": "Pinned SF3 source is unchanged except the include path. Reads state+8 and returns the highest set mode from9 down through1, or zero. Higher bits are ignored; no older eight-mode variant is credited.",
+      "assembler_flags": []
     },
     {
       "name": "EGSFrameLinkParent",

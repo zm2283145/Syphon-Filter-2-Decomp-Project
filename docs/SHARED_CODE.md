@@ -54,10 +54,10 @@ for 88 exact bytes. Their SF2 January map names confirm the boundaries.
 No unique-byte-hit claim is made for that 16-byte function alone.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Twenty-four additional functions have one aligned exact SF2 hit;
+main code. Twenty-five additional functions have one aligned exact SF2 hit;
 a later table-hook import and two retreat predicates instead require
 SF2-specific relocations and observed field adaptations.
-All twenty-seven C bodies were adapted under SF3's MIT license and independently
+All twenty-eight C bodies were adapted under SF3's MIT license and independently
 compiled at the SF2 addresses. Both retail discs match the resulting bytes exactly.
 
 | SF3-derived function | SF3 retail | SF2 retail | Exact bytes |
@@ -72,6 +72,7 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `GameSysTableHook` | `0x8002D2BC` | `0x8002C7F8` | 24 |
 | `GameCameraGetPrimaryGobj` | `0x800321EC` | `0x80031724` | 12 |
 | `GameCameraRequestCut` | `0x8003636C` | `0x8003584C` | 12 |
+| `iSniperGetHighestSetMode` | `0x800496CC` | `0x80048548` | 64 |
 | `JoystickGobjIsInRetreat` | `0x80051864` | `0x80050304` | 88 |
 | `JoystickGobjIsInFullRetreat` | `0x800518BC` | `0x8005035C` | 88 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x80052FF4` | `0x80051A94` | 112 |
@@ -90,8 +91,8 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **3,200 exact main-code bytes** in
-48 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **3,264 exact main-code bytes** in
+49 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -209,6 +210,22 @@ own retail bindings. January's separate addresses and relocation offsets
 are recorded in the manifest; no data or prototype bytes receive credit.
 SF1's 36-byte MIDI-clear lead still has no independently established SF2
 counterpart and remains unpromoted.
+
+Round 45 imports `iSniperGetHighestSetMode` from SF3 `a8fd167`,
+with the source unchanged except its include path. Its complete
+64-byte body is independently byte-identical in SF2's named January
+interval at `0x80048328` and both actual retail executables at
+`0x80048548`, where it is unique. The default CDK build reproduces
+every byte with no assembly or constraints.
+
+The helper reads the mode word at state offset 8 and returns the
+highest set mode from 9 down through 1, or zero. Higher bits are
+ignored. Three actual SF2 callers consume the result; the last clears
+a selected mode flag and queries again. Their observed SF2 substate
+is owner `+0x200`, not SF3's `+0x218`; no caller layout was copied.
+The older eight-mode prototype variant is not conflated with this body.
+The two accompanying file helpers are independent SF2 core
+reconstructions, not SF3 imports.
 
 In the initial SF1 batch, eleven main routines have corroborating names and
 exact spans in the SF1 and SF2 prototype maps. `SpriteSetMultiXY` is the

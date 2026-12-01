@@ -162,6 +162,9 @@ void EGSListRemove(SfAddress *list, SfListNode *node);
 void EGSListFlush(SfAddress *list);
 uint8_t *EGSListFind(const uint8_t *list, const uint8_t *end, uint32_t value);
 void EGSMiscBitCopy(uint8_t *destination, const uint8_t *source, int32_t bits);
+void FileCloseFog(void);
+uint32_t EGSFileGetBufferSize(const uint8_t *file, uint32_t *size);
+int32_t EGSFileClose(SfAddress *file);
 void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
 uint8_t BFCompNZ(const uint32_t *data, const uint32_t *mask, int32_t bits);
@@ -303,6 +306,8 @@ extern SfListNode tempList[880];
 extern SfAddress listCache;
 extern uint16_t listCount;
 extern int32_t sf2_global_excite;
+extern SfAddress gFogFilePtr;
+extern SfAddress gFogHeader;
 extern uint8_t gTerrainStreamPause;
 extern uint8_t cdError[];
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
@@ -336,5 +341,6 @@ void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
 void SysSetMusicExciteLevel(uint8_t value);
 void SysUpdateMusicExciteLevel(int32_t target);
+int32_t iSniperGetHighestSetMode(const uint8_t *state);
 
 #endif

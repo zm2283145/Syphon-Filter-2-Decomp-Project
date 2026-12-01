@@ -41,6 +41,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSListFlush` | `0x80025DE8` | 88 | Saves each next link before removal and finally clears the head |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSMiscBitCopy` | `0x80025E84` | 212 | Copies forward in alignment-selected 1/2/4-byte units, rounding a positive bit remainder up to a whole unit |
+| `FileCloseFog` | `0x8002605C` | 48 | Closes through the mapped fog file-pointer word when its separate header word is nonzero, then clears the header |
+| `EGSFileGetBufferSize` | `0x800263C4` | 80 | Copies the raw size for a negative kind word, otherwise rounds the unsigned size to 2 KiB with wrapping arithmetic |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
@@ -114,8 +116,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **9,484 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **12,684 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **9,612 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **12,876 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -467,6 +469,34 @@ combined object, shifted alias, guard bypass, or debug-helper C credit
 is introduced. No complete normalized `EGSMiscBitNumSet` hit was found;
 this is not proof that a different retail implementation is absent.
 
+Round 45 independently reconstructs two file helpers from
+`core_round45.c`, totaling 128 bytes and exact against both actual discs.
+January names `FileCloseFog` at `0x80026008` and
+`EGSFileGetBufferSize` at `0x80026394`. Complete unique retail intervals,
+actual callers, and only the recorded data/call/internal-jump relocations
+corroborate both. Both natural C bodies use the default CDK profile;
+the fog helper retains the existing backend G8 flag.
+
+The fog globals are separate mapped guest-address words:
+`gFogFilePtr` at retail `0x8011EE64` and `gFogHeader` at `0x8011EE68`,
+versus January `0x8011CD04` and `0x8011CD08`. No combined object is
+invented. A nonzero header triggers `EGSFileClose(&gFogFilePtr)`;
+the header is then cleared even if that call returns an error.
+The complete 128-byte mapped callee at retail `0x8002662C` is independently
+grounded against January `0x800265FC` with its actual GP/J26 changes,
+but receives no C credit in this round.
+
+The size helper returns one without writing for a null input or output.
+It reads the signed kind word at offset 8 and the unsigned size at
+offset 4. A negative kind copies the raw size; otherwise wrapping
+addition of 2047 followed by logical right/left shifts by 11 rounds it
+to the observed 2 KiB boundary. Success returns zero. This preserves
+overflow behavior rather than substituting an unbounded-size ceiling.
+The file views are observed offsets, not original type declarations.
+
+The accompanying 64-byte sniper helper is an unchanged SF3 source
+transfer, not part of this core subtotal; see the shared-code batch.
+
 Rebuild against the local retail executable:
 
 ```sh
@@ -494,8 +524,8 @@ draft did not reproduce the full bytes and was not promoted into the verified
 source batch. The temporary face-proximity-bit routine was later matched using
 SF3 source and is documented in the shared-code batch.
 The earlier `SaveVerifyData` draft was resolved and promoted in round 36.
-The current `iSniperGetHighestSetMode` draft also remains local until its
-instruction bytes match.
+The earlier `iSniperGetHighestSetMode` draft was resolved using SF3 source
+and independently promoted in Round 45; see the shared-code batch.
 The current `SetDrawTPage` and `snd_GetRealMIDIStream` drafts remain local
 because their compiled bytes differ from retail.
 The `snd_GetSoundVol` and `snd_MIDITo360Pan` drafts likewise remain ignored

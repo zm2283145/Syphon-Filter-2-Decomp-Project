@@ -169,3 +169,9 @@ The signed decrement preserves arbitrary 32-bit wrapping explicitly.
 All actual call targets, complete intervals, and two-disc C results
 are recorded; the independent 212-byte bit copier is also shared as
 a source lead.
+
+Round 45 checks SF1 `c62bcad`: 189 current-source ledger entries,
+20 unique SF2 raw hits, and no new spans. No SF1 C is imported this
+round. Two independently reconstructed SF2 file helpers and SF3's
+independently confirmed 64-byte sniper source transfer are shared
+with complete intervals, source attribution, and actual SF2 bindings.
