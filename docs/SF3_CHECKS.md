@@ -601,6 +601,19 @@ at `87c0cb5`. Its SF2 counterpart is queued for independent validation,
 not credited here; the January132 reference's additional byte guard
 precludes assuming whole-C equivalence from the SF3 native interval.
 
-See the [shared-code batch](SHARED_CODE.md) for the thirty-nine independently
+Round 74 independently confirms the full SF3 `87c0cb5` source body at
+SF2 `0x800197D0`/112 with first natural PSX/G8/defaultG0 C on both actual
+inputs. It ends immediately before the canonical callback at `0x80019840`;
+the preceding return, eight main-code calls, full CFG and reused canonical
+camera owner corroborate the entry. January132's additional byte guard
+is explicitly non-equivalent; no public original-C match is claimed.
+The bit24 early signed shift remains unadjusted, while the other two
+signed offset paths retain conditional subtract20/signed16 wrap under
+the global camera's bit40. No new camera alias/storage or neighbor C is
+added. The newly authenticated `3d82a19` point-source160 delta is queued
+for the next bounded round without automatic credit. SF1's new `f73e24b`
+coordinate112 is separately attributed after independent SF2 validation.
+
+See the [shared-code batch](SHARED_CODE.md) for the forty independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

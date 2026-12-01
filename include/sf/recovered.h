@@ -119,6 +119,16 @@ typedef struct SfSystemTablePointerView {
 typedef struct SfDebugFlagView {
     uint8_t unknown_00[2], flag_02;
 } SfDebugFlagView;
+typedef struct SfGsMatrixWords32 {
+    uint32_t words[8];
+} SfGsMatrixWords32;
+typedef struct SfGsCoordinate80 {
+    uint32_t flags00;
+    SfGsMatrixWords32 matrix04;
+    uint32_t opaque36[9];
+    uint32_t parent72;
+    uint32_t child76;
+} SfGsCoordinate80;
 typedef struct SfDispatchWord20View {
     uint8_t unknown_00[20];
     uint32_t word_14;
@@ -648,6 +658,7 @@ void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
 void EGSDisplaySetScreenWashOutBrightness(uint8_t *display, uint8_t brightness);
 void EGSDisplayRegisterInfraredModel(SfAddress model);
 void EGSHMDSetAnimationFinishedCallback(SfAddress callback);
+int32_t EGSDisplayHMDSortOffset(const uint8_t *camera, const uint8_t *display);
 extern SfAddress mEGSHMDAnimationFinishedCallback;
 void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
 uint32_t SniperModeHasZoomScope(const SfSniperOwner *owner);
@@ -673,6 +684,8 @@ extern uint8_t gIsCounterCallbackCodeInProgress;
 extern uint8_t sf2_clock_callback_entry[];
 SfAddress VSyncCallback(SfAddress callback);
 void SYSRelocInit(void);
+void GsInitCoordinate2(uint32_t parent, uint32_t output_word);
+extern SfGsMatrixWords32 GsIDMATRIX;
 void EGSMemInit(SfAddress end);
 void EGSMemRegisterVariableOverlayEnd(SfAddress end);
 SfAddress EGSMemMalloc(int32_t size);

@@ -3,13 +3,14 @@
 The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
 display helpers, followed by a point-source frame setter, timer query,
-memory query, terrain resume helper, radar-radius adaptation, and HA-stop parent.
+memory query, terrain resume helper, radar-radius adaptation, HA-stop parent,
+and SDK coordinate initializer.
 Each imported function was independently located and named against SF2's
 prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All twenty-four matched exactly.
+bytes with the supplied SF2 retail bytes. All twenty-five matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -36,9 +37,10 @@ bytes with the supplied SF2 retail bytes. All twenty-four matched exactly.
 | `AddFaceToFaceList` | `0x8009AF88` | 64 | main |
 | `UnpauseTerrainStream` | `0x800A4A70` | 20 | main |
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
+| `GsInitCoordinate2` | `0x800F3FF0` | 112 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The twenty-three main routines total **1,272 exact bytes**. The overlay routine adds
+The twenty-four main routines total **1,384 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -84,7 +86,8 @@ A later pause predicate uses an independently bound scalar view of an existing
 SF2 state word. Three later SDK imports include a separately adapted
 80-byte packet-free variant. Two later ports add the 20-byte angle setter
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
-initializer and 40-byte direction reset. All thirty-nine C bodies were adapted under SF3's MIT license
+initializer, 40-byte direction reset and 112-byte HMD sort offset.
+All forty C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -98,6 +101,7 @@ the resulting bytes exactly.
 | `EGSDisplaySetCollideXZ` | `0x80017C50` | `0x800177F4` | 16 |
 | `EGSDisplaySetCollideY` | `0x80017C60` | `0x80017804` | 12 |
 | `EGSDisplayInfraredOff` | `0x800198C0` | `0x800194F8` | 52 |
+| `EGSDisplayHMDSortOffset` | `0x80019B94` | `0x800197D0` | 112 |
 | `EGSDisplayRequestAnimateHMD` | `0x8001AAA8` | `0x8001A740` | 124 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
@@ -130,8 +134,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **4,552 exact main-code bytes** in
-62 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **4,776 exact main-code bytes** in
+64 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -198,6 +202,47 @@ bytes only. Minimal data views and static address producers do not
 credit a callback, dispatch stub, SDK service or parent implementation.
 The newly authenticated SF3 `87c0cb5` sort-offset112 source is a next-round
 lead only; its different January132 reference is not asserted equivalent.
+Round 74 resolves that lead without equating the different January body.
+The untouched SF3 `87c0cb5` sort-offset body matches both actual SF2
+executables at `0x800197D0`/112 using the existing canonical camera root.
+The preceding native return and following canonical callback bound the
+entry; eight genuine main-code calls and the full reference CFG
+corroborate its role. January `0x800192AC`/132 adds a real five-instruction
+display-byte `+0x0B`/`0x20` guard after the flags early return.
+It remains explicitly reference-only / not public-C equivalent.
+Reference guard removal and internal-jump rebasing establish context,
+not C credit: the final unchanged actual bytes are compared with
+independently compiled public C.
+
+The sort retains the full selected-display pointer comparison at camera
+`+0x9C`, flags-word `+0x14` bit `0x01000000` signed-shift return before
+adjustment, signed camera halfword `+0x1A2` or display byte `+0x16`,
+and canonical global-camera flags `+6` bit `0x40` controlling subtract20
+and signed16 wrap. These are access bounds, not full original layouts,
+array capacities or additional HMD/sniffer/callback implementations.
+
+Round 74 also adapts only SF1 `f73e24b`'s native matching branch and
+minimum views for `GsInitCoordinate2`. Its full 112-byte public C matches
+both actual inputs at `0x800F3FF0` and the complete named January
+`0x800F1F10`. The unique full constructor shape independently identifies
+SDK `GsIDMATRIX` at actual `0x8013CC10` / named January `0x8013E180`;
+all 32 referenced table bytes agree. No engine-identity alias is assumed
+and no table contents are committed.
+
+The aggregate assignment emits the actual three/three/two-word copy
+order to output `+4`, followed by the full parent store at `+72`, flags
+clear at zero, and unsigned parent>=2 gate. The parent is reloaded from
+output `+72` before storing the full output word at parent `+76`.
+The 32/80-byte extern/access views allocate nothing; the middle
+36 bytes and other fields remain untouched. This is not a memmove,
+whole32-byte snapshot, portable partial-overlap C promise, original full
+SDK declaration or scratch-V0 return contract. The void API is authored;
+SF1's host/guest compatibility paths are not imported.
+Both new bodies match first natural PSX/G8/defaultG0 with no assembly,
+constraints, barriers, new flags or matcher changes. Five final public
+whole-C checks cover both actual inputs and the equivalent January
+coordinate112 only; no extra callee, neighbor, overlay or native-core
+credit is taken.
 Round 57 retains the HeaderInfo body from SF3 `6a7291f` with include/
 declaration wiring only, natural PSX and no assembly or constraints.
 Its unsigned count, mutable header/table, relative-byte offset output,

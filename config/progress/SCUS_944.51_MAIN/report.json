@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.3957086,
+    "fuzzy_match_percent": 2.4177163,
     "total_code": "1017820",
-    "matched_code": "24384",
-    "matched_code_percent": 2.3957086,
+    "matched_code": "24608",
+    "matched_code_percent": 2.4177165,
     "matched_data_percent": 100.0,
     "total_functions": 1941,
-    "matched_functions": 230,
-    "matched_functions_percent": 11.849562,
+    "matched_functions": 232,
+    "matched_functions_percent": 11.952602,
     "complete_data_percent": 100.0,
-    "total_units": 342
+    "total_units": 345
   },
   "units": [
     {
@@ -2145,18 +2145,18 @@
       }
     },
     {
-      "name": "Unrecovered_8001952C_80019840",
+      "name": "Unrecovered_8001952C_800197D0",
       "measures": {
-        "total_code": "788",
+        "total_code": "676",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "788",
+          "size": "676",
           "metadata": {}
         }
       ],
@@ -2178,16 +2178,45 @@
           "size": "40",
           "metadata": {},
           "address": "636"
-        },
-        {
-          "name": "Unknown_800197D0",
-          "size": "112",
-          "metadata": {},
-          "address": "676"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDisplayHMDSortOffset",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayHMDSortOffset",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/hmd_sort_offset.c"
       }
     },
     {
@@ -17436,18 +17465,18 @@
       }
     },
     {
-      "name": "Unrecovered_800C0754_800F41B0",
+      "name": "Unrecovered_800C0754_800F3FF0",
       "measures": {
-        "total_code": "211548",
+        "total_code": "211100",
         "matched_data_percent": 100.0,
-        "total_functions": 70,
+        "total_functions": 64,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "211548",
+          "size": "211100",
           "metadata": {}
         }
       ],
@@ -17835,42 +17864,93 @@
           "size": "544",
           "metadata": {},
           "address": "210556"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F3FF0",
+          "name": ".text",
           "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GsInitCoordinate2",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "211100"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/gs_init_coordinate2.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800F4060_800F41B0",
+      "measures": {
+        "total_code": "336",
+        "matched_data_percent": 100.0,
+        "total_functions": 5,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "336",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800F4060",
           "size": "128",
           "metadata": {},
-          "address": "211212"
+          "address": "0"
         },
         {
           "name": "Unknown_800F40E0",
           "size": "128",
           "metadata": {},
-          "address": "211340"
+          "address": "128"
         },
         {
           "name": "Unknown_800F4160",
           "size": "48",
           "metadata": {},
-          "address": "211468"
+          "address": "256"
         },
         {
           "name": "Unknown_800F4190",
           "size": "16",
           "metadata": {},
-          "address": "211516"
+          "address": "304"
         },
         {
           "name": "Unknown_800F41A0",
           "size": "16",
           "metadata": {},
-          "address": "211532"
+          "address": "320"
         }
       ],
       "metadata": {

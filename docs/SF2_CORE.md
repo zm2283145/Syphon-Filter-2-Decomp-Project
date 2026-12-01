@@ -182,7 +182,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 168 routines add **19,832 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **24,384 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **24,608 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1422,6 +1422,13 @@ observed accesses through these code addresses, not a new allocation,
 complete record/stub/header type or original table capacity.
 No dispatch-handler, service, SDK callee, overlay or parent-initializer
 implementation is credited by these three helpers.
+
+Round 74 adds two separately attributed peer adaptations, not native-core
+credit: SF3's sort-offset112 and SF1's coordinate-initializer112 both
+independently match complete SF2 actual bodies. The native-core ledger
+remains 168 functions / 19,832 bytes. January's sort132 has an additional
+byte guard and is explicitly not whole-C equivalent; January's complete
+coordinate112 does match. See the [shared-code batch](SHARED_CODE.md).
 
 Rebuild against the local retail executable:
 

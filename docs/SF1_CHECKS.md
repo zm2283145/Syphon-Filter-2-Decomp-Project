@@ -407,3 +407,16 @@ adjacent context, not an unnamed function elsewhere. No source is
 imported or credited. Native initializer712 remains timeboxed without C;
 the three independently reconstructed SF2 helpers12/52/68 add 132 own
 bytes, not SF1 reuse or neighboring/callee credit.
+
+Round 74 authenticates only the new coordinate-initializer source and
+required minimum-view delta at SF1 `f73e24b`. Its native aggregate branch,
+adapted with ordinary SF2 address casts, independently matches actual
+`0x800F3FF0`/112 on both discs and complete named January `0x800F1F10`.
+The whole function and full32-byte SDK `GsIDMATRIX` table corroborate the
+owner at actual `0x8013CC10` / January `0x8013E180`, not an assumed engine
+matrix alias. Minimum32/80 views preserve three/three/two copy order,
+full parent/output words, flags clear, unsigned >=2 and the parent reload.
+The authored void API does not claim scratch V0, an original full type,
+portable overlap semantics or SF1's separate host/guest compatibility
+contract. Only 112 new SF1-derived bytes are added; the separately
+imported SF3 sort112 and previous native helpers retain their attribution.

@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-four SF1-derived and thirty-nine SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and forty SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -186,12 +186,23 @@
       "sf3_target_sha256": "165fc2e73c772238ab035183eaa2c279ad056d3ca66b278c0e5aa8b957634d2f",
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "retail_direct_callers": ["0x8002B454", "0x800AFDA8"],
+        "retail_direct_callers": [
+          "0x8002B454",
+          "0x800AFDA8"
+        ],
         "prototype_relocations": [
-          {"instruction_offset": "0x3C", "kind": "internal_j26", "target_relative_offset": "0x68", "prototype_target": "0x80026E18", "retail_target": "0x80026D90"}
+          {
+            "instruction_offset": "0x3C",
+            "kind": "internal_j26",
+            "target_relative_offset": "0x68",
+            "prototype_target": "0x80026E18",
+            "retail_target": "0x80026D90"
+          }
         ],
         "other_prototype_bytes_identical": true,
-        "sf3_relocation_instruction_offsets": ["0x3C"],
+        "sf3_relocation_instruction_offsets": [
+          "0x3C"
+        ],
         "caller_outputs": "The paired caller uses stack outputs for size and block after finding a nonnegative ID. The separate caller requests block zero into an actual GP-relative word and then consumes that word as a guest pointer."
       },
       "behavior_notes": "Null hog, null header or null output returns 1. Negative signed index or index at least the signed header count returns 14. Success stores guest header address plus unsigned data offset at +0x10 plus the indexed unsigned offset from the table at header+word8, with 32-bit modular arithmetic, and returns 0. This body does not access header +0x0C; Round53 independently identifies that field as the relative name-table offset.",
@@ -211,12 +222,22 @@
       "sf3_target_sha256": "2ef7635c47bb79bc2510e41ae2a6301aa44db4d121490eb326746106c0134664",
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "retail_direct_callers": ["0x8002B444"],
+        "retail_direct_callers": [
+          "0x8002B444"
+        ],
         "prototype_relocations": [
-          {"instruction_offset": "0x34", "kind": "internal_j26", "target_relative_offset": "0x60", "prototype_target": "0x80026E80", "retail_target": "0x80026DF8"}
+          {
+            "instruction_offset": "0x34",
+            "kind": "internal_j26",
+            "target_relative_offset": "0x60",
+            "prototype_target": "0x80026E80",
+            "retail_target": "0x80026DF8"
+          }
         ],
         "other_prototype_bytes_identical": true,
-        "sf3_relocation_instruction_offsets": ["0x34"],
+        "sf3_relocation_instruction_offsets": [
+          "0x34"
+        ],
         "caller_outputs": "The actual paired caller passes a nonnegative found ID and stack+0x10, then obtains the block pointer separately and uses the size for allocation/copy."
       },
       "behavior_notes": "Null hog/header returns 1; negative index or index at least the SIGNED header count returns 14. The successful path deliberately has no output-pointer null check. Reads current and successor unsigned offsets from header+word8, stores their wrapping difference, and returns 0. The pinned SF3 local v1 carrier and two empty tied constraints are retained; they emit no instructions.",
@@ -235,14 +256,26 @@
       "sf3_source_commit": "6a7291f3506c91a322bbdb865ec29688fba2a1f1",
       "sf3_source_path": "src/recovered/hog_header_info.c",
       "sf3_target_sha256": "014df30d9fe048398731d208b2a888567c39ddb125fae2f991b4c414b8125627",
-      "linker_symbols": {"strcmp": "0x800F8248"},
+      "linker_symbols": {
+        "strcmp": "0x800F8248"
+      },
       "entry_evidence": {
         "unique_complete_relocated_interval": true,
-        "prototype_call_relocation_offsets": ["0x58"],
-        "prototype_internal_jump_offsets": ["0xA0", "0xE4"],
-        "internal_jump_relative_targets": ["0x104", "0xFC"],
+        "prototype_call_relocation_offsets": [
+          "0x58"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0xA0",
+          "0xE4"
+        ],
+        "internal_jump_relative_targets": [
+          "0x104",
+          "0xFC"
+        ],
         "other_prototype_bytes_identical": true,
-        "retail_main_direct_callers": ["0x800A3FC4"],
+        "retail_main_direct_callers": [
+          "0x800A3FC4"
+        ],
         "caller_outputs": "Actual caller masks the boolean low byte, checks byte size against its unsigned capacity, then shifts both relative byte offset and chosen size right11 before a sector operation. This is independently observed in SF2, not inferred from SF3's caller.",
         "sector_tail_producer": "Independently reconstructed EGSFileReadHogDirectory2723C/92 reads2048 then stamps CdPosToInt(file) at+7F8 and reloaded file word+4 at+7FC. Separate minimum2048B view leaves the existing20B header prefix unchanged; the on-disc trailer is not assumed to supply those runtime values."
       },
@@ -627,9 +660,16 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x4", "0x18"],
-        "prototype_internal_jump_offsets": ["0x44"],
-        "retail_direct_callers": ["0x8006BC38"]
+        "prototype_data_relocation_offsets": [
+          "0x4",
+          "0x18"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x44"
+        ],
+        "retail_direct_callers": [
+          "0x8006BC38"
+        ]
       },
       "assembler_flags": []
     },
@@ -653,9 +693,16 @@
       },
       "entry_evidence": {
         "unique_complete_retail_interval": true,
-        "prototype_data_relocation_offsets": ["0x4", "0x18"],
-        "prototype_internal_jump_offsets": ["0x44"],
-        "retail_direct_callers": ["0x800503FC"]
+        "prototype_data_relocation_offsets": [
+          "0x4",
+          "0x18"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x44"
+        ],
+        "retail_direct_callers": [
+          "0x800503FC"
+        ]
       },
       "assembler_flags": []
     },
@@ -781,7 +828,11 @@
       "entry_evidence": {
         "unique_complete_retail_interval": true,
         "complete_sf2_prototype_byte_identity": true,
-        "retail_direct_callers": ["0x800485D4", "0x80048B54", "0x80048DFC"],
+        "retail_direct_callers": [
+          "0x800485D4",
+          "0x80048B54",
+          "0x80048DFC"
+        ],
         "notes": "All three actual callers consume the result; observed SF2 substate is owner+0x200, not SF3's +0x218. The last clears a selected bit before querying again."
       },
       "source_notes": "Pinned SF3 source is unchanged except the include path. Reads state+8 and returns the highest set mode from9 down through1, or zero. Higher bits are ignored; no older eight-mode variant is credited.",
@@ -1604,6 +1655,91 @@
         }
       ],
       "behavior_notes": "FIVE full32 zero stores: two separate SDA words followed by three absolute array elements. Scalar4/4 and incomplete-array minimum12 view only, no original allocation/type/capacity/units or masked/fade companion credit. Complete relocated40B shape unique in actual main, then BOTHactual and whole named January C independently exact; not adjacency-only or whole-image absence."
+    },
+    {
+      "name": "EGSDisplayHMDSortOffset",
+      "address": "0x800197d0",
+      "size": 112,
+      "source_path": "src/recovered/hmd_sort_offset.c",
+      "target_sha256": "fdde41f7fd0d66094e5faaf87d0d395a7198482a95a3bd5469c149f5840d64a9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCameraArray": "0x80120900"
+      },
+      "actual_main_jal_sites": [
+        "0x800122c0",
+        "0x80019dc8",
+        "0x8005c554",
+        "0x8006f914",
+        "0x8006fd68",
+        "0x8007119c",
+        "0x800713c0",
+        "0x800ae538"
+      ],
+      "actual_full_payload_hits": [
+        "0x800197d0"
+      ],
+      "compiler_control": "First source-informed natural PSX/G8/defaultG0 whole C on both actual inputs. No assembly, constraints, volatile/barriers, padding, new flags, profile grid or matcher-policy changes.",
+      "sf3_source_commit": "87c0cb5ef280ade3d12ac3d35055ec725546d127",
+      "sf3_retail_address": "0x80019B94",
+      "sf3_size": 112,
+      "sf3_source_path": "src/recovered/hmd_sort_offset.c",
+      "sf3_source_git_blob": "d5c20dec32039c00c91c71ac53bc0569d9a55247",
+      "sf2_prototype_address": "0x800192ac",
+      "sf2_prototype_size": 132,
+      "sf2_prototype_sha256": "bfa65ae95effb25f254c82c112b27826e0ff31d7fcac7bcca4269cac2bfb820d",
+      "prototype_c_verified": false,
+      "source_adaptation": "Untouched pinned SF3 function body; include changed only. Canonical existing gCameraArray reused, no new alias/storage.",
+      "behavior_notes": "Full display-address comparison with camera+9C. Full flags14 bit01000000 returns signed>>25 unadjusted FIRST. Otherwise signed cameraLH1A2 or displayLB16; canonical globalcameraLHU+6 bit40 controls subtract20/signed16 wrap.",
+      "native_identity_context": {
+        "entry": "Native197D0 follows priorJR197C8/delay197CC; complete112 ends at canonicalcallback19840.",
+        "named_reference": "Jan192AC132 contains real5-instruction displaybyte0B/20 zero guard after bit24 early return. It is NOT whole public-C equivalent.",
+        "discovery": "All other named-reference instructions agree after genuine guard-CFG/internal-J26 rebasing and canonical camera-root relocation. Discovery is not C certification; complete unmodified actual bytes independently match compiled public C.",
+        "camera_owner": "Reuse canonicalactual80120900/oldnamed8011E788; flag read at+6. Parameter camera min420B on selected path/display min24B are access bounds only.",
+        "limits": "No original full camera/display type, array capacity, sniffer implementation, runtime caller execution or additional HMD/callback C credit."
+      }
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "address": "0x800f3ff0",
+      "size": 112,
+      "source_path": "src/recovered/gs_init_coordinate2.c",
+      "target_sha256": "51f061f8cc0f0360c72c81c49f20afd46db0e9dbb757f8fdb3297602bcda0ce6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GsIDMATRIX": "0x8013cc10"
+      },
+      "actual_main_jal_sites": [
+        "0x800143b8",
+        "0x80015a90"
+      ],
+      "actual_full_payload_hits": [
+        "0x800f3ff0"
+      ],
+      "compiler_control": "First source-informed natural PSX/G8/defaultG0 whole C on both actual inputs. No assembly, constraints, volatile/barriers, padding, new flags, profile grid or matcher-policy changes.",
+      "sf1_source_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+      "sf1_retail_address": "0x800E90D4",
+      "sf1_size": 112,
+      "sf1_source_path": "src/recovered/sdk_frame.c",
+      "sf1_source_git_blob": "094be1a69f186f4efb8f3b5cc0aecaed81e1f9a0",
+      "sf2_prototype_address": "0x800f1f10",
+      "sf2_prototype_size": 112,
+      "sf2_prototype_sha256": "6f264d2defee545508553e0434efd725cd2aa510ef5c21d83e99b262af2fcafc",
+      "prototype_c_verified": true,
+      "sf2_prototype_symbols": {
+        "GsIDMATRIX": "0x8013e180"
+      },
+      "source_adaptation": "Pinned SF1 native matching branch and authored minimum32/80 views; guest macros expanded to existing SF2 address casts. SF1 host/guest compatibility paths not imported or claimed.",
+      "behavior_notes": "Aggregatecopy32 from trueGsIDMATRIX to output+4 emits3/3/2-word snapshots. Store FULLparent at+72 then clearflags0; unsignedparent>=2 reloadsoutput+72 and storesFULLoutput atparent+76. Retain all other bytes; no null guard.",
+      "native_identity_context": {
+        "named_reference": "Complete namedJanF1F10/112 uniquely locates actualF3FF0/112 with only real SDKtable address relocation.",
+        "SDK_table": "ActualGsIDMATRIX8013CC10/oldnamed8013E180, entire32B contents independently identical.",
+        "minimum_views": "Extern32B word aggregate and minimum80B coordinate access view allocate nothing; opaque36-byte region untouched.",
+        "return_and_overlap_limits": "Void API authored, not scratchV0 or original formal ABI proof. Exact pinned PS1 code retains ordered3/3/2 copies, not memmove/whole32B snapshot or portable partial-overlap C promise; no host compatibility model introduced.",
+        "limits": "No SDK neighbor/callee C, full original declaration, allocation/capacity or runtime parent-tree claim."
+      }
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
