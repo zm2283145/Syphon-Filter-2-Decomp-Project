@@ -157,3 +157,15 @@ are already in that published commit. The four newly reconstructed
 SF2 list operations are shared as independent source leads, including
 their actual node fields, range gates, wrapping halfword count, and
 explicit G8 assembler profile. No SF1 C import is credited this round.
+
+Round 44 checks the published SF1 `c62bcad` tree: 189 current-source
+ledger entries, 20 unique SF2 raw hits, and no new raw spans. Its two
+new calling-body source leads independently resolve SF2's named
+32/84-byte music wrappers. These are source-guided SF2 core variants,
+not unchanged SF1 C imports: the updater consumes SF2's full word
+getter before signed comparisons, and both use the actual store-only
+SF2 setter view rather than inferring SF1's returned-value contract.
+The signed decrement preserves arbitrary 32-bit wrapping explicitly.
+All actual call targets, complete intervals, and two-disc C results
+are recorded; the independent 212-byte bit copier is also shared as
+a source lead.

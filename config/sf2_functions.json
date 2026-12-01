@@ -617,6 +617,24 @@
       "assembler_flags": []
     },
     {
+      "name": "EGSMiscBitCopy",
+      "address": "0x80025E84",
+      "size": 212,
+      "target_sha256": "0242f197913f5cbd9d9ef6a4c0f768012daa8a29c421b6c830ab414c4bf86778",
+      "source_path": "src/recovered/core_round44.c",
+      "sf2_prototype_address": "0x80025D48",
+      "sf2_prototype_size": 212,
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_complete_normalized_prototype_interval": true,
+        "prototype_internal_jump_offsets": ["0x10", "0x40", "0x54", "0x7C", "0xA4"],
+        "retail_direct_callers": ["0x800AD934", "0x800ADB48"]
+      },
+      "behavior_notes": "Chooses 1/2/4-byte units from the OR of source/destination alignment bits. Copies forward while the signed bit count is positive, decrementing by 8/16/32; a final partial unit is copied whole. Not an exact-bit-tail or overlap-safe replacement.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
       "name": "EGSGeometry_GetDistancePoint2Plane",
       "address": "0x80027470",
       "size": 176,
@@ -1072,6 +1090,67 @@
       "target_sha256": "19807532b91e7d8c36d63f240a077bc846504c69283eca466f02e1ae95db3d9a",
       "source_path": "src/recovered/damage_dir.c",
       "sf2_prototype_address": "0x80086700",
+      "assembler_flags": []
+    },
+    {
+      "name": "SysSetMusicExciteLevel",
+      "address": "0x8008E448",
+      "size": 32,
+      "target_sha256": "51685430ac5e649e836d2ad8e2ce73a95fb83ad29f5f0988602c77392705fa43",
+      "source_path": "src/recovered/core_round44.c",
+      "sf2_prototype_address": "0x8008C978",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_symbols": {
+        "snd_SetGlobalExcite": "0x800F7170"
+      },
+      "linker_symbols": {
+        "snd_SetGlobalExcite": "0x800F9210"
+      },
+      "source_lead": {
+        "repository": "zm2283145/Syphon-Filter-Decompilation",
+        "source_commit": "c62bcad114ccfa62053410b199130ab1ae9a2de0",
+        "source_path": "src/recovered/upstream_named_reuse.c",
+        "source_name": "SysSetMusicExciteLevel",
+        "notes": "Source-guided SF2 core variant, not an unchanged SF1 C import. SF1 forwards a returned setter value; this minimal SF2 reconstruction calls its independently matched store-only snd setter. No original C return declaration is inferred."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_call_relocation_offsets": ["0x8"],
+        "retail_direct_callers": ["0x8002C11C"],
+        "notes": "The actual direct caller overwrites V0 immediately after this call."
+      },
+      "behavior_notes": "Forwards the low argument byte to the actual signed-fullword SF2 clamp/store routine.",
+      "assembler_flags": []
+    },
+    {
+      "name": "SysUpdateMusicExciteLevel",
+      "address": "0x8008E468",
+      "size": 84,
+      "target_sha256": "ac401f0d97eafa310eb8f8aff003a11770069c26786a4950a5b96931c1de9f6d",
+      "source_path": "src/recovered/core_round44.c",
+      "sf2_prototype_address": "0x8008C998",
+      "sf2_prototype_size": 84,
+      "sf2_prototype_symbols": {
+        "snd_GetGlobalExcite": "0x800F7198",
+        "snd_SetGlobalExcite": "0x800F7170"
+      },
+      "linker_symbols": {
+        "snd_GetGlobalExcite": "0x800F9238",
+        "snd_SetGlobalExcite": "0x800F9210"
+      },
+      "source_lead": {
+        "repository": "zm2283145/Syphon-Filter-Decompilation",
+        "source_commit": "c62bcad114ccfa62053410b199130ab1ae9a2de0",
+        "source_path": "src/recovered/upstream_named_reuse.c",
+        "source_name": "SysUpdateMusicExciteLevel",
+        "notes": "Source-guided SF2 core variant, not an unchanged SF1 C import. Actual SF2 consumes the full word getter before signed comparisons, unlike SF1's unsigned-byte getter; the final store-only callee is independently bound."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_call_relocation_offsets": ["0xC", "0x38"],
+        "retail_direct_callers": ["0x8008E804"]
+      },
+      "behavior_notes": "Reads the complete word, subtracts five with 32-bit wrapping when target is lower, compares the updated signed value again, then narrows only before the actual setter call. No returned setter value or original return declaration is inferred.",
       "assembler_flags": []
     },
     {

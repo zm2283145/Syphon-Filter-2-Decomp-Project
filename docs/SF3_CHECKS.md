@@ -210,6 +210,15 @@ During this round SF3 published `34481b9`, independently confirming its
 910 nodes and `0xBADBADFF` value differ from SF2's 880 nodes and zero
 value; neither those constants nor its data bindings are imported here.
 
+Round 44 checks SF3 `34481b9`: 142 candidate intervals, 100 unique
+SF2 raw hits, and the same rejected different-global getter. No
+new SF3 C import is credited. The independent 212-byte SF2 bit copier
+and two SF1-source-guided 32/84-byte music-wrapper variants are shared
+with complete hashes and their actual SF2 callee bindings. The wrapper
+updater uses a full word getter, signed comparisons, explicit wrapping
+subtraction, and narrowing only at the setter; SF3 must independently
+check its own complete intervals and API contracts.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -161,6 +161,7 @@ SfAddress EGSListAddToEnd(SfAddress *list, SfListNode *end, uint32_t value);
 void EGSListRemove(SfAddress *list, SfListNode *node);
 void EGSListFlush(SfAddress *list);
 uint8_t *EGSListFind(const uint8_t *list, const uint8_t *end, uint32_t value);
+void EGSMiscBitCopy(uint8_t *destination, const uint8_t *source, int32_t bits);
 void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
 uint8_t BFCompNZ(const uint32_t *data, const uint32_t *mask, int32_t bits);
@@ -333,5 +334,7 @@ void *memset(void *destination, int32_t value, uint32_t count);
 void UnpauseTerrainStream(void);
 void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
+void SysSetMusicExciteLevel(uint8_t value);
+void SysUpdateMusicExciteLevel(int32_t target);
 
 #endif

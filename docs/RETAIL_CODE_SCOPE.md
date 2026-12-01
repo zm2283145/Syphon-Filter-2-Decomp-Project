@@ -23,7 +23,7 @@ recovered C functions and unrecovered gaps. It rebuilds each C function with
 the pinned PS1 toolchain against the retail bytes, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
-The current report matches **12,356 bytes**, about **1.214%** of the scope.
+The current report matches **12,684 bytes**, about **1.246%** of the scope.
 
 The first report treated each entire unrecovered gap as a single function,
 which displayed a misleading total of 38, then 49 as more exact functions

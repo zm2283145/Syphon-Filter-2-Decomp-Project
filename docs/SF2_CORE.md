@@ -40,6 +40,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSListRemove` | `0x80025D3C` | 172 | Applies the observed guest-address checks, relinks neighbors, and returns the node to the free head |
 | `EGSListFlush` | `0x80025DE8` | 88 | Saves each next link before removal and finally clears the head |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
+| `EGSMiscBitCopy` | `0x80025E84` | 212 | Copies forward in alignment-selected 1/2/4-byte units, rounding a positive bit remainder up to a whole unit |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
@@ -85,6 +86,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
 | `iDamageGetDir` | `0x80087D70` | 124 | Computes a direction vector from the source and an object position with inverted Y |
+| `SysSetMusicExciteLevel` | `0x8008E448` | 32 | Forwards the low argument byte to the independently matched SF2 clamp/store callee |
+| `SysUpdateMusicExciteLevel` | `0x8008E468` | 84 | Compares the full excitation word and signed target, conditionally subtracts five, and narrows only at the setter |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | 192 | Copies a 32-byte local matrix and reflects its rotation and translation Y components |
@@ -111,8 +114,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **9,156 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **12,356 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **9,484 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **12,684 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -424,6 +427,45 @@ load-to-store delay nop in both insertion bodies. The explicit supported
 profile reproduces those instructions without a source nop, opcode emission,
 or assembler modification. Full hashes, relocations, and direct JAL sites
 are recorded in the core manifest.
+
+Round 44 adds three complete bodies from `core_round44.c`, totaling 328
+bytes and independently exact on both retail discs. The complete named
+January `EGSMiscBitCopy` interval at `0x80025D48` uniquely matches retail
+`0x80025E84` after its five internal J26 relocations. Its address delta
+is different from the earlier list routines; no missing prototype
+routine is credited by adjacency. The existing PSX compiler profile
+retains the original alignment-selection branches; CDK produced 208
+rather than 212 bytes. The two actual callers are `0x800AD934` and
+`0x800ADB48`.
+
+BitCopy ORs the source and destination addresses to choose byte,
+halfword, or word accesses. Each forward iteration copies an entire
+selected unit and subtracts 8, 16, or 32 from the signed bit count.
+Nonpositive counts perform no data access; positive remainders are
+rounded up to a whole unit. It is not replaced with an exact-bit-tail
+copy or an overlap-safe library routine.
+
+SF1's `c62bcad` wrapper source lead identifies distinct SF2 core
+variants, not unchanged C imports. January names the complete 32/84-byte
+music wrappers at `0x8008C978` and `0x8008C998`; retail's unique full
+intervals differ only at calls to the independently matched SF2 getter
+and setter. The standalone wrapper forwards a low-byte argument; its
+actual caller at `0x8002C11C` immediately overwrites V0. The updater
+consumes the full word getter, not SF1's unsigned-byte getter. It uses
+signed comparisons, subtracts five when the target is lower, compares
+again, and narrows only before the real setter. The C subtraction
+explicitly preserves 32-bit wrapping, even for an arbitrary stored
+word. Both CDK reconstructions use the SF2 store-only callee view
+without inferring an original return declaration or SF1's returned-value
+contract. The updater's actual direct caller is `0x8008E804`.
+
+The separately named 12-byte `EGSDebugInit` interval was located at
+`0x80025F58`, with actual callers and byte storage `gDebugFlag` at
+`0x8011EE3E` (January `0x8011CCDE`). It remains unpromoted because the
+existing external-symbol guard requires four-byte alignment. No
+combined object, shifted alias, guard bypass, or debug-helper C credit
+is introduced. No complete normalized `EGSMiscBitNumSet` hit was found;
+this is not proof that a different retail implementation is absent.
 
 Rebuild against the local retail executable:
 
