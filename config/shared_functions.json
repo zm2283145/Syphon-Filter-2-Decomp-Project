@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and fifty-one SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and fifty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -3135,6 +3135,80 @@
         "limits": "Independent wholeactual+January caller/callee/nativefifthword context verified BEFORE C; no new caller/provider/SDK C credit or complete original formalABI/type/allocation claim."
       },
       "behavior_notes": "Full frame/relative forwarded to genuine500 provider/min32 local (actualSW28 independently proves32, not padding). NativeFIFTH fullpointer independently proved by uniquewhole260 caller SP56pointer->SWSP16 and getterSP-64/LWSP80->thirdvectorSW0/4/8 BEFOREC; not guest variablea9 or guessedformalABI. Signed LHgroups0/6/12 THEN2/8/14 THEN4/10/16 become three ordered fullwordgroups X/Y/Z. Mandatory min12 each/no guards; ignore providerresult/return0, not success/units/normalization/fulllayout/allocation. ExistingcanonicalZ80 countedonce; no caller260/setter136/providers500/792/SDK C."
+    },
+    {
+      "name": "EGSFrameSetPosition",
+      "address": "0x80025130",
+      "size": 204,
+      "target_sha256": "f581c094519735021eda489dacec8fdc16b974f122b27380f70b18b2a3a73bf7",
+      "source_path": "src/recovered/frame_set_position.c",
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025620"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "53dc410629db36f2bb75c1e92fc59e3aeeec8479",
+      "sf3_retail_address": "0x800258D4",
+      "sf3_size": 204,
+      "sf3_source_path": "src/recovered/frame_set_position.c",
+      "sf3_source_git_blob": "1324a5e33de92e8fb21912162739123e412cbbee",
+      "sf3_header_git_blob": "78dc1460cd517236462a0c82aafb686ef1522710",
+      "sf2_prototype_address": "0x80024e78",
+      "sf2_prototype_size": 204,
+      "sf2_prototype_sha256": "69bd1c3215a03d095521e33bf248853ddd04854000c115ce74e0c2c69bb0752c",
+      "sf2_prototype_symbols": {
+        "EGSFrameTransformPoint": "0x80025368"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLY include/existing type identifiers and matching translation.word member paths changed, proven whole-source string equality. Existing Frame/Node/min32 matrix/min12 vector layouts and Point144 API unchanged; no newtypes/guest/SF1/private source.",
+      "compiler_control": "FIRST mechanically adapted private C and identical FIRSTpublic C exact wholeBOTHactual+wholetrueJanuary under unchanged defaultCDK/G8/G0; no flags/profilegrid/assembly/code-generation qualifiers/barriers/constraints/padding/ABI forcing/matcher changes.",
+      "native_identity_context": {
+        "name": "EGSFrameSetPosition",
+        "original": "0x80024e78",
+        "actual": "0x80025130",
+        "size": 204,
+        "original_sha256": "69bd1c3215a03d095521e33bf248853ddd04854000c115ce74e0c2c69bb0752c",
+        "actual_sha256": "f581c094519735021eda489dacec8fdc16b974f122b27380f70b18b2a3a73bf7",
+        "unique_complete_shape_hits": [
+          "0x80025130"
+        ],
+        "real_calls": [
+          {
+            "site_offset": 36,
+            "name": "EGSFrameTransformPoint",
+            "original": "0x80025368",
+            "actual": "0x80025620"
+          },
+          {
+            "site_offset": 128,
+            "name": "EGSFrameTransformPoint",
+            "original": "0x80025368",
+            "actual": "0x80025620"
+          }
+        ],
+        "closed_internal_jumps": [
+          {
+            "site_offset": 116,
+            "target_offset": 180
+          }
+        ],
+        "canonical_point": {
+          "name": "EGSFrameTransformPoint",
+          "actual": "0x80025620",
+          "original": "0x80025368",
+          "size": 144,
+          "actual_sha256": "77a86317a3ae8141c7cbbb9b30c011060ec4dc0c193847aa59199bddaf62c31c",
+          "original_sha256": "9c373102e0e1a485656bff8697fdfbf5238c0e15374e71fc1eaf737d6df171dd",
+          "limits": "Existing own complete144 C, independently entiretarget rechecked allthree BEFORE source import; unchanged/countedonce/no extra callee C."
+        },
+        "limits": "Newlypublic SF3 complete204 source is only a queued lead; independently grounded SF2 whole204/closedJ and actual realPoint144 roles before any peer C body read. No private setter/provider/parent or SF1 guest/source consumed.",
+        "native_arguments_and_minimum_access": {
+          "arguments": "A0 mandatoryframe savedS0; A1 relative unchanged; A2 input forwardedFULLA0. If node32 nonzero parentFULLword32->PointA2, else0; nativePoint4thpointer/SP16 orSP32 verified through canonical144 producer/output12.",
+          "mutable_reloads": "ActualLWframe.node32 at60/76/92/108 AFTERPoint, before each separateSWnode20/24/28 and SBnode44=1. Never cache or rechecknode aftercall/stores; writes NOTgated by FULLpointresult.",
+          "locals": "Distinct actualoutputSP16 andSP32 eachthreefullwords/min12, branch-scoped existingSfVector3Words12. Not16bytevector/initializedgappadding.",
+          "minimum_access": "ExistingFrame36/Nodeviews reused, but newroutine proves onlynode45accessedbytes/highestBYTE44; parentword32 min36 and translationstores20/24/28. Nooriginal48byteNODE/fulltype/allocation/flagmeaning claim."
+        }
+      },
+      "behavior_notes": "ThreeFULLpointer inputs: mandatoryframe, relative, inputposition. If frame.node32 nonzero call canonicalPoint144(input,relative,currentnode.parent32,own12local), wrappingnegateY, RELOADframe.node before EACH separateword20/24/28 store and BYTE44=1. Else Point(input,relative,0,separate12local), wrappingnegateY/storeframe20/24/28. FULLpointresult retained/returned bothpaths; writesNOTgated by status/no new success or addedguards. DistinctrealSP16/SP32 min12 locals from genuinePointoutput, NOT16bytevectors/padding. ExistingNodeview reused but accessedminimum45 only/nooriginal48byteNODE/fulltype/allocation/flagmeaning claim. Ordered mutable rereads preserved, no snapshots/portableoverlap promise. CanonicalPoint144 remains own/countonce; no privateprovider324/500/SetAxes136/parent or newSDK/caller C."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

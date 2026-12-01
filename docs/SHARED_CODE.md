@@ -89,8 +89,8 @@ and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
-and one176-byte local-axes reader.
-All fifty-one C bodies were adapted under SF3's MIT license
+and one176-byte local-axes reader, then the204-byte position setter.
+All fifty-two C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -115,6 +115,7 @@ the resulting bytes exactly.
 | `EGSFrameUpdateNode` | `0x80024C14` | `0x80024470` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x8002504C` | `0x800248A8` | 36 |
 | `EGSFrameGetOrientation` | `0x80025758` | `0x80024FB4` | 80 |
+| `EGSFrameSetPosition` | `0x800258D4` | `0x80025130` | 204 |
 | `EGSFrameGetLocalZ` | `0x800259DC` | `0x80025238` | 80 |
 | `EGSFrameGetLocalAxes` | `0x80025A2C` | `0x80025288` | 176 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
@@ -377,6 +378,24 @@ setter/SDK C is added and canonical local-Z80 is counted once.
 All253 old rows/bodies/APIs remain unchanged. Only176 adds SF3 C,
 now51 main functions /4,088 bytes; SF1 stays24 main /1,384 bytes
 plus one overlay /52 bytes. The own178-function ledger is unchanged.
+
+Round 92 independently validates only SF3 `53dc410`'s new whole204
+position setter. The complete unique SF2 entry, named January
+original, two genuine canonical point144 calls and closed internal
+jump establish identity before C. Only include, existing view names
+and translation member paths change. The three full pointer inputs,
+two distinct real12-byte locals, wrapping Y negation, four mutable
+frame.node reloads before node word20/24/28 and byte44 stores, and
+FULL ungated point result are preserved. No new guards, flag meaning,
+original48-byte node/allocation,16-byte vector or padding claim is
+introduced. FIRST natural default CDK/G8/G0 whole public C matches
+both actual inputs and the complete named original. Only204 adds
+SF3 C, now52 main functions /4,292 bytes; SF1 stays24 main
+/1,384 bytes plus one overlay /52 bytes. All255 previous rows,
+bodies and APIs, the own179 ledger including SDK draw-move96,
+and canonical point144 remain unchanged and counted once. No
+caller, callee, SDK, private provider/setter/parent or SF1 source
+is newly imported or credited.
 
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as

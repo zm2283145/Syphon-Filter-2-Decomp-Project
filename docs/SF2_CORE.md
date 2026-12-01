@@ -193,7 +193,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 179 routines add **21,252 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,724 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **26,928 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1732,6 +1732,13 @@ qualifier, barrier, padding, flag or matcher changes are used. Only96
 adds own C, now179 functions /21,252 main bytes; all254 previous rows,
 bodies and APIs and the entire76-record shared ledger remain unchanged.
 The private frame-setter/provider/parent nonmatches stay uncredited.
+
+Round 92 separately validates only public SF3 `53dc410`'s complete
+204-byte position setter. It calls the existing own point144 twice
+at genuine branch-specific call sites; that canonical implementation,
+the new SDK draw-move96, and the entire179-function own ledger
+/21,252 bytes remain unchanged and counted once. No new own,
+SDK, caller or private-provider source is imported or credited.
 
 Rebuild against the local retail executable:
 

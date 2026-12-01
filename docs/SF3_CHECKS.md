@@ -900,6 +900,44 @@ SF2 reconstruction from its complete named original and actual
 bytes, not an SF3 import or retry of private SDK/frame drafts.
 All51 SF3-derived functions /4,088 bytes and APIs stay unchanged.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty-one independently
+Round 92 consumes ONLY newly public SF3 `53dc410`'s complete
+`src/recovered/frame_set_position.c`, Git blob
+`1324a5e33de92e8fb21912162739123e412cbbee`, and required public header
+blob `78dc1460cd517236462a0c82aafb686ef1522710`.
+SF2 independently locates the whole204-byte entry at `0x80025130`,
+named January `0x80024E78`, with exactly one complete aligned shape
+hit. Only real JAL/J address fields are normalized, then every
+destination is bound: two calls to canonical own point144 at actual
+`0x80025620` / January `0x80025368`, and internal J116->180.
+The entire144-byte callee is independently rehashed on both actuals
+and the complete original before C; it receives no duplicate credit.
+
+The three full native pointer words are frame, relative and position.
+For a nonzero frame.node32, the actual call forwards input/relative/
+current node.parent32 and a minimum12-byte local at SP+16. The
+returned local Y is negated modulo32, then frame.node is RELOADED
+before EACH word20/24/28 store and byte44=1. It is not cached or
+rechecked after the call or earlier stores. For zero node, the call
+uses parent0 and a distinct minimum12-byte local at SP+32, negates
+Y and writes frame20/24/28. Both paths preserve the FULL point
+result; writes are NOT gated on status. No null-frame guard, snapshot,
+new success guarantee, flag interpretation or portable overlap claim
+is added. Existing views are reused, but the node's accessed minimum
+is45 bytes, not a claim that the original node type/allocation is48
+bytes. The two real12-byte producer/output objects are not16-byte
+vectors or initialized gap padding.
+
+Only include, existing view identifiers and matching translation
+member paths change, checked by complete source-string equality.
+FIRST private and identical FIRST public C match the full actual
+entry and whole named January original under unchanged default
+CDK/G8/G0; the native ELF is independently compared with both
+actual inputs. Only204 adds SF3 credit, now52 functions /4,292
+main bytes. All255 old rows, bodies and APIs, own179 entries and
+SDK draw-move96 stay unchanged. No new types, assembly, constraints,
+code-generation qualifiers, barriers, padding, flags, ABI forcing,
+matcher changes or private frame/SDK drafts are used.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

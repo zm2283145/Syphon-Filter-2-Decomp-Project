@@ -524,3 +524,11 @@ unproven inventory tail and regional proof metadata add no SF2 C.
 The new complete96-byte `SetDrawMove` is reconstructed directly from
 SF2's named original and both actual inputs, not imported SF1 source.
 All25 SF1-derived entries, bodies, APIs and byte credits stay unchanged.
+
+Round 92 retains the public SF1 `ce88e75` canonical-wrapper exclusion.
+Only newly public SF3 `53dc410` position-setter204 C and its required
+prototype delta are consumed. SF2 independently establishes the
+complete native entry, both genuine calls and mutable node reloads
+before compiling. No SF1 file, guest adapter or retained/private
+setter source is read or imported; all25 SF1-derived entries and
+byte credits remain unchanged.
