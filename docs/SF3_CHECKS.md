@@ -258,6 +258,13 @@ getter. No new SF3 C import is credited. The own 404-byte SF2 read
 body is shared with its actual calls, original error handling,
 unsigned counts, and single zero-instruction common-result constraint.
 
+Round 49 checks published SF3 `51deff3`, 157 entries: its three new
+file routines independently confirm our Round 47 source rather than
+adding SF2 imports. Only the known different-global getter remains new
+in the raw scan. The own natural-C 400-byte SF2 opener is shared next,
+with actual bindings, cleanup-before-callback behavior, five attempts,
+and end-sector initialization rather than a guessed kind enum.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

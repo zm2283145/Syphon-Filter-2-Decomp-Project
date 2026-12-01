@@ -8,6 +8,11 @@ typedef uint32_t SfAddress;
 typedef struct SfOffset4 { uint32_t word[4]; } SfOffset4;
 typedef struct SfFileSlot { uint32_t word[5]; } SfFileSlot;
 typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation;
+typedef struct SfCdFileInfo {
+    SfCdLocation location;
+    uint32_t size;
+    uint8_t unknown_08[16];
+} SfCdFileInfo;
 typedef struct SfListNode {
     uint32_t value;
     SfAddress previous, next;
@@ -176,6 +181,8 @@ int32_t EGSFileStreamPause(int32_t mode);
 int32_t CdRead(int32_t sectors, void *buffer, int32_t mode);
 int32_t CdReadSync(int32_t mode, uint8_t *result);
 int32_t EGSFileRead(SfFileSlot *file, void *buffer, uint32_t size, uint32_t *read);
+int32_t EGSFileOpen(const char *name, SfAddress *file);
+SfCdFileInfo *EGSFileSearchCD(SfCdFileInfo *entry, const char *name);
 void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
 uint8_t BFCompNZ(const uint32_t *data, const uint32_t *mask, int32_t bits);

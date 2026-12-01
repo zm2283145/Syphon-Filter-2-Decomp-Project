@@ -751,6 +751,65 @@
       "assembler_flags": ["--dont-force-G0"]
     },
     {
+      "name": "EGSFileOpen",
+      "address": "0x80026234",
+      "size": 400,
+      "target_sha256": "dc3d61867e8e68f568656ae450ee2a061291e530b24deb96c710da7a19c3235d",
+      "source_path": "src/recovered/core_round49.c",
+      "sf2_prototype_address": "0x80026204",
+      "sf2_prototype_size": 400,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "gIsStreamingFlag": "0x8011CCF0",
+        "EGSFileStreamPause": "0x80026924",
+        "FindFreeFile": "0x800260E4",
+        "EGSFileSearchCD": "0x80025F10",
+        "fileCallErrorCallback": "0x8002667C",
+        "CdPosToInt": "0x800F62CC",
+        "fileSetCdLocation": "0x8002616C"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gIsStreamingFlag": "0x8011EE50",
+        "EGSFileStreamPause": "0x80026910",
+        "FindFreeFile": "0x80026114",
+        "EGSFileSearchCD": "0x80025F64",
+        "fileCallErrorCallback": "0x800266AC",
+        "CdPosToInt": "0x800F836C",
+        "fileSetCdLocation": "0x8002619C"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x30"],
+        "prototype_call_relocation_offsets": ["0x40", "0x50", "0x84", "0xB0", "0xD0", "0x14C", "0x168"],
+        "prototype_internal_jump_offsets": ["0x28", "0x60", "0xB8", "0x154"],
+        "retail_direct_callers": [
+          "0x800260A4", "0x80026BBC", "0x80026CC8", "0x8002A67C",
+          "0x8002B148", "0x8002B16C", "0x8002B1A8", "0x8002B574", "0x8002C308"
+        ]
+      },
+      "callee_bindings": {
+        "EGSFileSearchCD": {
+          "address": "0x80025F64",
+          "sf2_prototype_address": "0x80025F10",
+          "validated_size": 248,
+          "target_sha256": "e74b17ab9955973eb9824747f52266ecc9e95f23c87ab51d1fea18a4a27b1a27",
+          "prototype_data_relocation_offsets": ["0x0", "0x64", "0x80"],
+          "prototype_call_relocation_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"],
+          "prototype_internal_jump_offsets": ["0xA4", "0xB0"],
+          "linker_symbols": {"_gp": "0x8011EC64", "gFogHeader": "0x8011EE68"},
+          "sf2_prototype_symbols": {"_gp": "0x8011CACC", "gFogHeader": "0x8011CD08"},
+          "c_credit": false,
+          "notes": "Unique complete named callee agrees except decoded GP/call/relative own-jump relocations. Binding only, no reconstructed search C or extra matched bytes."
+        }
+      },
+      "descriptor_notes": "Observed 24-byte local output view: four alignment-one location bytes, size word+4, and an untyped 16-byte tail. Only the search return's nullness is consumed; fields are read from the caller-supplied local descriptor, not from its returned address.",
+      "behavior_notes": "Null name/root returns1 without touching output; exact1 stream flag propagates full pause(0) error before allocation. Stores the allocated slot or zero, returns3 when full, searches status-first up to five times, and frees/clears the handle before callback5 on search failure or callback4 for zero size. Fills both locations, size and remaining, and computes word+8 as position + unsigned rounded sectors - 1. Returns seek status without freeing the allocated handle on seek failure.",
+      "field_identity_note": "The initialization proves word+8 holds the computed end-sector value. Earlier tentative kind wording is not an original type/enum claim; subsequent signed tests inspect this stored word.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"]
+    },
+    {
       "name": "EGSFileGetBufferSize",
       "address": "0x800263C4",
       "size": 80,
@@ -884,7 +943,7 @@
         "prototype_call_relocation_offsets": ["0x44", "0x68"],
         "retail_direct_callers": ["0x80026C24"]
       },
-      "behavior_notes": "Null file returns1; a negative kind word+8 returns4. Byte streaming flag exactly1 pauses with argument0 regardless of stream-pointer identity. After the call, copies four alignment-one location bytes0..3 to12..15, resets word+16 from size+4, and returns fileSetCdLocation's actual status. The four-byte view is not an inferred original structure type.",
+      "behavior_notes": "Null file returns1; a negative word+8 returns4. Byte streaming flag exactly1 pauses with argument0 regardless of stream-pointer identity. After the call, copies four alignment-one location bytes0..3 to12..15, resets word+16 from size+4, and returns fileSetCdLocation's actual status. The four-byte view is not an inferred original structure type.",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": ["--dont-force-G0"]
     },

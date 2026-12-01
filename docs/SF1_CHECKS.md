@@ -194,3 +194,13 @@ Round 48 again checks the source-current active 191-entry SF1 ledger
 at HEAD `c62bcad`: 20 unique SF2 raw hits, none new. The complete
 404-byte own SF2 read reconstruction is shared for independent checking,
 including its original invalid-output write and full pause-status use.
+
+Round 49 again finds no new span in the active source-current
+191-entry SF1 ledger at HEAD `c62bcad` (20 unique raw hits).
+The own 400-byte SF2 opener is shared with exact five-attempt cleanup
+behavior and newly grounded end-sector field identity, not an assumed
+cross-game API or original structure.
+The final recheck after SF1 published `5227ab2` still finds 20 raw
+hits and none new. Its memory initializer is already independently
+reconstructed here; the new 104-byte joystick source lead is queued
+for an independent SF2 relocation/source check, with no credit yet.

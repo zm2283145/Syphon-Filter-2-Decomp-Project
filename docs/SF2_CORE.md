@@ -44,9 +44,10 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `FileCloseFog` | `0x8002605C` | 48 | Closes through the mapped fog file-pointer word when its separate header word is nonzero, then clears the header |
 | `FindFreeFile` | `0x80026114` | 136 | Initializes five free markers once, claims the first free slot, or returns zero |
 | `fileSetCdLocation` | `0x8002619C` | 152 | Retries the original CD-location/seek sequence up to ten times and surfaces failure through the error callback |
-| `EGSFileGetBufferSize` | `0x800263C4` | 80 | Copies the raw size for a negative kind word, otherwise rounds the unsigned size to 2 KiB with wrapping arithmetic |
+| `EGSFileOpen` | `0x80026234` | 400 | Preserves allocation, five search attempts, cleanup callbacks, descriptor copies, end-sector arithmetic, and seek status |
+| `EGSFileGetBufferSize` | `0x800263C4` | 80 | Copies the raw size for a negative word at offset 8, otherwise rounds the unsigned size to 2 KiB with wrapping arithmetic |
 | `EGSFileRead` | `0x80026414` | 404 | Preserves sector counts, pause status, ten read attempts, position updates, and original error handling |
-| `EGSFileRewind` | `0x800265A8` | 132 | Checks kind, conditionally pauses, copies the four-byte location, resets remaining size, and returns the seek status |
+| `EGSFileRewind` | `0x800265A8` | 132 | Checks the word at offset 8, conditionally pauses, copies the four-byte location, resets remaining size, and returns the seek status |
 | `EGSFileClose` | `0x8002662C` | 128 | Conditionally pauses the matching stream, reloads and marks the slot free, then clears the caller's handle |
 | `fileCallErrorCallback` | `0x800266AC` | 40 | Forwards the unchanged error word through a non-null mapped callback |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
@@ -122,8 +123,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **10,604 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **13,868 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **11,004 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **14,268 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -493,8 +494,8 @@ grounded against January `0x800265FC` with its actual GP/J26 changes,
 but receives no C credit in that round; Round 46 independently promotes it.
 
 The size helper returns one without writing for a null input or output.
-It reads the signed kind word at offset 8 and the unsigned size at
-offset 4. A negative kind copies the raw size; otherwise wrapping
+It reads the signed word at offset 8 and the unsigned size at
+offset 4. A negative word copies the raw size; otherwise wrapping
 addition of 2047 followed by logical right/left shifts by 11 rounds it
 to the observed 2 KiB boundary. Success returns zero. This preserves
 overflow behavior rather than substituting an unbounded-size ceiling.
@@ -561,7 +562,7 @@ grounded against the complete named January 316-byte body at
 only differences. That reference evidence receives no C-match bytes.
 
 The 132-byte rewind body at `0x800265A8`, January `0x80026578`,
-returns one for null and four for a negative kind word at offset 8.
+returns one for null and four for a negative word at offset 8.
 A streaming byte exactly one invokes pause with zero, without the
 stream-handle equality test used by close. It then copies exactly four
 alignment-one bytes from offset 0 to 12, producing the observed
@@ -585,7 +586,7 @@ relative destinations are preserved rather than blindly masked.
 The original invalid-input path stores zero through the output pointer
 even when that pointer is null. This deliberate preservation of observed
 guest-memory behavior is not a repaired or host-safe API. A nonnegative
-kind also requires at least 2048 requested bytes. End of file returns
+word at offset 8 also requires at least 2048 requested bytes. End of file returns
 success with zero bytes. A streaming byte exactly one invokes pause zero;
 the actual full-word return test and error propagation establish the
 minimum word-status call-view, replacing the earlier unused-return view.
@@ -605,6 +606,37 @@ helpers and Round 47's dispatcher are reused without new credit.
 The existing PSX compiler reproduces the C with one v0-bound final
 result and empty tied-result constraint retaining the common-return
 block. That constraint emits no instructions.
+
+Round 49 adds the complete 400-byte `EGSFileOpen` at `0x80026234`,
+January `0x80026204`, exact on both actual discs under the existing
+PSX profile. This is natural C with a common final result, no inline
+assembly or constraints. The entry is unique, with nine actual direct
+callers and twelve individually decoded data/call/own-jump relocations.
+
+Null name or output root returns one without modifying the output.
+The exact-one streaming test propagates a full pause-zero error before
+allocation. Allocation writes the actual slot or zero and returns three
+when exhausted. The status-first search loop tries up to five times.
+A missing entry or zero size marks only the slot's free word, clears
+the caller's handle before notification, and dispatches/returns five
+or four respectively.
+
+The measured 24-byte local descriptor has four alignment-one location
+bytes, a size word, and a 16-byte untyped tail. Only search-return
+nullness is used; subsequent fields come from this supplied descriptor.
+Both location copies, size, remaining bytes, and unsigned wraparound
+sector arithmetic are preserved. In particular, slot offset 8 is
+initialized to position plus rounded-up sectors minus one: a computed
+end-sector value, not an inferred kind/type enum. Earlier tentative
+kind wording is corrected without changing any previously matched C.
+The final seek status is returned without freeing a handle on seek
+failure, preserving the original ownership behavior.
+
+The separately named 248-byte search callee at `0x80025F64`, January
+`0x80025F10`, is grounded with its complete interval, three decoded
+`gFogHeader` GP accesses, six calls, and two relative own-jumps.
+It remains external binding evidence, not reconstructed C or additional
+matched bytes. Other promoted helpers are reused without new credit.
 
 Rebuild against the local retail executable:
 
