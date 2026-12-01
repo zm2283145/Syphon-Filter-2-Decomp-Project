@@ -69,6 +69,13 @@ Round 25 independently compiled that `4ac8236` text-window source to all
 `0c11ab6` scanned 74 named intervals, found 63 unique SF2 hits, and had no
 new unimported spans. The helper is now counted as verified SF2 C.
 
+After the round-26 camera midpoint match, the active SF3 tree at `6e50d16`
+contained 85 named intervals. The check found 73 unique SF2 hits and six
+new short-function leads: `snd_UnmuteMIDIChannel`, `snd_MuteMIDIChannel`,
+`snd_RegisterXABlockWithLoc`, `EGSDisplayFlashlightFrame`,
+`GameCameraGetPrimaryGobj`, and `GameCameraRequestCut`. They remain outside
+the SF2 match count until independently compiled here.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

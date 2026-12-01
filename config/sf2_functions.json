@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Fifty January 17 SF2 prototype names are attributed to reviewed retail intervals. Forty-nine intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Fifty-one January 17 SF2 prototype names are attributed to reviewed retail intervals. Fifty intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -172,6 +172,15 @@
       "target_sha256": "a81453ea8f88014fdf7b3210fd194a2c56a6889b3d84bb1019460dd4a811a66d",
       "source_path": "src/recovered/core_round9.c",
       "sf2_prototype_address": "0x80036DDC",
+      "assembler_flags": []
+    },
+    {
+      "name": "iGameCameraScriptedCamGetMidPoint",
+      "address": "0x80037F00",
+      "size": 144,
+      "target_sha256": "f0178730c0d7f5348c92aac9b207a9d129f8c93544d9998df15e30abeb0703b3",
+      "source_path": "src/recovered/core_round26.c",
+      "sf2_prototype_address": "0x8003809C",
       "assembler_flags": []
     },
     {

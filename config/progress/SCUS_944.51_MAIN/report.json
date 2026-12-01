@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.617005,
+    "fuzzy_match_percent": 0.63115287,
     "total_code": "1017820",
-    "matched_code": "6280",
-    "matched_code_percent": 0.617005,
+    "matched_code": "6424",
+    "matched_code_percent": 0.63115287,
     "matched_data_percent": 100.0,
     "total_functions": 1910,
-    "matched_functions": 82,
-    "matched_functions_percent": 4.293194,
+    "matched_functions": 83,
+    "matched_functions_percent": 4.3455496,
     "complete_data_percent": 100.0,
-    "total_units": 144
+    "total_units": 146
   },
   "units": [
     {
@@ -4287,18 +4287,18 @@
       }
     },
     {
-      "name": "Unrecovered_80036C80_800384C0",
+      "name": "Unrecovered_80036C80_80037F00",
       "measures": {
-        "total_code": "6208",
+        "total_code": "4736",
         "matched_data_percent": 100.0,
-        "total_functions": 12,
+        "total_functions": 8,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "6208",
+          "size": "4736",
           "metadata": {}
         }
       ],
@@ -4350,30 +4350,81 @@
           "size": "372",
           "metadata": {},
           "address": "4364"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iGameCameraScriptedCamGetMidPoint",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80037F00",
+          "name": ".text",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iGameCameraScriptedCamGetMidPoint",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4736"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round26.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80037F90_800384C0",
+      "measures": {
+        "total_code": "1328",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1328",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80037F90",
           "size": "384",
           "metadata": {},
-          "address": "4880"
+          "address": "0"
         },
         {
           "name": "Unknown_80038110",
           "size": "528",
           "metadata": {},
-          "address": "5264"
+          "address": "384"
         },
         {
           "name": "Unknown_80038320",
           "size": "416",
           "metadata": {},
-          "address": "5792"
+          "address": "912"
         }
       ],
       "metadata": {

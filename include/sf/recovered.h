@@ -206,5 +206,7 @@ void EGSDisplayPointSourceParams(uint8_t *light, int16_t parameter,
 void EGSDisplayFlashlightParams(uint32_t *light, uint32_t x, uint32_t y,
                                  uint32_t z);
 void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x, uint16_t *y);
+void iGameCameraScriptedCamGetMidPoint(const int16_t *left,
+                                       const int16_t *right, int16_t *output);
 
 #endif

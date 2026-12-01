@@ -41,6 +41,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After translucent packet and NPC path helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer worktree ledger source current; no new exact C hits |
 | After movement accumulation and NPC path-point helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer source changed since its ledger; five newly reported display helpers remain leads pending independent SF2 builds |
 | After independently importing five peer display helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1's staged ledger still predates its peer-reported batch; all five adapted bodies independently match both SF2 discs for 88 bytes |
+| After the scripted-camera midpoint helper, Nov. 30, 2026 | `100209b` | 171 | 17 | 0 | SF1 peer ledger source current; four unique display hits imported, duplicate flashlight body attributed separately |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global

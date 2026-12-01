@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Fifty January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Forty-nine
+Fifty-one January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Fifty
 have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
 differs only by a relocated internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
@@ -29,6 +29,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
 | `iGameCameraFindFirstFixedCamWithMatchingCameraMode` | `0x80036C40` | 64 | Finds a fixed camera with the requested mode |
+| `iGameCameraScriptedCamGetMidPoint` | `0x80037F00` | 144 | Averages signed 16-bit coordinate triples with division toward zero |
 | `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | 76 | Copies the first path point into all later entries |
 | `BFSet` | `0x80041D04` | 60 | ORs bitfield words from source into destination |
 | `BFCompEQ` | `0x80041D40` | 88 | Tests whether all masked bits are present across the bitfield |
@@ -61,8 +62,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **3,708 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **6,280 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **3,852 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **6,424 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -88,6 +89,12 @@ Round 24 adds `NPCDeltaToPathPoint` (prototype `0x8007B084`) and
 their prototype and retail intervals. The path helper uses the same
 symbol-attributed GTE callee as `NPCPathDeltaToAction`; its point stride
 and coordinate widths describe observed accesses, not a complete path type.
+
+Round 26 adds `iGameCameraScriptedCamGetMidPoint`, retaining its prototype
+name at `0x8003809C`. All 144 mapped bytes equal the retail interval.
+The C uses signed 32-bit sums and division before the observed halfword
+stores, preserving negative odd-coordinate rounding rather than replacing
+division with an arithmetic shift.
 
 Rebuild against the local retail executable:
 
