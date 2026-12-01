@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Eighteen SF1-derived and fifteen SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Eighteen SF1-derived and twenty-one SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "functions": [
     {
       "name": "EGSDisplayDeleteMovie",
@@ -11,6 +11,7 @@
       "target_sha256": "2dd4f00c0a92d8106b771b5e0228b04f35a08f165456a83c90be1c35f8083847",
       "source_path": "src/recovered/sf1_reuse_round25.c",
       "sf1_retail_address": "0x800C7A8C",
+      "sf1_source_commit": "163ce1dc96b62eb44167326f1af2779cdf928530",
       "sf2_prototype_address": "0x80012734",
       "assembler_flags": []
     },
@@ -21,6 +22,7 @@
       "target_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
       "source_path": "src/recovered/sf1_reuse_round25.c",
       "sf1_retail_address": "0x800CB570",
+      "sf1_source_commit": "163ce1dc96b62eb44167326f1af2779cdf928530",
       "sf2_prototype_address": "0x80015C20",
       "assembler_flags": []
     },
@@ -31,6 +33,7 @@
       "target_sha256": "1725d73f62d96b8ce6037d707f23cc757b553805e23bebb07050c2d41b12363c",
       "source_path": "src/recovered/sf1_reuse_round25.c",
       "sf1_retail_address": "0x800CD608",
+      "sf1_source_commit": "163ce1dc96b62eb44167326f1af2779cdf928530",
       "sf2_prototype_address": "0x800174CC",
       "assembler_flags": []
     },
@@ -41,6 +44,7 @@
       "target_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
       "source_path": "src/recovered/sf1_reuse_round25.c",
       "sf1_retail_address": "0x800CD624",
+      "sf1_source_commit": "163ce1dc96b62eb44167326f1af2779cdf928530",
       "sf2_prototype_address": "0x800174E8",
       "assembler_flags": []
     },
@@ -51,6 +55,7 @@
       "target_sha256": "58757d389dd1f17d07f828b47335378956cd4625b3a879c2968efdbaf2d30732",
       "source_path": "src/recovered/sf1_reuse_round25.c",
       "sf1_retail_address": "0x800CD724",
+      "sf1_source_commit": "163ce1dc96b62eb44167326f1af2779cdf928530",
       "sf2_prototype_address": "0x800175FC",
       "assembler_flags": []
     },
@@ -336,6 +341,78 @@
       "sf3_retail_address": "0x800A96CC",
       "sf3_source_commit": "4ac8236b540aad2b73e3073b90bbca9674475ecb",
       "sf2_prototype_address": "0x800A4DAC",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayFlashlightFrame",
+      "address": "0x80017678",
+      "size": 20,
+      "target_sha256": "38e6a53723384b90e5e923e5ab6fa3b3af2ad790ac1e33b2f8868ddc485be0ff",
+      "source_path": "src/recovered/sf3_reuse_round27.c",
+      "sf2_prototype_address": "0x800175E8",
+      "sf3_retail_address": "0x80017AD4",
+      "sf3_source_path": "src/recovered/flashlight_frame.c",
+      "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameCameraGetPrimaryGobj",
+      "address": "0x80031724",
+      "size": 12,
+      "target_sha256": "f480874b0b7372b3851a22ca5ff528697420cd9dda663c5e10b1024107f497dc",
+      "source_path": "src/recovered/sf3_reuse_round27.c",
+      "sf2_prototype_address": "0x80031A24",
+      "sf3_retail_address": "0x800321EC",
+      "sf3_source_path": "src/recovered/camera_primary.c",
+      "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
+      "assembler_flags": []
+    },
+    {
+      "name": "GameCameraRequestCut",
+      "address": "0x8003584C",
+      "size": 12,
+      "target_sha256": "758eb54fe671ba813c923b4eab241e5c97c090733e4157aa33dc6cebae87518d",
+      "source_path": "src/recovered/sf3_reuse_round27.c",
+      "sf2_prototype_address": "0x80035AFC",
+      "sf3_retail_address": "0x8003636C",
+      "sf3_source_path": "src/recovered/camera_cut.c",
+      "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_RegisterXABlockWithLoc",
+      "address": "0x800FA8C0",
+      "size": 24,
+      "target_sha256": "a3416aabeb2be4f367c2e1b8af4c43045d3879b4f486d26b23a68bed74fef68d",
+      "source_path": "src/recovered/sf3_reuse_round27.c",
+      "sf2_prototype_address": "0x800F8804",
+      "sf3_retail_address": "0x800FCC30",
+      "sf3_source_path": "src/recovered/xa_block_register.c",
+      "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_MuteMIDIChannel",
+      "address": "0x800FDBD0",
+      "size": 24,
+      "target_sha256": "fb94102693a4dbe13924a60b4a007e12b93307dcb2932a8e695621b54125d85b",
+      "source_path": "src/recovered/sf3_reuse_round27.c",
+      "sf2_prototype_address": "0x800FB544",
+      "sf3_retail_address": "0x80100964",
+      "sf3_source_path": "src/recovered/midi_channel_mute.c",
+      "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
+      "assembler_flags": []
+    },
+    {
+      "name": "snd_UnmuteMIDIChannel",
+      "address": "0x800FDBE8",
+      "size": 28,
+      "target_sha256": "7e720301902052b049bacc0fb6c07e35a93fa47907e528a6b68cf1b6a57dd443",
+      "source_path": "src/recovered/sf3_reuse_round27.c",
+      "sf2_prototype_address": "0x800FB55C",
+      "sf3_retail_address": "0x8010097C",
+      "sf3_source_path": "src/recovered/midi_channel_mute.c",
+      "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
       "assembler_flags": []
     },
     {

@@ -76,6 +76,14 @@ new short-function leads: `snd_UnmuteMIDIChannel`, `snd_MuteMIDIChannel`,
 `GameCameraGetPrimaryGobj`, and `GameCameraRequestCut`. They remain outside
 the SF2 match count until independently compiled here.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifteen independently
+Round 27 independently compiled all six short-function sources to 120 exact
+SF2 retail bytes on both discs. All six full SF2 January named intervals
+agree with those retail bodies. The updated peer check at `6e50d16` scanned
+86 named intervals and found 74 unique SF2 hits; its six new leads were
+precisely the six independently verified imports.
+Their source was subsequently pinned on SF3 main in `4cc79cd`, which also
+independently adapts SF2's round-26 camera midpoint helper.
+
+See the [shared-code batch](SHARED_CODE.md) for the twenty-one independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

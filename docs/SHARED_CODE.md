@@ -38,7 +38,8 @@ the target used in this batch. The four shared retail overlays are identical
 between Disc 1 and Disc 2, so this code evidence applies to both discs.
 
 The five round-25 display helpers were adapted from SF1's
-`src/recovered/upstream_named_reuse.c`, then compiled against both SF2 discs
+`src/recovered/upstream_named_reuse.c` (now pinned at SF1 commit `163ce1d`),
+then compiled against both SF2 discs
 for 88 exact bytes. Their SF2 January map names confirm the boundaries.
 `EGSDisplayFlashlightParams` also occurs as an internal suffix at
 `0x80012C9C`, which is not a retail direct-call entry. Its attributed entry
@@ -47,7 +48,7 @@ for 88 exact bytes. Their SF2 January map names confirm the boundaries.
 No unique-byte-hit claim is made for that 16-byte function alone.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Fifteen additional functions have one aligned exact SF2 hit. Their C
+main code. Twenty-one additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
@@ -55,7 +56,10 @@ addresses. Both retail discs match the resulting bytes exactly.
 | --- | --- | --- | ---: |
 | `a_prim` | `0x80013114` | `0x80013000` | 64 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
+| `EGSDisplayFlashlightFrame` | `0x80017AD4` | `0x80017678` | 20 |
 | `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027D88` | `0x800273DC` | 148 |
+| `GameCameraGetPrimaryGobj` | `0x800321EC` | `0x80031724` | 12 |
+| `GameCameraRequestCut` | `0x8003636C` | `0x8003584C` | 12 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x80052FF4` | `0x80051A94` | 112 |
 | `movementGobjIsStopMoving` | `0x800686C4` | `0x80066270` | 144 |
 | `MovementBasicInfoReset` | `0x80068874` | `0x80066420` | 156 |
@@ -68,9 +72,12 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `iFaceCollisionClearOutTempProximityBits` | `0x800B7230` | `0x800B4000` | 52 |
 | `AddPrim` | `0x800F6F20` | `0x800F41B0` | 60 |
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
+| `snd_RegisterXABlockWithLoc` | `0x800FCC30` | `0x800FA8C0` | 24 |
+| `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
+| `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **2,572 exact main-code bytes** in
-32 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **2,692 exact main-code bytes** in
+38 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -78,6 +85,15 @@ SF2 retail on both discs.
 `AddPrim` excludes a trailing padding nop from its mapped prototype interval.
 All three movement intervals also match the named SF1 November 1998 and SF2
 January 2000 prototype code byte for byte.
+
+Round 27 imports six short helpers from SF3 commit `4cc79cd`, with individual
+source paths and the source commit recorded in the manifest. Each full
+SF2 January mapped interval is byte-identical to its uniquely located retail
+body, and all 120 bytes independently compile exactly on both discs.
+The XA registration adaptation uses a zero-instruction memory barrier to
+retain the store before the branch's error-result delay slot. MIDI channel
+shifts explicitly mask the count in non-PS1 builds, preserving R3000 behavior
+without host-C undefined shifts.
 
 Eleven main routines have corroborating names and exact spans in the SF1 and
 SF2 prototype maps. `SpriteSetMultiXY` is the useful exception: the older
