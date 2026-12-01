@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.1017468,
+    "fuzzy_match_percent": 2.1426187,
     "total_code": "1017820",
-    "matched_code": "21392",
-    "matched_code_percent": 2.101747,
+    "matched_code": "21808",
+    "matched_code_percent": 2.1426187,
     "matched_data_percent": 100.0,
-    "total_functions": 1933,
-    "matched_functions": 209,
-    "matched_functions_percent": 10.812209,
+    "total_functions": 1935,
+    "matched_functions": 212,
+    "matched_functions_percent": 10.956072,
     "complete_data_percent": 100.0,
-    "total_units": 311
+    "total_units": 315
   },
   "units": [
     {
@@ -4554,18 +4554,18 @@
       }
     },
     {
-      "name": "Unrecovered_80027F90_8002B980",
+      "name": "Unrecovered_80027F90_8002B788",
       "measures": {
-        "total_code": "14832",
+        "total_code": "14328",
         "matched_data_percent": 100.0,
-        "total_functions": 33,
+        "total_functions": 31,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "14832",
+          "size": "14328",
           "metadata": {}
         }
       ],
@@ -4752,25 +4752,146 @@
         },
         {
           "name": "Unknown_8002B4C4",
-          "size": "812",
+          "size": "708",
           "metadata": {},
           "address": "13620"
-        },
-        {
-          "name": "Unknown_8002B7F0",
-          "size": "224",
-          "metadata": {},
-          "address": "14432"
-        },
-        {
-          "name": "Unknown_8002B8D0",
-          "size": "176",
-          "metadata": {},
-          "address": "14656"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "StallOverlayCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StallOverlayCallback",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_stall.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8002B798_8002B7F0",
+      "measures": {
+        "total_code": "88",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_8002B798",
+          "size": "88",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SysStall",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "224",
+        "matched_code": "224",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "224",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStall",
+          "size": "224",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_stall.c"
+      }
+    },
+    {
+      "name": "SysStallCheck",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStallCheck",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_stall.c"
       }
     },
     {

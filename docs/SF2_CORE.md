@@ -60,6 +60,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
 | `EGSGeometry_VectorReflectAboutUnitNormal` | `0x80027520` | 248 | Subtracts normal components scaled by twice the fixed-point dot product |
 | `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | 244 | Subtracts normal components scaled by the fixed-point dot product |
+| `StallOverlayCallback` | `0x8002B788` | 16 | Sets the observed stall-loaded byte; identified by its genuine callback producer |
+| `SysStall` | `0x8002B7F0` | 224 | Guards state9, reloads state for the native fade bypass and starts the original overlay sequence |
+| `SysStallCheck` | `0x8002B8D0` | 176 | Advances the wrapping signed-halfword counter and preserves timeout/repeated-callback behavior |
 | `RestoreIRMode` | `0x8002B980` | 40 | Forwards the original named camera-array address and full word3 to the actual infrared helper |
 | `SysStatePush` | `0x8002BC44` | 60 | Increments/stores depth, writes the full new state to its indexed slot, then starts it in push mode |
 | `SysStatePop` | `0x8002BC80` | 60 | Decrements/stores depth before loading the selected state, then starts it in pop mode |
@@ -167,8 +170,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 154 routines add **17,268 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **21,392 main bytes** and **52 `INIT.OVL` bytes**.
+These 157 routines add **17,684 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **21,808 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1182,6 +1185,37 @@ at `0x801090B0`. Reproducing and independently placing/checking that
 table needs more than the current text-only linker placement; no
 partial body, computed-goto workaround or new matcher exception is
 promoted. The infrared callee likewise gets no extra SDK/C credit.
+
+Round 66 adds three native stall routines for 416 bytes. Their first
+natural PSX C flows independently match both actual executables.
+The complete 16-byte overlay callback and 176-byte checker also match
+their full named January originals. Real callback-argument producers,
+the adjacent 88-byte fade reference and the existing IR callback
+establish the complete native boundaries; all own jumps/branches close
+inside their credited parents.
+
+The 224-byte native starter is not equated with its 176-byte original.
+It returns without global writes/calls in state9, reloads state after
+the interface call and bypasses the fade callback for unsigned
+states11/12. Otherwise it installs that callback BEFORE clearing
+the fade byte. The full third-word callback and ignored second word,
+counter reset, XA pause, null-name path and unchecked formatter/copy/
+stream sequence are preserved. The format is externally bound:
+neither its bytes nor an inferred string capacity is committed.
+The loader destination reuses the existing independently established
+stream-constructor texture-cache binding, not a new storage/alias claim.
+
+The checker retains signed thresholds31/76 and 16-bit wrapping.
+Setting faded on the first branch skips that call's timeout branch;
+later timeout loads and completion calls can repeat. No new null
+check, one-shot flag, flag clear or error fallback is introduced.
+The 88-byte fade callback remains reference-only/uncredited: natural
+byte/typed PSX and typed CDK drafts cache an address in saved S0,
+unlike the actual RA-only frame. Only an eight-byte camera minimum
+was observed; no larger invented view, volatile/barrier, register
+constraint or matcher change is used to force it. Other loader,
+interface, audio and SDK targets remain external-only; Push retains
+its existing canonical credit.
 
 Rebuild against the local retail executable:
 

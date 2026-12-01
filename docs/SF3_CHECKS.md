@@ -496,6 +496,17 @@ new SF2 credit. Native Push/Pop/IR recovery remains independently
 grounded here, with the old assertion bodies and uncredited starter
 table explicitly excluded.
 
+Round 66 reads only the new source/header deltas pinned at `b753aa6`
+and `56b00ed`, then authenticates/reads the new `e2fe5cd` state-stack/
+IR source delta. SF3 independently consumes the SF2 initializer/getter,
+state-stack/IR and SF1's HA-stop source; those bodies are already
+canonical in SF2 and add no duplicate credit here. SF3's older 50-string original
+initializer is explicitly distinct from its public 64-string body;
+no SF2 image or cross-game equivalence is inferred from that report.
+SF1 remains at the already-consumed `2bc0ef2` pin at this check.
+The native SF2 stall family is independently reconstructed rather
+than borrowed from these consumer changes.
+
 See the [shared-code batch](SHARED_CODE.md) for the thirty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

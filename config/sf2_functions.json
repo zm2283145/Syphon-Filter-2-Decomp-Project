@@ -6197,6 +6197,366 @@
       "actual_main_jal_sites": [],
       "compiler_control": "First natural PSX C with existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
       "external_only_bindings": "Whole parent only; iSysStartState and EGSDisplayInfraredOn have genuine paired targets/minimum word-call ABI, not callee equivalence or C credit. No caller/SDK/data/alias credit. The668B native starter and generated15-case table remain uncredited."
+    },
+    {
+      "name": "StallOverlayCallback",
+      "address": "0x8002b788",
+      "size": 16,
+      "source_path": "src/recovered/sys_stall.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7687029edec86c78f2996efc99867a99e72cf0fde02e3175c5f862c78f2e3425",
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "gStallLoaded": "0x8011f54c"
+      },
+      "sf2_prototype_address": "0x8002b924",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "8ad394d78d00477d1111c8219d43b345feab05bf09f4b9c29eeeb2a8d5e2099d",
+      "prototype_c_verified": true,
+      "behavior_notes": "Set only the observed loaded byte to1. The genuine SysStall argument producer identifies this callback; no setter-alias or loader credit.",
+      "native_control_edges": [],
+      "genuine_call_bindings": [],
+      "gp_bindings": [
+        {
+          "offset": "0x4",
+          "symbol": "gStallLoaded",
+          "retail": "0x8011f54c",
+          "prototype": "0x8011d3f4"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8002b788"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002b924"
+      ],
+      "actual_main_jal_sites": [],
+      "actual_callback_producer": {
+        "parent": "0x8002B7F0",
+        "high": "0x8002b898",
+        "low": "0x8002b89c",
+        "argument": "a1"
+      },
+      "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
+      "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
+    },
+    {
+      "name": "SysStall",
+      "address": "0x8002b7f0",
+      "size": 224,
+      "source_path": "src/recovered/sys_stall.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2b4c22cd68b89bbd88c13c0657017cefaa44ea106757f10f730ec88f5ffde3ee",
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "sf2_system_state": "0x8011ee90",
+        "SysStatePush": "0x8002bc44",
+        "gStallLoaded": "0x8011f54c",
+        "InterfaceSetMode": "0x800609a8",
+        "gStallFaded": "0x8011f544",
+        "InterfaceSetDoneCallback": "0x80057d50",
+        "gStallCallback": "0x8011f534",
+        "gStallTicks": "0x8011f548",
+        "SysPauseXA": "0x8008e0a0",
+        "sprintf": "0x800f045c",
+        "sf2_stall_name_format": "0x8011eed4",
+        "strcpy": "0x800f8258",
+        "gStallName": "0x801279c0",
+        "SysStreamTextureCacheOverlay": "0x8002b2a0",
+        "StallOverlayCallback": "0x8002b788",
+        "StallFadeCallback": "0x8002b798"
+      },
+      "sf2_prototype_address": "0x8002b98c",
+      "sf2_prototype_size": 176,
+      "sf2_prototype_sha256": "97998937c29ef1902941f7ca9f3f3f693a62e9dcc0e364c69229c84d7b6c059c",
+      "prototype_c_verified": false,
+      "behavior_notes": "Ignore the full second input word. If current state9, return without calls/global writes. Otherwise Push9, clear loaded, InterfaceSetMode(0,11), then RELOAD unsigned state:11/12 set faded1, otherwise install the genuine fade callback BEFORE faded0. Store full third-word callback, clear signed-halfword counter, PauseXA(1). For nonnull full first pointer, preserve original unchecked formatter/copy/stream sequence and24B stack view with externally bound format/no copied data; null sets loaded1. No176B whole-original equivalence.",
+      "native_control_edges": [
+        {
+          "offset": "0x1c",
+          "target": "0x8002b8b8"
+        },
+        {
+          "offset": "0x4c",
+          "target": "0x8002b850"
+        },
+        {
+          "offset": "0x58",
+          "target": "0x8002b864"
+        },
+        {
+          "offset": "0x84",
+          "target": "0x8002b8b0"
+        },
+        {
+          "offset": "0xb8",
+          "target": "0x8002b8b8"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x24",
+          "target": "0x8002bc44",
+          "symbol": "SysStatePush",
+          "prototype_target": "0x8002bdcc"
+        },
+        {
+          "offset": "0x34",
+          "target": "0x800609a8",
+          "symbol": "InterfaceSetMode",
+          "prototype_target": "0x8006022c"
+        },
+        {
+          "offset": "0x68",
+          "target": "0x80057d50",
+          "symbol": "InterfaceSetDoneCallback",
+          "prototype_target": "0x800575e4"
+        },
+        {
+          "offset": "0x7c",
+          "target": "0x8008e0a0",
+          "symbol": "SysPauseXA",
+          "prototype_target": "0x8008c5f8"
+        },
+        {
+          "offset": "0x90",
+          "target": "0x800f045c",
+          "symbol": "sprintf",
+          "prototype_target": "0x800ee470"
+        },
+        {
+          "offset": "0xa0",
+          "target": "0x800f8258",
+          "symbol": "strcpy",
+          "prototype_target": "0x800f61b8"
+        },
+        {
+          "offset": "0xb0",
+          "target": "0x8002b2a0",
+          "symbol": "SysStreamTextureCacheOverlay",
+          "prototype_target": "0x8002b488"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x14",
+          "symbol": "sf2_system_state",
+          "retail": "0x8011ee90",
+          "prototype": "0x8011cd30"
+        },
+        {
+          "offset": "0x30",
+          "symbol": "gStallLoaded",
+          "retail": "0x8011f54c",
+          "prototype": "0x8011d3f4"
+        },
+        {
+          "offset": "0x3c",
+          "symbol": "sf2_system_state",
+          "retail": "0x8011ee90",
+          "prototype": "0x8011cd30"
+        },
+        {
+          "offset": "0x54",
+          "symbol": "gStallFaded",
+          "retail": "0x8011f544",
+          "prototype": "0x8011d3ec"
+        },
+        {
+          "offset": "0x70",
+          "symbol": "gStallFaded",
+          "retail": "0x8011f544",
+          "prototype": "0x8011d3ec"
+        },
+        {
+          "offset": "0x74",
+          "symbol": "gStallCallback",
+          "retail": "0x8011f534",
+          "prototype": "0x8011d3dc"
+        },
+        {
+          "offset": "0x78",
+          "symbol": "gStallTicks",
+          "retail": "0x8011f548",
+          "prototype": "0x8011d3f0"
+        },
+        {
+          "offset": "0x8c",
+          "symbol": "sf2_stall_name_format",
+          "retail": "0x8011eed4",
+          "prototype": "0x8011cd94"
+        },
+        {
+          "offset": "0xc4",
+          "symbol": "gStallLoaded",
+          "retail": "0x8011f54c",
+          "prototype": "0x8011d3f4"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8002b7f0"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002b98c"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002bc20",
+        "0x8002c51c",
+        "0x8004f9f8"
+      ],
+      "native_callback_producers": {
+        "StallOverlayCallback": {
+          "parent": "0x8002B7F0",
+          "high": "0x8002b898",
+          "low": "0x8002b89c",
+          "argument": "a1"
+        },
+        "StallFadeCallback": {
+          "parent": "0x8002B7F0",
+          "high": "0x8002b850",
+          "low": "0x8002b854",
+          "argument": "a1"
+        }
+      },
+      "original_exclusion": "Mapped176B original has neither retail's current-state9 early exit nor its post-InterfaceSetMode state11/12 fade bypass. Reference/name/callee provenance only; no full-original C check or whole equivalence.",
+      "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
+      "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
+    },
+    {
+      "name": "SysStallCheck",
+      "address": "0x8002b8d0",
+      "size": 176,
+      "source_path": "src/recovered/sys_stall.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e661fccb0ddcdd083782df52ea45328ffdc84d56187dd9b80950ead33b12a98b",
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "gStallTicks": "0x8011f548",
+        "gStallFaded": "0x8011f544",
+        "gStallLoaded": "0x8011f54c",
+        "gStallCallback": "0x8011f534",
+        "SysLoadOverlay": "0x8002b4c4",
+        "gStallName": "0x801279c0",
+        "sf2_texture_cache_base": "0x80142150"
+      },
+      "sf2_prototype_address": "0x8002ba3c",
+      "sf2_prototype_size": 176,
+      "sf2_prototype_sha256": "2519ef36418d65f42614ba35029a20f51722ad893fced8b6c12f8619fed593a6",
+      "prototype_c_verified": true,
+      "behavior_notes": "Increment/truncate the halfword counter, retain signed >30/>75 tests. If !faded and count>=31 set faded1 and skip timeout for this call; otherwise count>=76 synchronously loads to the named tcache destination and sets loaded1. Reload both bytes and call full saved callback with no nullguard when both true. No clearing, once-only flag, callback check or prevention of repeated timeout loads. Signed16 wrap retained.",
+      "native_control_edges": [
+        {
+          "offset": "0x18",
+          "target": "0x8002b90c"
+        },
+        {
+          "offset": "0x28",
+          "target": "0x8002b90c"
+        },
+        {
+          "offset": "0x34",
+          "target": "0x8002b940"
+        },
+        {
+          "offset": "0x48",
+          "target": "0x8002b940"
+        },
+        {
+          "offset": "0x78",
+          "target": "0x8002b970"
+        },
+        {
+          "offset": "0x88",
+          "target": "0x8002b970"
+        }
+      ],
+      "genuine_call_bindings": [
+        {
+          "offset": "0x60",
+          "target": "0x8002b4c4",
+          "symbol": "SysLoadOverlay",
+          "prototype_target": "0x8002b6ac"
+        }
+      ],
+      "gp_bindings": [
+        {
+          "offset": "0x0",
+          "symbol": "gStallTicks",
+          "retail": "0x8011f548",
+          "prototype": "0x8011d3f0"
+        },
+        {
+          "offset": "0x4",
+          "symbol": "gStallFaded",
+          "retail": "0x8011f544",
+          "prototype": "0x8011d3ec"
+        },
+        {
+          "offset": "0x14",
+          "symbol": "gStallTicks",
+          "retail": "0x8011f548",
+          "prototype": "0x8011d3f0"
+        },
+        {
+          "offset": "0x30",
+          "symbol": "gStallFaded",
+          "retail": "0x8011f544",
+          "prototype": "0x8011d3ec"
+        },
+        {
+          "offset": "0x3c",
+          "symbol": "gStallTicks",
+          "retail": "0x8011f548",
+          "prototype": "0x8011d3f0"
+        },
+        {
+          "offset": "0x6c",
+          "symbol": "gStallLoaded",
+          "retail": "0x8011f54c",
+          "prototype": "0x8011d3f4"
+        },
+        {
+          "offset": "0x70",
+          "symbol": "gStallLoaded",
+          "retail": "0x8011f54c",
+          "prototype": "0x8011d3f4"
+        },
+        {
+          "offset": "0x80",
+          "symbol": "gStallFaded",
+          "retail": "0x8011f544",
+          "prototype": "0x8011d3ec"
+        },
+        {
+          "offset": "0x90",
+          "symbol": "gStallCallback",
+          "retail": "0x8011f534",
+          "prototype": "0x8011d3dc"
+        }
+      ],
+      "actual_full_payload_hits": [
+        "0x8002b8d0"
+      ],
+      "prototype_full_payload_hits": [
+        "0x8002ba3c"
+      ],
+      "actual_main_jal_sites": [
+        "0x80029dc8"
+      ],
+      "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
+      "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
+      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
     }
   ]
 }
