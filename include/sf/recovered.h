@@ -687,6 +687,11 @@ extern SfAddress gCounterCallbackList;
 extern uint8_t gIsCounterCallbackCodeInProgress;
 extern uint8_t sf2_clock_callback_entry[];
 SfAddress VSyncCallback(SfAddress callback);
+SfAddress FindFreeCallback(void);
+extern uint8_t sf2_callbacks_initialized;
+extern uint32_t gCallbackArray[][4];
+uint32_t EGSDeviceCounterSetPeriodicCallback(SfAddress callback, uint32_t value,
+                                           SfAddress *output);
 uint32_t EGSDeviceGraphicsGetDrawingEnvironment(SfAddress *output);
 extern uint8_t GsDRAWENV[];
 uint32_t EGSDeviceCdInit(void);

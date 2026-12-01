@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.4401171,
+    "fuzzy_match_percent": 2.4699848,
     "total_code": "1017820",
-    "matched_code": "24836",
-    "matched_code_percent": 2.4401171,
+    "matched_code": "25140",
+    "matched_code_percent": 2.4699848,
     "matched_data_percent": 100.0,
     "total_functions": 1942,
-    "matched_functions": 236,
-    "matched_functions_percent": 12.15242,
+    "matched_functions": 238,
+    "matched_functions_percent": 12.255407,
     "complete_data_percent": 100.0,
-    "total_units": 349
+    "total_units": 352
   },
   "units": [
     {
@@ -2389,18 +2389,18 @@
       }
     },
     {
-      "name": "Unrecovered_8001A7BC_800226A0",
+      "name": "Unrecovered_8001A7BC_8002137C",
       "measures": {
-        "total_code": "32484",
+        "total_code": "27584",
         "matched_data_percent": 100.0,
-        "total_functions": 54,
+        "total_functions": 38,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "32484",
+          "size": "27584",
           "metadata": {}
         }
       ],
@@ -2632,102 +2632,153 @@
           "size": "1336",
           "metadata": {},
           "address": "26248"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "FindFreeCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8002137C",
+          "name": ".text",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "FindFreeCallback",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "27584"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_counter_callback.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80021404_800226A0",
+      "measures": {
+        "total_code": "4764",
+        "matched_data_percent": 100.0,
+        "total_functions": 15,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "4764",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80021404",
           "size": "188",
           "metadata": {},
-          "address": "27720"
+          "address": "0"
         },
         {
           "name": "Unknown_800214C0",
           "size": "120",
           "metadata": {},
-          "address": "27908"
+          "address": "188"
         },
         {
           "name": "Unknown_80021538",
           "size": "180",
           "metadata": {},
-          "address": "28028"
+          "address": "308"
         },
         {
           "name": "Unknown_800215EC",
           "size": "220",
           "metadata": {},
-          "address": "28208"
+          "address": "488"
         },
         {
           "name": "Unknown_800216C8",
           "size": "184",
           "metadata": {},
-          "address": "28428"
+          "address": "708"
         },
         {
           "name": "Unknown_80021780",
           "size": "64",
           "metadata": {},
-          "address": "28612"
+          "address": "892"
         },
         {
           "name": "Unknown_800217C0",
           "size": "36",
           "metadata": {},
-          "address": "28676"
+          "address": "956"
         },
         {
           "name": "Unknown_800217E4",
           "size": "32",
           "metadata": {},
-          "address": "28712"
+          "address": "992"
         },
         {
           "name": "Unknown_80021804",
           "size": "76",
           "metadata": {},
-          "address": "28744"
+          "address": "1024"
         },
         {
           "name": "Unknown_80021850",
           "size": "72",
           "metadata": {},
-          "address": "28820"
+          "address": "1100"
         },
         {
           "name": "Unknown_80021898",
           "size": "2204",
           "metadata": {},
-          "address": "28892"
+          "address": "1172"
         },
         {
           "name": "Unknown_80022134",
           "size": "392",
           "metadata": {},
-          "address": "31096"
+          "address": "3376"
         },
         {
           "name": "Unknown_800222BC",
           "size": "56",
           "metadata": {},
-          "address": "31488"
+          "address": "3768"
         },
         {
           "name": "Unknown_800222F4",
           "size": "308",
           "metadata": {},
-          "address": "31544"
+          "address": "3824"
         },
         {
           "name": "Unknown_80022428",
           "size": "632",
           "metadata": {},
-          "address": "31852"
+          "address": "4132"
         }
       ],
       "metadata": {
@@ -2770,33 +2821,62 @@
       }
     },
     {
-      "name": "Unrecovered_800226D4_80022814",
+      "name": "EGSDeviceCounterSetPeriodicCallback",
       "measures": {
-        "total_code": "320",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "168",
+        "matched_code": "168",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "320",
+          "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800226D4",
+          "name": "EGSDeviceCounterSetPeriodicCallback",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_counter_callback.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8002277C_80022814",
+      "measures": {
+        "total_code": "152",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "152",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8002277C",
           "size": "152",
           "metadata": {},
-          "address": "168"
+          "address": "0"
         }
       ],
       "metadata": {

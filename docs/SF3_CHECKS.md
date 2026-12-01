@@ -641,6 +641,14 @@ contents or immutability. SF3's reported private SetDrawTPage timebox is not
 a public C certificate. The new SF2 device wrappers20/48 are own
 reconstructions, not SF3 reuse; the verified SF3-derived count remains 42.
 
+Round 77 authenticates only SF3 `de8745a`'s newly published device-wrapper
+source/header delta. Both functions are already canonical own SF2 work from
+round76 and are excluded before compiler work, without duplicate credit.
+SF3's independent data owner and genuine initializer caller do not replace
+SF2's local evidence. Its private SDK coordinate/TPage timeboxes are not
+imported or treated as certificates. The new SF2 callback finder136/setter168
+are own native matches, while unset152/modulus132 remain private nonmatches.
+
 See the [shared-code batch](SHARED_CODE.md) for the forty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

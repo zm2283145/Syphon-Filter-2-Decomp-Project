@@ -432,3 +432,11 @@ Round 76 checks SF1 still at `f73e24b`; no new SF1 source is imported.
 SF3's later `88a8de7` coordinate port does not replace the direct SF1
 attribution or count the already canonical SF2 coordinate112 twice.
 The two newly reconstructed SF2 device wrappers are own work, not SF1 reuse.
+
+Round 77 authenticates only the new source/header delta through SF1
+`837a8b8`, including `fc049c8`'s independently reconstructed clock52.
+That function is already canonical in SF2, so no compiler rescan, new import
+or attribution change is made. SF1's retained body and host adapter are not
+silently substituted for SF2's native callback producer. The newly verified
+SF2 finder136/setter168 are own reconstructions; unset/modulus nonmatches
+remain private and receive no reuse credit.

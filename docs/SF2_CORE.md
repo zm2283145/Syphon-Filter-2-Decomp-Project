@@ -27,7 +27,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | 12 | Stores the full callback-address word; corrects the former infrared-model misidentification |
 | `EGSDisplayRegisterInfraredModel` | `0x8001A734` | 12 | Stores the independently identified infrared-model address word |
+| `FindFreeCallback` | `0x8002137C` | 136 | Initializes five observed slot markers when needed, then claims the first free marker in ascending order |
 | `EGSDeviceCounterInitSystemClock` | `0x800226A0` | 52 | Clears two callback-related words and one byte, passes the genuine callback address to `VSyncCallback`, and returns zero |
+| `EGSDeviceCounterSetPeriodicCallback` | `0x800226D4` | 168 | Claims a real callback slot, stores full argument words, links the head, publishes the output word, and restores the raw progress byte |
 | `EGSDeviceGraphicsGetDrawingEnvironment` | `0x80022814` | 20 | Stores the SDK drawing-environment address into the output word and returns zero |
 | `EGSDeviceCdInit` | `0x80022828` | 48 | Calls the genuine CD initializer/control APIs with the observed literal arguments, ignores both results, and returns zero |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
@@ -183,8 +185,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 170 routines add **19,900 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **24,836 main bytes** and **52 `INIT.OVL` bytes**.
+These 172 routines add **20,204 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **25,140 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1464,6 +1466,45 @@ parameter buffer, error propagation, initialization-success guarantee, SDK
 ABI change, or extra callee/parent-initializer implementation is invented.
 Only the two complete wrappers add 68 bytes, bringing the native ledger to
 170 functions / 19,900 bytes.
+
+Round 77 reconstructs `FindFreeCallback` at `0x8002137C`/136 and
+`EGSDeviceCounterSetPeriodicCallback` at `0x800226D4`/168 in
+`src/recovered/device_counter_callback.c`. Both first natural PSX/G8/SDA
+bodies and final public C match the complete actual functions and both
+complete named January counterparts, `0x80020CD8`/136 and `0x8002241C`/168.
+The final public bodies are also independently compared to both actual
+inputs. All 237 previous ledger rows and source bodies remain unchanged.
+
+The finder uses named SDK `gCallbackArray`, actual `0x8012340C` / January
+`0x80120DFC`. Only when a separate raw byte is zero does it write one to
+that byte and mark word +4 of five stride16 slots `0xCACACACA`, descending
+from slot4 to slot0. It then scans those five ascending, clears only the
+first free marker and returns that slot's full address, or zero if none.
+The byte at actual `0x8011EDE4` / unnamed January `0x8011CC74` is not the
+progress byte or evidence of a shared neighboring allocation. The incomplete
+outer array and four-word stride allocate nothing and do not assert an
+original pool capacity or complete original declaration.
+
+The setter reuses the already canonical head/progress owners from clock52.
+It saves the raw progress byte before checking the two full argument words.
+Either zero returns one without writing the output or flag. Otherwise it
+sets the flag to one and calls the independently matched finder; a zero or
+`0xFFFFFFFF` result restores the prior byte and returns three. A valid slot
+receives the callback word and two copies of the second word. The old head
+is cached, the new head is published before its next word, then the mandatory
+output is written and the raw byte restored. No null-output guard, callback
+signature, time units, heap allocation, service implementation or runtime
+callback-execution guarantee is inferred.
+
+The existing own `FindFreeFile` supplies algorithm prior art only; its
+inherited assembly constraint is not copied. Both new bodies are plain C,
+without new barriers, flags, padding or matcher changes. The adjacent
+unset152 remains a private148-byte nonmatch missing a required load-delay
+NOP; modulus132 remains a private96-byte nonmatch lacking the checked-div
+sequence. Bounded natural compiler controls did not resolve either. Neither
+gets a public API, manufactured instruction sequence or match credit.
+Only finder136/setter168 add 304 bytes, taking the own ledger to
+172 functions / 20,204 bytes.
 
 Rebuild against the local retail executable:
 
