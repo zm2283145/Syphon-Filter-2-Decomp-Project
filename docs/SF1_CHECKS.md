@@ -542,3 +542,8 @@ before body import or compilation. The corrected engine-division
 The new SDK voice-pointer28 is reconstructed from SF2's own
 original/actual getter and initializer references, not peer source.
 All25 SF1-derived records, bodies, APIs and byte credits stay unchanged.
+
+Round 95 imports only newly public SF3 video-getter16 after complete
+independent SF2 setter/getter context and mutable-word grounding.
+The canonical SF1 `65db222` Tan100 exclusion remains metadata-only;
+all25 SF1-derived records, bodies, APIs and byte credits stay unchanged.

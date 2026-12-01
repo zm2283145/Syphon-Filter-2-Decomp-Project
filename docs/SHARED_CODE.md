@@ -90,7 +90,7 @@ initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
 and one176-byte local-axes reader, then the204-byte position setter.
-All fifty-two C bodies were adapted under SF3's MIT license
+All fifty-three C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -144,13 +144,14 @@ the resulting bytes exactly.
 | `ShadowCalculateProjectionMatrixTranslation` | `0x800B2488` | `0x800AF91C` | 100 |
 | `iFaceCollisionClearOutTempProximityBits` | `0x800B7230` | `0x800B4000` | 52 |
 | `AddPrim` | `0x800F6F20` | `0x800F41B0` | 60 |
+| `GetVideoMode` | `0x800F8FF8` | `0x800F6228` | 16 |
 | `snd_ToneOwnerProc` | `0x800FCB1C` | `0x800FA7AC` | 48 |
 | `snd_RegisterXABlockWithLoc` | `0x800FCC30` | `0x800FA8C0` | 24 |
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **5,100 exact main-code bytes** in
-71 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,692 exact main-code bytes** in
+77 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -396,6 +397,23 @@ bodies and APIs, the own179 ledger including SDK draw-move96,
 and canonical point144 remain unchanged and counted once. No
 caller, callee, SDK, private provider/setter/parent or SF1 source
 is newly imported or credited.
+
+Round 95 imports only public SF3 `97ceb08`'s complete SDK
+`GetVideoMode`16, source/header blobs `b942c1d0`/`8eed8a6e`, with
+include-only adaptation and two exact required declarations.
+Independent whole setter20/getter16 context uniquely establishes
+actual `0x800F6228` / January `0x800F4148` and the co-bound mutable
+minimum4 word BEFORE source import; generic getter hits alone are
+ambiguous. FIRST private and identical FIRST public default
+CDK/G8/G0 C match both actual inputs and the complete original.
+Only the FULL32 load/return adds C; the setter20, word contents,
+and following12 unreachable NOPs in the28-byte mapped span do not.
+The alias is not an official SDK global/type/enum/ABI claim, and
+no private setter body, new type, qualifier, flag or forcing is used.
+SF3 now has53 main functions /4,308 bytes, SF1 stays24 main
+/1,384 bytes plus one overlay /52 bytes; own180 /21,280 bytes
+including voice-pointer28 and all257 prior rows/bodies/APIs remain
+unchanged and counted once.
 
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as

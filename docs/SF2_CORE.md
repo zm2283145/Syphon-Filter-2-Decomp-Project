@@ -194,7 +194,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 180 routines add **21,280 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,956 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **26,972 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1779,6 +1779,12 @@ also independently re-drafted without reading earlier private C.
 Both same-sized first CDK/PSX results remain NONMATCH; one ordinary
 positive-success form emits84/128 nonmatching bytes. They remain
 stopped/private, with their provisional views removed and no credit.
+
+Round 95 independently imports only public SF3 `97ceb08`'s complete
+`GetVideoMode`16. The entire180-function own ledger /21,280 bytes,
+including SDK voice-pointer28, remains unchanged and counted once.
+The adjacent SDK setter20, mutable word and mapped trailing12 zero
+NOPs are references only, not own C or additional shared code.
 
 Rebuild against the local retail executable:
 

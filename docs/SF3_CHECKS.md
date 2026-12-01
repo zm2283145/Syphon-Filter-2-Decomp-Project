@@ -954,6 +954,39 @@ SF2 grounding in the next round, not automatic C credit. Its reported
 16-byte closed entry versus28-byte mapped span is a boundary lead,
 not permission to count the trailing12 bytes or generic getter hits.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty-two independently
+Round 95 independently verifies the newly public `97ceb08`
+`video_mode.c` source/blob `b942c1d0` and required header `8eed8a6e`.
+BEFORE reading that C, both original MAP orders name adjacent
+`SetVideoMode`20 / `GetVideoMode`28 intervals at January
+`0x800F4134` / `0x800F4148`. The setter20 plus closed getter16
+form a unique whole36-byte context in January and both actual
+inputs (setter `0x800F6214`, getter `0x800F6228`).
+THREE real LUI+LW/SW pairs independently co-bind the anonymous
+mutable word at January `0x8011AA90` / actual `0x8011CF38`;
+all other words match exactly, with no matching-policy changes.
+The generic getter shape alone has2 January /3 actual hits and
+is NOT identity evidence. All four getter instructions are reachable:
+JR8 and NOP12 close16 bytes. The next12 zero NOPs are unreachable
+context, EXCLUDED from C despite each28-byte MAP span.
+
+Only the include path changes, verified by whole-source equality;
+the exact mutable extern and function declarations are reused.
+FIRST private and identical FIRST public C reproduce the complete
+actual16 and whole January16 under unchanged default CDK/G8/G0;
+the actual ELF is independently compared with both actual inputs.
+The function returns the FULL mutable32-bit word, not a normalized
+mode or success status. Authored `sf_video_mode_word` is only a
+minimum4 address-bound view, not an official SDK global name,
+owner, original type, allocation, initial value, mode enum or host ABI.
+There is no data emission, const/volatile addition, setter API/C,
+private SF3 setter source, new type, flag, assembly, constraint,
+barrier, padding or ABI forcing. Only16 adds SF3 credit, now53
+functions /4,308 main bytes. All257 previous rows, bodies, APIs
+and the complete own180 ledger /21,280 bytes stay unchanged.
+New SF3 `89e55b0` voice-pointer source/header metadata
+`b2c5010d`/`f52dbcad` is authenticated; this28-byte routine is already
+canonical own SF2 C and is excluded before body import or compilation.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

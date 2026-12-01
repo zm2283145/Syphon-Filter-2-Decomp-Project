@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and fifty-two SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and fifty-three SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -3209,6 +3209,77 @@
         }
       },
       "behavior_notes": "ThreeFULLpointer inputs: mandatoryframe, relative, inputposition. If frame.node32 nonzero call canonicalPoint144(input,relative,currentnode.parent32,own12local), wrappingnegateY, RELOADframe.node before EACH separateword20/24/28 store and BYTE44=1. Else Point(input,relative,0,separate12local), wrappingnegateY/storeframe20/24/28. FULLpointresult retained/returned bothpaths; writesNOTgated by status/no new success or addedguards. DistinctrealSP16/SP32 min12 locals from genuinePointoutput, NOT16bytevectors/padding. ExistingNodeview reused but accessedminimum45 only/nooriginal48byteNODE/fulltype/allocation/flagmeaning claim. Ordered mutable rereads preserved, no snapshots/portableoverlap promise. CanonicalPoint144 remains own/countonce; no privateprovider324/500/SetAxes136/parent or newSDK/caller C."
+    },
+    {
+      "name": "GetVideoMode",
+      "address": "0x800f6228",
+      "size": 16,
+      "target_sha256": "293429653ff5e55c5cbac694b9cb3e718663511097a84277502f98f17b5cf017",
+      "source_path": "src/recovered/video_mode.c",
+      "linker_symbols": {
+        "sf_video_mode_word": "0x8011cf38"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "97ceb08c7e7b3254b4068fc1d7b25121d9ef4b67",
+      "sf3_retail_address": "0x800F8FF8",
+      "sf3_size": 16,
+      "sf3_source_path": "src/recovered/video_mode.c",
+      "sf3_source_git_blob": "b942c1d0a029ccca1c03581b558cc67a86a9fda0",
+      "sf3_header_git_blob": "8eed8a6e69acfe4fd906a7a710692f9e0bd9e38e",
+      "sf2_prototype_address": "0x800f4148",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "3aeffb97db0a552b86a3224cd9c3e3a7fc72985758d1e79aae7d5b2b7884dbc4",
+      "sf2_prototype_symbols": {
+        "sf_video_mode_word": "0x8011aa90"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLY include path changed, proven whole-source string equality to pinned publicSF3 C; exact two required mutableextern/function declarations reused, no newtypes/SDK enums/guest or private sources.",
+      "compiler_control": "FIRST mechanicallyincludeONLY adapted private C and identical FIRSTpublic C exact wholeBOTHactual+wholeJanuary under unchanged defaultCDK/G8/G0; no flags/profilegrid/assembly/qualifiers/barriers/constraints/padding/ABI forcing/matcher changes.",
+      "native_identity_context": {
+        "name": "GetVideoMode",
+        "original": "0x800f4148",
+        "actual": "0x800f6228",
+        "initial_proof_assumption": "Premature assumed setterNOP8 layout correctly refused before any C/body import. Actual offset8 is THIRD independently decoded LUI (AT for realSWdelay16), not NOP; explicit three real address pairs re-grounded from whole named original.",
+        "size": 16,
+        "original_map_span": 28,
+        "unreachable_trailing_nops": 12,
+        "target_sha256": "293429653ff5e55c5cbac694b9cb3e718663511097a84277502f98f17b5cf017",
+        "original_sha256": "3aeffb97db0a552b86a3224cd9c3e3a7fc72985758d1e79aae7d5b2b7884dbc4",
+        "paired_context_bytes": 36,
+        "paired_context_unique_hits": [
+          [
+            "0x800f4134"
+          ],
+          [
+            "0x800f6214"
+          ],
+          [
+            "0x800f6214"
+          ]
+        ],
+        "generic_getter_shape_hit_counts": [
+          2,
+          3,
+          3
+        ],
+        "anonymous_mutable_word": {
+          "original": "0x8011aa90",
+          "actual": "0x8011cf38",
+          "accessed_minimum": 4,
+          "limits": "THREE independently decoded LUI+LW/SW pairs co-reference same full address; authored alias only/no officialSDKglobalname/owner/type/contents/allocation/initialvalue/modeenum/ABI claim."
+        },
+        "setter_reference_only": {
+          "name": "SetVideoMode",
+          "original": "0x800f4134",
+          "actual": "0x800f6214",
+          "size": 20,
+          "target_sha256": "ecb9057417bb1f0e9ca6b92c18eda6398c723193a0860be2ccf02140c6208764",
+          "original_sha256": "b46dbd56fe02de2bfdbf25abe2a154f10d8cacda4ccb19466896aa1babb42b50",
+          "limits": "Whole20 independently qualified through closedpaired36, JR12+realFULLinputSWdelay16; mutableword producer ONLY/no setter source/API/C credit/privatepeerbody read."
+        },
+        "limits": "Independently grounded actualSF2/BOTHactual+January before reading publicSF3 C. Both names in BOTHMAPorders; setter20+closedgetter16 entire36 context unique, genericgetter NOT unique alone. Only explicitdecoded genuine address fields compared as relocation carriers, everyotherword exact/no generic policy or C masks. Getter4reachable instructions/JR8+NOP12, following12 zeroNOPs unreachable and EXCLUDED fromC, no setter/data/global/tail/padding credit. Preserve FULLmutable32word/loadreturn/no normalization/status/enum/ABI claims."
+      },
+      "behavior_notes": "Full mutable32bit word load and full raw32 return/no normalization/status/modeenum/initialvalue/SDKglobalname/owner/type/allocation/hostABI claim. Authored sf_video_mode_word alias binds independently proven minimum4 actual8011CF38/January8011AA90; mutableextern/no dataemission, notconst/volatile. Genericgetter has3actual/2January shapehits, NOT identityalone: entire namedsetter20+closedgetter16 unique in everyinput/three decoded realLUI+LW/SW co-bound pairs/allotherwords exact. GetterJR8+NOP12 closed16; eachMAPspan28 has following12unreachablezeroNOPs EXCLUDED fromC. Setter20 JR12+FULLA0SWdelay16 REFERENCEONLY/no setter API/body/C/privatepeerbody read. No callee/data/global/alignment/padding C credit."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

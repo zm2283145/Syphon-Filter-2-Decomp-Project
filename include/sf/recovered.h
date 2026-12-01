@@ -498,6 +498,8 @@ void ClearImage(const SfRectangleView *rectangle, uint32_t red,
                 uint32_t green, uint32_t blue);
 void SetDrawMove(SfDrawMove24View *packet,
                  const SfRectangleWords8View *rectangle, int32_t x, int32_t y);
+extern uint32_t sf_video_mode_word;
+uint32_t GetVideoMode(void);
 void ParticleInitAngle(uint32_t first, uint32_t second, uint32_t third);
 extern SfParticleAngleView sf2_particle_angle;
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
