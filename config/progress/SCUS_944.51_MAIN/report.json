@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6161797,
+    "fuzzy_match_percent": 2.6256115,
     "total_code": "1017820",
-    "matched_code": "26628",
-    "matched_code_percent": 2.6161797,
+    "matched_code": "26724",
+    "matched_code_percent": 2.6256115,
     "matched_data_percent": 100.0,
-    "total_functions": 1945,
-    "matched_functions": 253,
-    "matched_functions_percent": 13.007712,
+    "total_functions": 1946,
+    "matched_functions": 254,
+    "matched_functions_percent": 13.052416,
     "complete_data_percent": 100.0,
-    "total_units": 374
+    "total_units": 376
   },
   "units": [
     {
@@ -20625,18 +20625,18 @@
       }
     },
     {
-      "name": "Unrecovered_800FEAE4_80100D70",
+      "name": "Unrecovered_800FEAE4_80100200",
       "measures": {
-        "total_code": "8844",
+        "total_code": "5916",
         "matched_data_percent": 100.0,
-        "total_functions": 30,
+        "total_functions": 14,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8844",
+          "size": "5916",
           "metadata": {}
         }
       ],
@@ -20721,105 +20721,162 @@
         },
         {
           "name": "Unknown_801001C4",
-          "size": "156",
+          "size": "60",
           "metadata": {},
           "address": "5856"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SetDrawMove",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDrawMove",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/gpu_draw_move.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80100260_80100D70",
+      "measures": {
+        "total_code": "2832",
+        "matched_data_percent": 100.0,
+        "total_functions": 16,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2832",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80100260",
           "size": "16",
           "metadata": {},
-          "address": "6012"
+          "address": "0"
         },
         {
           "name": "Unknown_80100270",
           "size": "48",
           "metadata": {},
-          "address": "6028"
+          "address": "16"
         },
         {
           "name": "Unknown_801002A0",
           "size": "16",
           "metadata": {},
-          "address": "6076"
+          "address": "64"
         },
         {
           "name": "Unknown_801002B0",
           "size": "48",
           "metadata": {},
-          "address": "6092"
+          "address": "80"
         },
         {
           "name": "Unknown_801002E0",
           "size": "16",
           "metadata": {},
-          "address": "6140"
+          "address": "128"
         },
         {
           "name": "Unknown_801002F0",
           "size": "112",
           "metadata": {},
-          "address": "6156"
+          "address": "144"
         },
         {
           "name": "Unknown_80100360",
           "size": "160",
           "metadata": {},
-          "address": "6268"
+          "address": "256"
         },
         {
           "name": "Unknown_80100400",
           "size": "16",
           "metadata": {},
-          "address": "6428"
+          "address": "416"
         },
         {
           "name": "Unknown_80100410",
           "size": "128",
           "metadata": {},
-          "address": "6444"
+          "address": "432"
         },
         {
           "name": "Unknown_80100490",
           "size": "272",
           "metadata": {},
-          "address": "6572"
+          "address": "560"
         },
         {
           "name": "Unknown_801005A0",
           "size": "80",
           "metadata": {},
-          "address": "6844"
+          "address": "832"
         },
         {
           "name": "Unknown_801005F0",
           "size": "272",
           "metadata": {},
-          "address": "6924"
+          "address": "912"
         },
         {
           "name": "Unknown_80100700",
           "size": "272",
           "metadata": {},
-          "address": "7196"
+          "address": "1184"
         },
         {
           "name": "Unknown_80100810",
           "size": "704",
           "metadata": {},
-          "address": "7468"
+          "address": "1456"
         },
         {
           "name": "Unknown_80100AD0",
           "size": "656",
           "metadata": {},
-          "address": "8172"
+          "address": "2160"
         },
         {
           "name": "Unknown_80100D60",
           "size": "16",
           "metadata": {},
-          "address": "8828"
+          "address": "2816"
         }
       ],
       "metadata": {

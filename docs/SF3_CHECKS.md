@@ -890,6 +890,16 @@ previous rows/bodies/APIs and the entire own178 ledger stay unchanged.
 No new types, assembly, qualifiers, barriers, constraints, padding,
 flags, ABI forcing, private drafts or matcher changes are used.
 
+Round 91 checks public SF3 `82b44dc`, whose new position300 source
+and required header blobs are authenticated as metadata only.
+That entry explicitly attributes SF2 `f6440ba`; the complete getter
+is already canonical own SF2 C and is excluded before body import
+or compiler work. Earlier point/vector232 and LocalAxes176 stay
+canonical and counted once. The new SDK `SetDrawMove`96 is an own
+SF2 reconstruction from its complete named original and actual
+bytes, not an SF3 import or retry of private SDK/frame drafts.
+All51 SF3-derived functions /4,088 bytes and APIs stay unchanged.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty-one independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

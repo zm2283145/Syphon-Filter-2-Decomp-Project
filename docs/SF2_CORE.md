@@ -189,10 +189,11 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_FindMIDIBlock` | `0x800FC910` | 56 | Returns the first linked MIDI node with a matching full-word ID, or zero |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
+| `SetDrawMove` | `0x80100200` | 96 | Builds the observed move packet, preserving its leading three bytes and still writing all command words for zero extents |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 178 routines add **21,156 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,628 main bytes** and **52 `INIT.OVL` bytes**.
+These 179 routines add **21,252 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **26,724 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1699,6 +1700,38 @@ point/vector232, canonical inverse184 and transpose64 remain unchanged
 and counted once. Existing frame/min32 matrix/min12 vector views are
 reused without new types; provider500, camera caller260 and setter136
 remain reference-only rather than new own or SDK C.
+
+Round 91 reconstructs only the complete SDK `SetDrawMove` at actual
+`0x80100200`/96, named January `0x800FDE00`/96, in
+`src/recovered/gpu_draw_move.c`. All96 unmodified bytes have exactly one
+aligned hit in each actual executable. Both map orders place `memcpy`
+immediately after the96-byte entry; all24 instructions are reachable,
+with closed branches and a return at88 whose genuine store delay slot
+is at92. No alignment, tail, caller or callee bytes are counted. The
+current scoped direct-call scans find no caller in either image, so
+no runtime-use or full original formal-ABI claim is made.
+
+The existing signed rectangle view is reused through a minimum8-byte
+word union. A minimum24-byte packet view preserves bytes0..2, writes
+byte3 as5 only when BOTH signed width/height halfwords are nonzero,
+and otherwise writes0. Negative extents remain nonzero. Even for a
+zero extent, the routine still writes the two observed command words,
+the current packed source word, low16-bit X/Y destination packing,
+and the later current packed extent word. No snapshot, added guard,
+zero-extent early return, normalization, complete SDK type/allocation
+or portable-overlap guarantee is invented. This is a void C packet
+builder with the native scratch V0 left naturally; it does not submit
+GPU work, manufacture a return status or guarantee runtime success.
+
+Initial opaque-view96 and alternate conditional-assignment92 drafts
+were NONMATCH. The proper typed minimum-view API with the original
+ordinary body, and identical first public C, match in full under
+unchanged default CDK/G8/G0 against both actuals and the whole named
+January entry. No extra profile, assembly, constraints, code-generation
+qualifier, barrier, padding, flag or matcher changes are used. Only96
+adds own C, now179 functions /21,252 main bytes; all254 previous rows,
+bodies and APIs and the entire76-record shared ledger remain unchanged.
+The private frame-setter/provider/parent nonmatches stay uncredited.
 
 Rebuild against the local retail executable:
 

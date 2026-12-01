@@ -8533,6 +8533,53 @@
         "limits": "Whole300 unique with allthree realJAL roles and closed internal jumps; no heldGetMatrix324/parent/private500/LocalAxes source consumed or new helper/SDK C."
       },
       "behavior_notes": "Four observed paths: equalframe pointers INCLUDINGbothnull writeszero3; relative0 streams frame words20/24/28 to output; frame0 inverts realrelative into own min32 local then streams its translation3; bothnonnull publishes frame translation3 BEFORE Invert into separate local, Apply uses outputSAMEin/out, then unsigned32 wrapping adds each current local translation. Allpaths then negate outputY modulo32 and return0. Ignore genuinecallee results/no success guarantee or added guards. Preserve order/alias rereads/no snapshot or portable-overlap claim."
+    },
+    {
+      "name": "SetDrawMove",
+      "address": "0x80100200",
+      "size": 96,
+      "target_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "source_path": "src/recovered/gpu_draw_move.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x800fde00",
+      "sf2_prototype_size": 96,
+      "sf2_prototype_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "sf2_prototype_symbols": {},
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both-order named January SDK SetDrawMove and complete uniquely identical actual SF2 entries, not imported peer/SDK source. Existing signed rectangle view reused in a minimum8 word union; minimum24 packet view reflects only observed stores.",
+      "compiler_control": "Initial opaque-interface96 and conditional-assignment92 CDK drafts NONMATCH. Proper typed minimum-view API with original ordinary body and identical FIRSTpublic C EXACT under unchanged defaultCDK/G8/G0, wholeBOTHactual+wholeJanuary. No PSX control needed for this routine; no asm/constraints/qualifiers/barriers/padding/flags/profilegrid/ABI forcing/matcher changes.",
+      "native_identity_context": {
+        "name": "SetDrawMove",
+        "original": "0x800fde00",
+        "actual": "0x80100200",
+        "size": 96,
+        "original_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+        "actual_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+        "unique_unmodified_full_byte_hits_each_actual": [
+          [
+            "0x80100200"
+          ],
+          [
+            "0x80100200"
+          ]
+        ],
+        "boundary": "Both-order named January nextsymbol memcpy at+96; all24 words reachable in entryCFG, branches closed, JR88+genuinefinalSW20 delay92. No alignment/padding/tail credit and no masked fields, callees or globals.",
+        "callers": [
+          {
+            "image": "January",
+            "direct_jal_sites_only": [],
+            "limits": "Raw decoded direct-call sites only, not named caller/full-caller identity or C credit."
+          },
+          {
+            "image": "actual",
+            "direct_jal_sites_only": [],
+            "limits": "Raw decoded direct-call sites only, not named caller/full-caller identity or C credit."
+          }
+        ],
+        "behavior": "Observed A0 writablepacket min24, A1 rectangle min8: signedLH4/6 choosebyte3=5 iff BOTHnonzero, else0; allotherwrites stillhappen includingzero/negativeextents. Preservepacketbytes0..2; SW01000000 at4/SW80000000 at8; LWrect0->packet12, packedlow16(A2)/low16(A3)->packet16, laterLWrect4->packet20. Reads/stores remain ordered; no zeroextents earlyreturn, normalization, GPUsubmission/runtime success/originalfulltype/allocation/SDKformalreturn ABI claim."
+      },
+      "behavior_notes": "Void C packet builder with genuine natural scratchV0, no fabricated status/zero return or originalSDK formalreturn claim. Signedhalfword width/height zero test shortcircuits; byte3 is5 iff BOTHnonzero, else0, includingnegative extents asnonzero. Allremainingstores still occur forzero extents; no earlyreturn or added guards. Preservebytes0..2; words4=01000000/8=80000000; later current fullword rectangle0->packet12, low16x/low16y->packet16, then currentfullword rectangle4->packet20. Preserve native read/write order/alias rereads, no snapshots/normalization/portable overlap/GPUsubmission/runtime success/fulloriginaltypes/allocation/capacity claim."
     }
   ]
 }

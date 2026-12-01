@@ -514,3 +514,13 @@ native C certificate is read or imported here. SF2 independently proves
 the native fifth full pointer word through the genuine complete caller
 and callee before compiling. The new176 is counted only as SF3-derived;
 all25 SF1-derived records, bodies, APIs and credits remain unchanged.
+
+Round 91 checks public SF1 `ce88e75`, whose new device wrapper source
+and header blobs are authenticated as metadata only. Its drawing-
+environment20 and CD-init48 names are already canonical own SF2 C
+from the earlier SDK-helper batch, so they are excluded before any
+body import or compiler work. The native/host CD-control distinction,
+unproven inventory tail and regional proof metadata add no SF2 C.
+The new complete96-byte `SetDrawMove` is reconstructed directly from
+SF2's named original and both actual inputs, not imported SF1 source.
+All25 SF1-derived entries, bodies, APIs and byte credits stay unchanged.
