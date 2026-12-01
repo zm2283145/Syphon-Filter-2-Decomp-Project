@@ -145,6 +145,16 @@ SF3's 24-byte initialization is not SF2's 16-byte interval. Neither is
 counted here. Three exact SF2 vector-plane and matrix-save sources are
 shared as new independent leads.
 
-See the [shared-code batch](SHARED_CODE.md) for the twenty-four independently
+Round 38 checks SF3 main `5074d35`: 123 named intervals,
+95 unique SF2 hits, and no new unimported raw spans. Its `7c88a31`
+table-hook C now independently compiles to all 24 SF2 bytes with
+actual SF2 table/slot bindings, not SF3 byte identity. Its plane-distance
+import is unchanged; its checksum payload bound differs and receives no
+new SF2 credit. The separate SF2 16-byte `SYSGameInit` remains unpromoted:
+its two separately named halfword globals require honest aligned symbol
+bindings, not an invented combined object. A new exact 160-byte SF2
+copied-vector modulus source is shared for independent checking.
+
+See the [shared-code batch](SHARED_CODE.md) for the twenty-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

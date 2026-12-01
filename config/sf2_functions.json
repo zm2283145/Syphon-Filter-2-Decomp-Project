@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Eighty-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Eighty-three January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-one complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -137,6 +137,19 @@
         "_gp": "0x8011EC64",
         "gInfraredModel": "0x8011EDA0"
       }
+    },
+    {
+      "name": "EGSMath_VectorGetModulusAndNormalize",
+      "address": "0x80022978",
+      "size": 160,
+      "target_sha256": "03ffe2c892a38ce045e8078b88527f5346dba6ac1063fdcb04fcbdf071574676",
+      "source_path": "src/recovered/core_round38.c",
+      "sf2_prototype_address": "0x800226C0",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "assembler_flags": []
     },
     {
       "name": "EGSListFind",

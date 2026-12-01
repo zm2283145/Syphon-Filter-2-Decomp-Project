@@ -226,6 +226,8 @@ void EGSDisplayBuildPoly4FTrans(uint8_t *packet, uint32_t color, uint32_t xy0,
                                 uint32_t blend_mode);
 int32_t GTEMath_VectorNormal(const uint32_t *direction, uint32_t *output);
 int32_t EGSMathFIXMul(int32_t value, int32_t factor);
+uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
+                                             uint32_t *normal);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
                              const uint32_t *target, uint32_t *output);
 int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
@@ -260,6 +262,8 @@ extern uint16_t gCollideY;
 extern uint32_t gFineCollideXZ;
 extern SfAddress gInfraredModel;
 extern volatile uint32_t gExeTick;
+extern uint8_t gameSysTable[];
+extern SfAddress sf2_game_sys_table_slot;
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
@@ -273,5 +277,6 @@ void iJoystickUpdateLookState(const uint8_t *object);
 uint32_t MovementGobjGetPivotPointHeightAboveLowestPoint(const uint8_t *object);
 void PickupSetDataIDs(uint32_t packed, uint16_t *bit6, uint16_t *data_id);
 int32_t GameSysIsTime(uint32_t start, uint32_t duration);
+void GameSysTableHook(void);
 
 #endif

@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Eighty-two January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Eighty
+Eighty-three January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Eighty-one
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
 direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
@@ -26,6 +26,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayGetHA` | `0x80015D84` | 68 | Finds a display HA item by type, or returns the first for a negative type |
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
 | `EGSDisplayRegisterInfraredModel` | `0x80019840` | 12 | Registers the observed infrared-model address |
+| `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
@@ -95,8 +96,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **7,676 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **10,640 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **7,836 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **10,824 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -261,6 +262,18 @@ emit no instructions. Matrix save copies the matrix referenced at frame offset
 `0x20` through two 16-byte chunks, negates rotation halfwords 1/3/5/7
 and translation Y, and preserves the observed identity stores and
 padding halfword. All three compile exactly on both discs with CDK.
+
+Round 38 adds `EGSMath_VectorGetModulusAndNormalize` from `core_round38.c`.
+Its full 160-byte January interval uniquely locates the retail body;
+five direct retail callers corroborate the entry. It copies all four
+input words before calling externally attributed `GTEMath_VectorNormal`,
+then calls `EGSMathFIXMul` for three original/normalized component pairs.
+The modular sum is retained in the observed local stack slot and returned
+only when signed-positive, otherwise zero. Empty product-lifetime
+constraints and the retained stack store reproduce all bytes with CDK
+on both discs. Neither external callee gains recovered-C credit.
+The separate 24-byte table-hook import is documented in
+[shared code](SHARED_CODE.md).
 
 Rebuild against the local retail executable:
 

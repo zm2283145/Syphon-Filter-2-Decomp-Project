@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty SF1-derived and twenty-four SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty SF1-derived and twenty-five SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -496,6 +496,36 @@
       },
       "linker_symbols": {
         "gExeTick": "0x8011F604"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "GameSysTableHook",
+      "address": "0x8002C7F8",
+      "size": 24,
+      "target_sha256": "99580384580f5591546ee980bed504628eca3e7be0327ee0915a2038d05f630d",
+      "source_path": "src/recovered/sf3_reuse_round38.c",
+      "sf2_prototype_address": "0x8002CA80",
+      "sf3_retail_address": "0x8002D2BC",
+      "sf3_source_path": "src/recovered/game_sys_table_hook.c",
+      "sf3_source_commit": "7c88a31df8e3ebf9cd94b0b8bddb656bcab9bbc2",
+      "sf2_prototype_symbols": {
+        "gameSysTable": "0x8010A580",
+        "sf2_game_sys_table_slot": "0x8012C600"
+      },
+      "linker_symbols": {
+        "gameSysTable": "0x8010C634",
+        "sf2_game_sys_table_slot": "0x8012B030"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x4",
+          "0xC"
+        ],
+        "retail_direct_callers": [
+          "0x8002A780"
+        ]
       },
       "assembler_flags": []
     },
