@@ -221,4 +221,11 @@ int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
 void MovementGobjRegisterCharacterFacing(const uint8_t *object,
                                            const SfOffset4 *direction);
 
+extern uint32_t gCollideXZ;
+extern uint16_t gCollideY;
+extern uint32_t gFineCollideXZ;
+void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
+void EGSDisplaySetCollideY(uint16_t collide);
+void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
+
 #endif

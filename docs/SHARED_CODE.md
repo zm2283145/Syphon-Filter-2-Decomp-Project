@@ -2,12 +2,13 @@
 
 The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
-display helpers. Each imported function was independently located and named
-against SF2's prototype and retail evidence.
+display helpers, followed by a point-source frame setter. Each imported
+function was independently located and named against SF2's prototype and
+retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All eighteen matched exactly.
+bytes with the supplied SF2 retail bytes. All nineteen matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -17,6 +18,7 @@ bytes with the supplied SF2 retail bytes. All eighteen matched exactly.
 | `EGSDisplayGetHAWithType` | `0x80015DC8` | 68 | main |
 | `EndFlash` | `0x80016BC0` | 32 | main |
 | `EGSDisplayPointSourceInit` | `0x8001755C` | 20 | main |
+| `EGSDisplayPointSourceFrame` | `0x80017570` | 8 | main |
 | `EGSDisplayPointSourceParams` | `0x80017578` | 12 | main |
 | `EGSDisplayFlashlightParams` | `0x8001768C` | 16 | main |
 | `EGSAnimGetBox` | `0x80017E3C` | 80 | main |
@@ -30,7 +32,7 @@ bytes with the supplied SF2 retail bytes. All eighteen matched exactly.
 | `TextComputeChecksum` | `0x800A7938` | 48 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The seventeen main routines total **908 exact bytes**. The overlay routine adds
+The eighteen main routines total **916 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -48,7 +50,7 @@ for 88 exact bytes. Their SF2 January map names confirm the boundaries.
 No unique-byte-hit claim is made for that 16-byte function alone.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
-main code. Twenty-one additional functions have one aligned exact SF2 hit. Their C
+main code. Twenty-three additional functions have one aligned exact SF2 hit. Their C
 was adapted under SF3's MIT license and independently compiled at the SF2
 addresses. Both retail discs match the resulting bytes exactly.
 
@@ -57,6 +59,8 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `a_prim` | `0x80013114` | `0x80013000` | 64 |
 | `EGSDisplayHAGetHipMotionArray` | `0x80016268` | `0x80015E0C` | 76 |
 | `EGSDisplayFlashlightFrame` | `0x80017AD4` | `0x80017678` | 20 |
+| `EGSDisplaySetCollideXZ` | `0x80017C50` | `0x800177F4` | 16 |
+| `EGSDisplaySetCollideY` | `0x80017C60` | `0x80017804` | 12 |
 | `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027D88` | `0x800273DC` | 148 |
 | `GameCameraGetPrimaryGobj` | `0x800321EC` | `0x80031724` | 12 |
 | `GameCameraRequestCut` | `0x8003636C` | `0x8003584C` | 12 |
@@ -76,8 +80,8 @@ addresses. Both retail discs match the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **2,692 exact main-code bytes** in
-38 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **2,728 exact main-code bytes** in
+41 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -94,6 +98,27 @@ The XA registration adaptation uses a zero-instruction memory barrier to
 retain the store before the branch's error-result delay slot. MIDI channel
 shifts explicitly mask the count in non-PS1 builds, preserving R3000 behavior
 without host-C undefined shifts.
+
+Round 29 adds the SF1 point-source frame setter from the peer's current
+`upstream_named_reuse.c`, with its observed source-file hash recorded in the
+manifest. Its complete 8-byte January interval matches retail, and the
+adapted C independently compiles exactly on both discs.
+
+The same round imports two collision setters from SF3 commit `06fe46c`.
+SF2's actual retail entry at `0x800F8598` reaches the 8-byte GP initialization
+at `0x800F8614`, establishing `_gp = 0x8011EC64`; the executable header's
+GP field is zero and is not used as the runtime value. The January prototype
+initializes GP to `0x8011CACC` at `0x800F6574`. Its map places `gCollideXZ`,
+`gCollideY`, and `gFineCollideXZ` at `0x8011CB4C`, `0x8011CB50`, and
+`0x8011CB54`: offsets `0x80`, `0x84`, and `0x88` from that verified GP.
+The byte-identical retail setters use those same offsets, identifying the
+retail objects at `0x8011ECE4`, `0x8011ECE8`, and `0x8011ECEC`.
+Plain external 32-/16-/32-bit declarations, the existing `-G8` compiler
+setting, `--dont-force-G0`, and explicit linker bindings reproduce all 28
+bytes on both discs. These names and widths describe observed storage,
+not complete original declarations. The manifest preserves startup
+fingerprints as attribution evidence; startup and data bytes receive no
+additional matching credit.
 
 Eleven main routines have corroborating names and exact spans in the SF1 and
 SF2 prototype maps. `SpriteSetMultiXY` is the useful exception: the older

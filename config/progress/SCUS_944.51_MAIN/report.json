@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.67674047,
+    "fuzzy_match_percent": 0.68027747,
     "total_code": "1017820",
-    "matched_code": "6888",
-    "matched_code_percent": 0.67674047,
+    "matched_code": "6924",
+    "matched_code_percent": 0.68027747,
     "matched_data_percent": 100.0,
-    "total_functions": 1911,
-    "matched_functions": 92,
-    "matched_functions_percent": 4.8142333,
+    "total_functions": 1912,
+    "matched_functions": 95,
+    "matched_functions_percent": 4.9686193,
     "complete_data_percent": 100.0,
-    "total_units": 160
+    "total_units": 163
   },
   "units": [
     {
@@ -1346,11 +1346,16 @@
       }
     },
     {
-      "name": "Unrecovered_80017570_80017578",
+      "name": "EGSDisplayPointSourceFrame",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -1358,19 +1363,21 @@
         {
           "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80017570",
+          "name": "EGSDisplayPointSourceFrame",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
-        "auto_generated": true
+        "source_path": "src/recovered/sf1_reuse_round29.c"
       }
     },
     {
@@ -1548,18 +1555,18 @@
       }
     },
     {
-      "name": "Unrecovered_8001769C_80017E3C",
+      "name": "Unrecovered_8001769C_800177F4",
       "measures": {
-        "total_code": "1952",
+        "total_code": "344",
         "matched_data_percent": 100.0,
-        "total_functions": 13,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1952",
+          "size": "344",
           "metadata": {}
         }
       ],
@@ -1581,66 +1588,152 @@
           "size": "184",
           "metadata": {},
           "address": "160"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDisplaySetCollideXZ",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800177F4",
+          "name": ".text",
           "size": "16",
-          "metadata": {},
-          "address": "344"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_80017804",
-          "size": "188",
+          "name": "EGSDisplaySetCollideXZ",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "360"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/display_collide.c"
+      }
+    },
+    {
+      "name": "EGSDisplaySetCollideY",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplaySetCollideY",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/display_collide.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80017810_80017E3C",
+      "measures": {
+        "total_code": "1580",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1580",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80017810",
+          "size": "176",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_800178C0",
           "size": "44",
           "metadata": {},
-          "address": "548"
+          "address": "176"
         },
         {
           "name": "Unknown_800178EC",
           "size": "64",
           "metadata": {},
-          "address": "592"
+          "address": "220"
         },
         {
           "name": "Unknown_8001792C",
           "size": "92",
           "metadata": {},
-          "address": "656"
+          "address": "284"
         },
         {
           "name": "Unknown_80017988",
           "size": "32",
           "metadata": {},
-          "address": "748"
+          "address": "376"
         },
         {
           "name": "Unknown_800179A8",
           "size": "72",
           "metadata": {},
-          "address": "780"
+          "address": "408"
         },
         {
           "name": "Unknown_800179F0",
           "size": "672",
           "metadata": {},
-          "address": "852"
+          "address": "480"
         },
         {
           "name": "Unknown_80017C90",
           "size": "312",
           "metadata": {},
-          "address": "1524"
+          "address": "1152"
         },
         {
           "name": "Unknown_80017DC8",
           "size": "116",
           "metadata": {},
-          "address": "1836"
+          "address": "1464"
         }
       ],
       "metadata": {

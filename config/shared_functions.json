@@ -2,7 +2,23 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Eighteen SF1-derived and twenty-one SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Nineteen SF1-derived and twenty-three SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. The collision setters bind independently traced retail GP/global addresses, not another build's addresses. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "sf2_global_pointer_evidence": {
+    "retail_initial_pc": "0x800F8598",
+    "retail_initialization_address": "0x800F8614",
+    "retail_initialization_size": 8,
+    "retail_initialization_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+    "retail_gp": "0x8011EC64",
+    "january_initialization_address": "0x800F6574",
+    "january_initialization_size": 8,
+    "january_initialization_sha256": "3d81b7b3ecb054644fb111ed65a18436d91b7ac60b0dc3c940339a7e1813d48c",
+    "january_gp": "0x8011CACC",
+    "january_symbols": {
+      "gCollideXZ": "0x8011CB4C",
+      "gCollideY": "0x8011CB50",
+      "gFineCollideXZ": "0x8011CB54"
+    }
+  },
   "functions": [
     {
       "name": "EGSDisplayDeleteMovie",
@@ -413,6 +429,55 @@
       "sf3_retail_address": "0x8010097C",
       "sf3_source_path": "src/recovered/midi_channel_mute.c",
       "sf3_source_commit": "4cc79cd62189be34388a571469963923192157e6",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplaySetCollideXZ",
+      "address": "0x800177F4",
+      "size": 16,
+      "target_sha256": "8bbb303b2f26d7efdc80d6f9e9d19430f244863355fb1ae43cbcfd429536df71",
+      "source_path": "src/recovered/display_collide.c",
+      "sf2_prototype_address": "0x80017764",
+      "sf3_retail_address": "0x80017C50",
+      "sf3_source_path": "src/recovered/display_collide.c",
+      "sf3_source_commit": "06fe46ca5682429308d85e7a8c9f798995bff9ef",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gCollideXZ": "0x8011ECE4",
+        "gFineCollideXZ": "0x8011ECEC"
+      }
+    },
+    {
+      "name": "EGSDisplaySetCollideY",
+      "address": "0x80017804",
+      "size": 12,
+      "target_sha256": "0893d6ee9ff6b0b2944507a0a811e2a6b7f13025ee30a9219c38d5d662ea64ed",
+      "source_path": "src/recovered/display_collide.c",
+      "sf2_prototype_address": "0x80017774",
+      "sf3_retail_address": "0x80017C60",
+      "sf3_source_path": "src/recovered/display_collide.c",
+      "sf3_source_commit": "06fe46ca5682429308d85e7a8c9f798995bff9ef",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gCollideY": "0x8011ECE8"
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceFrame",
+      "address": "0x80017570",
+      "size": 8,
+      "target_sha256": "997c251e609b12c456504efab684cb701d5fbfdd5503181190a12e87a7018129",
+      "source_path": "src/recovered/sf1_reuse_round29.c",
+      "sf1_retail_address": "0x800CD61C",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_observed_source_sha256": "7cb391847c301ade393680e1fcdcb732b8e38745553f28927d4c0c580f5f3a8c",
+      "sf2_prototype_address": "0x800174E0",
       "assembler_flags": []
     },
     {

@@ -89,6 +89,11 @@ main `d2cca54` supplied 87 named intervals and 74 unique SF2 hits, with no
 new unimported spans. Its `Poly4FTrans` adaptation retains the SF3-specific
 packet-word clear and relocated jump, rather than a new exact SF2 body.
 
-See the [shared-code batch](SHARED_CODE.md) for the twenty-one independently
+Round 29 checks SF3 main `06fe46c`: 89 named intervals, 76 unique SF2 hits,
+and two new collision setters. Their C independently matches all 28 retail
+bytes on both discs after separately tracing SF2's actual GP initialization
+and January global-symbol offsets. No SF3 absolute data address is reused.
+
+See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
