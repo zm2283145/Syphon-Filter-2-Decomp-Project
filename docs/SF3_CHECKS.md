@@ -698,6 +698,35 @@ SF3 `31b82fd`'s newly authenticated frame-node32 source/header delta
 is a separate queued lead, not a match. Its private ReInit attempt is
 not imported, reconstructed or credited here.
 
-See the [shared-code batch](SHARED_CODE.md) for the forty-six independently
+Round 80 independently adapts only SF3 `31b82fd`'s public
+`frame_update_node.c` blob `043dc1cbf957789e6fbe358f4f23df4592397b19`.
+Its complete32 C matches both actual inputs at `0x80024470` and the
+complete named January `0x800241B8` with unchanged first natural
+default CDK/G8/G0 source. The name and interval were excluded against
+both ledgers before compilation.
+
+Identity is not generic JAL-wrapper matching or a fixed address shift.
+The entire316 helper has one relocated-shape hit at `0x80023EC4`,
+corresponding to named January `0x80023C0C`. Its three closed J targets
+are +292/+292/+208, with genuine recursion and a genuine CompMatrixLV
+call. The latter's byte-identical mapped592 SDK context independently
+corroborates its entry; no SDK function boundary or C is inferred.
+The complete wrapper is unique with that real helper operand.
+Only the existing frame pointer is forwarded, including zero, and the
+full returned word is preserved. No guard, status filtering, argument
+or return narrowing, full frame layout, helper C or original formal
+ABI is introduced.
+
+All244 previous C bodies and byte credits remain unchanged, and all71
+previous shared rows are preserved. One own tangent metadata subrecord
+is explicitly corrected after independently checking SF3's boundary
+lead: FIXDiv's mapped184 context is closed division148 plus separate
+unnamed36, not one184-byte function. No source, binding or count changes
+follow from that correction. The newly authenticated SF3 `8a29b6f`
+tangent100 source/header is already canonical and is not imported,
+recompiled as a new candidate or credited again. No private SDK
+timebox source is consumed.
+
+See the [shared-code batch](SHARED_CODE.md) for the forty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

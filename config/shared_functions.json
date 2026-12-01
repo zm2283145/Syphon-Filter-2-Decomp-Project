@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and forty-six SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and forty-seven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -2020,6 +2020,75 @@
         "other_owners_reference_only": "gScreenOffset old8011CC70/native8011EDE0 is two LHU halfwords. POSITION old8013FC18/native8013E6A8 is4B BEFORE GsDISPENV, not an assumed member. No extra public alias/layout/C credit."
       },
       "behavior_notes": "Ordered LHUwidth/SHout then LHUheight/SHout, return0; ordinary nonvolatile mutable reads."
+    },
+    {
+      "name": "EGSFrameUpdateNode",
+      "address": "0x80024470",
+      "size": 32,
+      "source_path": "src/recovered/frame_update_node.c",
+      "linker_symbols": {
+        "iEGSFrameUpdateHierarchyAbove": "0x80023ec4"
+      },
+      "target_sha256": "3e413053d6dc10511592a8df05f7c1dd12d01e0cf22ce1c8ee6e63eea0e1de54",
+      "assembler_flags": [],
+      "sf3_source_commit": "31b82fd1347f0bb9393dd441392702cfd2e45021",
+      "sf3_retail_address": "0x80024C14",
+      "sf3_size": 32,
+      "sf3_source_path": "src/recovered/frame_update_node.c",
+      "sf3_source_git_blob": "043dc1cbf957789e6fbe358f4f23df4592397b19",
+      "sf2_prototype_address": "0x800241b8",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "61e93c84403f70925df2be5bd31a123a40af23ddb2a18e492abec90b788fbe2d",
+      "sf2_prototype_symbols": {
+        "iEGSFrameUpdateHierarchyAbove": "0x80023c0c"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "Pinned verified SF3 wrapper; include only changed. Existing SfFrame pointer is forwarded without any field access or added layout.",
+      "compiler_control": "Initial unchanged public C exact whole bothactual+whole namedoriginal under existing defaultCDK/G8/G0. No assembly, constraints, barriers, padding, profile grid, new flags or matcher changes.",
+      "native_identity_context": {
+        "helper": "0x80023ec4",
+        "original_helper": "0x80023c0c",
+        "helper_reference_bytes": 316,
+        "helper_native_sha256": "9afc937632fbdecb6b2fc2fbeb13075f92326fd381dc4bd41c8db552d3d3549f",
+        "helper_original_sha256": "fb3594ee767b805fb2bc37b65c08fc17a8634d71bfde7035302b239e2184c26e",
+        "helper_unique_shape_hits": [
+          "0x80023ec4"
+        ],
+        "closed_internal_jumps": [
+          {
+            "site_offset": 24,
+            "target_offset": 292
+          },
+          {
+            "site_offset": 48,
+            "target_offset": 292
+          },
+          {
+            "site_offset": 120,
+            "target_offset": 208
+          }
+        ],
+        "real_calls": [
+          {
+            "site_offset": 72,
+            "role": "genuine recursion"
+          },
+          {
+            "site_offset": 112,
+            "role": "CompMatrixLV"
+          }
+        ],
+        "sdk_mapped_context": {
+          "name": "CompMatrixLV",
+          "original": "0x800f4878",
+          "actual": "0x800f6918",
+          "mapped_reference_bytes": 592,
+          "sha256": "b6a850e357e62a8922bf569f213097c71e5296acca3365b7576e069e99d79957",
+          "limits": "Byte-identical complete mapped SDK reference only/no SDK C or original formal ABI credit."
+        },
+        "limits": "Entire unique316 helper context, closed internal J targets292/292/208, genuine recursiveJAL and byte-identical mapped CompMatrixLV592 context independently identify the callee. Wrapper32 is unique with that real call target, not genericJAL32/fixed-offset naming. No helper/SDK C, inferred SDK function boundary or full frame/ABI claim."
+      },
+      "behavior_notes": "Forward unchanged nullable frame pointer/A0 to genuine helper and forward FULL returned word; no null guard, status filtering, return narrowing, state allocation or extra call."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

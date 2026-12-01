@@ -87,8 +87,9 @@ SF2 state word. Three later SDK imports include a separately adapted
 80-byte packet-free variant. Two later ports add the 20-byte angle setter
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
-88/72-byte point-source controls and four graphics controls totaling132.
-All forty-six C bodies were adapted under SF3's MIT license
+88/72-byte point-source controls, four graphics controls totaling132,
+and a32-byte frame-node update wrapper.
+All forty-seven C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -110,6 +111,7 @@ the resulting bytes exactly.
 | `EGSDeviceGraphicsGetColorMode` | `0x80021F50` | `0x800217AC` | 20 |
 | `EGSDeviceGraphicsSetResolution` | `0x80021F64` | `0x800217C0` | 36 |
 | `EGSDeviceGraphicsGetResolution` | `0x80021F88` | `0x800217E4` | 32 |
+| `EGSFrameUpdateNode` | `0x80024C14` | `0x80024470` | 32 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -141,8 +143,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **5,068 exact main-code bytes** in
-70 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,100 exact main-code bytes** in
+71 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -289,6 +291,17 @@ prefix untouched and allocates nothing. ReInit, SDK callees, screen
 offset/position views, original container types and formal ABI receive
 no C credit. Upstream SF1 unverified algorithm ancestry is not an SF1
 C certificate; these132 bytes are counted once as SF3-derived.
+
+Round 80 adapts only SF3 `31b82fd`'s frame-node update wrapper, changing
+the include alone. Its complete32 bytes match both actual SF2 inputs
+and complete named January entry with unchanged initial natural
+CDK/G8/G0 C. The entire unique316-byte helper, closed internal jumps,
+recursive call and genuine SDK call independently establish the callee;
+neither the helper nor the SDK's mapped592 context adds C or an inferred
+SDK function boundary. The unchanged nullable pointer and full result
+are forwarded without any field access, guard or layout expansion.
+All244 previous C bodies and credits remain unchanged. The separate own
+tangent reference-boundary metadata correction148+36 adds no bytes.
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as
 SF3-derived C, not duplicated in the SF1 or native-core totals.

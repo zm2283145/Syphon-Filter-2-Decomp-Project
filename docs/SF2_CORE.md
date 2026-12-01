@@ -187,7 +187,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 173 routines add **20,304 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **25,372 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **25,404 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1516,11 +1516,14 @@ otherwise genuine `EGSMathFIXDiv(sine, cosine)` is stored and zero returned.
 No null-output guard, argument narrowing, angle units or original formal
 SDK ABI is inferred.
 
-The complete `rsin`60, `rcos`160 and fixed-division184 references are
+The complete `rsin`60, `rcos`160 and closed fixed-division148 references are
 independently checked for binding identity. Actual targets are `0x800F6574`,
 `0x800F64D4` and `0x80010698`; true named January targets are `0x800F44D4`,
 `0x800F4434` and `0x80010698`. Only genuine jumps/calls and consistently
-relocated table-load offsets differ; division184 is byte-identical.
+relocated table-load offsets differ. Division's mapped184 context is
+byte-identical but contains the closed148-byte entry plus a separate
+unnamed36-byte copy-like entry at `0x8001072C`. The division entry ends
+with JR/NOP at offsets140/144 and its normal CFG cannot reach that tail.
 These are reference evidence, not extra SDK/core C, table contents,
 capacity, immutability or whole-game runtime credit.
 
@@ -1538,6 +1541,15 @@ once; this was not a before-compiler exclusion. It and canonical
 normalize160 establish the following boundaries. All 239 previous rows
 and source bodies are preserved, with the shared ledger unchanged.
 Only tangent100 adds bytes, taking the own ledger to 173 / 20,304 bytes.
+
+Round 80 independently confirms SF3's SDK boundary clarification above
+and corrects the single existing tangent metadata subrecord from a
+claimed184-byte callee to division148 plus separate mapped-context36.
+Both actual inputs and the named original agree; an independent normal
+CFG walk establishes the closed boundary. Tangent100 source, bindings,
+target bytes and credit are unchanged, and neither SDK entry gains C
+or a tail name. All other own-ledger records remain unchanged. The new
+frame-node32 is SF3-derived shared C, not another own-core routine.
 
 Rebuild against the local retail executable:
 

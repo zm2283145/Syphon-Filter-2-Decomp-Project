@@ -454,3 +454,12 @@ four independently verified graphics controls. The upstream SF1 getter
 and unverified setter-algorithm attribution remain ancestry, not a new
 SF1 C certificate or import. All twenty-five canonical SF1-derived
 functions, source bodies and APIs remain unchanged and counted once.
+
+Round 80 authenticates only the new affected SF1 `dfe9c8a`
+`point_source_control.c` blob. On92/Off76 have canonical SF2 counterparts
+On88/Off72 already, so no additional import, compiler search or duplicate
+credit is taken. Their different absolute-address materialization is
+not asserted equivalent. No unchanged SF1 source cohort or private draft
+is reread. The separately corrected own SF2 tangent SDK reference is
+mapped184 context / closed148 division / separate unnamed36, not a new
+SF1 implementation or extra SDK C.
