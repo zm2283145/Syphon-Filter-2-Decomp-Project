@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and fifty SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty-five SF1-derived and fifty-one SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -2808,6 +2808,333 @@
         "engine_identity": "Named min18 address relationship old8010A300/actual8010C3B4, distinct SDK GsIDMATRIX; no file/runtime contents or immutability claim. Canonical Transpose64 reused and counted once, no provider500/SDK C."
       },
       "behavior_notes": "Genuine provider500 receives unchanged full frame/relative and min32 local, supported by actual providerSW28 not stack padding. Signed LH4/10/16 become three FULL32 output words0/4/8 to mandatory real12 output; no added guard, narrowing, Euler/angle units, success, allocation or capacity. Ignore provider returned word and return zero, not a new success guarantee."
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "address": "0x80025288",
+      "size": 176,
+      "target_sha256": "ee45138e3781b2b02fb9ddaeae043b69f9d749bc2bdc6b5f02844b180797276b",
+      "source_path": "src/recovered/frame_get_local_axes.c",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024490"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "87a0a931be7b8c8937cd360cb5c51eff0910e1cb",
+      "sf3_retail_address": "0x80025A2C",
+      "sf3_size": 176,
+      "sf3_source_path": "src/recovered/frame_get_local_axes.c",
+      "sf3_source_git_blob": "cfb87b0ad55f06505127232b56f60bc43d184610",
+      "sf3_header_git_blob": "55b55d2bb3bab31e12a1fd31c95ee35979b9ab7e",
+      "sf1_ancestry": "SF3 credits ONLY public UNVERIFIED SF1game_batch32/e7879855 algorithm at e4a31; not an SF1 native C certificate. No SF1 source/header/guest adapter read or imported here; direct verified source is pinned publicSF3 only/countonce.",
+      "sf2_prototype_address": "0x80024fd0",
+      "sf2_prototype_size": 176,
+      "sf2_prototype_sha256": "71a47082d37e8d833b789becee8aa3043497648cfdabc3304cb98b974db456e2",
+      "sf2_prototype_symbols": {
+        "EGSFrameGetRotationMatrix": "0x800241d8"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLY include and existing minview identifiers changed; all five fullpointer parameters, body/casts/outputorder preserved. Existing min32 rotation/min12 vector/Frame views unchanged; no newtypes.",
+      "compiler_control": "FIRST mechanically adapted public C exact wholeBOTHactual+wholetrueJanuary under unchanged defaultCDK/G8/G0; no flags/profilegrid/assembly/qualifiers/barriers/constraints/padding/ABI forcing/matcher changes.",
+      "native_identity_context": {
+        "axes": {
+          "name": "EGSFrameGetLocalAxes",
+          "original": "0x80024fd0",
+          "actual": "0x80025288",
+          "size": 176,
+          "original_sha256": "71a47082d37e8d833b789becee8aa3043497648cfdabc3304cb98b974db456e2",
+          "actual_sha256": "ee45138e3781b2b02fb9ddaeae043b69f9d749bc2bdc6b5f02844b180797276b",
+          "unique_complete_shape_hits": [
+            "0x80025288"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 32,
+              "name": "EGSFrameGetRotationMatrix",
+              "original": "0x800241d8",
+              "actual": "0x80024490"
+            }
+          ],
+          "closed_internal_jumps": []
+        },
+        "genuine_rotation_provider": {
+          "name": "EGSFrameGetRotationMatrix",
+          "original": "0x800241d8",
+          "actual": "0x80024490",
+          "size": 500,
+          "original_sha256": "6df2c74b8d8ef40621bfbab83eda6ff4cb37c802499f619c893839d76a29c332",
+          "actual_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+          "unique_complete_shape_hits": [
+            "0x80024490"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 304,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 348,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 388,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 172,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 288,
+              "target_offset": 396
+            },
+            {
+              "site_offset": 340,
+              "target_offset": 396
+            }
+          ],
+          "explicit_data_address_relocations": [
+            {
+              "site_offset": 40,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a300",
+              "actual": "0x8010c3b4"
+            },
+            {
+              "site_offset": 56,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a302",
+              "actual": "0x8010c3b6"
+            },
+            {
+              "site_offset": 72,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a304",
+              "actual": "0x8010c3b8"
+            },
+            {
+              "site_offset": 88,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a306",
+              "actual": "0x8010c3ba"
+            },
+            {
+              "site_offset": 104,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a308",
+              "actual": "0x8010c3bc"
+            },
+            {
+              "site_offset": 120,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30a",
+              "actual": "0x8010c3be"
+            },
+            {
+              "site_offset": 136,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30c",
+              "actual": "0x8010c3c0"
+            },
+            {
+              "site_offset": 152,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a30e",
+              "actual": "0x8010c3c2"
+            },
+            {
+              "site_offset": 168,
+              "name": "gEGSIdentityMatrix",
+              "original": "0x8010a310",
+              "actual": "0x8010c3c4"
+            }
+          ]
+        },
+        "genuine_complete_caller": {
+          "name": "iCameraScale",
+          "original": "0x800313f4",
+          "actual": "0x800310f4",
+          "size": 260,
+          "original_sha256": "ba64aff908d1a5fbdfe13d38ef3f3feb4405dccd9d42c372235adcc45e3004b6",
+          "actual_sha256": "8e2ef7bd3322765091fbb79e35b658926a9717a695bd1962efaa9675d60ec3ce",
+          "unique_complete_shape_hits": [
+            "0x800310f4"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 60,
+              "name": "EGSFrameGetLocalAxes",
+              "original": "0x80024fd0",
+              "actual": "0x80025288"
+            },
+            {
+              "site_offset": 72,
+              "name": "EGSMathFIXMul",
+              "original": "0x80010654",
+              "actual": "0x80010654",
+              "mapped_reference_bytes": 68,
+              "reference_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+              "limits": "Mapped callee context independently identical allthree; no inferred entry boundary or C credit."
+            },
+            {
+              "site_offset": 88,
+              "name": "EGSMathFIXMul",
+              "original": "0x80010654",
+              "actual": "0x80010654",
+              "mapped_reference_bytes": 68,
+              "reference_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+              "limits": "Mapped callee context independently identical allthree; no inferred entry boundary or C credit."
+            },
+            {
+              "site_offset": 104,
+              "name": "EGSMathFIXMul",
+              "original": "0x80010654",
+              "actual": "0x80010654",
+              "mapped_reference_bytes": 68,
+              "reference_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+              "limits": "Mapped callee context independently identical allthree; no inferred entry boundary or C credit."
+            },
+            {
+              "site_offset": 120,
+              "name": "EGSMathFIXMul",
+              "original": "0x80010654",
+              "actual": "0x80010654",
+              "mapped_reference_bytes": 68,
+              "reference_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+              "limits": "Mapped callee context independently identical allthree; no inferred entry boundary or C credit."
+            },
+            {
+              "site_offset": 136,
+              "name": "EGSMathFIXMul",
+              "original": "0x80010654",
+              "actual": "0x80010654",
+              "mapped_reference_bytes": 68,
+              "reference_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+              "limits": "Mapped callee context independently identical allthree; no inferred entry boundary or C credit."
+            },
+            {
+              "site_offset": 152,
+              "name": "EGSMathFIXMul",
+              "original": "0x80010654",
+              "actual": "0x80010654",
+              "mapped_reference_bytes": 68,
+              "reference_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+              "limits": "Mapped callee context independently identical allthree; no inferred entry boundary or C credit."
+            },
+            {
+              "site_offset": 180,
+              "name": "EGSFrameSetLocalAxes",
+              "original": "0x80025080",
+              "actual": "0x80025338"
+            }
+          ],
+          "closed_internal_jumps": []
+        },
+        "caller_setter_context": {
+          "name": "EGSFrameSetLocalAxes",
+          "original": "0x80025080",
+          "actual": "0x80025338",
+          "size": 136,
+          "original_sha256": "aec1bd2bab0c22e0b3b281b1e9b0d193b97e61662791fdac41901cb361c045ab",
+          "actual_sha256": "f0a9846c5271e4a7bd791cc6d99e0fb61b78926941a7f51779bff4a52c3e9804",
+          "unique_complete_shape_hits": [
+            "0x80025338"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 112,
+              "name": "EGSFrameSetRotationMatrix",
+              "original": "0x8002473c",
+              "actual": "0x800249f4"
+            }
+          ],
+          "closed_internal_jumps": []
+        },
+        "setter_full_provider": {
+          "name": "EGSFrameSetRotationMatrix",
+          "original": "0x8002473c",
+          "actual": "0x800249f4",
+          "size": 792,
+          "original_sha256": "c9d542e7d5ed102e68a5b4ba4cb1537de7b840408b64f4f6718415aeab92e072",
+          "actual_sha256": "3c3c57f19ee9dfa83c873e30fe6874c38fa8dd254a2891c7097adfc2a8398325",
+          "unique_complete_shape_hits": [
+            "0x800249f4"
+          ],
+          "real_calls": [
+            {
+              "site_offset": 288,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 420,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            },
+            {
+              "site_offset": 440,
+              "name": "TransposeMatrix",
+              "original": "0x800f42c4",
+              "actual": "0x800f6364"
+            },
+            {
+              "site_offset": 540,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            },
+            {
+              "site_offset": 576,
+              "name": "MulMatrix0",
+              "original": "0x800f4d58",
+              "actual": "0x800f6df8"
+            }
+          ],
+          "closed_internal_jumps": [
+            {
+              "site_offset": 32,
+              "target_offset": 764
+            },
+            {
+              "site_offset": 264,
+              "target_offset": 548
+            },
+            {
+              "site_offset": 384,
+              "target_offset": 540
+            },
+            {
+              "site_offset": 400,
+              "target_offset": 540
+            },
+            {
+              "site_offset": 556,
+              "target_offset": 700
+            },
+            {
+              "site_offset": 584,
+              "target_offset": 704
+            }
+          ],
+          "explicit_data_address_relocations": []
+        },
+        "native_fifth_pointer": {
+          "caller": "Wholeunique260 actual800310F4/original800313F4: SP+56 ->S1 at52, SW S1,SP+16 at56, genuineAxesJAL at60. Fixed4BDA12F7 literal kept whole/nonmasked.",
+          "callee": "Wholeunique176 actual80025288/original80024FD0: SP-64 at0, LW S2,SP+80 at24 equals incomingSP+16; S2 is mandatory thirdvector output via SW0/4/8. This independently proves nativeFIFTH FULLpointerword, not guestABI variable names or guessed parameter count.",
+          "limits": "Existing12byte minimum output view only; camera local pointer spacing does not establish a16byte vector type or padding. Real500 provider SW28 requires min32 local, not stackpadding."
+        },
+        "limits": "Independent wholeactual+January caller/callee/nativefifthword context verified BEFORE C; no new caller/provider/SDK C credit or complete original formalABI/type/allocation claim."
+      },
+      "behavior_notes": "Full frame/relative forwarded to genuine500 provider/min32 local (actualSW28 independently proves32, not padding). NativeFIFTH fullpointer independently proved by uniquewhole260 caller SP56pointer->SWSP16 and getterSP-64/LWSP80->thirdvectorSW0/4/8 BEFOREC; not guest variablea9 or guessedformalABI. Signed LHgroups0/6/12 THEN2/8/14 THEN4/10/16 become three ordered fullwordgroups X/Y/Z. Mandatory min12 each/no guards; ignore providerresult/return0, not success/units/normalization/fulllayout/allocation. ExistingcanonicalZ80 countedonce; no caller260/setter136/providers500/792/SDK C."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

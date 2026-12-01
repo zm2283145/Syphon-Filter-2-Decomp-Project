@@ -192,7 +192,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
 These 178 routines add **21,156 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,452 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **26,628 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1692,6 +1692,13 @@ the entire75-record shared ledger, canonical inverse184 and transpose64
 remain unchanged and counted once. No new types, assembly, constraints,
 qualifiers, barriers, padding, flags, ABI forcing or matcher changes
 are introduced.
+
+Round 89 adds only the separately validated SF3-derived LocalAxes176
+reader. The entire178-function own ledger /21,156 bytes, position300,
+point/vector232, canonical inverse184 and transpose64 remain unchanged
+and counted once. Existing frame/min32 matrix/min12 vector views are
+reused without new types; provider500, camera caller260 and setter136
+remain reference-only rather than new own or SDK C.
 
 Rebuild against the local retail executable:
 

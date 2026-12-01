@@ -850,6 +850,46 @@ call evidence and full provider context require independent SF2 checks.
 Only the new public source/header delta is read; no unchanged cohort,
 guest adapter or private provider/parent/SDK draft is consumed.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty independently
+Round 89 adapts ONLY that public `87a0a93` LocalAxes176 source/header
+delta. Include and existing minimum-view identifiers are the only
+source changes. The complete named January `0x80024FD0`/176 interval
+has one full retail counterpart at `0x80025288`; its genuine call binds
+the independently rechecked complete500 provider at `0x80024490`.
+The entire provider context, not a generic wrapper or fixed shift,
+establishes the role. Its SW+28 requires a minimum32-byte local; all
+existing frame/matrix/vector views remain unchanged.
+
+The complete `iCameraScale`260 caller is independently unique at
+actual `0x800310F4` / January `0x800313F4`, with the fixed
+`0x4BDA12F7` literal retained, not masked. All real calls are bound:
+getter176, unchanged mapped fixed-multiply context and genuine
+setter136 at actual `0x80025338` / January `0x80025080`. Setter's
+relocated call is explicitly tied to the independently rechecked
+full792 provider, not treated as an identical-byte SDK context.
+There are no arbitrary relocation masks or new matcher policies.
+
+BEFORE C, the caller's SP+56 pointer is followed through SW at SP+16
+into the actual getter: SP delta-64 and LW at SP+80 recover that same
+incoming fifth FULL pointer word, then its three output stores use
+offsets0/4/8. This proves native five-argument dataflow independently,
+not from a guest variable named `a9`, host adaptation or guessed ABI.
+Camera temporary spacing does not establish a16-byte vector or padding.
+
+The getter ignores the provider result and writes signed halfword
+groups0/6/12 THEN2/8/14 THEN4/10/16 as ordered FULL word groups
+X/Y/Z to three mandatory minimum12-byte outputs, then returns zero.
+No guards, success guarantee, units, normalization or original complete
+layout/allocation/formal ABI is added. The existing local-Z80 stays
+canonical and counted once; caller260, setter136, providers500/792
+and SDK context gain no C credit.
+
+FIRST mechanically adapted public C matches both actual inputs and
+the whole named original under unchanged default CDK/G8/G0.
+Only176 adds SF3 credit, now51 functions /4,088 main bytes. All253
+previous rows/bodies/APIs and the entire own178 ledger stay unchanged.
+No new types, assembly, qualifiers, barriers, constraints, padding,
+flags, ABI forcing, private drafts or matcher changes are used.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty-one independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

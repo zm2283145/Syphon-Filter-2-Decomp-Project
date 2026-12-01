@@ -88,8 +88,9 @@ SF2 state word. Three later SDK imports include a separately adapted
 and 124-byte HMD request, followed by the 88-byte camera-gated life/color
 initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
-and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers.
-All fifty C bodies were adapted under SF3's MIT license
+and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
+and one176-byte local-axes reader.
+All fifty-one C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -115,6 +116,7 @@ the resulting bytes exactly.
 | `EGSFrameRotateLocalYXZ` | `0x8002504C` | `0x800248A8` | 36 |
 | `EGSFrameGetOrientation` | `0x80025758` | `0x80024FB4` | 80 |
 | `EGSFrameGetLocalZ` | `0x800259DC` | `0x80025238` | 80 |
+| `EGSFrameGetLocalAxes` | `0x80025A2C` | `0x80025288` | 176 |
 | `EGSHogGetBlock` | `0x800276D4` | `0x80026D28` | 112 |
 | `EGSHogGetBlockSize` | `0x80027744` | `0x80026D98` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80027AB8` | `0x8002710C` | 304 |
@@ -359,6 +361,22 @@ SF3 `87a0a93`'s newly published LocalAxes176 source and required
 header delta are authenticated future leads only, pending independent
 SF2 whole-function and native five-argument evidence. Its unverified
 SF1 algorithm ancestry is not an SF1 or SF2 match certificate.
+
+Round 89 independently validates that one public SF3 `87a0a93`
+176-byte local-axes body. Only include/minimum-view identifiers change;
+existing32-byte matrix/12-byte vector/frame views are reused. The full
+unique176 getter,500 provider,260 camera caller,136 setter and792 setter
+provider independently establish its role before C. The caller publishes
+SP+56 at SP+16; getter SP-64/LW+80 and third-vector stores prove the
+native fifth full pointer, not a guest argument name or guessed ABI.
+Signed halfword groups X/Y/Z become nine ordered fullword stores;
+the provider result is ignored and zero is returned without new guards
+or normalization/units claims. FIRST natural CDK/G8/G0 public C matches
+both actual inputs and the complete named original. No caller/provider/
+setter/SDK C is added and canonical local-Z80 is counted once.
+All253 old rows/bodies/APIs remain unchanged. Only176 adds SF3 C,
+now51 main functions /4,088 bytes; SF1 stays24 main /1,384 bytes
+plus one overlay /52 bytes. The own178-function ledger is unchanged.
 
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as

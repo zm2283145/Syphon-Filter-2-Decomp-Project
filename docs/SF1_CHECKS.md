@@ -505,3 +505,12 @@ and SDK context, not a new SF1 import. All SF1-derived credits and APIs
 remain unchanged. The new SF3 LocalAxes176 public algorithm credits
 an unverified SF1 lead; it is only queued for separate SF2 validation,
 not an SF1 or SF2 C certificate.
+
+Round 89 rechecks SF1 `e4a31f7`, with no new native/header source delta.
+Only authenticated SF3 `87a0a93` LocalAxes176 C and its required
+header delta are adapted. SF3 credits the public UNVERIFIED SF1
+`game_batch32`/`e7879855` algorithm; no SF1 source, guest adapter or
+native C certificate is read or imported here. SF2 independently proves
+the native fifth full pointer word through the genuine complete caller
+and callee before compiling. The new176 is counted only as SF3-derived;
+all25 SF1-derived records, bodies, APIs and credits remain unchanged.
