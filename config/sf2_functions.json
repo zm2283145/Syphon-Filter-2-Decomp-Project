@@ -368,7 +368,7 @@
           "retail_address": "0x80025B48",
           "size": 180,
           "unique_relocation_normalized_retail_context": true,
-          "notes": "SetHeap/GetHeap followed by the uncredited 156-byte EGSListInit; exact opcode/register/control-flow shape with only data/GP/J26 relocations."
+          "notes": "SetHeap/GetHeap followed by the independently credited 156-byte EGSListInit; exact opcode/register/control-flow shape with only data/GP/J26 relocations. The comparison window receives no additional matching credit."
         },
         "paired_calls": [
           {
@@ -418,6 +418,61 @@
           "0x8002A484"
         ]
       },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSListInit",
+      "address": "0x80025B60",
+      "size": 156,
+      "target_sha256": "f9450877a61d9740d675ed05dd48cca9cf431def0524ad83481d26a1f91f27e1",
+      "source_path": "src/recovered/core_round42.c",
+      "sf2_prototype_address": "0x80025944",
+      "sf2_prototype_size": 156,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "tempList": "0x801210A4",
+        "listCache": "0x8011CCD8",
+        "listCount": "0x8011CCDC"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "tempList": "0x801236B4",
+        "listCache": "0x8011EE38",
+        "listCount": "0x8011EE3C"
+      },
+      "bounded_pool_evidence": {
+        "node_count": 880,
+        "node_size": 12,
+        "observed_size": 10560,
+        "value_offset": 0,
+        "previous_offset": 4,
+        "next_offset": 8,
+        "notes": "Observed loop storage and halfword count reset; not a claim about original C declarations or allocation types."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x0",
+          "0xC",
+          "0x2C",
+          "0x40",
+          "0x54",
+          "0x64",
+          "0x70",
+          "0x8C",
+          "0x90"
+        ],
+        "prototype_internal_jump_offsets": [
+          "0x30",
+          "0x58"
+        ],
+        "retail_direct_callers": [
+          "0x8001270C"
+        ]
+      },
+      "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "--dont-force-G0"
       ]
@@ -1060,6 +1115,82 @@
       "source_path": "src/recovered/core_round14.c",
       "sf2_prototype_address": "0x800F66A4",
       "assembler_flags": []
+    },
+    {
+      "name": "snd_SetGlobalExcite",
+      "address": "0x800F9210",
+      "size": 40,
+      "target_sha256": "dbc31cefad407de15824f4a475e8f5a8a1ebdbb621651460ad3d4df993fd1184",
+      "source_path": "src/recovered/core_round42.c",
+      "sf2_prototype_address": "0x800F7170",
+      "sf2_prototype_size": 40,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_global_excite": "0x8011D240"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_global_excite": "0x8011F394"
+      },
+      "source_lead": {
+        "repository": "zm2283145/Syphon-Filter-Decompilation",
+        "source_commit": "cf2d4cd74e73fb93215aede6f016810e81651a4f",
+        "source_path": "src/recovered/upstream_named_reuse.c",
+        "source_name": "SetGlobalExcite",
+        "notes": "Lead only, no SF1 C import. SF1 clamps a low-byte argument and returns that value. Actual SF2 clamps the full signed argument to 0..127 and has a store-only reconstruction."
+      },
+      "data_alias_notes": "sf2_global_excite is an analysis alias for the actual shared setter/getter word; no original global name or type is inferred.",
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "unique_relocation_normalized_named_pair_size": 52,
+        "prototype_data_relocation_offsets": [
+          "0x1C"
+        ],
+        "retail_direct_callers": [
+          "0x8008D654",
+          "0x8008E450",
+          "0x8008E4A0"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "snd_GetGlobalExcite",
+      "address": "0x800F9238",
+      "size": 12,
+      "target_sha256": "0e197306efb796712ae01d68e22d628032aa66c9dfa86a5b142858566101fcf0",
+      "source_path": "src/recovered/core_round42.c",
+      "sf2_prototype_address": "0x800F7198",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf2_global_excite": "0x8011D240"
+      },
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf2_global_excite": "0x8011F394"
+      },
+      "source_lead": {
+        "repository": "zm2283145/Syphon-Filter-Decompilation",
+        "source_commit": "cf2d4cd74e73fb93215aede6f016810e81651a4f",
+        "source_path": "src/recovered/upstream_named_reuse.c",
+        "source_name": "GetGlobalExcite",
+        "notes": "Lead only, no SF1 C import. SF1 reads an unsigned byte; the independently mapped SF2 API reads the complete word."
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": [
+          "0x0"
+        ],
+        "retail_direct_callers": [
+          "0x8008E474"
+        ]
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
     {
       "name": "snd_CDPosToLong",

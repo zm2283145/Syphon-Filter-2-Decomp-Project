@@ -137,3 +137,15 @@ not proof that relocated variants are absent. Six independently
 reconstructed SF2 memory routines are shared with their own retail
 GP/boundary/BIOS bindings and explicit January assertion/allocator
 differences. Identical Free/SetHeap bodies retain separate entry proof.
+
+Round 42 checks the SF1 tree at `cf2d4cd`: 187 ledger functions,
+20 unique SF2 raw hits, and no new unimported spans. Current source
+differs from the recorded ledger build, so this scan does not certify
+those edits. Its excitation source lead now identifies independently
+reconstructed SF2 APIs, not SF1 C imports: SF2 clamps a full signed
+argument to 0..127 with a store-only setter and reads the full word,
+whereas SF1 uses a low-byte argument, returned value, and unsigned-byte
+getter. Complete SF2 prototype intervals, actual data and callers,
+and two-disc exact C comparisons establish the distinct 40/12-byte pair.
+The new independently exact 156-byte list initializer is also shared
+as a source lead with its measured pool layout and bounds.

@@ -6,6 +6,10 @@
 /* Bounded views of observed PS1 memory. Original type names are unknown. */
 typedef uint32_t SfAddress;
 typedef struct SfOffset4 { uint32_t word[4]; } SfOffset4;
+typedef struct SfListNode {
+    uint32_t value;
+    SfAddress previous, next;
+} SfListNode;
 typedef struct SfAnim {
     uint8_t unknown_00[0x0c];
     SfAddress frame;
@@ -151,6 +155,7 @@ void CollisionClearFakeFaces(const uint8_t *object);
 uint32_t IsWideDoor(const uint8_t *gobj);
 uint32_t iBonesModGetSkeletonState(uint8_t a0, uint8_t a1, uint8_t a2,
                                    uint8_t a3, uint8_t a4, uint8_t a5);
+void EGSListInit(void);
 uint8_t *EGSListFind(const uint8_t *list, const uint8_t *end, uint32_t value);
 void BFSet(uint32_t *dst, const uint32_t *src, int32_t bits);
 uint32_t BFCompEQ(const uint32_t *data, const uint32_t *mask, int32_t bits);
@@ -289,6 +294,10 @@ extern uint32_t gStaticChunk;
 extern uint32_t gStaticChunkEnd;
 extern uint32_t gEndOfMemory;
 extern uint8_t sf2_static_chunk_start[];
+extern SfListNode tempList[880];
+extern SfAddress listCache;
+extern uint16_t listCount;
+extern int32_t sf2_global_excite;
 extern uint8_t gTerrainStreamPause;
 extern uint8_t cdError[];
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
@@ -318,5 +327,7 @@ void EGSMemSetHeap(SfAddress address);
 SfAddress EGSMemGetHeap(void);
 void *memset(void *destination, int32_t value, uint32_t count);
 void UnpauseTerrainStream(void);
+void snd_SetGlobalExcite(int32_t value);
+int32_t snd_GetGlobalExcite(void);
 
 #endif

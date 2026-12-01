@@ -33,6 +33,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSMemFree` | `0x80025B3C` | 12 | Restores the heap cursor to the supplied guest address |
 | `EGSMemSetHeap` | `0x80025B48` | 12 | Independently called cursor setter, genuinely byte-identical to `EGSMemFree` |
 | `EGSMemGetHeap` | `0x80025B54` | 12 | Returns the current heap guest address |
+| `EGSListInit` | `0x80025B60` | 156 | Initializes the observed 880-node doubly linked free pool, clears values/count, and publishes its head |
 | `EGSListFind` | `0x80025BFC` | 64 | Finds a linked list node by pointer or its leading word |
 | `EGSMiscMemset` | `0x80025E40` | 68 | Expands one byte across a word and fills complete four-byte chunks |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | 176 | Computes three signed fixed-point displacement/normal products and stores their wrapped sum |
@@ -98,14 +99,16 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `CdIntToPos` | `0x800F8268` | 260 | Converts a signed sector count plus 150 to three BCD position bytes |
 | `CdPosToInt` | `0x800F836C` | 128 | Decodes three BCD position bytes and subtracts 150 |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | 56 | Scales a signed pitch value through the observed integer ratio |
+| `snd_SetGlobalExcite` | `0x800F9210` | 40 | Clamps the full signed argument to 0..127 and stores the complete word |
+| `snd_GetGlobalExcite` | `0x800F9238` | 12 | Reads the complete excitation word, not SF1's unsigned low-byte API |
 | `snd_CDPosToLong` | `0x800F9A94` | 128 | Separately mapped sound copy of the BCD-position decoder |
 | `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **8,432 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **11,632 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **8,640 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **11,840 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -349,7 +352,40 @@ pairs January `0x80026B8C` with retail `0x80026B44`, distinguishing Free.
 SetHeap is corroborated by the separate `SysChangeLevel` and
 `iSysStartState` call pairs and the unique 180-byte relocated
 SetHeap/GetHeap/list-init neighborhood. Its following 156-byte
-`EGSListInit` remains uncredited comparison evidence.
+`EGSListInit` is comparison evidence for that round; Round 42 independently
+promotes its C without counting the neighborhood twice.
+
+Round 42 adds three independently reconstructed bodies from
+`core_round42.c`, totaling 208 bytes. Each complete retail interval is
+unique and independently compiles exactly against both actual discs.
+`EGSListInit` uses the existing PSX compiler profile and real `-G8`
+assembly to retain the original offset-based loop. Its complete
+156-byte January interval differs only by data/GP relocations and
+two internal jumps. Actual instructions establish `tempList` at
+`0x801236B4`, head word `listCache` at `0x8011EE38`, and the halfword
+`listCount` reset at `0x8011EE3C`. The bounded node view has value,
+previous, and next words at offsets 0, 4, and 8. The observed 10,560-byte
+loop initializes exactly 880 nodes, with null first-previous and
+last-next links, zero values, and the published pool head. The existing
+list finder independently agrees on the value and next offsets.
+No original allocation type or scalar signedness is inferred.
+
+The excitation pair follows SF1's `cf2d4cd` source lead but is not an SF1
+C import. January explicitly names `snd_SetGlobalExcite` and
+`snd_GetGlobalExcite` at `0x800F7170` and `0x800F7198`; their full
+52-byte pair uniquely locates retail `0x800F9210` and `0x800F9238`
+after only the two actual GP load/store relocations. Three setter
+callers and one return-consuming getter caller corroborate those entries.
+SF2 clamps the entire signed argument to 0..127 and uses a store-only
+setter reconstruction; SF1 instead clamps a low-byte argument and
+returns its value. SF2's getter performs a full word load, not SF1's
+unsigned byte load. Actual retail binds the shared word at `0x8011F394`
+(GP `+0x730`), versus January `0x8011D240` (GP `+0x774`).
+The scalar name is an analysis alias, not a recovered global symbol.
+Both CDK C bodies use real `-G8` assembly; the setter's empty memory
+barrier retains the store before the empty return delay slot.
+SF3 independently published its own corresponding API variant in
+`706b3b3`; no SF3 C or binding was copied here.
 
 Rebuild against the local retail executable:
 

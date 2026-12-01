@@ -184,6 +184,20 @@ SF2 comparisons. Both heap-reset entries are proved despite identical
 bytes. The independently recovered SetHeap/GetHeap pair and the complete
 memory-module source are shared for SF3's own validation.
 
+Round 42 checks the active SF3 tree at `706b3b3`: 141 candidate intervals,
+100 unique SF2 raw hits, and one new raw candidate; the scan alone
+does not certify source edits. Its `snd_GetGlobalExcite` bytes occur
+at SF2 `0x80104D30`, but that getter reads GP `+0x800`, a different
+word (`0x8011F464`). It is not the independently named SF2 excitation
+getter at `0x800F9238`, which reads GP `+0x730` (`0x8011F394`).
+The anonymous SDK getter remains unpromoted; matching three instructions
+does not establish cross-game global identity.
+SF2's actual 40/12-byte excitation APIs were independently reconstructed
+from their complete named January pair and actual callers, with no SF1
+or SF3 C import. The new exact 156-byte SF2 list initializer is shared
+for SF3's own layout and bound checks; SF3's reported following interval
+is a different size and must not be assumed equivalent.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
