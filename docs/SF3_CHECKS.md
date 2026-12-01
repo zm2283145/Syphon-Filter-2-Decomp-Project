@@ -49,6 +49,11 @@ The active SF3 peer also reported its independent adaptation of the
 previous three SF2 packet builders in `499d762`. Those SF3 bodies have
 different packet initialization instructions, not new exact SF2 matches.
 
+The round-23 check after the translucent packet and NPC path helpers again
+found 60 unique hits and only the unverified `SpriteRecenterMulti` span.
+The active peer's `6e96b15` packet adaptations also require SF3-specific
+initialization and do not supply a new exact SF2 body.
+
 See the [shared-code batch](SHARED_CODE.md) for the fourteen independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

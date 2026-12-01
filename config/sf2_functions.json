@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Forty-six January 17 SF2 prototype named intervals have one aligned exact retail hit each. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
+  "evidence": "Forty-eight January 17 SF2 prototype names are attributed to reviewed retail intervals. Forty-seven intervals have unique aligned exact prototype-byte hits; EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop from the prototype interval.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -37,6 +37,15 @@
       "target_sha256": "1adab796748734c41732f2771d97630a9a7c8ad74bd6c25d77ec31e26f34141c",
       "source_path": "src/recovered/display_packets_round22.c",
       "sf2_prototype_address": "0x80012984",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayBuildPoly4FTrans",
+      "address": "0x80012A20",
+      "size": 100,
+      "target_sha256": "29509a7f62880594e394d88ab58d92d3da12c8fe0321fbc3ef96c7b814b93396",
+      "source_path": "src/recovered/core_round23.c",
+      "sf2_prototype_address": "0x800129C0",
       "assembler_flags": []
     },
     {
@@ -308,6 +317,18 @@
       "source_path": "src/recovered/npc_slot.c",
       "sf2_prototype_address": "0x800856C0",
       "assembler_flags": []
+    },
+    {
+      "name": "NPCPathDeltaToAction",
+      "address": "0x8007C30C",
+      "size": 76,
+      "target_sha256": "2c8c0a42d7ae003ac3958081eade826acaa429d68e4b591b8aa593dc06a0bfa8",
+      "source_path": "src/recovered/core_round23.c",
+      "sf2_prototype_address": "0x8007B0E0",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14"
+      }
     },
     {
       "name": "npcForcePath",

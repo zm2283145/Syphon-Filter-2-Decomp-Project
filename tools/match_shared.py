@@ -59,6 +59,26 @@ def target_code(image, address, size):
     return image[offset:offset + size]
 
 
+def linker_script(address, name, symbols):
+    if not isinstance(symbols, dict):
+        raise ValueError("Linker symbols must map names to PS1 addresses")
+    assignments = []
+    for symbol, value in symbols.items():
+        if (not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
+                or symbol == name):
+            raise ValueError(f"Invalid external linker symbol: {symbol}")
+        if (not isinstance(value, str)
+                or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
+                or not 0x80010000 <= int(value, 16) < 0x80200000
+                or int(value, 16) % 4):
+            raise ValueError(f"Invalid external PS1 address: {symbol}")
+        assignments.append(f"{symbol} = {value};\n")
+    return ("".join(assignments)
+            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
+            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
+            "*(.comment) *(.gnu.attributes) } }\n")
+
+
 def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
     config = json.loads(manifest.read_text(encoding="utf-8"))
     build_root = ROOT / "local/build" / manifest.stem
@@ -123,9 +143,8 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
                  "-o", relative(obj_path)], stdin=assembly, cwd=ROOT, check=True
             )
         ld_path.write_text(
-            f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
-            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
-            "*(.comment) *(.gnu.attributes) } }\n", encoding="utf-8"
+            linker_script(address, name, function.get("linker_symbols", {})),
+            encoding="utf-8"
         )
         subprocess.run(
             ["mipsel-linux-gnu-ld", "-T", relative(ld_path), "-e", name,

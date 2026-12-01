@@ -1,7 +1,9 @@
 # SF2-specific core batches
 
-Forty-six January 17 SF2 prototype linker-map names have one aligned exact-byte
-interval in the supplied NTSC-U retail main executable. Their MIPS code was
+Forty-eight January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Forty-seven
+have one aligned exact prototype-byte hit; `EGSDisplayBuildPoly4FTrans`
+differs only by a relocated internal jump. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
 the retail function bytes. Each function matched in full on both retail discs.
@@ -12,6 +14,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDisplayBuildPoly3FT` | `0x80012954` | 76 | Builds a flat textured triangle packet from color, coordinates, and packed UV words |
 | `EGSDisplayBuildPoly3G` | `0x800129A0` | 68 | Builds a shaded triangle packet with three colors and coordinates |
 | `EGSDisplayBuildPoly4F` | `0x800129E4` | 60 | Builds a flat quadrilateral packet from color and four coordinates |
+| `EGSDisplayBuildPoly4FTrans` | `0x80012A20` | 100 | Builds a flat quadrilateral and enables blending for modes below four |
 | `EGSDisplayBuildPoly4G` | `0x80012BF8` | 84 | Builds a shaded quadrilateral packet with four colors and coordinates |
 | `EGSDisplayBuildLineG` | `0x80012C4C` | 52 | Builds a shaded line packet with two colors and coordinates |
 | `EGSDisplayBuildLineF` | `0x80012C80` | 44 | Initializes a flat line packet's header, color, and coordinates |
@@ -41,6 +44,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | 288 | Checks movement and rotation axes against stop thresholds |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | 44 | Clears ten path-state words |
+| `NPCPathDeltaToAction` | `0x8007C30C` | 76 | Normalizes the horizontal object-to-target displacement through the observed GTE helper |
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
 | `iDamageGetDir` | `0x80087D70` | 124 | Computes a direction vector from the source and an object position with inverted Y |
@@ -55,19 +59,27 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 
-These routines add **3,308 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **5,636 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **3,484 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **5,812 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
 
-The three latest packet builders retain the January 17 `SYPHON.MAP` names
+The round-22 packet builders retain the January 17 `SYPHON.MAP` names
 at prototype addresses `0x800128F4`, `0x80012984`, and `0x80012B98`.
 Their complete intervals match both retail executables, including the
 return delay slots. `Poly3FT` and `Poly4F` are retail direct-call targets;
 `Poly4G` has no in-scope direct caller in the current inventory, so no
 caller or runtime-use claim is made for it. Parameter names describe
 observed packet fields, not recovered original variable symbols.
+
+Round 23 adds `EGSDisplayBuildPoly4FTrans` (prototype `0x800129C0`) and
+`NPCPathDeltaToAction` (prototype `0x8007B0E0`). The latter calls
+`GTEMath_VectorNormal` at `0x80010B14`, matching the prototype symbol and
+call target. That callee's 304-byte body differs only in its lookup-table
+reference: prototype `_nrm_dat` at `0x800BC288` moves to retail `0x800BE254`,
+with all 384 table bytes unchanged. The callee and table are attribution
+evidence, not additional recovered C or matched-code credit.
 
 Rebuild against the local retail executable:
 
@@ -84,6 +96,12 @@ python tools/match_shared.py --verify --manifest config/sf2_functions.json
 The same script accepts a different retail executable with `--exe`. Only
 source, target addresses, sizes, and hashes are tracked; generated objects
 and game bytes stay under ignored `local/` and `analysis/`.
+
+Non-leaf manifest entries can supply a `linker_symbols` mapping to bind
+declared external callees to verified retail addresses. The matching tool
+validates names and aligned PS1 RAM addresses before writing linker
+assignments; it does not rewrite generated instructions or count callee
+bytes. Run its focused guard tests with `python -m unittest discover -s tests`.
 
 The sector-light getter was also investigated from retail MIPS. Its initial C
 draft did not reproduce the full bytes and was not promoted into the verified

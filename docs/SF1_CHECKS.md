@@ -38,6 +38,7 @@ SF1 source and SF2 retail function are checked and compiled here.
 | After fuzzy-distance function, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 working tree changed since its exact-build ledger; no new ledger hits |
 | After three display packet functions, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 working tree changed since its exact-build ledger; no new ledger hits |
 | After three more display packet functions, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer worktree ledger source current; no new exact C hits |
+| After translucent packet and NPC path helpers, Nov. 30, 2026 | `100209b` | 166 | 13 | 0 | SF1 peer worktree ledger source current; no new exact C hits |
 
 The nine existing hits were independently rebuilt against SF2 retail in the
 [shared-code batch](SHARED_CODE.md). Changes elsewhere in SF1 make its global

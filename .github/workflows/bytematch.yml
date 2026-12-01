@@ -15,6 +15,8 @@ jobs:
           python-version: '3.12'
       - name: Install PS1 assembler and linker
         run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+      - name: Validate matching tool guards
+        run: python -m unittest discover -s tests
       - name: Rebuild shared SF1/SF2 routines from C
         run: python tools/match_shared.py --verify
       - name: Rebuild SF2 core routines from C
