@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.0634494,
+    "fuzzy_match_percent": 1.105107,
     "total_code": "1017820",
-    "matched_code": "10824",
-    "matched_code_percent": 1.0634493,
+    "matched_code": "11248",
+    "matched_code_percent": 1.105107,
     "matched_data_percent": 100.0,
     "total_functions": 1919,
-    "matched_functions": 127,
-    "matched_functions_percent": 6.6180305,
+    "matched_functions": 130,
+    "matched_functions_percent": 6.7743616,
     "complete_data_percent": 100.0,
-    "total_units": 215
+    "total_units": 219
   },
   "units": [
     {
@@ -6761,105 +6761,214 @@
       }
     },
     {
-      "name": "Unrecovered_80050304_80051738",
+      "name": "JoystickGobjIsInRetreat",
       "measures": {
-        "total_code": "5172",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5172",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80050304",
+          "name": "JoystickGobjIsInRetreat",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf3_reuse_round39.c"
+      }
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8005035C",
+          "name": ".text",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "JoystickGobjIsInFullRetreat",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "88"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf3_reuse_round39.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800503B4_80050B90",
+      "measures": {
+        "total_code": "2012",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2012",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800503B4",
           "size": "148",
           "metadata": {},
-          "address": "176"
+          "address": "0"
         },
         {
           "name": "Unknown_80050448",
           "size": "676",
           "metadata": {},
-          "address": "324"
+          "address": "148"
         },
         {
           "name": "Unknown_800506EC",
           "size": "772",
           "metadata": {},
-          "address": "1000"
+          "address": "824"
         },
         {
           "name": "Unknown_800509F0",
           "size": "416",
           "metadata": {},
-          "address": "1772"
-        },
+          "address": "1596"
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iJoystickGobjShouldAllowTurning",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "248",
+        "matched_code": "248",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80050B90",
+          "name": ".text",
           "size": "248",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iJoystickGobjShouldAllowTurning",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2188"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/core_round39.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80050C88_80051738",
+      "measures": {
+        "total_code": "2736",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2736",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80050C88",
           "size": "192",
           "metadata": {},
-          "address": "2436"
+          "address": "0"
         },
         {
           "name": "Unknown_80050D48",
           "size": "380",
           "metadata": {},
-          "address": "2628"
+          "address": "192"
         },
         {
           "name": "Unknown_80050EC4",
           "size": "488",
           "metadata": {},
-          "address": "3008"
+          "address": "572"
         },
         {
           "name": "Unknown_800510AC",
           "size": "228",
           "metadata": {},
-          "address": "3496"
+          "address": "1060"
         },
         {
           "name": "Unknown_80051190",
           "size": "688",
           "metadata": {},
-          "address": "3724"
+          "address": "1288"
         },
         {
           "name": "Unknown_80051440",
           "size": "284",
           "metadata": {},
-          "address": "4412"
+          "address": "1976"
         },
         {
           "name": "Unknown_8005155C",
           "size": "476",
           "metadata": {},
-          "address": "4696"
+          "address": "2260"
         }
       ],
       "metadata": {

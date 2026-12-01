@@ -98,6 +98,24 @@ typedef signed long long SfLinearWide;
 #define SF_LINEAR_READ(p,i) ((p)[i])
 #define SF_LINEAR_WRITE(p,i,v) ((p)[i]=(v))
 
+#define SF_BITFIELD_TEST(flags_, bit_) \
+    __extension__ ({ \
+        const uint8_t *sf_flags = (flags_); \
+        uint32_t sf_offset = (uint32_t)(uintptr_t)sf_flags & 3u; \
+        uint32_t sf_address = (uint32_t)(uintptr_t)sf_flags; \
+        int32_t sf_bit, sf_word, sf_index; \
+        uint32_t sf_mask; \
+        sf_bit = (bit_); \
+        if (sf_offset) { \
+            sf_bit += sf_offset << 3; \
+            sf_address &= ~3u; \
+        } \
+        sf_word = sf_bit >> 5; \
+        sf_index = sf_bit & 31; \
+        sf_mask = 1u << sf_index; \
+        ((const uint32_t *)(uintptr_t)sf_address)[sf_word] & sf_mask; \
+    })
+
 int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
                                  uint32_t unused_2, uint8_t enable_bit_1,
                                  uint8_t enable_bit_2);
@@ -264,6 +282,8 @@ extern SfAddress gInfraredModel;
 extern volatile uint32_t gExeTick;
 extern uint8_t gameSysTable[];
 extern SfAddress sf2_game_sys_table_slot;
+extern SfAddress sf2_joystick_actor_0;
+extern SfAddress sf2_joystick_actor_1;
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
@@ -278,5 +298,8 @@ uint32_t MovementGobjGetPivotPointHeightAboveLowestPoint(const uint8_t *object);
 void PickupSetDataIDs(uint32_t packed, uint16_t *bit6, uint16_t *data_id);
 int32_t GameSysIsTime(uint32_t start, uint32_t duration);
 void GameSysTableHook(void);
+int32_t JoystickGobjIsInRetreat(const uint8_t *object);
+int32_t JoystickGobjIsInFullRetreat(const uint8_t *object);
+int32_t iJoystickGobjShouldAllowTurning(const uint8_t *object);
 
 #endif

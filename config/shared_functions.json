@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty SF1-derived and twenty-five SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "Twenty SF1-derived and twenty-seven SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -526,6 +526,58 @@
         "retail_direct_callers": [
           "0x8002A780"
         ]
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "JoystickGobjIsInRetreat",
+      "address": "0x80050304",
+      "size": 88,
+      "target_sha256": "6506b8575577287a733355a908f8444ed1a34c4cb638d807f586f01345ed54b7",
+      "source_path": "src/recovered/sf3_reuse_round39.c",
+      "sf2_prototype_address": "0x8004FB4C",
+      "sf3_retail_address": "0x80051864",
+      "sf3_source_path": "src/recovered/joystick_retreat.c",
+      "sf3_source_commit": "feb46289f4779e3e7d0919edba86fc5213c1db0e",
+      "sf2_prototype_symbols": {
+        "sf2_joystick_actor_0": "0x8012BC34",
+        "sf2_joystick_actor_1": "0x8012C118"
+      },
+      "linker_symbols": {
+        "sf2_joystick_actor_0": "0x8012A574",
+        "sf2_joystick_actor_1": "0x8012AAD0"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x4", "0x18"],
+        "prototype_internal_jump_offsets": ["0x44"],
+        "retail_direct_callers": ["0x8006BC38"]
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "address": "0x8005035C",
+      "size": 88,
+      "target_sha256": "fcdd69957a60379ea23f488c0713c885983be8816fe5e60a4dc7bab08a5905f6",
+      "source_path": "src/recovered/sf3_reuse_round39.c",
+      "sf2_prototype_address": "0x8004FBA4",
+      "sf3_retail_address": "0x800518BC",
+      "sf3_source_path": "src/recovered/joystick_retreat.c",
+      "sf3_source_commit": "feb46289f4779e3e7d0919edba86fc5213c1db0e",
+      "sf2_prototype_symbols": {
+        "sf2_joystick_actor_0": "0x8012BC34",
+        "sf2_joystick_actor_1": "0x8012C118"
+      },
+      "linker_symbols": {
+        "sf2_joystick_actor_0": "0x8012A574",
+        "sf2_joystick_actor_1": "0x8012AAD0"
+      },
+      "entry_evidence": {
+        "unique_complete_retail_interval": true,
+        "prototype_data_relocation_offsets": ["0x4", "0x18"],
+        "prototype_internal_jump_offsets": ["0x44"],
+        "retail_direct_callers": ["0x800503FC"]
       },
       "assembler_flags": []
     },

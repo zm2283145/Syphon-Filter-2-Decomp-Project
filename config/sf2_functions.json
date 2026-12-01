@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Eighty-three January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-one complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Eighty-four January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -425,6 +425,15 @@
       "target_sha256": "d985d1aa2e1b430e7f4876b5c228bc6b69e5847b87af7260d50c540d0cd35f03",
       "source_path": "src/recovered/joystick_strafe.c",
       "sf2_prototype_address": "0x8004FB14",
+      "assembler_flags": []
+    },
+    {
+      "name": "iJoystickGobjShouldAllowTurning",
+      "address": "0x80050B90",
+      "size": 248,
+      "target_sha256": "3e2ce440d024c5684cd0354275e3d0aea9162a8454c9a6452d35d49981789511",
+      "source_path": "src/recovered/core_round39.c",
+      "sf2_prototype_address": "0x800503D8",
       "assembler_flags": []
     },
     {

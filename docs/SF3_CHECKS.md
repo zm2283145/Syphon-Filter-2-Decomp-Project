@@ -155,6 +155,16 @@ its two separately named halfword globals require honest aligned symbol
 bindings, not an invented combined object. A new exact 160-byte SF2
 copied-vector modulus source is shared for independent checking.
 
-See the [shared-code batch](SHARED_CODE.md) for the twenty-five independently
+Round 39 checks the active SF3 tree at `31f7fe5`: 129 named intervals,
+98 unique SF2 hits, and no new unimported raw spans. This raw-interval
+scan does not certify uncommitted source. Both pinned `feb4628`
+retreat sources now compile independently to the distinct 88-byte SF2
+bodies with actual SF2 globals and owner offset `0xDC`.
+SF3 independently confirmed the earlier projection/matrix sources
+unchanged in `31f7fe5`, but did not promote a reflection equivalent;
+this adds no SF2 credit. The new exact turning predicate is shared
+as an independent source lead.
+
+See the [shared-code batch](SHARED_CODE.md) for the twenty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

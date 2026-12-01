@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Eighty-three January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Eighty-one
+Eighty-four January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Eighty-two
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
 direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
@@ -56,6 +56,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `JoystickDirInputDeactivate` | `0x80050180` | 28 | Writes the observed joystick input word and state byte |
 | `JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall` | `0x80050240` | 140 | Combines observed input, action-state, and movement-flag conditions |
 | `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` | `0x800502CC` | 56 | Checks strafe key state and one of two movement modes |
+| `iJoystickGobjShouldAllowTurning` | `0x80050B90` | 248 | Rejects types 5/16 and the observed bit-29/41/40 combination, including unaligned flag pointers |
 | `iJoystickUpdateLookState` | `0x80051738` | 20 | Clears the observed joystick look-state word |
 | `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
 | `iInterpColor` | `0x800576A8` | 216 | Interpolates three packed color bytes with a reflected phase, preserving the fourth byte |
@@ -96,8 +97,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **7,836 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **10,824 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **8,084 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **11,248 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -274,6 +275,19 @@ constraints and the retained stack store reproduce all bytes with CDK
 on both discs. Neither external callee gains recovered-C credit.
 The separate 24-byte table-hook import is documented in
 [shared code](SHARED_CODE.md).
+
+Round 39 adds `iJoystickGobjShouldAllowTurning` from `core_round39.c`.
+Its full 248-byte January interval uniquely matches retail, with direct
+callers at `0x800501F8` and `0x80054724`. It rejects initial type 5,
+then rejects bit 29 set with both bits 41 and 40 clear. The remaining
+path reloads object offset `0x10` and rejects type 16. The shared
+single-evaluation `SF_BITFIELD_TEST` macro reuses the established
+unaligned-pointer adjustment from `GetHighestSetState`: align the address
+down and add its byte displacement to the bit index. It does not infer a
+full flag structure. Empty comparison/result constraints preserve the
+original register lifetimes and common return without emitting code.
+CDK reproduces every byte on both discs. Two separately named retreat
+imports are documented in [shared code](SHARED_CODE.md).
 
 Rebuild against the local retail executable:
 

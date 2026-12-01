@@ -112,3 +112,8 @@ Round 38 checks the SF1 tree at `47e3348`: 182 ledger functions,
 differs from that ledger's build, so the scan does not certify its edits.
 The independently exact SF2 copied-vector modulus helper and
 SF2-bound SF3 table-hook adaptation are shared as new leads.
+
+Round 39 checks SF1 `1e7c97e`: 185 exact ledger functions,
+20 unique SF2 hits, and no new unimported raw spans; the source ledger
+is current. The exact SF2 turning predicate and independently adapted
+retreat pair are shared for independent upstream-aware checking.

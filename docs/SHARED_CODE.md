@@ -52,8 +52,9 @@ No unique-byte-hit claim is made for that 16-byte function alone.
 
 The SF3 decomp's named retail functions were also searched against SF2 retail
 main code. Twenty-four additional functions have one aligned exact SF2 hit;
-a later table-hook import instead requires SF2-specific data relocations.
-All twenty-five C bodies were adapted under SF3's MIT license and independently
+a later table-hook import and two retreat predicates instead require
+SF2-specific relocations and observed field adaptations.
+All twenty-seven C bodies were adapted under SF3's MIT license and independently
 compiled at the SF2 addresses. Both retail discs match the resulting bytes exactly.
 
 | SF3-derived function | SF3 retail | SF2 retail | Exact bytes |
@@ -68,6 +69,8 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `GameSysTableHook` | `0x8002D2BC` | `0x8002C7F8` | 24 |
 | `GameCameraGetPrimaryGobj` | `0x800321EC` | `0x80031724` | 12 |
 | `GameCameraRequestCut` | `0x8003636C` | `0x8003584C` | 12 |
+| `JoystickGobjIsInRetreat` | `0x80051864` | `0x80050304` | 88 |
+| `JoystickGobjIsInFullRetreat` | `0x800518BC` | `0x8005035C` | 88 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x80052FF4` | `0x80051A94` | 112 |
 | `movementGobjIsStopMoving` | `0x800686C4` | `0x80066270` | 144 |
 | `MovementBasicInfoReset` | `0x80068874` | `0x80066420` | 156 |
@@ -84,8 +87,8 @@ compiled at the SF2 addresses. Both retail discs match the resulting bytes exact
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **2,988 exact main-code bytes** in
-44 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **3,164 exact main-code bytes** in
+46 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -165,6 +168,21 @@ The opaque external byte-array declaration does not infer a table layout,
 and `sf2_game_sys_table_slot` is an analysis name, not a recovered symbol.
 The original plain-C assignment and empty memory barrier compile to all
 24 bytes on both SF2 discs with CDK and default forced-G0 assembly.
+
+Round 39 imports both 88-byte retreat predicates from SF3 `feb4628`.
+SF2's distinct, uniquely located entries are `0x80050304` and `0x8005035C`,
+with direct callers `0x8006BC38` and `0x800503FC`, respectively.
+Both preserve the same observed unsigned input value `>= 2`; the
+`FullRetreat` name does not justify inventing a stricter condition.
+The source follows object `+0x20`, owner `+0xDC` rather than SF3's
+`+0xF4`, then input `+0x1EC`. Actual retail loads independently establish
+eligible-object words at `0x8012A574` and `0x8012AAD0`.
+January instead reads `0x8012BC34` (the first word at mapped `gPlayerInfo`)
+and `0x8012C118`. These analysis aliases do not claim a complete object or
+an invariant array stride. Each complete January interval differs only
+in its two data immediates and internal jump at `+0x44` to its own
+`+0x50` return. Both CDK C bodies independently match both actual discs,
+including their distinct relocated jumps and empty return delay slots.
 
 In the initial SF1 batch, eleven main routines have corroborating names and
 exact spans in the SF1 and SF2 prototype maps. `SpriteSetMultiXY` is the
