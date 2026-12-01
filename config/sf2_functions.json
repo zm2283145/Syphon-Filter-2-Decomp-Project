@@ -7861,6 +7861,122 @@
         "source_control": "Initial positive-cosine100 had reversed branch/block order and was NONMATCH. Evidence-led zero-cosine early guard gives full100 exact under SAME existing default compiler; no first-source claim.",
         "duplicate_exclusion": "The independently matching vector56 candidate was caught by final ledger duplicate guard before any promotion. Its temporary own definition/duplicate declaration were removed; canonical SF1 row, position.c body and original declaration remain unchanged. No before-compiler-exclusion or new vector credit claim."
       }
+    },
+    {
+      "name": "EGSMath_VectorApplyReverseMatrix",
+      "address": "0x80023220",
+      "size": 136,
+      "source_path": "src/recovered/math_matrix_inverse.c",
+      "target_sha256": "ce61d6b49a31c3db8c041218ff660295a33ad32fe614c03bac2cf61e0f5767de",
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F0F4C",
+        "EGSMath_MatrixInvert": "0x80023450"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x80022f68",
+      "sf2_prototype_size": 136,
+      "sf2_prototype_sha256": "ace75d8ec30ef14d2b68c306ca586dc67da13390caa0c4314ec74edac6d877dd",
+      "sf2_prototype_symbols": {
+        "ApplyMatrixLV": "0x800EEE10",
+        "EGSMath_MatrixInvert": "0x80023198"
+      },
+      "prototype_c_verified": true,
+      "complete_relocated_shape_hits": [
+        "0x80023220"
+      ],
+      "actual_main_jal_sites": [
+        "0x80028824"
+      ],
+      "source_provenance": "Own reconstruction from complete actual SF2 and both-order named January references, not a peer source import.",
+      "compiler_control": "Existing natural defaultCDK/G8/G0 unchanged. Reverse136 initial C exact; inverse initial aggregate196 NONMATCH, explicit real three-word copy removes diagnosed three local reloads and gives complete184 exact. No first-source claim for inverse, assembly, constraints, barriers, volatile, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Min32 matrix view has opaque20 then three raw translation words; real three-word local vector is12B, not guessed16B/pad. Actual SDK352 reads/writes vector offsets0/4/8 and returns full output address. No original full matrix/vector type, units, allocation/capacity or formal ABI claim.",
+      "native_identity_context": {
+        "complete_functions": "Both complete136/184 relocated shapes unique. Only two genuine JAL operands differ from each named original; no internal interval shrink or prefix credit.",
+        "known_boundary": "Inverse23450/184 ends at already canonical SF1-derived Solve2Eq23508; January23198/184 ends23250. Canonical solver row/C unchanged/count once.",
+        "sdk_references": [
+          {
+            "name": "ApplyMatrixLV",
+            "original": "0x800eee10",
+            "native": "0x800f0f4c",
+            "mapped_reference_bytes": 352,
+            "sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+          },
+          {
+            "name": "TransposeMatrix",
+            "original": "0x800f42c4",
+            "native": "0x800f6364",
+            "mapped_reference_bytes": 64,
+            "sha256": "9fc271c9be12d61166eb7b2f679904083cb1caa92cb3e64d437e44d2598bf93e",
+            "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+          }
+        ],
+        "canonical_reuse": "TransposeMatrix nativeF6364/64 remains existing own C/API unchanged/count once. ApplyMatrixLV352 is independently identical mapped SDK call/producer context only, NOT extra C or inferred SDK allocation/layout.",
+        "limits": "No SDK/neighbor/scalar81/hierarchy C or mathematical/whole-game equivalence claim. SDK operations remain genuine calls; no inlineGTE is introduced."
+      },
+      "behavior_notes": "Mandatory min32 local matrix receives genuine Invert result, then genuine ApplyMatrixLV operates on full three-word input/output. Add each current local translation word to corresponding output word with unsigned32 wrap in original order; return0. Ignore real callee results; no null guard or inferred success."
+    },
+    {
+      "name": "EGSMath_MatrixInvert",
+      "address": "0x80023450",
+      "size": 184,
+      "source_path": "src/recovered/math_matrix_inverse.c",
+      "target_sha256": "452b8761fb7dc9e62dd041e29c5e3805f5225c5c33ea3b207c0d7ff6c6768e72",
+      "linker_symbols": {
+        "TransposeMatrix": "0x800F6364",
+        "ApplyMatrixLV": "0x800F0F4C"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x80023198",
+      "sf2_prototype_size": 184,
+      "sf2_prototype_sha256": "b53b901bc6ecd65f41d1d88edc5bf9ad5ef33c671867b272f525267758f74a0e",
+      "sf2_prototype_symbols": {
+        "TransposeMatrix": "0x800F42C4",
+        "ApplyMatrixLV": "0x800EEE10"
+      },
+      "prototype_c_verified": true,
+      "complete_relocated_shape_hits": [
+        "0x80023450"
+      ],
+      "actual_main_jal_sites": [
+        "0x8002323c",
+        "0x80024748",
+        "0x80024758",
+        "0x80024e20",
+        "0x80024e68",
+        "0x80025068",
+        "0x800250b4",
+        "0x8009a90c",
+        "0x800ba9c8"
+      ],
+      "source_provenance": "Own reconstruction from complete actual SF2 and both-order named January references, not a peer source import.",
+      "compiler_control": "Existing natural defaultCDK/G8/G0 unchanged. Reverse136 initial C exact; inverse initial aggregate196 NONMATCH, explicit real three-word copy removes diagnosed three local reloads and gives complete184 exact. No first-source claim for inverse, assembly, constraints, barriers, volatile, padding, profile grid, new flags or matcher changes.",
+      "minimum_view_evidence": "Min32 matrix view has opaque20 then three raw translation words; real three-word local vector is12B, not guessed16B/pad. Actual SDK352 reads/writes vector offsets0/4/8 and returns full output address. No original full matrix/vector type, units, allocation/capacity or formal ABI claim.",
+      "native_identity_context": {
+        "complete_functions": "Both complete136/184 relocated shapes unique. Only two genuine JAL operands differ from each named original; no internal interval shrink or prefix credit.",
+        "known_boundary": "Inverse23450/184 ends at already canonical SF1-derived Solve2Eq23508; January23198/184 ends23250. Canonical solver row/C unchanged/count once.",
+        "sdk_references": [
+          {
+            "name": "ApplyMatrixLV",
+            "original": "0x800eee10",
+            "native": "0x800f0f4c",
+            "mapped_reference_bytes": 352,
+            "sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+          },
+          {
+            "name": "TransposeMatrix",
+            "original": "0x800f42c4",
+            "native": "0x800f6364",
+            "mapped_reference_bytes": 64,
+            "sha256": "9fc271c9be12d61166eb7b2f679904083cb1caa92cb3e64d437e44d2598bf93e",
+            "limits": "Mapped SDK context byte-identical; caller identity/access evidence ONLY, no extra SDK C or automatic single-function-boundary/ABI claim."
+          }
+        ],
+        "canonical_reuse": "TransposeMatrix nativeF6364/64 remains existing own C/API unchanged/count once. ApplyMatrixLV352 is independently identical mapped SDK call/producer context only, NOT extra C or inferred SDK allocation/layout.",
+        "limits": "No SDK/neighbor/scalar81/hierarchy C or mathematical/whole-game equivalence claim. SDK operations remain genuine calls; no inlineGTE is introduced."
+      },
+      "behavior_notes": "Genuine canonical Transpose first; stream-copy source translation20/24/28 to output, then explicitly copy same three current words to real local12 and negate each modulo32. Genuine ApplyMatrixLV uses output matrix and SAME local as input/output; copy resulting three words to output translation, return0. No whole12 snapshot/memmove/portable-overlap, initialized opaque-prefix, null guard or SDK-success claim."
     }
   ]
 }

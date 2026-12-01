@@ -463,3 +463,12 @@ not asserted equivalent. No unchanged SF1 source cohort or private draft
 is reread. The separately corrected own SF2 tangent SDK reference is
 mapped184 context / closed148 division / separate unnamed36, not a new
 SF1 implementation or extra SDK C.
+
+Round 81's two scalar timeboxes add no C or public changes. Round 82
+checks the actual SF1 main still at `dfe9c8a`; the distinct point92/76
+pair remains excluded as already represented by canonical SF2 point
+controls. Neither source nor an unchanged cohort is reread. The new
+matrix136/184 callers are own SF2 reconstructions, not SF1 imports.
+The existing SF1-derived solver at `0x80023508` corroborates inverse's
+boundary but keeps its original source, API, row and sole credit.
+All twenty-five SF1-derived routines remain unchanged and counted once.

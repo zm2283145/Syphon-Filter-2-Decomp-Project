@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.4959226,
+    "fuzzy_match_percent": 2.5273623,
     "total_code": "1017820",
-    "matched_code": "25404",
-    "matched_code_percent": 2.4959228,
+    "matched_code": "25724",
+    "matched_code_percent": 2.5273626,
     "matched_data_percent": 100.0,
     "total_functions": 1943,
-    "matched_functions": 244,
-    "matched_functions_percent": 12.557899,
+    "matched_functions": 246,
+    "matched_functions_percent": 12.660834,
     "complete_data_percent": 100.0,
-    "total_units": 360
+    "total_units": 363
   },
   "units": [
     {
@@ -3231,18 +3231,18 @@
       }
     },
     {
-      "name": "Unrecovered_80022A18_80023508",
+      "name": "Unrecovered_80022A18_80023220",
       "measures": {
-        "total_code": "2800",
+        "total_code": "2056",
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 6,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2800",
+          "size": "2056",
           "metadata": {}
         }
       ],
@@ -3282,34 +3282,114 @@
           "size": "264",
           "metadata": {},
           "address": "1792"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSMath_VectorApplyReverseMatrix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80023220",
+          "name": ".text",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMath_VectorApplyReverseMatrix",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2056"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/math_matrix_inverse.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800232A8_80023450",
+      "measures": {
+        "total_code": "424",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "424",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800232A8",
           "size": "100",
           "metadata": {},
-          "address": "2192"
+          "address": "0"
         },
         {
           "name": "Unknown_8002330C",
           "size": "324",
           "metadata": {},
-          "address": "2292"
-        },
-        {
-          "name": "Unknown_80023450",
-          "size": "184",
-          "metadata": {},
-          "address": "2616"
+          "address": "100"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSMath_MatrixInvert",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "184",
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMath_MatrixInvert",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/math_matrix_inverse.c"
       }
     },
     {

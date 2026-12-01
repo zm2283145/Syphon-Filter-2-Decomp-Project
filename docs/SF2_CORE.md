@@ -34,6 +34,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSDeviceCdInit` | `0x80022828` | 48 | Calls the genuine CD initializer/control APIs with the observed literal arguments, ignores both results, and returns zero |
 | `EGSMath_ValueTan` | `0x800228DC` | 100 | Calls the genuine sine/cosine APIs, writes zero/status seven for zero cosine, otherwise stores the fixed-division result/status zero |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
+| `EGSMath_VectorApplyReverseMatrix` | `0x80023220` | 136 | Calls the genuine inverse and SDK vector transform, then adds three current translation words with wrapping arithmetic |
+| `EGSMath_MatrixInvert` | `0x80023450` | 184 | Calls canonical transpose, preserves ordered translation copies and wrapping negations, and applies the genuine SDK transform in place |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
 | `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
 | `EGSMemMalloc` | `0x80025AD0` | 108 | Allocates downward on four-byte alignment; negative sizes skip clearing, positive sizes call BIOS `memset` |
@@ -186,8 +188,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 173 routines add **20,304 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **25,404 main bytes** and **52 `INIT.OVL` bytes**.
+These 175 routines add **20,624 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **25,724 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1550,6 +1552,60 @@ CFG walk establishes the closed boundary. Tangent100 source, bindings,
 target bytes and credit are unchanged, and neither SDK entry gains C
 or a tail name. All other own-ledger records remain unchanged. The new
 frame-node32 is SF3-derived shared C, not another own-core routine.
+
+Round 81's bounded scalar preflight added no public C. The scale helper's
+104-byte natural bodies differed in branch-delay scheduling; the magnitude
+limiter's 40-byte bodies did not reproduce the original56-byte stack accesses.
+Both remain private, uncredited nonmatches without source/type/profile sweeps,
+invented arrays, volatile, barriers, padding or instruction forcing.
+
+Round 82 reconstructs two own routines in `src/recovered/math_matrix_inverse.c`:
+`EGSMath_VectorApplyReverseMatrix` at `0x80023220`/136 and
+`EGSMath_MatrixInvert` at `0x80023450`/184. Both complete shapes are
+independently unique in retail, and both-order January map entries establish
+their original `0x80022F68`/136 and `0x80023198`/184 intervals. Only their
+two genuine call operands relocate. Inverse ends at already canonical
+SF1-derived `EGSMathINT_Solve2LinearEquationsIn2Unknowns`; that source and
+credit remain unchanged.
+
+Reverse passes the full input vector and mandatory output to genuine
+`ApplyMatrixLV` after the genuine inverse fills a local32-byte matrix view.
+It then adds the three current translation words to output words0/4/8 with
+unsigned32 wrapping and returns zero. Inverse first calls existing canonical
+`TransposeMatrix`, streams source translation words20/24/28 into the output,
+then copies the current three source words into a real12-byte local vector.
+It negates each modulo32, calls genuine `ApplyMatrixLV` with that SAME local
+as input and output, and copies its three results back to output translation.
+The genuine callee results are ignored; zero is not a new success guarantee.
+No guards, whole12-byte snapshot/memmove or portable-overlap claim is added.
+
+The minimum matrix view has an opaque20-byte prefix and three translation
+words. The SDK vector producer at actual `0x800F0F4C` / January
+`0x800EEE10` has identical mapped352-byte context on both actual inputs
+and the original: it reads and writes exactly vector words0/4/8 and returns
+the full output address. That evidence supports a real12-byte local, not
+guessed16-byte vector padding, original full types, units or allocation.
+The caller bodies contain no inline GTE instructions; the SDK call remains
+external and gains no C credit.
+
+`TransposeMatrix` at actual `0x800F6364` / January `0x800F42C4` is already
+canonical own64-byte C, not another import. Its byte-pointer API and inherited
+implementation remain unchanged and counted once. The complete identical
+reference uses packed word/halfword overwrites in rotation bytes0..17, not
+nine assumed halfword stores; it leaves translation20..31 untouched. No
+original complete matrix layout or general mathematical-inverse guarantee
+is inferred from the routine name.
+
+Reverse's initial natural CDK/G8/defaultG0 source matches136 bytes. Inverse's
+initial aggregate copy gives196 NONMATCH; explicit copies of the three real
+words remove the diagnosed local reloads and give the complete184-byte
+match under the SAME existing profile. There is no first-source claim for
+inverse, new assembly, constraint, barrier, volatile, padding, flag or matcher
+change. Final public C matches both actual inputs and both complete named
+January originals. All245 prior C bodies, rows, byte credits and APIs remain
+unchanged, including the corrected fixed-division148+separate36 metadata.
+Only these two complete own routines add320 bytes, taking the own ledger
+to175 functions /20,624 bytes.
 
 Rebuild against the local retail executable:
 

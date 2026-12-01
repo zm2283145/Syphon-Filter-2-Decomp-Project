@@ -727,6 +727,21 @@ tangent100 source/header is already canonical and is not imported,
 recompiled as a new candidate or credited again. No private SDK
 timebox source is consumed.
 
+Round 81 adds no C. Round 82 authenticates only SF3 `d6705ce`'s new public
+`frame_rotate_local_yxz.c`, blob
+`65c0dad945e6223bde210f4e25a67b17b9ac30af`, and its required header delta.
+The local36 wrapper is queued for separate native SF2 grounding, not
+automatically imported or credited. The peer's held parent60 and other
+private timeboxes are not read or reconstructed. No unchanged source
+cohort is rescanned.
+
+The two newly verified matrix136/184 functions are own SF2 C, not a peer
+import. Genuine SDK `TransposeMatrix`64 was already canonical own source
+and is reused without changing its byte-pointer API or adding credit;
+`ApplyMatrixLV`'s identical mapped352 context is call/12-byte-vector
+footprint evidence only, not extra SDK C. All forty-seven SF3-derived
+rows, source bodies and APIs remain unchanged and counted once.
+
 See the [shared-code batch](SHARED_CODE.md) for the forty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -6,6 +6,11 @@
 /* Bounded views of observed PS1 memory. Original type names are unknown. */
 typedef uint32_t SfAddress;
 typedef struct SfOffset4 { uint32_t word[4]; } SfOffset4;
+typedef struct SfVector3Words12 { uint32_t word[3]; } SfVector3Words12;
+typedef struct SfMatrixTranslation32View {
+    uint8_t opaque_00[20];
+    SfVector3Words12 translation;
+} SfMatrixTranslation32View;
 typedef struct SfFileSlot { uint32_t word[5]; } SfFileSlot;
 typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation;
 typedef struct SfCdFileInfo {
@@ -384,6 +389,8 @@ uint32_t JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall(
     const uint8_t *object);
 uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
 uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
+uint32_t *ApplyMatrixLV(const uint8_t *matrix, const uint32_t *input,
+                        uint32_t *output);
 void EGSDisplayFlashlightInit(uint32_t *light);
 uint32_t GetTPage(uint32_t type, uint32_t abr, uint32_t x, uint32_t y);
 uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
@@ -597,6 +604,11 @@ int32_t EGSMathFIXDiv(int32_t numerator, int32_t denominator);
 int32_t rsin(int32_t value);
 int32_t rcos(int32_t value);
 uint32_t EGSMath_ValueTan(int32_t value, int32_t *output);
+uint32_t EGSMath_MatrixInvert(const SfMatrixTranslation32View *input,
+                             SfMatrixTranslation32View *output);
+uint32_t EGSMath_VectorApplyReverseMatrix(const uint32_t *vector,
+                                          const SfMatrixTranslation32View *matrix,
+                                          uint32_t *output);
 uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
                                              uint32_t *normal);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,

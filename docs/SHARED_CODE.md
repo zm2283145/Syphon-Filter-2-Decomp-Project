@@ -302,6 +302,16 @@ SDK function boundary. The unchanged nullable pointer and full result
 are forwarded without any field access, guard or layout expansion.
 All244 previous C bodies and credits remain unchanged. The separate own
 tangent reference-boundary metadata correction148+36 adds no bytes.
+
+Round 82 adds only two own SF2 matrix callers,136/184 bytes, and leaves
+every shared row, body and API unchanged. Existing own `TransposeMatrix`
+64 and SF1-derived solver credit are reused once; SDK `ApplyMatrixLV`'s
+mapped352 context is producer evidence for a real three-word vector, not
+additional C or a guessed16-byte layout. Newly authenticated SF3 `d6705ce`
+local-rotation36 remains a queued lead pending independent SF2 grounding.
+No private peer source is consumed and no cross-game similarity alone
+receives credit.
+
 SF3 credits an unverified retained SF1 algorithm lead for On, not an
 SF1 exact C implementation; these two ports are counted only as
 SF3-derived C, not duplicated in the SF1 or native-core totals.
