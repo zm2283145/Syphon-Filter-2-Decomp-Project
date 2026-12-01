@@ -121,6 +121,15 @@ unchanged; its fake-face helper instead uses owner offset `0x120`, not
 SF2's `0x108`. Neither result adds new SF2 credit. Five new SF2 CD-position
 and NPC sources are shared for independent validation.
 
+Round 35 checks SF3 main `904f5ac`: 114 named intervals,
+89 unique SF2 hits, and no new unimported spans.
+The peer's camera lookup uses head offset `0x14EC` instead of `0x14A0`,
+and its strafe predicate uses owner offset `0xF4` instead of `0xDC`.
+The matrix helpers transfer unchanged, without padding credit.
+Its five CD-position/NPC imports also retain the same full SF2 body hashes.
+Four new SF2 rotation/color/removal sources are shared for independent
+confirmation; cross-game similarity alone adds no SF2 credit.
+
 See the [shared-code batch](SHARED_CODE.md) for the twenty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

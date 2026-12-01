@@ -87,3 +87,9 @@ are supplied as leads for independent upstream-aware peer confirmation.
 Round 34 checks the active SF1 tree at `906068a`: 178 verified functions,
 20 unique SF2 hits, and no new unimported spans. The CD-position and NPC
 sources are shared as independently confirmed SF2 leads.
+
+Round 35 checks the active SF1 tree at `906068a` again: 178 ledger functions,
+20 unique SF2 hits, and no new unimported spans. The ledger reports that
+current SF1 sources have changed since its recorded build, so this scan
+does not certify those edits. Four independently exact SF2 rotation,
+color, and parallel-array helpers are shared as new source leads.

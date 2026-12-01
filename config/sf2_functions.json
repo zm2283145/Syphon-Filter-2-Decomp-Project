@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Seventy-three January 17 SF2 prototype names are attributed to reviewed retail intervals. Seventy-one complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Seventy-seven January 17 SF2 prototype names are attributed to reviewed retail intervals. Seventy-five complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayBuildPoly3F",
@@ -239,6 +239,18 @@
       "assembler_flags": []
     },
     {
+      "name": "PhysicsGobjDampenRotation",
+      "address": "0x80039B24",
+      "size": 240,
+      "target_sha256": "7b8e72773622ca83ff2214196b0750df902a6d51540c64bd1f911b52dd9abbdc",
+      "source_path": "src/recovered/core_round35.c",
+      "sf2_prototype_address": "0x80039C54",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "assembler_flags": []
+    },
+    {
       "name": "BFSet",
       "address": "0x80041D04",
       "size": 60,
@@ -383,6 +395,17 @@
       "source_path": "src/recovered/sprite_init.c",
       "sf2_prototype_address": "0x800563BC",
       "assembler_flags": []
+    },
+    {
+      "name": "iInterpColor",
+      "address": "0x800576A8",
+      "size": 216,
+      "target_sha256": "9d00f91659fdb0b00a040333682f253b3d1c2a676a4ac862dff87fb3e15b5bf7",
+      "source_path": "src/recovered/core_round35.c",
+      "sf2_prototype_address": "0x80056F3C",
+      "assembler_flags": [
+        "--expand-div"
+      ]
     },
     {
       "name": "WeaponNumAvailable",
@@ -550,12 +573,30 @@
       "assembler_flags": []
     },
     {
+      "name": "iUseUpdateStringData",
+      "address": "0x800AA4F8",
+      "size": 156,
+      "target_sha256": "10a2d8aea84f2a726cf6772ce563892feaf8bd6870fa2161cb9d64c407f9b37a",
+      "source_path": "src/recovered/core_round35.c",
+      "sf2_prototype_address": "0x800A8714",
+      "assembler_flags": []
+    },
+    {
       "name": "PickupSetDataIDs",
       "address": "0x800AB584",
       "size": 24,
       "target_sha256": "26f3d0b7a291e8f0b7d37ba2ccece75354ed30f11b20efb4f2db6c16717fd316",
       "source_path": "src/recovered/core_round30.c",
       "sf2_prototype_address": "0x800A9808",
+      "assembler_flags": []
+    },
+    {
+      "name": "iPickupUpdateData",
+      "address": "0x800AC048",
+      "size": 168,
+      "target_sha256": "317de3a2626d7f058dba653ecd4b252a59ed70e4da1f6c9bcbd6f6bcf382b23e",
+      "source_path": "src/recovered/core_round35.c",
+      "sf2_prototype_address": "0x800AA2E0",
       "assembler_flags": []
     },
     {

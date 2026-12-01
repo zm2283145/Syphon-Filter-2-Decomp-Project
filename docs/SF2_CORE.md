@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-Seventy-three January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Seventy-one
+Seventy-seven January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Seventy-five
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
 direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
@@ -37,6 +37,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `iGameCameraFindFixedCamListEntry` | `0x80036C80` | 164 | Finds an entry by candidate address or matching mode and coordinates |
 | `iGameCameraScriptedCamGetMidPoint` | `0x80037F00` | 144 | Averages signed 16-bit coordinate triples with division toward zero |
 | `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | 76 | Copies the first path point into all later entries |
+| `PhysicsGobjDampenRotation` | `0x80039B24` | 240 | Scales each summed rotation component by the negated damping coefficient, then updates three deltas |
 | `BFSet` | `0x80041D04` | 60 | ORs bitfield words from source into destination |
 | `BFCompEQ` | `0x80041D40` | 88 | Tests whether all masked bits are present across the bitfield |
 | `BFCompNZ` | `0x80041D98` | 76 | Counts bitfield words with any masked bit set |
@@ -53,6 +54,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` | `0x800502CC` | 56 | Checks strafe key state and one of two movement modes |
 | `iJoystickUpdateLookState` | `0x80051738` | 20 | Clears the observed joystick look-state word |
 | `SpriteInit` | `0x80056AF8` | 140 | Initializes the observed 44-byte sprite records |
+| `iInterpColor` | `0x800576A8` | 216 | Interpolates three packed color bytes with a reflected phase, preserving the fourth byte |
 | `WeaponNumAvailable` | `0x80062FF4` | 80 | Counts set bits in two weapon availability masks |
 | `MovementGobjGetPivotPointHeightAboveLowestPoint` | `0x8006601C` | 28 | Applies a signed halfword height adjustment with a six-unit offset |
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | 288 | Checks movement and rotation axes against stop thresholds |
@@ -70,7 +72,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `CollisionGetHumanSphereCenter` | `0x8009C78C` | 56 | Copies a sphere center and adds height to its Y coordinate |
 | `Textstrlen` | `0x800A6238` | 88 | Counts non-space, non-tab, non-newline, non-carriage-return bytes |
 | `iTextAnimateStringOff` | `0x800A8444` | 116 | Reduces three sprite bytes across each text animation node |
+| `iUseUpdateStringData` | `0x800AA4F8` | 156 | Removes one parallel-array entry and fills the new-count slot with sentinels |
 | `PickupSetDataIDs` | `0x800AB584` | 24 | Splits low six packed bits and bit 6 into separate halfwords |
+| `iPickupUpdateData` | `0x800AC048` | 168 | Shifts parallel-array entries through the old-count sentinel, then resets that slot |
 | `IsWideDoor` | `0x800AC6B4` | 84 | Tests either observed door span against 225 |
 | `iCollisionAugmentBox` | `0x800B3F60` | 160 | Extends lower bounds by negative deltas and upper bounds by positive deltas |
 | `CollisionClearFakeFaces` | `0x800B8E8C` | 152 | Unlinks recorded fake faces from a face list, then clears their count |
@@ -86,8 +90,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These routines add **5,948 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **8,704 main bytes** and **52 `INIT.OVL` bytes**.
+These routines add **6,728 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **9,484 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -194,6 +198,34 @@ A zero-instruction memory constraint preserves the intermediate Y-delta
 write before zeroing it. Widened signed products and unsigned accumulation
 retain the observed low-word dot product without signed-overflow assumptions.
 All five routines independently match both actual retail executables.
+
+Round 35 adds four routines from `core_round35.c`, totaling 780 bytes.
+Their complete January mapped intervals each have one aligned exact retail
+hit and direct retail callers. All four C bodies independently match both
+actual retail executables with the CDK compiler.
+
+Rotation damping preserves all six reads of the movement pointer at object
+offset `0x0C`, the two local triples, and modular sums and negation. Its
+three direct calls bind `EGSMathFIXMul` to the independently inspected
+`0x80010654` entry. That signed fixed-point callee rounds negative products
+toward zero; it remains external, not recovered-C credit.
+
+Color interpolation preserves signed division/remainder, alternating
+reflected phases, wrapped low-word products and sums, the unchanged fourth
+color byte, and the original signed 32-bit stack-address comparison.
+Widened products and zero-instruction constraints retain the retail
+HI/LO sequencing without C signed-multiplication overflow. The existing
+`--expand-div` assembler option preserves both divide-by-zero and signed
+division-overflow checks.
+
+The two removal helpers deliberately differ: string data decrements its
+count before choosing the loop limit and sentinel slot, whereas pickup data
+retains the old count for both. The latter copies the old-count sentinel
+into the preceding slot before resetting the old-count slot. Neither
+routine gains new bounds checks or an inferred full structure layout.
+Separate source/destination indices preserve the observed parallel-array
+traversals. Empty operand constraints retain the distinct sentinel
+materializations and old-count copy; no target opcodes are embedded.
 
 Rebuild against the local retail executable:
 

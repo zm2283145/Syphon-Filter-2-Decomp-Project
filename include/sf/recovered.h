@@ -161,6 +161,11 @@ int32_t npcIsPosInThisDirection(const int32_t *position,
                                 const int32_t *origin);
 void snd_ResetControllers(uint8_t *state);
 void SpriteInit(uint8_t *sprite, int32_t count);
+void PhysicsGobjDampenRotation(const uint8_t *object, uint32_t coefficient);
+uint32_t iInterpColor(uint32_t from_color, uint32_t to_color,
+                      int32_t duration, int32_t phase);
+void iUseUpdateStringData(uint8_t *data, int32_t index);
+void iPickupUpdateData(uint8_t *data, int32_t index);
 void iDamageGetDir(const int32_t *source, const uint8_t *object, int32_t *output);
 uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
 void iFaceCollisionClearOutTempProximityBits(uint8_t *face);
@@ -207,6 +212,7 @@ void EGSDisplayBuildPoly4FTrans(uint8_t *packet, uint32_t color, uint32_t xy0,
                                 uint32_t xy1, uint32_t xy2, uint32_t xy3,
                                 uint32_t blend_mode);
 int32_t GTEMath_VectorNormal(const uint32_t *direction, uint32_t *output);
+int32_t EGSMathFIXMul(int32_t value, int32_t factor);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
                              const uint32_t *target, uint32_t *output);
 int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
