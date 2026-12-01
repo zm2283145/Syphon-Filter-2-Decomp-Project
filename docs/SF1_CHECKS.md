@@ -412,9 +412,10 @@ Round 74 authenticates only the new coordinate-initializer source and
 required minimum-view delta at SF1 `f73e24b`. Its native aggregate branch,
 adapted with ordinary SF2 address casts, independently matches actual
 `0x800F3FF0`/112 on both discs and complete named January `0x800F1F10`.
-The whole function and full32-byte SDK `GsIDMATRIX` table corroborate the
+The unique whole function and named map establish the SDK `GsIDMATRIX`
 owner at actual `0x8013CC10` / January `0x8013E180`, not an assumed engine
-matrix alias. Minimum32/80 views preserve three/three/two copy order,
+matrix alias. The matching 32-byte on-file snapshots are zero-filled, not
+proof of runtime identity contents or immutability. Minimum32/80 views preserve three/three/two copy order,
 full parent/output words, flags clear, unsigned >=2 and the parent reload.
 The authored void API does not claim scratch V0, an original full type,
 portable overlap semantics or SF1's separate host/guest compatibility
@@ -426,3 +427,8 @@ canonical and not imported twice. The new SF3 point-On source attributes
 an algorithm idea to an unverified retained SF1 draft. That is not an
 SF1 C certificate or extra SF1 reuse: both independently validated SF2
 point controls are pinned to SF3 `3d82a19`, with the SF1 count unchanged.
+
+Round 76 checks SF1 still at `f73e24b`; no new SF1 source is imported.
+SF3's later `88a8de7` coordinate port does not replace the direct SF1
+attribution or count the already canonical SF2 coordinate112 twice.
+The two newly reconstructed SF2 device wrappers are own work, not SF1 reuse.

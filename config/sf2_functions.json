@@ -7632,6 +7632,80 @@
         "reused_owner": "Existing canonical table from Post796; minimum24B word20 view of each code address, not a new table/allocation/full stub/header type.",
         "limits": "132 touched slots is not original table capacity. No handler/thunk/runtime overlay C or ABI credit."
       }
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "address": "0x80022814",
+      "size": 20,
+      "source_path": "src/recovered/device_sdk_helpers.c",
+      "target_sha256": "c243d67a3e20ee52e2869fd46d589b4fb4f584b98b45a63b6eefe59afeb042c1",
+      "linker_symbols": {
+        "GsDRAWENV": "0x8013E644"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x8002255c",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "a6875d45801c843b377a3db81a93f3711d40aab12a3714dac53635d52b882d84",
+      "sf2_prototype_symbols": {
+        "GsDRAWENV": "0x8013FBB4"
+      },
+      "prototype_c_verified": true,
+      "actual_main_jal_sites": [],
+      "source_provenance": "Own reconstruction, not peer import. Both complete actual functions and both complete named January counterparts independently match first natural existing default CDK/G8/defaultG0.",
+      "compiler_control": "No assembly, constraints, barriers, padding, profile grid, compiler flag or matching-policy change.",
+      "limits": "Only this complete wrapper C is credited. SDK consumers/callees/initializer remain references, with no runtime success, original full data type, allocation, capacity or original formal ABI claim.",
+      "behavior_notes": "Mandatory output-word store receives the ADDRESS of GsDRAWENV, NOT loaded environment data or the return value; fullword return is0. Address-only incomplete extern allocates nothing; no null guard.",
+      "native_identity_context": {
+        "unique_complete_neighbor_context": "Whole68B Getter20+CdInit48 actual22814/original2255C; only true LA address fields and2 JAL targets relocate. Standalone20 shape is not the identity proof.",
+        "named_owner": "GsDRAWENV old8013FBB4/current8013E644, independent SDK drawing consumer confirms same direct address.",
+        "independent_sdk_consumer": {
+          "name": "GsSetDrawBuffClip",
+          "original": "0x800FE010",
+          "actual": "0x80100410",
+          "actual_body_bytes": 120,
+          "mapped_reference_bytes": 128,
+          "trailing_alignment_bytes": 8,
+          "original_GsDRAWENV": "0x8013FBB4",
+          "actual_GsDRAWENV": "0x8013E644",
+          "proof": "Unique entire120B body+8alignment context, only genuine PS1 data-address fields/JAL relocated. Independent direct LA of same getter owner, SHclipfields0/2/4/6 then real PutDrawEnv call. No consumer C/runtime/full original layout credit.",
+          "original_PutDrawEnv": "0x800ef680",
+          "actual_PutDrawEnv": "0x800f182c"
+        },
+        "caller_limit": "No direct JAL to getter in bounded actual main scan; indirect use/whole-image runtime absence is NOT inferred."
+      }
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "address": "0x80022828",
+      "size": 48,
+      "source_path": "src/recovered/device_sdk_helpers.c",
+      "target_sha256": "c7fbd7ff35acd9b8f1ea0371857436656675103265b8a5e36311a0a104aee4f9",
+      "linker_symbols": {
+        "CdInit": "0x800F5BAC",
+        "CdControl": "0x800F5DB0"
+      },
+      "assembler_flags": [],
+      "sf2_prototype_address": "0x80022570",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_sha256": "478dd6cb368ff6964ca86b246ffc5e4d2c963e63f8651e5bedc05b7eb71be520",
+      "sf2_prototype_symbols": {
+        "CdInit": "0x800F3ACC",
+        "CdControl": "0x800F3CD0"
+      },
+      "prototype_c_verified": true,
+      "actual_main_jal_sites": [
+        "0x8002a624"
+      ],
+      "source_provenance": "Own reconstruction, not peer import. Both complete actual functions and both complete named January counterparts independently match first natural existing default CDK/G8/defaultG0.",
+      "compiler_control": "No assembly, constraints, barriers, padding, profile grid, compiler flag or matching-policy change.",
+      "limits": "Only this complete wrapper C is credited. SDK consumers/callees/initializer remain references, with no runtime success, original full data type, allocation, capacity or original formal ABI claim.",
+      "behavior_notes": "Call real CdInit, then real existing CdControl with exact register words14,128,0; ignore BOTH results and unconditionally return fullword0. Preserve literalA1=0x80 through existing pointer-shaped API with address-width cast, NOT invented buffer contents, a new SDK ABI, or initialization-success/error propagation.",
+      "native_identity_context": {
+        "actual_initializer_call": "0x8002A624",
+        "original_initializer_call": "0x8002A83C",
+        "complete_neighbor_context": "Immediately after independently owner-grounded drawing20 in unique full68B context; actual22828/48 and true named original22570/48.",
+        "SDK_bindings": "Native CdInitF5BAC and existing canonical CdControlF5DB0; original named F3ACC/F3CD0. No extra callee C/ABI credit."
+      }
     }
   ]
 }

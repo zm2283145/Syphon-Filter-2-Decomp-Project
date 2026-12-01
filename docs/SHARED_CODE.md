@@ -229,8 +229,10 @@ minimum views for `GsInitCoordinate2`. Its full 112-byte public C matches
 both actual inputs at `0x800F3FF0` and the complete named January
 `0x800F1F10`. The unique full constructor shape independently identifies
 SDK `GsIDMATRIX` at actual `0x8013CC10` / named January `0x8013E180`;
-all 32 referenced table bytes agree. No engine-identity alias is assumed
-and no table contents are committed.
+all 32 referenced table bytes agree in the input files. These snapshots are
+zero-filled, not evidence of runtime identity-matrix contents or immutability.
+The unique complete constructor and named map establish the SDK owner.
+No engine-identity alias is assumed and no table contents are committed.
 
 The aggregate assignment emits the actual three/three/two-word copy
 order to output `+4`, followed by the full parent store at `+72`, flags

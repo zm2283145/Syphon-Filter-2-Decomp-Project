@@ -632,6 +632,15 @@ whole-C equivalence; its distinct debug-call bracket/adjacency likewise
 does not alter SF2's local evidence. No unchanged cohort or duplicate
 helper credit is added.
 
+Round 76 authenticates only the new coordinate source/header delta at
+SF3 `88a8de7`. Its coordinate112 is already canonical in SF2 from the
+direct SF1 `f73e24b` adaptation, so it is excluded before compiler work
+with no duplicate import or source-attribution change. The independently
+checked zero-filled file table snapshots do not establish runtime identity
+contents or immutability. SF3's reported private SetDrawTPage timebox is not
+a public C certificate. The new SF2 device wrappers20/48 are own
+reconstructions, not SF3 reuse; the verified SF3-derived count remains 42.
+
 See the [shared-code batch](SHARED_CODE.md) for the forty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

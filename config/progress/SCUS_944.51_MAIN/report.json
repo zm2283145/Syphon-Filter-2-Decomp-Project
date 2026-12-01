@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.4334362,
+    "fuzzy_match_percent": 2.4401171,
     "total_code": "1017820",
-    "matched_code": "24768",
-    "matched_code_percent": 2.4334362,
+    "matched_code": "24836",
+    "matched_code_percent": 2.4401171,
     "matched_data_percent": 100.0,
-    "total_functions": 1941,
-    "matched_functions": 234,
-    "matched_functions_percent": 12.055641,
+    "total_functions": 1942,
+    "matched_functions": 236,
+    "matched_functions_percent": 12.15242,
     "complete_data_percent": 100.0,
-    "total_units": 346
+    "total_units": 349
   },
   "units": [
     {
@@ -2770,18 +2770,18 @@
       }
     },
     {
-      "name": "Unrecovered_800226D4_80022940",
+      "name": "Unrecovered_800226D4_80022814",
       "measures": {
-        "total_code": "620",
+        "total_code": "320",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "620",
+          "size": "320",
           "metadata": {}
         }
       ],
@@ -2794,27 +2794,113 @@
         },
         {
           "name": "Unknown_8002277C",
-          "size": "172",
+          "size": "152",
           "metadata": {},
           "address": "168"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80022828",
-          "size": "48",
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "340"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_sdk_helpers.c"
+      }
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceCdInit",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/device_sdk_helpers.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80022858_80022940",
+      "measures": {
+        "total_code": "232",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "232",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80022858",
           "size": "132",
           "metadata": {},
-          "address": "388"
+          "address": "0"
         },
         {
           "name": "Unknown_800228DC",
           "size": "100",
           "metadata": {},
-          "address": "520"
+          "address": "132"
         }
       ],
       "metadata": {

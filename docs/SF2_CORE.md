@@ -28,6 +28,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | 12 | Stores the full callback-address word; corrects the former infrared-model misidentification |
 | `EGSDisplayRegisterInfraredModel` | `0x8001A734` | 12 | Stores the independently identified infrared-model address word |
 | `EGSDeviceCounterInitSystemClock` | `0x800226A0` | 52 | Clears two callback-related words and one byte, passes the genuine callback address to `VSyncCallback`, and returns zero |
+| `EGSDeviceGraphicsGetDrawingEnvironment` | `0x80022814` | 20 | Stores the SDK drawing-environment address into the output word and returns zero |
+| `EGSDeviceCdInit` | `0x80022828` | 48 | Calls the genuine CD initializer/control APIs with the observed literal arguments, ignores both results, and returns zero |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | 160 | Normalizes a four-word vector copy and clamps its wrapped fixed-point dot product to nonnegative |
 | `EGSMemInit` | `0x80025A88` | 44 | Initializes the observed heap boundary, current/end words, and end-of-memory word |
 | `EGSMemRegisterVariableOverlayEnd` | `0x80025AB4` | 12 | Replaces the observed heap lower-bound word |
@@ -181,8 +183,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 168 routines add **19,832 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **24,768 main bytes** and **52 `INIT.OVL` bytes**.
+These 170 routines add **19,900 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **24,836 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1434,6 +1436,34 @@ Round 75 adds only the separately attributed SF3 point-source controls
 88/72. The known native ListAdd100 and ListRemove172 remain unchanged
 and counted once. The native-core ledger is still 168 / 19,832 bytes;
 the complete caller matches do not add SDK-callee or neighboring credit.
+
+Round 76 reconstructs two own device wrappers in
+`src/recovered/device_sdk_helpers.c`. Both public bodies match both actual
+inputs and both complete named January counterparts with the first natural
+default CDK/G8/defaultG0 form. All 235 previous ledger rows and source bodies
+are preserved; the shared ledger is unchanged.
+
+`EGSDeviceGraphicsGetDrawingEnvironment` at `0x80022814` / January
+`0x8002255C` stores the address of SDK `GsDRAWENV` into the mandatory output
+word and returns zero. It does not load environment contents or return a
+pointer. The independently unique 68-byte getter20/CD-wrapper48 context and
+the SDK drawing consumer establish its identity, not the short getter shape
+alone. Named `GsSetDrawBuffClip` independently produces the same data address,
+actual `0x8013E644` / January `0x8013FBB4`, writes its clip fields, and calls
+`PutDrawEnv`. That consumer has a 120-byte body plus eight mapped alignment
+bytes; it receives no C credit. The incomplete extern is address-only and
+allocates nothing; neither a complete SDK layout nor direct runtime use of
+the getter is asserted.
+
+`EGSDeviceCdInit` at `0x80022828` / January `0x80022570` is independently
+paired by the initializer call. It calls real `CdInit`, then existing
+`CdControl` with register words 14, 128, and zero, ignores both results, and
+unconditionally returns zero. The literal second argument `0x80` is preserved
+through the existing pointer-shaped API with an address-width cast. No
+parameter buffer, error propagation, initialization-success guarantee, SDK
+ABI change, or extra callee/parent-initializer implementation is invented.
+Only the two complete wrappers add 68 bytes, bringing the native ledger to
+170 functions / 19,900 bytes.
 
 Rebuild against the local retail executable:
 
