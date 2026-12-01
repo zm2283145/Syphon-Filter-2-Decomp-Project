@@ -987,6 +987,15 @@ New SF3 `89e55b0` voice-pointer source/header metadata
 `b2c5010d`/`f52dbcad` is authenticated; this28-byte routine is already
 canonical own SF2 C and is excluded before body import or compilation.
 
+Round 96 adds only independently reconstructed own SF2
+`snd_InitVoiceAllocator`72. Its whole actual/January native grounding,
+eight named GP-word bindings and first-C proofs do not import SF3
+source. Public `89e55b0` voice-pointer28 remains canonical and
+excluded before body import or compilation; video-getter16 remains
+credited once. SF3's private GetDispEnv52 nonmatch is a reference-only
+report, not a source import or retry. All53 SF3-derived rows, bodies,
+APIs and4,308 main bytes, and the complete shared78 ledger, stay unchanged.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

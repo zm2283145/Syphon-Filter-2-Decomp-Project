@@ -8710,6 +8710,159 @@
         }
       },
       "behavior_notes": "Full32 input scales by72 modulo32 and adds full SDK gChannelStatus address modulo32, returning the complete raw address word. No index narrowing/guard, clamping, memory dereference, writes or runtime voice-validity claim. Native JR20 has genuine return ADDU delay24, all28 bytes reachable/no alignment. SDK array named BOTH original MAP orders; getter and independently unique closed initializer72 materialize original80142830/actual801412C0. Initializer reverse24 word0 stores at72 stride are reference-only, not evidence of total capacity/allocation/original record type or data contents; no initializer/global/data C credit. Function-local incomplete byte-array declaration is an address-only view, not original SDK type or host ABI."
+    },
+    {
+      "name": "snd_InitVoiceAllocator",
+      "address": "0x800fcde0",
+      "size": 72,
+      "target_sha256": "271fcd23681e857025c29732cb4ac8189acda9a6d98bed3d04831aa0493cf474",
+      "source_path": "src/recovered/sound_voice_allocator.c",
+      "linker_symbols": {
+        "gChannelStatus": "0x801412c0",
+        "_gp": "0x8011EC64",
+        "gNeedsAllocator": "0x8011f428",
+        "gVoiceAllocationBlocked": "0x8011f420",
+        "gTickAttentionNeeded": "0x8011f41c",
+        "gAwaitingKeyOn": "0x8011f42c",
+        "gAwaitingKeyOff": "0x8011f430",
+        "gKeyedOnVoices": "0x8011f434",
+        "gKeyedOffVoices": "0x8011f438",
+        "gReverbVoices": "0x8011f43c"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x800fa754",
+      "sf2_prototype_size": 72,
+      "sf2_prototype_sha256": "b35985c63d3ead7db85e5859e31d7c0a7109216104c59c55d8e7524558d942b6",
+      "sf2_prototype_symbols": {
+        "gChannelStatus": "0x80142830",
+        "_gp": "0x8011CACC",
+        "gNeedsAllocator": "0x8011d2d0",
+        "gVoiceAllocationBlocked": "0x8011d2c8",
+        "gTickAttentionNeeded": "0x8011d2c4",
+        "gAwaitingKeyOn": "0x8011d2d4",
+        "gAwaitingKeyOff": "0x8011d2d8",
+        "gKeyedOnVoices": "0x8011d2dc",
+        "gKeyedOffVoices": "0x8011d2e0",
+        "gReverbVoices": "0x8011d2e4"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both-order named January SDK snd_InitVoiceAllocator72, complete uniquely qualified BOTHactual entry and independently paired existing SDK getter28/gChannelStatus role. Eight named original zero-store globals occur BOTHMAPorders; actual fields individually decoded with established startupGP rechecked. No peer/vendor/private SDK source imported.",
+      "compiler_control": "FIRST ordinary void reverse24/stride72 private C and identical FIRSTpublic C EXACT wholeBOTHactual+wholeJanuary. DefaultCDK/G8 with EXISTING nativeSDA --dont-force-G0 and explicit _gp ONLY because all8 actualglobal stores are GP-relative. No newflags/sourcealternatives/PSXcontrol/profilegrid/types/qualifiers/asm/barriers/constraints/artificial uses/padding/ABI forcing/matcherchanges.",
+      "native_identity_context": {
+        "name": "snd_InitVoiceAllocator",
+        "original": "0x800fa754",
+        "actual": "0x800fcde0",
+        "size": 72,
+        "target_sha256": "271fcd23681e857025c29732cb4ac8189acda9a6d98bed3d04831aa0493cf474",
+        "original_sha256": "b35985c63d3ead7db85e5859e31d7c0a7109216104c59c55d8e7524558d942b6",
+        "unique_closed_shape_hits": [
+          [
+            "0x800fa754"
+          ],
+          [
+            "0x800fcde0"
+          ],
+          [
+            "0x800fcde0"
+          ]
+        ],
+        "gChannelStatus": {
+          "original": "0x80142830",
+          "actual": "0x801412c0"
+        },
+        "decoded_gp_word_bindings": [
+          {
+            "site_offset": 16,
+            "original": "0x8011d2d0",
+            "actual": "0x8011f428",
+            "original_map_name": "gNeedsAllocator"
+          },
+          {
+            "site_offset": 20,
+            "original": "0x8011d2c8",
+            "actual": "0x8011f420",
+            "original_map_name": "gVoiceAllocationBlocked"
+          },
+          {
+            "site_offset": 24,
+            "original": "0x8011d2c4",
+            "actual": "0x8011f41c",
+            "original_map_name": "gTickAttentionNeeded"
+          },
+          {
+            "site_offset": 44,
+            "original": "0x8011d2d4",
+            "actual": "0x8011f42c",
+            "original_map_name": "gAwaitingKeyOn"
+          },
+          {
+            "site_offset": 48,
+            "original": "0x8011d2d8",
+            "actual": "0x8011f430",
+            "original_map_name": "gAwaitingKeyOff"
+          },
+          {
+            "site_offset": 52,
+            "original": "0x8011d2dc",
+            "actual": "0x8011f434",
+            "original_map_name": "gKeyedOnVoices"
+          },
+          {
+            "site_offset": 56,
+            "original": "0x8011d2e0",
+            "actual": "0x8011f438",
+            "original_map_name": "gKeyedOffVoices"
+          },
+          {
+            "site_offset": 60,
+            "original": "0x8011d2e4",
+            "actual": "0x8011f43c",
+            "original_map_name": "gReverbVoices"
+          }
+        ],
+        "canonical_getter_28_reference_only_this_round": {
+          "name": "snd_GetVoiceStatusPtr",
+          "original": "0x800faef8",
+          "actual": "0x800fd584",
+          "size": 28,
+          "target_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+          "original_sha256": "2cd0e7eaafbcf061f7a09e5aff11cc559ab7655659f379ee81f1f6b83467297c",
+          "gChannelStatus": {
+            "original": "0x80142830",
+            "actual": "0x801412c0"
+          }
+        },
+        "startup_gp_rechecks_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "exe_entry": "0x800f64f8",
+            "gp_code": "0x800f6574",
+            "gp_value": "0x8011cacc",
+            "gp_code_sha256": "3d81b7b3ecb054644fb111ed65a18436d91b7ac60b0dc3c940339a7e1813d48c",
+            "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/no extraC/GP-only identity; fullpaired28/72 roots separately qualified."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "exe_entry": "0x800f8598",
+            "gp_code": "0x800f8614",
+            "gp_value": "0x8011ec64",
+            "gp_code_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+            "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/no extraC/GP-only identity; fullpaired28/72 roots separately qualified."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "exe_entry": "0x800f8598",
+            "gp_code": "0x800f8614",
+            "gp_value": "0x8011ec64",
+            "gp_code_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+            "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/no extraC/GP-only identity; fullpaired28/72 roots separately qualified."
+          }
+        ],
+        "limits": "Initializer72 was reference-only R94, now separately C-verified R96 after FIRSTpublicactual+January proof. Wholeuniquepaired28/72 roots and BOTHMAPorder names before C; all8 actualGPstores decoded individually, no blindglobaldelta/GP-only identity. Getter28/bootGP/data bindings do NOT add C thisround."
+      },
+      "behavior_notes": "Preserve fullwordzero stores gNeedsAllocator, gVoiceAllocationBlocked, gTickAttentionNeeded BEFORE reverseindices23..0 word0 stores at72 stride, THEN gAwaitingKeyOn, gAwaitingKeyOff, gKeyedOnVoices, gKeyedOffVoices, gReverbVoices. No other word/byte/tail/SDKglobal touched; no gVoiceAllocatorInUse clear/extra guard/callee or fabricated returnstatus. VoidC retains natural nativeV0scratch/no originalformalreturnABI claim. 24 observed touched positions do NOT establish totalcapacity/allocation/original record type or initialize68byte tails. Compatibleexisting incompletebytearray addressview, alignedword stores/no newtypes or dataemission. Eight named GPword externs are observed minimum4 views, not originaltypes/flagmeaning/runtimevalidity claims. Closed72/JR64+NOP68/all18instructions reachable; canonical getter28/boot/data remain unchanged/countonce/no extra credit."
     }
   ]
 }

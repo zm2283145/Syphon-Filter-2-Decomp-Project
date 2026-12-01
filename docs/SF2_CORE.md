@@ -187,14 +187,15 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
 | `snd_InitLoader` | `0x800FC124` | 24 | Clears the independently named transfer state, callback and bank/MIDI list heads |
 | `snd_FindMIDIBlock` | `0x800FC910` | 56 | Returns the first linked MIDI node with a matching full-word ID, or zero |
+| `snd_InitVoiceAllocator` | `0x800FCDE0` | 72 | Clears three observed SDK words, word zero at 24 reverse-indexed positions of stride 72, then five more SDK words |
 | `snd_GetVoiceStatusPtr` | `0x800FD584` | 28 | Returns the full SDK channel-base address plus the full input times 72, modulo 32 bits, without dereferencing or checking the index |
 | `ReadVarLen` | `0x800FE4B0` | 72 | Reads a MIDI-style variable-length integer and reports bytes consumed |
 | `snd_ResetControllers` | `0x800FEAA4` | 64 | Resets sixteen sound controller entries to default values |
 | `SetDrawMove` | `0x80100200` | 96 | Builds the observed move packet, preserving its leading three bytes and still writing all command words for zero extents |
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 
-These 180 routines add **21,280 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **26,972 main bytes** and **52 `INIT.OVL` bytes**.
+These 181 routines add **21,352 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **27,044 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1785,6 +1786,42 @@ Round 95 independently imports only public SF3 `97ceb08`'s complete
 including SDK voice-pointer28, remains unchanged and counted once.
 The adjacent SDK setter20, mutable word and mapped trailing12 zero
 NOPs are references only, not own C or additional shared code.
+
+Round 96 separately promotes the previously reference-only
+`snd_InitVoiceAllocator`72 at actual `0x800FCDE0`, named January
+`0x800FA754`. Its complete entry and canonical getter28 are rehashed
+on all three inputs before C. Both original MAP orders name the
+shared SDK array and all eight zero-stored globals. Each actual
+GP-relative store is individually decoded; established GP values
+January `0x8011CACC` / actual `0x8011EC64` are independently rechecked
+at the real executable entry plus124, not inferred from a global delta.
+
+The FIRST ordinary private C and identical FIRST public C reproduce
+the whole72 bytes on both actual inputs and the complete January
+original. Default CDK/G8 uses the EXISTING native SDA assembler path
+`--dont-force-G0` with an explicit `_gp`, required by the eight native
+GP-relative stores. No alternative sources, compiler profiles, new
+flags, qualifiers, assembly, constraints, barriers, padding, artificial
+uses or ABI forcing are used. JR64 plus NOP68 closes the function;
+all18 instructions are reachable.
+
+The ordered full-word zero stores clear `gNeedsAllocator`,
+`gVoiceAllocationBlocked`, `gTickAttentionNeeded`, then word zero
+at indices23 down to0 with stride72, then `gAwaitingKeyOn`,
+`gAwaitingKeyOff`, `gKeyedOnVoices`, `gKeyedOffVoices`, `gReverbVoices`.
+There is no extra global clear, index guard, callee or manufactured
+return status. Existing incomplete byte-array declarations remain
+compatible; word accesses are minimum aligned views, not original
+SDK types. The observed24 positions do not prove total array capacity,
+an allocation of1728 bytes, original record size or initialized
+68-byte tails. The highest observed word ends at offset1659.
+The eight named GP words are minimum4 views, with no data emission,
+flag-meaning, initial-value or runtime-validity claim.
+
+Only the new initializer72 receives credit. Getter28, startup GP,
+data bindings and all258 previous rows, bodies and APIs remain
+unchanged and counted once; the shared78 ledger is unchanged.
+Previously stopped GPU, frame and sound-query drafts remain private.
 
 Rebuild against the local retail executable:
 
