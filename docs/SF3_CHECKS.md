@@ -1797,3 +1797,20 @@ stayed read-only.
 SF3 continuation `ab4e82d` had 314 named candidates, 107 unique SF2
 main-code hits, and zero uncovered hits in the same round. SF3 remained
 read-only.
+
+Resumed round 137 independently qualifies only public
+`EGSDisplayTextOverMovies` from immutable SF3 `5592ece7da9148521b5c44f5e2e42e4fa07d5ff7`,
+source blob `c0b4f992052bb439e10a541fd9824532d89a5006`.
+Full 108-byte root/reference context is unique on both actual SF2 discs
+and January before the source is selected; both MAP orders, input hashes,
+boot GP and current/old metadata exclude new overlap. Include-only first
+private and identical first public C each reproduce whole 44 at actual
+`0x800178C0` / January `0x80017830`. This contributes only 44 main bytes;
+the adjacent 64-byte reference's new first 68-byte private nonmatch is
+stopped and earns zero. See [bounded views and attribution](SHARED_CODE.md#resumed-round-137-text-over-movies-flag).
+
+SF3 public `657f589c16a9165aaffa4c951af1e6644b04ba40` independently ports SF2's
+already canonical NoSort32, ReverseTransformPoint32 and GameCameraDisplay32.
+These are not new SF2 imports or duplicate credit. Its exact-head CI success
+is SF3 evidence only, not a substitute for SF2's own compilation or CI.
+No sibling checkout is modified or used to run validation.

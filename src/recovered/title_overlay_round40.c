@@ -6,7 +6,6 @@ void iTitleStop(void)
     extern uint8_t mCursorPoly[2][32];
     extern uint8_t *mData;
     extern void iRemoveWindows(void);
-    extern void EGSDisplayTextOverMovies(SfAddress, int32_t);
 
     MemCardStop();
     EGSDisplayDeletePoly(gTextCamera, mCursorPoly[0]);
@@ -15,5 +14,5 @@ void iTitleStop(void)
     InterfaceForceOff(0, 1);
     iRemoveWindows();
     EGSDisplayPacketAreaFree();
-    EGSDisplayTextOverMovies(gTextCamera, 0);
+    EGSDisplayTextOverMovies((uint8_t *)gTextCamera, 0);
 }

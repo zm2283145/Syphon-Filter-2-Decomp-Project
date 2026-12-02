@@ -1351,3 +1351,56 @@ The [retail main-code range](RETAIL_CODE_SCOPE.md) is now established for a
 full-scope ByteMatch code-byte percentage. Most individual function
 boundaries remain unidentified; the report's direct-call inventory gives
 only a candidate function count.
+
+## Resumed round 137: text-over-movies flag
+
+Only `EGSDisplayTextOverMovies` is adapted from SF3 commit
+`5592ece7da9148521b5c44f5e2e42e4fa07d5ff7`, source blob
+`c0b4f992052bb439e10a541fd9824532d89a5006`. Before source selection,
+the complete 44-byte root and its adjacent 64-byte native reference form
+a unique 108-byte neighborhood on both retail discs and the January input.
+Both prototype MAP orders independently establish the 44/64 boundaries;
+whole input hashes, real startup GP, existing canonical rows and prior
+native/build metadata are checked. Known FogScrim January-reference records
+are disambiguated by their complete independently verified hashes, not by
+globally weakening overlap checks.
+
+The root is actual `0x800178C0`, January `0x80017830`, with complete SHA-256
+`3a8281fbc7043bec4dcde8ce3c4edc1257859195b887e5a29cc83b57bec848a3`
+and `e253d2405e5cf648d37ae55d9fdc030f11433c43ad226c0db944f3c9e0bb018b`.
+Only the genuine root jump at +16 and reference jump at neighborhood +88
+relocate; all other instructions, registers and delay slots are fixed.
+The source changes only its include path. FIRST ordinary private 8.2068983s
+and identical FIRST public 6.5241187s reproduce the complete 44 bytes on all
+three inputs with existing CDK/G8/default-G0, without retries, variants,
+qualifiers, barriers, new flags or forcing.
+
+The new header view exposes a conflicting older local declaration in
+canonical `iTitleStop`. That redundant declaration is removed, and its
+existing raw `SfAddress` is explicitly converted to the byte-pointer call
+view. No object layout, control flow, binding, matching flag or root body
+is changed. The caller remains an existing 144-byte TITLE match, not new
+C credit; its old complete ELF must also survive the full preservation gate.
+
+A naturally halfword-aligned minimum-eight-byte opaque view preserves
+the halfword at +6: nonzero low eight argument bits set mask 4; zero clears
+it, retaining the other low sixteen bits. An incoming word 256 therefore
+clears it. The byte-pointer, byte-argument, halfword and void API views
+are not original types, layout, owner, prior-value, Boolean-domain,
+formal prototype, ABI or rendering guarantees. The conditional halfword
+read and real return-delay halfword store are included; no padding is
+credited. Only the root earns 44 new C bytes.
+
+The adjacent `EGSDisplayGetFuzzyFoggedOutDistance` remains native-only.
+Its first ordinary private reconstruction produced 68 bytes for a 64-byte
+target, so it is stopped, unshared and uncredited. Explicit hardware-masked
+shift semantics are not removed to invent a narrower input domain.
+Neither this reference nor any old held body is imported or retried.
+
+Current SF3-derived totals are 76 main functions / 5,204 bytes. The shared
+ledger has 102 rows / 6,672 bytes, comprising 6,620 main bytes and the
+previously validated 52-byte INIT alias already included in the overlay
+scope total. Own main remains 220 / 22,532. Combined main is 321 / 29,152;
+overlay code remains 20,056 and initialized data 2,032. All 22 unique partial
+mission scopes across 43 physical placements remain target-only. Compiling
+every ledger row is not additional duplicate physical-byte credit.
