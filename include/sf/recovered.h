@@ -789,6 +789,8 @@ void snd_InitVoiceAllocator(void);
 SfAddress snd_GetVoiceStatusPtr(uint32_t voice);
 uint32_t snd_GetTick(void);
 uint32_t snd_GetXAPos(void);
+int32_t snd_PlayingXA(void);
+int32_t SysSoundIsXAPlaying(void);
 void SysSetMusicExciteLevel(uint8_t value);
 void SysUpdateMusicExciteLevel(int32_t target);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);

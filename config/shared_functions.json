@@ -3623,6 +3623,148 @@
         ]
       },
       "behavior_notes": "Four16-byte-stride inputrecords readONLYFULLwords0/4/8 ->minimum60 (not64/no originalvector16/padding/type/capacity/ABI). Indexedinput[vector*4+j] formsno unusedpointerpastmin60. Transpose12fullS32words tofullywrittenlocal48 BEFOREanyoutputwrites, preservinginput/outputaliasing. PassFULLoriginaloutputpointer to independentlywhole1772nativeprovider/min24/SIXfullwordSW0,8,12,16,20,4 and reload0,8,16; returnFULLproviderV0 unchanged/no gating/normalization/narrowing/domain/zero guard/statusmeaning/fractiontype/units claim. RootCLOSED88/JR80+NOP84/all22instructionsreachable/noalignmentcredit. Native1772+104 EACHunmodifieduniqueall3; ONLY1wrapperJAL/3providerJAL+1closedJto136/2helperclosedJto96-92 relocate, ALLarithmeticLUI0x8000/thresholdconstants/branchesfixed. Provider1772/helper104/heldscalar81metadataonlyreference/noextraC, no privateC/body/read/retry; full263oldrows/bodies/APIs and own18421388 unchanged."
+    },
+    {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8008d804",
+      "size": 32,
+      "target_sha256": "edf2c27bd0c439165a726e69d214634fa4779c362b31107137da103fb4c8aa3b",
+      "source_path": "src/recovered/sound_xa_playing.c",
+      "linker_symbols": {
+        "snd_PlayingXA": "0x800f9a50"
+      },
+      "sf1_source_commit": "396f375740b9417a064bd22ea0272f44d1b57e93",
+      "sf1_retail_address": "0x8006C180",
+      "sf1_size": 32,
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_source_git_blob": "7dbedbe6d4c0f380dc469751d64a4499d9bf119d",
+      "sf1_header_git_blob": "d465c1884ab8db3964687c8fd179d949448b0432",
+      "sf1_batch48_git_blob": "37a27e3d37176eee576e4ac9b13cbdfa3d172393",
+      "sf1_retail_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+      "sf2_prototype_address": "0x8008bec8",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "0829ec5f97a068cd44e261537340818431ac3eccd7e599f12c64fc38d2345f7e",
+      "sf2_prototype_symbols": {
+        "snd_PlayingXA": "0x800f79b0"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "Onlyeligiblewhole32 selectedfromimmutablePUBLICSF1mixed59module afterSF2native/canonical/458priorprivateJSONintervalgates. Existingint32_t/uint8_t aliasesforSF1sint32/uint8, hostownershipFUNCTION_MARKERomitted, versionbridgeSF_UPSTREAM_PLAYING_XA replacedwithindependentlywholequalifiedownnativeSDKsnd_PlayingXA56(notSF1SDK12). RetainFULLwordcallthenLOW8cast/NOTbool; no otherfunctionbody imported/compiled/newtype/SDKABIclaim. Verifiednativefullwordproviderdecl addedforpropertypes/extraction, thenidenticalwholepublic32 wrapper/rootAPI/sharedrowpromotedafterFIRSTprivateproof.",
+      "compiler_control": "FIRSTordinaryprivate and identicalFIRSTpublic whole32 BOTHactual+wholeJanuary EXACT/defaultCDK-G8/defaultG0assembler. No sourcevariants/compilergrid/newflags/qualifiers/barriers/constraints/asm/returnABIforcing/padding/matcherchanges. Canonical and458priorprivateJSONnativeintervalgates BEFOREonlyeligiblepublicdefinitionselection; mixed59module/voice80otherdefinitions notanalyzed/imported/compiled.",
+      "native_identity_context": {
+        "name": "SysSoundIsXAPlaying",
+        "size": 32,
+        "original": "0x8008bec8",
+        "actual": "0x8008d804",
+        "original_sha256": "0829ec5f97a068cd44e261537340818431ac3eccd7e599f12c64fc38d2345f7e",
+        "target_sha256": "edf2c27bd0c439165a726e69d214634fa4779c362b31107137da103fb4c8aa3b",
+        "whole_unmodified_unique_hits": [
+          "0x8008bec8",
+          "0x8008d804",
+          "0x8008d804"
+        ],
+        "real_jal_site": 8,
+        "native_playing56_reference_only": {
+          "name": "snd_PlayingXA",
+          "original": "0x800f79b0",
+          "actual": "0x800f9a50",
+          "size": 56,
+          "target_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+          "original_sha256": "1e938df6261859ae82aaf851b0d48ea12ea95360cfdeb4bfbf3a43357f5beb50",
+          "decoded_gp_bindings": [
+            {
+              "site_offset": 0,
+              "original": "0x8011d24c",
+              "actual": "0x8011f3a0",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 24,
+              "original": "0x8011d270",
+              "actual": "0x8011f3c8",
+              "original_map_name": "done_lag"
+            }
+          ],
+          "real_internal_jump_site": 28,
+          "same_target_offset": 40,
+          "real_jal_site": 16,
+          "canonical_callee": "snd_GetTick",
+          "original_callee": "0x80102930",
+          "actual_callee": "0x80104d30",
+          "original_callee_sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c",
+          "actual_callee_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642"
+        },
+        "native_all3_callee_data_boot_rechecks": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "startup": {
+              "input": "analysis/disc8_1/extracted/PSRM0135.10",
+              "exe_entry": "0x800f64f8",
+              "gp_code": "0x800f6574",
+              "gp_value": "0x8011cacc",
+              "gp_code_sha256": "3d81b7b3ecb054644fb111ed65a18436d91b7ac60b0dc3c940339a7e1813d48c",
+              "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/noextraC/notGP-onlyidentity; wrapper32 andnativePlayingXA56+canonicalXAPos12 context68 separatelywholequalified."
+            },
+            "native_playing56_sha256": "1e938df6261859ae82aaf851b0d48ea12ea95360cfdeb4bfbf3a43357f5beb50",
+            "canonical_tick12_sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c",
+            "canonical_xa_getter12_sha256": "dbe01adab058bbe2493e1e5b7f1a95b7c3411690e0c0f123b38cd0b4636d19fc"
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "startup": {
+              "input": "analysis/disc1/extracted/SCUS_944.51",
+              "exe_entry": "0x800f8598",
+              "gp_code": "0x800f8614",
+              "gp_value": "0x8011ec64",
+              "gp_code_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+              "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/noextraC/notGP-onlyidentity; wrapper32 andnativePlayingXA56+canonicalXAPos12 context68 separatelywholequalified."
+            },
+            "native_playing56_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+            "canonical_tick12_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642",
+            "canonical_xa_getter12_sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd"
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "startup": {
+              "input": "analysis/disc3/extracted/SCUS_944.92",
+              "exe_entry": "0x800f8598",
+              "gp_code": "0x800f8614",
+              "gp_value": "0x8011ec64",
+              "gp_code_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+              "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/noextraC/notGP-onlyidentity; wrapper32 andnativePlayingXA56+canonicalXAPos12 context68 separatelywholequalified."
+            },
+            "native_playing56_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+            "canonical_tick12_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642",
+            "canonical_xa_getter12_sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd"
+          }
+        ],
+        "canonical_original_and_actual_interval_overlaps": [],
+        "excluded_voice80": "NO originalnamedcandidate exactnameORcase-insensitivevoice+field inBOTHMAPorders, notglobalabsenceclaim. Excludeddefinition notextracted/analyzed/imported/compiled; immutablemixedpublicblob fetchedsolelyfor eligibleSysSound32, no borrowed80 bytescan/source/hypothesizedSDKidentity.",
+        "limits": "Nativequalificationstage:32 fullyqualifiedALL3/BOTHMAPspan+originalSHA/canonicalname+bothintervals/actualclosedinstructioncontract BEFOREpublicmixedmodulefetch/C. Onlyeligiblewhole32 definitionselectedandlaterFIRSTprivate+identicalFIRSTpublicwholeCconfirmedALL3. ReferenceSF2SDK56 notSF1SDK12, no originalSDKtype/runtime/data/ABI/calleeC. Whole56/hash/canonicalGetTick12/GP/data/boot fresh; no blanketdelta or genericJALwildcard.",
+        "closed_native_contract": "CLOSED32/all8instructionsreachable/JR24+REALSPdelay28, noalignment. FullgenuineSDKPlayingXA56 V0 thenANDIff20 ->returnLOW8 withoutbool/SLTU normalization, signednessguard/status/units/domain/SDKtype/formalABI claim. 256->0/511->255 mask examples; not a claimthesevaluescurrentlyproduced bySDK. Our56 andnative56+canonicalGetXAPos12 context68/realGetTick12/3separatelydecodedGPloads+realstartup freshlyrecheckedALL3. SF1native12 onlyreferenceNOTours56, ZEROcallee/data/bootC.",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 458,
+          "overlaps": [],
+          "original_root": "0x8008bec8",
+          "actual_root": "0x8008d804",
+          "size": 32,
+          "evidence": "Read-only round105-hold-metadata observed458priorJSONfiles/excluding105, recursivelycomparednamedpositive-size nativefunctionmetadata original/actual/address/entry/sf2_prototype_address intervals with correctold/nativekind/filecontext. ZEROoverlaps. No heldCsource opened; SDKGetSoundVol124/MIDI88/360Pan and math/frame/GPU holds remainclosed; originalMAPnames also independentlydisjoint."
+        },
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-Decompilation",
+          "source_commit": "396f375740b9417a064bd22ea0272f44d1b57e93",
+          "source_path": "src/recovered/upstream_named_reuse.c",
+          "source_blob": "7dbedbe6d4c0f380dc469751d64a4499d9bf119d",
+          "api_blob": "d465c1884ab8db3964687c8fd179d949448b0432",
+          "batch_metadata_blob": "37a27e3d37176eee576e4ac9b13cbdfa3d172393",
+          "sf1_retail_address": "0x8006c180",
+          "sf1_prototype_address": "0x8006aac0",
+          "sf1_size": 32,
+          "sf1_retail_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+          "limits": "Immutablecommitfilemetadataauthenticated BEFOREfetch. OnlySysSound32 eligible afterSF2bothMAPextents/canonicalbothintervals/full32+ownnative56/tick/GP/boot/instructionreview. Mixedmodule59old/new NOTwholesaleimported. Voice80nooriginalnamedcandidateandexcluded; no excludeddefinitionextraction/analysis/import/compile.",
+          "selected_source_symbol": "SysSoundIsXAPlaying"
+        }
+      },
+      "behavior_notes": "CLOSED32/all8instructionsreachable/JR24+REALSPdelay28/noalignment. GenuineJAL8 bindsindependentlywholequalifiedownSDKPlayingXA56(actualF9A50/origF79B0), NOTSF1SDK12. ReturnLOW8 ofFULLV0 viaANDIff20, NOTbool/SLTU normalization, guard, enum/status/units/domain/SDKtype/formalABI claim. Mask256->0/511->255 examplesdescribeinstructionsemanticsNOTa claimthesevaluescurrentlyproducedbySDK56. SDK56twoGPfields/canonicalGetTick12withitsGPword/adjacentcanonicalXAPos12thirdGPfield/realstartup recheckedALL3; datarelocationsnonuniform/noSDKaddress transplant. SDK56/GetTick/boot/data onlyreference/noextraC. GetVoiceFromField80 hasNOoriginalnamedcandidate exactANDcase-insensitivevoice+fieldbothMAPorders; excludedBEFOREdefinitionextraction/analysis/import/compiler/notglobalabsenceclaim. All264oldrows/C/APIs/own18421388/shared80prefix unchanged."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

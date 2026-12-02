@@ -4,13 +4,13 @@ The initial SF1 exact-build ledger supplied thirteen shared functions from
 166 reconstructed functions; a later peer round supplied five more small
 display helpers, followed by a point-source frame setter, timer query,
 memory query, terrain resume helper, radar-radius adaptation, HA-stop parent,
-and SDK coordinate initializer.
+SDK coordinate initializer, and low-byte XA query.
 Each imported function was independently located and named against SF2's
 prototype and retail evidence.
 The C bodies and minimal partial layouts were adapted into this repository
 under the SF1 project's MIT license. The SF2 build then independently compiled
 each C body with the pinned PS1 toolchain and compared its linked function
-bytes with the supplied SF2 retail bytes. All twenty-five matched exactly.
+bytes with the supplied SF2 retail bytes. All twenty-six matched exactly.
 
 | Function | SF2 retail location | Exact bytes | Scope |
 | --- | --- | ---: | --- |
@@ -32,6 +32,7 @@ bytes with the supplied SF2 retail bytes. All twenty-five matched exactly.
 | `GameSysIsTime` | `0x8002C7DC` | 28 | main |
 | `SpriteSetMultiXY` | `0x800568A4` | 120 | main |
 | `InterfaceSetRadarWorldRadius` | `0x80057DF8` | 132 | main |
+| `SysSoundIsXAPlaying` | `0x8008D804` | 32 | main |
 | `CobjAddCollisionBoxGobj` | `0x800975AC` | 80 | main |
 | `CobjRemoveCollisionBoxGobj` | `0x800975FC` | 32 | main |
 | `AddFaceToFaceList` | `0x8009AF88` | 64 | main |
@@ -40,7 +41,7 @@ bytes with the supplied SF2 retail bytes. All twenty-five matched exactly.
 | `GsInitCoordinate2` | `0x800F3FF0` | 112 | main |
 | `EGSFrameLinkParent` | `BIN/INIT.OVL` offset `0xDE7C` | 52 | overlay |
 
-The twenty-four main routines total **1,384 exact bytes**. The overlay routine adds
+The twenty-five main routines total **1,416 exact bytes**. The overlay routine adds
 **52 exact bytes** outside that main-code scope. `EGSFrameLinkParent` also
 appears at `0x801CA40C` in the retail executable's embedded overlay copy;
 the `INIT.OVL` file offset, not an assumed runtime overlay load address, is
@@ -153,8 +154,8 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **5,860 exact main-code bytes** in
-79 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,892 exact main-code bytes** in
+80 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -196,6 +197,32 @@ and helper104 remain native references only. The latter is exactly
 round81's held104, whose private C is neither read nor retried.
 All263 previous rows, bodies and APIs, own184 /21,388 bytes,
 and the original79 shared rows remain unchanged.
+
+Round 105 selects only `SysSoundIsXAPlaying` from immutable SF1
+`396f375740b9417a064bd22ea0272f44d1b57e93`, source blob
+`7dbedbe6d4c0f380dc469751d64a4499d9bf119d`. Before selecting
+that definition from its mixed59-function module, the full32
+at actual `0x8008D804` / January `0x8008BEC8` is independently
+unique on all three inputs. Its genuine JAL8 is bound to SF2's
+whole56-byte `snd_PlayingXA`, not SF1's different12-byte callee.
+The full56 plus adjacent canonical XA getter12, three individual
+GP fields, real canonical GetTick call and startup GP are freshly
+checked. Canonical and458 prior private JSON native-function
+metadata interval checks find no root overlap; no held C is read.
+
+The adaptation uses existing integer aliases, omits SF1's host
+ownership marker and replaces its version bridge with the verified
+SF2 native call. It preserves the full-word call result's low8
+bits, not boolean normalization. The native provider declaration
+is a typed call view, not an original SDK type or ABI claim.
+FIRST ordinary private and identical FIRST public C match the
+whole32 on both actual inputs and the complete named original
+with default CDK/G8/G0 and no variants or forcing. All eight
+instructions are reachable, including JR24 and real SP-delay28;
+no alignment, SDK56, getter, boot or data receives extra C credit.
+The other new SF1 voice80 lead has no named original-map candidate
+and is excluded before definition analysis or C, not declared
+globally absent. All264 prior C rows, bodies and APIs remain intact.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against

@@ -590,3 +590,35 @@ The existing SF1-derived two-equation solver148 is unchanged.
 The new three-equation provider1772 and held scale104 remain
 native references only, not additional imported C. All25
 SF1-derived records, bodies, APIs and byte credits remain unchanged.
+
+Round 105 authenticates SF1 `396f375740b9417a064bd22ea0272f44d1b57e93`,
+mixed source `7dbedbe6d4c0f380dc469751d64a4499d9bf119d`,
+API `d465c1884ab8db3964687c8fd179d949448b0432` and batch48
+`37a27e3d37176eee576e4ac9b13cbdfa3d172393`. Only the eligible
+`SysSoundIsXAPlaying` definition is selected. Before that selection,
+its whole32 at actual `0x8008D804` / January `0x8008BEC8` is
+independently unique on all three inputs, with both MAP orders,
+original hashes, canonical intervals and458 prior private JSON
+native-function metadata intervals checked. No held C is read.
+The other voice80 lead has no exact or case-insensitive voice/field
+name in the original MAP; it is excluded before definition
+extraction, analysis, import or compilation, not declared absent
+from the entire executable.
+
+The genuine JAL8 is bound to SF2's independently qualified
+PlayingXA56, not SF1's different12-byte provider. The full56,
+adjacent canonical XA getter12, three separately decoded GP
+fields, real canonical GetTick call and startup GP are freshly
+checked on all three inputs. Existing integer aliases replace
+SF1's aliases; its host ownership marker is omitted and its
+version bridge becomes the verified SF2 native call. The full
+call result is narrowed only to low8, never normalized to boolean.
+The provider declaration is an authored full-word call view,
+not an original SDK type, status, units or formal ABI claim.
+FIRST ordinary private and identical FIRST public C reproduce
+the whole32 on both actual inputs and the complete named original
+with default CDK/G8/G0 and no variants or forcing. JR24 and real
+SP-delay28 are reachable; no alignment, SDK56, getter, boot or data
+receives extra C credit. SF1-derived totals are26 functions:
+25 main /1,416 bytes plus one overlay /52. All264 prior C rows,
+bodies and APIs remain intact.

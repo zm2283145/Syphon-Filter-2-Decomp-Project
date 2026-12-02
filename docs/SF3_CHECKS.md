@@ -1120,6 +1120,18 @@ and header `9ad78cd2d87f0015c525eea83cbefa6673ba0829` are
 authenticated as commit metadata only, excluded before body
 import or compilation; no duplicate transfer-state credit is taken.
 
+Round 105 adds only the separately scoped SF1-derived XA query32.
+New SF3 `60ba764f07510b66b52dd0b7ec44d9847d4c3773` independently
+publishes the same named wrapper; its source
+`d5cb54ebf31605c4a581649377d5a3010f25e0b5`, header
+`889fee9df6a974a3421c12654c12608b4514575a` and shared ledger
+`d00a6bef14d9a9c3a36d1797b2e1709dab3afc67` are authenticated
+as commit/file metadata only. Our already independently confirmed
+whole32 is canonical before any SF3 definition extraction or C;
+no duplicate source import or credit is taken. SF3-derived totals
+stay55 main functions /4,476 bytes, and all private math, SDK,
+frame and GPU holds remain stopped.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
