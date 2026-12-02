@@ -1581,6 +1581,15 @@
       "manifest": "config/overlay_functions.json"
     },
     {
+      "name": "iLevFileIRModel",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x20F4",
+      "size": 144,
+      "sha256": "95f6635bd473534b112d41a1374b9a9fd6fb3172d522286cef054dff91248d71",
+      "source_path": "src/recovered/overlay_init_round113.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
       "name": "EGSFrameLinkParent",
       "file": "BIN/INIT.OVL",
       "offset": "0xde7c",
@@ -1590,12 +1599,75 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "iLevFileIRModel",
+      "name": "EFFECTS2ObjInit",
       "file": "BIN/INIT.OVL",
-      "offset": "0x20F4",
+      "offset": "0x6DA8",
+      "size": 184,
+      "sha256": "a31741aaee590e1c35062f63a268cd285e93ab88687a62a635709ffb73774066",
+      "source_path": "src/recovered/overlay_init_round116.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "FALLINGObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x70BC",
+      "size": 276,
+      "sha256": "a1ece5653271cd0e516f1832a8eb0c5df92f4877b855523e93f25d62c723c7e7",
+      "source_path": "src/recovered/overlay_init_round117.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iMenuStart",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x7F94",
+      "size": 200,
+      "sha256": "42096aed31b743faac258833d167f1d018772b7fae8d65e222b4438b44d3a8d6",
+      "source_path": "src/recovered/overlay_menu_round118.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "FIREObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x71D0",
+      "size": 336,
+      "sha256": "176d3e4dcb86c22e737ae34b6c068cb8d042b96cbd30e2158df8c5d31b399e40",
+      "source_path": "src/recovered/overlay_init_round119.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iSetupTextPointers",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x1E28",
+      "size": 148,
+      "sha256": "cb8488d2b0ebf85a1775a5ccc707eea8c3c8dd37882514170e8f6f4f90f42dbe",
+      "source_path": "src/recovered/title_overlay_round39.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iTitleStop",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x2200",
       "size": 144,
-      "sha256": "95f6635bd473534b112d41a1374b9a9fd6fb3172d522286cef054dff91248d71",
-      "source_path": "src/recovered/overlay_init_round113.c",
+      "sha256": "ca475e69beeade04d09f150d18dd3b3affaa4e5aa8512bd6123cb3a00d894496",
+      "source_path": "src/recovered/title_overlay_round40.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iSaveReallyComplete",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x2290",
+      "size": 168,
+      "sha256": "fa2268019e27786128b3210014fe0ccc2cd9110c8c83c11a855a3f79d0fc7fcd",
+      "source_path": "src/recovered/title_overlay_round41.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iSetTextRect",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x4490",
+      "size": 176,
+      "sha256": "a0dd6fa708c753cd3f6afbcbf0c35543274fb8988ae2942d892139b99fa282a9",
+      "source_path": "src/recovered/title_overlay_round42.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

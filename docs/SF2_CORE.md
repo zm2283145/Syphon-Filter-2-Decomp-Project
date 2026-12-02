@@ -2556,3 +2556,9 @@ position buffer at `0x8011D1D4`. The January prototype map names its
 12-byte counterpart at `0x800F3C3C`; the only instruction difference is the
 buffer address. The adjacent mapped `CdSync` position supports the retail
 code shift. Authored C reproduces the full 12 bytes on both retail discs.
+
+`SpriteFootFxTextureGet` at retail `0x80056D28` returns a record in a
+44-byte-stride texture table starting at `0x8012EBE4`. The January prototype
+map names the 36-byte counterpart at `0x800565EC`; eight of nine instruction
+words are identical, and the remaining word relocates the table from
+`0x801301AC`. Authored C reproduces all 36 retail bytes on both discs.

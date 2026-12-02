@@ -948,3 +948,7 @@ build; SF1 remained read-only.
 After the `CdLastPos` main match and the next overlay batch, SF1 continuation
 `d2801a2` had 226 exact functions and 24 unique SF2 main-code hits, with
 zero new hits. Its source ledger was current; SF1 remained read-only.
+
+After `SpriteFootFxTextureGet` and the following overlay batch, SF1
+continuation `d2801a2` still had 226 exact functions, 24 unique SF2 main-code
+hits, and zero new hits. Its source ledger was current; SF1 remained read-only.
