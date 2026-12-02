@@ -896,3 +896,7 @@ prototype and retail. This identifies another shared-engine source pattern.
 After the `SpriteDestroyMulti` name and overlay batch update, SF1 continuation
 `27f2207` still had 222 exact functions and 24 unique SF2 main-code hits,
 with zero uncovered hits. Its source ledger was current; SF1 remained read-only.
+
+After the `EGSAnimGetFrame` name update, the same SF1 checkout still had
+222 exact functions, 24 unique SF2 main-code hits, and zero uncovered hits.
+Its ledger source had changed since build; the SF1 checkout remained read-only.

@@ -282,6 +282,7 @@ int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
                                  uint8_t enable_bit_2);
 int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
 int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
+int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
@@ -849,7 +850,7 @@ void sf_unprepare_xa_call_view(void);
 int32_t SysSoundGetMasterVolume(uint32_t index);
 int32_t SysSoundGetStereoFlag(void);
 int32_t MainFunction_8007B740(void);
-int32_t MainFunction_80017E8C(const uint32_t *source, uint32_t *output);
+uint32_t MainFunction_8008357C(void);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);

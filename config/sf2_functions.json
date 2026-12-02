@@ -4,14 +4,27 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
-      "name": "MainFunction_80017E8C",
+      "name": "MainFunction_8008357C",
+      "scope": "main_core",
+      "address": "0x8008357C",
+      "size": 16,
+      "target_sha256": "3bb27222cbe96f8c42ea2809c9e006b930d2f155d56f32c7061834f4787b15c0",
+      "source_path": "src/recovered/main_word_get.c",
+      "linker_symbols": {
+        "sf_main_word_801348d8": "0x801348D8"
+      },
+      "assembler_flags": [],
+      "evidence": "Retail direct-JAL target at 0x8008357C. It loads a word from absolute address 0x801348D8, returns it, and has no other observable instruction. Natural C compiled byte-exact against both NTSC-U retail discs. Original function/global names and value semantics remain unconfirmed."
+    },
+    {
+      "name": "EGSAnimGetFrame",
       "scope": "main_core",
       "address": "0x80017E8C",
       "size": 32,
       "target_sha256": "3364d1afaad7991b66d0204d131be52eb6f82730847c7c1b845dad65695f4023",
-      "source_path": "src/recovered/main_optional_word_copy.c",
+      "source_path": "src/recovered/anim_get_frame.c",
       "assembler_flags": [],
-      "evidence": "Retail direct-JAL target at 0x80017E8C. On null A0 it returns 1; otherwise it copies the word at A0+12 to A1 and returns 0. Natural C compiled byte-exact against both NTSC-U retail discs. January SF2 SYPHON.MAP identifies the aligned 32-byte prototype interval at 0x80017E6C as EGSAnimGetFrame; its instruction shape differs only in the relocated J target. SF1 recovered EGSAnimGetFrame uses the same SfAnim.frame layout, and a focused typed SF2 probe compiles exactly. Tracked neutral name awaits a source/report rename."
+      "evidence": "Retail direct-JAL target at 0x80017E8C. January SF2 SYPHON.MAP identifies the aligned 32-byte prototype interval at 0x80017E6C as EGSAnimGetFrame; its instruction shape differs only in the relocated J target. SF1 recovered EGSAnimGetFrame uses the same SfAnim.frame layout. Typed C compiled byte-exact against both NTSC-U retail discs."
     },
     {
       "name": "MainFunction_8007B740",

@@ -2499,8 +2499,11 @@ otherwise it copies the word at source offset `+12` to the output and returns
 0. Its natural C matches both retail discs. The January SF2 prototype map
 identifies the aligned 32-byte routine as `EGSAnimGetFrame`; its code differs
 only at the relocated jump target. SF1's recovered source uses the same
-`SfAnim.frame` layout, and a typed probe matches SF2 retail. The tracked
-neutral name awaits the next source and report rename.
+`SfAnim.frame` layout. The tracked typed source and report use the map-backed
+name and match both retail discs.
+The 16-byte direct-JAL target at `0x8008357C` returns a word from
+`0x801348D8`. Its natural C matches both retail discs. The original function
+and global names remain unresolved.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using

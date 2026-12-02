@@ -879,15 +879,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "MenuFunction_03FB0",
       "file": "BIN/MENU.OVL",
       "offset": "0x3fb0",
@@ -966,6 +957,69 @@
       "size": 40,
       "sha256": "78e02e68242a1b4746576e073f13ba8f5268e626f4767d17fc96103c222838cd",
       "source_path": "src/recovered/title_overlay_round17.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_00BE4",
+      "file": "BIN/MENU.OVL",
+      "offset": "0xbe4",
+      "size": 96,
+      "sha256": "2c4d097b5ac00a384b02cbdb8ab6188fd591ff4ed3e9ce1d4fb414c3efcba1cb",
+      "source_path": "src/recovered/overlay_menu_round38.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "InitFunction_0304C",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x304c",
+      "size": 92,
+      "sha256": "33ae8d8472ead50b14aec53118b7c95b169fde09badb8388b023be843f5db4cf",
+      "source_path": "src/recovered/overlay_init_round40.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "TargetInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xc20c",
+      "size": 72,
+      "sha256": "81645a90d3fe3a3f45a96550cf88b4c685e61bd5e67eefb4ff51da71f9ee4b3d",
+      "source_path": "src/recovered/overlay_init_round42.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "CollisionDetectorAddToList",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xae58",
+      "size": 92,
+      "sha256": "20406fcbea36da79520c6de91df8303e663b04158a2babd063160d0dee657daa",
+      "source_path": "src/recovered/overlay_init_round45.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iSaveGameComplete",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x3328",
+      "size": 56,
+      "sha256": "dc8040f67a3a921a75bc059453efca586c806e7832080055ee0ab91f08bf6525",
+      "source_path": "src/recovered/title_overlay_round18.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "TitleScreenDone",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x43F4",
+      "size": 116,
+      "sha256": "2cbaf77a6dd8761cdc025fae4a751c503b5268d8b8d3f56912f6ced2b20f4204",
+      "source_path": "src/recovered/title_overlay_round19.c",
       "manifest": "config/overlay_functions.json"
     }
   ]
