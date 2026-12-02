@@ -201,7 +201,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 187 routines add **21,432 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,576 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,628 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2120,6 +2120,21 @@ Only12 receives C credit: reference48, its halfword, boot and
 data receive none; no units or level-domain claim is inferred.
 Every old278 row, body and API, shared92 row and private hold
 is unchanged. Own totals become187 /21,432.
+
+Round 117 adds only the separately attributed SF3-derived
+`SysSoundSetShootingExciteLevel`52 at actual `0x8008E838`,
+January `0x8008CD48`. Own R115 independently qualified the
+complete64-byte native callback/root context on all three inputs,
+but stopped before compilation because its genuine byte
+`0x8011F1A7` was rejected by the old linker validator.
+General compiler-byte-extern support was separately published
+in tooling-only `c9bad7279d33b371ac9fce26cf072fd62b338921`;
+it preserves reserved `_gp` alignment and earns no C credit.
+The first proper ordinary private and identical public C now
+match all52 bytes on all three images. Only52 receives C credit;
+callback12, known Queue entry, canonical caller172, boot and data
+receive none. Own187 /21,432, all279 previous rows/bodies/APIs
+and every unrelated private hold remain unchanged.
 
 Rebuild against the local retail executable:
 

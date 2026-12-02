@@ -692,3 +692,13 @@ already-canonical queued24 metadata, with no body reimport or
 duplicate credit. Source `src/recovered/level_menu_hog_header.c`
 is a public lead requiring separate SF1 qualification. SF1-derived
 25 main /1,416 plus overlay52 and all private holds are unchanged.
+
+Round 116 publishes only the general compiler-byte-extern tooling
+adaptation, with explicit reserved `_gp` alignment and zero C credit.
+Round 117 separately validates only public SF3-derived shooting52
+after own complete64 native identity and all three SF2 input gates.
+Latest checked SF1 `44ec202b1fa87f518aed368b7e39087455cee64c`
+still supplies already-canonical queued24, excluded before body
+selection, reimport or duplicate credit. SF1-derived25 main /1,416
+plus overlay52 is unchanged; private math/SDK/stereo/master bodies
+remain unread and unretried.

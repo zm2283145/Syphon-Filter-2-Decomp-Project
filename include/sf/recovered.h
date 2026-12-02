@@ -577,6 +577,8 @@ int32_t InterfaceSetRadarWorldRadius(int32_t radius);
 extern int16_t sf2_radar_scales[2];
 void SysStopMovie(void);
 void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
+extern uint8_t sf_shooting_excite_byte;
+extern uint8_t sf_shooting_excite_clear_entry[];
 void SysPostMessage(uint8_t arg0, uint8_t arg1, uint32_t arg2, uint32_t arg3,
                     uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
 extern uint8_t sysMsgQueue[];
@@ -817,6 +819,7 @@ int32_t SysSoundGetMasterVolume(uint32_t index);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);
+void SysSoundSetShootingExciteLevel(void);
 uint32_t DamageSetDamagedCallback(uint32_t callback_word);
 uint32_t DamageSetDestroyedCallback(uint32_t callback_word);
 uint32_t LevelGetMenuHogHeader(void);

@@ -1429,6 +1429,33 @@ independent SF2 native qualification before source review/C.
 No unverified private callback/SDK body or peer matcher change
 is imported, retried or counted in this own-getter round.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-six independently
+Round 115 independently qualifies own native shooting52 only from
+complete callback12/root52 context64, unique on all three SF2 inputs
+with both MAP12/52 boundaries and real GP/BSS. It stops before
+public body selection or compilation because the old validator
+rejects genuine actual byte `0x8011F1A7`; this is not a C nonmatch.
+Round 116 independently adapts the immutable public `a84d739`
+general tooling fix to SF2's single-function worker, with explicit
+reserved `_gp` alignment and13 focused guards. Tooling-only
+`c9bad7279d33b371ac9fce26cf072fd62b338921` retains all279 complete
+ELF hashes and all rows/C/APIs unchanged; it earns zero C credit.
+
+Round 117 resumes this candidate through its first proper ordinary
+C compilation, after immutable public `cb4e0e6` source80c9/header7edc/
+ledger7c5b authentication and fresh native/MAP/caller/GP/current279/
+578 private JSON metadata gates. Only include/alias prefixes change;
+the existing SF2 Queue three-word caller view stays unchanged.
+First private and identical first public entire52 match all three
+inputs with default CDK/G8 and existing native-SDA/real GP, without
+PSX retry, variants, qualifiers or forcing. The genuine one-byte
+compiler declaration permits the byte address through unchanged
+general tooling, not a candidate exception. Only root52 receives
+C credit; native callback12, known Queue entry, canonical caller172,
+boot and data receive none. No original callback/global type,
+units, status, ownership or ABI is inferred. All279 prior C/rows/
+APIs and unrelated private holds remain unchanged.
+SF3-derived totals become67 main /4,780.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

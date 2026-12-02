@@ -169,13 +169,57 @@ the resulting bytes exactly.
 | `SysSoundGetMasterVolume` | `0x8008F4F4` | `0x8008CCB8` | 20 |
 | `SysFlushXA` | `0x8008F508` | `0x8008CCCC` | 40 |
 | `SysSoundSetReverbDepth` | `0x80090B7C` | `0x8008E338` | 56 |
+| `SysSoundSetShootingExciteLevel` | `0x8009107C` | `0x8008E838` | 52 |
 
-Together, the SF1 and SF3 imports account for **6,144 exact main-code bytes** in
-91 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,196 exact main-code bytes** in
+92 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
 SF2 retail on both discs.
+
+Round 117 independently validates only public SF3 shooting52 from
+`cb4e0e6def19e1c2d117eeb411ee9d8795dfaaa5`, source blob
+`80c9a1035aeef52db420f1682dd376ea341aec1c`, header
+`7edcde60aaa69546a462988b89caa9c3fe3f7306` and ledger
+`7c5becd0cd1efd7029681ff3db30297252316d17`. Before selecting
+that public C, own R115 qualified full native callback12/root52
+context64 uniquely on all three inputs, with both MAP12/52
+boundaries, executable/MAP hashes, real startup GP/BSS and
+current279/574 prior private JSON native-interval gates.
+Only two genuine GP-SB fields, code LUI20/ADDIU24 and JAL40
+vary; every other word stays fixed. The materialized entry points
+back12, and callback SB0/root SB1 bind the same minimum1 byte.
+Fresh canonical `iMaybeTextUpdate`172 and its genuine JAL92
+independently bind the known Queue entry, not its service body.
+Native hashes, MAP bounds and current279/578 metadata gates
+are refreshed before the first proper C compilation.
+
+The old R115 stop was before compilation, not a failed C retry.
+General tooling-only `c9bad7279d33b371ac9fce26cf072fd62b338921`
+was separately published after13 guards and unchanged279 ELF
+hashes. It permits compiler-proven `.extern size1` data at its
+genuine byte address while reserved `_gp` remains word aligned.
+There is no candidate address rule, fabricated array base,
+packed struct, qualifier, compiler flag or linker workaround.
+Only include and alias prefixes change in the public source;
+the existing SF2 three-word Queue caller view is reused unchanged.
+First ordinary private6.1568162s and identical first public
+6.186288s whole52 match all three inputs with default CDK/G8
+and existing native-SDA/real GP, without PSX retry or variants.
+
+The body stores byte1 at actual `0x8011F1A7`, January
+`0x8011D060`, then passes raw code entry actual `0x8008E82C`,
+January `0x8008CD3C`, full10 and full0 to known Queue entry
+actual `0x80013610`, January `0x8001359C`. These are authored
+byte/address/call views, not original global or callback types,
+ownership, initial contents, units, timing, status, formal
+returns, prototypes or ABI. All13 instructions are reachable,
+RA36/SP40/JR44/NOP48, with no alignment credit. Only root52
+counts: callback12, Queue entry, canonical caller172, boot and
+data add none. All279 old rows/bodies/APIs, own187 /21,432
+and all unrelated private holds remain unchanged.
+SF3-derived totals become67 main /4,780.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
