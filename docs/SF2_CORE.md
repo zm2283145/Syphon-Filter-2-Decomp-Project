@@ -2620,3 +2620,41 @@ Own SF2 main totals become 221 functions / 22,604 bytes. Shared main remains
 initialized data 2,032 and all 22 unique partial mission scopes across
 43 placements remain target-only. The legacy INIT52 alias remains included
 in the overlay total, not added again for its separately validated ledger row.
+
+## Resumed round 142: HMD point-sector lookup
+
+`EGSDisplayGetHMDSector` reproduces the complete 76 bytes at retail
+`0x8001926C` and January `0x80018D00`, with respective SHA-256 values
+`751bac98baa294158726c065b4acc33a54ba93fc1e52a90f87a8baa8ae339329`
+and `4eb333cc6add5abd4ed42aa2edb171b3686e25965ed2ed55df8af5b6a879385b`.
+The complete 132-byte provider-and-predicate context is unique in both retail
+inputs and January; only two genuine JAL fields vary. Both map orderings,
+input hashes, boot evidence, all 516 current rows and 1,888 recursive JSON
+receipts were checked before C, with no overlaps.
+
+The routine reads a word address at input offset 12, copies three referenced
+words at offsets 20, 24 and 28 into a local vector, negates its Y word modulo
+32 bits and forwards it to the existing canonical `EGSDisplayGetPointSector`.
+That complete 208-byte callee already has shared C and remains unchanged;
+it earns no new credit. The new bounded views require a naturally word-aligned
+minimum 16-byte input and minimum 32-byte referenced region. These are not
+original types, layout, ownership, vector capacity, formal ABI or runtime
+safety guarantees. No null guard is invented. The unsigned subtraction and
+explicit signed conversion preserve PS1 word negation without a signed-overflow
+input assumption. All 19 instructions, including the real JR and delay slot,
+belong to the target; no padding is credited.
+
+The initial private declaration conflicted with the already published point
+API. Its gcc exit-33 preprocessed and assembly artifacts are preserved; no
+object, ELF or byte-comparison result existed. Reconciliation uses the existing
+`SfAddress` return and signed position API, rather than a compiler profile or
+instruction-shaping variant. The first valid API-reconciled ordinary CDK build
+matches all three inputs, and public C is identical to that valid private body.
+Default G8/G0 and all existing guards remain unchanged. The adjacent
+`EGSDisplayHMDInActiveSector` 56-byte target still has its separate failed
+60-byte first emission held, unshared, uncredited and unretried.
+
+Own SF2 main becomes 222 functions / 22,680 bytes; combined main becomes
+323 / 29,300. Shared main remains 6,620 bytes, overlay code 20,056,
+initialized data 2,032 and all 22 unique partial mission scopes across
+43 placements remain target-only. The legacy INIT52 alias is not counted again.
