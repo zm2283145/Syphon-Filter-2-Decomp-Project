@@ -812,6 +812,8 @@ int32_t SysSoundIsXAQueued(void);
 void sf_unprepare_xa_call_view(void);
 int32_t SysSoundGetMasterVolume(uint32_t index);
 void SysFlushXA(void);
+void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
+void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);
 void SysSetMusicExciteLevel(uint8_t value);
 void SysUpdateMusicExciteLevel(int32_t target);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);

@@ -95,8 +95,9 @@ the16-byte SDK video getter,80-byte arccos,88-byte linear-parameter wrapper,
 two MIDI pause stores totaling28 bytes, three event controls totaling40,
 the24-byte XA constructor with20-byte raw callback setter,
 the24-byte full-word queued-XA predicate, and the20-byte signed
-game master-volume getter with40-byte ordered flush-XA wrapper.
-All sixty-five C bodies were adapted under SF3's MIT license
+game master-volume getter with40-byte ordered flush-XA wrapper,
+and the56-byte signed-low-word reverb argument wrapper.
+All sixty-six C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -167,9 +168,10 @@ the resulting bytes exactly.
 | `SysSoundIsXAQueued` | `0x80090B64` | `0x8008E320` | 24 |
 | `SysSoundGetMasterVolume` | `0x8008F4F4` | `0x8008CCB8` | 20 |
 | `SysFlushXA` | `0x8008F508` | `0x8008CCCC` | 40 |
+| `SysSoundSetReverbDepth` | `0x80090B7C` | `0x8008E338` | 56 |
 
-Together, the SF1 and SF3 imports account for **6,088 exact main-code bytes** in
-90 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,144 exact main-code bytes** in
+91 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -410,6 +412,44 @@ C credit; SDK112, canonical Unpause20 and its unchanged barrier
 C, boot and data receive none. No private SDK volume124,
 Unprepare or other held body is read or retried; all273 prior
 C rows, bodies, APIs and private holds remain unchanged.
+
+Round 111 imports only standalone game reverb56 from sanitized SF3
+`44681a4b06e1e940dfa668f81970358ed5b3655b`, source
+`6fb2e388eb3dd2cf65d7a249c3fb86582d175284`, header
+`e2fcf4a118b4b57e959dad8072d8b121ee5d365d`, ledger
+`b89a6cccbecc13cffdcc483987b55e3ffa27f23b`. BEFORE definition
+selection, whole56 and canonical query24/root56 context80 are
+independently unique on all three own inputs at root actual
+`0x8008E338`, January `0x8008C868`. Both MAP orders24/56,
+EXE/MAP hashes, complete current query24 hashes, genuine
+context LUI0/LW4 pair and root JAL32, every other fixed word,
+startup GP/BSS and current275 canonical intervals plus539
+prior private JSON native-function metadata files are checked.
+
+The one authored call receives signed LOW16 of FULL A0,
+signed LOW16 of unsigned32-wrapped60 times FULL A1, then
+FULL word3. The uint32 input/void root and int32/int32/uint32
+call view do not assert signed32 multiplication, float/clamp,
+units, timing-scale, status, original SDK type/prototype, formal
+return, runtime guarantee or ABI. Callee actual `0x800FCA6C`,
+January `0x800FA3E0`, is an ENTRY ADDRESS ONLY, not a
+reconstructed SDK body or original callable type. All14 root
+instructions, LWra40/SP44/JR48/NOP52, are reachable, not
+alignment. Canonical query24, callee entry, boot and data
+receive zero additional C credit; no private SetVol body is read.
+
+Only include and alias prefix change, with file extern mirrored
+for existing extraction, no new types/tools. FIRST ordinary
+private5.9764981s and identical FIRST public9.9748356s whole56
+match all three inputs with default CDK/G8/G0/root no GP,
+without new PS1 flags, qualifiers, barriers, asm, variants or
+forcing. Unchanged public C also passes81 host UBSan authored
+argument-word cases for low16 signs, unsigned wrap, third3 and
+one call, not native SDK runtime/ABI. Host-only memset builtin
+handling accommodates the unchanged PS1 uint32-count header
+on host64 without changing matching profiles/declarations.
+Only56 receives C credit; all275 prior C rows, bodies, APIs
+and private SDK/math/frame/GPU holds remain unchanged.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against

@@ -1350,6 +1350,49 @@ SDK volume124, Unprepare or other held C is read or retried.
 All273 prior rows, bodies and APIs remain unchanged;
 SF3-derived totals become65 main /4,672.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-five independently
+Round 111 resolves only public game `SysSoundSetReverbDepth`56
+from sanitized `44681a4b06e1e940dfa668f81970358ed5b3655b`,
+source `6fb2e388eb3dd2cf65d7a249c3fb86582d175284`, header
+`e2fcf4a118b4b57e959dad8072d8b121ee5d365d`, ledger
+`b89a6cccbecc13cffdcc483987b55e3ffa27f23b`. All Git blobs are
+authenticated AFTER whole56 AND canonical query24/root56
+context80 are independently unique on all three own inputs,
+root actual `0x8008E338`, January `0x8008C868`. Both MAP orders
+give24/56, all EXE/MAP hashes and full current query24 hashes
+are checked; only real context LUI0/LW4 pair and root JAL32
+vary, every other word fixed. Startup GP/BSS, current275
+canonical intervals and539 prior private JSON native-function
+metadata files pass before the standalone definition is selected.
+
+The authored uint32 inputs/void wrapper and three-word
+int32/int32/uint32 call view preserve signed LOW16 of FULL A0,
+signed LOW16 of unsigned32-wrapped60 times FULL A1, and third
+FULL word3. Unsigned multiplication avoids signed32 overflow;
+this is not float, clamp, units, timing-scale, status, original
+SDK type/prototype, formal return, runtime or ABI guarantee.
+The genuine callee at actual `0x800FCA6C`, January `0x800FA3E0`,
+is an ENTRY ADDRESS ONLY, not a certified SDK body/type/ABI.
+All14 root instructions are reachable, LWra40/SP44/JR48/NOP52,
+not padding. Canonical query24, callee entry, boot and data
+receive zero additional C credit.
+
+Only include and alias prefix change; file extern is mirrored
+for existing extraction without new types/tools. FIRST ordinary
+private5.9764981s and identical FIRST public9.9748356s whole56
+match all three inputs with default CDK/G8/G0/root no GP,
+without new PS1 flags, qualifiers, barriers, asm, variants or
+forcing. The unchanged public C also passes81 authored
+argument-word cases under host UBSan, checking both low16
+sign extensions, full-input unsigned wrapping, full third3 and
+one call. The host-only memset builtin is disabled because
+the unchanged PS1 header's uint32 count is not host64 size_t;
+neither matching profiles nor header declarations are changed
+for that host check. It is not a native SDK runtime/ABI test.
+Only56 receives C credit; all275 prior rows, bodies and APIs,
+and every private SDK/math/frame/GPU hold remain unchanged.
+No private SDK SetVol source is read or retried.
+SF3-derived totals become66 main /4,728.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-six independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

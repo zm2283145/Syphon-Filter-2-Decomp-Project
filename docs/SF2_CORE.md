@@ -198,7 +198,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,476 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,532 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2047,6 +2047,18 @@ two ordered calls, not an original SDK prototype or return/status
 guarantee. Only60 receives new C credit; native SDK112, canonical
 Unpause20 and its unchanged barrier C, boot and data receive none.
 Own184 /21,388 bytes and every private hold remain unchanged.
+
+Round 111 adds only the separately attributed SF3-derived game
+`SysSoundSetReverbDepth`56 at actual `0x8008E338`, January
+`0x8008C868`. Whole56 and canonical-query24/root56 context80
+are independently unique on all three inputs before public C.
+One authored call receives signed low16 A0, signed low16 of
+unsigned32-wrapped60 times FULL A1, and full third word3.
+This is not signed32 multiplication, float/clamp, a units or
+timing-scale claim, original SDK prototype/type, formal return,
+status or ABI. Only56 receives new C credit; canonical query24,
+SDK callee entry, boot and data receive none. Own184 /21,388
+and every private hold remain unchanged.
 
 Rebuild against the local retail executable:
 

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.699495,
+    "fuzzy_match_percent": 2.704997,
     "total_code": "1017820",
-    "matched_code": "27476",
-    "matched_code_percent": 2.6994948,
+    "matched_code": "27532",
+    "matched_code_percent": 2.704997,
     "matched_data_percent": 100.0,
     "total_functions": 1952,
-    "matched_functions": 274,
-    "matched_functions_percent": 14.036885,
+    "matched_functions": 275,
+    "matched_functions_percent": 14.088115,
     "complete_data_percent": 100.0,
-    "total_units": 410
+    "total_units": 411
   },
   "units": [
     {
@@ -14310,33 +14310,62 @@
       }
     },
     {
-      "name": "Unrecovered_8008E338_8008E448",
+      "name": "SysSoundSetReverbDepth",
       "measures": {
-        "total_code": "272",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "272",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8008E338",
+          "name": "SysSoundSetReverbDepth",
           "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_reverb_depth.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8008E370_8008E448",
+      "measures": {
+        "total_code": "216",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "216",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8008E370",
           "size": "216",
           "metadata": {},
-          "address": "56"
+          "address": "0"
         }
       ],
       "metadata": {
