@@ -2357,20 +2357,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "scope": "init_overlay",
-      "address": "0x801666f4",
-      "size": 52,
-      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "target_file": "BIN/INIT.OVL",
-      "target_file_offset": "0xde7c",
-      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/frame.c",
-      "linker_symbols": {},
-      "assembler_flags": [],
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
-    },
-    {
       "name": "iFinishVehicleSubPartInit",
       "scope": "init_overlay",
       "address": "0x80161e28",
@@ -2387,6 +2373,75 @@
       },
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "scope": "init_overlay",
+      "address": "0x801666f4",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xde7c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/frame.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iPathSetupEX",
+      "scope": "init_overlay",
+      "address": "0x801630ec",
+      "size": 212,
+      "target_sha256": "0760467973b9e21d4dcbde1ec202d4c7b5419814c250d138a26fd637d077b23f",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xa874",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round81.c",
+      "linker_symbols": {
+        "InitCallee_8002D3A8": "0x8002D3A8",
+        "InitCallee_80066B18": "0x80066B18"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "scope": "init_overlay",
+      "address": "0x80165de8",
+      "size": 96,
+      "target_sha256": "aa3fbb666fc7de0439b59d0e8458092c27cb6aae705c8d384cb7f7c3cf0a27db",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xd570",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round85.c",
+      "linker_symbols": {
+        "InitCallee_80026E00": "0x80026E00",
+        "InitCallee_80025708": "0x80025708"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "InitFunction_0F6EC",
+      "scope": "init_overlay",
+      "address": "0x80167f64",
+      "size": 84,
+      "target_sha256": "e34e21b5e553a3460190f1c2027c0965fa96c786a9ae9e593e51b420a194bcb3",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xf6ec",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round87.c",
+      "linker_symbols": {
+        "InitGlobal_8011F9D0": "0x8011F9D0",
+        "InitArray_8013BB10": "0x8013BB10",
+        "InitArray_8013BB40": "0x8013BB40"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     }
   ]

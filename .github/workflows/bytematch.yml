@@ -37,6 +37,16 @@ jobs:
         run: python tools/match_title_mp_modes.py --verify
       - name: Rebuild MOVIE initialized globals from C
         run: python tools/match_movie_globals.py --verify
+      - name: Rebuild TITLE mMpMainEntries data from C
+        run: python tools/match_title_mp_main_entries.py --verify
+      - name: Rebuild TITLE mMpOptionsEntries data from C
+        run: python tools/match_title_mp_options_entries.py --verify
+      - name: Rebuild TITLE mMpPlayerEntries data from C
+        run: python tools/match_title_mp_player_entries.py --verify
+      - name: Rebuild TITLE mMpControllerEntries data from C
+        run: python tools/match_title_mp_controller_entries.py --verify
+      - name: Rebuild TITLE controllerAssignments data from C
+        run: python tools/match_title_controller_assignments.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

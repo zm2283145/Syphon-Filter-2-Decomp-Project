@@ -181,6 +181,68 @@ def verify_title_mp_modes(section: dict, region: bytes, prototype: bytes,
                 raise ValueError(f"TITLE mMpModes pointer changed: {symbol}")
 
 
+def verify_title_entry_table(section: dict, region: bytes, prototype: bytes,
+                             map_bytes: bytes, manifest: dict) -> None:
+    """Check named MP entry owners and relocated typed pointer fields."""
+    specs = {
+        "mMpMainEntries": (0xB4AC, 0xB4D0, 0xB07C, 0xB0A0,
+                           0x80157F3C, "mMpSfxPtr"),
+        "mMpOptionsEntries": (0xB4DC, 0xB530, 0xB0AC, 0xB100,
+                              0x80157F6C, "mMpPlayerHandicapPtr"),
+        "mMpPlayerEntries": (0xB538, 0xB5C8, 0xB108, 0xB198,
+                             0x80157FC8, "mMpControllerEntries"),
+        "mMpControllerEntries": (0xB5C8, 0xB6A0, 0xB198, 0xB270,
+                                 0x80158058, "controllerAssignments"),
+        "controllerAssignments": (0xB6A0, 0xB6B0, 0xB270, 0xB280,
+                                  0x80158130, "mTitleMpMode"),
+    }
+    name = section["name"]
+    start, end, old_start, old_end, old_address, next_name = specs[name]
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (start, end, old_start, old_end):
+        raise ValueError(f"TITLE {name} boundaries changed")
+    names = map_symbol_addresses(map_bytes)
+    if (name not in names.get(old_address, set())
+            or next_name not in names.get(old_address + end - start, set())):
+        raise ValueError(f"TITLE {name} MAP owner/extent changed")
+    if manifest["symbols"] != {name: f"0x{0x8014B950 + start:08X}"}:
+        raise ValueError(f"TITLE {name} retail symbol moved")
+    old = prototype[old_start:old_end]
+    if len(old) != len(region):
+        raise ValueError(f"TITLE {name} prototype/retail size differs")
+    if name == "controllerAssignments":
+        if old != region or region != b"\xFF" * 16:
+            raise ValueError("TITLE controller assignments changed")
+        return
+    old_bases = {
+        "mStrings": (0x801597A8, 0x140),
+        "mMpMainHStrings": (0x80159758, 0x50),
+        "mMpPlayerHStrings": (0x801596A8, 0xB0),
+        "mMpScorePtr": (0x80157F34, 4),
+        "mMpSfxPtr": (0x80157F60, 4),
+        "mMpMusicPtr": (0x80157F64, 4),
+        "mMpVoicePtr": (0x80157F68, 4),
+        "mMpPlayerHandicapPtr": (0x80157FC0, 8),
+    }
+    for symbol, (address, _) in old_bases.items():
+        if symbol in manifest["external_symbols"] and symbol not in names.get(address, set()):
+            raise ValueError(f"TITLE {name} external MAP symbol moved: {symbol}")
+    for offset in range(0, len(region), 12):
+        if old[offset:offset + 4] != region[offset:offset + 4]:
+            raise ValueError(f"TITLE {name} record value changed")
+        for field in (4, 8):
+            prior = int.from_bytes(old[offset + field:offset + field + 4], "little")
+            retail = int.from_bytes(region[offset + field:offset + field + 4], "little")
+            matches = []
+            for symbol, value in manifest["external_symbols"].items():
+                old_base, limit = old_bases[symbol]
+                delta = prior - old_base
+                if 0 <= delta < limit and retail == int(value, 16) + delta:
+                    matches.append(symbol)
+            if len(matches) != 1:
+                raise ValueError(f"TITLE {name} pointer relocation changed")
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -219,7 +281,18 @@ def verify(root: Path, scope: dict) -> dict:
         if sha256(region) != section["sha256"]:
             raise ValueError(f"{section['file']}: data region SHA256 mismatch")
         validation = section.get("validation", "exact_prototype")
-        if validation == "source_rebuilt_movie_globals":
+        if validation == "source_rebuilt_title_entry_table":
+            prototype = references[section["prototype_file"]]
+            manifest_name = {
+                "mMpMainEntries": "title_mp_main_entries_data",
+                "mMpOptionsEntries": "title_mp_options_entries_data",
+                "mMpPlayerEntries": "title_mp_player_entries_data",
+                "mMpControllerEntries": "title_mp_controller_entries_data",
+                "controllerAssignments": "title_controller_assignments_data",
+            }[section["name"]]
+            manifest = json.loads((root / "config" / f"{manifest_name}.json").read_text())
+            verify_title_entry_table(section, region, prototype, references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_movie_globals":
             prototype = references[section["prototype_file"]]
             manifest = json.loads((root / "config/movie_data_globals.json").read_text())
             verify_movie_globals(section, region, prototype, references["jan_2000_map"], manifest)
@@ -259,6 +332,11 @@ def verify(root: Path, scope: dict) -> dict:
                 raise ValueError(f"{section['file']}: data scope overlaps BSS")
 
     rebuilders = {
+        "mMpMainEntries": ("config/title_mp_main_entries_data.json", "tools/match_title_mp_main_entries.py"),
+        "mMpOptionsEntries": ("config/title_mp_options_entries_data.json", "tools/match_title_mp_options_entries.py"),
+        "mMpPlayerEntries": ("config/title_mp_player_entries_data.json", "tools/match_title_mp_player_entries.py"),
+        "mMpControllerEntries": ("config/title_mp_controller_entries_data.json", "tools/match_title_mp_controller_entries.py"),
+        "controllerAssignments": ("config/title_controller_assignments_data.json", "tools/match_title_controller_assignments.py"),
         "movieGlobals": ("config/movie_data_globals.json", "tools/match_movie_globals.py"),
         "mMpModes": ("config/title_mp_modes_data.json", "tools/match_title_mp_modes.py"),
         "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),

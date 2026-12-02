@@ -108,6 +108,71 @@
     {
       "file": "TITLE.OVL",
       "section": "data",
+      "name": "mMpMainEntries",
+      "start": 46252,
+      "end": 46288,
+      "sha256": "b1a80cc8b04b2005955475594423419498f52a4b5daa3526a565aecdb9db5ebe",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45180,
+      "prototype_end": 45216,
+      "validation": "source_rebuilt_title_entry_table",
+      "evidence": "Jan MAP bounds three 12-byte mMpMainEntries records; setting pointers target mStrings or mMpScorePtr and labels target mMpMainHStrings. Typed C rebuilds all 36 retail bytes."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mMpOptionsEntries",
+      "start": 46300,
+      "end": 46384,
+      "sha256": "e3a7bfaefb3cc2835102fa49a30084c7f0efd04981416b2ac024e5a35ef130e7",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45228,
+      "prototype_end": 45312,
+      "validation": "source_rebuilt_title_entry_table",
+      "evidence": "Jan MAP bounds seven 12-byte mMpOptionsEntries records. Counts remain and pointer offsets relocate into named mStrings, mMpMainHStrings, and option pointer symbols; typed C rebuilds 84 bytes."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mMpPlayerEntries",
+      "start": 46392,
+      "end": 46536,
+      "sha256": "84d4185873fb9fffba99f3667190b1e8907ceea57a338a2556b31042648badaf",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45320,
+      "prototype_end": 45464,
+      "validation": "source_rebuilt_title_entry_table",
+      "evidence": "Jan MAP bounds twelve 12-byte mMpPlayerEntries records. Counts remain and pointer offsets relocate into named mStrings, mMpPlayerHStrings, and handicap pointer symbols; typed C rebuilds 144 bytes."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mMpControllerEntries",
+      "start": 46536,
+      "end": 46752,
+      "sha256": "317ee529154a09128ae3ee39b0349f6d776b07c9b90b0eb58f7a114542dfd4d9",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45464,
+      "prototype_end": 45680,
+      "validation": "source_rebuilt_title_entry_table",
+      "evidence": "Jan MAP bounds eighteen 12-byte mMpControllerEntries records. Counts remain and pointers retain offsets into mStrings and mMpPlayerHStrings; typed C rebuilds 216 bytes; linker padding is excluded."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "controllerAssignments",
+      "start": 46752,
+      "end": 46768,
+      "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45680,
+      "prototype_end": 45696,
+      "validation": "source_rebuilt_title_entry_table",
+      "evidence": "Jan MAP bounds the four-entry controllerAssignments table between controller entries and mTitleMpMode. Typed C rebuilds four -1 initializers, 16 bytes."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
       "name": "mTitleMpMode_mMpPositions",
       "start": 46768,
       "end": 46804,
@@ -192,5 +257,5 @@
       "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
     }
   ],
-  "matched_data_bytes": 1116
+  "matched_data_bytes": 1612
 }

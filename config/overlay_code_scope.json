@@ -1320,6 +1320,15 @@
       "manifest": "config/overlay_functions.json"
     },
     {
+      "name": "iFinishVehicleSubPartInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x95b0",
+      "size": 208,
+      "sha256": "2b039409253b13cc14bea5ffcf51d531ce23de1fa970a3d540cf7104320edb01",
+      "source_path": "src/recovered/overlay_init_round78.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
       "name": "EGSFrameLinkParent",
       "file": "BIN/INIT.OVL",
       "offset": "0xde7c",
@@ -1329,12 +1338,30 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "iFinishVehicleSubPartInit",
+      "name": "iPathSetupEX",
       "file": "BIN/INIT.OVL",
-      "offset": "0x95b0",
-      "size": 208,
-      "sha256": "2b039409253b13cc14bea5ffcf51d531ce23de1fa970a3d540cf7104320edb01",
-      "source_path": "src/recovered/overlay_init_round78.c",
+      "offset": "0xa874",
+      "size": 212,
+      "sha256": "0760467973b9e21d4dcbde1ec202d4c7b5419814c250d138a26fd637d077b23f",
+      "source_path": "src/recovered/overlay_init_round81.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xd570",
+      "size": 96,
+      "sha256": "aa3fbb666fc7de0439b59d0e8458092c27cb6aae705c8d384cb7f7c3cf0a27db",
+      "source_path": "src/recovered/overlay_init_round85.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "InitFunction_0F6EC",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xf6ec",
+      "size": 84,
+      "sha256": "e34e21b5e553a3460190f1c2027c0965fa96c786a9ae9e593e51b420a194bcb3",
+      "source_path": "src/recovered/overlay_init_round87.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

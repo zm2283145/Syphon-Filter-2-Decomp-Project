@@ -854,6 +854,8 @@ int32_t SysSoundGetStereoFlag(void);
 int32_t MainFunction_8007B740(void);
 uint32_t MainFunction_8008357C(void);
 uint32_t CheckCallback(void);
+void GameCameraSetScrimFlag(void *camera, uint8_t flag);
+void GameCameraSetScrimFR(void *camera, uint32_t fr);
 int32_t SysXAGetQuipID(void);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);

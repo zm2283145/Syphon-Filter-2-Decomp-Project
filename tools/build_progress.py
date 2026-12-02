@@ -60,6 +60,11 @@ def build(executable):
     subprocess.run([sys.executable, "tools/match_title_cheat_keys.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_mp_modes.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_movie_globals.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_main_entries.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_options_entries.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_player_entries.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_controller_entries.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_controller_assignments.py"], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
@@ -101,7 +106,12 @@ def build(executable):
                           "mTitleMpMode_mMpPositions": "movies.bin",
                           "mTitleCheatKeys": "movies.bin",
                           "mMpModes": "movies.bin",
-                          "movieGlobals": "movies.bin"}[unit["name"]]
+                          "movieGlobals": "movies.bin",
+                          "mMpMainEntries": "movies.bin",
+                          "mMpOptionsEntries": "movies.bin",
+                          "mMpPlayerEntries": "movies.bin",
+                          "mMpControllerEntries": "movies.bin",
+                          "controllerAssignments": "movies.bin"}[unit["name"]]
                 compiled = (ROOT / "local/build" / unit["manifest"] / binary).read_bytes()
                 if compiled != payload or sha256(compiled) != unit["target_sha256"]:
                     raise ValueError(f"Source-built {unit['name']} differs from retail data")

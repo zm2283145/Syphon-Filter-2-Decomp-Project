@@ -92,6 +92,11 @@ def expected_overlay_units():
         "mTitleMpMode_mMpPositions": ("src/recovered/title_mp_mode_data.c", "title_mp_mode_data"),
         "mTitleCheatKeys": ("src/recovered/title_cheat_keys.c", "title_cheat_keys_data"),
         "mMpModes": ("src/recovered/title_mp_modes.c", "title_mp_modes_data"),
+        "mMpMainEntries": ("src/recovered/title_mp_main_entries.c", "title_mp_main_entries_data"),
+        "mMpOptionsEntries": ("src/recovered/title_mp_options_entries.c", "title_mp_options_entries_data"),
+        "mMpPlayerEntries": ("src/recovered/title_mp_player_entries.c", "title_mp_player_entries_data"),
+        "mMpControllerEntries": ("src/recovered/title_mp_controller_entries.c", "title_mp_controller_entries_data"),
+        "controllerAssignments": ("src/recovered/title_controller_assignments.c", "title_controller_assignments_data"),
     }
     for section in data["confirmed_data"]:
         filename, start, end = (section["file"], section["start"], section["end"])

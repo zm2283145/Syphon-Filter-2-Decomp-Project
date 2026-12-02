@@ -922,3 +922,8 @@ uncovered hits. Its source ledger had changed since build; SF1 stayed read-only.
 After the `CheckCallback` main match and subsequent overlay batch, SF1
 continuation `27f2207` had 223 exact functions and 24 unique SF2 main-code
 hits, with zero uncovered hits. Its source ledger was current; SF1 was read-only.
+
+After the adjacent `GameCameraSetScrimFlag` and `GameCameraSetScrimFR` main
+matches, SF1 continuation `622fe0a` had 223 exact functions, 24 unique SF2
+main-code hits, and zero uncovered hits. Its source ledger was current. SF1
+remained read-only.

@@ -2525,3 +2525,10 @@ both retail discs. The halfword's original name remains unknown.
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using
 SF3 source and is documented in the shared-code batch.
+
+The adjacent camera helpers `GameCameraSetScrimFlag` (`0x80037940`, 8 bytes)
+and `GameCameraSetScrimFR` (`0x80037948`, 12 bytes) write observed camera
+offsets `+0x132C` and `+0x1328` respectively. The latter masks its value to
+eight bits before storing a word. January SF2 `SYPHON.MAP` names both
+prototype intervals; each complete prototype body has a unique raw-identical
+retail main-code hit. Natural C rebuilds both exactly on Disc 1 and Disc 2.
