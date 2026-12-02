@@ -67,19 +67,58 @@ def target_code(image, address, size):
     return image[offset:offset + size]
 
 
-def linker_script(address, name, symbols):
+def validate_external_alignment(symbol, address, assembly):
+    if address % 4 == 0:
+        return
+    if symbol == "_gp":
+        raise ValueError(f"Invalid external PS1 address: {symbol}")
+    lines = [line.split("#", 1)[0].strip() for line in assembly.splitlines()]
+    declaration = re.compile(
+        rf"\.extern\s+{re.escape(symbol)}\s*(?:,\s*(0[xX][0-9a-fA-F]+|[0-9]+))?\s*")
+    sizes = [match[1] for line in lines if (match := declaration.fullmatch(line))]
+    if not sizes or any(size is None or int(size, 16 if size.lower().startswith("0x") else 10) != 1
+                        for size in sizes):
+        raise ValueError(f"Invalid external PS1 address: {symbol}")
+    # Relax alignment only for compiler-declared bytes, not wider or code uses.
+    widths = dict(lb=1, lbu=1, sb=1, lwl=1, lwr=1, swl=1, swr=1, la=1,
+                  lh=2, lhu=2, sh=2, lw=4, sw=4,
+                  lwc0=4, lwc1=4, lwc2=4, lwc3=4,
+                  swc0=4, swc1=4, swc2=4, swc3=4)
+    reference = re.compile(rf"(?<![A-Za-z_0-9.$]){re.escape(symbol)}(?![A-Za-z_0-9.$])")
+    operand_pattern = re.compile(
+        rf"{re.escape(symbol)}([+-](?:0[xX][0-9a-fA-F]+|[0-9]+))?")
+    for line in lines:
+        if not line or line.startswith(".") or not reference.search(line):
+            continue
+        pieces = line.split(None, 1)
+        opcode = pieces[0]
+        operand = pieces[1].rsplit(",", 1)[-1].strip() if len(pieces) == 2 else ""
+        match = operand_pattern.fullmatch(operand)
+        if opcode not in widths or match is None:
+            raise ValueError(f"Unsupported unaligned external use: {symbol}: {line}")
+        offset = int(match[1], 16 if "0x" in match[1].lower() else 10) if match[1] else 0
+        if (not 0x80010000 <= address + offset < 0x80200000
+                or (address + offset) % widths[opcode]):
+            raise ValueError(f"Unaligned or out-of-range external access: {symbol}: {line}")
+
+
+def linker_script(address, name, symbols, assembly=""):
+    if (type(address) is not int or not 0x80010000 <= address < 0x80200000
+            or address % 4):
+        raise ValueError("Invalid PS1 code address")
     if not isinstance(symbols, dict):
         raise ValueError("Linker symbols must map names to PS1 addresses")
     assignments = []
     for symbol, value in symbols.items():
-        if (not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
+        if (not isinstance(symbol, str)
+                or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
                 or symbol == name):
             raise ValueError(f"Invalid external linker symbol: {symbol}")
         if (not isinstance(value, str)
                 or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
-                or not 0x80010000 <= int(value, 16) < 0x80200000
-                or int(value, 16) % 4):
+                or not 0x80010000 <= int(value, 16) < 0x80200000):
             raise ValueError(f"Invalid external PS1 address: {symbol}")
+        validate_external_alignment(symbol, int(value, 16), assembly)
         assignments.append(f"{symbol} = {value};\n")
     return ("".join(assignments)
             + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
@@ -144,16 +183,17 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
              "-mips1", "-mcpu=3000", "-msoft-float", relative(pp_path),
              "-o", relative(asm_path)], cwd=ROOT, check=True
         )
+        ld_path.write_text(
+            linker_script(address, name, function.get("linker_symbols", {}),
+                          asm_path.read_text(encoding="utf-8")),
+            encoding="utf-8"
+        )
         with asm_path.open("rb") as assembly:
             subprocess.run(
                 ["python3", "tools/maspsx_adapter.py", "--aspsx-version=2.77",
                  "--run-assembler", *function.get("assembler_flags", []),
                  "-o", relative(obj_path)], stdin=assembly, cwd=ROOT, check=True
             )
-        ld_path.write_text(
-            linker_script(address, name, function.get("linker_symbols", {})),
-            encoding="utf-8"
-        )
         subprocess.run(
             ["mipsel-linux-gnu-ld", "-T", relative(ld_path), "-e", name,
              "-o", relative(elf_path), relative(obj_path)], cwd=ROOT, check=True

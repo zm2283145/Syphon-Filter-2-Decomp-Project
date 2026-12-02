@@ -2139,8 +2139,11 @@ and game bytes stay under ignored `local/` and `analysis/`.
 
 Non-leaf manifest entries can supply a `linker_symbols` mapping to bind
 declared external callees to verified retail addresses. The matching tool
-validates names and aligned PS1 RAM addresses before writing linker
-assignments; it does not rewrite generated instructions or count callee
+validates names and PS1 RAM ranges before writing linker assignments.
+Reserved `_gp`, unknown, wider and code-entry externs retain word alignment; only compiler
+`.extern symbol, 1` data permits a byte address, with direct wider/COP
+accesses still checked for effective alignment and range. Direct code uses
+do not inherit this exception. It does not rewrite generated instructions or count callee
 bytes. Run its focused guard tests with `python -m unittest discover -s tests`.
 
 The sector-light getter was also investigated from retail MIPS. Its initial C

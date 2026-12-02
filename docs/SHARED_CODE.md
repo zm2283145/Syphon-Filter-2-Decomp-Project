@@ -878,6 +878,22 @@ The script checks executable and overlay hashes, target addresses and sizes,
 compiles each tracked C body, links it at the candidate retail address, and
 checks its exact function bytes. Generated C, assembly, ELF objects, original
 code slices, and `build.json` stay under ignored `local/build/shared_functions/`.
+External symbols retain name, RAM-range and default word-alignment checks.
+Reserved `_gp` always remains word aligned, regardless of byte declarations.
+Compiler-emitted `.extern symbol, 1` is evidence for a one-byte data view,
+so such data may use its genuine unaligned address. Unsized/address-only externs,
+wider and direct code uses remain word aligned; direct halfword, word and
+COP accesses must have aligned effective addresses. Unsupported expressions
+and out-of-range effective addresses are rejected before assembling/linking.
+Exact linked entry, body size/hash and report gates remain unchanged.
+
+This narrow general exception adapts the independently reviewed public
+[SF3 tooling fix](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/a84d739bdbca9032ec0faf7e699b295cf87adeae)
+to SF2's single-function worker, with focused regression tests. It imports
+no foreign history, candidate-specific address rule, new matching profile,
+game source or C credit. The tooling batch is separate from any later
+source reconstruction using it.
+
 `config/shared_functions.json` contains only names, addresses, sizes, and
 fingerprints. To recompile without game inputs, as CI does:
 
