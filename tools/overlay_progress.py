@@ -84,6 +84,10 @@ def expected_overlay_units():
             raise ValueError("Overlay code partition is incomplete")
     if names != {"INIT", "MENU", "MOVIE", "TITLE"}:
         raise ValueError("Expected all four retail overlays")
+    data_rebuilders = {
+        "mModes": ("src/recovered/title_modes.c", "title_modes_data"),
+        "mTitleModeMovies": ("src/recovered/title_movies.c", "title_movies_data"),
+    }
     for section in data["confirmed_data"]:
         filename, start, end = (section["file"], section["start"], section["end"])
         if (filename not in {Path(row["file"]).name for row in code["overlays"]}
@@ -93,13 +97,19 @@ def expected_overlay_units():
                max(start, int(row["code_start"], 16)) < min(end, int(row["code_end"], 16))
                for row in code["overlays"]):
             raise ValueError("Overlay code and data scopes overlap")
-        result.append({"name": f"{Path(filename).stem}_Data_{start:05X}_{end:05X}",
+        recovered = section.get("name") in data_rebuilders
+        result.append({"name": section["name"] if recovered else
+                       f"{Path(filename).stem}_Data_{start:05X}_{end:05X}",
                        "file": f"BIN/{filename}", "file_offset": start,
                        "size": end - start, "target_sha256": section["sha256"],
                        "category": "overlay_data", "kind": "data",
-                       "recovered": False, "symbols": []})
-    if data["matched_data_bytes"] != 0:
-        raise ValueError("Overlay data has no rebuilt matching source")
+                       "recovered": recovered,
+                       "source_path": data_rebuilders[section["name"]][0] if recovered else None,
+                       "manifest": data_rebuilders[section["name"]][1] if recovered else None,
+                       "symbols": []})
+    if data["matched_data_bytes"] != sum(
+            unit["size"] for unit in result if unit["kind"] == "data" and unit["recovered"]):
+        raise ValueError("Overlay matched data differs from source-backed ranges")
     return result
 
 

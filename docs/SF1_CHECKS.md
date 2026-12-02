@@ -870,3 +870,8 @@ Both SF1 checkouts remained read-only.
 After the next 780-byte SF2 overlay matching batch, SF1 continuation
 `72b4339` still had 222 exact functions and 24 unique SF2 main-code hits,
 with **zero new** hits. Its ledger source was current; no SF1 file was changed.
+
+After the main sound-getter and overlay snapshot, the same SF1 checkout again
+showed 222 exact functions, 24 unique SF2 main-code hits, and zero new hits.
+Its ledger source had changed since its last build, so this is a read-only lead
+check rather than new matching credit.

@@ -53,6 +53,9 @@ def build(executable):
                 or not all(row["exact"] for row in result["functions"])):
             raise ValueError(f"{manifest_name} was not exactly rebuilt against retail bytes")
 
+    subprocess.run([sys.executable, "tools/match_title_modes.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_movies.py"], cwd=ROOT, check=True)
+
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
         if not start <= address < end or address + length > end:
@@ -86,12 +89,24 @@ def build(executable):
         payload = overlays[unit["file"]][unit["file_offset"]:
                                           unit["file_offset"] + unit["size"]]
         if unit["recovered"]:
-            directory = ROOT / "local/build" / unit["manifest"] / unit["name"]
-            target_path, base_path = directory / "target.elf", directory / "base.elf"
-            if (function_bytes(target_path, unit["name"]) != payload
-                    or function_bytes(base_path, unit["name"]) != payload
-                    or sha256(payload) != unit["target_sha256"]):
-                raise ValueError(f"Stale or nonmatching overlay build: {unit['name']}")
+            if unit["kind"] == "data":
+                binary = {"mModes": "mModes.bin",
+                          "mTitleModeMovies": "movies.bin"}[unit["name"]]
+                compiled = (ROOT / "local/build" / unit["manifest"] / binary).read_bytes()
+                if compiled != payload or sha256(compiled) != unit["target_sha256"]:
+                    raise ValueError(f"Source-built {unit['name']} differs from retail data")
+                directory = output / unit["name"]
+                directory.mkdir(parents=True, exist_ok=True)
+                target_path, base_path = directory / "target.elf", directory / "base.elf"
+                write_data_elf(target_path, payload)
+                write_data_elf(base_path, compiled)
+            else:
+                directory = ROOT / "local/build" / unit["manifest"] / unit["name"]
+                target_path, base_path = directory / "target.elf", directory / "base.elf"
+                if (function_bytes(target_path, unit["name"]) != payload
+                        or function_bytes(base_path, unit["name"]) != payload
+                        or sha256(payload) != unit["target_sha256"]):
+                    raise ValueError(f"Stale or nonmatching overlay build: {unit['name']}")
             metadata = {"source_path": unit["source_path"]}
         else:
             target_path = output / f"{unit['name']}.elf"

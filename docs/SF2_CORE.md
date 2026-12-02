@@ -2478,6 +2478,11 @@ because their compiled bytes differ from retail.
 The `snd_GetSoundVol` and `snd_MIDITo360Pan` drafts likewise remain ignored
 and uncounted: neither pinned compiler reproduced their multiple retail
 return sites. `EGSMiscMemcpy` was inspected but not promoted to matching C.
+`SysSoundGetStereoFlag` at `0x8008CC64` is a new 12-byte retail match on both
+discs. The January 17 prototype map names it immediately after
+`SysSoundSetStereoFlag`; the retail getter reads the same GP-relative flag that
+the adjacent setter writes. Retail returns the flag's zero test, while the
+prototype returns the raw flag. The tracked C is matched only against retail.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using

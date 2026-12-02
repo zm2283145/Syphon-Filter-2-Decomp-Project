@@ -1719,3 +1719,7 @@ After the next 780-byte SF2 overlay matching batch, SF3 continuation
 `f4ed737` had 294 named candidates and 105 unique SF2 main-code hits,
 with **zero new** main-code hits. Separate overlay comparisons found shared
 code leads for subsequent SF2 batches; no SF3 file was changed.
+
+The later SF3 continuation at `a705626` supplied 296 named candidates and
+105 unique SF2 main-code hits. All were already covered; there were zero new
+main-code hits. The check was read-only.

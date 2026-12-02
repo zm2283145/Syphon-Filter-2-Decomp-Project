@@ -4,6 +4,21 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "SysSoundGetStereoFlag",
+      "scope": "main_core",
+      "address": "0x8008CC64",
+      "size": 12,
+      "target_sha256": "c0d510ee2dfa02cca19c14ef1452cb187f1dfc912aec681d1a7f4ff23ee205a3",
+      "source_path": "src/recovered/sound_stereo_flag_get.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_sound_stereo_flag": "0x8011F90C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "evidence": "January 17 prototype SYPHON.MAP labels adjacent SysSoundSetStereoFlag and SysSoundGetStereoFlag. Retail getter at 0x8008CC64 occupies 12 bytes before next prologue, reads the same GP-relative byte written by the adjacent setter, and returns its zero test. Typed C compiled byte-exact against both NTSC-U retail discs. Prototype getter returns the raw flag, so it receives no retail byte-match credit."
+    },
+    {
       "name": "EGSDisplayInit",
       "address": "0x80012704",
       "size": 100,

@@ -23,6 +23,10 @@ jobs:
         run: python tools/match_shared.py --verify --manifest config/sf2_functions.json
       - name: Rebuild SF2 overlay routines from C
         run: python tools/match_shared.py --verify --manifest config/overlay_functions.json
+      - name: Rebuild TITLE mode data from C
+        run: python tools/match_title_modes.py --verify
+      - name: Rebuild TITLE movie data from C
+        run: python tools/match_title_movies.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

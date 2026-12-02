@@ -37,9 +37,24 @@
       "path": "analysis/disc8_1/extracted/BIN/MOVIE.OVL",
       "size": 23104,
       "sha256": "d1b3d0ea61644c249376212cf238d823febccac515c288d90bd6655e29343383"
+    },
+    "jan_2000_title": {
+      "path": "analysis/disc8_1/extracted/BIN/TITLE.OVL",
+      "size": 51936,
+      "sha256": "95bab4e0bac5e9c48c409cf6c66a9bc9d05e2d0bd221900991fea022cda56abc"
     }
   },
   "confirmed_data": [
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mTitleModeMovies",
+      "start": 44180,
+      "end": 44396,
+      "sha256": "5865c7ea606eb3e574ffd74d6364058e2da3d4557dfa2de80879da255fbfe453",
+      "validation": "source_rebuilt_title_movies",
+      "evidence": "Jan MAP names the descriptor and pointer owners. Retail adds one leading 24-byte descriptor; typed C reconstructs eight descriptors plus six symbolic pointers and rebuilds exactly on both retail discs."
+    },
     {
       "file": "MOVIE.OVL",
       "section": "data",
@@ -50,6 +65,19 @@
       "prototype_start": 17872,
       "prototype_end": 22032,
       "evidence": "Both prototype MAPs give movie.data length 0x1040 and movie.bss length 0x430; Jan prototype data is byte-identical to this retail range; retail suffix is exactly 0x430 zero bytes."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mModes",
+      "start": 45732,
+      "end": 46212,
+      "sha256": "00ac7522892e8bff6d376d2650a4e1f371065ca435a63c1c1aae589bed67591b",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 44692,
+      "prototype_end": 45172,
+      "validation": "relocated_title_mode_table",
+      "evidence": "Jan MAP bounds mModes as 0x1E0 bytes. Retail data table is +0x410 in file. Of 120 aligned words, 65 are unchanged, 46 relocated code pointers align with named Jan symbols at retail TITLE base 0x8014B950, and 8 other words are relocated pointer-shaped. Both retail discs have identical region SHA256."
     }
   ],
   "confirmed_bss": [
@@ -63,27 +91,41 @@
   "unresolved": [
     {
       "file": "INIT.OVL",
-      "sections": ["rdata", "data", "bss"],
+      "sections": [
+        "rdata",
+        "data",
+        "bss"
+      ],
       "candidate_data_start": 65272,
       "reason": "Disassembly identifies a pointer table after code at 0xFEF8; the retail data end and BSS start are not proven, and prototype section sizes differ."
     },
     {
       "file": "MENU.OVL",
-      "sections": ["rdata", "data", "bss"],
+      "sections": [
+        "rdata",
+        "data",
+        "bss"
+      ],
       "candidate_data_start": 35552,
       "reason": "Disassembly ends with a NOP at 0x8ADC, suggesting data starts at 0x8AE0; no independent retail section table confirms its end."
     },
     {
       "file": "MOVIE.OVL",
-      "sections": ["rdata"],
+      "sections": [
+        "rdata"
+      ],
       "reason": "The retail rdata/text boundary is not yet independently established."
     },
     {
       "file": "TITLE.OVL",
-      "sections": ["rdata", "data", "bss"],
+      "sections": [
+        "rdata",
+        "data",
+        "bss"
+      ],
       "candidate_data_start": 44040,
-      "reason": "Disassembly ends with a NOP at 0xAC04 and pointer-like data begins at 0xAC08; prototype data/BSS sizes differ and the retail end is unknown."
+      "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
     }
   ],
-  "matched_data_bytes": 0
+  "matched_data_bytes": 696
 }

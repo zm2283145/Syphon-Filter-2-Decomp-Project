@@ -163,11 +163,13 @@ def validate_report(report, expected_total, config):
     overlay_data = [unit for unit in overlay if unit["kind"] == "data"]
     expected_code = expected_total + sum(unit["size"] for unit in overlay_code)
     expected_data = sum(unit["size"] for unit in overlay_data)
+    expected_matched_data = sum(unit["size"] for unit in overlay_data if unit["recovered"])
     if total != expected_code or not 0 <= matched <= total:
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     if (int(measures.get("total_data", -1)) != expected_data
-            or int(measures.get("matched_data", -1)) != 0
-            or float(measures.get("matched_data_percent", -1)) != 0):
+            or int(measures.get("matched_data", -1)) != expected_matched_data
+            or abs(float(measures.get("matched_data_percent", -1)) -
+                   100 * expected_matched_data / expected_data) > 0.01):
         raise ValueError("Objdiff data totals do not match the confirmed overlay scope")
     units = report.get("units")
     expected = [{**unit, "kind": "code", "category": "main_code"}
@@ -175,7 +177,8 @@ def validate_report(report, expected_total, config):
     if not isinstance(units, list) or len(units) != len(expected):
         raise ValueError("Objdiff report does not cover every retail code/data unit")
     expected_function_count = sum(len(unit["symbols"]) for unit in expected)
-    expected_matched_functions = sum(unit["recovered"] for unit in expected)
+    expected_matched_functions = sum(unit["recovered"] and unit["kind"] == "code"
+                                     for unit in expected)
     if (int(measures.get("total_functions", -1)) != expected_function_count
             or int(measures.get("matched_functions", -1)) != expected_matched_functions):
         raise ValueError("Report function inventory differs from retail call targets")
@@ -186,13 +189,15 @@ def validate_report(report, expected_total, config):
         if (int(measures.get("total_code" if planned["kind"] == "code"
                              else "total_data", -1)) != planned["size"]
                 or int(measures.get("matched_code", 0)) !=
-                (planned["size"] if planned["recovered"] else 0)
-                or int(measures.get("matched_data", -1 if planned["kind"] == "data" else 0)) != 0
+                (planned["size"] if planned["recovered"] and planned["kind"] == "code" else 0)
+                or int(measures.get("matched_data", -1 if planned["kind"] == "data" else 0)) !=
+                (planned["size"] if planned["recovered"] and planned["kind"] == "data" else 0)
                 or (planned["kind"] == "data" and
-                    float(measures.get("matched_data_percent", -1)) != 0)
+                    float(measures.get("matched_data_percent", -1)) !=
+                    (100.0 if planned["recovered"] else 0.0))
                 or int(measures.get("total_functions", 0)) != len(planned["symbols"])
                 or int(measures.get("matched_functions", 0)) !=
-                (1 if planned["recovered"] else 0)):
+                (1 if planned["recovered"] and planned["kind"] == "code" else 0)):
             raise ValueError(f"Incorrect matched bytes for {planned['name']}")
         actual_symbols = unit.get("functions", [])
         if (len(actual_symbols) != len(planned["symbols"])
@@ -215,7 +220,8 @@ def validate_report(report, expected_total, config):
                 raise ValueError("Unit source_path must exist inside this repository")
         elif metadata.get("source_path") or not metadata.get("auto_generated"):
             raise ValueError("Unrecovered region must not claim an authored source")
-    if matched != sum(unit["size"] for unit in expected if unit["recovered"]):
+    if matched != sum(unit["size"] for unit in expected
+                      if unit["recovered"] and unit["kind"] == "code"):
         raise ValueError("Report matched-code total differs from exact recovered functions")
 
     categories = report.get("categories")
@@ -236,8 +242,10 @@ def validate_report(report, expected_total, config):
                 or int(values.get("total_code", 0)) != code_bytes
                 or int(values.get("matched_code", 0)) != matched_bytes
                 or int(values.get("total_data", 0)) != data_bytes
-                or int(values.get("matched_data", -1 if data_bytes else 0)) != 0
-                or (data_bytes and float(values.get("matched_data_percent", -1)) != 0)):
+                or int(values.get("matched_data", -1 if data_bytes else 0)) !=
+                (expected_matched_data if data_bytes else 0)
+                or (data_bytes and abs(float(values.get("matched_data_percent", -1)) -
+                                    100 * expected_matched_data / expected_data) > 0.01)):
             raise ValueError(f"Incorrect {category_id} category totals")
 
     def metadata_only(value):

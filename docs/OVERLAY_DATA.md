@@ -13,12 +13,22 @@ only counts and never copies game bytes into the repository.
 | File | Half-open file range | Bytes | Evidence |
 | --- | ---: | ---: | --- |
 | `MOVIE.OVL` `.data` | `[0x4580, 0x55C0)` | 4,160 | This entire range is byte-identical to the January 17 prototype's mapped `.data` range `[0x45D0, 0x5610)`. Both the December 21 and January 17 prototype maps give `movie.data` size `0x1040`. Retail code ends before `0x4580`. |
+| `TITLE.OVL` movie descriptors and pointers | `[0xAC94, 0xAD6C)` | 216 | The January map names the owners; the retail table adds one leading descriptor. Typed C rebuilds all bytes exactly on both discs. |
+| `TITLE.OVL` `mModes` table | `[0xB2A4, 0xB484)` | 480 | The January map bounds `mModes` at `[0xAE94, 0xB074)` in its overlay file. At retail offset `+0x410`, 65 of 120 words are unchanged and 46 relocated words point to the corresponding named TITLE functions using the independently inferred runtime base `0x8014B950`. |
+
+The TITLE table is a confirmed **subrange** of initialized data. Its SHA-256
+is `00ac7522892e8bff6d376d2650a4e1f371065ca435a63c1c1aae589bed67591b`
+on both retail discs. Eight more aligned words are pointer-shaped in both
+builds; the full table is not byte-identical because code and data addresses
+changed. Confirmed data scope now totals **4,856 bytes**. The typed C
+`mModes` initializer rebuilds all **480 bytes** exactly on both retail discs.
+The typed [TITLE movie table](TITLE_MOVIES_DATA.md) rebuilds another **216 bytes**.
 
 The following retail `MOVIE.OVL` suffix `[0x55C0, 0x59F0)` contains 1,072
 zero bytes, equal to `movie.bss` size `0x430` in both prototype maps. It is
 excluded from data progress. A prototype match identifies a section boundary;
-it does **not** mean source has been reconstructed. Matched overlay data remains
-**zero bytes**.
+it does **not** mean source has been reconstructed. The remaining 4,160 confirmed
+data bytes have no source match yet.
 
 The January map places `gNumDecodingBuffers` at `.data + 0x1C` and
 `gRingBufferNumSectors` at `.data + 0x34`. Retail code stores to their apparent
@@ -37,7 +47,8 @@ inference; a loader trace would establish the runtime mapping directly.
   `.data` starts at `0x8AE0`. The retail data end is not independently confirmed.
 - `MOVIE.OVL`: `.rdata` still needs an independently established retail end.
 - `TITLE.OVL`: disassembly ends with a NOP at `0xAC04`; pointer-like words
-  begin at `0xAC08`, a candidate `.data` start. Its end is unresolved.
+  begin at `0xAC08`, a candidate `.data` start. The `mModes` subrange above is
+  established; the full retail `.data` end and BSS start remain unresolved.
 
 The unresolved ranges are deliberately absent from the confirmed data scope.
 No zero-filled BSS or unverified region should increase a ByteMatch matched

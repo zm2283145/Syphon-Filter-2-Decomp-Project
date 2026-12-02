@@ -11,6 +11,8 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 
@@ -27,6 +29,35 @@ def load_verified(root: Path, relative: str, expected_hash: str, expected_size: 
     if actual_hash != expected_hash:
         raise ValueError(f"{relative}: SHA256 {actual_hash}, expected {expected_hash}")
     return data
+
+
+def verify_relocated_title_modes(section: dict, region: bytes, prototype: bytes, map_bytes: bytes) -> None:
+    """Check an aligned mode descriptor table across changed code addresses."""
+    names = {int(address, 16): name for address, name in re.findall(
+        r"^\s*([0-9A-F]{8}) ([A-Za-z_][A-Za-z_0-9]*)\s*$",
+        map_bytes.decode("ascii"), flags=re.MULTILINE)}
+    mapped_start, mapped_end = 0x80157D54, 0x80157F34
+    if (names.get(mapped_start) != "mModes" or names.get(mapped_end) != "mMpScorePtr"
+            or section["prototype_start"] != mapped_start - 0x8014CEC0
+            or section["prototype_end"] != mapped_end - 0x8014CEC0
+            or section["start"] != 0xB2A4 or section["end"] != 0xB484):
+        raise ValueError("TITLE mModes MAP or retail table boundaries changed")
+    old_region = prototype[section["prototype_start"]:section["prototype_end"]]
+    if len(region) != 0x1E0 or len(old_region) != len(region):
+        raise ValueError("TITLE mModes must contain 120 aligned words")
+    equal_words = named_code_pairs = other_pointer_pairs = 0
+    for position in range(0, len(region), 4):
+        old = int.from_bytes(old_region[position:position + 4], "little")
+        new = int.from_bytes(region[position:position + 4], "little")
+        if old == new:
+            equal_words += 1
+        elif (0x8014D6C0 <= old < 0x801576D0 and old in names
+              and 0x7A0 <= new - 0x8014B950 < 0xAC08):
+            named_code_pairs += 1
+        elif 0x80010000 <= old < 0x80200000 and 0x80010000 <= new < 0x80200000:
+            other_pointer_pairs += 1
+    if (equal_words, named_code_pairs, other_pointer_pairs) != (65, 46, 8):
+        raise ValueError("TITLE mModes value/pointer alignment changed")
 
 
 def verify(root: Path, scope: dict) -> dict:
@@ -60,10 +91,20 @@ def verify(root: Path, scope: dict) -> dict:
         region = data[start:end]
         if sha256(region) != section["sha256"]:
             raise ValueError(f"{section['file']}: data region SHA256 mismatch")
-        prototype = references[section["prototype_file"]]
-        p_start, p_end = section["prototype_start"], section["prototype_end"]
-        if region != prototype[p_start:p_end]:
-            raise ValueError(f"{section['file']}: prototype data comparison failed")
+        validation = section.get("validation", "exact_prototype")
+        if validation == "source_rebuilt_title_movies":
+            if section.get("name") != "mTitleModeMovies" or len(region) != 216:
+                raise ValueError("TITLE movie descriptor range changed")
+        elif validation == "exact_prototype":
+            prototype = references[section["prototype_file"]]
+            p_start, p_end = section["prototype_start"], section["prototype_end"]
+            if region != prototype[p_start:p_end]:
+                raise ValueError(f"{section['file']}: prototype data comparison failed")
+        elif validation == "relocated_title_mode_table":
+            prototype = references[section["prototype_file"]]
+            verify_relocated_title_modes(section, region, prototype, references["jan_2000_map"])
+        else:
+            raise ValueError(f"{section['file']}: unknown data validation method")
         confirmed_bytes += len(region)
 
     for section in scope["confirmed_bss"]:
@@ -77,8 +118,25 @@ def verify(root: Path, scope: dict) -> dict:
             if data_section["file"] == section["file"] and data_section["start"] < end and start < data_section["end"]:
                 raise ValueError(f"{section['file']}: data scope overlaps BSS")
 
-    if scope["matched_data_bytes"] != 0:
-        raise ValueError("No reconstructed overlay data has been byte verified yet")
+    rebuilders = {
+        "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),
+        "mTitleModeMovies": ("config/title_movies_data.json", "tools/match_title_movies.py"),
+    }
+    rebuilt = [section for section in scope["confirmed_data"]
+               if section.get("name") in rebuilders]
+    expected_matched = sum(section["end"] - section["start"] for section in rebuilt)
+    if scope["matched_data_bytes"] != expected_matched:
+        raise ValueError("Matched data bytes differ from source-backed sections")
+    for section in rebuilt:
+        manifest_path, builder_path = rebuilders[section["name"]]
+        manifest = json.loads((root / manifest_path).read_text(encoding="utf-8"))
+        if (manifest["file"] != f"BIN/{section['file']}"
+                or int(manifest["file_offset"], 16) != section["start"]
+                or manifest["size"] != section["end"] - section["start"]
+                or manifest["target_sha256"] != section["sha256"]):
+            raise ValueError("Source-built TITLE data manifest differs from scope")
+        subprocess.run([sys.executable, builder_path, "--verify"],
+                       cwd=root, check=True, capture_output=True)
 
     return {
         "version": scope["retail_version"],
