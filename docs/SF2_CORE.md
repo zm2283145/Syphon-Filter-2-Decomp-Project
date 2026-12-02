@@ -135,6 +135,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `NPCUninitSlot` | `0x80086C2C` | 36 | Sets flag bits `0xF00`, clears two slot words |
 | `npcForcePath` | `0x80087684` | 64 | Sets path flags and stores the selected path byte |
 | `iDamageGetDir` | `0x80087D70` | 124 | Computes a direction vector from the source and an object position with inverted Y |
+| `DamageSetDamagedCallback` | `0x80089298` | 16 | Exchanges the full input word with the independently bound damaged-callback word, returning its previous value |
+| `DamageSetDestroyedCallback` | `0x800892A8` | 16 | Exchanges the full input word with the separate destroyed-callback word, returning its previous value |
 | `SysSetMusicExciteLevel` | `0x8008E448` | 32 | Forwards the low argument byte to the independently matched SF2 clamp/store callee |
 | `SysUpdateMusicExciteLevel` | `0x8008E468` | 84 | Compares the full excitation word and signed target, conditionally subtracts five, and narrows only at the setter |
 | `CollisionGobjSetMode` | `0x8008F878` | 32 | Writes one mode byte through nested pointers |
@@ -197,8 +199,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,532 main bytes** and **52 `INIT.OVL` bytes**.
+These 186 routines add **21,420 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **27,564 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2059,6 +2061,36 @@ timing-scale claim, original SDK prototype/type, formal return,
 status or ABI. Only56 receives new C credit; canonical query24,
 SDK callee entry, boot and data receive none. Own184 /21,388
 and every private hold remain unchanged.
+
+Round 113 independently reconstructs `DamageSetDamagedCallback`16 at
+actual `0x80089298`, January `0x80087C04`, and
+`DamageSetDestroyedCallback`16 at actual `0x800892A8`, January
+`0x80087C14`. Before first C, the complete60-byte pair/`DamageInit`28
+context is unique on all three inputs. Both MAP orders independently
+give16/16/28 boundaries and `mDamageDamagedCallback`/
+`mDamageDestroyedCallback` labels. Only eight genuine GP fields vary;
+all other words stay fixed. Each root's load/store and the reference
+initializer's zero store bind the same separate minimum4 word:
+January `0x8011D044`/`0x8011D048`, actual
+`0x8011F18C`/`0x8011F190`. Real startup GP/BSS, all276 canonical
+intervals and554 prior private JSON native-metadata files pass
+before source authoring; no peer or held private C is read.
+
+Each authored uint32 interface exchanges FULL raw A0 with its word
+and returns the FULL previous value. The mapped names do not prove
+original callback signatures, global types, formal prototypes,
+initial values, ownership, allocation, status or ABI. The stored
+word is not validated, dereferenced or called; there is no narrowing
+or boolean conversion. Both complete16 bodies match all three
+inputs on the first ordinary private and identical first public
+default-CDK attempt, using the existing native-SDA profile and real
+GP, without variants, qualifiers, barriers, asm or forcing.
+Each has four reachable instructions, JR8/NOP12, not padding.
+Only32 receives C credit: `DamageInit`28, its unaligned byte-flag
+references, boot and data receive none. No byte extern, array-base,
+packed-struct or matcher workaround is introduced. Every old276
+row, body and API, shared92 row and private hold remains unchanged.
+Own totals become186 /21,420; shared attribution is unchanged.
 
 Rebuild against the local retail executable:
 

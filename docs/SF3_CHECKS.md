@@ -1393,6 +1393,24 @@ and every private SDK/math/frame/GPU hold remain unchanged.
 No private SDK SetVol source is read or retried.
 SF3-derived totals become66 main /4,728.
 
+Round 113 contributes only two own SF2 damage-word exchanges at
+actual `0x80089298`/16 and `0x800892A8`/16, January
+`0x80087C04`/16 and `0x80087C14`/16. Complete60 with reference
+`DamageInit`28 independently qualifies on all three inputs before
+first C; only real GP fields vary and both distinct word slots
+co-bind their root loads/stores and reference zero stores.
+Source `src/recovered/damage_callbacks.c` models raw uint32
+exchanges, not original callback prototypes/types/ABI. It is
+shared as a lead requiring independent SF3 qualification.
+
+Latest checked SF3 `a84d739bdbca9032ec0faf7e699b295cf87adeae`
+changes only matcher/tests/documentation/provenance metadata,
+not public C. No such tooling is imported into SF2. Previous
+PUBLIC query24/master20/flush40/reverb56 are already canonical;
+no duplicate source import or credit is taken. SF3-derived totals
+remain66 main /4,728 and all private byte/SDK/math/frame/GPU holds
+remain unread/unretried.
+
 See the [shared-code batch](SHARED_CODE.md) for the sixty-six independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

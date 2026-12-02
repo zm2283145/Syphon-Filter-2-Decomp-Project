@@ -671,3 +671,13 @@ source `3e8203a44a284e5f2f4543104cc9170d288b60f0`, header
 `6152b0bc1d2c9691ef2023164d72e9c0fc570e7f`. No SF1 body or
 private math88/SDK/stereo/master draft is read or retried.
 SF1 main25 /1,416 plus overlay52 remains unchanged.
+
+Round 113 contributes two independently authored SF2 damage-word
+exchanges,16+16 bytes, not peer imports. Latest SF1 public
+`44ec202b1fa87f518aed368b7e39087455cee64c` remains its own
+queued24, already canonical here and excluded before body import.
+New own source `src/recovered/damage_callbacks.c` and the complete60
+native pair/initializer context are supplied as leads for independent
+SF1 qualification, not evidence of cross-game matches or callback
+types. SF1-derived25 main /1,416 plus overlay52 remains unchanged;
+all private math/SDK/stereo/master holds remain unread/unretried.
