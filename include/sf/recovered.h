@@ -847,6 +847,8 @@ int32_t SysSoundIsXAQueued(void);
 void sf_unprepare_xa_call_view(void);
 int32_t SysSoundGetMasterVolume(uint32_t index);
 int32_t SysSoundGetStereoFlag(void);
+void MainFunction_8005689C(uint32_t *object);
+int32_t MainFunction_8007B740(void);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);

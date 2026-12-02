@@ -875,3 +875,14 @@ After the main sound-getter and overlay snapshot, the same SF1 checkout again
 showed 222 exact functions, 24 unique SF2 main-code hits, and zero new hits.
 Its ledger source had changed since its last build, so this is a read-only lead
 check rather than new matching credit.
+
+In the following retail main-code round, SF1 continuation `72b4339` again
+reported 222 exact functions, 24 unique SF2 hits, and zero new hits. Its
+source ledger was current; the SF1 checkout remained read-only.
+
+One new SF2 direct-JAL target at `0x8005689C` was matched from natural C.
+The January SF2 map and adjacent `SpriteSetMultiXY` identify it as
+`SpriteDestroyMulti`; SF1's recovered routine has the same eight-byte target
+hash and writes the `SfSpriteMulti.count` word. This confirms a shared-engine
+body and informs the SF2 type view. It was already covered by the new SF2 C
+when the automated SF1 scan reported zero *uncovered* hits.

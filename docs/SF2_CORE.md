@@ -2483,6 +2483,17 @@ discs. The January 17 prototype map names it immediately after
 `SysSoundSetStereoFlag`; the retail getter reads the same GP-relative flag that
 the adjacent setter writes. Retail returns the flag's zero test, while the
 prototype returns the raw flag. The tracked C is matched only against retail.
+The direct-JAL target at `0x8005689C` is an eight-byte routine that clears
+the word at argument offset `+4` in its return delay slot. Natural C matches
+both retail discs. January SF2 `SYPHON.MAP` names the identical eight-byte
+prototype routine `SpriteDestroyMulti`, immediately before `SpriteSetMultiXY`;
+the retail `SpriteSetMultiXY` is also immediately adjacent. SF1's recovered
+`SpriteDestroyMulti` has the same target hash. A typed `SfSpriteMulti.count = 0`
+probe matches SF2 retail; the tracked neutral name awaits the next source and
+report rename.
+The 12-byte direct-JAL target at `0x8007B740` reads a word at `GP+0x518`
+and returns whether it is zero. Natural C matches both retail discs. The
+original function and global names are not yet established.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using

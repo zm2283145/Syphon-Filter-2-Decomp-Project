@@ -1723,3 +1723,6 @@ code leads for subsequent SF2 batches; no SF3 file was changed.
 The later SF3 continuation at `a705626` supplied 296 named candidates and
 105 unique SF2 main-code hits. All were already covered; there were zero new
 main-code hits. The check was read-only.
+
+The next read-only check at SF3 continuation `637765c` found 297 named
+candidates, 105 unique SF2 main-code hits, and zero new uncovered spans.
