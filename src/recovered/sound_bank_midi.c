@@ -8,6 +8,11 @@ void snd_InitLoader(void)
     gMIDIListHead = 0;
 }
 
+uint32_t snd_IsCurrentTransferComplete(void)
+{
+    return gTransfering == 0;
+}
+
 SfAddress snd_FindMIDIBlock(uint32_t id)
 {
     SfAddress block = gMIDIListHead;

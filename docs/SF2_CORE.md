@@ -187,6 +187,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_CDPosToLong` | `0x800F9A94` | 128 | Separately mapped sound copy of the BCD-position decoder |
 | `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
 | `snd_InitLoader` | `0x800FC124` | 24 | Clears the independently named transfer state, callback and bank/MIDI list heads |
+| `snd_IsCurrentTransferComplete` | `0x800FC268` | 12 | Returns one exactly when the full existing transfer-state word is zero, otherwise zero |
 | `snd_FindMIDIBlock` | `0x800FC910` | 56 | Returns the first linked MIDI node with a matching full-word ID, or zero |
 | `snd_InitVoiceAllocator` | `0x800FCDE0` | 72 | Clears three observed SDK words, word zero at 24 reverse-indexed positions of stride 72, then five more SDK words |
 | `snd_GetVoiceStatusPtr` | `0x800FD584` | 28 | Returns the full SDK channel-base address plus the full input times 72, modulo 32 bits, without dereferencing or checking the index |
@@ -196,8 +197,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 183 routines add **21,376 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,148 main bytes** and **52 `INIT.OVL` bytes**.
+These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **27,160 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1915,6 +1916,45 @@ its already canonical callee, startup and data remain reference-only
 with no additional C credit. All261 previous rows, bodies and APIs
 and the shared79 ledger stay unchanged; every earlier private hold
 remains stopped.
+
+Round 103 adds only `snd_IsCurrentTransferComplete`12 at actual
+`0x800FC268`, named January `0x800F9BDC`. It reads the full
+existing `uint32_t gTransfering` view at January `0x8011D2A8` /
+actual `0x8011F400` and returns1 exactly when that word is zero,
+otherwise0. JR4 has the real SLTIU1 at delay8: this is not a raw
+flag return, byte narrowing, signed comparison or assumption that
+the underlying word can hold only zero and one. The SDK name is
+retained without claiming a runtime hardware-completion guarantee,
+original type, enum, allocation, owner, initial value or formal ABI.
+No new type, alias or data definition is introduced.
+
+BEFORE C, the complete canonical `snd_InitLoader`24 plus native
+`snd_BankTransfer`300 and getter12 forms a unique336-byte context
+on all three inputs. Both original MAP orders name the entries and
+the four canonical loader words. Startup GP and all four real SW
+bindings are rechecked individually; the parent's LW0/SW260 and
+getter LW co-bind the same full transfer word. The parent preserves
+three genuine internal J destinations, five genuine JAL fields and
+one explicit address low at232 with both fixed LUI definitions
+at52/164. All other words, branches, stack operations and error
+constants remain exact. The parent's JR292/SP-delay296 closes300
+before the separate getter. No opcode3 direct reference to the
+getter is observed on any input; this does not establish that it
+is unused or assert runtime callers. The whole context, bound data
+and named original establish identity, not a generic three-instruction
+shape or a guessed address delta.
+
+FIRST ordinary private and identical FIRST public C reproduce
+the complete12 on both actual inputs and the whole January original,
+using default CDK/G8 and the existing native SDA path with explicit
+`_gp`. The definition is added to the existing loader/MIDI source
+without changing either prior definition, and only one prototype
+is added. All262 previous rows, bodies and APIs and the shared79
+ledger remain unchanged. The parent300, its callees, materialized
+address, callback ABI, bank layout, startup and data remain reference-only
+with no additional C or padding credit. No source alternatives,
+flags, qualifiers, assembly, barriers, constraints or instruction
+forcing are used; all earlier private holds remain stopped.
 
 Rebuild against the local retail executable:
 

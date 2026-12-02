@@ -575,3 +575,11 @@ authenticated as a regional-verification/metadata change with no
 new recovered C body; its existing Tan100 is already canonical
 and excluded before body import or compilation. All25 SF1-derived
 records, bodies, APIs and byte credits remain unchanged.
+
+Round 103 adds no SF1 imports. Only own SF2's complete transfer
+predicate12 receives new C credit after independently qualifying
+its full336-byte native entry/data context and matching both actual
+inputs and the whole January original. It reuses the existing
+full-word `gTransfering` view without inferring an underlying
+boolean type or a hardware-status contract. All25 SF1-derived
+records, bodies, APIs and byte credits remain unchanged.

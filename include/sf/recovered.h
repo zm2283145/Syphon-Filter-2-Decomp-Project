@@ -780,6 +780,7 @@ void UnpauseTerrainStream(void);
 void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
 void snd_InitLoader(void);
+uint32_t snd_IsCurrentTransferComplete(void);
 SfAddress snd_FindMIDIBlock(uint32_t id);
 void snd_InitVoiceAllocator(void);
 SfAddress snd_GetVoiceStatusPtr(uint32_t voice);
