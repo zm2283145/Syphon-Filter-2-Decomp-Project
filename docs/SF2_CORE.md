@@ -2658,3 +2658,43 @@ Own SF2 main becomes 222 functions / 22,680 bytes; combined main becomes
 323 / 29,300. Shared main remains 6,620 bytes, overlay code 20,056,
 initialized data 2,032 and all 22 unique partial mission scopes across
 43 placements remain target-only. The legacy INIT52 alias is not counted again.
+
+## Resumed round 143: animation-sector query
+
+`EGSDisplayGetAnimSector` reproduces the complete 80 bytes at retail
+`0x800192F0`, January `0x80018D84`. Their SHA-256 values are
+`ba28c9da0204aac09a89e4c1edc440daf116633b5dcbf4b8cd05c6af1c2d9da9`
+and `daf9ffb65a2bda33d54393969e42b33af2bf5dcf86c82dcdd0609f067f598310`.
+The whole routine is unique in both retail discs and January with only its
+genuine JAL field varying. That call binds the complete canonical HMD76,
+which in turn binds canonical Point208; both full callee bodies remain exact
+and uniquely identified. Both map orderings, input hashes, boot evidence,
+517 canonical rows and 1,907 recursive JSON receipts were checked before C.
+
+The conservative audit retained five apparent overlaps. Four are exact
+January callback12 records at `0x80019330`, not retail query coordinates;
+the original input and complete target hashes distinguish them. The fifth
+is the failed HMD predicate's emitted 60 bytes versus its native 56-byte
+target ending at the new query entry. Original observations and separate
+qualification receipts are preserved; no general skip, mask, width, body
+retry or credit rule was changed.
+
+The routine forwards both inputs to canonical HMD76, returns signed `-1`
+for a null result or zero word at offset zero, otherwise follows word
+addresses at offsets 16 and 32 and returns the signed halfword at offset 2.
+The bounded returned, intermediate and leaf views require minimum 20, 36
+and 4 bytes with natural alignments 4, 4 and 2. They do not establish original
+types, field layout, capacity, ownership, formal ABI or runtime safety.
+No later null checks are invented. All 20 instructions, including JR72
+and NOP delay76, belong to the native target; no padding is credited.
+
+The first ordinary private build and identical first public body reproduce
+all 80 bytes on all three inputs using unchanged CDK G8/default G0. There
+are no source, type, qualifier, barrier, compiler-profile or instruction-forcing
+variants. Canonical HMD76 and Point208 earn no new credit. The separate failed
+HMD56/60 predicate and all older held candidates remain unread and unretried.
+
+Own main becomes 223 functions / 22,760 bytes; combined main becomes
+324 / 29,380. Shared main stays 6,620 bytes, overlay code 20,056,
+initialized data 2,032 and all 22 unique partial mission scopes across
+43 placements remain target-only. The legacy INIT52 alias is not added again.
