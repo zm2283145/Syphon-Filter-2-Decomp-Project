@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed minimum native MIPS routine and 4-byte mission ID for distinct SF2 NTSC-U retail mission OVL files embedded in FOG archives. Unreviewed code/data and 0xCD sector slack excluded. Repeated byte-identical ARENA1 and GULAG instances count once.",
+  "overlays": [
+    {
+      "id": "AIRBASE",
+      "category_id": "overlay_airbase",
+      "name": "AIRBASE.OVL (partial scope)",
+      "file": "MISSION/AIRBASE.OVL",
+      "input": "analysis/mission_overlays/disc1/AIRBASE/AIRBASE.OVL",
+      "file_size": 2048,
+      "file_sha256": "d7759a4fa941149678be12c4918520fab375156793b3cb64dbec87f26f357cc6",
+      "code": {
+        "start": "0x28",
+        "end": "0xA8",
+        "sha256": "2833f90c6fea4467a20ea7b66424a076c523d9b7bdcf1939e375ca5d402399b1",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/AIRBASE.FOG",
+          "fog_lba": 35594,
+          "fog_size": 4091566,
+          "start_sector": 1875,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc1/AIRBASE/AIRBASE.OVL"
+        }
+      ]
+    },
+    {
+      "id": "AIRBASEX",
+      "category_id": "overlay_airbasex",
+      "name": "AIRBASEX.OVL (partial scope)",
+      "file": "MISSION/AIRBASEX.OVL",
+      "input": "analysis/mission_overlays/disc1/AIRBASEX/AIRBASEX.OVL",
+      "file_size": 2048,
+      "file_sha256": "c4639ea17a0c4b84047ad9640e53f1158537a885148527d4d4802afd7d45f8fb",
+      "code": {
+        "start": "0x48",
+        "end": "0x2D4",
+        "sha256": "17016cd7ae80e2cc2ca4b140c616453ce9f53b626af5757f57f10ae8137b4992",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "972b8373b897c65c4f631c6bdf2443d0d817a88f224b54d8e593fdcf32488d60",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/AIRBASEX.FOG",
+          "fog_lba": 37592,
+          "fog_size": 3334560,
+          "start_sector": 1414,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc1/AIRBASEX/AIRBASEX.OVL"
+        }
+      ]
+    },
+    {
+      "id": "ARENA1",
+      "category_id": "overlay_arena1",
+      "name": "ARENA1.OVL (partial scope)",
+      "file": "MISSION/ARENA1.OVL",
+      "input": "analysis/mission_overlays/disc1/ARENA01/ARENA1.OVL",
+      "file_size": 6144,
+      "file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "code": {
+        "start": "0x90",
+        "end": "0xCC",
+        "sha256": "afe0ead33e11c122bfb11938a25c0f5fc2d783206d7a1b071ef5778080067ace",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA01.FOG",
+          "fog_lba": 39221,
+          "fog_size": 2322546,
+          "start_sector": 1078,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA01/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA02.FOG",
+          "fog_lba": 40356,
+          "fog_size": 3278778,
+          "start_sector": 1544,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA02/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA03.FOG",
+          "fog_lba": 41957,
+          "fog_size": 3506751,
+          "start_sector": 1654,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA03/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA04.FOG",
+          "fog_lba": 43670,
+          "fog_size": 3284299,
+          "start_sector": 1547,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA04/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA05.FOG",
+          "fog_lba": 45274,
+          "fog_size": 2251207,
+          "start_sector": 1043,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA05/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA06.FOG",
+          "fog_lba": 46374,
+          "fog_size": 2342463,
+          "start_sector": 1088,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA06/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA07.FOG",
+          "fog_lba": 47518,
+          "fog_size": 2250555,
+          "start_sector": 1043,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA07/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA08.FOG",
+          "fog_lba": 48617,
+          "fog_size": 2116492,
+          "start_sector": 977,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA08/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA09.FOG",
+          "fog_lba": 49651,
+          "fog_size": 3358887,
+          "start_sector": 1584,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA09/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA10.FOG",
+          "fog_lba": 51292,
+          "fog_size": 2429408,
+          "start_sector": 1129,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA10/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA11.FOG",
+          "fog_lba": 52479,
+          "fog_size": 2287624,
+          "start_sector": 1061,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA11/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA12.FOG",
+          "fog_lba": 53597,
+          "fog_size": 2355243,
+          "start_sector": 1094,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA12/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA13.FOG",
+          "fog_lba": 54748,
+          "fog_size": 2520422,
+          "start_sector": 1174,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA13/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA14.FOG",
+          "fog_lba": 55979,
+          "fog_size": 3340707,
+          "start_sector": 1575,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA14/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA15.FOG",
+          "fog_lba": 57611,
+          "fog_size": 2239604,
+          "start_sector": 1037,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA15/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA16.FOG",
+          "fog_lba": 58705,
+          "fog_size": 2303862,
+          "start_sector": 1069,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA16/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA17.FOG",
+          "fog_lba": 59830,
+          "fog_size": 2173275,
+          "start_sector": 1005,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA17/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA18.FOG",
+          "fog_lba": 60892,
+          "fog_size": 2109683,
+          "start_sector": 974,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA18/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA19.FOG",
+          "fog_lba": 61923,
+          "fog_size": 2359252,
+          "start_sector": 1095,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA19/ARENA1.OVL"
+        },
+        {
+          "disc": 1,
+          "fog": "FOG/ARENA20.FOG",
+          "fog_lba": 63075,
+          "fog_size": 2318391,
+          "start_sector": 1076,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/ARENA20/ARENA1.OVL"
+        }
+      ]
+    },
+    {
+      "id": "BRIDGE",
+      "category_id": "overlay_bridge",
+      "name": "BRIDGE.OVL (partial scope)",
+      "file": "MISSION/BRIDGE.OVL",
+      "input": "analysis/mission_overlays/disc1/BRIDGE/BRIDGE.OVL",
+      "file_size": 2048,
+      "file_sha256": "ddce43e885a22c09bed9610219b4a13eb36b99cdcb61306f8c2dce884adedfb1",
+      "code": {
+        "start": "0x28",
+        "end": "0x98",
+        "sha256": "e536000846efdb79d3b2fbf1dd9872ebf392db5ad7c6deb37a4879deae9fb2ad",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "43c66c260828c9839f26474151db105481ff92f5e01377f75389d4ce3d2dd574",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/BRIDGE.FOG",
+          "fog_lba": 64208,
+          "fog_size": 4060943,
+          "start_sector": 1854,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc1/BRIDGE/BRIDGE.OVL"
+        }
+      ]
+    },
+    {
+      "id": "CHINBOSS",
+      "category_id": "overlay_chinboss",
+      "name": "CHINBOSS.OVL (partial scope)",
+      "file": "MISSION/CHINBOSS.OVL",
+      "input": "analysis/mission_overlays/disc3/CHINBOSS/CHINBOSS.OVL",
+      "file_size": 2048,
+      "file_sha256": "262d83b4178180307643ab1633307e6861e22a13389d75143b786b27ace8af71",
+      "code": {
+        "start": "0x28",
+        "end": "0xA4",
+        "sha256": "b9ba2d94c6de95c30fd3019b59a36eb5ea5bb8a40b8254eb2edad1ef4bfcfa3a",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "0623ccb9b1619bd388284a438034d8cb6431964ba727d8b1c450303105735488",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/CHINBOSS.FOG",
+          "fog_lba": 32145,
+          "fog_size": 3943676,
+          "start_sector": 1791,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/CHINBOSS/CHINBOSS.OVL"
+        }
+      ]
+    },
+    {
+      "id": "COLO",
+      "category_id": "overlay_colo",
+      "name": "COLO.OVL (partial scope)",
+      "file": "MISSION/COLO.OVL",
+      "input": "analysis/mission_overlays/disc1/COLO/COLO.OVL",
+      "file_size": 6144,
+      "file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "code": {
+        "start": "0x38",
+        "end": "0x174",
+        "sha256": "cb546ffc4ffb07c1ce70208a4e07da5c352cecb4b48078ece3879b6dfd7f05a8",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "cb30e91817239109ffd0a5870046e128f04619da80c7624d921162fdfe514f76",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/COLO.FOG",
+          "fog_lba": 66191,
+          "fog_size": 4190264,
+          "start_sector": 1902,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc1/COLO/COLO.OVL"
+        }
+      ]
+    },
+    {
+      "id": "DARKMUSE",
+      "category_id": "overlay_darkmuse",
+      "name": "DARKMUSE.OVL (partial scope)",
+      "file": "MISSION/DARKMUSE.OVL",
+      "input": "analysis/mission_overlays/disc3/DARKMUSE/DARKMUSE.OVL",
+      "file_size": 2048,
+      "file_sha256": "e44ab384ee2ef550262d8bbdfdb0302ba9d957e44ddebd60a8f31c8775b780e8",
+      "code": {
+        "start": "0x28",
+        "end": "0x30",
+        "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/DARKMUSE.FOG",
+          "fog_lba": 34071,
+          "fog_size": 4491413,
+          "start_sector": 2008,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/DARKMUSE/DARKMUSE.OVL"
+        }
+      ]
+    },
+    {
+      "id": "DISCO",
+      "category_id": "overlay_disco",
+      "name": "DISCO.OVL (partial scope)",
+      "file": "MISSION/DISCO.OVL",
+      "input": "analysis/mission_overlays/disc3/DISCO/DISCO.OVL",
+      "file_size": 6144,
+      "file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "code": {
+        "start": "0x58",
+        "end": "0xCC",
+        "sha256": "47913b485303c26b13fa8bc2cd7d7287b46a7d8acbadde28775381281f51cea5",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "3ef3bd3d6658c0dfdfdd7aa65e3d92bf1da9a04678a4ed2a5d84ed824ec91775",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/DISCO.FOG",
+          "fog_lba": 36265,
+          "fog_size": 4108923,
+          "start_sector": 1875,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc3/DISCO/DISCO.OVL"
+        }
+      ]
+    },
+    {
+      "id": "GARAGE",
+      "category_id": "overlay_garage",
+      "name": "GARAGE.OVL (partial scope)",
+      "file": "MISSION/GARAGE.OVL",
+      "input": "analysis/mission_overlays/disc3/GARAGE/GARAGE.OVL",
+      "file_size": 6144,
+      "file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "code": {
+        "start": "0x40",
+        "end": "0x58C",
+        "sha256": "814ef5452f6f05b4a423a8be6d135ed82bc3047fd088a846ae6fdb9c5ce352ea",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "a376d173ece243d587f352f04307fb971f10cdbc9b9d850e8ecbd414a586fa3c",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/GARAGE.FOG",
+          "fog_lba": 38272,
+          "fog_size": 3787304,
+          "start_sector": 1765,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc3/GARAGE/GARAGE.OVL"
+        }
+      ]
+    },
+    {
+      "id": "GULAG",
+      "category_id": "overlay_gulag",
+      "name": "GULAG.OVL (partial scope)",
+      "file": "MISSION/GULAG.OVL",
+      "input": "analysis/mission_overlays/disc1/MOVIE1/GULAG.OVL",
+      "file_size": 2048,
+      "file_sha256": "a87cd0982e32a93590579b30fc29ef8b0943db8b0eaa26d7b5ea339353f2188a",
+      "code": {
+        "start": "0x28",
+        "end": "0x30",
+        "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "4f5e1d312b4d1bb8ccaf069c18cddeca414ae78160fb3c793ffc730eef4e4f17",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/MOVIE1.FOG",
+          "fog_lba": 75698,
+          "fog_size": 2553024,
+          "start_sector": 1192,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc1/MOVIE1/GULAG.OVL"
+        },
+        {
+          "disc": 3,
+          "fog": "FOG/GULAG.FOG",
+          "fog_lba": 40122,
+          "fog_size": 4203826,
+          "start_sector": 1922,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/GULAG/GULAG.OVL"
+        },
+        {
+          "disc": 3,
+          "fog": "FOG/MOVIE2.FOG",
+          "fog_lba": 58981,
+          "fog_size": 2551432,
+          "start_sector": 1192,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/MOVIE2/GULAG.OVL"
+        }
+      ]
+    },
+    {
+      "id": "GULAG2",
+      "category_id": "overlay_gulag2",
+      "name": "GULAG2.OVL (partial scope)",
+      "file": "MISSION/GULAG2.OVL",
+      "input": "analysis/mission_overlays/disc3/GULAG2/GULAG2.OVL",
+      "file_size": 2048,
+      "file_sha256": "320b856ae7734910ff352b2e755bdf9840c993ae9d16ea51d3d97ec3454d4252",
+      "code": {
+        "start": "0x28",
+        "end": "0x30",
+        "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "efbe2f505a2756a0891b40d01d0a7135774bbd38cdc526def968d28a7e309452",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/GULAG2.FOG",
+          "fog_lba": 42175,
+          "fog_size": 4284736,
+          "start_sector": 1961,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/GULAG2/GULAG2.OVL"
+        }
+      ]
+    },
+    {
+      "id": "HWAY",
+      "category_id": "overlay_hway",
+      "name": "HWAY.OVL (partial scope)",
+      "file": "MISSION/HWAY.OVL",
+      "input": "analysis/mission_overlays/disc1/HWAY/HWAY.OVL",
+      "file_size": 14336,
+      "file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "code": {
+        "start": "0x30",
+        "end": "0x250",
+        "sha256": "e058cf128c6893676b9abf17408ef2ec47f42f39e95e0fb1993088bb8749cf54",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/HWAY.FOG",
+          "fog_lba": 68238,
+          "fog_size": 4290276,
+          "start_sector": 1955,
+          "sector_count": 7,
+          "input": "analysis/mission_overlays/disc1/HWAY/HWAY.OVL"
+        }
+      ]
+    },
+    {
+      "id": "LABS1",
+      "category_id": "overlay_labs1",
+      "name": "LABS1.OVL (partial scope)",
+      "file": "MISSION/LABS1.OVL",
+      "input": "analysis/mission_overlays/disc3/LABS1/LABS1.OVL",
+      "file_size": 2048,
+      "file_sha256": "bc8313268e1135da2caf88db7c0f88f8601fc45f419ad102b09f2e92903524fd",
+      "code": {
+        "start": "0x28",
+        "end": "0x1FC",
+        "sha256": "555360609b494b22c9324a4981da7a41abd2484f0b0a5a5a887f0602719f7a0a",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "eba09f2f48f209cfa2dfbf19fc678d755d05559671eceda0164f3e080cb49765",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/LABS1.FOG",
+          "fog_lba": 44268,
+          "fog_size": 4650276,
+          "start_sector": 2054,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/LABS1/LABS1.OVL"
+        }
+      ]
+    },
+    {
+      "id": "LABS2",
+      "category_id": "overlay_labs2",
+      "name": "LABS2.OVL (partial scope)",
+      "file": "MISSION/LABS2.OVL",
+      "input": "analysis/mission_overlays/disc3/LABS2/LABS2.OVL",
+      "file_size": 2048,
+      "file_sha256": "438e7f90d0f09c81a8e6a622edacbea08500094581745ff90fcf3855784ac9ba",
+      "code": {
+        "start": "0x28",
+        "end": "0x30",
+        "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/LABS2.FOG",
+          "fog_lba": 46539,
+          "fog_size": 4637568,
+          "start_sector": 2061,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/LABS2/LABS2.OVL"
+        }
+      ]
+    },
+    {
+      "id": "MOSCOW",
+      "category_id": "overlay_moscow",
+      "name": "MOSCOW.OVL (partial scope)",
+      "file": "MISSION/MOSCOW.OVL",
+      "input": "analysis/mission_overlays/disc3/MOSCOW/MOSCOW.OVL",
+      "file_size": 2048,
+      "file_sha256": "df5ec0b23fa26c55d21b3e4fd304f7d0ef2090abb8c48076437b5c72057a0e61",
+      "code": {
+        "start": "0x28",
+        "end": "0xA4",
+        "sha256": "846ca792f12663eeb14bc0739d90e30448d3b0d8bbb19e83a5ffaa82909b5719",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "bb549140670e7cab3f174160e750d9ed261491b7feb8fb75ec32f0d788f0abce",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/MOSCOW.FOG",
+          "fog_lba": 48804,
+          "fog_size": 4284967,
+          "start_sector": 1960,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/MOSCOW/MOSCOW.OVL"
+        }
+      ]
+    },
+    {
+      "id": "MOSCOW2",
+      "category_id": "overlay_moscow2",
+      "name": "MOSCOW2.OVL (partial scope)",
+      "file": "MISSION/MOSCOW2.OVL",
+      "input": "analysis/mission_overlays/disc3/MOSCOW2/MOSCOW2.OVL",
+      "file_size": 4096,
+      "file_sha256": "6ce2144a525ae1fd60b22f89d31891fd0d264b9bb5efe8a283f6e13d4faeb266",
+      "code": {
+        "start": "0x28",
+        "end": "0x50",
+        "sha256": "163840216725e1b7956754136fbb6123e4a3d57f7e9272e31bb7a51210acce5a",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/MOSCOW2.FOG",
+          "fog_lba": 50897,
+          "fog_size": 4399638,
+          "start_sector": 2015,
+          "sector_count": 2,
+          "input": "analysis/mission_overlays/disc3/MOSCOW2/MOSCOW2.OVL"
+        }
+      ]
+    },
+    {
+      "id": "MOSCOW3",
+      "category_id": "overlay_moscow3",
+      "name": "MOSCOW3.OVL (partial scope)",
+      "file": "MISSION/MOSCOW3.OVL",
+      "input": "analysis/mission_overlays/disc3/MOSCOW3/MOSCOW3.OVL",
+      "file_size": 6144,
+      "file_sha256": "52aa913cdb7ad7704439039133e0f81256b7dc660aa0fc3962a540b96777eaf4",
+      "code": {
+        "start": "0x28",
+        "end": "0x118",
+        "sha256": "9eee8735d30c44c13a8e37a8b96fee09f374da64e9e7b1494eee057bdd0c0496",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "ad497f997ead95db601f7d7ed72a7a624ba52ce6f4145a6dc7ec10d1f03876a9",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/MOSCOW3.FOG",
+          "fog_lba": 53046,
+          "fog_size": 3506970,
+          "start_sector": 1579,
+          "sector_count": 3,
+          "input": "analysis/mission_overlays/disc3/MOSCOW3/MOSCOW3.OVL"
+        }
+      ]
+    },
+    {
+      "id": "SLUMS",
+      "category_id": "overlay_slums",
+      "name": "SLUMS.OVL (partial scope)",
+      "file": "MISSION/SLUMS.OVL",
+      "input": "analysis/mission_overlays/disc3/SLUMS/SLUMS.OVL",
+      "file_size": 2048,
+      "file_sha256": "9a0074fb67fb558adee05b198fe51fe3de360c83ae0e5e19a06da92aaba33e99",
+      "code": {
+        "start": "0x28",
+        "end": "0x30",
+        "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "44b34ba1e158565cd98b8b42da82ab3da3855b9828ef66847eed4a66a20c22b4",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/SLUMS.FOG",
+          "fog_lba": 54759,
+          "fog_size": 4297554,
+          "start_sector": 1957,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/SLUMS/SLUMS.OVL"
+        }
+      ]
+    },
+    {
+      "id": "SLUMS2",
+      "category_id": "overlay_slums2",
+      "name": "SLUMS2.OVL (partial scope)",
+      "file": "MISSION/SLUMS2.OVL",
+      "input": "analysis/mission_overlays/disc3/SLUMS2/SLUMS2.OVL",
+      "file_size": 2048,
+      "file_sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
+      "code": {
+        "start": "0x28",
+        "end": "0x1AC",
+        "sha256": "259afd095bd5f4d8a906175fda252dd5a1a108a76fc09dc5a1556a9008557bd0",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "f59d756696b2089fca5969fdfde2674e333765e1dad0a51c8ebbc63f351c4ca5",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 3,
+          "fog": "FOG/SLUMS2.FOG",
+          "fog_lba": 56858,
+          "fog_size": 4347629,
+          "start_sector": 1990,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc3/SLUMS2/SLUMS2.OVL"
+        }
+      ]
+    },
+    {
+      "id": "TRAIN",
+      "category_id": "overlay_train",
+      "name": "TRAIN.OVL (partial scope)",
+      "file": "MISSION/TRAIN.OVL",
+      "input": "analysis/mission_overlays/disc1/TRAIN/TRAIN.OVL",
+      "file_size": 8192,
+      "file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "code": {
+        "start": "0x58",
+        "end": "0x15C",
+        "sha256": "7f5f0d42f55812c646c21988a772bb39f4857c82df287c79736f46e19e8d326c",
+        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/TRAIN.FOG",
+          "fog_lba": 70333,
+          "fog_size": 2951730,
+          "start_sector": 1354,
+          "sector_count": 4,
+          "input": "analysis/mission_overlays/disc1/TRAIN/TRAIN.OVL"
+        }
+      ]
+    },
+    {
+      "id": "TRAIN2",
+      "category_id": "overlay_train2",
+      "name": "TRAIN2.OVL (partial scope)",
+      "file": "MISSION/TRAIN2.OVL",
+      "input": "analysis/mission_overlays/disc1/TRAIN2/TRAIN2.OVL",
+      "file_size": 2048,
+      "file_sha256": "23f90b0da7ed384fce03980cac5ef0988b7164f87db772af3c7d63301d17705e",
+      "code": {
+        "start": "0x38",
+        "end": "0x7C",
+        "sha256": "bcf97cefcbf7823420a564dc8a696667bb9fdea173afadbe4686f43d1652ee75",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "84fc05949dc1e486652a4ed316afb6434e9437eb30b714594a1d0b4205776602",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/TRAIN2.FOG",
+          "fog_lba": 71775,
+          "fog_size": 3991722,
+          "start_sector": 1861,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc1/TRAIN2/TRAIN2.OVL"
+        }
+      ]
+    },
+    {
+      "id": "WRECK",
+      "category_id": "overlay_wreck",
+      "name": "WRECK.OVL (partial scope)",
+      "file": "MISSION/WRECK.OVL",
+      "input": "analysis/mission_overlays/disc1/WRECK/WRECK.OVL",
+      "file_size": 2048,
+      "file_sha256": "5183fa72d5b5fc02e1e7f85eb79b83a8e7fd9f4e89be073dae3c277b6efb22b9",
+      "code": {
+        "start": "0x28",
+        "end": "0xB0",
+        "sha256": "3a87d2101fe7e9526bfcaa85b81cbe866d0dc012de28cae9974de56ad14362da",
+        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+      },
+      "data": {
+        "start": "0x0",
+        "end": "0x4",
+        "sha256": "7d8e29fa389a36cca29bc0f07a7892dddd6f9070b9e33d12dce8ce3569f81810",
+        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+      },
+      "instances": [
+        {
+          "disc": 1,
+          "fog": "FOG/WRECK.FOG",
+          "fog_lba": 73725,
+          "fog_size": 4039496,
+          "start_sector": 1835,
+          "sector_count": 1,
+          "input": "analysis/mission_overlays/disc1/WRECK/WRECK.OVL"
+        }
+      ]
+    }
+  ],
+  "pending": []
+}

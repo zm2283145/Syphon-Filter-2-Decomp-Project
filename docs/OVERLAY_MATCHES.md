@@ -7,11 +7,15 @@ names, but prototype bytes alone earn no ByteMatch credit.
 
 | Retail overlay | Exact C bytes | Examples |
 | --- | ---: | --- |
-| `INIT.OVL` | 6,920 | `EFFECTS2ObjInit`, `FALLINGObjInit`, `FIREObjInit`, `IMAGEObjInit` |
+| `INIT.OVL` | 7,980 | `HELICOPTERObjInit`, `ROTATINGObjInit`, `AnimateLoadingScreen`, `iObjectBeamAttachFlashlightVehicle` |
 | `MENU.OVL` | 5,412 | `iMenuStart`, `iCreateMultiString`, provisional `MenuFunction_*` routines |
 | `MOVIE.OVL` | 1,248 | `MovieClose`, `movieResetStreaming`, `movieStartStreaming`, `DecDCTin` |
-| `TITLE.OVL` | 4,648 | `iSetupTextPointers`, `iChangeTitle`, `iChangeMpGeneric`, `iChangeMpControl` |
-| **Total** | **18,228** | |
+| `TITLE.OVL` | 5,416 | `iChangeMpPlayer`, `iInitializeCheckCD`, `iUpdateCheckCD`, `iSetupMpMain` |
+| **Total** | **20,056** | |
+
+The 22 mission overlay categories currently contain only reviewed target code
+intervals. Their combined 5,172 code bytes have no source-built match yet;
+they are documented in [mission overlay scopes](MISSION_OVERLAY_SCOPES.md).
 
 The complete, current function list with file offsets, sizes, hashes, and
 sources is `credited_exact_c` in `config/overlay_code_scope.json`. The linked

@@ -1767,6 +1767,10 @@ After `NPCDisableGenerator` and the next overlay batch, SF3 continuation
 `e655273` had 322 named candidates, 108 unique SF2 main-code hits, and zero
 new hits. SF3 remained read-only.
 
+Before the mission-category handoff report, SF3 continuation `9f4b5f0`
+had 323 named candidates, 108 unique SF2 main-code hits, and zero new hits.
+SF3 remained read-only.
+
 SF3 continuation `2154517` had 301 named candidates, 105 unique SF2
 main-code hits, and zero uncovered hits after the same overlay batch. SF3
 stayed read-only.

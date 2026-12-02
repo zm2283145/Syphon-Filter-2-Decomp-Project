@@ -6,17 +6,21 @@ The version ID remains `SCUS_944.51_MAIN` to retain the existing ByteMatch
 history. Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
 `overlay_data` categories, plus one category for each supported overlay file:
 `overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`.
+It also has one partial-scope category for each of 22 distinct mission
+`.OVL` files embedded in the retail `.FOG` archives.
 The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
-of **1,017,820 bytes**. Pinned PS1 builds reproduce **28,972 main-code bytes**
-from authored C, or about **2.846%**. The remaining code bytes are present as
+of **1,017,820 bytes**. Pinned PS1 builds reproduce **29,108 main-code bytes**
+from authored C, or about **2.860%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
-**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **18,228 bytes** are
-exactly rebuilt from C (6,920 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 4,648 `TITLE`).
-The overlay-data category covers **6,108 confirmed initialized bytes** in
-`MOVIE.OVL` and `TITLE.OVL`, with **2,032 matched data bytes** from typed C.
+**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **20,056 bytes** are
+exactly rebuilt from C (7,980 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 5,416 `TITLE`).
+The 22 mission categories add **5,172 reviewed code bytes** with zero matched
+so far. The overlay-data category covers **6,108 confirmed initialized bytes**
+in `MOVIE.OVL` and `TITLE.OVL`, with **2,032 matched data bytes** from typed C,
+plus **88 uncredited mission ID bytes**.
 Other overlay data boundaries are still under investigation,
 and BSS is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
@@ -29,6 +33,8 @@ have reviewed code scopes only. `MOVIE.OVL` also has 4,160 confirmed data
 bytes (84 matched), and `TITLE.OVL` has 1,948 confirmed data bytes (all
 matched). Further files or data ranges enter the tracker after their retail
 boundaries and fingerprints are established.
+See [mission overlay scopes](MISSION_OVERLAY_SCOPES.md) for each partial
+interval and the repeated-file accounting.
 
 ## Repository wiring
 

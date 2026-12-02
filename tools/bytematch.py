@@ -264,7 +264,7 @@ def validate_report(report, expected_total, config):
 
 
 def prepare(config):
-    from overlay_progress import CODE_SCOPE, DATA_SCOPE
+    from overlay_progress import CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE
 
     version = config["version"]
     folder = ROOT / config["report_directory"] / version
@@ -285,6 +285,7 @@ def prepare(config):
         "code_sha256": expected_code_hash,
         "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
         "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
+        "mission_overlay_scope_sha256": sha256(MISSION_SCOPE.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
     validate_report(json.loads(raw), end - start, config)
@@ -317,7 +318,8 @@ def main():
         print(f"Recorded {len(addresses)} unique in-scope retail JAL destinations")
         return
     if args.stage_report:
-        from overlay_progress import CODE_SCOPE, DATA_SCOPE, verify_overlay_inputs
+        from overlay_progress import (CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE,
+                                      verify_overlay_inputs)
 
         if not args.target_exe:
             parser.error("--stage-report requires --target-exe")
@@ -340,6 +342,7 @@ def main():
             "code_sha256": expected_code_hash,
             "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
             "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
+            "mission_overlay_scope_sha256": sha256(MISSION_SCOPE.read_bytes()),
         }
         (folder / "provenance.json").write_bytes(
             (json.dumps(provenance, indent=2) + "\n").encode("utf-8")

@@ -1662,15 +1662,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "IMAGEObjInit",
       "file": "BIN/INIT.OVL",
       "offset": "0x7940",
@@ -1713,6 +1704,87 @@
       "size": 176,
       "sha256": "ec599a809a36e97f4939cc9aef8be4b9a69b66e67cd5edf2daf3a3fa9e32fdc3",
       "source_path": "src/recovered/title_overlay_round46.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "ROTATINGObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x8C5C",
+      "size": 276,
+      "sha256": "c0214f4fa8b5f9254593449885f937a490f2f3410a109c2b92cde36d479930e0",
+      "source_path": "src/recovered/overlay_init_round128.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "HELICOPTERObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x7828",
+      "size": 280,
+      "sha256": "eca8d5be87c77e9b990e52ac01e9569d0b340efdc91857140932f1663afcf3cf",
+      "source_path": "src/recovered/overlay_init_round129.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "AnimateLoadingScreen",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x59FC",
+      "size": 252,
+      "sha256": "eda4c2dcf7187b2c148cab3f0cbd573169ff7fbf636d1f8fdc76bac628e68ca8",
+      "source_path": "src/recovered/overlay_init_round130.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iObjectBeamAttachFlashlightVehicle",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x65A8",
+      "size": 252,
+      "sha256": "31f3ecf7d3650fe0145e69b23756fcdbda9147d3c97512da313846134974c786",
+      "source_path": "src/recovered/overlay_init_round132.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iChangeMpPlayer",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9744",
+      "size": 260,
+      "sha256": "2b18f8acc7d6473d4c6e855e2c1c30a526f24acd3540c9b17e0fe8d12ba62504",
+      "source_path": "src/recovered/title_overlay_round47.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iInitializeCheckCD",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x65B8",
+      "size": 152,
+      "sha256": "c7047bc0cc92fffacac9472fbf8ad7fe00ba4a940f45dc773cc62614d65552dd",
+      "source_path": "src/recovered/title_overlay_round48.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iUpdateCheckCD",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x6AE4",
+      "size": 160,
+      "sha256": "9dd32cc559813ca7f5ff8528c5fce17f8febbe635db0c73a7a26355174f070bd",
+      "source_path": "src/recovered/title_overlay_round49.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iSetupMpMain",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9E2C",
+      "size": 196,
+      "sha256": "a10e9da96b43f9664b942cd5f2d09efedce60db611ebb49a29285253be6de67f",
+      "source_path": "src/recovered/title_overlay_round50.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

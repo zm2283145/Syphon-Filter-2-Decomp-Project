@@ -5,6 +5,7 @@ Only source rebuilt against retail bytes receives matched credit.
 """
 
 import json
+from functools import lru_cache
 from pathlib import Path
 
 from bytematch import ROOT, sha256
@@ -12,7 +13,23 @@ from bytematch import ROOT, sha256
 
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+MISSION_SCOPE = ROOT / "config/mission_overlay_scope.json"
 OVERLAY_NAMES = ("INIT", "MENU", "MOVIE", "TITLE")
+
+
+@lru_cache(maxsize=1)
+def mission_scopes():
+    data = json.loads(MISSION_SCOPE.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1:
+        raise ValueError("Unsupported mission overlay scope")
+    overlays = data["overlays"]
+    ids = {row["id"] for row in overlays}
+    if (len(ids) != len(overlays)
+            or any(row["file"] != f"MISSION/{row['id']}.OVL"
+                   or row["category_id"] != f"overlay_{row['id'].lower()}"
+                   or row["id"] in OVERLAY_NAMES for row in overlays)):
+        raise ValueError("Invalid mission overlay identity")
+    return tuple(overlays)
 
 
 def progress_categories():
@@ -21,6 +38,8 @@ def progress_categories():
              {"id": "overlays", "name": "Supported overlays"}]
             + [{"id": f"overlay_{name.lower()}", "name": f"{name}.OVL"}
                for name in OVERLAY_NAMES]
+            + [{"id": row["category_id"], "name": row["name"]}
+               for row in mission_scopes()]
             + [{"id": "overlay_code", "name": "Overlay code"},
                {"id": "overlay_data", "name": "Overlay data"}])
 
@@ -29,7 +48,9 @@ def category_membership(unit):
     if unit["category"] == "main_code":
         return ["main_code"]
     name = Path(unit["file"]).stem.upper()
-    if name not in OVERLAY_NAMES or unit["category"] not in {"overlay_code", "overlay_data"}:
+    supported = name in OVERLAY_NAMES if unit["file"].startswith("BIN/") else any(
+        row["id"] == name for row in mission_scopes())
+    if not supported or unit["category"] not in {"overlay_code", "overlay_data"}:
         raise ValueError("Unknown overlay category membership")
     return ["overlays", f"overlay_{name.lower()}", unit["category"]]
 
@@ -148,6 +169,22 @@ def expected_overlay_units():
     if data["matched_data_bytes"] != sum(
             unit["size"] for unit in result if unit["kind"] == "data" and unit["recovered"]):
         raise ValueError("Overlay matched data differs from source-backed ranges")
+    for overlay in mission_scopes():
+        for kind in ("code", "data"):
+            interval = overlay[kind]
+            start, end = int(interval["start"], 16), int(interval["end"], 16)
+            if (start < 0 or end <= start or end > overlay["file_size"]
+                    or (kind == "code" and (start | end) & 3)
+                    or (kind == "data" and (start, end) != (0, 4))):
+                raise ValueError(f"Invalid mission {kind} interval: {overlay['id']}")
+            unit_name = f"UnrecoveredMission_{overlay['id']}_{kind.title()}"
+            result.append({"name": unit_name, "file": overlay["file"],
+                           "file_offset": start, "size": end - start,
+                           "target_sha256": interval["sha256"],
+                           "category": "overlay_code" if kind == "code" else "overlay_data",
+                           "kind": kind, "recovered": False,
+                           "symbols": [{"name": unit_name, "offset": 0,
+                                        "size": end - start}] if kind == "code" else []})
     return result
 
 
@@ -168,6 +205,12 @@ def verify_overlay_inputs(executable):
         metadata = data["retail_files"][path.name]
         if len(raw) != metadata["size"] or sha256(raw) != metadata["sha256"]:
             raise ValueError(f"Overlay data inventory differs: {path}")
+        binaries[overlay["file"]] = raw
+    for overlay in mission_scopes():
+        path = ROOT / overlay["input"]
+        raw = path.read_bytes()
+        if len(raw) != overlay["file_size"] or sha256(raw) != overlay["file_sha256"]:
+            raise ValueError(f"Mission overlay fingerprint changed: {path}")
         binaries[overlay["file"]] = raw
     for unit in expected_overlay_units():
         raw = binaries[unit["file"]]

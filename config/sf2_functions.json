@@ -4,6 +4,58 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "EGSDisplayNoSort",
+      "scope": "main_core",
+      "address": "0x80017988",
+      "size": 32,
+      "target_sha256": "5a3b297056bb636e57b06879d570d382928c50c96a7b71fdbb62dec4201b2ca0",
+      "source_path": "src/recovered/main_egsdisplaynosort.c",
+      "linker_symbols": {
+        "sf_display_sort_800f1384": "0x800F1384"
+      },
+      "assembler_flags": [],
+      "evidence": "January SF2 SYPHON.MAP names the 32-byte prototype wrapper at 0x800178F8. Seven of eight instruction words match retail 0x80017988; only its display callee relocates. Natural C rebuilds all retail bytes on both discs."
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformPoint",
+      "scope": "main_core",
+      "address": "0x8002881C",
+      "size": 32,
+      "target_sha256": "a0e3959a5121c881ce79b7ad72182d2635bbcc536db2a08fd4dc9e344ce71fe3",
+      "source_path": "src/recovered/main_egsgeometry_reversetransformpoint.c",
+      "linker_symbols": {
+        "sf_reverse_transform_point_80023220": "0x80023220"
+      },
+      "assembler_flags": [],
+      "evidence": "January map names the 32-byte prototype wrapper at 0x80028810. Seven of eight words match retail 0x8002881C; only the callee address relocates. Natural C rebuilds both retail discs exactly."
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformVector",
+      "scope": "main_core",
+      "address": "0x8002883C",
+      "size": 40,
+      "target_sha256": "61ccce260991130395c3063ea663f21af26d8cccf9f42a2f1188f8851be75f10",
+      "source_path": "src/recovered/main_egsgeometry_reversetransformvector.c",
+      "linker_symbols": {
+        "sf_reverse_transform_vector_800f6644": "0x800F6644"
+      },
+      "assembler_flags": [],
+      "evidence": "January map names the 40-byte prototype wrapper at 0x80028830. Nine of ten words match retail 0x8002883C; only the callee address relocates. Natural C rebuilds both retail discs exactly."
+    },
+    {
+      "name": "GameCameraDisplay",
+      "scope": "main_core",
+      "address": "0x800357E8",
+      "size": 32,
+      "target_sha256": "4692007fc5027541dc12e8b09245664e0242393498da1812310db975a29cbbdf",
+      "source_path": "src/recovered/main_gamecameradisplay.c",
+      "linker_symbols": {
+        "sf_game_camera_display_8002e93c": "0x8002E93C"
+      },
+      "assembler_flags": [],
+      "evidence": "January map names the 32-byte prototype wrapper at 0x80035A98. Seven of eight words match retail 0x800357E8; only the callee address relocates. Natural C rebuilds both retail discs exactly."
+    },
+    {
       "name": "NPCDisableGenerator",
       "scope": "main_core",
       "address": "0x80080F14",

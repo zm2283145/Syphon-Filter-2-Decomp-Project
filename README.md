@@ -35,11 +35,9 @@ and comparison evidence; the retail game remains the target.
 - Seventy-five SF3 reconstructed C routines were independently compiled at their SF2
   retail addresses and matched both discs exactly, adding **5,160 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- The 199 SF2 core routines independently reconstructed from its prototype
-  map and retail MIPS now add **22,040 exact main-code bytes**. The verified total
-  is **28,616 main bytes** plus **1,664 overlay bytes**.
-See [the SF2 core batch](docs/SF2_CORE.md) and
-  [the overlay matches](docs/OVERLAY_MATCHES.md).
+- Source-built retail matches now total **29,108 main executable bytes** and
+  **20,056 shared overlay code bytes**. See [the SF2 core batch](docs/SF2_CORE.md)
+  and [the overlay matches](docs/OVERLAY_MATCHES.md).
 
 After each matching round, run the [SF1 reuse check](docs/SF1_CHECKS.md) and
 [SF3 reuse check](docs/SF3_CHECKS.md) to identify newly shared retail bytes.
@@ -50,15 +48,20 @@ results, evidence levels, and next steps.
 ## ByteMatch tracker
 
 The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
-tracks `SCUS_944.51_MAIN` with three categories: **main code**, **overlay
-code**, and **overlay data**. The main category covers **1,017,820 bytes** with
-**28,616 bytes** reproduced by authored C (about **2.811%**). Four retail
-overlays add **157,384 scoped code bytes**, currently **1,664 matched bytes**.
-Confirmed initialized `MOVIE.OVL` data adds **4,160 scoped bytes**, currently
-**0 matched bytes**. Unrecovered bytes remain in each denominator; unresolved
-data and BSS are excluded. Main-code function entries are an estimate from
+tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
+categories, four shared-overlay file categories, and 22 partial mission-overlay
+file categories. The main category covers **1,017,820 bytes** with **29,108**
+reproduced by authored C (about **2.860%**). Overlay code covers **162,556
+reviewed bytes**, with **20,056 matched**; overlay data covers **6,196 reviewed
+bytes**, with **2,032 matched**. The mission categories include only one
+reviewed native routine and a four-byte ID per file, with no matches yet.
+Unrecovered bytes remain in each denominator; unresolved data and BSS are
+excluded. Main-code function entries are an estimate from
 direct-call targets and exact matches. See [tracker setup](docs/BYTEMATCH.md),
 [main-code evidence](docs/RETAIL_CODE_SCOPE.md), and [overlay boundaries](docs/OVERLAY_CODE_SCOPE.md).
+See [mission scopes](docs/MISSION_OVERLAY_SCOPES.md) and the
+[current AI handoff](docs/HANDOFF_2026-12-02.md) for the extracted FOG modules,
+verification commands, and next work.
 The [overlay RAM mapping](docs/OVERLAY_RUNTIME_MAPPING.md) records static
 load-address inferences and their remaining verification work.
 

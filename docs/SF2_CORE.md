@@ -2569,3 +2569,12 @@ word of a 16-byte generator record. The January prototype map names its
 identical, and the remaining word relocates the table pointer from
 `0x8011D460` to `0x8011F5B8`. Authored C reproduces all retail bytes on both
 discs.
+
+Four short wrappers now rebuild exactly on both retail discs:
+`EGSDisplayNoSort` (`0x80017988`, 32 bytes),
+`EGSGeometry_ReverseTransformPoint` (`0x8002881C`, 32 bytes),
+`EGSGeometry_ReverseTransformVector` (`0x8002883C`, 40 bytes), and
+`GameCameraDisplay` (`0x800357E8`, 32 bytes). The January map names all four
+prototype counterparts. Each differs from retail in exactly one relocated
+call instruction; the callee symbols in the reconstructed C remain explicit
+address labels where their original names are not established.

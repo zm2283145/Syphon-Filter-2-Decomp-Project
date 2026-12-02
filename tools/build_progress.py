@@ -15,6 +15,7 @@ from bootstrap_matching import ROOT, bootstrap
 from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
 from elf32 import function_bytes, write_data_elf, write_text_elf
+from extract_mission_overlays import extract_verified
 from match_shared import target_code
 from overlay_progress import (category_membership, expected_overlay_units,
                               progress_categories, verify_overlay_inputs)
@@ -36,6 +37,7 @@ def build(executable):
     image = executable.read_bytes()
     if scan_direct_call_targets(image, config) != call_targets(config):
         raise ValueError("Tracked JAL targets differ from the supplied retail code")
+    extract_verified()
     overlays = verify_overlay_inputs(executable)
     objdiff = bootstrap()
     units = []

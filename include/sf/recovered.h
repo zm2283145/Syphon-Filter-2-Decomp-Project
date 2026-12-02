@@ -889,6 +889,10 @@ uint32_t sf_level_model_lookup_call_view(SfAddress header, uint32_t value,
 uint32_t LevelGetMenuHogHeader(void);
 void SysSetMusicExciteLevel(uint8_t value);
 void SysUpdateMusicExciteLevel(int32_t target);
+void EGSDisplayNoSort(void);
+int EGSGeometry_ReverseTransformPoint(void *point);
+int EGSGeometry_ReverseTransformVector(void *source, void *dest);
+void GameCameraDisplay(void *camera, unsigned int flags);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);
 
 #endif

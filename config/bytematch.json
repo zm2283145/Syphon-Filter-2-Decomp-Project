@@ -4,11 +4,11 @@
   "project_url": "https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project",
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "scope": "NTSC-U retail shared main executable code, four shared executable overlays, and confirmed MOVIE and TITLE initialized data. Disc 1 and Disc 2 have identical targets in these ranges. Unresolved data boundaries and BSS are excluded.",
+  "scope": "NTSC-U retail shared main executable code, four shared executable overlays, and 22 distinct mission overlays embedded in FOG archives. Confirmed initialized data includes MOVIE and TITLE regions plus mission ID words. Unreviewed mission bytes and BSS are excluded.",
   "code_start": "0x80010000",
   "code_end_exclusive": "0x801087DC",
   "code_sha256": "0f2c66cb653a292be692b5b38f938277b6018a27ba1a2198ec0aee22c9f220bf",
   "matching_build_ready": true,
   "report_directory": "config/progress",
-  "note": "The report tracks main code, aggregate overlay code/data, and per-file INIT/MENU/MOVIE/TITLE categories over the same objdiff units. Main code has 28,972 exact C bytes of 1,017,820; overlay code has 18,228 of 157,384; confirmed overlay data has 2,032 of 6,108 matched. Unrecovered code and confirmed data remain in their denominators. Prototype byte matches are research evidence, not decompilation progress."
+  "note": "The report tracks main code, aggregate overlay code/data, per-file INIT/MENU/MOVIE/TITLE categories, and 22 partial mission OVL categories over the same objdiff units. Main code has 29,108 exact C bytes of 1,017,820; overlay code has 20,056 exact bytes of 162,556 (including 5,172 uncredited mission code bytes); confirmed overlay data has 2,032 of 6,196 matched (including 88 uncredited mission ID bytes). Prototype byte matches are research evidence, not decompilation progress."
 }
