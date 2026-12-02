@@ -1655,6 +1655,24 @@ add zero C; all289 old C/rows/APIs/tools/profiles, own189 /21,488
 and private holds remain unchanged/unread/unretried.
 SF3-derived totals become75 main /5,160.
 
+Round 132's separate SF2 tooling-only `f7bc45f4` requires consistent
+compiler size2 and a direct base LH/LHU/SH for natural2 alignment, not
+size-only type inference, a foreign schema or any held-candidate workaround.
+All17 guards pass on both hosts and all290 prior complete ELF hashes,
+C/rows/APIs/profiles/report stay unchanged; zero C credit.
+Round 133 independently authors own SYSGameInit16 after fresh full68,
+canonical frame64 counter co-binding, both MAP extents/full hashes/boot GP
+and current290+725 recursive native-JSON gates. Seven public foreign
+SYSGameInit24 entries refer explicitly to January-native16; their bodies,
+headers, barriers and APIs are unread/unimported, and no24-to16 C equivalence
+is claimed. First private8.0809759s and identical public5.0659743s whole16
+match all three SF2 inputs with existing CDK/G8/native SDA/real GP, without
+retries/variants/qualifiers/barriers/new flags. Only the two minimum2
+halfword zero stores/JR/NOP receive16 own C bytes, no original type/ABI claim.
+SF3 head `748a8618` is freshly checked after the tooling push; its new
+public animation-init36 is queued as metadata only, not imported or credited.
+SF3-derived totals and unrelated private/stopped candidates remain unchanged.
+
 See the [shared-code batch](SHARED_CODE.md) for the seventy-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

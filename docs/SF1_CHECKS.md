@@ -818,3 +818,16 @@ no retries/variants/new flags/types/qualifiers/forcing/tools.
 Only full raw A0 is stored to min4 word, no original pointee/
 argument/global type/bounds/ABI/runtime guarantee. No SF1
 source/tooling is imported; SF1 totals and private holds stay fixed.
+
+Round 132 independently implements SF2 compiler-size2 plus direct base
+LH/LHU/SH evidence for natural halfword alignment, not SF1's `access_width`
+schema. Its separate `f7bc45f4` tooling publication earns zero C;17 guards
+on both hosts and all290 prior complete ELF hashes/rows/APIs/profiles/report
+remain unchanged. Round 133 then first ordinarily compiles own SYSGameInit16
+after full68/canonical frame64/MAP/hashes/boot/current290+725 recursive
+native-JSON gates, without SF1 source or any unrelated held retry.
+Private8.0809759s and identical public5.0659743s match whole16 on all three
+inputs with existing CDK/native SDA/real GP. Two distinct minimum2 halfwords
+are cleared; no original type/layout/count-unit/prototype/ABI promise.
+After the tooling push, actual SF1 `3b9a8757` and SF3 `748a8618` heads were
+checked; SF1-derived totals and all unrelated private holds remain fixed.

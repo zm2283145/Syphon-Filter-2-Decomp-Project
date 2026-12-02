@@ -97,6 +97,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `LevelGetMenuHogHeader` | `0x8002E7FC` | 12 | Returns the full raw word from the independently bound menu-HOG-header slot |
 | `LevelGetDeathLandDistance` | `0x8002E808` | 48 | Reads one signed halfword; returns full 1024 for 9, 2112 for 17, otherwise 704 |
 | `GameSysFrameInit` | `0x8002CA78` | 8 | Returns immediately; no data access, call or frame setup |
+| `SYSGameInit` | `0x8002C7CC` | 16 | Clears two independently observed halfwords; no array layout or original counter type inferred |
 | `GameCameraSetCollision` | `0x80035858` | 8 | Sets the camera's collision-state byte |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
@@ -202,8 +203,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 189 routines add **21,488 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,064 main bytes** and **52 `INIT.OVL` bytes**.
+These 190 routines add **21,504 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **28,080 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2354,6 +2355,37 @@ indexed carrier/boot/data/alignment add zero C; all289
 old C/rows/APIs/tools/profiles, own189 /21,488 and all
 private holds remain unchanged/unread/unretried.
 
+Round 132 independently fixes the naturally aligned halfword-data limitation
+in a separate tooling-only publication, `f7bc45f4`. Consistent raw compiler
+`.extern symbol, 2` metadata also requires a direct base `lh`, `lhu` or `sh`;
+size alone, address-only/byte-only uses, odd addresses and mixed declarations
+do not establish the exception. All17 guards pass on both hosts, and a fresh
+290-function actual rebuild retains every prior complete ELF hash, C row,
+source, API, profile and report. It adds zero C credit and imports no SF1
+`access_width` schema or candidate-specific layout/address/flag workaround.
+
+Round 133 resumes independently qualified `SYSGameInit`16 at actual
+`0x8002C7CC`, January `0x8002CA54`. R130's declaration-only diagnostic was
+not a compiler attempt or C nonmatch. Fresh full68 with canonical time28
+and hook24 is unique on all three inputs, with both MAP16/28/24 extents,
+full executable/MAP hashes, real startup GP and all canonical symbol
+bindings. Canonical frame-init8/request-move56 full64 hashes independently
+co-bind the first counter's halfword load/store. Current290 plus725 recursive
+prior JSON records pass; seven foreign public SYSGameInit24 entries are
+explicit January-native16 references, not prior SF2 C attempts or body imports.
+
+First ordinary private8.0809759s and identical first public5.0659743s
+complete16 match all three inputs with default CDK/G8/native SDA/real GP.
+Actual compiler size2 declarations and direct base SH instructions prove
+both data views; no PSX retry, variants, qualifiers, barriers or new flags.
+Two distinct minimum2 halfwords at actual `0x8011EEEC`/`0x8011EEEE`,
+January `0x8011CDAC`/`0x8011CDAE`, receive zero. The second is naturally
+two-byte aligned, not word aligned. MAP labels alone do not prove original
+signedness, object types/sizes, count units/capacity, ownership, prior contents,
+formal prototype/ABI or runtime initialization behavior. All four root
+instructions are reachable; only16 earns C. Canonical116/boot/data/alignment
+add zero, and unrelated stopped candidates remain unread/unretried.
+
 Rebuild against the local retail executable:
 
 ```sh
@@ -2373,10 +2405,12 @@ and game bytes stay under ignored `local/` and `analysis/`.
 Non-leaf manifest entries can supply a `linker_symbols` mapping to bind
 declared external callees to verified retail addresses. The matching tool
 validates names and PS1 RAM ranges before writing linker assignments.
-Reserved `_gp`, unknown, wider and code-entry externs retain word alignment; only compiler
-`.extern symbol, 1` data permits a byte address, with direct wider/COP
-accesses still checked for effective alignment and range. Direct code uses
-do not inherit this exception. It does not rewrite generated instructions or count callee
+Reserved `_gp`, unknown, unsupported-size and code-entry externs retain word alignment.
+Compiler `.extern symbol, 1` data permits a byte address; consistent size2
+metadata plus a direct base halfword access permits natural halfword alignment,
+not odd addresses or address-only/byte-only size inference. Wider/COP accesses
+still need aligned effective addresses and valid ranges. Direct code uses
+do not inherit these exceptions. The guard does not rewrite generated instructions or count callee
 bytes. Run its focused guard tests with `python -m unittest discover -s tests`.
 
 The sector-light getter was also investigated from retail MIPS. Its initial C

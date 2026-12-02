@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.7572656,
+    "fuzzy_match_percent": 2.7588375,
     "total_code": "1017820",
-    "matched_code": "28064",
-    "matched_code_percent": 2.7572656,
+    "matched_code": "28080",
+    "matched_code_percent": 2.7588375,
     "matched_data_percent": 100.0,
     "total_functions": 1963,
-    "matched_functions": 289,
-    "matched_functions_percent": 14.722363,
+    "matched_functions": 290,
+    "matched_functions_percent": 14.773306,
     "complete_data_percent": 100.0,
-    "total_units": 434
+    "total_units": 435
   },
   "units": [
     {
@@ -6911,18 +6911,18 @@
       }
     },
     {
-      "name": "Unrecovered_8002BE68_8002C7DC",
+      "name": "Unrecovered_8002BE68_8002C7CC",
       "measures": {
-        "total_code": "2420",
+        "total_code": "2404",
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 9,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2420",
+          "size": "2404",
           "metadata": {}
         }
       ],
@@ -6980,16 +6980,45 @@
           "size": "144",
           "metadata": {},
           "address": "2260"
-        },
-        {
-          "name": "Unknown_8002C7CC",
-          "size": "16",
-          "metadata": {},
-          "address": "2404"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "SYSGameInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SYSGameInit",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sys_game_init.c"
       }
     },
     {

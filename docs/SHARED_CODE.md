@@ -568,6 +568,29 @@ actual discs0.153s retain all289 prior complete ELF hashes.
 Measured main totals are289 /28,064, overall290 /28,116;
 the report has1,963 candidates and434 units.
 
+Round 132 publishes independently implemented natural-halfword extern
+validation separately as tooling-only `f7bc45f4`, adding zero C credit.
+Consistent compiler size2 plus direct base LH/LHU/SH is required;17 guards
+pass on both hosts, all290 prior complete ELF hashes/C/rows/APIs/profiles
+and the report are unchanged. No foreign schema, layout or matching flags
+are introduced. Round 133 then independently authors own SYSGameInit16:
+full68/canonical frame64/MAP/hash/boot/current290+725 recursive native-JSON
+gates precede the first ordinary C. Foreign public SYSGameInit24's seven
+explicit January-native16 references are not prior SF2 C attempts or source
+imports. First private8.0809759s and identical public5.0659743s whole16
+match all three inputs with existing CDK/G8/native SDA/real GP, no retry,
+variant, qualifier, barrier or new flags. Two distinct minimum2 halfwords
+are cleared, with no original layout/type/count-unit/prototype/ABI claim.
+Only16 earns own C; canonical116/boot/data/alignment earn none.
+Own totals become190 /21,504; shared101 /6,628 and both peer-derived
+totals stay fixed. Main is290 /28,080, overall291 /28,132.
+Fresh full291 actual compilation355.473s and every-ELF comparison to both
+actual discs0.227s retain all290 previous complete ELF hashes, C/rows/APIs,
+tools and profiles. All17 guards, ByteMatch and provenance pass; the
+measured report has1,963 candidate entries and435 code units.
+Both actual peer heads are checked after each publication; all unrelated
+stopped candidates remain unread/unretried.
+
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
 `0f2f45f447d0d35f7a2846d5a2a4454c7852b09b` and header
