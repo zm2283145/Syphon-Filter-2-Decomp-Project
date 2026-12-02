@@ -1132,6 +1132,47 @@ no duplicate source import or credit is taken. SF3-derived totals
 stay55 main functions /4,476 bytes, and all private math, SDK,
 frame and GPU holds remain stopped.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty-five independently
+Round 106 resolves only the new MIDI-pause lead from sanitized
+`5ddd0d7ae6971dbc09af1e03a58a72c562265689`. Source
+`d929cdf5b94f321cd61c76188e3a6da5c96e7f50`, header
+`81e4d3506d169eb9fb3740597b39c36ff8d98691` and ledger
+`61bbaf32c5911cd7cc21b01e3e9cbdcc06838ee1` are authenticated.
+BEFORE reading the two eligible definitions, full324 at actual
+`0x800FDC54` / January `0x800FB5C8` is unique on all three inputs.
+Both original MAP orders give296/16/12. Eight real GP fields,
+five JAL fields, closed J88 to156 and the fresh canonical voice28
+at real JAL172 are checked; other callees remain address fields,
+not independent identity or ABI/C claims. The generic pair28
+has two unqualified hits per input, never a unique-function claim.
+Canonical and471 prior private JSON metadata interval checks
+exclude the roots without reading held Lock/Unlock or other C.
+
+Own MAP `gPauseMIDIPlayback` at `0x8011D2EC` co-binds actual
+`0x8011F444` through three parent and two new full-word stores.
+It is a minimum4 unsigned view, not an original SDK C type,
+boolean, owner, contents, status, units or formal ABI. Real
+startup GP and the BSS loop are freshly checked: the word is
+before BSS, so no zero-initialization claim follows. Include and
+word identifier are the only source adaptations; its extern is
+mirrored for the existing extractor's proper types. FIRST ordinary
+private and identical FIRST public C match both whole16/12 on
+both actual inputs and the complete named original using default
+CDK/G8 and the existing native SDA profile, without variants,
+forcing, new types or tools. Only28 receives new C credit:
+57 SF3 main functions /4,504 bytes. All265 prior C rows, bodies,
+APIs and every stopped private hold remain unchanged.
+
+New `68138047906da2c297b44708167c831e288f0eb6` event-control40,
+source `27610587bfe41921f2e6beb557b3689f568ee9ac` / header
+`61cd0c0d7be3b07155171cfbe28da560f42e5612`, and
+`bd3dbed819e7e20efb94728e1dad7980dfafb1ef` XA-setter20,
+source `e0c4eb69480a08e6ea30d1ea1c93d9967a4a555e` / header
+`2b9c8882821e57016cb679302ca81fcd7f03817b`, are authenticated
+as immutable commit/file metadata only. They are queued for
+their own whole168/244 native-context, GP, canonical and private-
+hold gates before any definition selection or compilation.
+No future C or callback-ABI credit is taken here.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty-seven independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -3765,6 +3765,560 @@
         }
       },
       "behavior_notes": "CLOSED32/all8instructionsreachable/JR24+REALSPdelay28/noalignment. GenuineJAL8 bindsindependentlywholequalifiedownSDKPlayingXA56(actualF9A50/origF79B0), NOTSF1SDK12. ReturnLOW8 ofFULLV0 viaANDIff20, NOTbool/SLTU normalization, guard, enum/status/units/domain/SDKtype/formalABI claim. Mask256->0/511->255 examplesdescribeinstructionsemanticsNOTa claimthesevaluescurrentlyproducedbySDK56. SDK56twoGPfields/canonicalGetTick12withitsGPword/adjacentcanonicalXAPos12thirdGPfield/realstartup recheckedALL3; datarelocationsnonuniform/noSDKaddress transplant. SDK56/GetTick/boot/data onlyreference/noextraC. GetVoiceFromField80 hasNOoriginalnamedcandidate exactANDcase-insensitivevoice+fieldbothMAPorders; excludedBEFOREdefinitionextraction/analysis/import/compiler/notglobalabsenceclaim. All264oldrows/C/APIs/own18421388/shared80prefix unchanged."
+    },
+    {
+      "name": "snd_PauseAllMIDIStreams",
+      "address": "0x800fdd7c",
+      "size": 16,
+      "target_sha256": "c09e76d43501676fecfe25e5687a3a5f930d1a4db1e7304579ff7ff000ede7dd",
+      "source_path": "src/recovered/sound_midi_pause.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPauseMIDIPlayback": "0x8011f444",
+        "_gp": "0x8011EC64"
+      },
+      "sf3_source_commit": "5ddd0d7ae6971dbc09af1e03a58a72c562265689",
+      "sf3_retail_address": "0x80100B10",
+      "sf3_size": 16,
+      "sf3_source_path": "src/recovered/sound_midi_pause.c",
+      "sf3_source_git_blob": "d929cdf5b94f321cd61c76188e3a6da5c96e7f50",
+      "sf3_header_git_blob": "81e4d3506d169eb9fb3740597b39c36ff8d98691",
+      "sf3_ledger_git_blob": "61bbaf32c5911cd7cc21b01e3e9cbdcc06838ee1",
+      "sf3_retail_sha256": "44edc7cf502b58e84c0e0f2bdd4e1b1af4588fbb31d0c16fc4779d875944caa1",
+      "sf2_prototype_address": "0x800fb6f0",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "00f3dddcefd3f14fd5bd596b30378b31f13dee5bef885ecc37fe1fb54cf65b63",
+      "sf2_prototype_symbols": {
+        "gPauseMIDIPlayback": "0x8011d2ec",
+        "_gp": "0x8011CACC"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andidentifier sf3_midi_pause_word ->gPauseMIDIPlayback. OwnoriginalMAPBOTHorders independentlylabelsword8011D2EC gPauseMIDIPlayback; authoredunsigned32minimum4view NOToriginalCtype/owner/initialcontents/storageclass/status/units/SDKABI. No otherbody/qualifier/flag/typechange; originalSDKformalreturnnotinferredfromscratchV0. ExistingnativeSDAprofileONLYifactualbyteproof; allSDKparent/callee/boot/datareferenceONLY. Wholepublicfileotherwiseunchanged. Existingfileexternmirroredrootheader forpropertypes/extractor dropsfiledecls; rootvoidstoreAPIs areauthoredviews/no originalSDKformalreturnclaim.",
+      "compiler_control": "FIRSTordinaryprivate and identicalFIRSTpublic WHOLE16+12 BOTHactual+wholeJanuary EXACT/defaultCDK-G8/EXISTINGnativeSDA--dont-force-G0/realGP. No sourcevariants/compilergrid/newflags/qualifiers/barriers/constraints/asm/returnABIforcing/padding/matcherchange. Beforepeerbody whole324+canonical+471priorprivateJSONintervalgates andgeneric28explicitlyREPEATED/notidentity.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_PauseAllMIDIStreams",
+            "original": "0x800fb6f0",
+            "actual": "0x800fdd7c",
+            "size": 16,
+            "target_sha256": "c09e76d43501676fecfe25e5687a3a5f930d1a4db1e7304579ff7ff000ede7dd",
+            "original_sha256": "00f3dddcefd3f14fd5bd596b30378b31f13dee5bef885ecc37fe1fb54cf65b63",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_UnpauseAllMIDIStreams",
+            "original": "0x800fb700",
+            "actual": "0x800fdd8c",
+            "size": 12,
+            "target_sha256": "97cac1035491947b27d761a32dcd1e968115618e41db5313bbfeb578681e5060",
+            "original_sha256": "7030c601a1b156dd67389eb8c863007c3eca97ccc1a5004d2b6376421666e1dc",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 324,
+        "native_parent_size": 296,
+        "context_unique_hits": [
+          "0x800fb5c8",
+          "0x800fdc54",
+          "0x800fdc54"
+        ],
+        "gp_sites": [
+          0,
+          60,
+          80,
+          84,
+          248,
+          252,
+          300,
+          312
+        ],
+        "jal_sites": [
+          156,
+          172,
+          216,
+          240,
+          264
+        ],
+        "closed_j": {
+          "site": 88,
+          "target_offset": 156
+        },
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "kind": "original",
+            "parent": "0x800fb5c8",
+            "context324_sha256": "a9ee6985d29640ac2a76da6d6e56b5bf637f32409ce0d99bcbea3cb623d8eda3",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d2e8": "0x8011d2e8",
+              "0x8011d2ec": "0x8011d2ec",
+              "0x8011d2f0": "0x8011d2f0"
+            },
+            "canonical_voice28_address": "0x800faef8",
+            "canonical_voice28_sha256": "2cd0e7eaafbcf061f7a09e5aff11cc559ab7655659f379ee81f1f6b83467297c",
+            "genuine_jal_fields": [
+              {
+                "site_offset": 156,
+                "address": "0x800fa79c",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 172,
+                "address": "0x800faef8",
+                "limits": "FreshcanonicalGetVoiceStatusPtr28"
+              },
+              {
+                "site_offset": 216,
+                "address": "0x800fada4",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 240,
+                "address": "0x800fa7cc",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 264,
+                "address": "0x800fb70c",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              }
+            ],
+            "limits": "Nativeparent296/canonicalvoice28/boot/BSS/dataREFERENCEONLY/noextraC. Threefullwordviewsloadedsegment/min4 notoriginalSDKtype/owner/contents/capacity/ABI. Pauseword isBEFORErealBSSstart, notclaimedBSSzeroed/initiallyzero."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "kind": "actual",
+            "parent": "0x800fdc54",
+            "context324_sha256": "7cc5f614f4461e28eac72dfd1ede3501e9fd58a5d9914ee7fae4f079c1fec033",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d2e8": "0x8011f440",
+              "0x8011d2ec": "0x8011f444",
+              "0x8011d2f0": "0x8011f448"
+            },
+            "canonical_voice28_address": "0x800fd584",
+            "canonical_voice28_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+            "genuine_jal_fields": [
+              {
+                "site_offset": 156,
+                "address": "0x800fce28",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 172,
+                "address": "0x800fd584",
+                "limits": "FreshcanonicalGetVoiceStatusPtr28"
+              },
+              {
+                "site_offset": 216,
+                "address": "0x800fd430",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 240,
+                "address": "0x800fce58",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 264,
+                "address": "0x800fdd98",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              }
+            ],
+            "limits": "Nativeparent296/canonicalvoice28/boot/BSS/dataREFERENCEONLY/noextraC. Threefullwordviewsloadedsegment/min4 notoriginalSDKtype/owner/contents/capacity/ABI. Pauseword isBEFORErealBSSstart, notclaimedBSSzeroed/initiallyzero."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "kind": "actual",
+            "parent": "0x800fdc54",
+            "context324_sha256": "7cc5f614f4461e28eac72dfd1ede3501e9fd58a5d9914ee7fae4f079c1fec033",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d2e8": "0x8011f440",
+              "0x8011d2ec": "0x8011f444",
+              "0x8011d2f0": "0x8011f448"
+            },
+            "canonical_voice28_address": "0x800fd584",
+            "canonical_voice28_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+            "genuine_jal_fields": [
+              {
+                "site_offset": 156,
+                "address": "0x800fce28",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 172,
+                "address": "0x800fd584",
+                "limits": "FreshcanonicalGetVoiceStatusPtr28"
+              },
+              {
+                "site_offset": 216,
+                "address": "0x800fd430",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 240,
+                "address": "0x800fce58",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 264,
+                "address": "0x800fdd98",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              }
+            ],
+            "limits": "Nativeparent296/canonicalvoice28/boot/BSS/dataREFERENCEONLY/noextraC. Threefullwordviewsloadedsegment/min4 notoriginalSDKtype/owner/contents/capacity/ABI. Pauseword isBEFORErealBSSstart, notclaimedBSSzeroed/initiallyzero."
+          }
+        ],
+        "map_original_pause_word": "0x8011d2ec",
+        "map_original_pause_label": "gPauseMIDIPlayback",
+        "actual_pause_word": "0x8011f444",
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full324uniqueALL3/BOTHMAPexact296-16-12/8realGPfields/5genuineJAL+closedJ88to156/canonicalvoice28/realstartupGP+BSSloop/rootcanonical+471priorprivateJSONintervalgates. Generic28REPEATED/notidentity. ThenFIRSTprivate+identicalFIRSTpublicWHOLE16+12 CconfirmedALL3/onlyinclude+identifieradaptation/existingnativeSDA/defaultCDK-G8/no forcing/newtypes. Other4JALreferencefieldsONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry. OwnMAPexactD2ECgPauseMIDIPlaybackBOTHorders: labelONLY/min4unsignedwordview/notoriginalCtype/owner/contents/storageclass/status/units/SDKformalreturn/ABI/dataemission. Parent296/callees/boot/data/alignment0extraC.",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 471,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "generic_pair28_NOT_identity": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "unqualified_generic_pair28_hits": [
+              "0x800fb6f0",
+              "0x80102d40"
+            ]
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "unqualified_generic_pair28_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "unqualified_generic_pair28_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          }
+        ],
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "source_commit": "5ddd0d7ae6971dbc09af1e03a58a72c562265689",
+          "source_path": "src/recovered/sound_midi_pause.c",
+          "source_blob": "d929cdf5b94f321cd61c76188e3a6da5c96e7f50",
+          "header_blob": "81e4d3506d169eb9fb3740597b39c36ff8d98691",
+          "limits": "Immutablecommit/filemetadataauthenticated thenbothgitblobsSHAverified AFTERownwhole324+canonical+471priorprivateJSONintervalgates. StandalonepublicmodulecontainsONLYtwoeligiblenewfunctions; no otherCdefinitionselected/imported/compiled."
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andidentifier sf3_midi_pause_word ->gPauseMIDIPlayback. OwnoriginalMAPBOTHorders independentlylabelsword8011D2EC gPauseMIDIPlayback; authoredunsigned32minimum4view NOToriginalCtype/owner/initialcontents/storageclass/status/units/SDKABI. No otherbody/qualifier/flag/typechange; originalSDKformalreturnnotinferredfromscratchV0. ExistingnativeSDAprofileONLYifactualbyteproof; allSDKparent/callee/boot/datareferenceONLY."
+      },
+      "behavior_notes": "OnlyFULL32store1(Pause16) orzero(Unpause12) throughminimum4mutableword. PauseADDIUV0=1/SW4/JR8+REALNOPdelay12; UnpauseSWzero0/JR4+REALNOPdelay8, all4/3instructionsreachable/noalignment. OriginalMAPD2ECgPauseMIDIPlaybackco-boundbyparentSW60/80/252 andnewSW300/312 ->actualF444 usingfreshbootGP/all3; originalwordlabelNOToriginalSDKCtype/owner/bool/status/units/storageclass/formalreturn/ABI. WordBEFORErealBSSstart/loadedsegment/noinitialcontents/BSS-zero claim. Parent296/5callees/canonicalvoice28/boot/datareferenceONLY/noextraC, other4JALfieldsNOTindependentcalleeidentity. No heldLock48/Unlock80/MIDI88/Vol124/math/scalar/frame/GPUCread/retry. All265priorrows/C/APIs/own18421388/shared81prefix unchanged."
+    },
+    {
+      "name": "snd_UnpauseAllMIDIStreams",
+      "address": "0x800fdd8c",
+      "size": 12,
+      "target_sha256": "97cac1035491947b27d761a32dcd1e968115618e41db5313bbfeb578681e5060",
+      "source_path": "src/recovered/sound_midi_pause.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPauseMIDIPlayback": "0x8011f444",
+        "_gp": "0x8011EC64"
+      },
+      "sf3_source_commit": "5ddd0d7ae6971dbc09af1e03a58a72c562265689",
+      "sf3_retail_address": "0x80100B20",
+      "sf3_size": 12,
+      "sf3_source_path": "src/recovered/sound_midi_pause.c",
+      "sf3_source_git_blob": "d929cdf5b94f321cd61c76188e3a6da5c96e7f50",
+      "sf3_header_git_blob": "81e4d3506d169eb9fb3740597b39c36ff8d98691",
+      "sf3_ledger_git_blob": "61bbaf32c5911cd7cc21b01e3e9cbdcc06838ee1",
+      "sf3_retail_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+      "sf2_prototype_address": "0x800fb700",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "7030c601a1b156dd67389eb8c863007c3eca97ccc1a5004d2b6376421666e1dc",
+      "sf2_prototype_symbols": {
+        "gPauseMIDIPlayback": "0x8011d2ec",
+        "_gp": "0x8011CACC"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andidentifier sf3_midi_pause_word ->gPauseMIDIPlayback. OwnoriginalMAPBOTHorders independentlylabelsword8011D2EC gPauseMIDIPlayback; authoredunsigned32minimum4view NOToriginalCtype/owner/initialcontents/storageclass/status/units/SDKABI. No otherbody/qualifier/flag/typechange; originalSDKformalreturnnotinferredfromscratchV0. ExistingnativeSDAprofileONLYifactualbyteproof; allSDKparent/callee/boot/datareferenceONLY. Wholepublicfileotherwiseunchanged. Existingfileexternmirroredrootheader forpropertypes/extractor dropsfiledecls; rootvoidstoreAPIs areauthoredviews/no originalSDKformalreturnclaim.",
+      "compiler_control": "FIRSTordinaryprivate and identicalFIRSTpublic WHOLE16+12 BOTHactual+wholeJanuary EXACT/defaultCDK-G8/EXISTINGnativeSDA--dont-force-G0/realGP. No sourcevariants/compilergrid/newflags/qualifiers/barriers/constraints/asm/returnABIforcing/padding/matcherchange. Beforepeerbody whole324+canonical+471priorprivateJSONintervalgates andgeneric28explicitlyREPEATED/notidentity.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_PauseAllMIDIStreams",
+            "original": "0x800fb6f0",
+            "actual": "0x800fdd7c",
+            "size": 16,
+            "target_sha256": "c09e76d43501676fecfe25e5687a3a5f930d1a4db1e7304579ff7ff000ede7dd",
+            "original_sha256": "00f3dddcefd3f14fd5bd596b30378b31f13dee5bef885ecc37fe1fb54cf65b63",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_UnpauseAllMIDIStreams",
+            "original": "0x800fb700",
+            "actual": "0x800fdd8c",
+            "size": 12,
+            "target_sha256": "97cac1035491947b27d761a32dcd1e968115618e41db5313bbfeb578681e5060",
+            "original_sha256": "7030c601a1b156dd67389eb8c863007c3eca97ccc1a5004d2b6376421666e1dc",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 324,
+        "native_parent_size": 296,
+        "context_unique_hits": [
+          "0x800fb5c8",
+          "0x800fdc54",
+          "0x800fdc54"
+        ],
+        "gp_sites": [
+          0,
+          60,
+          80,
+          84,
+          248,
+          252,
+          300,
+          312
+        ],
+        "jal_sites": [
+          156,
+          172,
+          216,
+          240,
+          264
+        ],
+        "closed_j": {
+          "site": 88,
+          "target_offset": 156
+        },
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "kind": "original",
+            "parent": "0x800fb5c8",
+            "context324_sha256": "a9ee6985d29640ac2a76da6d6e56b5bf637f32409ce0d99bcbea3cb623d8eda3",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d2e8": "0x8011d2e8",
+              "0x8011d2ec": "0x8011d2ec",
+              "0x8011d2f0": "0x8011d2f0"
+            },
+            "canonical_voice28_address": "0x800faef8",
+            "canonical_voice28_sha256": "2cd0e7eaafbcf061f7a09e5aff11cc559ab7655659f379ee81f1f6b83467297c",
+            "genuine_jal_fields": [
+              {
+                "site_offset": 156,
+                "address": "0x800fa79c",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 172,
+                "address": "0x800faef8",
+                "limits": "FreshcanonicalGetVoiceStatusPtr28"
+              },
+              {
+                "site_offset": 216,
+                "address": "0x800fada4",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 240,
+                "address": "0x800fa7cc",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 264,
+                "address": "0x800fb70c",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              }
+            ],
+            "limits": "Nativeparent296/canonicalvoice28/boot/BSS/dataREFERENCEONLY/noextraC. Threefullwordviewsloadedsegment/min4 notoriginalSDKtype/owner/contents/capacity/ABI. Pauseword isBEFORErealBSSstart, notclaimedBSSzeroed/initiallyzero."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "kind": "actual",
+            "parent": "0x800fdc54",
+            "context324_sha256": "7cc5f614f4461e28eac72dfd1ede3501e9fd58a5d9914ee7fae4f079c1fec033",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d2e8": "0x8011f440",
+              "0x8011d2ec": "0x8011f444",
+              "0x8011d2f0": "0x8011f448"
+            },
+            "canonical_voice28_address": "0x800fd584",
+            "canonical_voice28_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+            "genuine_jal_fields": [
+              {
+                "site_offset": 156,
+                "address": "0x800fce28",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 172,
+                "address": "0x800fd584",
+                "limits": "FreshcanonicalGetVoiceStatusPtr28"
+              },
+              {
+                "site_offset": 216,
+                "address": "0x800fd430",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 240,
+                "address": "0x800fce58",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 264,
+                "address": "0x800fdd98",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              }
+            ],
+            "limits": "Nativeparent296/canonicalvoice28/boot/BSS/dataREFERENCEONLY/noextraC. Threefullwordviewsloadedsegment/min4 notoriginalSDKtype/owner/contents/capacity/ABI. Pauseword isBEFORErealBSSstart, notclaimedBSSzeroed/initiallyzero."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "kind": "actual",
+            "parent": "0x800fdc54",
+            "context324_sha256": "7cc5f614f4461e28eac72dfd1ede3501e9fd58a5d9914ee7fae4f079c1fec033",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d2e8": "0x8011f440",
+              "0x8011d2ec": "0x8011f444",
+              "0x8011d2f0": "0x8011f448"
+            },
+            "canonical_voice28_address": "0x800fd584",
+            "canonical_voice28_sha256": "86fe006f4971e05571cf84888dd689afbaf37fc8812fb0d07621afa4e7fe9259",
+            "genuine_jal_fields": [
+              {
+                "site_offset": 156,
+                "address": "0x800fce28",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 172,
+                "address": "0x800fd584",
+                "limits": "FreshcanonicalGetVoiceStatusPtr28"
+              },
+              {
+                "site_offset": 216,
+                "address": "0x800fd430",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 240,
+                "address": "0x800fce58",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              },
+              {
+                "site_offset": 264,
+                "address": "0x800fdd98",
+                "limits": "GenuineJALfieldONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry"
+              }
+            ],
+            "limits": "Nativeparent296/canonicalvoice28/boot/BSS/dataREFERENCEONLY/noextraC. Threefullwordviewsloadedsegment/min4 notoriginalSDKtype/owner/contents/capacity/ABI. Pauseword isBEFORErealBSSstart, notclaimedBSSzeroed/initiallyzero."
+          }
+        ],
+        "map_original_pause_word": "0x8011d2ec",
+        "map_original_pause_label": "gPauseMIDIPlayback",
+        "actual_pause_word": "0x8011f444",
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full324uniqueALL3/BOTHMAPexact296-16-12/8realGPfields/5genuineJAL+closedJ88to156/canonicalvoice28/realstartupGP+BSSloop/rootcanonical+471priorprivateJSONintervalgates. Generic28REPEATED/notidentity. ThenFIRSTprivate+identicalFIRSTpublicWHOLE16+12 CconfirmedALL3/onlyinclude+identifieradaptation/existingnativeSDA/defaultCDK-G8/no forcing/newtypes. Other4JALreferencefieldsONLY/noindependentcalleeidentity/ABI/C/heldLockUnlockCreadorretry. OwnMAPexactD2ECgPauseMIDIPlaybackBOTHorders: labelONLY/min4unsignedwordview/notoriginalCtype/owner/contents/storageclass/status/units/SDKformalreturn/ABI/dataemission. Parent296/callees/boot/data/alignment0extraC.",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 471,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "generic_pair28_NOT_identity": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "unqualified_generic_pair28_hits": [
+              "0x800fb6f0",
+              "0x80102d40"
+            ]
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "unqualified_generic_pair28_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "unqualified_generic_pair28_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          }
+        ],
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "source_commit": "5ddd0d7ae6971dbc09af1e03a58a72c562265689",
+          "source_path": "src/recovered/sound_midi_pause.c",
+          "source_blob": "d929cdf5b94f321cd61c76188e3a6da5c96e7f50",
+          "header_blob": "81e4d3506d169eb9fb3740597b39c36ff8d98691",
+          "limits": "Immutablecommit/filemetadataauthenticated thenbothgitblobsSHAverified AFTERownwhole324+canonical+471priorprivateJSONintervalgates. StandalonepublicmodulecontainsONLYtwoeligiblenewfunctions; no otherCdefinitionselected/imported/compiled."
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andidentifier sf3_midi_pause_word ->gPauseMIDIPlayback. OwnoriginalMAPBOTHorders independentlylabelsword8011D2EC gPauseMIDIPlayback; authoredunsigned32minimum4view NOToriginalCtype/owner/initialcontents/storageclass/status/units/SDKABI. No otherbody/qualifier/flag/typechange; originalSDKformalreturnnotinferredfromscratchV0. ExistingnativeSDAprofileONLYifactualbyteproof; allSDKparent/callee/boot/datareferenceONLY."
+      },
+      "behavior_notes": "OnlyFULL32store1(Pause16) orzero(Unpause12) throughminimum4mutableword. PauseADDIUV0=1/SW4/JR8+REALNOPdelay12; UnpauseSWzero0/JR4+REALNOPdelay8, all4/3instructionsreachable/noalignment. OriginalMAPD2ECgPauseMIDIPlaybackco-boundbyparentSW60/80/252 andnewSW300/312 ->actualF444 usingfreshbootGP/all3; originalwordlabelNOToriginalSDKCtype/owner/bool/status/units/storageclass/formalreturn/ABI. WordBEFORErealBSSstart/loadedsegment/noinitialcontents/BSS-zero claim. Parent296/5callees/canonicalvoice28/boot/datareferenceONLY/noextraC, other4JALfieldsNOTindependentcalleeidentity. No heldLock48/Unlock80/MIDI88/Vol124/math/scalar/frame/GPUCread/retry. All265priorrows/C/APIs/own18421388/shared81prefix unchanged."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

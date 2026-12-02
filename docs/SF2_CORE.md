@@ -198,7 +198,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,280 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,308 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1987,6 +1987,19 @@ normalization; SF1's different12-byte SDK callee is not transplanted.
 Only the closed32 receives new C credit. Native SDK56, existing
 getters, boot and data remain references; own184 /21,388 bytes
 and every earlier stopped private hold remain unchanged.
+
+Round 106 adds only the separately attributed SF3-derived MIDI
+pause16 at actual `0x800FDD7C` and unpause12 at `0x800FDD8C`,
+January `0x800FB6F0` / `0x800FB700`. Their generic pair repeats;
+identity instead comes from the independently unique whole324
+parent/pair context, real GP word roles and canonical voice28
+call before public body selection. Full-word1/0 stores through
+the minimum4 mapped `gPauseMIDIPlayback` view do not infer an
+underlying boolean, initial value, owner or formal SDK return.
+The word is before the startup BSS range, not claimed zeroed
+by it. Only28 receives new C credit; native parent296, callees,
+boot and data remain references. Own184 /21,388 bytes and all
+earlier private holds remain unchanged.
 
 Rebuild against the local retail executable:
 

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6802382,
+    "fuzzy_match_percent": 2.6829891,
     "total_code": "1017820",
-    "matched_code": "27280",
-    "matched_code_percent": 2.6802382,
+    "matched_code": "27308",
+    "matched_code_percent": 2.6829891,
     "matched_data_percent": 100.0,
-    "total_functions": 1949,
-    "matched_functions": 264,
-    "matched_functions_percent": 13.545407,
+    "total_functions": 1951,
+    "matched_functions": 266,
+    "matched_functions_percent": 13.634033,
     "complete_data_percent": 100.0,
-    "total_units": 394
+    "total_units": 397
   },
   "units": [
     {
@@ -20908,18 +20908,18 @@
       }
     },
     {
-      "name": "Unrecovered_800FDC04_800FE4B0",
+      "name": "Unrecovered_800FDC04_800FDD7C",
       "measures": {
-        "total_code": "2220",
+        "total_code": "376",
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2220",
+          "size": "376",
           "metadata": {}
         }
       ],
@@ -20932,15 +20932,107 @@
         },
         {
           "name": "Unknown_800FDC54",
-          "size": "324",
+          "size": "296",
           "metadata": {},
           "address": "80"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "snd_PauseAllMIDIStreams",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_PauseAllMIDIStreams",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_midi_pause.c"
+      }
+    },
+    {
+      "name": "snd_UnpauseAllMIDIStreams",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_UnpauseAllMIDIStreams",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_midi_pause.c"
+      }
+    },
+    {
+      "name": "Unrecovered_800FDD98_800FE4B0",
+      "measures": {
+        "total_code": "1816",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1816",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800FDD98",
           "size": "1816",
           "metadata": {},
-          "address": "404"
+          "address": "0"
         }
       ],
       "metadata": {

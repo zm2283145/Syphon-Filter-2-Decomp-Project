@@ -91,8 +91,9 @@ initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
 and one176-byte local-axes reader, then the204-byte position setter,
-the16-byte SDK video getter,80-byte arccos and88-byte linear-parameter wrapper.
-All fifty-five C bodies were adapted under SF3's MIT license
+the16-byte SDK video getter,80-byte arccos,88-byte linear-parameter wrapper,
+and two MIDI pause stores totaling28 bytes.
+All fifty-seven C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -153,9 +154,11 @@ the resulting bytes exactly.
 | `snd_RegisterXABlockWithLoc` | `0x800FCC30` | `0x800FA8C0` | 24 |
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
+| `snd_PauseAllMIDIStreams` | `0x80100B10` | `0x800FDD7C` | 16 |
+| `snd_UnpauseAllMIDIStreams` | `0x80100B20` | `0x800FDD8C` | 12 |
 
-Together, the SF1 and SF3 imports account for **5,892 exact main-code bytes** in
-80 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,920 exact main-code bytes** in
+82 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -223,6 +226,40 @@ no alignment, SDK56, getter, boot or data receives extra C credit.
 The other new SF1 voice80 lead has no named original-map candidate
 and is excluded before definition analysis or C, not declared
 globally absent. All264 prior C rows, bodies and APIs remain intact.
+
+Round 106 imports only MIDI pause16 and unpause12 from sanitized
+SF3 `5ddd0d7ae6971dbc09af1e03a58a72c562265689`, source
+`d929cdf5b94f321cd61c76188e3a6da5c96e7f50`, header
+`81e4d3506d169eb9fb3740597b39c36ff8d98691` and ledger
+`61bbaf32c5911cd7cc21b01e3e9cbdcc06838ee1`. BEFORE the public
+definitions are selected, the full324-byte StopMIDI296 / pause16 /
+unpause12 context is unique on all three inputs at actual
+`0x800FDC54` / January `0x800FB5C8`. Both MAP orders and hashes,
+eight individual GP fields, five genuine JAL fields, closed J88
+to156 and the fresh canonical voice28 at real JAL172 are checked.
+The other four callees remain address references, not independent
+callee identity, ABI or C claims. The generic setter pair28 occurs
+twice on each input and is explicitly not an identity proof.
+Canonical and471 prior private JSON native-function metadata
+interval checks find no root overlap; no held C is read or retried.
+
+The source changes only its include path and word identifier.
+Our original MAP labels `0x8011D2EC` `gPauseMIDIPlayback` in both
+orders; five parent/new stores co-bind actual `0x8011F444`.
+This is a minimum4 unsigned word view, not an original C type,
+boolean field, owner, contents, storage class, units, status or
+SDK ABI. Real startup GP and the closed BSS loop are checked;
+the word precedes that BSS range, so no BSS-zero or initial-value
+claim is made. Its file extern is mirrored in the root header for
+the existing selected-body extractor, without tool or type changes.
+The void store APIs preserve full-word1/0 stores without inferring
+an original formal return from scratch V0. FIRST ordinary private
+and identical FIRST public C reproduce both complete16/12 bodies
+on both actual inputs and the whole named original with default
+CDK/G8, the existing native SDA profile and actual GP. All seven
+instructions, including real return-delay NOPs, are reachable.
+No parent296, callee, boot, data or alignment receives extra C
+credit. All265 prior C rows, bodies and APIs remain intact.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against

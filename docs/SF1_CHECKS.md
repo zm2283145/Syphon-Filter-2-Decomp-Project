@@ -622,3 +622,12 @@ SP-delay28 are reachable; no alignment, SDK56, getter, boot or data
 receives extra C credit. SF1-derived totals are26 functions:
 25 main /1,416 bytes plus one overlay /52. All264 prior C rows,
 bodies and APIs remain intact.
+
+Round 106 adds only the separately validated SF3-derived MIDI
+pause/unpause pair28. SF1's new `484184f8fa8e462d20127dd1612a28d7a673e247`
+round reports regional-only verification of existing drawing/CD
+wrappers, with no new US C body or source/header API change.
+No drawing/CD body, SDK callee identity or private draft is
+imported or retried here. SF1-derived totals stay26 functions:
+25 main /1,416 bytes plus one overlay /52; all existing bodies,
+APIs and credits remain unchanged.
