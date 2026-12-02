@@ -76,10 +76,13 @@ def validate_external_alignment(symbol, address, assembly):
     declaration = re.compile(
         rf"\.extern\s+{re.escape(symbol)}\s*(?:,\s*(0[xX][0-9a-fA-F]+|[0-9]+))?\s*")
     sizes = [match[1] for line in lines if (match := declaration.fullmatch(line))]
-    if not sizes or any(size is None or int(size, 16 if size.lower().startswith("0x") else 10) != 1
-                        for size in sizes):
+    if not sizes or any(size is None for size in sizes):
         raise ValueError(f"Invalid external PS1 address: {symbol}")
-    # Relax alignment only for compiler-declared bytes, not wider or code uses.
+    declared_sizes = {int(size, 16 if size.lower().startswith("0x") else 10) for size in sizes}
+    if declared_sizes not in ({1}, {2}) or address % next(iter(declared_sizes)):
+        raise ValueError(f"Invalid external PS1 address: {symbol}")
+    # Size two also needs a direct halfword access, not merely an address or byte array.
+    halfword_access = False
     widths = dict(lb=1, lbu=1, sb=1, lwl=1, lwr=1, swl=1, swr=1, la=1,
                   lh=2, lhu=2, sh=2, lw=4, sw=4,
                   lwc0=4, lwc1=4, lwc2=4, lwc3=4,
@@ -100,6 +103,10 @@ def validate_external_alignment(symbol, address, assembly):
         if (not 0x80010000 <= address + offset < 0x80200000
                 or (address + offset) % widths[opcode]):
             raise ValueError(f"Unaligned or out-of-range external access: {symbol}: {line}")
+        if opcode in {"lh", "lhu", "sh"} and offset == 0:
+            halfword_access = True
+    if declared_sizes == {2} and not halfword_access:
+        raise ValueError(f"Invalid external PS1 address: {symbol}")
 
 
 def linker_script(address, name, symbols, assembly=""):

@@ -96,12 +96,65 @@ class LinkerSymbolsTests(unittest.TestCase):
 
     def test_reserved_gp_stays_word_aligned_despite_byte_declaration(self):
         for assembly in (".extern _gp, 1\n", ".extern _gp, 1\nla $2,_gp\n",
-                         ".extern _gp, 0x1\nlb $2,_gp\n"):
-            with self.subTest(assembly=assembly), self.assertRaisesRegex(
-                    ValueError, "Invalid external PS1 address: _gp"):
-                linker_script(0x80010000, "caller", {"_gp": "0x80120003"}, assembly)
+                         ".extern _gp, 0x1\nlb $2,_gp\n", ".extern _gp, 2\nsh $0,_gp\n"):
+            for value in ("0x80120002", "0x80120003"):
+                with self.subTest(assembly=assembly, value=value), self.assertRaisesRegex(
+                        ValueError, "Invalid external PS1 address: _gp"):
+                    linker_script(0x80010000, "caller", {"_gp": value}, assembly)
         self.assertIn("_gp = 0x80120000;", linker_script(
             0x80010000, "caller", {"_gp": "0x80120000"}, ".extern _gp, 1\n"))
+
+    def test_accepts_naturally_aligned_two_byte_objects_with_halfword_access(self):
+        for size in ("2", "0x2"):
+            for value in ("0x80120002", "0x801FFFFE"):
+                for opcode in ("lh", "lhu", "sh"):
+                    with self.subTest(size=size, value=value, opcode=opcode):
+                        self.assertIn(f"halfword_count = {value};", linker_script(
+                            0x80010000, "caller", {"halfword_count": value},
+                            f".extern halfword_count, {size}\n{opcode} $2,halfword_count\n"))
+        linker_script(
+            0x80010000, "caller", {"halfword_count": "0x80120002"},
+            ".extern halfword_count, 2\n.extern halfword_count, 0x2\nsh $0,halfword_count+0\n")
+
+    def test_halfword_evidence_requires_size_and_base_access_not_address_only(self):
+        for assembly in (
+                "", "sh $0,halfword_count\n", ".extern halfword_count\nsh $0,halfword_count\n",
+                ".extern halfword_count, 4\nsh $0,halfword_count\n",
+                ".extern halfword_count, 2\n", ".extern halfword_count, 2\nla $2,halfword_count\n",
+                ".extern halfword_count, 2\nlbu $2,halfword_count\n",
+                ".extern halfword_count, 2\nsh $0,halfword_count+2\n",
+                ".extern halfword_count, 2\n.extern halfword_count, 1\nsh $0,halfword_count\n",
+                ".extern halfword_count, 2\n.extern halfword_count, 4\nsh $0,halfword_count\n",
+                ".extern other_halfword, 2\nsh $0,halfword_count\n"):
+            with self.subTest(assembly=assembly), self.assertRaises(ValueError):
+                linker_script(0x80010000, "caller", {"halfword_count": "0x80120002"}, assembly)
+        with self.assertRaises(ValueError):
+            linker_script(
+                0x80010000, "caller", {"halfword_count": "0x80120003"},
+                ".extern halfword_count, 2\nsh $0,halfword_count\n")
+
+    def test_halfword_access_preserves_wider_code_expression_and_range_guards(self):
+        prefix = ".extern halfword_count, 2\nsh $0,halfword_count\n"
+        for instruction in (
+                "lh $2,halfword_count+1", "lw $2,halfword_count", "sw $2,halfword_count",
+                *(f"{op}{cop} $2,halfword_count" for op in ("lwc", "swc") for cop in range(4)),
+                "j halfword_count", "jal halfword_count", "jal halfword_count+2",
+                "lh $2,halfword_count+(2)", "lbu $2,halfword_count+0xE0000"):
+            with self.subTest(instruction=instruction), self.assertRaises(ValueError):
+                linker_script(
+                    0x80010000, "caller", {"halfword_count": "0x80120002"},
+                    prefix + instruction + "\n")
+        for instruction in ("lw $2,halfword_count+2", "lwc2 $2,halfword_count+2",
+                            "lh $2,halfword_count+2", "la $2,halfword_count"):
+            with self.subTest(instruction=instruction):
+                linker_script(
+                    0x80010000, "caller", {"halfword_count": "0x80120002"},
+                    prefix + instruction + "\n")
+        for value, offset in (("0x80010002", "-4"), ("0x801FFFFE", "+2")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                linker_script(
+                    0x80010000, "caller", {"halfword_count": value},
+                    prefix + f"lbu $2,halfword_count{offset}\n")
 
     def test_byte_data_wider_accesses_need_effective_alignment_and_range(self):
         for instruction in ("lw $2,byte_flag", "sw $2,byte_flag",
@@ -127,29 +180,38 @@ class LinkerSymbolsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Linked function moved"):
             self.run_byte_worker(linked_address=0x80010004)
 
-    def run_byte_worker(self, linked_address=0x80010000):
+    def test_worker_uses_halfword_compiler_evidence_without_bypassing_exact_entry(self):
+        self.run_byte_worker(symbol="halfword_count", value="0x80120002", size=2)
+        with self.assertRaisesRegex(ValueError, "Linked function moved"):
+            self.run_byte_worker(
+                linked_address=0x80010004, symbol="halfword_count", value="0x80120002", size=2)
+
+    def run_byte_worker(self, linked_address=0x80010000,
+                        symbol="byte_flag", value="0x80120003", size=1):
         repository = Path(__file__).resolve().parents[1]
         code = bytes(4)
         with tempfile.TemporaryDirectory(dir=repository) as folder:
             root = Path(folder)
             source = root / "fixture.c"
-            source.write_text("void caller(void) { byte_flag = 0; }\n")
+            source.write_text(f"void caller(void) {{ {symbol} = 0; }}\n")
             manifest = root / "byte_test.json"
             manifest.write_text(json.dumps({
                 "version": "test", "target_executable_sha256": "0" * 64,
                 "functions": [{
                     "name": "caller", "address": "0x80010000", "size": 4,
                     "target_sha256": hashlib.sha256(code).hexdigest(),
-                    "source_path": "fixture.c", "linker_symbols": {"byte_flag": "0x80120003"},
+                    "source_path": "fixture.c", "linker_symbols": {symbol: value},
                 }],
             }))
             directory = root / "local" / "build" / "byte_test" / "caller"
 
             def run(args, **kwargs):
                 if args[0].endswith("/cc1"):
-                    (directory / "function.s").write_text(".extern byte_flag, 1\nsb $0,byte_flag\n")
+                    opcode = "sb" if size == 1 else "sh"
+                    (directory / "function.s").write_text(
+                        f".extern {symbol}, {size}\n{opcode} $0,{symbol}\n")
                 if args[0] in ("python3", "mipsel-linux-gnu-ld"):
-                    self.assertIn("byte_flag = 0x80120003;",
+                    self.assertIn(f"{symbol} = {value};",
                                   (directory / "function.ld").read_text())
 
             elf = {"symbols": [{"name": "caller", "type": 2, "value": linked_address}]}

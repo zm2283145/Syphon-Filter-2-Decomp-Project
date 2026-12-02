@@ -1270,11 +1270,16 @@ compiles each tracked C body, links it at the candidate retail address, and
 checks its exact function bytes. Generated C, assembly, ELF objects, original
 code slices, and `build.json` stay under ignored `local/build/shared_functions/`.
 External symbols retain name, RAM-range and default word-alignment checks.
-Reserved `_gp` always remains word aligned, regardless of byte declarations.
+Reserved `_gp` always remains word aligned, regardless of data declarations.
 Compiler-emitted `.extern symbol, 1` is evidence for a one-byte data view,
-so such data may use its genuine unaligned address. Unsized/address-only externs,
-wider and direct code uses remain word aligned; direct halfword, word and
-COP accesses must have aligned effective addresses. Unsupported expressions
+so such data may use its genuine unaligned address. Consistent compiler-emitted
+`.extern symbol, 2` declarations permit natural halfword alignment only when
+the raw compiler assembly also accesses that object's base with `lh`, `lhu`
+or `sh`. Size alone, byte-only uses and address-only uses do not establish
+this halfword exception; no original object type is inferred. Unsized externs
+and unsupported sizes retain default word alignment. Direct code uses remain
+word aligned; direct halfword, word and COP accesses must have aligned effective
+addresses. Unsupported expressions
 and out-of-range effective addresses are rejected before assembling/linking.
 Exact linked entry, body size/hash and report gates remain unchanged.
 
@@ -1284,6 +1289,11 @@ to SF2's single-function worker, with focused regression tests. It imports
 no foreign history, candidate-specific address rule, new matching profile,
 game source or C credit. The tooling batch is separate from any later
 source reconstruction using it.
+
+The independently implemented two-byte extension uses SF2's existing compiler
+metadata and access checks, not SF1's different manifest `access_width` schema.
+It changes no matching flags, target addresses, object layouts, linked-entry
+checks or C-credit rules. Its tooling publication is separate from candidate C.
 
 `config/shared_functions.json` contains only names, addresses, sizes, and
 fingerprints. To recompile without game inputs, as CI does:
