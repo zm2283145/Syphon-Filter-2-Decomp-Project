@@ -1269,20 +1269,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "scope": "init_overlay",
-      "address": "0x801666f4",
-      "size": 52,
-      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "target_file": "BIN/INIT.OVL",
-      "target_file_offset": "0xde7c",
-      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/frame.c",
-      "linker_symbols": {},
-      "assembler_flags": [],
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
-    },
-    {
       "name": "InitFunction_0B4C8",
       "scope": "init_overlay",
       "address": "0x80163d40",
@@ -1480,6 +1466,183 @@
         "titleDemoMovieIndex": "0x801570EC",
         "mTitleDemoMovies": "0x801566B8",
         "SysPlayMovie": "0x8002C414"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "scope": "init_overlay",
+      "address": "0x801666f4",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xde7c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/frame.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MenuFunction_03FB0",
+      "scope": "menu_overlay",
+      "address": "0x80146100",
+      "size": 100,
+      "target_sha256": "0fbec491a0a7ec33294c9c8fc6c8567e50c21f4b4998968d8e349e7b06c0167b",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x3fb0",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round31.c",
+      "linker_symbols": {
+        "menuReference_8014B0E0": "0x8014B0E0",
+        "menuCandidates_8014B0EC": "0x8014B0EC"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MenuFunction_03AB4",
+      "scope": "menu_overlay",
+      "address": "0x80145c04",
+      "size": 116,
+      "target_sha256": "ad0169a29d53b14482d16b0b09ffea785a2896b6449a4be920979be4f742f6b7",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x3ab4",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round32.c",
+      "linker_symbols": {
+        "MenuCallee_8008D7A0": "0x8008D7A0",
+        "MenuCallee_8008E0A0": "0x8008E0A0",
+        "MenuCallee_8008D804": "0x8008D804",
+        "MenuCallee_8008D4B8": "0x8008D4B8",
+        "menuFlag_8011F608": "0x8011F608",
+        "MenuCallee_8008DBE4": "0x8008DBE4"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSLensFlareInitSystem",
+      "scope": "init_overlay",
+      "address": "0x80166fe8",
+      "size": 116,
+      "target_sha256": "5db7610dea076ae1c0de4d74b58a86d679c03a02e3f514a44d952af74cd6bfd2",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xe770",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round33.c",
+      "linker_symbols": {
+        "lensFlareSources_80116BB0": "0x80116BB0",
+        "lensFlareResults_8013C9B0": "0x8013C9B0",
+        "InitCallee_80010654": "0x80010654"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSAnimCreateMasterAnim",
+      "scope": "init_overlay",
+      "address": "0x80166d14",
+      "size": 120,
+      "target_sha256": "64c01c4fd8e3b8612bf93bf0aa7ca642aff81ca512dee6b67118e318441bd1c0",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xe49c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round34.c",
+      "linker_symbols": {
+        "InitCallee_80166568": "0x80166568",
+        "InitCallee_80017EAC": "0x80017EAC"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MenuFunction_00B80",
+      "scope": "menu_overlay",
+      "address": "0x80142cd0",
+      "size": 100,
+      "target_sha256": "8500a35fe01ce9f3f13ccd7da7c03297c87381055c90456ecc5f07c224202511",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0xb80",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round36.c",
+      "linker_symbols": {
+        "menuState_8012A574": "0x8012A574"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MenuFunction_00B0C",
+      "scope": "menu_overlay",
+      "address": "0x80142c5c",
+      "size": 116,
+      "target_sha256": "7b57647376a06e94695de1f60846062ffe70034cf53ad4187da646a943dd4e62",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0xb0c",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round37.c",
+      "linker_symbols": {
+        "menuState_8012A574": "0x8012A574"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLeaveLevel",
+      "scope": "title_overlay",
+      "address": "0x80152944",
+      "size": 36,
+      "target_sha256": "593b38e1330a02a5df6b1ac70e8ff9ca46a2c06935759ff09564a158631f9ca5",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x6FF4",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round15.c",
+      "linker_symbols": {
+        "InterfaceForceOff": "0x800579AC"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iInitializeIntro",
+      "scope": "title_overlay",
+      "address": "0x80151DB0",
+      "size": 120,
+      "target_sha256": "2443981093422b348cdb7f188a30fb77c1626473869ca386c889832a71958e45",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x6460",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round16.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mCurItem": "0x80156BE4",
+        "mStartupMovies": "0x801566A4",
+        "gSystemTick": "0x8011F668",
+        "mMovieInterruptTime": "0x801582D0",
+        "UnpauseTerrainStream": "0x800A4A70",
+        "SysPlayMovie": "0x8002C414",
+        "iExecuteIntro": "0x801501F0"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iTitleMovieDone",
+      "scope": "title_overlay",
+      "address": "0x8014FDB8",
+      "size": 40,
+      "target_sha256": "78e02e68242a1b4746576e073f13ba8f5268e626f4767d17fc96103c222838cd",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4468",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round17.c",
+      "linker_symbols": {
+        "TitleScreenDone": "0x8014FD44",
+        "iTitlePushMode": "0x8014D580"
       },
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     }

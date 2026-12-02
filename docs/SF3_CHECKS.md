@@ -1726,3 +1726,10 @@ main-code hits. The check was read-only.
 
 The next read-only check at SF3 continuation `637765c` found 297 named
 candidates, 105 unique SF2 main-code hits, and zero new uncovered spans.
+
+The following read-only check at SF3 continuation `326ba44` again found
+297 named candidates, 105 unique SF2 main-code hits, and no new uncovered span.
+
+After the next 32-byte SF2 main-code match, SF3 continuation `57aa3e9`
+still supplied 297 named candidates and 105 unique SF2 main-code hits, with
+zero new uncovered spans. The comparison remained read-only.

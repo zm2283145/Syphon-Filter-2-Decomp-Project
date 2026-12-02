@@ -10,11 +10,11 @@ offsets differ from retail and are not copied into the retail scope.
 
 | Overlay | Retail code offsets | Code bytes | Currently exact C bytes |
 | --- | --- | ---: | ---: |
-| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 436 |
-| `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 620 |
-| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 320 |
-| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 288 |
-| **Total** | | **157,384** | **1,664** |
+| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 1,672 |
+| `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 2,844 |
+| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 992 |
+| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 792 |
+| **Total** | | **157,384** | **6,300** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The
@@ -56,5 +56,5 @@ python tools/overlay_code_scope.py --verify
 For this repository's local extraction, retail Disc 1 is
 `analysis/disc1/extracted` and retail Disc 2 is `analysis/disc3/extracted`;
 `analysis/disc2` contains a prototype. The tool reports 157,384 scoped code
-bytes, 1,664 linked exact C bytes, and 155,720 target-only code bytes. Its SHA
+bytes, 6,300 linked exact C bytes, and 151,084 target-only code bytes. Its SHA
 and manifest checks do not replace the project's compiler comparison gate.

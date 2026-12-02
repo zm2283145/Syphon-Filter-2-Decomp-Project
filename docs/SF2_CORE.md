@@ -2489,11 +2489,18 @@ both retail discs. January SF2 `SYPHON.MAP` names the identical eight-byte
 prototype routine `SpriteDestroyMulti`, immediately before `SpriteSetMultiXY`;
 the retail `SpriteSetMultiXY` is also immediately adjacent. SF1's recovered
 `SpriteDestroyMulti` has the same target hash. A typed `SfSpriteMulti.count = 0`
-probe matches SF2 retail; the tracked neutral name awaits the next source and
-report rename.
+probe matches SF2 retail; the tracked source and report now use the mapped
+name and type.
 The 12-byte direct-JAL target at `0x8007B740` reads a word at `GP+0x518`
 and returns whether it is zero. Natural C matches both retail discs. The
 original function and global names are not yet established.
+The 32-byte direct-JAL target at `0x80017E8C` returns 1 for a null source;
+otherwise it copies the word at source offset `+12` to the output and returns
+0. Its natural C matches both retail discs. The January SF2 prototype map
+identifies the aligned 32-byte routine as `EGSAnimGetFrame`; its code differs
+only at the relocated jump target. SF1's recovered source uses the same
+`SfAnim.frame` layout, and a typed probe matches SF2 retail. The tracked
+neutral name awaits the next source and report rename.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using

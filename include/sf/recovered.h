@@ -335,6 +335,7 @@ int32_t EGSMathINT_SolveLinear3VectorEquationForParameters(
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
 void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);
+void SpriteDestroyMulti(SfSpriteMulti *multi);
 int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 int32_t EGSFrameUpdateNode(SfFrame *frame);
 int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
@@ -847,8 +848,8 @@ int32_t SysSoundIsXAQueued(void);
 void sf_unprepare_xa_call_view(void);
 int32_t SysSoundGetMasterVolume(uint32_t index);
 int32_t SysSoundGetStereoFlag(void);
-void MainFunction_8005689C(uint32_t *object);
 int32_t MainFunction_8007B740(void);
+int32_t MainFunction_80017E8C(const uint32_t *source, uint32_t *output);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);

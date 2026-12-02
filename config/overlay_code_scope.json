@@ -780,15 +780,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "InitFunction_0B4C8",
       "file": "BIN/INIT.OVL",
       "offset": "0xb4c8",
@@ -885,6 +876,96 @@
       "size": 104,
       "sha256": "b8674d7ba06a561f681673e8095545140b4b19a784fd6df804bd66ff703c9b50",
       "source_path": "src/recovered/title_overlay_round14.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_03FB0",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x3fb0",
+      "size": 100,
+      "sha256": "0fbec491a0a7ec33294c9c8fc6c8567e50c21f4b4998968d8e349e7b06c0167b",
+      "source_path": "src/recovered/overlay_menu_round31.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_03AB4",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x3ab4",
+      "size": 116,
+      "sha256": "ad0169a29d53b14482d16b0b09ffea785a2896b6449a4be920979be4f742f6b7",
+      "source_path": "src/recovered/overlay_menu_round32.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSLensFlareInitSystem",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xe770",
+      "size": 116,
+      "sha256": "5db7610dea076ae1c0de4d74b58a86d679c03a02e3f514a44d952af74cd6bfd2",
+      "source_path": "src/recovered/overlay_init_round33.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSAnimCreateMasterAnim",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xe49c",
+      "size": 120,
+      "sha256": "64c01c4fd8e3b8612bf93bf0aa7ca642aff81ca512dee6b67118e318441bd1c0",
+      "source_path": "src/recovered/overlay_init_round34.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_00B80",
+      "file": "BIN/MENU.OVL",
+      "offset": "0xb80",
+      "size": 100,
+      "sha256": "8500a35fe01ce9f3f13ccd7da7c03297c87381055c90456ecc5f07c224202511",
+      "source_path": "src/recovered/overlay_menu_round36.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_00B0C",
+      "file": "BIN/MENU.OVL",
+      "offset": "0xb0c",
+      "size": 116,
+      "sha256": "7b57647376a06e94695de1f60846062ffe70034cf53ad4187da646a943dd4e62",
+      "source_path": "src/recovered/overlay_menu_round37.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iLeaveLevel",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x6FF4",
+      "size": 36,
+      "sha256": "593b38e1330a02a5df6b1ac70e8ff9ca46a2c06935759ff09564a158631f9ca5",
+      "source_path": "src/recovered/title_overlay_round15.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iInitializeIntro",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x6460",
+      "size": 120,
+      "sha256": "2443981093422b348cdb7f188a30fb77c1626473869ca386c889832a71958e45",
+      "source_path": "src/recovered/title_overlay_round16.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iTitleMovieDone",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x4468",
+      "size": 40,
+      "sha256": "78e02e68242a1b4746576e073f13ba8f5268e626f4767d17fc96103c222838cd",
+      "source_path": "src/recovered/title_overlay_round17.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

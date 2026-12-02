@@ -886,3 +886,13 @@ The January SF2 map and adjacent `SpriteSetMultiXY` identify it as
 hash and writes the `SfSpriteMulti.count` word. This confirms a shared-engine
 body and informs the SF2 type view. It was already covered by the new SF2 C
 when the automated SF1 scan reported zero *uncovered* hits.
+
+The new SF2 32-byte target at `0x80017E8C` aligns with the January prototype
+map's `EGSAnimGetFrame` interval at `0x80017E6C`. SF1's recovered
+`EGSAnimGetFrame` uses the same `SfAnim.frame` field at offset `+12`; a typed
+SF2 C probe compiles exactly on retail. Its jump address relocates between
+prototype and retail. This identifies another shared-engine source pattern.
+
+After the `SpriteDestroyMulti` name and overlay batch update, SF1 continuation
+`27f2207` still had 222 exact functions and 24 unique SF2 main-code hits,
+with zero uncovered hits. Its source ledger was current; SF1 remained read-only.
