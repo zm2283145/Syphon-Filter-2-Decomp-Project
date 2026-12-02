@@ -93,8 +93,9 @@ and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
 and one176-byte local-axes reader, then the204-byte position setter,
 the16-byte SDK video getter,80-byte arccos,88-byte linear-parameter wrapper,
 two MIDI pause stores totaling28 bytes, three event controls totaling40,
-and the24-byte XA constructor with20-byte raw callback setter.
-All sixty-two C bodies were adapted under SF3's MIT license
+the24-byte XA constructor with20-byte raw callback setter,
+and the24-byte full-word queued-XA predicate.
+All sixty-three C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -162,9 +163,10 @@ the resulting bytes exactly.
 | `snd_UnpauseAllSoundEvents` | `0x80107E84` | `0x80105150` | 12 |
 | `snd_XAFunctionsNeeded` | `0x800FB5E4` | `0x800F9274` | 24 |
 | `snd_SetXACallbackFunction` | `0x800FB6C4` | `0x800F9354` | 20 |
+| `SysSoundIsXAQueued` | `0x80090B64` | `0x8008E320` | 24 |
 
-Together, the SF1 and SF3 imports account for **6,004 exact main-code bytes** in
-87 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,028 exact main-code bytes** in
+88 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -330,6 +332,36 @@ All6/5 instructions including real JR-delay NOPs are reachable;
 only44 receives new C credit. Tick200/JALR200, SDK56, getters,
 boot and data remain references; all270 prior C rows, bodies,
 APIs and every private hold remain unchanged.
+
+Round 109 imports only full queued-XA24 from sanitized SF3
+`5632681116c78abfaefcaade37b9d7856616b449`, source
+`073aa1eca1b376ec02ba18defb21b124c69cb195`, header
+`5970341ed6b59648dd68f9195ebd6b6a693feb16`, ledger
+`a5559d6f41f25d8982e7d349c9509a13dddb5c71`. BEFORE definition
+selection, whole80 query24/reference-wrapper56 is unique on all
+three inputs at actual `0x8008E320` / January `0x8008C850`.
+Both MAP orders, executable/MAP hashes, real LUI0/LW4 pair,
+genuine context JAL56, every other fixed word, startup GP/BSS,
+canonical intervals and511 prior private JSON native-function
+metadata files are checked. The SDK target remains an address
+reference only, not independent identity, body, type or ABI;
+no held private SetVol source is read or retried.
+
+Only the include and authored word identifier change. A FULL
+minimum4 word at actual `0x80134D2C`, January `0x801362D4`,
+equals `0xFFFFFFFD` for full1, otherwise0; the int32 word and
+nullary predicate API do not imply low8, boolean storage,
+original global type, queue-state machine, domain, initial value,
+units, owner, allocation or ABI. The word is unlabelled here;
+BSS membership is not a runtime initial-value guarantee.
+File extern is mirrored for existing extraction without new
+types/tools. FIRST ordinary private and identical FIRST public
+whole24 match all three inputs with default CDK/G8/G0/native
+LUI, no SDA, variants, flags, qualifiers, asm or ABI forcing.
+All6 instructions include real JR16/SLTIU1 delay20, not padding.
+Only24 receives C credit; reference56, SDK entry, boot and data
+receive none. All272 prior C rows, bodies, APIs and private holds
+remain unchanged.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against

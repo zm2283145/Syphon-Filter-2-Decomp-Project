@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.691242,
+    "fuzzy_match_percent": 2.6936,
     "total_code": "1017820",
-    "matched_code": "27392",
-    "matched_code_percent": 2.6912422,
+    "matched_code": "27416",
+    "matched_code_percent": 2.6936,
     "matched_data_percent": 100.0,
     "total_functions": 1952,
-    "matched_functions": 271,
-    "matched_functions_percent": 13.883198,
+    "matched_functions": 272,
+    "matched_functions_percent": 13.934426,
     "complete_data_percent": 100.0,
-    "total_units": 405
+    "total_units": 407
   },
   "units": [
     {
@@ -14113,18 +14113,18 @@
       }
     },
     {
-      "name": "Unrecovered_8008D824_8008E448",
+      "name": "Unrecovered_8008D824_8008E320",
       "measures": {
-        "total_code": "3108",
+        "total_code": "2812",
         "matched_data_percent": 100.0,
-        "total_functions": 13,
+        "total_functions": 10,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3108",
+          "size": "2812",
           "metadata": {}
         }
       ],
@@ -14188,24 +14188,75 @@
           "size": "244",
           "metadata": {},
           "address": "2568"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SysSoundIsXAQueued",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8008E320",
+          "name": ".text",
           "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysSoundIsXAQueued",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2812"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_xa_queued.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8008E338_8008E448",
+      "measures": {
+        "total_code": "272",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "272",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8008E338",
           "size": "56",
           "metadata": {},
-          "address": "2836"
+          "address": "0"
         },
         {
           "name": "Unknown_8008E370",
           "size": "216",
           "metadata": {},
-          "address": "2892"
+          "address": "56"
         }
       ],
       "metadata": {

@@ -1259,6 +1259,45 @@ authenticated commit/file metadata only: source
 is selected here. Private SDK/math/scalar/frame/GPU holds remain
 unread and unretried.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-two independently
+Round 109 resolves only `SysSoundIsXAQueued`24 from sanitized
+`5632681116c78abfaefcaade37b9d7856616b449`, source
+`073aa1eca1b376ec02ba18defb21b124c69cb195`, header
+`5970341ed6b59648dd68f9195ebd6b6a693feb16`, ledger
+`a5559d6f41f25d8982e7d349c9509a13dddb5c71`, all Git-blob
+authenticated AFTER whole80 is unique on all three inputs at
+actual `0x8008E320` / January `0x8008C850`. Both original MAP
+orders give24/56; only the real root LUI0/LW4 pair and genuine
+context JAL56 vary, all other words fixed. Real startup GP/BSS,
+canonical intervals and511 prior private JSON native-function
+metadata files are checked before selecting the standalone C.
+Reference `SysSoundSetReverbDepth`56 and its SDK target are
+address/native context only, not callee identity, body, type,
+ABI or extra C; no held private SetVol source is read or retried.
+
+The root reads FULL minimum4 word `0x80134D2C`, January
+`0x801362D4`, and returns full1 only for `0xFFFFFFFD`, otherwise0.
+The authored int32 word/nullary predicate view is not low8,
+boolean storage, original global type, queue-state machine,
+domain, initial value, units, owner, allocation or SDK ABI.
+The word has no own MAP label; BSS membership does not
+establish a runtime initial value. Include and word identifier
+are the only adaptations; its extern is mirrored for extraction.
+FIRST ordinary private and identical FIRST public whole24 C
+match all three inputs using default CDK/G8/G0 and native LUI,
+without SDA, variants, new flags, types, qualifiers or forcing.
+All6 instructions are reachable; JR16 has real SLTIU1 delay20,
+not padding. Only24 receives C credit; reference56, SDK entry,
+boot and data receive none. All272 prior C rows, bodies and APIs
+remain unchanged; SF3-derived totals become63 main /4,612.
+The public `f78f98fb584d759c30844d5b741c881e5c82a359`
+signed-LB/full-index game master-volume20 lead is authenticated
+commit/file metadata only: source
+`e0d6c5fbeeaae3878e91c7166147af8552c1f831`, header
+`0de542ae7682250d8d6bc56484bd86c0940c6efb`, ledger
+`d1c58ebc8b453b2c98d256dd797e5502054f466b`. It requires its own
+native60/canonical/private gates before any definition selection;
+no private SDK volume124 or other held C is reopened.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

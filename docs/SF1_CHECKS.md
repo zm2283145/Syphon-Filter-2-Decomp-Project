@@ -646,3 +646,9 @@ is still regional verification only; its source/header tree hashes
 are authenticated, with no new eligible US body imported here.
 All existing SF1 C, APIs and25 main /1,416 plus overlay52 credits
 remain unchanged; no private draft or SDK hold is read or retried.
+
+Round 109 adds only the separately validated SF3-derived queued-XA24.
+The latest checked SF1 `484184f8fa8e462d20127dd1612a28d7a673e247`
+remains regional-only metadata, not a new source lead or duplicate
+US C credit. SF1-derived totals stay25 main /1,416 plus overlay52;
+no private SDK or other body is imported or retried.

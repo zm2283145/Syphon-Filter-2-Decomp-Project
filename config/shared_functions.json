@@ -6300,6 +6300,138 @@
         "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredidentifierprefix sf3_xa_ ->sf_xa_ inbothstandalonefiles. Existinguint8/SfAddress/uint32/uintptrtypes unchanged; fileexternsmirroredheaderforextractor. Incompleteexternbytearray isaCODEENTRYADDRESSONLYview/nocodepayload/functiontype/callbackABI/dataemission. HandlerSfAddress/min4rawword; setter3separatemin4uint32words/fullorderedA0A1A2stores. No originalSDKnames/types/formalreturns/status/units/owner/allocation/ABI/initialvaluesclaims. ConstructordefaultG0(nativeLUI); setterEXISTINGnativeSDA-realGP\u2014notnewflags/variantgrid. ProcessTick200/SDK56/getters/boot/datareferenceONLY/noextraC."
       },
       "behavior_notes": "Setter20actual800F9354/old800F72B4 ONLY3orderedFULLrawA0A1A2stores. Callbackwordold8011D26C->actual8011F3C4 co-boundLW24/SW196/Set224; argold8011D8D0->actual8011FA48 viaLW48/96/152/184/Set228; contextold8011D8CC->actual8011FA44 viaLW172/188/Set232. OwnMaplabels gUserXACallback/gUserXACallbackFrame/gUserXACallbackData BOTHorders arelabelsONLY/notoriginalSDKCtypes/units/ABI. Authoreduint32wordaliases/void3raw32API/no narrowing/deref/call/callbacksignature/initialvalues/owner/allocationclaim. CallbackwordBEFOREBSS/arg-contextWITHINBSS recordedbutno runtimeinitial-valueclaim. NativeSDA-realGP/JR12REALNOP16/all5reachable/noalignment. ProcessTick200/JALR200/SDK56/getters/boot/dataREFERENCEONLY/noextraC/no callbackABI. All270oldC/rows/APIs/own184+shared86prefix unchanged/allprivateSDK/math/scalar/frame/GPUholdsuntouched."
+    },
+    {
+      "name": "SysSoundIsXAQueued",
+      "address": "0x8008e320",
+      "size": 24,
+      "target_sha256": "1f3bb85af456c414c65a66b5eb11d7e5d5e263a8dac22c3bf02cb4af12f292b6",
+      "source_path": "src/recovered/sound_xa_queued.c",
+      "linker_symbols": {
+        "sf_xa_queue_word": "0x80134d2c"
+      },
+      "sf3_source_commit": "5632681116c78abfaefcaade37b9d7856616b449",
+      "sf3_retail_address": "0x80090B64",
+      "sf3_size": 24,
+      "sf3_source_path": "src/recovered/sound_xa_queued.c",
+      "sf3_source_git_blob": "073aa1eca1b376ec02ba18defb21b124c69cb195",
+      "sf3_header_git_blob": "5970341ed6b59648dd68f9195ebd6b6a693feb16",
+      "sf3_ledger_git_blob": "a5559d6f41f25d8982e7d349c9509a13dddb5c71",
+      "sf3_retail_sha256": "24e0027ea505a8ce4fa82bcfebccd91accd400ec7d85e10f415e968c13dad140",
+      "sf2_prototype_address": "0x8008c850",
+      "sf2_prototype_size": 24,
+      "sf2_prototype_sha256": "e18d0f331658f4ee5eecf18e38238fb3568a45c2d397cda18ef7c56aa41af5c0",
+      "sf2_prototype_symbols": {
+        "sf_xa_queue_word": "0x801362d4"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredwordidentifier sf3_xa_queue_word ->sf_xa_queue_word. Existingint32minimum4fullwordview+nullarypredicateAPI unchanged/notoriginalSDKglobaltype/booleanstorage/queue-state-machine/domain/initialvalue/units/owner/allocation/ABI. Fileexternmirroredrootheaderforextractor/no newtypes/tools. DefaultCDK-G8-G0/nativeLUI,no SDA/flags/qualifiers/variants/forcing. Referencewrapper56/contextJALcallee/boot/data0extraC.",
+      "compiler_control": "FIRSTordinaryprivate+identicalFIRSTpublicWHOLE24 ALL3EXACT/defaultCDK-G8-G0/nativeLUI(noSDA). No variants/newflags/qualifiers/asm/barriers/constraints/returnABIforcing/padding/newtypes/tools. Beforepeerbody full80/BOTHMAPs/fullwordLUI-LW/contextJAL56/realbootBSS/canonical+511privateJSONmetadata intervalgates.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "SysSoundIsXAQueued",
+            "original": "0x8008c850",
+            "actual": "0x8008e320",
+            "size": 24,
+            "target_sha256": "1f3bb85af456c414c65a66b5eb11d7e5d5e263a8dac22c3bf02cb4af12f292b6",
+            "original_sha256": "e18d0f331658f4ee5eecf18e38238fb3568a45c2d397cda18ef7c56aa41af5c0",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 80,
+        "reference_wrapper_size": 56,
+        "context_unique_hits": [
+          "0x8008c850",
+          "0x8008e320",
+          "0x8008e320"
+        ],
+        "real_lui_lw_pair": [
+          0,
+          4
+        ],
+        "context_jal_site": 56,
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "input_sha256": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+            "kind": "original",
+            "parent": "0x8008c850",
+            "context80_sha256": "c03ddecf806b23c002185dbbaa40094811a809846e1a48347fd9a596c1440c23",
+            "minimum4_full_word": "0x801362d4",
+            "both_map_word_labels": [],
+            "genuine_context_jal56_address_reference_only": "0x800fa3e0",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "limits": "Referencewrapper56/JALcallee/boot/data0extraC/notindependentSDKcalleeidentity/body/type/ABI. Root24FULLwordequalsFFFFFFFD->1else0, NOTlow8/boolstorage/queue-state-machine/domain/initialvalue/units/owner/allocation/originalglobaltype/ABI claim. WordwithinBSSrecorded/no runtimeinitial-valueclaim. RootJR16REALSLTIU1delay20/all6reachable/noalignment."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x8008e320",
+            "context80_sha256": "8f7fcdd6bea7377ce71a89324c085daabb426aff633a0fad9ef72b0551882475",
+            "minimum4_full_word": "0x80134d2c",
+            "both_map_word_labels": [],
+            "genuine_context_jal56_address_reference_only": "0x800fca6c",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "limits": "Referencewrapper56/JALcallee/boot/data0extraC/notindependentSDKcalleeidentity/body/type/ABI. Root24FULLwordequalsFFFFFFFD->1else0, NOTlow8/boolstorage/queue-state-machine/domain/initialvalue/units/owner/allocation/originalglobaltype/ABI claim. WordwithinBSSrecorded/no runtimeinitial-valueclaim. RootJR16REALSLTIU1delay20/all6reachable/noalignment."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x8008e320",
+            "context80_sha256": "8f7fcdd6bea7377ce71a89324c085daabb426aff633a0fad9ef72b0551882475",
+            "minimum4_full_word": "0x80134d2c",
+            "both_map_word_labels": [],
+            "genuine_context_jal56_address_reference_only": "0x800fca6c",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "limits": "Referencewrapper56/JALcallee/boot/data0extraC/notindependentSDKcalleeidentity/body/type/ABI. Root24FULLwordequalsFFFFFFFD->1else0, NOTlow8/boolstorage/queue-state-machine/domain/initialvalue/units/owner/allocation/originalglobaltype/ABI claim. WordwithinBSSrecorded/no runtimeinitial-valueclaim. RootJR16REALSLTIU1delay20/all6reachable/noalignment."
+          }
+        ],
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 511,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full80uniqueALL3/BOTHMAPexact24-56/oneactualLUI-LWpair+genuinecontextJAL56onlyvary/allotherwordsfixed/realbootGP+BSS/rootcanonical+511privateJSONintervalgates. THENFIRSTprivate+identicalFIRSTpublicWHOLE24 CconfirmedALL3/onlyinclude+identifieradaptations/defaultCDK-G8-G0/nativeLUI(noSDA)/no variants/forcing/newtypes/tools. FULLwordFFFFFFFD->1else0, NOTlow8/boolstorage/queue-state-machine/domain/initialvalue/units/owner/allocation/originalglobaltype/ABI claim. WordwithinBSSrecorded/no runtimeinitial-valueclaim. RootJR16REALSLTIU1delay20/all6reachable/noalignment. Referencewrapper56/contextJALSDKentry/boot/data0extraC/noheldSetVolCreadorretry. All272priorC/API/rowsunchanged.",
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "source_commit": "5632681116c78abfaefcaade37b9d7856616b449",
+          "source_path": "src/recovered/sound_xa_queued.c",
+          "source_blob": "073aa1eca1b376ec02ba18defb21b124c69cb195",
+          "header_blob": "5970341ed6b59648dd68f9195ebd6b6a693feb16",
+          "ledger_blob": "a5559d6f41f25d8982e7d349c9509a13dddb5c71",
+          "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole80/BOTHMAPs/fullwordLUI-LW/contextJAL56/bootBSS/canonical+511privateJSONmetadata intervalgates. StandaloneONEeligibledefinitionONLY; referencewrapper56/SDKentry/privateSetVolbodynotselected/imported/Ccredited."
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredwordidentifier sf3_xa_queue_word ->sf_xa_queue_word. Existingint32minimum4fullwordview+nullarypredicateAPI unchanged/notoriginalSDKglobaltype/booleanstorage/queue-state-machine/domain/initialvalue/units/owner/allocation/ABI. Fileexternmirroredrootheaderforextractor/no newtypes/tools. DefaultCDK-G8-G0/nativeLUI,no SDA/flags/qualifiers/variants/forcing. Referencewrapper56/contextJALcallee/boot/data0extraC."
+      },
+      "behavior_notes": "WholeSysSoundIsXAQueued24actual8008E320/January8008C850: FULLmin4wordactual80134D2C/old801362D4 exactlyFFFFFFFD->full1else0. Authoredint32word+nullarypredicateAPI; NOTlow8/boolstorage/originalglobaltype/queue-state-machine/domain/initialvalues/units/owner/allocation/ABI. OwnMAPwordlabelabsent/notborrowed; datawithinBSSrecordednotruntimeinitialvalueguarantee. Closed24/all6reachable/JR16REALSLTIU1delay20/noalignment. ContextSysSoundSetReverbDepth56+genuineJAL56calleeADDRESSREFERENCEONLY/notSDKbodytypeABI/C/noheldSetVolreadorretry. Boot/data0extraC; all272priorrows/C/APIs/own184+shared88prefix unchanged/allprivateholdsuntouched."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",
