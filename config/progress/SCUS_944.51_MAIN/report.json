@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.7608025,
+    "fuzzy_match_percent": 2.7651255,
     "total_code": "1017820",
-    "matched_code": "28100",
-    "matched_code_percent": 2.7608025,
+    "matched_code": "28144",
+    "matched_code_percent": 2.7651255,
     "matched_data_percent": 100.0,
     "total_functions": 1964,
-    "matched_functions": 291,
-    "matched_functions_percent": 14.8167,
+    "matched_functions": 292,
+    "matched_functions_percent": 14.867618,
     "complete_data_percent": 100.0,
-    "total_units": 437
+    "total_units": 438
   },
   "units": [
     {
@@ -190,18 +190,18 @@
       }
     },
     {
-      "name": "Unrecovered_80012704_80012794",
+      "name": "Unrecovered_80012704_80012768",
       "measures": {
-        "total_code": "144",
+        "total_code": "100",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "144",
+          "size": "100",
           "metadata": {}
         }
       ],
@@ -211,16 +211,45 @@
           "size": "100",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_80012768",
-          "size": "44",
-          "metadata": {},
-          "address": "100"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDisplayAddMovie",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayAddMovie",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/display_add_movie.c"
       }
     },
     {

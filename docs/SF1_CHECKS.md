@@ -841,3 +841,9 @@ no retries/variants/new flags/types/qualifiers/barriers/tooling. Full input
 word is stored, then byte1; no original type/ABI or callee-source promise.
 No SF1 source is selected; its totals and all unrelated private holds stay
 fixed. Both actual peer heads are refreshed after the source publication.
+
+After the `EGSDisplayAddMovie` round, SF1 head `0351fc6` has 221 exact ledger
+functions. The read-only scan finds 24 unique SF2 payload hits and no uncovered
+span. Its `EGSDisplayGetHA` hit is already tracked as an SF2 core function.
+The scanner now checks address, size, and bytes across both SF2 manifests, so
+an existing function with a different provenance is not counted as new work.

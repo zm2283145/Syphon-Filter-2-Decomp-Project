@@ -25,6 +25,10 @@ def build(executable):
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     if not executable.is_relative_to(ROOT):
         raise ValueError("Keep the retail executable under the ignored SF2 workspace")
+    # Preserve the checkout path: analysis may be a junction to verified local inputs.
+    relative = executable.relative_to(ROOT)
+    if relative.parts[:1] != ("analysis",) or ".." in relative.parts:
+        raise ValueError("Keep the retail executable under the ignored SF2 workspace")
     verify_target(executable, config)
     start, end, _ = scope(config)
     image = executable.read_bytes()
@@ -89,7 +93,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-exe", type=Path, required=True)
     args = parser.parse_args()
-    build(args.target_exe.resolve())
+    executable = args.target_exe if args.target_exe.is_absolute() else ROOT / args.target_exe
+    build(executable)
 
 
 if __name__ == "__main__":

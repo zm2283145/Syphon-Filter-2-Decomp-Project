@@ -56,12 +56,12 @@ def main():
     sf2_code = sf2_exe[code_offset:code_offset + code_end - code_start]
     if len(sf2_code) != code_end - code_start or sha(sf2_code) != sf2_scope["code_sha256"]:
         raise ValueError("SF2 main-code range differs from its tracked scope")
-    known = set()
+    known = {}
     for manifest_path in ("config/shared_functions.json", "config/sf2_functions.json"):
         for row in json.loads((ROOT / manifest_path).read_text())["functions"]:
             if row.get("scope", "main_core") == "main_core":
-                known.add((row["name"], int(row["address"], 16),
-                           row["size"], row["target_sha256"]))
+                known[(int(row["address"], 16), row["size"],
+                       row["target_sha256"])] = row["name"]
     matches = []
     for item in sf3_manifest["functions"]:
         address, size = int(item["address"], 16), item["size"]
@@ -72,14 +72,15 @@ def main():
         hits = aligned_hits(sf2_code, code, code_start)
         if len(hits) != 1:
             continue
+        existing_name = known.get((hits[0], size, item["target_sha256"]))
         matches.append({
             "name": item["name"], "bytes": size,
             "sf3_address": item["address"],
             "sf2_address": f"0x{hits[0]:08X}",
             "sha256": item["target_sha256"],
             "sf3_source_path": item["source_path"],
-            "already_imported": (item["name"], hits[0], size,
-                                 item["target_sha256"]) in known,
+            "already_imported": existing_name is not None,
+            "sf2_existing_name": existing_name,
         })
     matches.sort(key=lambda row: (row["already_imported"], -row["bytes"], row["name"]))
     head = subprocess.check_output(["git", "-C", str(sf3_root), "rev-parse", "HEAD"],

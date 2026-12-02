@@ -1691,3 +1691,9 @@ unchanged/unread/unretried. Both peer heads are checked after publication.
 See the [shared-code batch](SHARED_CODE.md) for the seventy-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
+
+After the `EGSDisplayAddMovie` round, SF3 head `5592ece` has 292 named
+candidates. The read-only scan finds 104 unique SF2 main-code hits and no
+uncovered span. SF3's `snd_GetGlobalExcite` has the same address, size, and
+bytes already tracked in SF2 as `snd_GetTick`. The scanner records that SF2
+name so this alias does not inflate new-function counts.

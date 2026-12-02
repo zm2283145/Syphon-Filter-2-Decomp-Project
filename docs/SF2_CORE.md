@@ -1,7 +1,7 @@
 # SF2-specific core batches
 
-The initial eighty-four January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Eighty-two
+The initial eighty-five January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Eighty-three
 complete prototype intervals have one aligned exact retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
 direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
@@ -12,6 +12,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
+| `EGSDisplayAddMovie` | `0x80012768` | 44 | Sets mask `2` in the movie halfword at offset 6, or returns 29 if already set |
 | `EGSDisplayBuildPoly3F` | `0x80012920` | 52 | Builds a flat triangle packet from color and coordinates |
 | `EGSDisplayBuildPoly3FT` | `0x80012954` | 76 | Builds a flat textured triangle packet from color, coordinates, and packed UV words |
 | `EGSDisplayBuildPoly3G` | `0x800129A0` | 68 | Builds a shaded triangle packet with three colors and coordinates |
@@ -204,8 +205,13 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 191 routines add **21,524 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,100 main bytes** and **52 `INIT.OVL` bytes**.
+These 192 routines add **21,568 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **28,144 main bytes** and **52 `INIT.OVL` bytes**.
+`EGSDisplayAddMovie` has one complete 44-byte match in the January prototype and
+each retail disc. The January map names it twice, and its following 24 bytes are
+the already matched `EGSDisplayDeleteMovie`. The C matches all three inputs.
+The halfword at offset 6 is the minimum observed view, not a complete original
+movie type or a claim about callers.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

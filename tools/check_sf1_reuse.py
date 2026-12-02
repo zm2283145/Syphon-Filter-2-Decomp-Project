@@ -52,7 +52,11 @@ def main():
     sf1_load = int.from_bytes(sf1_exe[0x18:0x1c], "little")
     sf2_load = int.from_bytes(sf2_exe[0x18:0x1c], "little")
     sf2_payload = sf2_exe[2048:2048 + int.from_bytes(sf2_exe[0x1c:0x20], "little")]
-    known = {row["name"] for row in sf2_config["functions"]}
+    known = {
+        (int(row["address"], 16), row["size"], row["target_sha256"]): row["name"]
+        for manifest in ("config/shared_functions.json", "config/sf2_functions.json")
+        for row in json.loads((ROOT / manifest).read_text())["functions"]
+    }
 
     spec = importlib.util.spec_from_file_location("sf1_bytematch", sf1 / "tools/bytematch.py")
     module = importlib.util.module_from_spec(spec)
@@ -79,12 +83,14 @@ def main():
             for position in aligned_hits(blob, code, 0):
                 overlay_hits.append({"path": "BIN/" + overlay.name,
                                      "file_offset": f"0x{position:X}"})
+        existing_name = known.get((hits[0], size, sha(code)))
         matches.append({
             "name": row["name"], "bytes": size,
             "sf1_address": row["address"],
             "sf2_payload_address": f"0x{hits[0]:08X}",
             "sha256": sha(code), "sf1_source_path": row["source_path"],
-            "already_imported": row["name"] in known,
+            "already_imported": existing_name is not None,
+            "sf2_existing_name": existing_name,
             "overlay_hits": overlay_hits,
         })
     matches.sort(key=lambda row: (row["already_imported"], -row["bytes"], row["name"]))
