@@ -201,7 +201,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 187 routines add **21,432 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,628 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,656 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2135,6 +2135,22 @@ match all52 bytes on all three images. Only52 receives C credit;
 callback12, known Queue entry, canonical caller172, boot and data
 receive none. Own187 /21,432, all279 previous rows/bodies/APIs
 and every unrelated private hold remain unchanged.
+
+Round 118 separately validates only public SF3-derived `DamageInit`28
+at actual `0x800892B8`, January `0x80087C24`. Before selecting
+public C, the complete canonical-setters32/root28 context60 is
+freshly unique on all three inputs, with both MAP16/16/28
+boundaries, real GP/BSS, canonical word bindings/full hashes
+and current280/594 prior JSON native-metadata gates.
+R113 used initializer28 only as native reference, never C.
+The first ordinary private and identical public complete28 now
+match all three images with unchanged general byte-extern tooling.
+Two full-word zero stores reuse canonical callback slots; separate
+minimum1 byte views receive0 and16. These are not original
+callback/global types, boolean storage, capacity, timing, ownership,
+initial contents or ABI. Only28 receives C credit: canonical32,
+boot, data and alignment add none. Own187 /21,432, all280 prior
+rows/bodies/APIs/tools/profiles and unrelated private holds stay unchanged.
 
 Rebuild against the local retail executable:
 

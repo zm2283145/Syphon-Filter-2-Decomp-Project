@@ -702,3 +702,12 @@ still supplies already-canonical queued24, excluded before body
 selection, reimport or duplicate credit. SF1-derived25 main /1,416
 plus overlay52 is unchanged; private math/SDK/stereo/master bodies
 remain unread and unretried.
+
+Round 118 separately validates only public SF3-derived `DamageInit`28
+after fresh full60 native context/current280/594 metadata gates.
+Existing SF2 callback32 supplies native full-hash/data-binding
+corroboration, not another source import or credit. Latest checked
+SF1 `44ec202b1fa87f518aed368b7e39087455cee64c` remains
+already-canonical queued24, excluded before body selection.
+SF1-derived25 main /1,416 plus overlay52 and all private
+math/SDK/stereo/master bodies remain unchanged and unretried.

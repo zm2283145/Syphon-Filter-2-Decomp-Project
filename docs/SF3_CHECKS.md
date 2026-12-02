@@ -1456,6 +1456,25 @@ units, status, ownership or ABI is inferred. All279 prior C/rows/
 APIs and unrelated private holds remain unchanged.
 SF3-derived totals become67 main /4,780.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-seven independently
+Round 118 authenticates only new public `DamageInit`28 from
+`4f5644d83fb6db043086b1127cf691e0bff02e14`, source91d37/
+header5f436/ledger501e, after own fresh full60 canonical-setters32/
+root28 uniqueALL3, both MAP16/16/28 extents, executable/MAP hashes,
+real GP/BSS, full canonical setter hashes/bindings and current280/
+594 prior JSON native-interval gates. R113's initializer28 had
+been native reference only, never C or a held nonmatch.
+Only include/byte-alias prefixes change; existing SF2 canonical
+word aliases/types and the general byte validator remain unchanged.
+First ordinary private and identical first public whole28 match
+all three SF2 inputs with default CDK/G8 and existing native-SDA/
+real GP, without PSX retry, variants, qualifiers or forcing.
+The root stores two zero words, byte0 and byte16; observed minimum
+views do not infer original types, callback signatures, ownership,
+initial contents, capacity, timing, status or ABI. Only root28
+adds C; canonical32, boot, data and alignment add none.
+All280 prior C/rows/APIs/tools/profiles and all unrelated private
+holds stay unchanged. SF3-derived totals become68 main /4,808.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-eight independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

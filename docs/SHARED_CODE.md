@@ -170,9 +170,10 @@ the resulting bytes exactly.
 | `SysFlushXA` | `0x8008F508` | `0x8008CCCC` | 40 |
 | `SysSoundSetReverbDepth` | `0x80090B7C` | `0x8008E338` | 56 |
 | `SysSoundSetShootingExciteLevel` | `0x8009107C` | `0x8008E838` | 52 |
+| `DamageInit` | `0x8008B8F4` | `0x800892B8` | 28 |
 
-Together, the SF1 and SF3 imports account for **6,196 exact main-code bytes** in
-92 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,224 exact main-code bytes** in
+93 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -220,6 +221,42 @@ counts: callback12, Queue entry, canonical caller172, boot and
 data add none. All279 old rows/bodies/APIs, own187 /21,432
 and all unrelated private holds remain unchanged.
 SF3-derived totals become67 main /4,780.
+
+Round 118 independently validates only public SF3 `DamageInit`28
+from `4f5644d83fb6db043086b1127cf691e0bff02e14`, source blob
+`91d37c69742d3ea2c5d9b6632c891eb83bcc1abf`, header
+`5f4368191d06079c7a6417cd835b35c6dfc214b6` and ledger
+`501e5e7c3567ccaa32deaabb6b41504d295db5c9`. Before reading
+that public C, full canonical-setters32/root28 context60 is
+freshly unique on all three SF2 inputs, both MAP orders give
+16/16/28 extents, and executable/MAP hashes, real startup GP/BSS,
+canonical setter32 hashes/bindings and current280/594 prior JSON
+native-interval gates pass. Only eight genuine GP fields vary;
+all other words stay fixed. R113's initializer28 was native
+reference only, not a held or failed C attempt.
+
+The two root word stores co-bind existing canonical callback
+slots actual `0x8011F18C`/`0x8011F190`, January
+`0x8011D044`/`0x8011D048`. They receive FULL zero words,
+then separate bytes actual `0x8011F8EE`/`0x8011F8ED`,
+January `0x8011D77A`/`0x8011D779`, receive0 and16.
+Only include and byte-alias prefixes change in the public C;
+existing SF2 word aliases and types are reused. First ordinary
+private6.440689s and identical first public6.3787573s whole28
+match all three inputs with default CDK/G8 and existing native-SDA/
+real GP, without PSX retry, variants, qualifiers or forcing.
+Both unaligned byte externs have compiler size1 evidence;
+the general validator and reserved `_gp` guard are unchanged.
+
+These are minimum word/byte and authored void views, not original
+global or callback types, boolean storage, capacity/limits, units,
+timing, ownership, runtime initial contents, status, formal returns,
+prototypes or ABI. BSS membership alone makes no such claim.
+All seven root instructions are reachable: LI16 at0, SW4/SW8,
+SB12/SB16, JR20/NOP24. Only28 receives C credit; canonical32,
+boot, data and alignment receive none. All280 prior rows/bodies/
+APIs/tools/profiles, own187 /21,432 and unrelated private holds
+stay unchanged. SF3-derived totals become68 main /4,808.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
