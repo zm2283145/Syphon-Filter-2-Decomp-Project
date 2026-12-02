@@ -1673,6 +1673,21 @@ SF3 head `748a8618` is freshly checked after the tooling push; its new
 public animation-init36 is queued as metadata only, not imported or credited.
 SF3-derived totals and unrelated private/stopped candidates remain unchanged.
 
+Round 134 independently qualifies the earlier native-only FogScrim20 lead
+for SF2, not SF3: full52 root20/NoSort32 is uniqueALL3/BOTHMAP20-32/
+full hashes/boot GP/current291+735 recursive native-JSON before first C.
+Only two genuine GP data fields and one reference JAL vary; all other
+words/registers/stack/delays stay fixed. No peer/private body/header/API is
+read or imported. First private5.2891527s and identical public5.5932125s
+whole20 match ALL3/default CDK/G8/native SDA/real GP, with real compiler
+size1 byte proof and no retry/variants/new flags/qualifiers/barriers/tooling.
+Raw A0 is stored to min4 word8011F4B4-Jan8011D35C, then byte1 to
+min1 flag8011EC9A-Jan8011CB02; no original types/pointee-size/Boolean/
+status-owner-priorcontents-prototype-ABI/runtime guarantee. Native32,
+entry-only callee, boot/data/alignment add zero C. Only20 earns own SF2
+credit; SF3-derived totals and unrelated private/stopped candidates stay
+unchanged/unread/unretried. Both peer heads are checked after publication.
+
 See the [shared-code batch](SHARED_CODE.md) for the seventy-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

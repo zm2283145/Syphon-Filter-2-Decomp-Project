@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.7588375,
+    "fuzzy_match_percent": 2.7608025,
     "total_code": "1017820",
-    "matched_code": "28080",
-    "matched_code_percent": 2.7588375,
+    "matched_code": "28100",
+    "matched_code_percent": 2.7608025,
     "matched_data_percent": 100.0,
-    "total_functions": 1963,
-    "matched_functions": 290,
-    "matched_functions_percent": 14.773306,
+    "total_functions": 1964,
+    "matched_functions": 291,
+    "matched_functions_percent": 14.8167,
     "complete_data_percent": 100.0,
-    "total_units": 435
+    "total_units": 437
   },
   "units": [
     {
@@ -1991,18 +1991,18 @@
       }
     },
     {
-      "name": "Unrecovered_80017810_80017E3C",
+      "name": "Unrecovered_80017810_80017974",
       "measures": {
-        "total_code": "1580",
+        "total_code": "356",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1580",
+          "size": "356",
           "metadata": {}
         }
       ],
@@ -2027,39 +2027,96 @@
         },
         {
           "name": "Unknown_8001792C",
-          "size": "92",
+          "size": "72",
           "metadata": {},
           "address": "284"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDisplayRegisterFogScrim",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayRegisterFogScrim",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/display_register_fog_scrim.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80017988_80017E3C",
+      "measures": {
+        "total_code": "1204",
+        "matched_data_percent": 100.0,
+        "total_functions": 5,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1204",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80017988",
           "size": "32",
           "metadata": {},
-          "address": "376"
+          "address": "0"
         },
         {
           "name": "Unknown_800179A8",
           "size": "72",
           "metadata": {},
-          "address": "408"
+          "address": "32"
         },
         {
           "name": "Unknown_800179F0",
           "size": "672",
           "metadata": {},
-          "address": "480"
+          "address": "104"
         },
         {
           "name": "Unknown_80017C90",
           "size": "312",
           "metadata": {},
-          "address": "1152"
+          "address": "776"
         },
         {
           "name": "Unknown_80017DC8",
           "size": "116",
           "metadata": {},
-          "address": "1464"
+          "address": "1088"
         }
       ],
       "metadata": {

@@ -831,3 +831,13 @@ inputs with existing CDK/native SDA/real GP. Two distinct minimum2 halfwords
 are cleared; no original type/layout/count-unit/prototype/ABI promise.
 After the tooling push, actual SF1 `3b9a8757` and SF3 `748a8618` heads were
 checked; SF1-derived totals and all unrelated private holds remain fixed.
+
+Round 134 resumes native-only fog-scrim20 from the deferred round131 lead.
+Own full52 with NoSort32 is unique on all three SF2 inputs; both MAP20/32,
+full hashes, boot GP and current291/735 recursive native-JSON gates pass
+before first C. First private5.2891527s and identical public5.5932125s
+whole20 match with existing CDK/G8/native SDA/real GP and size1 byte proof,
+no retries/variants/new flags/types/qualifiers/barriers/tooling. Full input
+word is stored, then byte1; no original type/ABI or callee-source promise.
+No SF1 source is selected; its totals and all unrelated private holds stay
+fixed. Both actual peer heads are refreshed after the source publication.

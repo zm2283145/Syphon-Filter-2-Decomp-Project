@@ -591,6 +591,28 @@ measured report has1,963 candidate entries and435 code units.
 Both actual peer heads are checked after each publication; all unrelated
 stopped candidates remain unread/unretried.
 
+Round 134 independently authors own `EGSDisplayRegisterFogScrim`20 from
+the previously deferred native-only lead. Complete52 root20/NoSort32 is
+strict uniqueALL3/BOTHMAP20-32/full executable-MAP hashes/boot GP/
+current291+735 recursive native-JSON before C; no peer/private body,
+header or API import. Only GP SW4/SB8 and reference JAL28 vary; all other
+words/registers/stack/delays are fixed. First ordinary private5.2891527s
+and identical public5.5932125s whole20 match ALL3/default CDK/G8/native
+SDA/real GP/real compiler size1 byte proof, without retries, variants,
+qualifiers, barriers, new flags/profiles/tooling or layout workarounds.
+Full input word is stored at8011F4B4-Jan8011D35C, then byte1 at
+8011EC9A-Jan8011CB02. Minimum4/1 views and MAP labels do not establish
+original types/pointee sizes/Boolean/status/owner/priorcontents/prototype/
+ABI/runtime guarantees. Five reachable root instructions/JR12NOP16
+only earn20 C; native NoSort32/callee/boot/data/alignment earn none.
+Own totals become191 /21,524; shared101 /6,628 and peer-derived totals
+stay fixed. Main is291 /28,100, overall292 /28,152. All291 prior C,
+rows, APIs, tools/profiles and unrelated stopped candidates are retained.
+Fresh full292 actual compilation347.248s/every-ELF comparison to both
+actual discs0.241s preserves every previous complete ELF hash. The measured
+report has1,964 candidate entries and437 code units; the newly bounded root
+changes the estimate, not the unchanged retail direct-call inventory.
+
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
 `0f2f45f447d0d35f7a2846d5a2a4454c7852b09b` and header

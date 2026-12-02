@@ -25,6 +25,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `EGSCameraSetReferenceAnim` | `0x80015C8C` | 40 | Sets the reference animation, flag, and initial frame word |
 | `EGSDisplayGetHA` | `0x80015D84` | 68 | Finds a display HA item by type, or returns the first for a negative type |
 | `EGSDisplayFlashlightInit` | `0x80017624` | 84 | Initializes display light parameters and clears four trailing words |
+| `EGSDisplayRegisterFogScrim` | `0x80017974` | 20 | Stores the full raw input word, then sets one independently bound byte to one |
 | `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | 12 | Stores the full callback-address word; corrects the former infrared-model misidentification |
 | `EGSDisplayRegisterInfraredModel` | `0x8001A734` | 12 | Stores the independently identified infrared-model address word |
 | `FindFreeCallback` | `0x8002137C` | 136 | Initializes five observed slot markers when needed, then claims the first free marker in ascending order |
@@ -203,8 +204,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 190 routines add **21,504 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,080 main bytes** and **52 `INIT.OVL` bytes**.
+These 191 routines add **21,524 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **28,100 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2385,6 +2386,29 @@ signedness, object types/sizes, count units/capacity, ownership, prior contents,
 formal prototype/ABI or runtime initialization behavior. All four root
 instructions are reachable; only16 earns C. Canonical116/boot/data/alignment
 add zero, and unrelated stopped candidates remain unread/unretried.
+
+Round 134 resumes the deferred, native-only fog-scrim lead and independently
+authors `EGSDisplayRegisterFogScrim`20 at actual `0x80017974`,
+January `0x800178E4`. Before C, complete52 with adjoining NoSort32 is
+unique on all three inputs; both MAP20/32 extents, executable/MAP hashes,
+real startup GP and current291 plus735 recursive prior JSON gates pass.
+Only genuine GP SW4/SB8 and reference JAL28 address fields vary; literal1,
+registers, stack and all delay/other words stay fixed. SF3's native exclusion
+is not SF2 proof, and no peer/private C, header or API is imported.
+
+First ordinary private5.2891527s and identical first public5.5932125s
+whole20 match all three inputs with default CDK/G8/native SDA/real GP.
+The compiler proves the size1 byte view through the existing byte gate;
+no PSX retry, variants, qualifiers, barriers, new flags/profiles or tooling.
+Full raw A0 is stored to minimum4 word actual `0x8011F4B4`, January
+`0x8011D35C`, then literal1 to minimum1 byte actual `0x8011EC9A`,
+January `0x8011CB02`. MAP gFogInfo/gFogScrimFlag labels alone establish
+no original argument/global/pointee types/sizes, Boolean/status, owner,
+prior contents, formal prototype/ABI or runtime behavior. No root calls,
+reads, guards, dereferences or normalization. Five reachable instructions
+include JR12/NOP16; only20 earns C. Native NoSort32/entry-only callee,
+boot/data/alignment add none; all291 old C/rows/APIs/tools/profiles and
+unrelated stopped candidates stay unchanged/unread/unretried.
 
 Rebuild against the local retail executable:
 

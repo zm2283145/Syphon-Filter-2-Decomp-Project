@@ -735,6 +735,8 @@ extern uint32_t sf_terrain_fog_word;
 extern uint32_t sf_registered_level_word;
 extern uint16_t sf_move_request_count_halfword;
 extern uint16_t sf_previous_move_request_halfword;
+extern uint32_t sf_fog_scrim_info_word;
+extern uint8_t sf_fog_scrim_registered_byte;
 void sf_level_objective_delay_call_view(uint32_t value);
 extern uint8_t sf_level_contact_delayed_entry[];
 void sf_level_replace_contact_message_view(uint32_t value);
@@ -852,6 +854,7 @@ void GameSysFrameInit(void);
 void EGSDisplaySetTerrainFog(uint32_t first, uint32_t second);
 void EGSDisplayRegisterLevel(uint32_t value);
 void SYSGameInit(void);
+void EGSDisplayRegisterFogScrim(uint32_t value);
 uint32_t sf_level_model_lookup_call_view(SfAddress header, uint32_t value,
                                        uint32_t *output);
 uint32_t LevelGetMenuHogHeader(void);
