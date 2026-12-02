@@ -1167,15 +1167,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "NPCInitData",
       "file": "BIN/INIT.OVL",
       "offset": "0xbdd8",
@@ -1209,6 +1200,60 @@
       "size": 188,
       "sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
       "source_path": "src/recovered/overlay_init_round65.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_05004",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x5004",
+      "size": 148,
+      "sha256": "cd3bbe0d6195b9356f856256c8527e0553cf9424f730709d58a79b31aa719679",
+      "source_path": "src/recovered/overlay_menu_round64.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "InitFunction_0C6B4",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xc6b4",
+      "size": 176,
+      "sha256": "6344ee989af830e6300beae03da34c404f9a17f4e4bdcf1a3e2b3466f1a1446e",
+      "source_path": "src/recovered/overlay_init_round67.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "SpriteSetupInterface",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xd688",
+      "size": 168,
+      "sha256": "f8b8638ddab4b55b163c4d3874e1d7a43cf4f6b83b8eddcf11534ac839c8f8c5",
+      "source_path": "src/recovered/overlay_init_round68.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "InitMasters",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xdc5c",
+      "size": 148,
+      "sha256": "30b1550c781f39a3f9a35650930eac3232e46cf8aca70dea0ec1c0966aae443c",
+      "source_path": "src/recovered/overlay_init_round69.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iMenuChangeSlider",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x19d4",
+      "size": 132,
+      "sha256": "1ccb68b6f24290c4e21800385010b1cb83bfc258ffa47966b86a973d9e4e7570",
+      "source_path": "src/recovered/overlay_menu_round71.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

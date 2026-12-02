@@ -914,3 +914,7 @@ After the `SetNextTickAllowMsgLongText` and current overlay source batch, SF1
 continuation `27f2207` yielded 222 exact functions, 24 unique SF2 main-code
 hits, and zero uncovered hits. Its source ledger had changed since its last
 build. The SF1 checkout was read-only.
+
+After the next 640-byte SF2 overlay code batch, SF1 continuation `27f2207`
+still had 222 exact functions and 24 unique SF2 main-code hits, with zero
+uncovered hits. Its source ledger had changed since build; SF1 stayed read-only.

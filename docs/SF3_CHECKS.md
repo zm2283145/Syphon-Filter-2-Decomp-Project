@@ -1754,3 +1754,7 @@ candidates, 105 unique SF2 main-code hits, and zero new uncovered spans.
 The corresponding SF3 check at `1135461` scanned 300 named candidates and
 found 105 unique SF2 main-code hits, with zero uncovered hits. SF3 remained
 read-only.
+
+SF3 continuation `2154517` had 301 named candidates, 105 unique SF2
+main-code hits, and zero uncovered hits after the same overlay batch. SF3
+stayed read-only.

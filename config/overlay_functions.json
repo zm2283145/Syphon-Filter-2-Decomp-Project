@@ -2033,20 +2033,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "scope": "init_overlay",
-      "address": "0x801666f4",
-      "size": 52,
-      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "target_file": "BIN/INIT.OVL",
-      "target_file_offset": "0xde7c",
-      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/frame.c",
-      "linker_symbols": {},
-      "assembler_flags": [],
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
-    },
-    {
       "name": "NPCInitData",
       "scope": "init_overlay",
       "address": "0x80164650",
@@ -2116,6 +2102,118 @@
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MenuFunction_05004",
+      "scope": "menu_overlay",
+      "address": "0x80147154",
+      "size": 148,
+      "target_sha256": "cd3bbe0d6195b9356f856256c8527e0553cf9424f730709d58a79b31aa719679",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x5004",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round64.c",
+      "linker_symbols": {
+        "menuNames_8012F624": "0x8012F624",
+        "menuExtension_801424E4": "0x801424E4",
+        "MenuCallee_800F8258": "0x800F8258"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "InitFunction_0C6B4",
+      "scope": "init_overlay",
+      "address": "0x80164f2c",
+      "size": 176,
+      "target_sha256": "6344ee989af830e6300beae03da34c404f9a17f4e4bdcf1a3e2b3466f1a1446e",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xc6b4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round67.c",
+      "linker_symbols": {
+        "initAllocLength_8011F24C": "0x8011F24C",
+        "initAllocBytes_8011F250": "0x8011F250",
+        "EGSMemMalloc": "0x80025AD0",
+        "EGSMiscMemset": "0x80025E40"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SpriteSetupInterface",
+      "scope": "init_overlay",
+      "address": "0x80165f00",
+      "size": 168,
+      "target_sha256": "f8b8638ddab4b55b163c4d3874e1d7a43cf4f6b83b8eddcf11534ac839c8f8c5",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xd688",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round68.c",
+      "linker_symbols": {
+        "spriteInterfaceTable_80168954": "0x80168954",
+        "InitCallee_80165DE8": "0x80165DE8",
+        "InitCallee_8002576C": "0x8002576C",
+        "InitCallee_80165E48": "0x80165E48",
+        "InitCallee_80165D48": "0x80165D48"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "InitMasters",
+      "scope": "init_overlay",
+      "address": "0x801664d4",
+      "size": 148,
+      "target_sha256": "30b1550c781f39a3f9a35650930eac3232e46cf8aca70dea0ec1c0966aae443c",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xdc5c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round69.c",
+      "linker_symbols": {
+        "initObjectCount_8011ED0C": "0x8011ED0C",
+        "initObjectIndex_8011ED0E": "0x8011ED0E",
+        "initObjectArray_8011F4B8": "0x8011F4B8",
+        "initObjectArray2_8011F4D4": "0x8011F4D4",
+        "EGSMemMalloc": "0x80025AD0"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "scope": "init_overlay",
+      "address": "0x801666f4",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xde7c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/frame.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iMenuChangeSlider",
+      "scope": "menu_overlay",
+      "address": "0x80143b24",
+      "size": 132,
+      "target_sha256": "1ccb68b6f24290c4e21800385010b1cb83bfc258ffa47966b86a973d9e4e7570",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x19d4",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round71.c",
+      "linker_symbols": {
+        "MenuCallee_80057A98": "0x80057A98"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     }
   ]

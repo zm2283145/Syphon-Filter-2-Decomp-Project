@@ -27,6 +27,12 @@ jobs:
         run: python tools/match_title_modes.py --verify
       - name: Rebuild TITLE movie data from C
         run: python tools/match_title_movies.py --verify
+      - name: Rebuild TITLE filename pointer data from C
+        run: python tools/match_title_filename_array.py --verify
+      - name: Rebuild TITLE multiplayer mode data from C
+        run: python tools/match_title_mp_mode.py --verify
+      - name: Rebuild TITLE cheat-key data from C
+        run: python tools/match_title_cheat_keys.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

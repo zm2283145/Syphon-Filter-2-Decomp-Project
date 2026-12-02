@@ -87,6 +87,9 @@ def expected_overlay_units():
     data_rebuilders = {
         "mModes": ("src/recovered/title_modes.c", "title_modes_data"),
         "mTitleModeMovies": ("src/recovered/title_movies.c", "title_movies_data"),
+        "mFilenameArray": ("src/recovered/title_filename_array.c", "title_filename_array_data"),
+        "mTitleMpMode_mMpPositions": ("src/recovered/title_mp_mode_data.c", "title_mp_mode_data"),
+        "mTitleCheatKeys": ("src/recovered/title_cheat_keys.c", "title_cheat_keys_data"),
     }
     for section in data["confirmed_data"]:
         filename, start, end = (section["file"], section["start"], section["end"])

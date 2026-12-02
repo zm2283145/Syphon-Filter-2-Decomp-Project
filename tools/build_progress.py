@@ -55,6 +55,9 @@ def build(executable):
 
     subprocess.run([sys.executable, "tools/match_title_modes.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_movies.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_filename_array.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_mode.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_cheat_keys.py"], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
@@ -91,7 +94,10 @@ def build(executable):
         if unit["recovered"]:
             if unit["kind"] == "data":
                 binary = {"mModes": "mModes.bin",
-                          "mTitleModeMovies": "movies.bin"}[unit["name"]]
+                          "mTitleModeMovies": "movies.bin",
+                          "mFilenameArray": "movies.bin",
+                          "mTitleMpMode_mMpPositions": "movies.bin",
+                          "mTitleCheatKeys": "movies.bin"}[unit["name"]]
                 compiled = (ROOT / "local/build" / unit["manifest"] / binary).read_bytes()
                 if compiled != payload or sha256(compiled) != unit["target_sha256"]:
                     raise ValueError(f"Source-built {unit['name']} differs from retail data")

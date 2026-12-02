@@ -60,6 +60,54 @@ def verify_relocated_title_modes(section: dict, region: bytes, prototype: bytes,
         raise ValueError("TITLE mModes value/pointer alignment changed")
 
 
+def verify_title_small_table(section: dict, region: bytes, prototype: bytes,
+                             map_bytes: bytes) -> None:
+    """Corroborate three source-built TITLE subranges with the January MAP."""
+    names: dict[int, set[str]] = {}
+    for address, symbol in re.findall(
+            r"^\s*([0-9A-F]{8}) ([A-Za-z_][A-Za-z_0-9]*)\s*$",
+            map_bytes.decode("ascii"), flags=re.MULTILINE):
+        names.setdefault(int(address, 16), set()).add(symbol)
+    name = section["name"]
+    old = prototype[section["prototype_start"]:section["prototype_end"]]
+    if len(old) != len(region) and name != "mTitleCheatKeys":
+        raise ValueError(f"TITLE {name}: prototype/retail size differs")
+    if name == "mFilenameArray":
+        if (section["start"], section["end"], section["prototype_start"],
+                section["prototype_end"]) != (0xAD6C, 0xADA8, 0xA95C, 0xA998):
+            raise ValueError("TITLE filename pointer bounds changed")
+        if not all(symbol in names.get(address, set()) for address, symbol in (
+                (0x8015781C, "mFilenameArray"), (0x80157858, "mFileHeader"),
+                (0x80158250, "mFileList"))):
+            raise ValueError("TITLE filename pointer MAP owner changed")
+        for index in range(15):
+            at = index * 4
+            if (int.from_bytes(old[at:at + 4], "little") != 0x80158250 + index * 40
+                    or int.from_bytes(region[at:at + 4], "little") != 0x80157118 + index * 40):
+                raise ValueError("TITLE filename pointer stride changed")
+    elif name == "mTitleMpMode_mMpPositions":
+        if (section["start"], section["end"], section["prototype_start"],
+                section["prototype_end"]) != (0xB6B0, 0xB6D4, 0xB280, 0xB2A4):
+            raise ValueError("TITLE multiplayer table bounds changed")
+        if not all(symbol in names.get(address, set()) for address, symbol in (
+                (0x80158140, "mTitleMpMode"), (0x8015815C, "mMpPositions"),
+                (0x80158164, "mMpModes"))):
+            raise ValueError("TITLE multiplayer table MAP owners changed")
+        if region != old:
+            raise ValueError("TITLE multiplayer table differs from mapped prototype")
+    elif name == "mTitleCheatKeys":
+        if (section["start"], section["end"], section["prototype_start"],
+                section["prototype_end"]) != (0xB794, 0xB7C4, 0xB364, 0xB390):
+            raise ValueError("TITLE cheat-key table bounds changed")
+        if not all(symbol in names.get(address, set()) for address, symbol in (
+                (0x80158224, "mTitleCheatKeys"), (0x80158250, "mFileList"))):
+            raise ValueError("TITLE cheat-key table MAP owner changed")
+        if len(region) != 48 or len(old) != 44 or old[4:12] != region[8:16] or old[12:40] != region[20:48]:
+            raise ValueError("TITLE cheat-key table retained fields differ from prototype")
+    else:
+        raise ValueError(f"Unknown TITLE small table: {name}")
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -83,11 +131,17 @@ def verify(root: Path, scope: dict) -> dict:
                 raise ValueError(f"{key}: unexpected movie.{section} MAP length {matches}")
 
     confirmed_bytes = 0
+    occupied: dict[str, list[tuple[int, int]]] = {}
     for section in scope["confirmed_data"]:
         data = retail[section["file"]]
         start, end = section["start"], section["end"]
         if not (0 <= start < end <= len(data)):
             raise ValueError(f"{section['file']}: invalid data range [{start}, {end})")
+        intervals = occupied.setdefault(section["file"], [])
+        if any(max(start, prior_start) < min(end, prior_end)
+               for prior_start, prior_end in intervals):
+            raise ValueError(f"{section['file']}: confirmed data ranges overlap")
+        intervals.append((start, end))
         region = data[start:end]
         if sha256(region) != section["sha256"]:
             raise ValueError(f"{section['file']}: data region SHA256 mismatch")
@@ -95,6 +149,11 @@ def verify(root: Path, scope: dict) -> dict:
         if validation == "source_rebuilt_title_movies":
             if section.get("name") != "mTitleModeMovies" or len(region) != 216:
                 raise ValueError("TITLE movie descriptor range changed")
+        elif validation in {"source_rebuilt_title_filename_array",
+                            "source_rebuilt_title_mp_mode",
+                            "source_rebuilt_title_cheat_keys"}:
+            prototype = references[section["prototype_file"]]
+            verify_title_small_table(section, region, prototype, references["jan_2000_map"])
         elif validation == "exact_prototype":
             prototype = references[section["prototype_file"]]
             p_start, p_end = section["prototype_start"], section["prototype_end"]
@@ -121,6 +180,9 @@ def verify(root: Path, scope: dict) -> dict:
     rebuilders = {
         "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),
         "mTitleModeMovies": ("config/title_movies_data.json", "tools/match_title_movies.py"),
+        "mFilenameArray": ("config/title_filename_array_data.json", "tools/match_title_filename_array.py"),
+        "mTitleMpMode_mMpPositions": ("config/title_mp_mode_data.json", "tools/match_title_mp_mode.py"),
+        "mTitleCheatKeys": ("config/title_cheat_keys_data.json", "tools/match_title_cheat_keys.py"),
     }
     rebuilt = [section for section in scope["confirmed_data"]
                if section.get("name") in rebuilders]
