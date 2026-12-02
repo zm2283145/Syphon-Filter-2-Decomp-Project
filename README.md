@@ -1,6 +1,7 @@
 # Syphon Filter 2 Decomp Project
 
-[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCUS_944.51_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
+[![Main code ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCUS_944.51_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=main_code)
+[![Overlay code ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCUS_944.51_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=overlay_code)
 
 An early, source-only research project for decompiling the **NTSC-U retail**
 Syphon Filter 2 PlayStation release. The two retail discs are separate input and
@@ -48,14 +49,15 @@ results, evidence levels, and next steps.
 ## ByteMatch tracker
 
 The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
-tracks `SCUS_944.51_MAIN`, the shared NTSC-U retail main executable. The
-full-scope objdiff report covers **1,017,820 code bytes** and counts the
-**28,616 bytes** reproduced by authored C (about **2.811%**). Unrecovered code
-remains in the denominator. The report now lists **1,964 candidate function
-entries** from retail direct-call targets, explicit recovered entries and a few
-gap prefixes; that is an estimate, since indirect-only functions and exact
-boundaries are still being mapped. See [tracker setup](docs/BYTEMATCH.md)
-and [code-scope evidence](docs/RETAIL_CODE_SCOPE.md).
+tracks `SCUS_944.51_MAIN` with three categories: **main code**, **overlay
+code**, and **overlay data**. The main category covers **1,017,820 bytes** with
+**28,616 bytes** reproduced by authored C (about **2.811%**). Four retail
+overlays add **157,384 scoped code bytes**, currently **52 matched bytes**.
+Confirmed initialized `MOVIE.OVL` data adds **4,160 scoped bytes**, currently
+**0 matched bytes**. Unrecovered bytes remain in each denominator; unresolved
+data and BSS are excluded. Main-code function entries are an estimate from
+direct-call targets and exact matches. See [tracker setup](docs/BYTEMATCH.md),
+[main-code evidence](docs/RETAIL_CODE_SCOPE.md), and [overlay boundaries](docs/OVERLAY_CODE_SCOPE.md).
 
 Locally supplied [developer design documents](docs/DEVELOPER_DOCUMENTS.md)
 provide additional level, script, and behavior leads; their original files

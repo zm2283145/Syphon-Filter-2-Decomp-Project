@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "target": "SF2 NTSC-U retail Disc 1 and Disc 2",
+  "coordinate_system": "Half-open byte offsets in the extracted BIN/*.OVL files; these are not runtime RAM addresses",
+  "source_map": "January 17, 2000 prototype SYPHON.MAP; prototype section boundaries are comparison evidence, not retail offsets",
+  "overlays": [
+    {
+      "name": "INIT",
+      "file": "BIN/INIT.OVL",
+      "sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "code_start": "0x560",
+      "code_end": "0xFEF8",
+      "code_sha256": "412ab0b65cc1fba587d05bb280c6feccb220b01fa2e44a215509ad8edffe09a0",
+      "prototype_text_start": "0x630",
+      "prototype_text_end": "0x10590",
+      "boundary_evidence": "Rdata path string ends at 0x55F; valid first instruction at 0x560. Last return JR RA at 0xFEF0 with delay-slot NOP at 0xFEF4; pointer table begins at 0xFEF8."
+    },
+    {
+      "name": "MENU",
+      "file": "BIN/MENU.OVL",
+      "sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "code_start": "0x458",
+      "code_end": "0x8AE0",
+      "code_sha256": "4e7837b7ff994fd36647ab0054d3487272a861b1ffd58ad56c11701f8eeb9c74",
+      "prototype_text_start": "0x478",
+      "prototype_text_end": "0x8910",
+      "boundary_evidence": "Rdata pointer table ends at 0x457; prologue begins at 0x458. Last return JR RA at 0x8AD4 with delay-slot NOP at 0x8AD8, another NOP at 0x8ADC; data begins with 0xFFFFFFFF at 0x8AE0."
+    },
+    {
+      "name": "MOVIE",
+      "file": "BIN/MOVIE.OVL",
+      "sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "code_start": "0x340",
+      "code_end": "0x4580",
+      "code_sha256": "ac41fd33a9e178bb26e44dba142bca4f1b3229373b91929b0ebc02c9f21c18b0",
+      "prototype_text_start": "0x350",
+      "prototype_text_end": "0x45D0",
+      "boundary_evidence": "Rdata string and padding end at 0x33F; instruction begins at 0x340. Last JR T2 stub at 0x4574 has delay-slot ADDIU at 0x4578 and NOP padding at 0x457C. Retail data [0x4580,0x55C0) exactly equals mapped January prototype data [0x45D0,0x5610)."
+    },
+    {
+      "name": "TITLE",
+      "file": "BIN/TITLE.OVL",
+      "sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "code_start": "0x7A0",
+      "code_end": "0xAC08",
+      "code_sha256": "7fabf23b0b9261a5847a92eaaa791ca236b8e447dc070472e2a8b8023d2e1abe",
+      "prototype_text_start": "0x800",
+      "prototype_text_end": "0xA810",
+      "boundary_evidence": "Rdata pointer table and padding end at 0x79F; instruction begins at 0x7A0. Last return JR RA at 0xABFC with delay-slot NOP at 0xAC00, another NOP at 0xAC04; 0x801587B4 and subsequent address-like words form a data table at 0xAC08."
+    }
+  ],
+  "credited_exact_c": [
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xDE7C",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/shared_functions.json"
+    }
+  ]
+}

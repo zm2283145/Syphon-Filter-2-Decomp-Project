@@ -1,4 +1,4 @@
-"""Build a full-scope objdiff report from a locally supplied SF2 retail EXE.
+"""Build a scoped objdiff report from locally supplied SF2 retail files.
 
 The executable, target ELF slices, compiled objects, and generated objdiff
 configuration remain ignored under local/. Only the metadata-only report and
@@ -14,8 +14,9 @@ import sys
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
-from elf32 import function_bytes, write_text_elf
+from elf32 import function_bytes, write_data_elf, write_text_elf
 from match_shared import target_code
+from overlay_progress import expected_overlay_units, verify_overlay_inputs
 
 
 MANIFESTS = ("shared_functions", "sf2_functions")
@@ -34,6 +35,7 @@ def build(executable):
     image = executable.read_bytes()
     if scan_direct_call_targets(image, config) != call_targets(config):
         raise ValueError("Tracked JAL targets differ from the supplied retail code")
+    overlays = verify_overlay_inputs(executable)
     objdiff = bootstrap()
     units = []
     output = ROOT / "local/build/bytematch" / config["version"]
@@ -63,7 +65,8 @@ def build(executable):
                     or function_bytes(base_path, unit["name"]) != target
                     or sha256(target) != unit["target_sha256"]):
                 raise ValueError(f"Stale or nonmatching build: {unit['name']}")
-            metadata = {"source_path": unit["source_path"]}
+            metadata = {"source_path": unit["source_path"],
+                        "progress_categories": ["main_code"]}
         else:
             target_path = output / f"{unit['name']}.elf"
             write_text_elf(target_path, target, address, functions=[
@@ -71,7 +74,36 @@ def build(executable):
                 for symbol in unit["symbols"]
             ])
             base_path = None
+            metadata = {"auto_generated": True,
+                        "progress_categories": ["main_code"]}
+        row = {"name": unit["name"], "target_path": str(target_path),
+               "metadata": metadata}
+        if base_path is not None:
+            row["base_path"] = str(base_path)
+        units.append(row)
+
+    for unit in expected_overlay_units():
+        payload = overlays[unit["file"]][unit["file_offset"]:
+                                          unit["file_offset"] + unit["size"]]
+        if unit["recovered"]:
+            directory = ROOT / "local/build" / unit["manifest"] / unit["name"]
+            target_path, base_path = directory / "target.elf", directory / "base.elf"
+            if (function_bytes(target_path, unit["name"]) != payload
+                    or function_bytes(base_path, unit["name"]) != payload
+                    or sha256(payload) != unit["target_sha256"]):
+                raise ValueError(f"Stale or nonmatching overlay build: {unit['name']}")
+            metadata = {"source_path": unit["source_path"]}
+        else:
+            target_path = output / f"{unit['name']}.elf"
+            if unit["kind"] == "code":
+                write_text_elf(target_path, payload, unit["file_offset"],
+                               functions=[(symbol["name"], symbol["offset"], symbol["size"])
+                                          for symbol in unit["symbols"]])
+            else:
+                write_data_elf(target_path, payload)
+            base_path = None
             metadata = {"auto_generated": True}
+        metadata["progress_categories"] = [unit["category"]]
         row = {"name": unit["name"], "target_path": str(target_path),
                "metadata": metadata}
         if base_path is not None:
@@ -79,14 +111,20 @@ def build(executable):
         units.append(row)
 
     (output / "objdiff.json").write_text(json.dumps({
-        "build_target": False, "build_base": False, "units": units,
+        "build_target": False, "build_base": False,
+        "progress_categories": [
+            {"id": "main_code", "name": "Main executable code"},
+            {"id": "overlay_code", "name": "Overlay code"},
+            {"id": "overlay_data", "name": "Overlay data"},
+        ],
+        "units": units,
     }, indent=2) + "\n", encoding="utf-8")
     report_path = output / "report.json"
     subprocess.run([str(objdiff), "report", "generate", "-p", str(output),
                     "-o", str(report_path), "-f", "json-pretty"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/bytematch.py", "--stage-report",
                     str(report_path), "--target-exe", str(executable)], cwd=ROOT, check=True)
-    print(f"Staged full-scope ByteMatch report from {len(units)} code units.")
+    print(f"Staged ByteMatch report from {len(units)} code/data units.")
 
 
 def main():

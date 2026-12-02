@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "retail_version": "SCUS_944.51",
+  "offset_convention": "half-open byte offsets in extracted OVL files; BSS is not matching data",
+  "retail_discs": [
+    "analysis/disc1/extracted/BIN",
+    "analysis/disc3/extracted/BIN"
+  ],
+  "retail_files": {
+    "INIT.OVL": {
+      "size": 72592,
+      "sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7"
+    },
+    "MENU.OVL": {
+      "size": 38240,
+      "sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac"
+    },
+    "MOVIE.OVL": {
+      "size": 23024,
+      "sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7"
+    },
+    "TITLE.OVL": {
+      "size": 53032,
+      "sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d"
+    }
+  },
+  "prototype_references": {
+    "dec_21_1999_disc1_map": {
+      "path": "analysis/disc4/extracted/SYPHON.MAP",
+      "sha256": "04056fbe24873b48c76f36fe01d8868db7f57290b00a87d5cfb90ebadd2f50f0"
+    },
+    "jan_2000_map": {
+      "path": "analysis/disc8_1/extracted/SYPHON.MAP",
+      "sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6"
+    },
+    "jan_2000_movie": {
+      "path": "analysis/disc8_1/extracted/BIN/MOVIE.OVL",
+      "size": 23104,
+      "sha256": "d1b3d0ea61644c249376212cf238d823febccac515c288d90bd6655e29343383"
+    }
+  },
+  "confirmed_data": [
+    {
+      "file": "MOVIE.OVL",
+      "section": "data",
+      "start": 17792,
+      "end": 21952,
+      "sha256": "7da373080711e238009e14644f7dbb19efe85b92b2e0abf193bd38b950930c25",
+      "prototype_file": "jan_2000_movie",
+      "prototype_start": 17872,
+      "prototype_end": 22032,
+      "evidence": "Both prototype MAPs give movie.data length 0x1040 and movie.bss length 0x430; Jan prototype data is byte-identical to this retail range; retail suffix is exactly 0x430 zero bytes."
+    }
+  ],
+  "confirmed_bss": [
+    {
+      "file": "MOVIE.OVL",
+      "start": 21952,
+      "end": 23024,
+      "evidence": "0x430-byte zero suffix, equal to movie.bss in both prototype MAPs; excluded from data progress."
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "INIT.OVL",
+      "sections": ["rdata", "data", "bss"],
+      "candidate_data_start": 65272,
+      "reason": "Disassembly identifies a pointer table after code at 0xFEF8; the retail data end and BSS start are not proven, and prototype section sizes differ."
+    },
+    {
+      "file": "MENU.OVL",
+      "sections": ["rdata", "data", "bss"],
+      "candidate_data_start": 35552,
+      "reason": "Disassembly ends with a NOP at 0x8ADC, suggesting data starts at 0x8AE0; no independent retail section table confirms its end."
+    },
+    {
+      "file": "MOVIE.OVL",
+      "sections": ["rdata"],
+      "reason": "The retail rdata/text boundary is not yet independently established."
+    },
+    {
+      "file": "TITLE.OVL",
+      "sections": ["rdata", "data", "bss"],
+      "candidate_data_start": 44040,
+      "reason": "Disassembly ends with a NOP at 0xAC04 and pointer-like data begins at 0xAC08; prototype data/BSS sizes differ and the retail end is unknown."
+    }
+  ],
+  "matched_data_bytes": 0
+}

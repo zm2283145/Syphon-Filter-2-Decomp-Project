@@ -1,4 +1,4 @@
-"""Stage and verify the retail main-code objdiff report for ByteMatch."""
+"""Stage and verify the retail code/data objdiff report for ByteMatch."""
 
 import argparse
 import hashlib
@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import struct
+import subprocess
 from pathlib import Path, PurePosixPath
 
 
@@ -20,19 +21,14 @@ def sha256(data):
 
 def source_digest():
     digest = hashlib.sha256()
-    paths = []
-    for folder in ("src", "include", "config", "tools"):
-        directory = ROOT / folder
-        if directory.exists():
-            paths.extend(
-                path for path in directory.rglob("*")
-                if path.is_file()
-                and "progress" not in path.relative_to(ROOT).parts
-                and "__pycache__" not in path.parts
-                and path.suffix != ".pyc"
-            )
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", "src", "include", "config", "tools"],
+        cwd=ROOT).split(b"\0")
+    paths = [ROOT / os.fsdecode(path) for path in tracked if path]
     for path in sorted(paths):
         relative = path.relative_to(ROOT).as_posix()
+        if "progress" in path.relative_to(ROOT).parts or path.suffix == ".pyc":
+            continue
         data = path.read_bytes().replace(b"\r\n", b"\n")
         digest.update(relative.encode() + b"\0" + bytes.fromhex(sha256(data)))
     return digest.hexdigest()
@@ -155,17 +151,28 @@ def verify_target(path, config):
 
 
 def validate_report(report, expected_total, config):
+    from overlay_progress import expected_overlay_units
+
     if not isinstance(report, dict) or not isinstance(report.get("version"), int):
         raise ValueError("Expected a versioned objdiff JSON report")
     measures = report.get("measures", {})
     total = int(measures.get("total_code", -1))
     matched = int(measures.get("matched_code", -1))
-    if total != expected_total or not 0 <= matched <= total:
+    overlay = expected_overlay_units()
+    overlay_code = [unit for unit in overlay if unit["kind"] == "code"]
+    overlay_data = [unit for unit in overlay if unit["kind"] == "data"]
+    expected_code = expected_total + sum(unit["size"] for unit in overlay_code)
+    expected_data = sum(unit["size"] for unit in overlay_data)
+    if total != expected_code or not 0 <= matched <= total:
         raise ValueError("Objdiff code totals do not match the configured retail scope")
+    if (int(measures.get("total_data", -1)) != expected_data
+            or int(measures.get("matched_data", 0)) != 0):
+        raise ValueError("Objdiff data totals do not match the confirmed overlay scope")
     units = report.get("units")
-    expected = expected_units(config)
+    expected = [{**unit, "kind": "code", "category": "main_code"}
+                for unit in expected_units(config)] + overlay
     if not isinstance(units, list) or len(units) != len(expected):
-        raise ValueError("Objdiff report does not cover every retail code unit")
+        raise ValueError("Objdiff report does not cover every retail code/data unit")
     expected_function_count = sum(len(unit["symbols"]) for unit in expected)
     expected_matched_functions = sum(unit["recovered"] for unit in expected)
     if (int(measures.get("total_functions", -1)) != expected_function_count
@@ -175,10 +182,12 @@ def validate_report(report, expected_total, config):
         if not isinstance(unit, dict) or unit.get("name") != planned["name"]:
             raise ValueError("Objdiff unit names or order differ from the retail partition")
         measures = unit.get("measures", {})
-        if (int(measures.get("total_code", -1)) != planned["size"]
+        if (int(measures.get("total_code" if planned["kind"] == "code"
+                             else "total_data", -1)) != planned["size"]
                 or int(measures.get("matched_code", 0)) !=
                 (planned["size"] if planned["recovered"] else 0)
-                or int(measures.get("total_functions", -1)) != len(planned["symbols"])
+                or int(measures.get("matched_data", 0)) != 0
+                or int(measures.get("total_functions", 0)) != len(planned["symbols"])
                 or int(measures.get("matched_functions", 0)) !=
                 (1 if planned["recovered"] else 0)):
             raise ValueError(f"Incorrect matched bytes for {planned['name']}")
@@ -189,6 +198,8 @@ def validate_report(report, expected_total, config):
                 [(symbol["name"], symbol["size"]) for symbol in planned["symbols"]]):
             raise ValueError(f"Incorrect function entries for {planned['name']}")
         metadata = unit.get("metadata", {})
+        if metadata.get("progress_categories") != [planned["category"]]:
+            raise ValueError(f"Incorrect progress category for {planned['name']}")
         if planned["recovered"]:
             source = metadata.get("source_path")
             if source != planned["source_path"]:
@@ -204,6 +215,27 @@ def validate_report(report, expected_total, config):
     if matched != sum(unit["size"] for unit in expected if unit["recovered"]):
         raise ValueError("Report matched-code total differs from exact recovered functions")
 
+    categories = report.get("categories")
+    category_specs = [
+        ("main_code", expected_total,
+         sum(unit["size"] for unit in expected if unit["category"] == "main_code"
+             and unit["recovered"]), 0),
+        ("overlay_code", sum(unit["size"] for unit in overlay_code),
+         sum(unit["size"] for unit in overlay_code if unit["recovered"]), 0),
+        ("overlay_data", 0, 0, expected_data),
+    ]
+    if not isinstance(categories, list) or len(categories) != len(category_specs):
+        raise ValueError("Objdiff report lacks the three progress categories")
+    for category, (category_id, code_bytes, matched_bytes, data_bytes) in zip(
+            categories, category_specs):
+        values = category.get("measures", {})
+        if (category.get("id") != category_id
+                or int(values.get("total_code", 0)) != code_bytes
+                or int(values.get("matched_code", 0)) != matched_bytes
+                or int(values.get("total_data", 0)) != data_bytes
+                or int(values.get("matched_data", 0)) != 0):
+            raise ValueError(f"Incorrect {category_id} category totals")
+
     def metadata_only(value):
         if isinstance(value, dict):
             for key, child in value.items():
@@ -218,6 +250,8 @@ def validate_report(report, expected_total, config):
 
 
 def prepare(config):
+    from overlay_progress import CODE_SCOPE, DATA_SCOPE
+
     version = config["version"]
     folder = ROOT / config["report_directory"] / version
     report_path = folder / "report.json"
@@ -235,6 +269,8 @@ def prepare(config):
         "code_start": f"0x{start:08X}",
         "code_end_exclusive": f"0x{end:08X}",
         "code_sha256": expected_code_hash,
+        "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
+        "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
     validate_report(json.loads(raw), end - start, config)
@@ -267,11 +303,14 @@ def main():
         print(f"Recorded {len(addresses)} unique in-scope retail JAL destinations")
         return
     if args.stage_report:
+        from overlay_progress import CODE_SCOPE, DATA_SCOPE, verify_overlay_inputs
+
         if not args.target_exe:
             parser.error("--stage-report requires --target-exe")
         if not config["matching_build_ready"]:
             raise ValueError("First establish the retail code scope and matching build")
         expected_total = verify_target(args.target_exe, config)
+        verify_overlay_inputs(args.target_exe)
         raw = args.stage_report.read_bytes()
         validate_report(json.loads(raw), expected_total, config)
         start, end, expected_code_hash = scope(config)
@@ -285,9 +324,11 @@ def main():
             "code_start": f"0x{start:08X}",
             "code_end_exclusive": f"0x{end:08X}",
             "code_sha256": expected_code_hash,
+            "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
+            "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
         }
-        (folder / "provenance.json").write_text(
-            json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
+        (folder / "provenance.json").write_bytes(
+            (json.dumps(provenance, indent=2) + "\n").encode("utf-8")
         )
     output = prepare(config)
     ready = output is not None

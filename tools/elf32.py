@@ -90,3 +90,33 @@ def write_text_elf(path, code, address, function=None, functions=None):
     data[:52] = ident + struct.pack('<HHIIIIIHHHHHH', 2, 8, 1, address, 0, shoff, 0x1001, 52, 0, 0, 40, 5, 4)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_bytes(data)
+
+
+def write_data_elf(path, payload):
+    """Wrap a verified local byte range as relocatable target-only ELF .data."""
+    names = b'\0.data\0.symtab\0.strtab\0.shstrtab\0'
+    strings = b'\0Data\0'
+    symbols = (bytes(16)
+               + struct.pack('<IIIBBH', 0, 0, 0, 3, 0, 1)
+               + struct.pack('<IIIBBH', 1, 0, len(payload), 0x11, 0, 1))
+    payloads = [bytes(), payload, symbols, strings, names]
+    offsets, data = [0], bytearray(bytes(52))
+    for part in payloads[1:]:
+        while len(data) % 4:
+            data.append(0)
+        offsets.append(len(data))
+        data.extend(part)
+    while len(data) % 4:
+        data.append(0)
+    shoff = len(data)
+    sections = [bytes(40),
+                struct.pack('<10I', 1, 1, 3, 0, offsets[1], len(payload), 0, 0, 4, 0),
+                struct.pack('<10I', 7, 2, 0, 0, offsets[2], len(symbols), 3, 2, 4, 16),
+                struct.pack('<10I', 15, 3, 0, 0, offsets[3], len(strings), 0, 0, 1, 0),
+                struct.pack('<10I', 23, 3, 0, 0, offsets[4], len(names), 0, 0, 1, 0)]
+    data.extend(b''.join(sections))
+    ident = b'\x7fELF\x01\x01\x01' + bytes(9)
+    data[:52] = ident + struct.pack('<HHIIIIIHHHHHH', 1, 8, 1, 0, 0, shoff,
+                                    0x1001, 52, 0, 0, 40, 5, 4)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_bytes(data)

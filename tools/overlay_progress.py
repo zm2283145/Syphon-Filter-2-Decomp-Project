@@ -1,0 +1,122 @@
+"""Pinned retail overlay partitions for the ByteMatch report.
+
+Offsets in this module are file offsets, never asserted overlay RAM addresses.
+Only source rebuilt against retail bytes receives matched credit.
+"""
+
+import json
+from pathlib import Path
+
+from bytematch import ROOT, sha256
+
+
+CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
+DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+
+
+def scopes():
+    return (json.loads(CODE_SCOPE.read_text(encoding="utf-8")),
+            json.loads(DATA_SCOPE.read_text(encoding="utf-8")))
+
+
+def expected_overlay_units():
+    code, data = scopes()
+    manifest = json.loads((ROOT / "config/shared_functions.json").read_text(encoding="utf-8"))
+    credited = code["credited_exact_c"]
+    if len(credited) != 1:
+        raise ValueError("Unexpected overlay matching-C inventory")
+    result = []
+    names = set()
+    for overlay in code["overlays"]:
+        name, filename = overlay["name"], overlay["file"]
+        if name in names or filename != f"BIN/{name}.OVL":
+            raise ValueError("Duplicate or invalid overlay identity")
+        names.add(name)
+        start, end = int(overlay["code_start"], 16), int(overlay["code_end"], 16)
+        if start < 0 or end <= start or (start | end) & 3:
+            raise ValueError(f"Invalid {name} overlay code interval")
+        functions = sorted((row for row in credited if row["file"] == filename),
+                           key=lambda row: int(row["offset"], 16))
+        cursor = start
+        for function in functions + [None]:
+            next_offset = int(function["offset"], 16) if function else end
+            if next_offset < cursor or next_offset > end:
+                raise ValueError("Overlay exact function lies outside code scope")
+            if next_offset > cursor:
+                unit_name = f"UnrecoveredOverlay_{name}_{cursor:05X}_{next_offset:05X}"
+                result.append({"name": unit_name, "file": filename,
+                               "file_offset": cursor, "size": next_offset - cursor,
+                               "category": "overlay_code", "kind": "code",
+                               "recovered": False,
+                               "symbols": [{"name": unit_name, "offset": 0,
+                                            "size": next_offset - cursor}]})
+                cursor = next_offset
+            if function:
+                source = next((row for row in manifest["functions"]
+                               if row["name"] == function["name"]), None)
+                if (source is None or source.get("scope") != "init_overlay"
+                        or source["target_file"] != filename
+                        or int(source["target_file_offset"], 16) != next_offset
+                        or source["size"] != function["size"]
+                        or source["target_sha256"] != function["sha256"]
+                        or source["source_path"] != function["source_path"]
+                        or source["target_file_sha256"] != overlay["sha256"]):
+                    raise ValueError("Credited overlay C differs from the exact manifest")
+                result.append({"name": function["name"], "file": filename,
+                               "file_offset": next_offset, "size": function["size"],
+                               "target_sha256": function["sha256"],
+                               "category": "overlay_code", "kind": "code",
+                               "recovered": True, "source_path": function["source_path"],
+                               "manifest": Path(function["manifest"]).stem,
+                               "symbols": [{"name": function["name"], "offset": 0,
+                                            "size": function["size"]}]})
+                cursor = next_offset + function["size"]
+        if cursor != end:
+            raise ValueError("Overlay code partition is incomplete")
+    if names != {"INIT", "MENU", "MOVIE", "TITLE"}:
+        raise ValueError("Expected all four retail overlays")
+    for section in data["confirmed_data"]:
+        filename, start, end = (section["file"], section["start"], section["end"])
+        if (filename not in {Path(row["file"]).name for row in code["overlays"]}
+                or section["section"] != "data" or end <= start):
+            raise ValueError("Invalid confirmed overlay data scope")
+        if any(row["file"] == f"BIN/{filename}" and
+               max(start, int(row["code_start"], 16)) < min(end, int(row["code_end"], 16))
+               for row in code["overlays"]):
+            raise ValueError("Overlay code and data scopes overlap")
+        result.append({"name": f"{Path(filename).stem}_Data_{start:05X}_{end:05X}",
+                       "file": f"BIN/{filename}", "file_offset": start,
+                       "size": end - start, "target_sha256": section["sha256"],
+                       "category": "overlay_data", "kind": "data",
+                       "recovered": False, "symbols": []})
+    if data["matched_data_bytes"] != 0:
+        raise ValueError("Overlay data has no rebuilt matching source")
+    return result
+
+
+def verify_overlay_inputs(executable):
+    """Check every overlay in the supplied retail disc before report staging."""
+    code, data = scopes()
+    if executable.name != "SCUS_944.51":
+        raise ValueError("Expected the retail executable beside BIN/*.OVL")
+    binaries = {}
+    for overlay in code["overlays"]:
+        path = executable.parent / overlay["file"]
+        raw = path.read_bytes()
+        if sha256(raw) != overlay["sha256"]:
+            raise ValueError(f"Retail overlay fingerprint changed: {path}")
+        start, end = int(overlay["code_start"], 16), int(overlay["code_end"], 16)
+        if end > len(raw) or sha256(raw[start:end]) != overlay["code_sha256"]:
+            raise ValueError(f"Retail overlay code fingerprint changed: {path}")
+        metadata = data["retail_files"][path.name]
+        if len(raw) != metadata["size"] or sha256(raw) != metadata["sha256"]:
+            raise ValueError(f"Overlay data inventory differs: {path}")
+        binaries[overlay["file"]] = raw
+    for unit in expected_overlay_units():
+        raw = binaries[unit["file"]]
+        payload = raw[unit["file_offset"]:unit["file_offset"] + unit["size"]]
+        if len(payload) != unit["size"]:
+            raise ValueError(f"Overlay unit exceeds file: {unit['name']}")
+        if "target_sha256" in unit and sha256(payload) != unit["target_sha256"]:
+            raise ValueError(f"Overlay unit fingerprint changed: {unit['name']}")
+    return binaries
