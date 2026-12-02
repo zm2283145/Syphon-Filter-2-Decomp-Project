@@ -1,6 +1,6 @@
 # SF2-specific core batches
 
-The initial ninety-one January 17 SF2 prototype linker-map names are attributed to
+The initial ninety-two January 17 SF2 prototype linker-map names are attributed to
 reviewed intervals in the supplied NTSC-U retail main executable. Eighty-two
 complete prototype intervals have one aligned raw-identical retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
@@ -9,11 +9,14 @@ by relocated internal jumps. The three add and three removal wrappers differ
 by relocated calls to the independently matched `EGSListAdd` and
 `EGSListRemove`. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
+`EGSDisplayInit` has a unique full pattern after its call, GP-data, and
+indexed-table addresses are relocated between builds.
 The authored C was compiled with the pinned PS1 toolchain and compared with
 the retail function bytes. Each function matched in full on both retail discs.
 
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
+| `EGSDisplayInit` | `0x80012704` | 100 | Initializes lists and animation, clears ten table heads at a 20-byte stride, clears display and renders twice, then clears a final halfword |
 | `EGSDisplayAddMovie` | `0x80012768` | 44 | Sets mask `2` in the movie halfword at offset 6, or returns 29 if already set |
 | `EGSDisplayAddChar` | `0x800127AC` | 52 | Adds the object to the display list at offset `0x94` and saves the returned node at object offset 0 |
 | `EGSDisplayAddSprite` | `0x80012828` | 52 | Adds the object to the display list at offset `0x90` and saves the returned node at object offset `0x28` |
@@ -213,8 +216,12 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 198 routines add **21,940 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,516 main bytes** and **52 `INIT.OVL` bytes**.
+These 199 routines add **22,040 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **28,616 main bytes** and **52 `INIT.OVL` bytes**.
+The complete `EGSDisplayInit` body matches the January prototype and both
+retail discs. The January map names its three data fields; the C uses their
+observed halfword accesses and 20-byte table stride. Those views do not claim
+complete original declarations or the runtime meaning of the two render calls.
 `EGSDisplayAddMovie` has one complete 44-byte match in the January prototype and
 each retail disc. The January map names it twice, and its following 24 bytes are
 the already matched `EGSDisplayDeleteMovie`. The C matches all three inputs.

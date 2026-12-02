@@ -1,8 +1,42 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Ninety-one January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
+    {
+      "name": "EGSDisplayInit",
+      "address": "0x80012704",
+      "size": 100,
+      "target_sha256": "29f3bc51f147f196cc2a8b2f493ecb3796c35f894e3b1f4af23895b4b8e6f26a",
+      "source_path": "src/recovered/display_init.c",
+      "sf2_prototype_address": "0x800126A4",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "300c34a73bec293c256aee237b7ca040b3c8a56627984e186ef117c79b5b985b",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "EGSListInit": "0x80025B60",
+        "EGSHAnimationInit": "0x80015D18",
+        "EGSDisplayClear": "0x80012E10",
+        "EGSDeviceRender": "0x80021404",
+        "gCameraID": "0x8011EC70",
+        "gHMDVertTriplets": "0x8011F4E8",
+        "gOtbl": "0x80120510"
+      },
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "EGSListInit": "0x80025944",
+        "EGSHAnimationInit": "0x80015C84",
+        "EGSDisplayClear": "0x80012DB0",
+        "EGSDeviceRender": "0x80020D60",
+        "gCameraID": "0x8011CAD8",
+        "gHMDVertTriplets": "0x8011D390",
+        "gOtbl": "0x8011E398"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
     {
       "name": "EGSDisplayAddMovie",
       "address": "0x80012768",

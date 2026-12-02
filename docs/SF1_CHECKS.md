@@ -855,3 +855,7 @@ payload hits, all already covered by SF2 C. No SF1 source was changed.
 After the three SF2 display-list removal wrappers, SF1 is still at `0351fc6`.
 Its current ledger has 221 exact functions; 24 unique SF2 payload hits are
 already covered, with no uncovered match. SF1 remains read-only.
+
+After the SF2 `EGSDisplayInit` round, SF1 head `0351fc6` still has 221 exact
+ledger functions. Its 24 unique SF2 payload hits are already covered, so the
+scan finds no new shared span. No SF1 file was changed.
