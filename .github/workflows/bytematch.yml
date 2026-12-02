@@ -55,6 +55,14 @@ jobs:
         run: python tools/match_title_mp_handicap_ptrs.py --verify
       - name: Rebuild TITLE model filename pointers from C
         run: python tools/match_title_mp_model_filenames.py --verify
+      - name: Rebuild TITLE card error pointer from C
+        run: python tools/match_title_card_errors_pointer.py --verify
+      - name: Rebuild TITLE multiplayer setup globals from C
+        run: python tools/match_title_mp_setup_globals.py --verify
+      - name: Rebuild TITLE filename letter pointers from C
+        run: python tools/match_title_filename_letter_pointers.py --verify
+      - name: Rebuild TITLE query and namer state from C
+        run: python tools/match_title_query_namer_state.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

@@ -69,6 +69,10 @@ def build(executable):
     subprocess.run([sys.executable, "tools/match_title_mp_volume_ptrs.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_mp_handicap_ptrs.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_mp_model_filenames.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_card_errors_pointer.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_setup_globals.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_filename_letter_pointers.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_query_namer_state.py"], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
@@ -119,7 +123,11 @@ def build(executable):
                           "mMpScorePtr_mMpTimePtr": "movies.bin",
                           "mMpVolumePtrs": "movies.bin",
                           "mMpPlayerHandicapPtr": "movies.bin",
-                          "mMpModelFilenames": "movies.bin"}[unit["name"]]
+                          "mMpModelFilenames": "movies.bin",
+                          "mCardErrors": "movies.bin",
+                          "mMpSetupGlobals": "movies.bin",
+                          "mFilenameLettersPointers": "movies.bin",
+                          "titleQueryNamerState": "movies.bin"}[unit["name"]]
                 compiled = (ROOT / "local/build" / unit["manifest"] / binary).read_bytes()
                 if compiled != payload or sha256(compiled) != unit["target_sha256"]:
                     raise ValueError(f"Source-built {unit['name']} differs from retail data")

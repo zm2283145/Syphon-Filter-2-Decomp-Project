@@ -4,6 +4,19 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "CdLastPos",
+      "scope": "main_core",
+      "address": "0x800F5D1C",
+      "size": 12,
+      "target_sha256": "1b1491493ae396a7cf93bc91c6867e20cfe769ae91e6a0e7b143a509f17d2e56",
+      "source_path": "src/recovered/cd_last_pos.c",
+      "linker_symbols": {
+        "sf_cd_last_pos_8011d1d4": "0x8011D1D4"
+      },
+      "assembler_flags": [],
+      "evidence": "January SF2 SYPHON.MAP bounds CdLastPos at prototype 0x800F3C3C as a 12-byte function between CdMode and CdFlush. The retail direct-call target at 0x800F5D1C has the same three-instruction body except for the returned data address; mapped CdSync nearby confirms the +0x20E0 retail code shift. Natural C returns the bound data address and matches all 12 bytes on both NTSC-U retail discs. The original data-object type/name beyond this map-backed function label remain unconfirmed."
+    },
+    {
       "name": "ResetProbTimers",
       "scope": "main_core",
       "address": "0x8004B9DC",

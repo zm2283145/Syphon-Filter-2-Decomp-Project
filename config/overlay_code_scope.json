@@ -1527,6 +1527,60 @@
       "manifest": "config/overlay_functions.json"
     },
     {
+      "name": "iInitializeLevel",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x6664",
+      "size": 96,
+      "sha256": "e890364e102d4bea42d18ace9470a416817d4917e3d51ab7712f325d314bb717",
+      "source_path": "src/recovered/overlay_menu_round107.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iCreateMultiString",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x8494",
+      "size": 152,
+      "sha256": "807eb29156a4f32e1925f5ef05f1beb4aafe4f76195c2c7dc1d5791001fd6e09",
+      "source_path": "src/recovered/overlay_menu_round108.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iFaceListInitFakeFacePool",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xDB68",
+      "size": 172,
+      "sha256": "7f3d6e68a302f1cca034ecfe873b3cdd6770a0277a0968860f9dd6b8a3ede11f",
+      "source_path": "src/recovered/overlay_init_round110.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iLoadCommonDatFileInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xBD4",
+      "size": 168,
+      "sha256": "f4546cc8f52433a33852c366ea6e18f0a675afdf7c2d1d73bb2e0e9de2b94f2d",
+      "source_path": "src/recovered/overlay_init_round112.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "movieStartStreaming",
+      "file": "BIN/MOVIE.OVL",
+      "offset": "0x3B0",
+      "size": 80,
+      "sha256": "646a090659a92ecb1b5804f5de16e39f452c4e264189dcf4cad3490280eeb0e2",
+      "source_path": "src/recovered/movie_overlay_round17.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "movieResetStreaming",
+      "file": "BIN/MOVIE.OVL",
+      "offset": "0x340",
+      "size": 112,
+      "sha256": "06e27ff0c4a5ad9f4f479cb09866d382f16f0cac4bc9e20dd86afeea3580f4fc",
+      "source_path": "src/recovered/movie_overlay_round18.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
       "name": "EGSFrameLinkParent",
       "file": "BIN/INIT.OVL",
       "offset": "0xde7c",
@@ -1536,12 +1590,12 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "iInitializeLevel",
-      "file": "BIN/MENU.OVL",
-      "offset": "0x6664",
-      "size": 96,
-      "sha256": "e890364e102d4bea42d18ace9470a416817d4917e3d51ab7712f325d314bb717",
-      "source_path": "src/recovered/overlay_menu_round107.c",
+      "name": "iLevFileIRModel",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x20F4",
+      "size": 144,
+      "sha256": "95f6635bd473534b112d41a1374b9a9fd6fb3172d522286cef054dff91248d71",
+      "source_path": "src/recovered/overlay_init_round113.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

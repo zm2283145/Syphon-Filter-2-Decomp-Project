@@ -72,6 +72,19 @@
     {
       "file": "TITLE.OVL",
       "section": "data",
+      "name": "mCardErrors",
+      "start": 44040,
+      "end": 44044,
+      "sha256": "aed22f86bc21124d7b9ce631bd4a0d70fefcf21dceaf18342a2d8f4ad07897db",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 43024,
+      "prototype_end": 43028,
+      "validation": "source_rebuilt_title_card_errors_pointer",
+      "evidence": "Jan MAP places mCardErrors at the start of TITLE .data and mMpModelFilenames four bytes later. Typed C rebuilds the retail pointer; its external target is not credited."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
       "name": "mMpModelFilenames",
       "start": 44044,
       "end": 44156,
@@ -81,6 +94,19 @@
       "prototype_end": 43140,
       "validation": "source_rebuilt_title_mp_model_filenames",
       "evidence": "Jan MAP bounds 28 pointers between mMpModelFilenames and mMpArenaNames. Every retail pointer targets the same named ASCII filename as the prototype after a 12-byte rdata shift. Typed C rebuilds 112 initialized pointer bytes on both discs; strings are not credited."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mMpSetupGlobals",
+      "start": 44156,
+      "end": 44180,
+      "sha256": "4c999eb32950828b882b1885e255e1cc6f30c468f7974a45404f57a4a9a7d8e3",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 43140,
+      "prototype_end": 43164,
+      "validation": "source_rebuilt_title_mp_setup_globals",
+      "evidence": "Jan MAP names six consecutive multiplayer setup globals and the next movie table. Typed C rebuilds two relocated pointers and four zero counters; eight linker-padding bytes are excluded."
     },
     {
       "file": "TITLE.OVL",
@@ -104,6 +130,32 @@
       "prototype_end": 43416,
       "validation": "source_rebuilt_title_filename_array",
       "evidence": "Jan MAP bounds mFilenameArray as 15 pointers at file 0xA95C, each pointing to a 40-byte mFileList BSS record. Retail preserves the 15-pointer stride at 0xAD6C; typed C reconstructs only 60 initialized pointer bytes on both retail discs."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mFilenameLettersPointers",
+      "start": 45480,
+      "end": 45512,
+      "sha256": "7dd80a021b5aefd5e20b5e73d52e17af6795b4d485bee20bbe38774097d3862e",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 44440,
+      "prototype_end": 44472,
+      "validation": "source_rebuilt_title_filename_letter_pointers",
+      "evidence": "Jan MAP bounds eight initialized pointers to successive four-byte mFilenameLetters BSS records. Typed C rebuilds 32 retail pointer bytes; pointed-to BSS is excluded."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "titleQueryNamerState",
+      "start": 45512,
+      "end": 45732,
+      "sha256": "4221c797d2b4c0b3bc15b68ee34c3959db3c8c50d9941d9f291492bad0d216be",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 44472,
+      "prototype_end": 44692,
+      "validation": "source_rebuilt_title_query_namer_state",
+      "evidence": "Jan MAP names 13 adjacent query/namer/chooser state owners ending at mModes. Typed C rebuilds 55 words exactly; four pointers relocate and initial title mode changes 14 to 15. Named zero .data fields are included; four linker-padding bytes and BSS are excluded."
     },
     {
       "file": "TITLE.OVL",
@@ -309,5 +361,5 @@
       "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
     }
   ],
-  "matched_data_bytes": 1752
+  "matched_data_bytes": 2032
 }

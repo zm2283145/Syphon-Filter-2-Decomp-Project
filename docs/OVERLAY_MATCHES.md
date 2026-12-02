@@ -7,11 +7,11 @@ names, but prototype bytes alone earn no ByteMatch credit.
 
 | Retail overlay | Exact C bytes | Examples |
 | --- | ---: | --- |
-| `INIT.OVL` | 5,440 | `UseObjectTeleportCameraSetup`, `iCalcOffsetOfFireFromObject`, `iObjHasPath` |
-| `MENU.OVL` | 5,060 | `MenuSetPendingStateIfActive`, provisional `MenuFunction_*` routines |
-| `MOVIE.OVL` | 1,056 | `MovieClose`, `MovieRewind`, `MoviePause`, `DecDCTin` |
+| `INIT.OVL` | 5,924 | `UseObjectTeleportCameraSetup`, `iLevFileIRModel`, `iFaceListInitFakeFacePool` |
+| `MENU.OVL` | 5,212 | `MenuSetPendingStateIfActive`, `iCreateMultiString`, provisional `MenuFunction_*` routines |
+| `MOVIE.OVL` | 1,248 | `MovieClose`, `movieResetStreaming`, `movieStartStreaming`, `DecDCTin` |
 | `TITLE.OVL` | 3,304 | `iOperationFlush`, `iOperationNext`, `iOperationPop`, `iTitleRestart` |
-| **Total** | **14,860** | |
+| **Total** | **15,688** | |
 
 The complete, current function list with file offsets, sizes, hashes, and
 sources is `credited_exact_c` in `config/overlay_code_scope.json`. The linked

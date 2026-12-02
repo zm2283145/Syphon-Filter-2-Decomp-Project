@@ -14,9 +14,13 @@ only counts and never copies game bytes into the repository.
 | --- | ---: | ---: | --- |
 | `MOVIE.OVL` named globals | `[0x4580, 0x45D4)` | 84 | The January MAP names 24 variables at the start of `.data`. Typed C rebuilds their retail values and offsets on both discs. |
 | `MOVIE.OVL` remaining `.data` | `[0x45D4, 0x55C0)` | 4,076 | This unrecovered remainder is byte-identical to the January prototype. Together with the globals above, it forms the `0x1040`-byte `.data` section in both prototype maps. |
+| `TITLE.OVL` `mCardErrors` pointer | `[0xAC08, 0xAC0C)` | 4 | The MAP names the first `.data` owner; typed C rebuilds the relocated pointer only. |
 | `TITLE.OVL` `mMpModelFilenames` | `[0xAC0C, 0xAC7C)` | 112 | Twenty-eight typed pointers target named model filenames in TITLE read-only data. The January MAP bounds the table and all string identities agree after relocation. |
+| `TITLE.OVL` multiplayer setup globals | `[0xAC7C, 0xAC94)` | 24 | Six MAP-named objects contain two relocated pointers and four zero counters in initialized `.data`; linker padding is excluded. |
 | `TITLE.OVL` movie descriptors and pointers | `[0xAC94, 0xAD6C)` | 216 | The January map names the owners; the retail table adds one leading descriptor. Typed C rebuilds all bytes exactly on both discs. |
 | `TITLE.OVL` `mFilenameArray` | `[0xAD6C, 0xADA8)` | 60 | Fifteen initialized pointers address successive 40-byte `mFileList` BSS records. Typed C rebuilds the pointers only. |
+| `TITLE.OVL` `mFilenameLettersPointers` | `[0xB1A8, 0xB1C8)` | 32 | Eight pointers address successive four-byte `mFilenameLetters` BSS records; the BSS bytes are excluded. |
+| `TITLE.OVL` query and namer state | `[0xB1C8, 0xB2A4)` | 220 | Typed entry arrays and MAP-named state fields rebuild; four pointers relocate and the initial title mode changes from 14 to 15. |
 | `TITLE.OVL` `mModes` table | `[0xB2A4, 0xB484)` | 480 | The January map bounds `mModes` at `[0xAE94, 0xB074)` in its overlay file. At retail offset `+0x410`, 65 of 120 words are unchanged and 46 relocated words point to the corresponding named TITLE functions using the independently inferred runtime base `0x8014B950`. |
 | `TITLE.OVL` score and time pointers | `[0xB4A4, 0xB4AC)` | 8 | Two named pointers relocate to the corresponding BSS strings; typed C rebuilds the initialized pointer bytes. |
 | `TITLE.OVL` `mMpMainEntries` | `[0xB4AC, 0xB4D0)` | 36 | Three typed records preserve their values and relocate pointers to named strings and score state. |
@@ -34,7 +38,7 @@ The `mModes` table is a confirmed **subrange** of initialized data. Its SHA-256
 is `00ac7522892e8bff6d376d2650a4e1f371065ca435a63c1c1aae589bed67591b`
 on both retail discs. Eight more aligned words are pointer-shaped in both
 builds; the full table is not byte-identical because code and data addresses
-changed. Confirmed data scope now totals **5,828 bytes**. The typed C
+changed. Confirmed data scope now totals **6,108 bytes**. The typed C
 `mModes` initializer rebuilds all **480 bytes** exactly on both retail discs.
 The typed [TITLE movie table](TITLE_MOVIES_DATA.md) rebuilds another **216 bytes**.
 The [filename pointers](TITLE_FILENAME_ARRAY_DATA.md), [multiplayer mode
@@ -42,7 +46,7 @@ tables](TITLE_MP_MODE_DATA.md), and [cheat-key table](TITLE_CHEAT_KEYS_DATA.md)
 rebuild **60 + 36 + 48 = 144 bytes**. The [six multiplayer mode
 descriptors](TITLE_MP_MODES_DATA.md) add **192 bytes**, and the [MOVIE
 globals](MOVIE_GLOBALS_DATA.md) add **84 bytes**. Matched initialized data
-now totals **1,752 bytes**. The five [main](TITLE_MP_MAIN_ENTRIES_DATA.md),
+now totals **2,032 bytes**. The five [main](TITLE_MP_MAIN_ENTRIES_DATA.md),
 [options](TITLE_MP_OPTIONS_ENTRIES_DATA.md),
 [player](TITLE_MP_PLAYER_ENTRIES_DATA.md),
 [controller](TITLE_MP_CONTROLLER_ENTRIES_DATA.md), and
@@ -50,6 +54,11 @@ now totals **1,752 bytes**. The five [main](TITLE_MP_MAIN_ENTRIES_DATA.md),
 The three [multiplayer pointer groups](TITLE_MP_POINTERS_DATA.md) add **28 bytes**.
 The [model filename pointer table](TITLE_MP_MODEL_FILENAMES_DATA.md) adds
 **112 bytes**; its read-only strings have not yet been source-rebuilt.
+The [card error pointer](TITLE_CARD_ERRORS_POINTER_DATA.md),
+[multiplayer setup globals](TITLE_MP_SETUP_GLOBALS_DATA.md),
+[filename letter pointers](TITLE_FILENAME_LETTER_POINTERS_DATA.md), and
+[query/namer state](TITLE_QUERY_NAMER_STATE_DATA.md) add another
+**4 + 24 + 32 + 220 = 280 bytes**.
 The remaining **4,076 confirmed bytes** are MOVIE data without a source match.
 
 The following retail `MOVIE.OVL` suffix `[0x55C0, 0x59F0)` contains 1,072

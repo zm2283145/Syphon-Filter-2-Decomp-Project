@@ -859,6 +859,7 @@ void GameCameraSetScrimFR(void *camera, uint32_t fr);
 uint32_t NPCGetGeneratorNumRemaining(uint32_t index);
 void iCollisionGobjGetLowCeilingBox(void *gobj, void **out);
 void ResetProbTimers(void *state);
+uint8_t *CdLastPos(void);
 int32_t SysXAGetQuipID(void);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);

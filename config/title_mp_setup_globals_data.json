@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_944.51_MAIN",
+  "category": "overlay_data",
+  "name": "mMpSetupGlobals",
+  "file": "BIN/TITLE.OVL",
+  "file_offset": "0xAC7C",
+  "size": 24,
+  "target_sha256": "4c999eb32950828b882b1885e255e1cc6f30c468f7974a45404f57a4a9a7d8e3",
+  "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+  "source_path": "src/recovered/title_mp_setup_globals.c",
+  "link_address": "0x801565CC",
+  "retail_executables": [
+    "analysis/disc1/extracted/SCUS_944.51",
+    "analysis/disc3/extracted/SCUS_944.92"
+  ],
+  "retail_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "symbols": {
+    "mMpArenaNames": "0x801565CC",
+    "mMpModelNames": "0x801565D0",
+    "mMpArenasLoaded": "0x801565D4",
+    "mMpArenasUnlocked": "0x801565D8",
+    "mMpPlayersLoaded": "0x801565DC",
+    "mMpPlayersUnlocked": "0x801565E0"
+  },
+  "external_symbols": {
+    "mMpArenaNamesSource": "0x80138630",
+    "mMpModelNamesSource": "0x801586A0"
+  }
+}

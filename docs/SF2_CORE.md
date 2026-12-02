@@ -2550,3 +2550,9 @@ and `+0xDC`, stores `0x80000000` at `+0xE0`, and copies a global word to
 at `0x8004B460`; only the global address differs. Natural C rebuilds all
 32 retail bytes exactly on both discs. The full state layout and global
 name remain unresolved.
+
+`CdLastPos` at retail `0x800F5D1C` returns the address of the last CD
+position buffer at `0x8011D1D4`. The January prototype map names its
+12-byte counterpart at `0x800F3C3C`; the only instruction difference is the
+buffer address. The adjacent mapped `CdSync` position supports the retail
+code shift. Authored C reproduces the full 12 bytes on both retail discs.

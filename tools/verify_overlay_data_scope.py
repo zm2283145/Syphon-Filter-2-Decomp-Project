@@ -314,6 +314,94 @@ def verify_title_mp_model_filenames(section: dict, region: bytes, prototype: byt
         seen.add(symbol)
 
 
+def verify_title_card_errors_pointer(section: dict, region: bytes, prototype: bytes,
+                                     map_bytes: bytes, manifest: dict) -> None:
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0xAC08, 0xAC0C, 0xA810, 0xA814):
+        raise ValueError("TITLE card error pointer bounds changed")
+    names = map_symbol_addresses(map_bytes)
+    if ("mCardErrors" not in names.get(0x801576D0, set())
+            or "mMpModelFilenames" not in names.get(0x801576D4, set())
+            or int.from_bytes(prototype[0xA810:0xA814], "little") != 0x801598EC
+            or int.from_bytes(region, "little") != 0x801587B4
+            or manifest["external_symbols"] != {"mCardErrorArray": "0x801587B4"}):
+        raise ValueError("TITLE card error pointer MAP or relocation changed")
+
+
+def verify_title_mp_setup_globals(section: dict, region: bytes, prototype: bytes,
+                                  map_bytes: bytes, manifest: dict) -> None:
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0xAC7C, 0xAC94, 0xA884, 0xA89C):
+        raise ValueError("TITLE MP setup global bounds changed")
+    names = map_symbol_addresses(map_bytes)
+    symbols = ("mMpArenaNames", "mMpModelNames", "mMpArenasLoaded",
+               "mMpArenasUnlocked", "mMpPlayersLoaded", "mMpPlayersUnlocked")
+    if (any(symbol not in names.get(0x80157744 + index * 4, set())
+            for index, symbol in enumerate(symbols))
+            or "mTitleModeMovies" not in names.get(0x8015775C, set())):
+        raise ValueError("TITLE MP setup global MAP owners changed")
+    old = prototype[0xA884:0xA89C]
+    if (len(old) != 24 or len(region) != 24
+            or [int.from_bytes(old[i:i + 4], "little") for i in (0, 4)]
+               != [0x80139BD0, 0x801597D8]
+            or [int.from_bytes(region[i:i + 4], "little") for i in (0, 4)]
+               != [0x80138630, 0x801586A0]
+            or old[8:] != b"\x00" * 16 or region[8:] != b"\x00" * 16
+            or manifest["external_symbols"] != {
+                "mMpArenaNamesSource": "0x80138630",
+                "mMpModelNamesSource": "0x801586A0"}):
+        raise ValueError("TITLE MP setup global pointer or counter changed")
+
+
+def verify_title_filename_letter_pointers(section: dict, region: bytes,
+                                          prototype: bytes, map_bytes: bytes) -> None:
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0xB1A8, 0xB1C8, 0xAD98, 0xADB8):
+        raise ValueError("TITLE filename letter pointer bounds changed")
+    names = map_symbol_addresses(map_bytes)
+    if ("mFilenameLettersPointers" not in names.get(0x80157C58, set())
+            or "mQueryString" not in names.get(0x80157C78, set())
+            or "mFilenameLetters" not in names.get(0x80159410, set())):
+        raise ValueError("TITLE filename letter pointer MAP owner changed")
+    old = prototype[0xAD98:0xADB8]
+    if len(old) != 32 or len(region) != 32:
+        raise ValueError("TITLE filename letter pointer count changed")
+    for index in range(8):
+        prior = int.from_bytes(old[index * 4:index * 4 + 4], "little")
+        current = int.from_bytes(region[index * 4:index * 4 + 4], "little")
+        if (prior, current) != (0x80159410 + index * 4, 0x801582D8 + index * 4):
+            raise ValueError("TITLE filename letter pointer stride changed")
+
+
+def verify_title_query_namer_state(section: dict, region: bytes, prototype: bytes,
+                                   map_bytes: bytes, manifest: dict) -> None:
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0xB1C8, 0xB2A4, 0xADB8, 0xAE94):
+        raise ValueError("TITLE query/namer state bounds changed")
+    names = map_symbol_addresses(map_bytes)
+    for symbol, retail_address in manifest["symbols"].items():
+        old_address = 0x8014CEC0 + int(retail_address, 16) - 0x8014B950 - 0x410
+        if symbol not in names.get(old_address, set()):
+            raise ValueError(f"TITLE query/namer MAP owner changed: {symbol}")
+    if "mModes" not in names.get(0x80157D54, set()):
+        raise ValueError("TITLE query/namer MAP end changed")
+    old = prototype[0xADB8:0xAE94]
+    expected_changes = {
+        0x08: (0x80157C78, 0x80156B18),
+        0x28: (0x80159920, 0x801587E8),
+        0x40: (0x80159948, 0x80158810),
+        0x4C: (0x80157C58, 0x80156AF8),
+        0xC4: (14, 15),
+    }
+    if len(old) != 220 or len(region) != 220:
+        raise ValueError("TITLE query/namer state length changed")
+    for offset in range(0, 220, 4):
+        prior = int.from_bytes(old[offset:offset + 4], "little")
+        current = int.from_bytes(region[offset:offset + 4], "little")
+        if (prior, current) != expected_changes.get(offset, (prior, prior)):
+            raise ValueError(f"TITLE query/namer word changed at {offset:#x}")
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -368,6 +456,25 @@ def verify(root: Path, scope: dict) -> dict:
             manifest = json.loads((root / "config/title_mp_model_filenames_data.json").read_text())
             verify_title_mp_model_filenames(section, region, prototype,
                                             references["jan_2000_map"], data, manifest)
+        elif validation == "source_rebuilt_title_card_errors_pointer":
+            prototype = references[section["prototype_file"]]
+            manifest = json.loads((root / "config/title_card_errors_pointer_data.json").read_text())
+            verify_title_card_errors_pointer(section, region, prototype,
+                                             references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_title_mp_setup_globals":
+            prototype = references[section["prototype_file"]]
+            manifest = json.loads((root / "config/title_mp_setup_globals_data.json").read_text())
+            verify_title_mp_setup_globals(section, region, prototype,
+                                          references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_title_filename_letter_pointers":
+            prototype = references[section["prototype_file"]]
+            verify_title_filename_letter_pointers(section, region, prototype,
+                                                  references["jan_2000_map"])
+        elif validation == "source_rebuilt_title_query_namer_state":
+            prototype = references[section["prototype_file"]]
+            manifest = json.loads((root / "config/title_query_namer_state_data.json").read_text())
+            verify_title_query_namer_state(section, region, prototype,
+                                           references["jan_2000_map"], manifest)
         elif validation == "source_rebuilt_title_pointer_group":
             prototype = references[section["prototype_file"]]
             manifest_name = {
@@ -426,6 +533,10 @@ def verify(root: Path, scope: dict) -> dict:
         "mMpVolumePtrs": ("config/title_mp_volume_ptrs_data.json", "tools/match_title_mp_volume_ptrs.py"),
         "mMpPlayerHandicapPtr": ("config/title_mp_handicap_ptrs_data.json", "tools/match_title_mp_handicap_ptrs.py"),
         "mMpModelFilenames": ("config/title_mp_model_filenames_data.json", "tools/match_title_mp_model_filenames.py"),
+        "mCardErrors": ("config/title_card_errors_pointer_data.json", "tools/match_title_card_errors_pointer.py"),
+        "mMpSetupGlobals": ("config/title_mp_setup_globals_data.json", "tools/match_title_mp_setup_globals.py"),
+        "mFilenameLettersPointers": ("config/title_filename_letter_pointers_data.json", "tools/match_title_filename_letter_pointers.py"),
+        "titleQueryNamerState": ("config/title_query_namer_state_data.json", "tools/match_title_query_namer_state.py"),
         "movieGlobals": ("config/movie_data_globals.json", "tools/match_movie_globals.py"),
         "mMpModes": ("config/title_mp_modes_data.json", "tools/match_title_mp_modes.py"),
         "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),

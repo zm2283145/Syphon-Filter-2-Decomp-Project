@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_944.51_MAIN",
+  "category": "overlay_data",
+  "name": "titleQueryNamerState",
+  "file": "BIN/TITLE.OVL",
+  "file_offset": "0xB1C8",
+  "size": 220,
+  "target_sha256": "4221c797d2b4c0b3bc15b68ee34c3959db3c8c50d9941d9f291492bad0d216be",
+  "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+  "source_path": "src/recovered/title_query_namer_state.c",
+  "link_address": "0x80156B18",
+  "retail_executables": [
+    "analysis/disc1/extracted/SCUS_944.51",
+    "analysis/disc3/extracted/SCUS_944.92"
+  ],
+  "retail_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "symbols": {
+    "mQueryString": "0x80156B18",
+    "mQueryEntries": "0x80156B1C",
+    "mQueryType": "0x80156B34",
+    "mQueryCallback": "0x80156B38",
+    "mSaveEntries": "0x80156B3C",
+    "mNamerEntries": "0x80156B54",
+    "mChooserEntries": "0x80156B6C",
+    "mContinueToNextLevel": "0x80156BD8",
+    "mTitleMode": "0x80156BDC",
+    "mTitleModeStackDepth": "0x80156BE0",
+    "mCurItem": "0x80156BE4",
+    "mCardSuccessCallback": "0x80156BEC",
+    "mCardFailedCallback": "0x80156BF0"
+  },
+  "external_symbols": {
+    "mSavePromptString": "0x801587E8",
+    "mNamerPromptString": "0x80158810",
+    "mFilenameLettersPointers": "0x80156AF8"
+  }
+}
