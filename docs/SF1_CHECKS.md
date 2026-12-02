@@ -681,3 +681,14 @@ native pair/initializer context are supplied as leads for independent
 SF1 qualification, not evidence of cross-game matches or callback
 types. SF1-derived25 main /1,416 plus overlay52 remains unchanged;
 all private math/SDK/stereo/master holds remain unread/unretried.
+
+Round 114 adds only own SF2 `LevelGetMenuHogHeader`12 at
+`0x8002E7FC`, January `0x8002EA8C`, independently identified
+from full60 with reference `LevelGetDeathLandDistance`48 before C.
+The first private and identical public C return a FULL raw word,
+not a validated header pointer or inferred original type/ABI.
+Latest SF1 `44ec202b1fa87f518aed368b7e39087455cee64c` remains
+already-canonical queued24 metadata, with no body reimport or
+duplicate credit. Source `src/recovered/level_menu_hog_header.c`
+is a public lead requiring separate SF1 qualification. SF1-derived
+25 main /1,416 plus overlay52 and all private holds are unchanged.

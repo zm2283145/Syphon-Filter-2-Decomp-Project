@@ -94,6 +94,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `SysStartLevel` | `0x8002BE3C` | 44 | Sets the level-ready byte before stopping the movie |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | 76 | Converts a fixed-point velocity through the observed integer scaling |
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
+| `LevelGetMenuHogHeader` | `0x8002E7FC` | 12 | Returns the full raw word from the independently bound menu-HOG-header slot |
 | `GameCameraSetCollision` | `0x80035858` | 8 | Sets the camera's collision-state byte |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
@@ -199,8 +200,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 186 routines add **21,420 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,564 main bytes** and **52 `INIT.OVL` bytes**.
+These 187 routines add **21,432 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **27,576 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2091,6 +2092,34 @@ references, boot and data receive none. No byte extern, array-base,
 packed-struct or matcher workaround is introduced. Every old276
 row, body and API, shared92 row and private hold remains unchanged.
 Own totals become186 /21,420; shared attribution is unchanged.
+
+Round 114 independently reconstructs `LevelGetMenuHogHeader`12 at actual
+`0x8002E7FC`, January `0x8002EA8C`. Before first C, complete60
+with following reference `LevelGetDeathLandDistance`48 is unique
+on all three images. Both MAP orders give12/48 boundaries and the
+`gMenuHogHeader` data label twice. Only real GP0, LUI12/LH16 and
+the genuine J32 closed to52 vary; all other words, branches,
+delays and literals9/17/1024/2112/704 remain fixed. The five
+generic LW-GP/JR/NOP12 hits on each image are not independently
+qualified identities. Real boot GP/BSS, current278 canonical
+intervals and564 prior private JSON native-metadata files pass
+before source authoring; no peer or private C is read.
+
+The authored nullary uint32 interface returns the FULL word at
+actual `0x8011F5C0`, January `0x8011D468`, without narrowing,
+conversion, validation or dereferencing the returned value.
+This minimum4 view and mapped name do not establish original
+global types, a valid pointer, header layout/content/length,
+capacity, ownership, allocation, initial values, status, formal
+prototype or ABI. The first ordinary private7.3615728s and
+identical first public5.7907743s complete12 match all three
+inputs with default CDK/G8 and existing native-SDA/real GP,
+without PSX retry, variants, qualifiers, barriers or forcing.
+All three instructions are reachable, JR4/NOP8, not padding.
+Only12 receives C credit: reference48, its halfword, boot and
+data receive none; no units or level-domain claim is inferred.
+Every old278 row, body and API, shared92 row and private hold
+is unchanged. Own totals become187 /21,432.
 
 Rebuild against the local retail executable:
 

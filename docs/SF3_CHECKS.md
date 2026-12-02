@@ -1411,6 +1411,24 @@ no duplicate source import or credit is taken. SF3-derived totals
 remain66 main /4,728 and all private byte/SDK/math/frame/GPU holds
 remain unread/unretried.
 
+Round 114 adds only own SF2 `LevelGetMenuHogHeader`12 at
+actual `0x8002E7FC`, January `0x8002EA8C`, after independent
+whole60/native/MAP/GP/private-interval gates before first C.
+Source `src/recovered/level_menu_hog_header.c` returns the FULL
+raw word from a minimum4 slot, not a validated pointer or original
+header type/ABI. It is shared for independent SF3 qualification.
+SF3-derived66 main /4,728 and all private holds stay unchanged.
+
+New PUBLIC SF3 `cb4e0e6def19e1c2d117eeb411ee9d8795dfaaa5`
+shooting52 is authenticated as commit/file metadata ONLY:
+source `80c9a1035aeef52db420f1682dd376ea341aec1c`, header
+`7edcde60aaa69546a462988b89caa9c3fe3f7306`, shared ledger
+`7c5becd0cd1efd7029681ff3db30297252316d17`. Its definition
+has not been selected or imported; a future candidate needs
+independent SF2 native qualification before source review/C.
+No unverified private callback/SDK body or peer matcher change
+is imported, retried or counted in this own-getter round.
+
 See the [shared-code batch](SHARED_CODE.md) for the sixty-six independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
