@@ -1205,6 +1205,60 @@ become60 main /4,544 bytes; all267 prior C rows, bodies and APIs
 remain unchanged. XA setter20/constructor24 stay metadata-only
 queued leads; private SDK/math/scalar/frame/GPU holds remain untouched.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty independently
+Round 108 resolves only two standalone public XA leads: constructor24
+from sanitized `abe22270b3576a35b2fd044f6cf70764d0b9ab5a` (source
+`ca2e6ef0913aedb09f3ecf92870cb2a2e4b16885`, header
+`f0702a092e5c3f7de172aeb486a64ea32d62ec8a`, ledger
+`bd72eb7611b42f0fa2a11bd0a7f7cf04e3c488f6`) and setter20 from
+`bd3dbed819e7e20efb94728e1dad7980dfafb1ef` (source
+`e0c4eb69480a08e6ea30d1ea1c93d9967a4a555e`, header
+`2b9c8882821e57016cb679302ca81fcd7f03817b`, ledger
+`043b7d696f665282271018d92e7a98dd71700eb8`). All Git blobs are
+authenticated AFTER whole244 at actual `0x800F9274` / January
+`0x800F71D4` is independently unique on all three inputs. Both
+MAP orders give24/200/20; two real LUI-low pairs, thirteen GP
+fields, three genuine JALs, closed J176 to196, fixed JALR200
+and every other word are checked. Fresh unique SDK56+canonical
+XA12 context68, canonical Tick12, real GP/BSS and canonical
+plus496 prior private JSON native-function interval gates precede
+definition selection. A peer handler-label assumption and an
+unlabelled flag were corrected in the native metadata gate, not
+treated as source/compiler variants or original SDK names.
+
+The constructor stores current raw Tick ENTRY `0x800F928C` into
+a separate minimum4 handler word `0x8011F46C`, January entry
+`0x800F71EC` / word `0x8011D314`. The incomplete extern byte
+array is an ADDRESS-ONLY code-entry view, following the existing
+clock-entry pattern; no payload, function type, callback ABI or
+data is emitted. `snd_XAFunctionsNeeded` is an authored void
+store API, not a boolean query. The setter preserves ONLY
+ordered full raw A0/A1/A2 stores through three separate minimum4
+words: callback `0x8011F3C4`, argument `0x8011FA48`, context
+`0x8011FA44`; January `0x8011D26C`, `0x8011D8D0`, `0x8011D8CC`.
+No narrowing, dereference, call, original SDK types, return/status,
+units, owner, allocation, initial-value or ABI claim follows.
+Own MAP labels the three callback words, but not the handler
+or the extra Tick flag; authored aliases do not borrow peer names.
+
+Only the include and `sf3_xa_` to `sf_xa_` prefix change.
+Existing byte/SfAddress/uint32/uintptr types and file externs are
+mirrored for extraction without new types or tools. FIRST ordinary
+private and identical FIRST public whole24/20 C match all three
+inputs with default CDK/G8: constructor uses default G0 for real
+LUI, setter the existing native SDA/real GP profile. No variants,
+new flags, qualifiers, barriers, asm or ABI forcing are used.
+All6/5 instructions include real JR-delay NOPs, not padding.
+Only44 receives new C credit; Tick200/JALR200, SDK56, getters,
+boot and data remain references. All270 prior C rows, bodies and
+APIs remain unchanged; SF3-derived totals become62 main /4,588.
+New `5632681116c78abfaefcaade37b9d7856616b449` queued-XA24 is
+authenticated commit/file metadata only: source
+`073aa1eca1b376ec02ba18defb21b124c69cb195`, header
+`5970341ed6b59648dd68f9195ebd6b6a693feb16`, ledger
+`a5559d6f41f25d8982e7d349c9509a13dddb5c71`; no definition or C
+is selected here. Private SDK/math/scalar/frame/GPU holds remain
+unread and unretried.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

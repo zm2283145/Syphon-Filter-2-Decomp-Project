@@ -92,8 +92,9 @@ initializer, 40-byte direction reset, 112-byte HMD sort offset and
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
 and one176-byte local-axes reader, then the204-byte position setter,
 the16-byte SDK video getter,80-byte arccos,88-byte linear-parameter wrapper,
-two MIDI pause stores totaling28 bytes, and three event controls totaling40.
-All sixty C bodies were adapted under SF3's MIT license
+two MIDI pause stores totaling28 bytes, three event controls totaling40,
+and the24-byte XA constructor with20-byte raw callback setter.
+All sixty-two C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -159,9 +160,11 @@ the resulting bytes exactly.
 | `snd_UnlockEventProcessing` | `0x80107E68` | `0x80105134` | 12 |
 | `snd_PauseAllSoundEvents` | `0x80107E74` | `0x80105140` | 16 |
 | `snd_UnpauseAllSoundEvents` | `0x80107E84` | `0x80105150` | 12 |
+| `snd_XAFunctionsNeeded` | `0x800FB5E4` | `0x800F9274` | 24 |
+| `snd_SetXACallbackFunction` | `0x800FB6C4` | `0x800F9354` | 20 |
 
-Together, the SF1 and SF3 imports account for **5,960 exact main-code bytes** in
-85 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,004 exact main-code bytes** in
+87 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -292,6 +295,40 @@ CDK/G8, existing native SDA and real GP, without variants or forcing.
 All3/4/3 instructions include real JR-delay NOPs, not padding.
 Only40 receives new C credit; parent128, reference-only JAL84
 callee, boot and data receive none. All267 prior C rows, bodies,
+APIs and every private hold remain unchanged.
+
+Round 108 imports only complete XA constructor24 and raw setter20
+from sanitized SF3 `abe22270b3576a35b2fd044f6cf70764d0b9ab5a`
+and `bd3dbed819e7e20efb94728e1dad7980dfafb1ef`, source blobs
+`ca2e6ef0913aedb09f3ecf92870cb2a2e4b16885` /
+`e0c4eb69480a08e6ea30d1ea1c93d9967a4a555e`. BEFORE definitions,
+own whole244 is unique on all three inputs at actual `0x800F9274`
+/ January `0x800F71D4`; both MAP orders, two real LUI-low pairs,
+thirteen GP fields, three genuine JALs, closed J176 to196, fixed
+JALR200, fresh SDK68+Tick12, real startup GP/BSS and canonical
+plus496 private JSON native-function interval gates are checked.
+Only include and identifier-prefix adaptations are made; the root
+header mirrors file externs for the existing extractor.
+
+The constructor stores raw Tick ENTRY `0x800F928C` into minimum4
+handler word `0x8011F46C`; the incomplete extern byte array is an
+ADDRESS-ONLY view, not code payload, function type, callback ABI
+or data emission. Its void store API is not a boolean query.
+The setter preserves ordered FULL raw A0/A1/A2 stores into
+three separate minimum4 words `0x8011F3C4` / `0x8011FA48` /
+`0x8011FA44`, without narrowing, dereferencing or invoking them.
+Own MAP labels callback/frame/data at January `0x8011D26C` /
+`0x8011D8D0` / `0x8011D8CC`; these labels do not establish original
+C types, units, owner, allocation, formal returns or SDK ABI.
+The handler label is absent here, not borrowed from the peer.
+Authored aliases and void APIs do not claim initial values.
+FIRST ordinary private and identical FIRST public whole24/20
+match all three inputs with default CDK/G8: constructor default
+G0/native LUI, setter existing native SDA/real GP, no variants,
+new flags, qualifiers, barriers, asm, types, tools or ABI forcing.
+All6/5 instructions including real JR-delay NOPs are reachable;
+only44 receives new C credit. Tick200/JALR200, SDK56, getters,
+boot and data remain references; all270 prior C rows, bodies,
 APIs and every private hold remain unchanged.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently

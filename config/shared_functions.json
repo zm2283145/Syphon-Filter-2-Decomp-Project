@@ -5291,6 +5291,1015 @@
         ]
       },
       "behavior_notes": "ONLYfullzeroUnlock12 atactual80105134->min4gLockoutEventProcessing8011F47C, fullonePause16at80105140/fullzeroUnpause12at80105150->SEPARATEmin4gSEventsPaused8011F480. BothMAPorders labelsD324/D328; parentSW40one/100zero+Unlock128zero samefirstword; PauseSW144/Unpause156 secondword; parentLW32thirdheadwordreferenceONLY. All3/4/3instructionsreachable/JR+REALNOPdelays/noalignment. AuthoredvoidstoreAPIs/notoriginalSDKtypes/formalreturn/status/units/owner/ABI; unsigned32viewsnotbooleans/initialvalues/storageclass/dataemission. BothwordsBEFOREstartupBSS/nozero-initializationclaim. Parent128/calleeJAL84/boot/data0extraC/noindependentcalleeidentity/ABI. All267priorC/rows/APIs/own184+shared83prefix unchanged; allprivateSDK/math/scalar/frame/GPUholdsuntouched."
+    },
+    {
+      "name": "snd_XAFunctionsNeeded",
+      "address": "0x800f9274",
+      "size": 24,
+      "target_sha256": "a36419fb5a5146c6907a41f7d6ed99067aa7a396f0f1e33764284066d5649ff8",
+      "source_path": "src/recovered/sound_xa_constructor.c",
+      "linker_symbols": {
+        "sf_xa_process_tick_entry": "0x800f928c",
+        "sf_xa_tick_handler_word": "0x8011f46c"
+      },
+      "sf3_source_commit": "abe22270b3576a35b2fd044f6cf70764d0b9ab5a",
+      "sf3_retail_address": "0x800FB5E4",
+      "sf3_size": 24,
+      "sf3_source_path": "src/recovered/sound_xa_constructor.c",
+      "sf3_source_git_blob": "ca2e6ef0913aedb09f3ecf92870cb2a2e4b16885",
+      "sf3_header_git_blob": "f0702a092e5c3f7de172aeb486a64ea32d62ec8a",
+      "sf3_ledger_git_blob": "bd72eb7611b42f0fa2a11bd0a7f7cf04e3c488f6",
+      "sf3_retail_sha256": "1916fdc6a672d20b1ab030ed3abf63d308d0664abde3a6ff501ecdbaef248546",
+      "sf2_prototype_address": "0x800f71d4",
+      "sf2_prototype_size": 24,
+      "sf2_prototype_sha256": "e3336ad988f2019246b4a70470f162600bfcafb51d93f57ff86d20e61eebe1e6",
+      "sf2_prototype_symbols": {
+        "sf_xa_process_tick_entry": "0x800f71ec",
+        "sf_xa_tick_handler_word": "0x8011d314"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredidentifierprefix sf3_xa_ ->sf_xa_ inbothstandalonefiles. Existinguint8/SfAddress/uint32/uintptrtypes unchanged; fileexternsmirroredheaderforextractor. Incompleteexternbytearray isaCODEENTRYADDRESSONLYview/nocodepayload/functiontype/callbackABI/dataemission. HandlerSfAddress/min4rawword; setter3separatemin4uint32words/fullorderedA0A1A2stores. No originalSDKnames/types/formalreturns/status/units/owner/allocation/ABI/initialvaluesclaims. ConstructordefaultG0(nativeLUI); setterEXISTINGnativeSDA-realGP\u2014notnewflags/variantgrid. ProcessTick200/SDK56/getters/boot/datareferenceONLY/noextraC.",
+      "compiler_control": "FIRSTordinaryprivate+identicalFIRSTpublicWHOLE24+20 ALL3EXACT/defaultCDK-G8; constructorDEFAULTG0/nativeLUI, setterEXISTINGnativeSDA-realGP. No variants/newflags/qualifiers/asm/barriers/constraints/returnABIforcing/padding/newtypes/tools. Full244+SDK68/Tick12/BOTHMAPs/2LUI13GP3JAL+closedJ/JALR/bootBSS/canonical+496privateJSON intervalgates BEFOREpeerC.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_XAFunctionsNeeded",
+            "original": "0x800f71d4",
+            "actual": "0x800f9274",
+            "size": 24,
+            "target_sha256": "a36419fb5a5146c6907a41f7d6ed99067aa7a396f0f1e33764284066d5649ff8",
+            "original_sha256": "e3336ad988f2019246b4a70470f162600bfcafb51d93f57ff86d20e61eebe1e6",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_SetXACallbackFunction",
+            "original": "0x800f72b4",
+            "actual": "0x800f9354",
+            "size": 20,
+            "target_sha256": "47ef67d3feb5b05275e88116f2166262b7e9bc78a7a91b55bfa8748b56721822",
+            "original_sha256": "c7c12be37049226b943be527fcf932a307008dada8cb89d609b1c540678e4063",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 244,
+        "reference_tick_size": 200,
+        "context_unique_hits": [
+          "0x800f71d4",
+          "0x800f9274",
+          "0x800f9274"
+        ],
+        "gp_sites": [
+          24,
+          48,
+          80,
+          96,
+          128,
+          152,
+          172,
+          184,
+          188,
+          196,
+          224,
+          228,
+          232
+        ],
+        "jal_sites": [
+          64,
+          112,
+          144
+        ],
+        "constructor_lui_low_pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        "closed_j": {
+          "site": 176,
+          "target_offset": 196
+        },
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "input_sha256": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+            "kind": "original",
+            "parent": "0x800f71d4",
+            "context244_sha256": "a0157b900b170dd45a908ef8624833fbe0d367ea72d6b3a0aa5a21d96cc9e297",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d26c": "0x8011d26c",
+              "0x8011d8d0": "0x8011d8d0",
+              "0x8011d250": "0x8011d250",
+              "0x8011d8cc": "0x8011d8cc"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 24,
+                "original_word": "0x8011d26c",
+                "word": "0x8011d26c"
+              },
+              {
+                "offset": 48,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 80,
+                "original_word": "0x8011d250",
+                "word": "0x8011d250"
+              },
+              {
+                "offset": 96,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d250",
+                "word": "0x8011d250"
+              },
+              {
+                "offset": 152,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 172,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011d8cc"
+              },
+              {
+                "offset": 184,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 188,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011d8cc"
+              },
+              {
+                "offset": 196,
+                "original_word": "0x8011d26c",
+                "word": "0x8011d26c"
+              },
+              {
+                "offset": 224,
+                "original_word": "0x8011d26c",
+                "word": "0x8011d26c"
+              },
+              {
+                "offset": 228,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 232,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011d8cc"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d26c": [
+                "gUserXACallback"
+              ],
+              "0x8011d8d0": [
+                "gUserXACallbackFrame"
+              ],
+              "0x8011d250": [],
+              "0x8011d8cc": [
+                "gUserXACallbackData"
+              ]
+            },
+            "raw_tick_code_entry_address_only": "0x800f71ec",
+            "minimum4_handler_word": "0x8011d314",
+            "both_map_handler_word_labels": [
+              "g_sndproc_XATickProc"
+            ],
+            "sdk68_unique_address": "0x800f79b0",
+            "sdk56_sha256": "1e938df6261859ae82aaf851b0d48ea12ea95360cfdeb4bfbf3a43357f5beb50",
+            "sdk68_sha256": "bb05f01a67c7f81e3fc8c0a421fe7e877d4a81458f8925024d0dc33b08b74dd1",
+            "sdk_individual_gp_word_bindings": {
+              "0x8011d24c": "0x8011d24c",
+              "0x8011d270": "0x8011d270",
+              "0x8011d244": "0x8011d244"
+            },
+            "canonical_getters_fresh": {
+              "snd_GetTick": {
+                "address": "0x80102930",
+                "sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c"
+              },
+              "snd_GetXAPos": {
+                "address": "0x800f79e8",
+                "sha256": "dbe01adab058bbe2493e1e5b7f1a95b7c3411690e0c0f123b38cd0b4636d19fc"
+              }
+            },
+            "canonical_tick_word": "0x8011d30c",
+            "limits": "ProcessTick200/JALR200/SDK56/canonicalgetters/boot/dataREFERENCEONLY/noextraC/no callbackfunctiontype/ABI/units/status/owner/originalCtypes. HandlerwordBEFOREBSS/noinitialvalueclaim; otherwordBSSmembershiprecordednotinitial-valueinferred. SetterorderedFULLrawA0A1A2stores/no narrowing/dereference/call."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x800f9274",
+            "context244_sha256": "3f2643b5857cfe400d87c99a26e23aeef23c92aa431a7a002e324aae542bdeab",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d26c": "0x8011f3c4",
+              "0x8011d8d0": "0x8011fa48",
+              "0x8011d250": "0x8011f3a4",
+              "0x8011d8cc": "0x8011fa44"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 24,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 48,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 80,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 96,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 152,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 172,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 184,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 188,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 196,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 224,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 228,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 232,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d26c": [
+                "gUserXACallback"
+              ],
+              "0x8011d8d0": [
+                "gUserXACallbackFrame"
+              ],
+              "0x8011d250": [],
+              "0x8011d8cc": [
+                "gUserXACallbackData"
+              ]
+            },
+            "raw_tick_code_entry_address_only": "0x800f928c",
+            "minimum4_handler_word": "0x8011f46c",
+            "both_map_handler_word_labels": [
+              "g_sndproc_XATickProc"
+            ],
+            "sdk68_unique_address": "0x800f9a50",
+            "sdk56_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+            "sdk68_sha256": "71fcb28dd2f4c8c5958297b065f466462dd1e74db44fc144ff08d19d53c142cb",
+            "sdk_individual_gp_word_bindings": {
+              "0x8011d24c": "0x8011f3a0",
+              "0x8011d270": "0x8011f3c8",
+              "0x8011d244": "0x8011f398"
+            },
+            "canonical_getters_fresh": {
+              "snd_GetTick": {
+                "address": "0x80104d30",
+                "sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642"
+              },
+              "snd_GetXAPos": {
+                "address": "0x800f9a88",
+                "sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd"
+              }
+            },
+            "canonical_tick_word": "0x8011f464",
+            "limits": "ProcessTick200/JALR200/SDK56/canonicalgetters/boot/dataREFERENCEONLY/noextraC/no callbackfunctiontype/ABI/units/status/owner/originalCtypes. HandlerwordBEFOREBSS/noinitialvalueclaim; otherwordBSSmembershiprecordednotinitial-valueinferred. SetterorderedFULLrawA0A1A2stores/no narrowing/dereference/call."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x800f9274",
+            "context244_sha256": "3f2643b5857cfe400d87c99a26e23aeef23c92aa431a7a002e324aae542bdeab",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d26c": "0x8011f3c4",
+              "0x8011d8d0": "0x8011fa48",
+              "0x8011d250": "0x8011f3a4",
+              "0x8011d8cc": "0x8011fa44"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 24,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 48,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 80,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 96,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 152,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 172,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 184,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 188,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 196,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 224,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 228,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 232,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d26c": [
+                "gUserXACallback"
+              ],
+              "0x8011d8d0": [
+                "gUserXACallbackFrame"
+              ],
+              "0x8011d250": [],
+              "0x8011d8cc": [
+                "gUserXACallbackData"
+              ]
+            },
+            "raw_tick_code_entry_address_only": "0x800f928c",
+            "minimum4_handler_word": "0x8011f46c",
+            "both_map_handler_word_labels": [
+              "g_sndproc_XATickProc"
+            ],
+            "sdk68_unique_address": "0x800f9a50",
+            "sdk56_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+            "sdk68_sha256": "71fcb28dd2f4c8c5958297b065f466462dd1e74db44fc144ff08d19d53c142cb",
+            "sdk_individual_gp_word_bindings": {
+              "0x8011d24c": "0x8011f3a0",
+              "0x8011d270": "0x8011f3c8",
+              "0x8011d244": "0x8011f398"
+            },
+            "canonical_getters_fresh": {
+              "snd_GetTick": {
+                "address": "0x80104d30",
+                "sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642"
+              },
+              "snd_GetXAPos": {
+                "address": "0x800f9a88",
+                "sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd"
+              }
+            },
+            "canonical_tick_word": "0x8011f464",
+            "limits": "ProcessTick200/JALR200/SDK56/canonicalgetters/boot/dataREFERENCEONLY/noextraC/no callbackfunctiontype/ABI/units/status/owner/originalCtypes. HandlerwordBEFOREBSS/noinitialvalueclaim; otherwordBSSmembershiprecordednotinitial-valueinferred. SetterorderedFULLrawA0A1A2stores/no narrowing/dereference/call."
+          }
+        ],
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 496,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full244+SDK68uniqueALL3/BOTHMAPexact24-200-20+56-12-12/2realLUI-lowpairs13GP3JAL+closedJ176to196/JALR200fixed/canonicalgettersfresh/realstartupGP+BSS/rootcanonical+496privateJSONintervalgates. THENFIRSTprivate+identicalFIRSTpublicWHOLE24+20 CconfirmedALL3/onlyinclude+identifierprefixadaptations/defaultCDK-G8; ctorDEFAULTG0(nativeLUI), setterexistingnativeSDA-realGP/no variants/forcing/newtypes/tools. ConstructorFULLrawcurrentTickENTRY->separatemin4handler\u2014notbooleanquery/functiontype/callbackABI; setterONLYFULLrawA0A1A2orderedstores->3distinctmin4words/no narrowing/dereference/call. Allword/codealiasesauthoredviews/notoriginalSDKtypes/names/formalreturns/status/units/owner/allocation/ABI/dataemission/initialvaluesclaims. ProcessTick200/SDK56/getters/boot/data/alignment0extraC. All270priorC/API/rowsunchanged; no heldprivateCread/retry.",
+        "peer_public_attributions": {
+          "snd_XAFunctionsNeeded": {
+            "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+            "source_commit": "abe22270b3576a35b2fd044f6cf70764d0b9ab5a",
+            "source_path": "src/recovered/sound_xa_constructor.c",
+            "source_blob": "ca2e6ef0913aedb09f3ecf92870cb2a2e4b16885",
+            "header_blob": "f0702a092e5c3f7de172aeb486a64ea32d62ec8a",
+            "ledger_blob": "bd72eb7611b42f0fa2a11bd0a7f7cf04e3c488f6",
+            "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole244+SDK68/Tick12/BOTHMAPs/2LUI13GP3JAL+closedJ/JALR/bootBSS/canonical+496privateJSONmetadata intervalgates. StandaloneONEeligibledefinitionONLY; ProcessTick200/referenceSDK56/getters/privatebodiesnotselected/imported/Ccredited."
+          },
+          "snd_SetXACallbackFunction": {
+            "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+            "source_commit": "bd3dbed819e7e20efb94728e1dad7980dfafb1ef",
+            "source_path": "src/recovered/sound_xa_callback.c",
+            "source_blob": "e0c4eb69480a08e6ea30d1ea1c93d9967a4a555e",
+            "header_blob": "2b9c8882821e57016cb679302ca81fcd7f03817b",
+            "ledger_blob": "043b7d696f665282271018d92e7a98dd71700eb8",
+            "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole244+SDK68/Tick12/BOTHMAPs/2LUI13GP3JAL+closedJ/JALR/bootBSS/canonical+496privateJSONmetadata intervalgates. StandaloneONEeligibledefinitionONLY; ProcessTick200/referenceSDK56/getters/privatebodiesnotselected/imported/Ccredited."
+          }
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredidentifierprefix sf3_xa_ ->sf_xa_ inbothstandalonefiles. Existinguint8/SfAddress/uint32/uintptrtypes unchanged; fileexternsmirroredheaderforextractor. Incompleteexternbytearray isaCODEENTRYADDRESSONLYview/nocodepayload/functiontype/callbackABI/dataemission. HandlerSfAddress/min4rawword; setter3separatemin4uint32words/fullorderedA0A1A2stores. No originalSDKnames/types/formalreturns/status/units/owner/allocation/ABI/initialvaluesclaims. ConstructordefaultG0(nativeLUI); setterEXISTINGnativeSDA-realGP\u2014notnewflags/variantgrid. ProcessTick200/SDK56/getters/boot/datareferenceONLY/noextraC."
+      },
+      "behavior_notes": "Constructor24actual800F9274/old800F71D4 storesFULLrawcodeENTRY800F928C/old800F71EC intoSEPARATEmin4handler8011F46C/old8011D314. Incompleteexternuint8bytearrayADDRESSONLY/existingclock-entryview/nocodepayload/functiontype/callbackABI/dataemission. HandlerMaplabelabsenthere/notpeerlabelassumed; authoredSfAddress/voidstoreAPI\u2014notbooleanquery/originalreturn/status/type/owner/allocation/units/ABI. NativeLUI2pairs/defaultG0; JR16REALNOP20/all6reachable/noalignment. ProcessTick200/JALR200/SDK56/getters/boot/dataREFERENCEONLY/noextraC/no callbackABI. All270oldC/rows/APIs/own184+shared86prefix unchanged/allprivateSDK/math/scalar/frame/GPUholdsuntouched."
+    },
+    {
+      "name": "snd_SetXACallbackFunction",
+      "address": "0x800f9354",
+      "size": 20,
+      "target_sha256": "47ef67d3feb5b05275e88116f2166262b7e9bc78a7a91b55bfa8748b56721822",
+      "source_path": "src/recovered/sound_xa_callback.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "sf_xa_callback_word": "0x8011f3c4",
+        "sf_xa_callback_argument_word": "0x8011fa48",
+        "sf_xa_callback_context_word": "0x8011fa44",
+        "_gp": "0x8011ec64"
+      },
+      "sf3_source_commit": "bd3dbed819e7e20efb94728e1dad7980dfafb1ef",
+      "sf3_retail_address": "0x800FB6C4",
+      "sf3_size": 20,
+      "sf3_source_path": "src/recovered/sound_xa_callback.c",
+      "sf3_source_git_blob": "e0c4eb69480a08e6ea30d1ea1c93d9967a4a555e",
+      "sf3_header_git_blob": "2b9c8882821e57016cb679302ca81fcd7f03817b",
+      "sf3_ledger_git_blob": "043b7d696f665282271018d92e7a98dd71700eb8",
+      "sf3_retail_sha256": "3ea682f754941d5d87e7fe127fced7ebda19e039cc4f1224048941d0b29167bd",
+      "sf2_prototype_address": "0x800f72b4",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "c7c12be37049226b943be527fcf932a307008dada8cb89d609b1c540678e4063",
+      "sf2_prototype_symbols": {
+        "sf_xa_callback_word": "0x8011d26c",
+        "sf_xa_callback_argument_word": "0x8011d8d0",
+        "sf_xa_callback_context_word": "0x8011d8cc",
+        "_gp": "0x8011cacc"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredidentifierprefix sf3_xa_ ->sf_xa_ inbothstandalonefiles. Existinguint8/SfAddress/uint32/uintptrtypes unchanged; fileexternsmirroredheaderforextractor. Incompleteexternbytearray isaCODEENTRYADDRESSONLYview/nocodepayload/functiontype/callbackABI/dataemission. HandlerSfAddress/min4rawword; setter3separatemin4uint32words/fullorderedA0A1A2stores. No originalSDKnames/types/formalreturns/status/units/owner/allocation/ABI/initialvaluesclaims. ConstructordefaultG0(nativeLUI); setterEXISTINGnativeSDA-realGP\u2014notnewflags/variantgrid. ProcessTick200/SDK56/getters/boot/datareferenceONLY/noextraC.",
+      "compiler_control": "FIRSTordinaryprivate+identicalFIRSTpublicWHOLE24+20 ALL3EXACT/defaultCDK-G8; constructorDEFAULTG0/nativeLUI, setterEXISTINGnativeSDA-realGP. No variants/newflags/qualifiers/asm/barriers/constraints/returnABIforcing/padding/newtypes/tools. Full244+SDK68/Tick12/BOTHMAPs/2LUI13GP3JAL+closedJ/JALR/bootBSS/canonical+496privateJSON intervalgates BEFOREpeerC.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_XAFunctionsNeeded",
+            "original": "0x800f71d4",
+            "actual": "0x800f9274",
+            "size": 24,
+            "target_sha256": "a36419fb5a5146c6907a41f7d6ed99067aa7a396f0f1e33764284066d5649ff8",
+            "original_sha256": "e3336ad988f2019246b4a70470f162600bfcafb51d93f57ff86d20e61eebe1e6",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_SetXACallbackFunction",
+            "original": "0x800f72b4",
+            "actual": "0x800f9354",
+            "size": 20,
+            "target_sha256": "47ef67d3feb5b05275e88116f2166262b7e9bc78a7a91b55bfa8748b56721822",
+            "original_sha256": "c7c12be37049226b943be527fcf932a307008dada8cb89d609b1c540678e4063",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 244,
+        "reference_tick_size": 200,
+        "context_unique_hits": [
+          "0x800f71d4",
+          "0x800f9274",
+          "0x800f9274"
+        ],
+        "gp_sites": [
+          24,
+          48,
+          80,
+          96,
+          128,
+          152,
+          172,
+          184,
+          188,
+          196,
+          224,
+          228,
+          232
+        ],
+        "jal_sites": [
+          64,
+          112,
+          144
+        ],
+        "constructor_lui_low_pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        "closed_j": {
+          "site": 176,
+          "target_offset": 196
+        },
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "input_sha256": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+            "kind": "original",
+            "parent": "0x800f71d4",
+            "context244_sha256": "a0157b900b170dd45a908ef8624833fbe0d367ea72d6b3a0aa5a21d96cc9e297",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d26c": "0x8011d26c",
+              "0x8011d8d0": "0x8011d8d0",
+              "0x8011d250": "0x8011d250",
+              "0x8011d8cc": "0x8011d8cc"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 24,
+                "original_word": "0x8011d26c",
+                "word": "0x8011d26c"
+              },
+              {
+                "offset": 48,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 80,
+                "original_word": "0x8011d250",
+                "word": "0x8011d250"
+              },
+              {
+                "offset": 96,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d250",
+                "word": "0x8011d250"
+              },
+              {
+                "offset": 152,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 172,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011d8cc"
+              },
+              {
+                "offset": 184,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 188,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011d8cc"
+              },
+              {
+                "offset": 196,
+                "original_word": "0x8011d26c",
+                "word": "0x8011d26c"
+              },
+              {
+                "offset": 224,
+                "original_word": "0x8011d26c",
+                "word": "0x8011d26c"
+              },
+              {
+                "offset": 228,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011d8d0"
+              },
+              {
+                "offset": 232,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011d8cc"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d26c": [
+                "gUserXACallback"
+              ],
+              "0x8011d8d0": [
+                "gUserXACallbackFrame"
+              ],
+              "0x8011d250": [],
+              "0x8011d8cc": [
+                "gUserXACallbackData"
+              ]
+            },
+            "raw_tick_code_entry_address_only": "0x800f71ec",
+            "minimum4_handler_word": "0x8011d314",
+            "both_map_handler_word_labels": [
+              "g_sndproc_XATickProc"
+            ],
+            "sdk68_unique_address": "0x800f79b0",
+            "sdk56_sha256": "1e938df6261859ae82aaf851b0d48ea12ea95360cfdeb4bfbf3a43357f5beb50",
+            "sdk68_sha256": "bb05f01a67c7f81e3fc8c0a421fe7e877d4a81458f8925024d0dc33b08b74dd1",
+            "sdk_individual_gp_word_bindings": {
+              "0x8011d24c": "0x8011d24c",
+              "0x8011d270": "0x8011d270",
+              "0x8011d244": "0x8011d244"
+            },
+            "canonical_getters_fresh": {
+              "snd_GetTick": {
+                "address": "0x80102930",
+                "sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c"
+              },
+              "snd_GetXAPos": {
+                "address": "0x800f79e8",
+                "sha256": "dbe01adab058bbe2493e1e5b7f1a95b7c3411690e0c0f123b38cd0b4636d19fc"
+              }
+            },
+            "canonical_tick_word": "0x8011d30c",
+            "limits": "ProcessTick200/JALR200/SDK56/canonicalgetters/boot/dataREFERENCEONLY/noextraC/no callbackfunctiontype/ABI/units/status/owner/originalCtypes. HandlerwordBEFOREBSS/noinitialvalueclaim; otherwordBSSmembershiprecordednotinitial-valueinferred. SetterorderedFULLrawA0A1A2stores/no narrowing/dereference/call."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x800f9274",
+            "context244_sha256": "3f2643b5857cfe400d87c99a26e23aeef23c92aa431a7a002e324aae542bdeab",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d26c": "0x8011f3c4",
+              "0x8011d8d0": "0x8011fa48",
+              "0x8011d250": "0x8011f3a4",
+              "0x8011d8cc": "0x8011fa44"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 24,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 48,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 80,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 96,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 152,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 172,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 184,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 188,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 196,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 224,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 228,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 232,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d26c": [
+                "gUserXACallback"
+              ],
+              "0x8011d8d0": [
+                "gUserXACallbackFrame"
+              ],
+              "0x8011d250": [],
+              "0x8011d8cc": [
+                "gUserXACallbackData"
+              ]
+            },
+            "raw_tick_code_entry_address_only": "0x800f928c",
+            "minimum4_handler_word": "0x8011f46c",
+            "both_map_handler_word_labels": [
+              "g_sndproc_XATickProc"
+            ],
+            "sdk68_unique_address": "0x800f9a50",
+            "sdk56_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+            "sdk68_sha256": "71fcb28dd2f4c8c5958297b065f466462dd1e74db44fc144ff08d19d53c142cb",
+            "sdk_individual_gp_word_bindings": {
+              "0x8011d24c": "0x8011f3a0",
+              "0x8011d270": "0x8011f3c8",
+              "0x8011d244": "0x8011f398"
+            },
+            "canonical_getters_fresh": {
+              "snd_GetTick": {
+                "address": "0x80104d30",
+                "sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642"
+              },
+              "snd_GetXAPos": {
+                "address": "0x800f9a88",
+                "sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd"
+              }
+            },
+            "canonical_tick_word": "0x8011f464",
+            "limits": "ProcessTick200/JALR200/SDK56/canonicalgetters/boot/dataREFERENCEONLY/noextraC/no callbackfunctiontype/ABI/units/status/owner/originalCtypes. HandlerwordBEFOREBSS/noinitialvalueclaim; otherwordBSSmembershiprecordednotinitial-valueinferred. SetterorderedFULLrawA0A1A2stores/no narrowing/dereference/call."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x800f9274",
+            "context244_sha256": "3f2643b5857cfe400d87c99a26e23aeef23c92aa431a7a002e324aae542bdeab",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d26c": "0x8011f3c4",
+              "0x8011d8d0": "0x8011fa48",
+              "0x8011d250": "0x8011f3a4",
+              "0x8011d8cc": "0x8011fa44"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 24,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 48,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 80,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 96,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d250",
+                "word": "0x8011f3a4"
+              },
+              {
+                "offset": 152,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 172,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 184,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 188,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              },
+              {
+                "offset": 196,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 224,
+                "original_word": "0x8011d26c",
+                "word": "0x8011f3c4"
+              },
+              {
+                "offset": 228,
+                "original_word": "0x8011d8d0",
+                "word": "0x8011fa48"
+              },
+              {
+                "offset": 232,
+                "original_word": "0x8011d8cc",
+                "word": "0x8011fa44"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d26c": [
+                "gUserXACallback"
+              ],
+              "0x8011d8d0": [
+                "gUserXACallbackFrame"
+              ],
+              "0x8011d250": [],
+              "0x8011d8cc": [
+                "gUserXACallbackData"
+              ]
+            },
+            "raw_tick_code_entry_address_only": "0x800f928c",
+            "minimum4_handler_word": "0x8011f46c",
+            "both_map_handler_word_labels": [
+              "g_sndproc_XATickProc"
+            ],
+            "sdk68_unique_address": "0x800f9a50",
+            "sdk56_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+            "sdk68_sha256": "71fcb28dd2f4c8c5958297b065f466462dd1e74db44fc144ff08d19d53c142cb",
+            "sdk_individual_gp_word_bindings": {
+              "0x8011d24c": "0x8011f3a0",
+              "0x8011d270": "0x8011f3c8",
+              "0x8011d244": "0x8011f398"
+            },
+            "canonical_getters_fresh": {
+              "snd_GetTick": {
+                "address": "0x80104d30",
+                "sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642"
+              },
+              "snd_GetXAPos": {
+                "address": "0x800f9a88",
+                "sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd"
+              }
+            },
+            "canonical_tick_word": "0x8011f464",
+            "limits": "ProcessTick200/JALR200/SDK56/canonicalgetters/boot/dataREFERENCEONLY/noextraC/no callbackfunctiontype/ABI/units/status/owner/originalCtypes. HandlerwordBEFOREBSS/noinitialvalueclaim; otherwordBSSmembershiprecordednotinitial-valueinferred. SetterorderedFULLrawA0A1A2stores/no narrowing/dereference/call."
+          }
+        ],
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 496,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full244+SDK68uniqueALL3/BOTHMAPexact24-200-20+56-12-12/2realLUI-lowpairs13GP3JAL+closedJ176to196/JALR200fixed/canonicalgettersfresh/realstartupGP+BSS/rootcanonical+496privateJSONintervalgates. THENFIRSTprivate+identicalFIRSTpublicWHOLE24+20 CconfirmedALL3/onlyinclude+identifierprefixadaptations/defaultCDK-G8; ctorDEFAULTG0(nativeLUI), setterexistingnativeSDA-realGP/no variants/forcing/newtypes/tools. ConstructorFULLrawcurrentTickENTRY->separatemin4handler\u2014notbooleanquery/functiontype/callbackABI; setterONLYFULLrawA0A1A2orderedstores->3distinctmin4words/no narrowing/dereference/call. Allword/codealiasesauthoredviews/notoriginalSDKtypes/names/formalreturns/status/units/owner/allocation/ABI/dataemission/initialvaluesclaims. ProcessTick200/SDK56/getters/boot/data/alignment0extraC. All270priorC/API/rowsunchanged; no heldprivateCread/retry.",
+        "peer_public_attributions": {
+          "snd_XAFunctionsNeeded": {
+            "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+            "source_commit": "abe22270b3576a35b2fd044f6cf70764d0b9ab5a",
+            "source_path": "src/recovered/sound_xa_constructor.c",
+            "source_blob": "ca2e6ef0913aedb09f3ecf92870cb2a2e4b16885",
+            "header_blob": "f0702a092e5c3f7de172aeb486a64ea32d62ec8a",
+            "ledger_blob": "bd72eb7611b42f0fa2a11bd0a7f7cf04e3c488f6",
+            "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole244+SDK68/Tick12/BOTHMAPs/2LUI13GP3JAL+closedJ/JALR/bootBSS/canonical+496privateJSONmetadata intervalgates. StandaloneONEeligibledefinitionONLY; ProcessTick200/referenceSDK56/getters/privatebodiesnotselected/imported/Ccredited."
+          },
+          "snd_SetXACallbackFunction": {
+            "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+            "source_commit": "bd3dbed819e7e20efb94728e1dad7980dfafb1ef",
+            "source_path": "src/recovered/sound_xa_callback.c",
+            "source_blob": "e0c4eb69480a08e6ea30d1ea1c93d9967a4a555e",
+            "header_blob": "2b9c8882821e57016cb679302ca81fcd7f03817b",
+            "ledger_blob": "043b7d696f665282271018d92e7a98dd71700eb8",
+            "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole244+SDK68/Tick12/BOTHMAPs/2LUI13GP3JAL+closedJ/JALR/bootBSS/canonical+496privateJSONmetadata intervalgates. StandaloneONEeligibledefinitionONLY; ProcessTick200/referenceSDK56/getters/privatebodiesnotselected/imported/Ccredited."
+          }
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andauthoredidentifierprefix sf3_xa_ ->sf_xa_ inbothstandalonefiles. Existinguint8/SfAddress/uint32/uintptrtypes unchanged; fileexternsmirroredheaderforextractor. Incompleteexternbytearray isaCODEENTRYADDRESSONLYview/nocodepayload/functiontype/callbackABI/dataemission. HandlerSfAddress/min4rawword; setter3separatemin4uint32words/fullorderedA0A1A2stores. No originalSDKnames/types/formalreturns/status/units/owner/allocation/ABI/initialvaluesclaims. ConstructordefaultG0(nativeLUI); setterEXISTINGnativeSDA-realGP\u2014notnewflags/variantgrid. ProcessTick200/SDK56/getters/boot/datareferenceONLY/noextraC."
+      },
+      "behavior_notes": "Setter20actual800F9354/old800F72B4 ONLY3orderedFULLrawA0A1A2stores. Callbackwordold8011D26C->actual8011F3C4 co-boundLW24/SW196/Set224; argold8011D8D0->actual8011FA48 viaLW48/96/152/184/Set228; contextold8011D8CC->actual8011FA44 viaLW172/188/Set232. OwnMaplabels gUserXACallback/gUserXACallbackFrame/gUserXACallbackData BOTHorders arelabelsONLY/notoriginalSDKCtypes/units/ABI. Authoreduint32wordaliases/void3raw32API/no narrowing/deref/call/callbacksignature/initialvalues/owner/allocationclaim. CallbackwordBEFOREBSS/arg-contextWITHINBSS recordedbutno runtimeinitial-valueclaim. NativeSDA-realGP/JR12REALNOP16/all5reachable/noalignment. ProcessTick200/JALR200/SDK56/getters/boot/dataREFERENCEONLY/noextraC/no callbackABI. All270oldC/rows/APIs/own184+shared86prefix unchanged/allprivateSDK/math/scalar/frame/GPUholdsuntouched."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

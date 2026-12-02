@@ -639,3 +639,10 @@ source/header tree hashes remain the reported unchanged
 `653bdcee84ff3e8ed9512f779f9ccfa3ef5169cb`; no body import,
 regional-only duplicate credit or private SDK retry is taken.
 SF1-derived totals remain25 main /1,416 bytes plus one overlay /52.
+
+Round 108 adds only separately attributed SF3-derived XA24/20.
+SF1's latest checked `484184f8fa8e462d20127dd1612a28d7a673e247`
+is still regional verification only; its source/header tree hashes
+are authenticated, with no new eligible US body imported here.
+All existing SF1 C, APIs and25 main /1,416 plus overlay52 credits
+remain unchanged; no private draft or SDK hold is read or retried.

@@ -198,7 +198,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,348 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,392 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2011,6 +2011,17 @@ full-word views at actual `0x8011F47C` / `0x8011F480`. Only zero/one/zero
 stores receive C credit; parent128, its JAL84 callee, boot and data
 remain references. Neither word is in the startup BSS range; no
 original C types, initial values, owner or formal SDK ABI follow.
+Own184 /21,388 bytes and all private holds remain unchanged.
+
+Round 108 adds only the separately attributed SF3-derived XA
+constructor24 at actual `0x800F9274` and setter20 at `0x800F9354`,
+January `0x800F71D4` / `0x800F72B4`. Whole244, genuine SDK68,
+fresh canonical getters, both MAP orders and private interval
+gates precede public body selection. The constructor stores a raw
+code-entry address, not a boolean query or callback type; the
+setter stores three full raw argument words in order, without
+narrowing, dereferencing or calling them. Only44 receives C
+credit; Tick200, SDK56, getters, boot and data remain references.
 Own184 /21,388 bytes and all private holds remain unchanged.
 
 Rebuild against the local retail executable:
