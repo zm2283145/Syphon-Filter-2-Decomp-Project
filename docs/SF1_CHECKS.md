@@ -887,6 +887,11 @@ hash and writes the `SfSpriteMulti.count` word. This confirms a shared-engine
 body and informs the SF2 type view. It was already covered by the new SF2 C
 when the automated SF1 scan reported zero *uncovered* hits.
 
+The subsequent `SYSMovementInit` and signed-halfword getter round checked
+SF1 continuation `27f2207` read-only: 222 exact functions, 24 unique SF2
+main-code hits, and zero new uncovered hits. Its source ledger had changed
+since its last build, so this check supplies no additional C credit.
+
 The new SF2 32-byte target at `0x80017E8C` aligns with the January prototype
 map's `EGSAnimGetFrame` interval at `0x80017E6C`. SF1's recovered
 `EGSAnimGetFrame` uses the same `SfAnim.frame` field at offset `+12`; a typed

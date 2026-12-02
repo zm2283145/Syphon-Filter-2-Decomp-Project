@@ -4,6 +4,35 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "SYSMovementInit",
+      "scope": "main_core",
+      "address": "0x80066B44",
+      "size": 16,
+      "target_sha256": "b7be82424bb3081d49b35a76e1b5dea2be1b1c8944dc16ec65a1648df437343e",
+      "source_path": "src/recovered/sys_movement_init.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_main_word_8011f160": "0x8011F160",
+        "sf_main_word_8011f728": "0x8011F728"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "evidence": "Retail direct-JAL target at 0x80066B44. January SF2 SYPHON.MAP names the corresponding prototype interval SYSMovementInit at 0x80066264; both have the same four-instruction two-GP-store shape, with version-specific offsets. The preceding mapped iMovementInfoInitPathInfo shifts by the same +0x8E0. Natural C compiled byte-exact against both NTSC-U retail discs. Global names and value ownership remain provisional."
+    },
+    {
+      "name": "MainFunction_8008D824",
+      "scope": "main_core",
+      "address": "0x8008D824",
+      "size": 16,
+      "target_sha256": "cf6606ed0cddd060b00df4ad085848fb7721631c1a328dcebaedb1f685b562b3",
+      "source_path": "src/recovered/main_halfword_get.c",
+      "linker_symbols": {
+        "sf_main_half_80134d24": "0x80134D24"
+      },
+      "assembler_flags": [],
+      "evidence": "Retail direct-JAL target at 0x8008D824. It sign-extends the halfword at absolute address 0x80134D24 and returns it. Natural C compiled byte-exact against both NTSC-U retail discs. Original function/global names and value semantics remain unconfirmed."
+    },
+    {
       "name": "MainFunction_8008357C",
       "scope": "main_core",
       "address": "0x8008357C",

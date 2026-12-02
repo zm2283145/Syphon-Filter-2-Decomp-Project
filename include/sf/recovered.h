@@ -379,6 +379,7 @@ void GameCameraCurrentModeGetDefaultPitchAngle(uint8_t *camera, uint32_t *output
 uint32_t iCASRequest(uint8_t *queue, uint32_t request);
 void ObjectSpecialLightDataInit(uint32_t *block, uint32_t a1, uint32_t a2, uint32_t a3);
 void iMovementInfoInitPathInfo(uint32_t *movement);
+void SYSMovementInit(void);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
 void CollisionGetHumanSphereCenter(const uint8_t *gobj, uint32_t height, int32_t *output);
 void iCollisionAugmentBox(const int32_t *delta, uint32_t *box);
@@ -851,6 +852,7 @@ int32_t SysSoundGetMasterVolume(uint32_t index);
 int32_t SysSoundGetStereoFlag(void);
 int32_t MainFunction_8007B740(void);
 uint32_t MainFunction_8008357C(void);
+int32_t MainFunction_8008D824(void);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);

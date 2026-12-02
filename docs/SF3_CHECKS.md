@@ -1740,3 +1740,10 @@ candidates, 105 unique SF2 main-code hits, and no new uncovered span.
 After the next 16-byte SF2 main getter, SF3 continuation `a96638b` still
 had 297 named candidates, 105 unique SF2 main-code hits, and zero new
 uncovered spans. The comparison remained read-only.
+
+The following read-only check at SF3 continuation `5641cf1` found 298 named
+candidates, 105 unique SF2 main-code hits, and zero new uncovered spans.
+
+After the next SF2 movement initializer match, SF3 continuation `b6f3a32`
+still had 298 named candidates, 105 unique SF2 main-code hits, and zero new
+uncovered spans. The comparison remained read-only.
