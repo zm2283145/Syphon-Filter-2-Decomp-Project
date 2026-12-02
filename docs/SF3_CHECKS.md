@@ -1620,6 +1620,24 @@ gates remain conservative. Reference56/data/boot/alignment add
 zero C; all287 old C/rows/APIs/tools/profiles and private holds stay
 unchanged. No new SF3 body is selected; SF3-derived73 /5,120 remain.
 
-See the [shared-code batch](SHARED_CODE.md) for the seventy-three independently
+Round 128 independently imports public terrain-fog28 from
+`1eeb1d44`, sourcef49f/headerb762/ledger9b2d, only after complete100
+and independent28 uniqueALL3/BOTHMAP16-56-28/full hashes/current288/
+699 native-JSON/realGP and fresh canonical leaf hashes plus both
+addresses. Foreign SF3 generic prototype fields are disc4-scoped,
+not January: legacy color disc4C60 is not a stale January value.
+Own fresh MAP/hash proof fixes JanuaryC30 and actualCC4; explicit
+January/actual SF2 refs and unknown conservative gates remain.
+Only include/alias prefixes change, first ordinary private and
+identical public whole28 match ALL3 with existing CDK/G8/native
+SDA/real GP, no PSX retry/new flags/types/variants/forcing/tools.
+Minimum4 word actual8011EC84-Jan8011CAEC receives modulo32
+`(fullA1 << 16) + signExtendedLow16A0`, not OR. MAP labels only;
+no original types/units/owner/prior contents/formalreturn-ABI or
+guard/normalization. Only28 counts; canonical72/boot/data/alignment
+add none, all288 old rows/C/APIs/tools/profiles/private holds stay
+unchanged. SF3-derived totals become74 main /5,148.
+
+See the [shared-code batch](SHARED_CODE.md) for the seventy-four independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

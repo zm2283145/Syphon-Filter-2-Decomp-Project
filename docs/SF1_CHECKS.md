@@ -798,3 +798,13 @@ inputs with default CDK/G8/G0 and no root GP or forcing.
 The authored empty void view makes no original ABI or runtime
 initialization claim. No SF1 body is selected or credited;
 SF1-derived totals and all private holds remain unchanged.
+
+Round 128 imports only independently qualified public SF3
+terrain-fog28 after full100/independent28 uniqueALL3/both MAP
+bounds/hashes/current288/699 native-JSON/realGP/canonical fog16
+and color56 whole-hash/address gates. First ordinary private
+and identical public whole28 match ALL3 with existing CDK/G8/
+native SDA/real GP. No SF1 body/tooling is selected or credited;
+the new public SF1 access-width tooling is metadata-only,
+not permission to retry mixed-GP/farword/math/SDK holds.
+SF1-derived totals and all private bodies stay unchanged.

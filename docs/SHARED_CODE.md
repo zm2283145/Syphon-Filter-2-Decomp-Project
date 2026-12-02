@@ -176,9 +176,10 @@ the resulting bytes exactly.
 | `LevelGetModel` | `0x8002E028` | `0x8002D4B4` | 72 |
 | `LevelRemoveContactMeiXingMsgForRadio` | `0x8002F160` | `0x8002E670` | 68 |
 | `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002F118` | `0x8002E628` | 72 |
+| `EGSDisplaySetTerrainFog` | `0x80016158` | `0x80015CFC` | 28 |
 
-Together, the SF1 and SF3 imports account for **6,536 exact main-code bytes** in
-98 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,564 exact main-code bytes** in
+99 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -490,6 +491,50 @@ authored void view claims no original ABI/runtime initialization.
 Reference request-move56 has zero C credit. All99 shared rows/
 6,588 bytes and private holds remain unchanged; public SF1
 square-root pair240/96/48 native-only closure adds no import.
+
+Round 128 independently qualifies public SF3 terrain-fog28 from
+`1eeb1d440285166285bed0e1541337b91c94806f`, source
+`f49f7e02a961a05605e4992b829012b1f1a145d0`, header
+`b762332536ef6f8f78af0a78e8b46832e896a695`, ledger
+`9b2d84a305867f4a4f90883ed07c12ae3ce3ae44`.
+Before public body and C, complete100 canonical fog16/color56/
+root28 and independent28 are unique on both actual inputs
+and January; both MAP16/56/28 extents, full executable/MAP
+hashes, real startup GP, current288/699 prior native-JSON
+intervals and fresh canonical leaf hashes/actual-original
+addresses pass. Only GP store88 (root16) varies; all shifts,
+signed extension, ADDU registers and delay slots stay fixed.
+
+Foreign SF3 generic `sf2_prototype_address` denotes disc4,
+not January. The initial local stale-address interpretation
+of color56 at disc4 `0x80015C60` is corrected as an executable
+namespace distinction, not a peer metadata defect. Fresh SF2
+both-MAP bounds and full56 hashes establish January `0x80015C30`
+and actual `0x80015CC4`. Explicit January/actual SF2 references
+remain checked; foreign generic fields retain disc4 scope,
+unknown metadata remains conservative, and historical records
+are untouched. No source, native-mask, profile, public tool
+or private-body workaround is used.
+
+Only include and alias prefixes change. First ordinary private
+5.8408479s and identical first public5.1314051s whole28 match
+ALL3 with existing CDK/G8/native SDA/real GP; no PSX retry,
+variants, new flags/types/qualifiers/asm/barriers/constraints/
+forcing/tools. Store unsigned modulo32 `(fullA1 << 16)` plus
+sign-extended low16 A0, not OR, to minimum4 aligned word
+actual `0x8011EC84`, January `0x8011CAEC`. Both MAP labels
+`gTerrainFog` do not establish original global/argument types,
+units, owner/prior contents, formal returns/prototype/ABI;
+no guard, normalization, dereference or extra store is added.
+Seven instructions are reachable, JR20/NOP24, no alignment.
+Only28 counts; canonical72/boot/data/alignment add none.
+All288 prior rows/C/APIs/tools/profiles, own189 /21,488 and
+private frame/GPU/math/SDK holds stay unchanged/unread/unretried.
+SF3-derived totals become74 main /5,148.
+Fresh full actual build269.694s and every-ELF comparison against
+both actual discs0.257s retain all288 prior complete ELF hashes.
+Measured main totals are288 /28,052, overall289 /28,104;
+the report has1,962 candidates and432 units.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

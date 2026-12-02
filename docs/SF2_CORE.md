@@ -203,7 +203,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 189 routines add **21,488 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,024 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **28,052 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2314,6 +2314,23 @@ Fresh full actual build320.398s and independent every-ELF
 comparison to both actual discs0.209s preserve all287 old
 complete ELF hashes. The measured report has1,962 candidate
 entries and431 units, with main287 /28,024 and overall288 /28,076.
+
+Round 128 independently validates only public SF3 terrain-fog28
+at actual `0x80015CFC`, January `0x80015C68`, after strict
+full100/independent28 uniqueALL3/BOTHMAP16-56-28/hashes/current288/
+699 prior native-JSON/realGP gates and fresh canonical fog16/
+color56 complete hashes and both input addresses. Only include/
+alias prefixes change. First ordinary private5.8408479s and
+identical first public5.1314051s whole28 match ALL3 with existing
+CDK/G8/native SDA/real GP, no retry/new flags/types/qualifiers/
+variants/barriers/forcing/tools. Store unsigned modulo32
+`(fullA1 << 16) + signExtendedLow16A0`, not bitwise OR, to
+minimum4 word actual `0x8011EC84`, January `0x8011CAEC`;
+both MAP `gTerrainFog` labels only. No original types, units,
+owner/prior contents, formal return/prototype/ABI, guards or
+normalization are inferred. Canonical72/boot/data/alignment
+add zero C; own189 /21,488 and all288 prior rows/C/APIs/tools/
+profiles and private frame/GPU/math/SDK holds stay unchanged.
 
 Rebuild against the local retail executable:
 
