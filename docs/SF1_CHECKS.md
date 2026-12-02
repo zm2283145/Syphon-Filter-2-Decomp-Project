@@ -851,3 +851,7 @@ an existing function with a different provenance is not counted as new work.
 After the three SF2 display-list add wrappers, the SF1 head is still `0351fc6`.
 Its current exact ledger has 221 functions and the scan finds 24 unique SF2
 payload hits, all already covered by SF2 C. No SF1 source was changed.
+
+After the three SF2 display-list removal wrappers, SF1 is still at `0351fc6`.
+Its current ledger has 221 exact functions; 24 unique SF2 payload hits are
+already covered, with no uncovered match. SF1 remains read-only.
