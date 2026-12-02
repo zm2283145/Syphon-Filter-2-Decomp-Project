@@ -1518,6 +1518,34 @@ boot, data and alignment add none. All282 old C/rows/APIs/
 tools/profiles and private holds remain unchanged.
 SF3-derived totals become70 main /4,908.
 
-See the [shared-code batch](SHARED_CODE.md) for the seventy independently
+Round 121's untried own NPC getter12 plus neighboring move-mode564
+has no strict whole576 hit on either actual SF2 disc. Generic12
+has two hits each, not identity; it closes before C, imports or credit.
+
+Round 122 qualifies only public `LevelGetModel`72 from
+`2cd163d6d41490f9c6963577cc74c21f73f7dbad`, source9c541/
+headerd81a/ledger0e3f. Before the public body, strict whole72
+is uniqueALL3 with both MAP72 extents, executable/MAP hashes,
+real GP/BSS and current283/638 JSON native-metadata gates.
+Only LUI20/LW24 address immediates and JAL32 vary; all other
+instructions, branches and delay slots stay fixed.
+Only include/alias prefixes change. First private and identical
+public complete72 match all three inputs with default CDK/G8/G0,
+no root GP or retries/new flags/types/qualifiers/barriers/forcing/tools.
+Loaded full address word actual8011F60C/January8011D4B4 is a
+minimum4 view, not a validated header, model layout or original
+global/pointee type. Original `gPermHogFile` is a MAP label only.
+That word, unchanged full A0 and the same A1 word address go to
+callee ENTRYONLY actual80026E00/January80026E88, not its body
+identity, original prototype, effects, result status or ABI.
+The root retains full raw V0; iff nonzero it writes full zero
+at original A1, otherwise no root store, returning unchanged V0.
+No boolean conversion, guard, output-only/bounds/owner/prior-value
+promise or runtime guarantee is inferred.
+Only72 counts; callee entry, boot, data and alignment add none.
+All283 old C/rows/APIs/tools/profiles and private holds remain unchanged.
+SF3-derived totals become71 main /4,980.
+
+See the [shared-code batch](SHARED_CODE.md) for the seventy-one independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

@@ -736,3 +736,12 @@ Public `7e755094`'s linear88 remains already canonical here;
 its body/header/guest source stays unread. SF1-derived25 main
 /1,416 plus overlay52 and all private math/SDK/stereo bodies
 remain unchanged and unretried.
+
+Round 121 closes an own NPC12+564 native lead before C;
+generic getter hits do not establish identity. Round 122
+separately validates only public SF3-derived model72 after
+strict complete native72/current283/638 metadata gates.
+No SF1 source is selected, reimported or credited. Public
+`7e755094`'s linear88 remains already canonical here, with
+body/header/guest source unread. SF1-derived25 main /1,416
+plus overlay52 and all private bodies remain unchanged and unretried.

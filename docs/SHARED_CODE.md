@@ -173,9 +173,10 @@ the resulting bytes exactly.
 | `DamageInit` | `0x8008B8F4` | `0x800892B8` | 28 |
 | `LevelTimerSetParameterAndDeath` | `0x8002E7C4` | `0x8002DCD4` | 32 |
 | `LevelDoRestart` | `0x8002E3B8` | `0x8002D8D0` | 68 |
+| `LevelGetModel` | `0x8002E028` | `0x8002D4B4` | 72 |
 
-Together, the SF1 and SF3 imports account for **6,324 exact main-code bytes** in
-95 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,396 exact main-code bytes** in
+96 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -330,6 +331,51 @@ Only68 counts; canonical12, pause context240-vs-164, entry references,
 boot, data and alignment add none. All282 prior C/rows/APIs/tools/
 profiles, own187 /21,432 and unrelated private holds remain unchanged.
 SF3-derived totals become70 main /4,908.
+
+Round 121 closes an untried own NPC getter lead before C:
+both MAP orders give `NPCDebugGetNoDamageFlag`12 followed by
+`NPCGetMoveMode`564. Strict whole576 is unique in January but
+absent from both actual discs; generic getter12 has two hits
+per input and does not establish identity. There is no actual
+data binding, body/type import, compiler attempt, credit or
+public source change, and no global function-absence claim.
+
+Round 122 independently validates only public SF3 `LevelGetModel`72
+from `2cd163d6d41490f9c6963577cc74c21f73f7dbad`, source
+`9c541e45d7510c3a0ce7c2707c109710fa0353ea`, header
+`d81a88ca8d580cb26b751c6f40baaa59bd888504` and ledger
+`0e3f2a53a9fa26b36a7ebe97f3347a332df66b39`.
+Before public C, complete72 is unique on all three SF2 inputs;
+both MAP orders give72 and executable/MAP hashes, real startup
+GP/BSS and current283/638 prior JSON native-metadata gates pass.
+Only genuine LUI20/LW24 address immediates and JAL32 vary;
+all other words, branches and delay slots remain fixed.
+Original both-MAP `gPermHogFile` labels the loaded word only.
+
+Only include and alias prefixes change in the public C.
+The existing single-function worker's header mirrors minimum
+authored word/address/caller views. First ordinary private
+7.9960512s and identical first public7.7294451s whole72 match
+all three inputs with default CDK/G8/G0 and no root GP,
+retry, variants, new flags, types, qualifiers, asm, barriers,
+constraints, forcing or tool changes.
+The minimum4 full raw-address word is actual `0x8011F60C`,
+January `0x8011D4B4`. It and unchanged full A0 and the same A1
+word address reach actual callee entry `0x80026E00`,
+January `0x80026E88`, whose body/identity remain unclaimed.
+Full raw V0 is retained; iff nonzero the root writes full zero
+through original A1, otherwise it makes no root store, then
+returns unchanged full V0. No result normalization or guard is added.
+These authored input/result/word-address/call views establish
+no original global/pointee/output types, valid header, model
+format/layout, bounds, allocation, ownership, prior contents,
+nullability, output-only extent, status, runtime guarantees,
+prototype or ABI. Callee effects are not characterized.
+All18 instructions are reachable: RA52/S056/SP60/JR64/NOP68.
+Only72 counts; callee entry, boot, data and alignment add none.
+All283 prior C/rows/APIs/tools/profiles, own187 /21,432 and
+unrelated private holds remain unchanged.
+SF3-derived totals become71 main /4,980.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

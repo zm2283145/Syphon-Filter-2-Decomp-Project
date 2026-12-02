@@ -201,7 +201,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 187 routines add **21,432 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,756 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,828 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2180,6 +2180,28 @@ identical private/public whole68 matches all three images.
 Only68 receives C credit: canonical12, pause context, other
 entries, boot, data and alignment add none. Own187 /21,432,
 all282 prior C/rows/APIs/tools/profiles and private holds remain unchanged.
+
+Round 121 closes the separate own NPC flag getter lead before C:
+complete12+564 native context is absent from both actual discs,
+and two generic12 hits each are not identity or an actual data
+binding. No source, API, compiler attempt or credit follows.
+
+Round 122 separately validates public SF3-derived `LevelGetModel`72
+at actual `0x8002D4B4`, January `0x8002D770`. Whole72 is
+strictly unique on all three inputs, with both MAP72 extents,
+executable/MAP hashes, real GP/BSS and current283/638 JSON
+native-interval gates before public C. Only the genuine LUI20/
+LW24 pair and JAL32 vary. A minimum4 loaded address word,
+full unchanged first input and the original second word address
+reach an entry-only callee. The root preserves full raw V0,
+stores full zero at the original second input iff V0 is nonzero,
+and returns unchanged V0. No guard or boolean conversion is added;
+callee effects and original types/bounds/status/ABI remain unknown.
+First ordinary private and identical public whole72 match all
+three images without retry or new flags/types/barriers/tools.
+Only72 earns C credit; entry, boot, data and alignment add none.
+Own187 /21,432, all283 prior C/rows/APIs/tools/profiles and
+unrelated private holds remain unchanged.
 
 Rebuild against the local retail executable:
 
