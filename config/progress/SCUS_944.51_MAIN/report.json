@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6660903,
+    "fuzzy_match_percent": 2.6672692,
     "total_code": "1017820",
-    "matched_code": "27136",
-    "matched_code_percent": 2.6660903,
+    "matched_code": "27148",
+    "matched_code_percent": 2.6672692,
     "matched_data_percent": 100.0,
     "total_functions": 1947,
-    "matched_functions": 260,
-    "matched_functions_percent": 13.353878,
+    "matched_functions": 261,
+    "matched_functions_percent": 13.405238,
     "complete_data_percent": 100.0,
-    "total_units": 387
+    "total_units": 388
   },
   "units": [
     {
@@ -19780,18 +19780,18 @@
       }
     },
     {
-      "name": "Unrecovered_800F9244_800F9A94",
+      "name": "Unrecovered_800F9244_800F9A88",
       "measures": {
-        "total_code": "2128",
+        "total_code": "2116",
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 13,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2128",
+          "size": "2116",
           "metadata": {}
         }
       ],
@@ -19873,16 +19873,45 @@
           "size": "56",
           "metadata": {},
           "address": "2060"
-        },
-        {
-          "name": "Unknown_800F9A88",
-          "size": "12",
-          "metadata": {},
-          "address": "2116"
         }
       ],
       "metadata": {
         "auto_generated": true
+      }
+    },
+    {
+      "name": "snd_GetXAPos",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_GetXAPos",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_xa_position.c"
       }
     },
     {

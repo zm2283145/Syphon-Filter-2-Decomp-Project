@@ -1047,6 +1047,30 @@ ABI or extra SDK/table claim. All260 previous rows, bodies, APIs
 and the complete own182 ledger /21,364 bytes stay unchanged.
 Only80 adds SF3 credit: now54 main functions /4,388 bytes.
 
+Rounds 100-102 add no SF3 imports. SDK unlock80 and rate88 remain
+private/nonmatching; only own `snd_GetXAPos`12 receives new C
+credit after its entire native68-byte context, exact canonical
+GetTick call, both original MAP orders and real startup GP/data
+roles are independently qualified on all three inputs. FIRST
+ordinary private and identical FIRST public C match the full12
+on both actual inputs and the whole January original.
+
+New public SF3 `b5d6e0e` source `00daeb122403e8de16fab8e20f3741663f449a11`
+and header `2e014a80de01d41157952b30419e50e53ecdd9bd` are
+authenticated as commit metadata only: its allocator72 is already
+canonical own SF2 round96, so it is excluded before body import
+or compilation. Public SF3 arccos80 is already consumed once in
+round99. All54 SF3-derived rows, bodies, APIs and byte credits
+remain unchanged; no private peer drafts are read or retried.
+
+While round102's frozen full rebuild runs, public SF3 `c583c80`
+adds its independent adaptation of own SF2 round98's getter12.
+Source `7e67e5fd0af54dcdc88b20fe15182a1b449b68e0` and header
+`ad11eb3dcd3fdbfd0fec441a891095796312c410` are authenticated
+as commit metadata only; `snd_GetTick` is already canonical here
+and excluded before body import or compilation. No SF3 credit
+or source is added for either already canonical SDK routine.
+
 See the [shared-code batch](SHARED_CODE.md) for the fifty-four independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

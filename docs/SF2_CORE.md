@@ -183,6 +183,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetDopplerPitchMod` | `0x800F8744` | 56 | Scales a signed pitch value through the observed integer ratio |
 | `snd_SetGlobalExcite` | `0x800F9210` | 40 | Clamps the full signed argument to 0..127 and stores the complete word |
 | `snd_GetGlobalExcite` | `0x800F9238` | 12 | Reads the complete excitation word, not SF1's unsigned low-byte API |
+| `snd_GetXAPos` | `0x800F9A88` | 12 | Returns the full observed XA-query word without normalization or an inferred unit |
 | `snd_CDPosToLong` | `0x800F9A94` | 128 | Separately mapped sound copy of the BCD-position decoder |
 | `snd_CDLongToPos` | `0x800F9B14` | 216 | Converts an unsigned sector count plus 150 to three BCD position bytes |
 | `snd_InitLoader` | `0x800FC124` | 24 | Clears the independently named transfer state, callback and bank/MIDI list heads |
@@ -195,8 +196,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 182 routines add **21,364 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,136 main bytes** and **52 `INIT.OVL` bytes**.
+These 183 routines add **21,376 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **27,148 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1870,6 +1871,50 @@ targets are qualified. The entire182-function own ledger /21,364 bytes,
 including the sound initializer72 and getter12, remains unchanged
 and counted once. SDK SquareRoot12/ratan2 bodies, tables and
 unreachable12-byte tails remain reference-only, not own C.
+
+Rounds 100-101 end private with zero new C or public APIs. The complete
+native SDK unlock80 is grounded, but ordinary CDK80 and unchanged-source
+PSX80 both place the SP restore before JR instead of in its real delay
+slot. Separately, `snd_GetTickRate` at actual `0x800FAEB0` /
+January `0x800F8DF4` is closed88 with four real return paths and two
+genuine in-span J destinations. Its full signed mode word maps
+0/1/2 to120/60/50 and all other words to0. Ordinary CDK84 and the
+unchanged-source PSX72 both fail the complete88-byte comparison.
+Neither timebox is retried or credited; no return-ABI, qualifier,
+assembly, barrier, constraint, padding or flag forcing is used.
+The mode word's original type, enum and returned units are not inferred.
+
+Round 102 adds only `snd_GetXAPos`12 at actual `0x800F9A88`,
+named January `0x800F79E8`. BEFORE C, the complete adjacent
+`snd_PlayingXA`56 plus getter12 is unique as a68-byte context
+in all three inputs, with both entries named in both original MAP
+orders. The genuine J at28 must target offset40; the genuine
+JAL at16 must target the freshly rechecked whole canonical
+`snd_GetTick`12, not an arbitrary call target. All three GP-relative
+LW fields are individually decoded with the real executable-entry
+startup GP. A generic getter shape alone does not establish identity.
+
+The root's full-word load observes January `0x8011D244` /
+actual `0x8011F398`. Authored `sf_xa_position_word` is only an
+anonymous mutable minimum4 address view, not an original SDK global
+name, type, owner, allocation, initial value, signed interpretation,
+status, origin, sector or time unit, enum or formal ABI. There is
+no normalization, narrowing, guard, write or data emission. The
+context's first word and this getter relocate by `0x2154`, whereas
+the independently named `done_lag` word relocates by `0x2158`;
+no blanket GP/global delta is used.
+
+FIRST ordinary private and identical FIRST public C reproduce
+the complete12 on both actual inputs and the whole January original,
+using default CDK/G8 and the existing native SDA path with explicit
+`_gp`. JR4/NOP8 closes12 bytes and all three instructions are
+reachable. No alternative sources, compiler profiles, new flags,
+types, qualifiers, assembly, constraints, barriers, padding or
+instruction forcing are used. The closed56-byte neighboring routine,
+its already canonical callee, startup and data remain reference-only
+with no additional C credit. All261 previous rows, bodies and APIs
+and the shared79 ledger stay unchanged; every earlier private hold
+remains stopped.
 
 Rebuild against the local retail executable:
 

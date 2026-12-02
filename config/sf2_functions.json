@@ -9085,6 +9085,116 @@
         "limits": "FIRSTpublic getter12 now separately C-verified BOTHactual+wholeJanuary. Whole508 nativehandler496/getter12 nongenericcontext BEFOREC; originalBOTHMAPnames/explicitrelocationfields/canonicalSDKdata co-bindings/startupGP verified. Handler496, Unlock80, bootGP/data/callees remain REFERENCEONLY/no extraC. Generic12 shape or GP delta alone NOT identity."
       },
       "behavior_notes": "Return FULL mutableword at original8011D30C/actual8011F464 without normalization, narrowing, status or timeunit/rate/wallclock claims. Authored sf_sound_tick_word alias is anonymous minimum4 addressview, NOT originalSDKglobalname/type/owner/allocation/initialvalue/enum/ABI; no dataemission. Handler100LW/108ADDIU1/112SW and getter496LW independently co-bind sameword, but handler increments only onpath after its earlier checks. GetterCLOSED12/JR4+NOP8/all3instructions reachable/no alignmentcredit. Handler496closed/JR488+SPdelay492 and callerUnlock80 only nativecontext, no APIs/C/callee/arraydata credit. All259 priorrows/C/APIs/shared78 unchanged; R97SDKLock48 nonmatch remains private and is not retried this round."
+    },
+    {
+      "name": "snd_GetXAPos",
+      "address": "0x800f9a88",
+      "size": 12,
+      "target_sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd",
+      "source_path": "src/recovered/sound_xa_position.c",
+      "linker_symbols": {
+        "sf_xa_position_word": "0x8011f398",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "sf2_prototype_address": "0x800f79e8",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "dbe01adab058bbe2493e1e5b7f1a95b7c3411690e0c0f123b38cd0b4636d19fc",
+      "sf2_prototype_symbols": {
+        "sf_xa_position_word": "0x8011d244",
+        "_gp": "0x8011CACC"
+      },
+      "prototype_c_verified": true,
+      "source_provenance": "Own reconstruction from both-order named January snd_GetXAPos12 and entire uniquely qualified paired snd_PlayingXA56/getter12 context68. Its genuine JAL16 MUST target freshly rechecked complete canonical snd_GetTick12 on all3, with genuine internal J28 targeting offset40. Three real GP LW fields individuallydecoded with startupGP; unequaldatarelocations are not guessed by delta. No peer/vendor/private SDK source imported.",
+      "compiler_control": "FIRST ordinary private and identical FIRSTpublic C EXACT wholeBOTHactual+wholeJanuary. DefaultCDK/G8 with EXISTING nativeSDA dont-force-G0 and explicit _gp for the genuine GP-relative LW. No alternatives/compilergrid/newflags/qualifiers/asm/barriers/constraints/artificial uses/padding/ABI forcing/matcherchanges.",
+      "native_identity_context": {
+        "name": "snd_GetXAPos",
+        "original": "0x800f79e8",
+        "actual": "0x800f9a88",
+        "size": 12,
+        "target_sha256": "0af1bf8b6aa30e52632765d4fa99530814de3b8b9891cf703057e27a1d3055fd",
+        "original_sha256": "dbe01adab058bbe2493e1e5b7f1a95b7c3411690e0c0f123b38cd0b4636d19fc",
+        "word_original": "0x8011d244",
+        "word_actual": "0x8011f398",
+        "word_original_map_name": null,
+        "input_sha256": {
+          "analysis/disc8_1/extracted/PSRM0135.10": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+          "analysis/disc1/extracted/SCUS_944.51": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+          "analysis/disc3/extracted/SCUS_944.92": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33"
+        },
+        "prototype_map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "whole_paired_playing56_getter12_unique_hits": [
+          [
+            "0x800f79b0"
+          ],
+          [
+            "0x800f9a50"
+          ],
+          [
+            "0x800f9a50"
+          ]
+        ],
+        "playing_reference_only": {
+          "name": "snd_PlayingXA",
+          "original": "0x800f79b0",
+          "actual": "0x800f9a50",
+          "size": 56,
+          "target_sha256": "a5591df7a67bf0cc9da19b6b69e77bc60b3d76de5232bae79f1f960eca485a06",
+          "original_sha256": "1e938df6261859ae82aaf851b0d48ea12ea95360cfdeb4bfbf3a43357f5beb50",
+          "decoded_gp_bindings": [
+            {
+              "site_offset": 0,
+              "original": "0x8011d24c",
+              "actual": "0x8011f3a0",
+              "original_map_name": null
+            },
+            {
+              "site_offset": 24,
+              "original": "0x8011d270",
+              "actual": "0x8011f3c8",
+              "original_map_name": "done_lag"
+            }
+          ],
+          "real_internal_jump_site": 28,
+          "same_target_offset": 40,
+          "real_jal_site": 16,
+          "canonical_callee": "snd_GetTick",
+          "original_callee": "0x80102930",
+          "actual_callee": "0x80104d30",
+          "original_callee_sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c",
+          "actual_callee_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642"
+        },
+        "startup_gp_rechecks_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "exe_entry": "0x800f64f8",
+            "gp_code": "0x800f6574",
+            "gp_value": "0x8011cacc",
+            "gp_code_sha256": "3d81b7b3ecb054644fb111ed65a18436d91b7ac60b0dc3c940339a7e1813d48c",
+            "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/no extraC/GP-only identity; fullpaired28/72 roots separately qualified."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "exe_entry": "0x800f8598",
+            "gp_code": "0x800f8614",
+            "gp_value": "0x8011ec64",
+            "gp_code_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+            "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/no extraC/GP-only identity; fullpaired28/72 roots separately qualified."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "exe_entry": "0x800f8598",
+            "gp_code": "0x800f8614",
+            "gp_value": "0x8011ec64",
+            "gp_code_sha256": "ce14333fdb9686cf5db5fda70bbb46c4445684c00e85939929a92e7ddb7e3bf4",
+            "limits": "Recheck existing documented canonical startupGP at realEXEentry+124. Startup REFERENCEONLY/no extraC/GP-only identity; fullpaired28/72 roots separately qualified."
+          }
+        ],
+        "limits": "FIRSTpublic getter12 now separately C-verified BOTHactual+wholeJanuary. Whole68 nativePlayingXA56/getter12 nongenericcontext BEFOREC; BOTHMAPorders names/three individuallydecoded GP fields/realJ28->40 and exactrealJAL16 to freshWHOLEcanonicalGetTick12/bootGPall3 verified. Context56/canonicalcallee/bootGP/data remain REFERENCEONLY/no additionalC. Generic12 shape or blanketGPdelta alone NOTidentity: firstcontext/root words relocate by0x2154 but done_lag by0x2158."
+      },
+      "behavior_notes": "Return FULL mutableword at original8011D244/actual8011F398 without normalization, narrowing, signed/status/units/origin/timebase/sector interpretation. Authored sf_xa_position_word alias is anonymous minimum4 addressview, NOT originalSDKglobalname/type/owner/allocation/initialvalue/enum/ABI; no dataemission. GetterCLOSED12/JR4+NOP8/all3instructions reachable/no alignmentcredit. PairedPlayingXA56closed/JR48+SPdelay52 and its alreadycanonicalGetTick12 are contextONLY/no new APIs/C/data credit. All261 priorrows/C/APIs/shared79 unchanged; privateSDKUnlock80 R100 and GetTickRate88 R101 nonmatches remain stopped/unretried."
     }
   ]
 }

@@ -566,3 +566,12 @@ independent SF2 original/actual and SDK-target qualification.
 Public SF1 `65db222` remains canonically excluded before body import
 or compilation. All25 SF1-derived records, bodies, APIs and byte
 credits remain unchanged.
+
+Rounds 100-102 add no SF1 imports. The SDK unlock80 and rate88
+timeboxes remain private/nonmatching; only own `snd_GetXAPos`12
+receives new C credit after whole native68-byte context qualification
+and both actual/whole January C proofs. Public SF1 `5ec864b` is
+authenticated as a regional-verification/metadata change with no
+new recovered C body; its existing Tan100 is already canonical
+and excluded before body import or compilation. All25 SF1-derived
+records, bodies, APIs and byte credits remain unchanged.
