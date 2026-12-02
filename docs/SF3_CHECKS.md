@@ -1546,6 +1546,20 @@ Only72 counts; callee entry, boot, data and alignment add none.
 All283 old C/rows/APIs/tools/profiles and private holds remain unchanged.
 SF3-derived totals become71 main /4,980.
 
+Round 123 reconstructs only own `LevelGetDeathLandDistance`48,
+previously R114's native-only reference, never held or failed C.
+Fresh complete canonical-getter12/root48 context60 is uniqueALL3,
+with both MAP12/48 bounds, executable/MAP hashes, real GP/BSS,
+current284/649 prior native-JSON gates and canonical getter12 full
+hashes/word bindings before first C. No SF3 C body is selected.
+Own CDK48 differs in branch/arm order; one unchanged existing
+PSX profile matches complete48 on all three inputs, privately
+and identically publicly, with no new flags/types/qualifiers/
+barriers/forcing/tools. Only48 counts; getter12, boot and data
+add none. Shared97 and SF3-derived71 main /4,980 remain unchanged;
+all private/held SDK/math/frame/GPU/stereo bodies remain unread
+and unretried, including SF3's unlinked objective-message52 hold.
+
 See the [shared-code batch](SHARED_CODE.md) for the seventy-one independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

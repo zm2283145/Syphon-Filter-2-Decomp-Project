@@ -745,3 +745,12 @@ No SF1 source is selected, reimported or credited. Public
 `7e755094`'s linear88 remains already canonical here, with
 body/header/guest source unread. SF1-derived25 main /1,416
 plus overlay52 and all private bodies remain unchanged and unretried.
+
+Round 123 separately reconstructs own death-distance48 after
+fresh full canonical-getter12/root48 native context60, both MAP
+bounds, executable/MAP hashes, real GP/BSS and current284/649
+prior JSON metadata gates. No SF1 body is selected or credited.
+Own first ordinary CDK48 differs in branch/arm order; one unchanged
+existing PSX profile matches whole48 on all three inputs privately
+and identically publicly. SF1-derived25 main /1,416 plus overlay52
+and all private bodies remain unchanged and unretried.

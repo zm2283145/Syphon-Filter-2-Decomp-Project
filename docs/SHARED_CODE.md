@@ -377,6 +377,22 @@ All283 prior C/rows/APIs/tools/profiles, own187 /21,432 and
 unrelated private holds remain unchanged.
 SF3-derived totals become71 main /4,980.
 
+Round 123 reconstructs only own death-distance48, not peer C.
+Fresh canonical menu getter12/root48 context60 is uniqueALL3,
+with both MAP12/48 bounds, hashes, real GP/BSS, current284/649
+metadata gates and canonical getter12 full hashes/word bindings
+before first C. R114's root48 was native reference only, not a
+failed or held C attempt. One unchanged existing PSX profile
+matches whole48 after the first ordinary CDK's branch/arm-order
+nonmatch; no source variants or new flags/types/barriers/tools
+are introduced. The signed selector returns constants1024/2112/
+704 for observed9/17/otherwise, without original global-type,
+level-domain, units, timing, ownership, initial-value or ABI claims.
+Only48 earns C credit; getter12, boot, data and alignment add none.
+Shared97 /6,448 and all peer-derived totals remain unchanged.
+All284 prior C/rows/APIs/tools/profiles and unrelated private holds
+stay unchanged.
+
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
 `0f2f45f447d0d35f7a2846d5a2a4454c7852b09b` and header

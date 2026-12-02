@@ -728,6 +728,7 @@ extern uint8_t sf_damage_sixteen_byte;
 extern uint32_t sf_level_menu_hog_header_word;
 extern SfAddress sf_level_timer_target_word;
 extern SfAddress sf_level_permanent_hog_word;
+extern int16_t sf_level_death_land_selector;
 extern SfAddress gTransferDoneCallback;
 extern SfAddress gFogFilePtr;
 extern SfAddress gFogHeader;
@@ -833,6 +834,7 @@ void sf_level_restart_second_call_view(void);
 void sf_level_restart_fourth_call_view(uint32_t value);
 void LevelDoRestart(void);
 uint32_t LevelGetModel(uint32_t value, uint32_t *output);
+int32_t LevelGetDeathLandDistance(void);
 uint32_t sf_level_model_lookup_call_view(SfAddress header, uint32_t value,
                                        uint32_t *output);
 uint32_t LevelGetMenuHogHeader(void);
