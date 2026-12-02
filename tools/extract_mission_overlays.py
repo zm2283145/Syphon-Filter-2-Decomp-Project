@@ -4,6 +4,7 @@ The output stays under ignored analysis/. Every embedded instance is checked
 against the tracked scope, including repeated ARENA1 and GULAG copies.
 """
 
+import argparse
 import hashlib
 import json
 import math
@@ -24,12 +25,16 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def extract_verified():
+def extract_verified(disc1_archive=None, disc2_archive=None):
+    if (disc1_archive is None) != (disc2_archive is None):
+        raise ValueError("Specify both retail mission archives or neither")
+    archives = ARCHIVES if disc1_archive is None else {
+        1: Path(disc1_archive), 3: Path(disc2_archive)}
     scope = json.loads(SCOPE.read_text(encoding="utf-8"))
     if scope.get("schema_version") != 1:
         raise ValueError("Unsupported mission overlay scope")
     count = 0
-    for disc, archive in ARCHIVES.items():
+    for disc, archive in archives.items():
         with ZipFile(archive) as zip_file:
             members = [name for name in zip_file.namelist() if name.lower().endswith(".bin")]
             if len(members) != 1:
@@ -73,4 +78,8 @@ def extract_verified():
 
 
 if __name__ == "__main__":
-    extract_verified()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--disc1-archive", type=Path)
+    parser.add_argument("--disc2-archive", type=Path)
+    args = parser.parse_args()
+    extract_verified(args.disc1_archive, args.disc2_archive)

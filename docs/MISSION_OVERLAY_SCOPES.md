@@ -41,6 +41,12 @@ extract and verify every embedded instance from the supplied Disc 1 and Disc 2
 ZIP images. `tools/build_progress.py` runs this check before generating the
 ByteMatch report. No retail binary is committed.
 
+Both tools accept paired `--disc1-archive` and `--disc2-archive` paths when
+the supplied images are not beside the checkout. Without these options, the
+existing parent-directory lookup is unchanged. Explicit paths still run the
+same sector, directory, complete-file and scope checks; already extracted
+files or a transfer receipt do not replace archive verification.
+
 The 40-byte mission header begins with a nonzero identity word. Each reviewed
 code interval fully disassembles as MIPS and ends with `jr $ra` and its delay
 slot; its branch targets remain inside the selected routine. Wider code/data

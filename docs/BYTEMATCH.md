@@ -74,6 +74,11 @@ boundaries remain to be resolved. Overlay target-only regions are each one
 provisional function entry until their actual functions are identified. Code
 byte percentages are the reliable progress measures at this stage.
 
+The scope and progress JSON files are pinned to LF by `.gitattributes`.
+Provenance hashes their exact bytes; Windows checkout newline conversion must
+not change them. This preserves the hash checks rather than normalizing or
+loosening verification.
+
 The report's `matched_code` must come from exact linked C bytes against the
 retail target. A prototype map name, a raw byte scan, a behavior test, or a
 fuzzy objdiff score is insufficient. The tracker will use the full scoped

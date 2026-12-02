@@ -24,7 +24,7 @@ from overlay_progress import (category_membership, expected_overlay_units,
 MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions")
 
 
-def build(executable):
+def build(executable, disc1_archive=None, disc2_archive=None):
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     if not executable.is_relative_to(ROOT):
         raise ValueError("Keep the retail executable under the ignored SF2 workspace")
@@ -37,7 +37,7 @@ def build(executable):
     image = executable.read_bytes()
     if scan_direct_call_targets(image, config) != call_targets(config):
         raise ValueError("Tracked JAL targets differ from the supplied retail code")
-    extract_verified()
+    extract_verified(disc1_archive, disc2_archive)
     overlays = verify_overlay_inputs(executable)
     objdiff = bootstrap()
     units = []
@@ -193,9 +193,11 @@ def build(executable):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-exe", type=Path, required=True)
+    parser.add_argument("--disc1-archive", type=Path)
+    parser.add_argument("--disc2-archive", type=Path)
     args = parser.parse_args()
     executable = args.target_exe if args.target_exe.is_absolute() else ROOT / args.target_exe
-    build(executable)
+    build(executable, args.disc1_archive, args.disc2_archive)
 
 
 if __name__ == "__main__":
