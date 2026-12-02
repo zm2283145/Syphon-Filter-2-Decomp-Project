@@ -16,7 +16,8 @@ from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
 from elf32 import function_bytes, write_data_elf, write_text_elf
 from match_shared import target_code
-from overlay_progress import expected_overlay_units, verify_overlay_inputs
+from overlay_progress import (category_membership, expected_overlay_units,
+                              progress_categories, verify_overlay_inputs)
 
 
 MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions")
@@ -154,7 +155,7 @@ def build(executable):
                 write_data_elf(target_path, payload)
             base_path = None
             metadata = {"auto_generated": True}
-        metadata["progress_categories"] = [unit["category"]]
+        metadata["progress_categories"] = category_membership(unit)
         row = {"name": unit["name"], "target_path": str(target_path),
                "metadata": metadata}
         if base_path is not None:
@@ -163,11 +164,7 @@ def build(executable):
 
     (output / "objdiff.json").write_text(json.dumps({
         "build_target": False, "build_base": False,
-        "progress_categories": [
-            {"id": "main_code", "name": "Main executable code"},
-            {"id": "overlay_code", "name": "Overlay code"},
-            {"id": "overlay_data", "name": "Overlay data"},
-        ],
+        "progress_categories": progress_categories(),
         "units": units,
     }, indent=2) + "\n", encoding="utf-8")
     report_path = output / "report.json"
@@ -176,10 +173,9 @@ def build(executable):
     # objdiff omits zero-valued data-match fields for target-only sections.
     # Record an explicit zero so ByteMatch can display the data denominator.
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    data_rows = [report] + [row for row in report["categories"]
-                            if row["id"] == "overlay_data"] + [
+    data_rows = [report] + report["categories"] + [
         row for row in report["units"]
-        if row.get("metadata", {}).get("progress_categories") == ["overlay_data"]
+        if "overlay_data" in row.get("metadata", {}).get("progress_categories", [])
     ]
     for row in data_rows:
         measures = row["measures"]

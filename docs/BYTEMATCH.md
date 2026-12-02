@@ -3,16 +3,18 @@
 Project: [Syphon Filter 2 Decomp Project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project).
 The project was confirmed in ByteMatch's project list on November 30, 2026.
 The version ID remains `SCUS_944.51_MAIN` to retain the existing ByteMatch
-history. Its report now has separate `main_code`, `overlay_code`, and
-`overlay_data` categories. The scoped NTSC-U retail files are identical on
+history. Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
+`overlay_data` categories, plus one category for each supported overlay file:
+`overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`.
+The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
-of **1,017,820 bytes**. Pinned PS1 builds reproduce **28,932 main-code bytes**
-from authored C, or about **2.843%**. The remaining code bytes are present as
+of **1,017,820 bytes**. Pinned PS1 builds reproduce **28,972 main-code bytes**
+from authored C, or about **2.846%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
-**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **17,320 bytes** are
-exactly rebuilt from C (6,720 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 3,940 `TITLE`).
+**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **18,228 bytes** are
+exactly rebuilt from C (6,920 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 4,648 `TITLE`).
 The overlay-data category covers **6,108 confirmed initialized bytes** in
 `MOVIE.OVL` and `TITLE.OVL`, with **2,032 matched data bytes** from typed C.
 Other overlay data boundaries are still under investigation,
@@ -20,6 +22,13 @@ and BSS is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.
 They do not count toward ByteMatch progress.
+
+The per-file categories use the same objdiff units as the aggregate views;
+they do not add their bytes a second time. `INIT.OVL` and `MENU.OVL` currently
+have reviewed code scopes only. `MOVIE.OVL` also has 4,160 confirmed data
+bytes (84 matched), and `TITLE.OVL` has 1,948 confirmed data bytes (all
+matched). Further files or data ranges enter the tracker after their retail
+boundaries and fingerprints are established.
 
 ## Repository wiring
 

@@ -12,6 +12,26 @@ from bytematch import ROOT, sha256
 
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+OVERLAY_NAMES = ("INIT", "MENU", "MOVIE", "TITLE")
+
+
+def progress_categories():
+    """Keep aggregate and per-file ByteMatch views over the same units."""
+    return ([{"id": "main_code", "name": "Main executable code"},
+             {"id": "overlays", "name": "Supported overlays"}]
+            + [{"id": f"overlay_{name.lower()}", "name": f"{name}.OVL"}
+               for name in OVERLAY_NAMES]
+            + [{"id": "overlay_code", "name": "Overlay code"},
+               {"id": "overlay_data", "name": "Overlay data"}])
+
+
+def category_membership(unit):
+    if unit["category"] == "main_code":
+        return ["main_code"]
+    name = Path(unit["file"]).stem.upper()
+    if name not in OVERLAY_NAMES or unit["category"] not in {"overlay_code", "overlay_data"}:
+        raise ValueError("Unknown overlay category membership")
+    return ["overlays", f"overlay_{name.lower()}", unit["category"]]
 
 
 def scopes():

@@ -4,6 +4,19 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "NPCDisableGenerator",
+      "scope": "main_core",
+      "address": "0x80080F14",
+      "size": 40,
+      "target_sha256": "fc0a70865429c75586bf5b5cd7883d4ed444523edb2c21b730bc2fb5259682ee",
+      "source_path": "src/recovered/npc_disable_generator.c",
+      "linker_symbols": {
+        "sf_npc_generator_table_8011f5b8": "0x8011F5B8"
+      },
+      "assembler_flags": [],
+      "evidence": "January SF2 SYPHON.MAP names NPCDisableGenerator at prototype 0x8007FBD0, 40 bytes. Nine of ten instruction words match retail 0x80080F14; only the generator-table pointer address changes from 0x8011D460 to 0x8011F5B8. Natural C rebuilds all 40 retail bytes on both discs. The observed record stride is 16 bytes and the routine clears bit 15 in its first word."
+    },
+    {
       "name": "SpriteFootFxTextureGet",
       "scope": "main_core",
       "address": "0x80056D28",

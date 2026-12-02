@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 3.935657,
+    "fuzzy_match_percent": 4.016324,
     "total_code": "1175204",
-    "matched_code": "46252",
-    "matched_code_percent": 3.935657,
+    "matched_code": "47200",
+    "matched_code_percent": 4.016324,
     "total_data": "6108",
     "matched_data": "2032",
     "matched_data_percent": 33.267845,
-    "total_functions": 2246,
-    "matched_functions": 495,
-    "matched_functions_percent": 22.03918,
-    "total_units": 769
+    "total_functions": 2254,
+    "matched_functions": 501,
+    "matched_functions_percent": 22.227152,
+    "total_units": 779
   },
   "units": [
     {
@@ -15444,18 +15444,18 @@
       }
     },
     {
-      "name": "Unrecovered_800801E4_8008357C",
+      "name": "Unrecovered_800801E4_80080F14",
       "measures": {
-        "total_code": "13208",
+        "total_code": "3376",
         "matched_data_percent": 100.0,
-        "total_functions": 26,
+        "total_functions": 14,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "13208",
+          "size": "3376",
           "metadata": {}
         }
       ],
@@ -15543,78 +15543,135 @@
           "size": "76",
           "metadata": {},
           "address": "3300"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80080F14",
+          "name": ".text",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "NPCDisableGenerator",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3376"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/npc_disable_generator.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80080F3C_8008357C",
+      "measures": {
+        "total_code": "9792",
+        "matched_data_percent": 100.0,
+        "total_functions": 11,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "9792",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80080F3C",
           "size": "48",
           "metadata": {},
-          "address": "3416"
+          "address": "0"
         },
         {
           "name": "Unknown_80080F6C",
           "size": "808",
           "metadata": {},
-          "address": "3464"
+          "address": "48"
         },
         {
           "name": "Unknown_80081294",
           "size": "368",
           "metadata": {},
-          "address": "4272"
+          "address": "856"
         },
         {
           "name": "Unknown_80081404",
           "size": "448",
           "metadata": {},
-          "address": "4640"
+          "address": "1224"
         },
         {
           "name": "Unknown_800815C4",
           "size": "204",
           "metadata": {},
-          "address": "5088"
+          "address": "1672"
         },
         {
           "name": "Unknown_80081690",
           "size": "2092",
           "metadata": {},
-          "address": "5292"
+          "address": "1876"
         },
         {
           "name": "Unknown_80081EBC",
           "size": "696",
           "metadata": {},
-          "address": "7384"
+          "address": "3968"
         },
         {
           "name": "Unknown_80082174",
           "size": "3372",
           "metadata": {},
-          "address": "8080"
+          "address": "4664"
         },
         {
           "name": "Unknown_80082EA0",
           "size": "320",
           "metadata": {},
-          "address": "11452"
+          "address": "8036"
         },
         {
           "name": "Unknown_80082FE0",
           "size": "1376",
           "metadata": {},
-          "address": "11772"
+          "address": "8356"
         },
         {
           "name": "Unknown_80083540",
           "size": "60",
           "metadata": {},
-          "address": "13148"
+          "address": "9732"
         }
       ],
       "metadata": {
@@ -25841,6 +25898,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round11.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -25871,6 +25930,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -25910,6 +25971,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round112.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -25948,6 +26011,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round8.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -25986,6 +26051,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round8.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26016,6 +26083,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26055,6 +26124,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round113.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26085,6 +26156,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26124,6 +26197,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round7.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26154,6 +26229,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26193,6 +26270,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round40.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26231,6 +26310,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round30.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26261,6 +26342,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26300,6 +26383,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round63.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26338,6 +26423,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round65.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26368,6 +26455,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26407,6 +26496,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round52.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26445,6 +26536,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round51.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26483,6 +26576,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round58.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26513,6 +26608,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26552,6 +26649,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round59.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26582,6 +26681,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26621,6 +26722,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round93.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26651,6 +26754,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26690,6 +26795,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round116.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26728,6 +26835,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26758,6 +26867,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26797,6 +26908,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round117.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26835,6 +26948,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round119.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26865,6 +26980,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -26904,6 +27021,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round57.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -26942,14 +27061,16 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round10.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_07828_07C68",
+      "name": "UnrecoveredOverlay_INIT_07828_07940",
       "measures": {
-        "total_code": "1088",
+        "total_code": "280",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -26958,20 +27079,95 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1088",
+          "size": "280",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_07828_07C68",
-          "size": "1088",
+          "name": "UnrecoveredOverlay_INIT_07828_07940",
+          "size": "280",
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "IMAGEObjInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "200",
+        "matched_code": "200",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "IMAGEObjInit",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_init_round120.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_INIT_07A08_07C68",
+      "measures": {
+        "total_code": "608",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "608",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnrecoveredOverlay_INIT_07A08_07C68",
+          "size": "608",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27011,6 +27207,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round77.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27049,6 +27247,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round26.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27079,6 +27279,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27118,6 +27320,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round28.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27148,6 +27352,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27187,6 +27393,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27225,6 +27433,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27263,6 +27473,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round94.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27293,6 +27505,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27332,6 +27546,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round106.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27362,6 +27578,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27401,6 +27619,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round78.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27439,6 +27659,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round60.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27469,6 +27691,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27508,6 +27732,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27538,6 +27764,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27577,6 +27805,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round2.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27607,6 +27837,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27646,6 +27878,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round81.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27684,6 +27918,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27722,6 +27958,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27760,6 +27998,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27798,6 +28038,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round18.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27828,6 +28070,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27867,6 +28111,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round19.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27905,6 +28151,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round45.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -27935,6 +28183,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -27974,6 +28224,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round20.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28004,6 +28256,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28043,6 +28297,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round62.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28081,6 +28337,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round95.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28111,6 +28369,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28150,6 +28410,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round42.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28180,6 +28442,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28219,6 +28483,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round67.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28249,6 +28515,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28288,6 +28556,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round9.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28318,6 +28588,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28357,6 +28629,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round85.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28387,6 +28661,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28426,6 +28702,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round68.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28456,6 +28734,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28495,6 +28775,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round110.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28533,6 +28815,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28571,6 +28855,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28609,6 +28895,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round69.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28639,6 +28927,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28678,6 +28968,8 @@
       "metadata": {
         "source_path": "src/recovered/frame.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28708,6 +29000,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28747,6 +29041,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round99.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28777,6 +29073,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28816,6 +29114,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round34.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28846,6 +29146,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28885,6 +29187,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round33.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28915,6 +29219,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -28954,6 +29260,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round92.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -28984,6 +29292,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -29023,6 +29333,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round8.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -29053,6 +29365,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -29092,6 +29406,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round87.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -29122,6 +29438,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -29161,6 +29479,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round10.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -29199,6 +29519,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_init_round7.c",
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ]
       }
@@ -29229,6 +29551,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_init",
           "overlay_code"
         ],
         "auto_generated": true
@@ -29268,6 +29592,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round3.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29298,6 +29624,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -29337,6 +29665,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29375,6 +29705,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29413,6 +29745,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29451,6 +29785,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29481,6 +29817,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -29520,6 +29858,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29558,6 +29898,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29596,6 +29938,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29634,6 +29978,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29672,6 +30018,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29710,6 +30058,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29748,6 +30098,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29786,6 +30138,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29824,6 +30178,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29862,6 +30218,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29900,6 +30258,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round37.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29938,6 +30298,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round36.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -29976,6 +30338,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round38.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30014,6 +30378,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round23.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30044,6 +30410,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30083,6 +30451,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30121,6 +30491,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round48.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30151,6 +30523,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30190,6 +30564,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round101.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30228,6 +30604,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round5.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30266,6 +30644,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round14.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30296,6 +30676,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30335,6 +30717,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round5.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30365,6 +30749,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30404,6 +30790,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round70.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30442,6 +30830,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round71.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30480,6 +30870,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round72.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30510,6 +30902,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30549,6 +30943,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round3.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30587,6 +30983,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round5.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30617,6 +31015,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30656,6 +31056,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round3.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30686,6 +31088,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30725,6 +31129,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round15.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30755,6 +31161,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30794,6 +31202,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round100.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30832,6 +31242,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30862,6 +31274,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30901,6 +31315,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round13.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -30931,6 +31347,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -30970,6 +31388,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round102.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31000,6 +31420,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31039,6 +31461,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round73.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31077,6 +31501,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round74.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31107,6 +31533,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31146,6 +31574,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round3.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31184,6 +31614,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round32.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31214,6 +31646,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31253,6 +31687,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round31.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31291,6 +31727,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round11.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31321,6 +31759,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31360,6 +31800,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round2.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31398,6 +31840,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round64.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31428,6 +31872,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31467,6 +31913,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round75.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31497,6 +31945,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31536,6 +31986,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round105.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31574,6 +32026,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round107.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31604,6 +32058,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31643,6 +32099,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round90.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31673,6 +32131,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31712,6 +32172,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round103.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31742,6 +32204,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31781,6 +32245,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31811,6 +32277,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31850,6 +32318,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round118.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31880,6 +32350,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31919,6 +32391,8 @@
       "metadata": {
         "source_path": "src/recovered/overlay_menu_round108.c",
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ]
       }
@@ -31949,6 +32423,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_menu",
           "overlay_code"
         ],
         "auto_generated": true
@@ -31988,6 +32464,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round18.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32026,6 +32504,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round17.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32056,6 +32536,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32095,6 +32577,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round13.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32133,6 +32617,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32163,6 +32649,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32202,6 +32690,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round10.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32240,6 +32730,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32270,6 +32762,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32309,6 +32803,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round14.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32347,6 +32843,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round11.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32377,6 +32875,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32416,6 +32916,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32454,6 +32956,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round15.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32492,6 +32996,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round6.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32530,6 +33036,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round7.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32560,6 +33068,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32599,6 +33109,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round8.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32629,6 +33141,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32668,6 +33182,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round16.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32698,6 +33214,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32737,6 +33255,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round5.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32767,6 +33287,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -32806,6 +33328,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32844,6 +33368,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32882,6 +33408,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32920,6 +33448,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32958,6 +33488,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -32996,6 +33528,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -33034,6 +33568,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -33072,6 +33608,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round4.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -33102,6 +33640,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33141,6 +33681,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round9.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -33179,6 +33721,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_overlay_round9.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ]
       }
@@ -33209,6 +33753,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33240,6 +33786,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33279,6 +33827,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round31.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33309,6 +33859,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33348,6 +33900,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round21.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33378,6 +33932,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33417,6 +33973,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round20.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33455,6 +34013,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round39.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33485,6 +34045,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33524,6 +34086,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round40.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33562,6 +34126,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round41.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33600,6 +34166,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round28.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33638,6 +34206,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round27.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33676,6 +34246,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round25.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33714,6 +34286,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round26.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33752,6 +34326,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round30.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33782,6 +34358,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33821,6 +34399,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round18.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33851,6 +34431,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -33890,6 +34472,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round3.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33928,6 +34512,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round37.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33966,6 +34552,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round35.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -33996,6 +34584,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34035,6 +34625,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round23.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34065,6 +34657,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34104,6 +34698,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round19.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34142,6 +34738,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round17.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34180,6 +34778,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round42.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34218,6 +34818,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round2.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34248,6 +34850,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34287,6 +34891,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round24.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34317,6 +34923,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34356,6 +34964,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34386,6 +34996,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34425,6 +35037,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round2.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34455,6 +35069,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34494,14 +35110,56 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
     },
     {
-      "name": "UnrecoveredOverlay_TITLE_04F38_057BC",
+      "name": "iChangeTitle",
       "measures": {
-        "total_code": "2180",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "192",
+        "matched_code": "192",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "192",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeTitle",
+          "size": "192",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/title_overlay_round43.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_TITLE_04FF8_057BC",
+      "measures": {
+        "total_code": "1988",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -34510,20 +35168,22 @@
       "sections": [
         {
           "name": ".text",
-          "size": "2180",
+          "size": "1988",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_TITLE_04F38_057BC",
-          "size": "2180",
+          "name": "UnrecoveredOverlay_TITLE_04FF8_057BC",
+          "size": "1988",
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34563,6 +35223,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round33.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34593,6 +35255,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34632,6 +35296,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34670,6 +35336,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round16.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34708,6 +35376,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round11.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34746,6 +35416,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34776,6 +35448,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34815,6 +35489,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round14.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34845,6 +35521,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34884,6 +35562,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round13.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34922,6 +35602,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -34952,6 +35634,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -34991,6 +35675,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round13.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35021,6 +35707,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35060,6 +35748,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35090,6 +35780,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35129,6 +35821,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round12.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35167,6 +35861,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round36.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35205,6 +35901,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round15.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35235,6 +35933,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35274,6 +35974,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round32.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35304,6 +36006,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35343,6 +36047,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round34.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35373,6 +36079,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35412,14 +36120,16 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round38.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
     },
     {
-      "name": "UnrecoveredOverlay_TITLE_093C0_098EC",
+      "name": "UnrecoveredOverlay_TITLE_093C0_09538",
       "measures": {
-        "total_code": "1324",
+        "total_code": "376",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -35428,23 +36138,211 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1324",
+          "size": "376",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_TITLE_093C0_098EC",
-          "size": "1324",
+          "name": "UnrecoveredOverlay_TITLE_093C0_09538",
+          "size": "376",
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "iChangeMpGeneric",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeMpGeneric",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/title_overlay_round46.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_TITLE_095E8_09694",
+      "measures": {
+        "total_code": "172",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "172",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnrecoveredOverlay_TITLE_095E8_09694",
+          "size": "172",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iChangeMpOptions",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeMpOptions",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/title_overlay_round44.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_TITLE_09744_09848",
+      "measures": {
+        "total_code": "260",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "260",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnrecoveredOverlay_TITLE_09744_09848",
+          "size": "260",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iChangeMpControl",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "164",
+        "matched_code": "164",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeMpControl",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/title_overlay_round45.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -35481,6 +36379,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round22.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35511,6 +36411,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35550,6 +36452,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round29.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35580,6 +36484,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35619,6 +36525,8 @@
       "metadata": {
         "source_path": "src/recovered/title_overlay_round2.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ]
       }
@@ -35649,6 +36557,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_code"
         ],
         "auto_generated": true
@@ -35677,6 +36587,8 @@
       "metadata": {
         "source_path": "src/recovered/movie_data_globals.c",
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_data"
         ]
       }
@@ -35702,6 +36614,8 @@
       ],
       "metadata": {
         "progress_categories": [
+          "overlays",
+          "overlay_movie",
           "overlay_data"
         ],
         "auto_generated": true
@@ -35730,6 +36644,8 @@
       "metadata": {
         "source_path": "src/recovered/title_card_errors_pointer.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35757,6 +36673,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_model_filenames.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35784,6 +36702,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_setup_globals.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35811,6 +36731,8 @@
       "metadata": {
         "source_path": "src/recovered/title_movies.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35838,6 +36760,8 @@
       "metadata": {
         "source_path": "src/recovered/title_filename_array.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35865,6 +36789,8 @@
       "metadata": {
         "source_path": "src/recovered/title_filename_letter_pointers.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35892,6 +36818,8 @@
       "metadata": {
         "source_path": "src/recovered/title_query_namer_state.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35919,6 +36847,8 @@
       "metadata": {
         "source_path": "src/recovered/title_modes.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35946,6 +36876,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_score_time_ptrs.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -35973,6 +36905,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_main_entries.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36000,6 +36934,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_volume_ptrs.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36027,6 +36963,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_options_entries.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36054,6 +36992,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_handicap_ptrs.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36081,6 +37021,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_player_entries.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36108,6 +37050,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_controller_entries.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36135,6 +37079,8 @@
       "metadata": {
         "source_path": "src/recovered/title_controller_assignments.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36162,6 +37108,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_mode_data.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36189,6 +37137,8 @@
       "metadata": {
         "source_path": "src/recovered/title_mp_modes.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36216,6 +37166,8 @@
       "metadata": {
         "source_path": "src/recovered/title_cheat_keys.c",
         "progress_categories": [
+          "overlays",
+          "overlay_title",
           "overlay_data"
         ]
       }
@@ -36227,32 +37179,115 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 2.8425457,
+        "fuzzy_match_percent": 2.8464758,
         "total_code": "1017820",
-        "matched_code": "28932",
-        "matched_code_percent": 2.842546,
+        "matched_code": "28972",
+        "matched_code_percent": 2.8464758,
         "matched_data_percent": 100.0,
         "total_functions": 1969,
-        "matched_functions": 315,
-        "matched_functions_percent": 15.997969,
+        "matched_functions": 316,
+        "matched_functions_percent": 16.048756,
         "complete_data_percent": 100.0,
-        "total_units": 471
+        "total_units": 473
+      }
+    },
+    {
+      "id": "overlays",
+      "name": "Supported overlays",
+      "measures": {
+        "fuzzy_match_percent": 11.581863,
+        "total_code": "157384",
+        "matched_code": "18228",
+        "matched_code_percent": 11.581863,
+        "total_data": "6108",
+        "matched_data": "2032",
+        "matched_data_percent": 33.267845,
+        "total_functions": 285,
+        "matched_functions": 185,
+        "matched_functions_percent": 64.912285,
+        "total_units": 306
+      }
+    },
+    {
+      "id": "overlay_init",
+      "name": "INIT.OVL",
+      "measures": {
+        "fuzzy_match_percent": 10.830099,
+        "total_code": "63896",
+        "matched_code": "6920",
+        "matched_code_percent": 10.830099,
+        "matched_data_percent": 100.0,
+        "total_functions": 99,
+        "matched_functions": 61,
+        "matched_functions_percent": 61.616165,
+        "complete_data_percent": 100.0,
+        "total_units": 99
+      }
+    },
+    {
+      "id": "overlay_menu",
+      "name": "MENU.OVL",
+      "measures": {
+        "fuzzy_match_percent": 15.714286,
+        "total_code": "34440",
+        "matched_code": "5412",
+        "matched_code_percent": 15.714286,
+        "matched_data_percent": 100.0,
+        "total_functions": 76,
+        "matched_functions": 52,
+        "matched_functions_percent": 68.42105,
+        "complete_data_percent": 100.0,
+        "total_units": 76
+      }
+    },
+    {
+      "id": "overlay_movie",
+      "name": "MOVIE.OVL",
+      "measures": {
+        "fuzzy_match_percent": 7.3584905,
+        "total_code": "16960",
+        "matched_code": "1248",
+        "matched_code_percent": 7.3584905,
+        "total_data": "4160",
+        "matched_data": "84",
+        "matched_data_percent": 2.0192308,
+        "total_functions": 35,
+        "matched_functions": 25,
+        "matched_functions_percent": 71.42857,
+        "total_units": 37
+      }
+    },
+    {
+      "id": "overlay_title",
+      "name": "TITLE.OVL",
+      "measures": {
+        "fuzzy_match_percent": 11.043528,
+        "total_code": "42088",
+        "matched_code": "4648",
+        "matched_code_percent": 11.043528,
+        "total_data": "1948",
+        "matched_data": "1948",
+        "matched_data_percent": 100.0,
+        "total_functions": 75,
+        "matched_functions": 47,
+        "matched_functions_percent": 62.666668,
+        "total_units": 94
       }
     },
     {
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 11.0049305,
+        "fuzzy_match_percent": 11.581863,
         "total_code": "157384",
-        "matched_code": "17320",
-        "matched_code_percent": 11.0049305,
+        "matched_code": "18228",
+        "matched_code_percent": 11.581863,
         "matched_data_percent": 100.0,
-        "total_functions": 277,
-        "matched_functions": 180,
-        "matched_functions_percent": 64.98195,
+        "total_functions": 285,
+        "matched_functions": 185,
+        "matched_functions_percent": 64.912285,
         "complete_data_percent": 100.0,
-        "total_units": 277
+        "total_units": 285
       }
     },
     {

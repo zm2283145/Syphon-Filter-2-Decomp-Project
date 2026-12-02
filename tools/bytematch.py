@@ -151,7 +151,8 @@ def verify_target(path, config):
 
 
 def validate_report(report, expected_total, config):
-    from overlay_progress import expected_overlay_units
+    from overlay_progress import (category_membership, expected_overlay_units,
+                                  progress_categories)
 
     if not isinstance(report, dict) or not isinstance(report.get("version"), int):
         raise ValueError("Expected a versioned objdiff JSON report")
@@ -206,7 +207,7 @@ def validate_report(report, expected_total, config):
                 [(symbol["name"], symbol["size"]) for symbol in planned["symbols"]]):
             raise ValueError(f"Incorrect function entries for {planned['name']}")
         metadata = unit.get("metadata", {})
-        if metadata.get("progress_categories") != [planned["category"]]:
+        if metadata.get("progress_categories") != category_membership(planned):
             raise ValueError(f"Incorrect progress category for {planned['name']}")
         if planned["recovered"]:
             source = metadata.get("source_path")
@@ -225,27 +226,28 @@ def validate_report(report, expected_total, config):
         raise ValueError("Report matched-code total differs from exact recovered functions")
 
     categories = report.get("categories")
-    category_specs = [
-        ("main_code", expected_total,
-         sum(unit["size"] for unit in expected if unit["category"] == "main_code"
-             and unit["recovered"]), 0),
-        ("overlay_code", sum(unit["size"] for unit in overlay_code),
-         sum(unit["size"] for unit in overlay_code if unit["recovered"]), 0),
-        ("overlay_data", 0, 0, expected_data),
-    ]
-    if not isinstance(categories, list) or len(categories) != len(category_specs):
-        raise ValueError("Objdiff report lacks the three progress categories")
-    for category, (category_id, code_bytes, matched_bytes, data_bytes) in zip(
-            categories, category_specs):
+    identities = progress_categories()
+    if not isinstance(categories, list) or len(categories) != len(identities):
+        raise ValueError("Objdiff report lacks the supported progress categories")
+    for category, identity in zip(categories, identities):
+        category_id = identity["id"]
+        selected = [unit for unit in expected
+                    if category_id in category_membership(unit)]
+        code_bytes = sum(unit["size"] for unit in selected if unit["kind"] == "code")
+        matched_bytes = sum(unit["size"] for unit in selected
+                            if unit["kind"] == "code" and unit["recovered"])
+        data_bytes = sum(unit["size"] for unit in selected if unit["kind"] == "data")
+        matched_data = sum(unit["size"] for unit in selected
+                           if unit["kind"] == "data" and unit["recovered"])
         values = category.get("measures", {})
-        if (category.get("id") != category_id
+        if (category.get("id") != category_id or category.get("name") != identity["name"]
                 or int(values.get("total_code", 0)) != code_bytes
                 or int(values.get("matched_code", 0)) != matched_bytes
                 or int(values.get("total_data", 0)) != data_bytes
-                or int(values.get("matched_data", -1 if data_bytes else 0)) !=
-                (expected_matched_data if data_bytes else 0)
+                or int(values.get("matched_data", -1 if data_bytes else 0)) != matched_data
+                or int(values.get("total_units", -1)) != len(selected)
                 or (data_bytes and abs(float(values.get("matched_data_percent", -1)) -
-                                    100 * expected_matched_data / expected_data) > 0.01)):
+                                    100 * matched_data / data_bytes) > 0.01)):
             raise ValueError(f"Incorrect {category_id} category totals")
 
     def metadata_only(value):

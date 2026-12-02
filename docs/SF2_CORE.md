@@ -2562,3 +2562,10 @@ code shift. Authored C reproduces the full 12 bytes on both retail discs.
 map names the 36-byte counterpart at `0x800565EC`; eight of nine instruction
 words are identical, and the remaining word relocates the table from
 `0x801301AC`. Authored C reproduces all 36 retail bytes on both discs.
+
+`NPCDisableGenerator` at retail `0x80080F14` clears bit 15 in the first
+word of a 16-byte generator record. The January prototype map names its
+40-byte counterpart at `0x8007FBD0`; nine of ten instruction words are
+identical, and the remaining word relocates the table pointer from
+`0x8011D460` to `0x8011F5B8`. Authored C reproduces all retail bytes on both
+discs.

@@ -1590,15 +1590,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "EFFECTS2ObjInit",
       "file": "BIN/INIT.OVL",
       "offset": "0x6DA8",
@@ -1668,6 +1659,60 @@
       "size": 176,
       "sha256": "a0dd6fa708c753cd3f6afbcbf0c35543274fb8988ae2942d892139b99fa282a9",
       "source_path": "src/recovered/title_overlay_round42.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "IMAGEObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x7940",
+      "size": 200,
+      "sha256": "3424ab7ec763c6098381ce70527feb658f91767c7018e76531c88564a6b99bda",
+      "source_path": "src/recovered/overlay_init_round120.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iChangeTitle",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x4F38",
+      "size": 192,
+      "sha256": "00cb39c142ba7c526cddc339b025f3ad9db1d91cb55ace060ef4eaa4015a1320",
+      "source_path": "src/recovered/title_overlay_round43.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iChangeMpOptions",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9694",
+      "size": 176,
+      "sha256": "95ed89f5aeda12069fe808191d7ae91312b982045f6fe57c5d35da0c31e9ee04",
+      "source_path": "src/recovered/title_overlay_round44.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iChangeMpControl",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9848",
+      "size": 164,
+      "sha256": "f1d0de8981bad1f8032806113a83a7fe9919530fb47d57832ffe150c1ea05040",
+      "source_path": "src/recovered/title_overlay_round45.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iChangeMpGeneric",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9538",
+      "size": 176,
+      "sha256": "ec599a809a36e97f4939cc9aef8be4b9a69b66e67cd5edf2daf3a3fa9e32fdc3",
+      "source_path": "src/recovered/title_overlay_round46.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

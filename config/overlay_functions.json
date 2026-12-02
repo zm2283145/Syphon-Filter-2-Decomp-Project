@@ -2969,20 +2969,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "scope": "init_overlay",
-      "address": "0x801666f4",
-      "size": 52,
-      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "target_file": "BIN/INIT.OVL",
-      "target_file_offset": "0xde7c",
-      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/frame.c",
-      "linker_symbols": {},
-      "assembler_flags": [],
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
-    },
-    {
       "name": "EFFECTS2ObjInit",
       "scope": "init_overlay",
       "address": "0x8015F620",
@@ -3151,6 +3137,120 @@
         "titleGetTextRectangle": "0x800A76C8",
         "mNewMenu": "0x80158508",
         "SysPlaySong": "0x8008D21C",
+        "iSetSelection": "0x8014CCDC"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "scope": "init_overlay",
+      "address": "0x801666f4",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xde7c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/frame.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "IMAGEObjInit",
+      "scope": "init_overlay",
+      "address": "0x801601B8",
+      "size": 200,
+      "target_sha256": "3424ab7ec763c6098381ce70527feb658f91767c7018e76531c88564a6b99bda",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x7940",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round120.c",
+      "linker_symbols": {
+        "InitCallee_8015BB50": "0x8015BB50",
+        "InitCallee_8004CD34": "0x8004CD34",
+        "InitGlobal_8012C7D8": "0x8012C7D8"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iChangeTitle",
+      "scope": "title_overlay",
+      "address": "0x80150888",
+      "size": 192,
+      "target_sha256": "00cb39c142ba7c526cddc339b025f3ad9db1d91cb55ace060ef4eaa4015a1320",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4F38",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round43.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x80158568",
+        "mNumSyphonFiles": "0x80157371",
+        "mCurItem": "0x80156BE4",
+        "mModes": "0x80156BF4",
+        "mNewMenu": "0x80158508",
+        "SysPlaySong": "0x8008D21C"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iChangeMpOptions",
+      "scope": "title_overlay",
+      "address": "0x80154FE4",
+      "size": 176,
+      "target_sha256": "95ed89f5aeda12069fe808191d7ae91312b982045f6fe57c5d35da0c31e9ee04",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x9694",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round44.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mpOptionIndex_8012A544": "0x8012A544",
+        "gSplitVertical": "0x8011EC89",
+        "SysSoundGetStereoFlag": "0x8008CC64",
+        "iChangeMpGeneric": "0x80154E88"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iChangeMpControl",
+      "scope": "title_overlay",
+      "address": "0x80155198",
+      "size": 164,
+      "target_sha256": "f1d0de8981bad1f8032806113a83a7fe9919530fb47d57832ffe150c1ea05040",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x9848",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round45.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleMpMode": "0x80157000",
+        "mMpModes": "0x80157024",
+        "TextSetStringIntensity": "0x800A8010",
+        "iChangeMpGeneric": "0x80154E88",
+        "iProgramMpController": "0x80155F78"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iChangeMpGeneric",
+      "scope": "title_overlay",
+      "address": "0x80154E88",
+      "size": 176,
+      "target_sha256": "ec599a809a36e97f4939cc9aef8be4b9a69b66e67cd5edf2daf3a3fa9e32fdc3",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x9538",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round46.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mMpPositions": "0x8015701C",
+        "mTitleMpMode": "0x80157000",
+        "mCurItem": "0x80156BE4",
+        "mMpModes": "0x80157024",
+        "iSetTextRect": "0x8014FDE0",
         "iSetSelection": "0x8014CCDC"
       },
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"

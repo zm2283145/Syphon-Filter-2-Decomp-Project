@@ -861,6 +861,7 @@ void iCollisionGobjGetLowCeilingBox(void *gobj, void **out);
 void ResetProbTimers(void *state);
 uint8_t *CdLastPos(void);
 uint8_t *SpriteFootFxTextureGet(int index);
+void NPCDisableGenerator(uint32_t index);
 int32_t SysXAGetQuipID(void);
 void SysFlushXA(void);
 void sf_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
