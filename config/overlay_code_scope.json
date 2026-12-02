@@ -1329,15 +1329,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "iPathSetupEX",
       "file": "BIN/INIT.OVL",
       "offset": "0xa874",
@@ -1362,6 +1353,69 @@
       "size": 84,
       "sha256": "e34e21b5e553a3460190f1c2027c0965fa96c786a9ae9e593e51b420a194bcb3",
       "source_path": "src/recovered/overlay_init_round87.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_06848",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x6848",
+      "size": 120,
+      "sha256": "4aeff5520daf783545692766d37b968f06d626ae8be13cf8aadd75fda6eccd71",
+      "source_path": "src/recovered/overlay_menu_round90.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "SYSCameraInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xec24",
+      "size": 116,
+      "sha256": "b8192681f15f067fa9d2a3a304ec2b8c5b236c79e080367b8407b0a74b1ccbc4",
+      "source_path": "src/recovered/overlay_init_round92.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "BEAMObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x6a0c",
+      "size": 144,
+      "sha256": "707b62c1a29e91beac299e94be4345df20264ab8bd2f0047d7686a85a3986014",
+      "source_path": "src/recovered/overlay_init_round93.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "PATHObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x855c",
+      "size": 144,
+      "sha256": "5537afb7dc4a4c5c4076306ca4fde5114151bbf52cfa2f6289116a6eff1c6593",
+      "source_path": "src/recovered/overlay_init_round94.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iTitleCheat",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x7868",
+      "size": 148,
+      "sha256": "331731eca6344322f6cfcbf223595d0f261df4e4ba6cb1b1be14e58fcf826330",
+      "source_path": "src/recovered/title_overlay_round32.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "NPCDispatchInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xbe84",
+      "size": 148,
+      "sha256": "00cd6c46b0af22d3fdf45b550bc4211edcddb030ce6ebf4e3f7f323d47ac7bf6",
+      "source_path": "src/recovered/overlay_init_round95.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

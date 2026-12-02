@@ -243,6 +243,45 @@ def verify_title_entry_table(section: dict, region: bytes, prototype: bytes,
                 raise ValueError(f"TITLE {name} pointer relocation changed")
 
 
+def verify_title_pointer_group(section: dict, region: bytes, prototype: bytes,
+                               map_bytes: bytes, manifest: dict) -> None:
+    """Check mapped pointer owners and their relocated BSS targets."""
+    specs = {
+        "mMpScorePtr_mMpTimePtr": (0xB4A4, 0xB4AC, 0xB074, 0xB07C,
+            ("mMpScorePtr", "mMpTimePtr"),
+            (("mMpScoreString", 0), ("mMpTimeString", 0))),
+        "mMpVolumePtrs": (0xB4D0, 0xB4DC, 0xB0A0, 0xB0AC,
+            ("mMpSfxPtr", "mMpMusicPtr", "mMpVoicePtr"),
+            (("mMpSfxString", 0), ("mMpMusicString", 0), ("mMpVoiceString", 0))),
+        "mMpPlayerHandicapPtr": (0xB530, 0xB538, 0xB100, 0xB108,
+            ("mMpPlayerHandicapPtr",),
+            (("mMpPlayerHandicapString", 0), ("mMpPlayerHandicapString", 20))),
+    }
+    name = section["name"]
+    start, end, old_start, old_end, owners, targets = specs[name]
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (start, end, old_start, old_end):
+        raise ValueError(f"TITLE {name} boundaries changed")
+    names = map_symbol_addresses(map_bytes)
+    old_owner_base = 0x8014CEC0 + old_start
+    retail_owner_base = 0x8014B950 + start
+    if len(owners) != len(manifest["symbols"]):
+        raise ValueError(f"TITLE {name} owner count changed")
+    for index, symbol in enumerate(owners):
+        if (symbol not in names.get(old_owner_base + index * 4, set())
+                or manifest["symbols"].get(symbol) != f"0x{retail_owner_base + index * 4:08X}"):
+            raise ValueError(f"TITLE {name} owner moved: {symbol}")
+    old = prototype[old_start:old_end]
+    if len(old) != len(region) or len(region) != len(targets) * 4:
+        raise ValueError(f"TITLE {name} pointer group length changed")
+    for index, (symbol, delta) in enumerate(targets):
+        old_target = int.from_bytes(old[index * 4:index * 4 + 4], "little") - delta
+        retail_target = int.from_bytes(region[index * 4:index * 4 + 4], "little") - delta
+        if (symbol not in names.get(old_target, set())
+                or manifest["external_symbols"].get(symbol) != f"0x{retail_target:08X}"):
+            raise ValueError(f"TITLE {name} target changed: {symbol}")
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -292,6 +331,15 @@ def verify(root: Path, scope: dict) -> dict:
             }[section["name"]]
             manifest = json.loads((root / "config" / f"{manifest_name}.json").read_text())
             verify_title_entry_table(section, region, prototype, references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_title_pointer_group":
+            prototype = references[section["prototype_file"]]
+            manifest_name = {
+                "mMpScorePtr_mMpTimePtr": "title_mp_score_time_ptrs_data",
+                "mMpVolumePtrs": "title_mp_volume_ptrs_data",
+                "mMpPlayerHandicapPtr": "title_mp_handicap_ptrs_data",
+            }[section["name"]]
+            manifest = json.loads((root / "config" / f"{manifest_name}.json").read_text())
+            verify_title_pointer_group(section, region, prototype, references["jan_2000_map"], manifest)
         elif validation == "source_rebuilt_movie_globals":
             prototype = references[section["prototype_file"]]
             manifest = json.loads((root / "config/movie_data_globals.json").read_text())
@@ -337,6 +385,9 @@ def verify(root: Path, scope: dict) -> dict:
         "mMpPlayerEntries": ("config/title_mp_player_entries_data.json", "tools/match_title_mp_player_entries.py"),
         "mMpControllerEntries": ("config/title_mp_controller_entries_data.json", "tools/match_title_mp_controller_entries.py"),
         "controllerAssignments": ("config/title_controller_assignments_data.json", "tools/match_title_controller_assignments.py"),
+        "mMpScorePtr_mMpTimePtr": ("config/title_mp_score_time_ptrs_data.json", "tools/match_title_mp_score_time_ptrs.py"),
+        "mMpVolumePtrs": ("config/title_mp_volume_ptrs_data.json", "tools/match_title_mp_volume_ptrs.py"),
+        "mMpPlayerHandicapPtr": ("config/title_mp_handicap_ptrs_data.json", "tools/match_title_mp_handicap_ptrs.py"),
         "movieGlobals": ("config/movie_data_globals.json", "tools/match_movie_globals.py"),
         "mMpModes": ("config/title_mp_modes_data.json", "tools/match_title_mp_modes.py"),
         "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),

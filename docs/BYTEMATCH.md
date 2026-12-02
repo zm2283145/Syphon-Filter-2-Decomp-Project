@@ -11,10 +11,10 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 of **1,017,820 bytes**. Pinned PS1 builds reproduce **28,796 main-code bytes**
 from authored C, or about **2.829%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
-**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **12,036 bytes** are
-exactly rebuilt from C (4,548 `INIT`, 4,088 `MENU`, 1,056 `MOVIE`, 2,344 `TITLE`).
-The overlay-data category covers **5,688 confirmed initialized bytes** in
-`MOVIE.OVL` and `TITLE.OVL`, with **1,612 matched data bytes** from typed C.
+**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **12,856 bytes** are
+exactly rebuilt from C (5,100 `INIT`, 4,208 `MENU`, 1,056 `MOVIE`, 2,492 `TITLE`).
+The overlay-data category covers **5,716 confirmed initialized bytes** in
+`MOVIE.OVL` and `TITLE.OVL`, with **1,640 matched data bytes** from typed C.
 Other overlay data boundaries are still under investigation,
 and BSS is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163

@@ -927,3 +927,7 @@ After the adjacent `GameCameraSetScrimFlag` and `GameCameraSetScrimFR` main
 matches, SF1 continuation `622fe0a` had 223 exact functions, 24 unique SF2
 main-code hits, and zero uncovered hits. Its source ledger was current. SF1
 remained read-only.
+
+After the next 820-byte SF2 overlay code batch, SF1 continuation `d2801a2`
+had 223 exact functions, 24 unique SF2 main-code hits, and zero uncovered
+hits. Its source ledger was current; SF1 remained read-only.

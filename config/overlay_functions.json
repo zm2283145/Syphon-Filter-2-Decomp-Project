@@ -2376,20 +2376,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "scope": "init_overlay",
-      "address": "0x801666f4",
-      "size": 52,
-      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "target_file": "BIN/INIT.OVL",
-      "target_file_offset": "0xde7c",
-      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/frame.c",
-      "linker_symbols": {},
-      "assembler_flags": [],
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
-    },
-    {
       "name": "iPathSetupEX",
       "scope": "init_overlay",
       "address": "0x801630ec",
@@ -2439,6 +2425,146 @@
         "InitGlobal_8011F9D0": "0x8011F9D0",
         "InitArray_8013BB10": "0x8013BB10",
         "InitArray_8013BB40": "0x8013BB40"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MenuFunction_06848",
+      "scope": "menu_overlay",
+      "address": "0x80148998",
+      "size": 120,
+      "target_sha256": "4aeff5520daf783545692766d37b968f06d626ae8be13cf8aadd75fda6eccd71",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x6848",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_round90.c",
+      "linker_symbols": {
+        "MenuGlobal_8014AEF8": "0x8014AEF8",
+        "MenuTable_8014B388": "0x8014B388",
+        "MenuGlobal_8014AC30": "0x8014AC30",
+        "MenuGlobal_80114714": "0x80114714",
+        "MenuCallee_800A4450": "0x800A4450",
+        "MenuCallee_80142DE0": "0x80142DE0"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SYSCameraInit",
+      "scope": "init_overlay",
+      "address": "0x8016749c",
+      "size": 116,
+      "target_sha256": "b8192681f15f067fa9d2a3a304ec2b8c5b236c79e080367b8407b0a74b1ccbc4",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xec24",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round92.c",
+      "linker_symbols": {
+        "InitCallee_80025E40": "0x80025E40",
+        "InitCallee_800F4190": "0x800F4190",
+        "CameraBuffer0": "0x801283AC",
+        "CameraBuffer1": "0x801285DC",
+        "CameraBuffer2": "0x8011F5D0",
+        "CameraGlobal0": "0x80168AA0",
+        "CameraGlobal1": "0x8011F5CC",
+        "CameraGlobal2": "0x8011F5DC",
+        "CameraGlobal3": "0x8011F5D8"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "BEAMObjInit",
+      "scope": "init_overlay",
+      "address": "0x8015f284",
+      "size": 144,
+      "target_sha256": "707b62c1a29e91beac299e94be4345df20264ab8bd2f0047d7686a85a3986014",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x6a0c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round93.c",
+      "linker_symbols": {
+        "InitCallee_8015BB50": "0x8015BB50",
+        "InitGlobal_8011EEF8": "0x8011EEF8"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "PATHObjInit",
+      "scope": "init_overlay",
+      "address": "0x80160dd4",
+      "size": 144,
+      "target_sha256": "5537afb7dc4a4c5c4076306ca4fde5114151bbf52cfa2f6289116a6eff1c6593",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x855c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round94.c",
+      "linker_symbols": {
+        "InitCallee_8015BB50": "0x8015BB50",
+        "InitCallee_801631C0": "0x801631C0"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iTitleCheat",
+      "scope": "title_overlay",
+      "address": "0x801531B8",
+      "size": 148,
+      "target_sha256": "331731eca6344322f6cfcbf223595d0f261df4e4ba6cb1b1be14e58fcf826330",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x7868",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round32.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gDifficultyHard": "0x8011F638",
+        "gCheatAvailableFlag": "0x8011F654",
+        "gCheatModeFlags": "0x8011F6A4",
+        "EGSMenuSetItem": "0x8008D21C",
+        "iPrepareCheat": "0x8014FD44",
+        "iTitleSetMode": "0x8014D580"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "scope": "init_overlay",
+      "address": "0x801666f4",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xde7c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/frame.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "NPCDispatchInit",
+      "scope": "init_overlay",
+      "address": "0x801646fc",
+      "size": 148,
+      "target_sha256": "00cd6c46b0af22d3fdf45b550bc4211edcddb030ce6ebf4e3f7f323d47ac7bf6",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xbe84",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_round95.c",
+      "linker_symbols": {
+        "InitCallee_8015BB50": "0x8015BB50",
+        "InitCallee_80025AD0": "0x80025AD0",
+        "InitCallee_8002D2B4": "0x8002D2B4",
+        "InitCallee_80024D48": "0x80024D48",
+        "InitCallee_80078D5C": "0x80078D5C",
+        "InitGlobal_8012A1D4": "0x8012A1D4"
       },
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",

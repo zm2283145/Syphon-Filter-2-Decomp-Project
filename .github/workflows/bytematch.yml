@@ -47,6 +47,12 @@ jobs:
         run: python tools/match_title_mp_controller_entries.py --verify
       - name: Rebuild TITLE controllerAssignments data from C
         run: python tools/match_title_controller_assignments.py --verify
+      - name: Rebuild TITLE score and time pointers from C
+        run: python tools/match_title_mp_score_time_ptrs.py --verify
+      - name: Rebuild TITLE volume pointers from C
+        run: python tools/match_title_mp_volume_ptrs.py --verify
+      - name: Rebuild TITLE handicap pointers from C
+        run: python tools/match_title_mp_handicap_ptrs.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

@@ -108,6 +108,19 @@
     {
       "file": "TITLE.OVL",
       "section": "data",
+      "name": "mMpScorePtr_mMpTimePtr",
+      "start": 46244,
+      "end": 46252,
+      "sha256": "9ccfe8ba2ba55d05ef4c523cbf2a7768a4f6f9cfa819702b7c8e99983ae9ec91",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45172,
+      "prototype_end": 45180,
+      "validation": "source_rebuilt_title_pointer_group",
+      "evidence": "Jan MAP names adjacent score/time pointer owners and their BSS string targets. Typed C rebuilds the eight retail initialized pointer bytes on both discs; target BSS is excluded."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
       "name": "mMpMainEntries",
       "start": 46252,
       "end": 46288,
@@ -121,6 +134,19 @@
     {
       "file": "TITLE.OVL",
       "section": "data",
+      "name": "mMpVolumePtrs",
+      "start": 46288,
+      "end": 46300,
+      "sha256": "5a42e5fd444bccb32162c301bab93365fbc0473af1455a4195fabe69a03808ae",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45216,
+      "prototype_end": 45228,
+      "validation": "source_rebuilt_title_pointer_group",
+      "evidence": "Jan MAP names adjacent SFX/music/voice pointer owners and their BSS strings. Typed C rebuilds 12 retail initialized pointer bytes on both discs; target BSS is excluded."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
       "name": "mMpOptionsEntries",
       "start": 46300,
       "end": 46384,
@@ -130,6 +156,19 @@
       "prototype_end": 45312,
       "validation": "source_rebuilt_title_entry_table",
       "evidence": "Jan MAP bounds seven 12-byte mMpOptionsEntries records. Counts remain and pointer offsets relocate into named mStrings, mMpMainHStrings, and option pointer symbols; typed C rebuilds 84 bytes."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mMpPlayerHandicapPtr",
+      "start": 46384,
+      "end": 46392,
+      "sha256": "02f709d01835e21533069bc855fc98fda5e3e0ebdb8dca2539f0323625f6954b",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45312,
+      "prototype_end": 45320,
+      "validation": "source_rebuilt_title_pointer_group",
+      "evidence": "Jan MAP names the handicap pointer owner and BSS string. The second pointer addresses string +20. Typed C rebuilds eight retail initialized bytes on both discs; BSS is excluded."
     },
     {
       "file": "TITLE.OVL",
@@ -257,5 +296,5 @@
       "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
     }
   ],
-  "matched_data_bytes": 1612
+  "matched_data_bytes": 1640
 }
