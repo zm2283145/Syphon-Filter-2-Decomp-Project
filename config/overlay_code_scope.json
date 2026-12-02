@@ -148,6 +148,87 @@
       "sha256": "8337b43c731eda7848193469ecf97368478cbef257e8a75a028c304ed85ef477",
       "source_path": "src/recovered/title_overlay_round2.c",
       "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "AckVram",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x9C9C",
+      "size": 20,
+      "sha256": "ce439d48b10b5717af85ab1074645f7d3d9ab441f76260138f2107acb6a331a2",
+      "source_path": "src/recovered/overlay_init_round2.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuSetPendingStateIfActive",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x4FE0",
+      "size": 36,
+      "sha256": "28f46e65d2c29d65b954ad3466de797b8d4fcad8816d7fb28f2f52492a1a0bbe",
+      "source_path": "src/recovered/overlay_menu_round2.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_01BCC",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x1BCC",
+      "size": 40,
+      "sha256": "3dc23ddfd1f72894767fdf8ba45404699d2fb242b982939156c6e58ecffe4741",
+      "source_path": "src/recovered/overlay_menu_round3.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_01D20",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x1D20",
+      "size": 52,
+      "sha256": "9da0978124543ca4ff6a085ea0f6cf9f5cb8e4a34315000841881505b13997ec",
+      "source_path": "src/recovered/overlay_menu_round3.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_00458",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x458",
+      "size": 72,
+      "sha256": "d879f7388889382acf78f375d0b765eee5e2133476f006461df49b7623e01aaa",
+      "source_path": "src/recovered/overlay_menu_round3.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_03A6C",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x3a6c",
+      "size": 72,
+      "sha256": "7de1f587bd0a556c4378225a539401b0828995907d89ebd3fced3d1d897241b2",
+      "source_path": "src/recovered/overlay_menu_round3.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_00EEC",
+      "file": "BIN/MENU.OVL",
+      "offset": "0xEEC",
+      "size": 64,
+      "sha256": "fe780082352e8909dd47d5aaf2a3efdf179403dd4c47a9eeeec4186982a71615",
+      "source_path": "src/recovered/overlay_menu_round4.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MenuFunction_06F4C",
+      "file": "BIN/MENU.OVL",
+      "offset": "0x6f4c",
+      "size": 44,
+      "sha256": "4811e9530251893060b4ad838fd9aba9ffc5cbb2abe4baa5516be26e3be312f4",
+      "source_path": "src/recovered/overlay_menu_round4.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iCardWaitForCompletion",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x3538",
+      "size": 72,
+      "sha256": "a8cbe29e76ce008e3cf3ee2b32e650bd181dbf73ce0a430f4d4f6a7ae9d88a82",
+      "source_path": "src/recovered/title_overlay_round3.c",
+      "manifest": "config/overlay_functions.json"
     }
   ]
 }

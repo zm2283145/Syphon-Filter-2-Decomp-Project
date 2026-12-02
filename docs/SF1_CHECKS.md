@@ -859,3 +859,10 @@ already covered, with no uncovered match. SF1 remains read-only.
 After the SF2 `EGSDisplayInit` round, SF1 head `0351fc6` still has 221 exact
 ledger functions. Its 24 unique SF2 payload hits are already covered, so the
 scan finds no new shared span. No SF1 file was changed.
+
+After the first overlay matching rounds, the active SF1 continuation at
+`72b4339` yielded 222 exact functions, 24 unique SF2 main-code hits, and
+**zero new** hits; its source ledger was current. The separate SF1 main
+checkout at `100209b` yielded 13 unique hits and zero new hits, but its
+ledger source had changed since its build, so it supplies no new credit.
+Both SF1 checkouts remained read-only.

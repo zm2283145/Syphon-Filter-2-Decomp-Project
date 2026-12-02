@@ -1709,3 +1709,8 @@ all are already covered. SF3 remains read-only.
 After the SF2 `EGSDisplayInit` round, SF3 head `5592ece` still has 292 named
 candidates. Its 104 unique SF2 main-code hits are already covered, with no
 new shared span. No SF3 file was changed.
+
+After the first overlay matching rounds, the active SF3 continuation at
+`0a0c9f4` supplied 294 named retail candidates and 105 unique SF2 main-code
+hits, with **zero new** uncovered spans. The check used the separately pinned
+SF3 retail executable; no SF3 file was changed.

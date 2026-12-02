@@ -67,8 +67,9 @@ def expected_overlay_units():
                         or source["target_file_sha256"] != overlay["sha256"]):
                     raise ValueError("Credited overlay C differs from the exact manifest")
                 if (manifest_path.name == "overlay_functions.json"
-                        and not source.get("address_role", "").startswith(
-                            "nominal_link_anchor_only")):
+                        and not source.get("address_role", "").startswith((
+                            "nominal_link_anchor_only",
+                            "inferred_runtime_address_from_static_evidence"))):
                     raise ValueError("Overlay link address must not claim a retail load address")
                 result.append({"name": function["name"], "file": filename,
                                "file_offset": next_offset, "size": function["size"],
