@@ -1769,3 +1769,11 @@ read-only.
 SF3 continuation `ff6620b` had 308 named candidates, 105 unique SF2
 main-code hits, and zero uncovered hits in the same round. SF3 remained
 read-only.
+
+SF3 continuation `b52a680` had 310 named candidates and 107 unique SF2
+main-code hits, with zero uncovered hits after the two main matches. SF3
+remained read-only.
+
+The corresponding SF3 continuation `b52a680` check again found 310 named
+candidates, 107 unique SF2 main-code hits, and zero uncovered hits. SF3
+stayed read-only.

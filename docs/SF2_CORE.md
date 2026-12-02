@@ -2532,3 +2532,14 @@ offsets `+0x132C` and `+0x1328` respectively. The latter masks its value to
 eight bits before storing a word. January SF2 `SYPHON.MAP` names both
 prototype intervals; each complete prototype body has a unique raw-identical
 retail main-code hit. Natural C rebuilds both exactly on Disc 1 and Disc 2.
+
+`NPCGetGeneratorNumRemaining` at `0x800801C8` indexes 16-byte generator
+records through a global pointer and returns the first word masked to 11
+bits. Its January prototype 28-byte body has the same six of seven
+instructions; only the global address differs. `iCollisionGobjGetLowCeilingBox`
+at `0x80091B80` follows two observed object pointers and writes a box
+address to an output pointer. Its January counterpart has the same six of
+seven instructions, with retail using `+0x160` where the prototype uses
+`+0x15C`. Both natural C routines rebuild their 28 retail bytes exactly
+on Disc 1 and Disc 2. The complete struct layouts and global name remain
+unresolved.
