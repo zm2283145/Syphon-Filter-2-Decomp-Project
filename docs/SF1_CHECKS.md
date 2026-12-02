@@ -583,3 +583,10 @@ inputs and the whole January original. It reuses the existing
 full-word `gTransfering` view without inferring an underlying
 boolean type or a hardware-status contract. All25 SF1-derived
 records, bodies, APIs and byte credits remain unchanged.
+
+Round 104 adds only the separately validated SF3-derived linear
+wrapper88; no SF1 source or duplicate canonical solver is imported.
+The existing SF1-derived two-equation solver148 is unchanged.
+The new three-equation provider1772 and held scale104 remain
+native references only, not additional imported C. All25
+SF1-derived records, bodies, APIs and byte credits remain unchanged.

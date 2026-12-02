@@ -329,6 +329,9 @@ int32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t parameter,
 int32_t EGSHogOpen_Common(SfAddress file, uint32_t parameter, SfAddress *hog,
                          uint8_t *buffer, uint32_t reserved);
 int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input, uint32_t *output);
+int32_t EGSMathINT_Solve3LinearEquationsIn3Unknowns(const int32_t *input, uint32_t *output);
+int32_t EGSMathINT_SolveLinear3VectorEquationForParameters(
+    const int32_t *input, uint32_t *output);
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
 void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);

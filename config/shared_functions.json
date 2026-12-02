@@ -3414,6 +3414,215 @@
         ]
       },
       "behavior_notes": "Preserve FULLsignedinput, signedMULTlow32 then signeddivide4096towardzero (negativeLOWword+4095 thenSRA12), subtractfrom4096, callgenuineSDKSquareRoot12 withFULLcomputedword then ratan2(FULLsqrtreturn,originalFULLinput), FULLret. ReuseEXISTINGSF_LINEAR_PRODUCT signedwide thenuint32low/targetint32cast avoids signed-productUB; not naiveSRA12 onnegativeLOW. No clamp/domain/inputguard/units/outputstatus or originalformalABIclaim. Whole80closedSP68/JR72+NOP76/all20instructions reachable. SDKsqrtmapped160 isclosed148+12unreachablezeroNOPs; ratan2mapped384 closed372+12unreachablezeroNOPs; alltailsEXCLUDED/SDKreferenceONLY. Three signedindexedLH tablecarrierchains SQRT/ratan_tbl plus3realSDKJ same-offsets independentlyqualified; no SDKcallee/table/type/extent/owner/contents/data/alignment C. Entireown182/21364 and all260oldrows/bodies/APIs unchanged; privateholds notread/retried."
+    },
+    {
+      "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "address": "0x80023e34",
+      "size": 88,
+      "target_sha256": "da65fcc3e2b567dea425d2727549e9f97813fcca91c6b963da83553636649f1b",
+      "source_path": "src/recovered/linear_vector_parameters.c",
+      "linker_symbols": {
+        "EGSMathINT_Solve3LinearEquationsIn3Unknowns": "0x80023604"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "4c1435df07c7b0471ada975ab87e785aa38c2762",
+      "sf3_retail_address": "0x800245d8",
+      "sf3_size": 88,
+      "sf3_source_path": "src/recovered/linear_vector_parameters.c",
+      "sf3_source_git_blob": "0f2f45f447d0d35f7a2846d5a2a4454c7852b09b",
+      "sf3_header_git_blob": "cf2f1ef40329be6c217f2ce76c34f2545fa9530d",
+      "sf3_retail_sha256": "603c1a1302e853dd0679857f042247de32f9a7348eb71392630eb7314b860fa4",
+      "sf2_prototype_address": "0x80023b7c",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "5d6c3adebaea4a74c5c1431abddd2fdeceb239dbda570c70275be9bcd2d444ba",
+      "sf2_prototype_symbols": {
+        "EGSMathINT_Solve3LinearEquationsIn3Unknowns": "0x8002334c"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLY include path changed from immutablePUBLICsanitizedSF3 4c1435d source0f2/headercf2; fullfile identicalotherwise. No originalprivatepeerC imported. ReuseEXISTINGint32_t/uint32_t. Rootprototype and one genuineunmatchedproviderprototype addedtoheader; latter alreadyexistsasfileexterninPUBLICsource and mirroredforpropertypes becauseexistingselectedbodyextractor dropsfiledecls, onlyredundant extern omittedaspriorart. No tool/flag/profile/ABI change.",
+      "compiler_control": "FIRSTunchangedincludeONLYprivate and identicalFIRSTpublic whole88 BOTHactual+wholeJanuary EXACT/defaultCDK-G8/defaultG0assembler. No sourcevariants/compilergrid/newflags/qualifiers/barriers/constraints/asm/ABIforcing/padding/matcherchanges. Canonical and priorheld104/56 intervals excluded beforepeerbody/C.",
+      "native_identity_context": {
+        "helper": {
+          "name": "EGSMathINT_ValueGetScaleForMultiplication",
+          "original": "0x800232e4",
+          "actual": "0x8002359c",
+          "size": 104,
+          "original_sha256": "a5b68b5214e33ef7505c88e56ed8f2f533ea541667699beb023326681d88e751",
+          "target_sha256": "8b7f34b09b679e1b3a64fa098f278b90f5420eab989427294f5ac2b3aea2a04f",
+          "whole_unmodified_unique_hits": [
+            "0x800232e4",
+            "0x8002359c",
+            "0x8002359c"
+          ],
+          "real_jal_offsets": [],
+          "real_internal_jump_offsets_and_destinations": [
+            [
+              24,
+              96
+            ],
+            [
+              80,
+              92
+            ]
+          ],
+          "canonical_overlaps_reference_only": [],
+          "limits": "NativeONLY/no sourcebody/API/C readorcompiled. Onlyrealopcode3 fields EXACTLYbound to independentlywholeuniquematchingnativeprovider/helper and realopcode2closedJdestinations relocate; EVERYotherword/branch/arithmeticLUI0x8000/thresholdconstant FIXED. Wholefunctionunmodifieduniqueall3/BOTHMAPexactextents+originalSHA; no prefix/padding/alias credit. Provider1772/helper104 referenceONLY/no extraC/no privateheldhelperC read/retry.",
+          "closed_extent": "104/JR96+REALreturn0delay100. Fullsignedthresholds/wrappedSUBUincludingINT32_MIN; helperC remainsHELD/NOTread/retried/ported. NativecontextONLY/noadditionalC."
+        },
+        "provider": {
+          "name": "EGSMathINT_Solve3LinearEquationsIn3Unknowns",
+          "original": "0x8002334c",
+          "actual": "0x80023604",
+          "size": 1772,
+          "original_sha256": "d7177e01e25c686256a1a2471dc4baeaf625a83416a216484e7e08ae253f8758",
+          "target_sha256": "a7eac32b009262d25d026b6e22396c53888fac30b8c37ea637119cdfc51425b2",
+          "whole_unmodified_unique_hits": [
+            "0x8002334c",
+            "0x80023604",
+            "0x80023604"
+          ],
+          "real_jal_offsets": [
+            692,
+            1136,
+            1396
+          ],
+          "real_internal_jump_offsets_and_destinations": [
+            [
+              112,
+              136
+            ]
+          ],
+          "canonical_overlaps_reference_only": [],
+          "limits": "NativeONLY/no sourcebody/API/C readorcompiled. Onlyrealopcode3 fields EXACTLYbound to independentlywholeuniquematchingnativeprovider/helper and realopcode2closedJdestinations relocate; EVERYotherword/branch/arithmeticLUI0x8000/thresholdconstant FIXED. Wholefunctionunmodifieduniqueall3/BOTHMAPexactextents+originalSHA; no prefix/padding/alias credit. Provider1772/helper104 referenceONLY/no extraC/no privateheldhelperC read/retry.",
+          "closed_extent": "1772/JR1764+NOP1768; threegenuineJALboundtoindependentlywhole104; oneclosedJto136. Allremaining443words includingarithmeticLUI0x8000/divtrap/constants/branches unchanged. ReferenceONLY/no providerC/neworiginalfractiontype/ABI."
+        },
+        "wrapper": {
+          "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+          "original": "0x80023b7c",
+          "actual": "0x80023e34",
+          "size": 88,
+          "original_sha256": "5d6c3adebaea4a74c5c1431abddd2fdeceb239dbda570c70275be9bcd2d444ba",
+          "target_sha256": "da65fcc3e2b567dea425d2727549e9f97813fcca91c6b963da83553636649f1b",
+          "whole_unmodified_unique_hits": [
+            "0x80023b7c",
+            "0x80023e34",
+            "0x80023e34"
+          ],
+          "real_jal_offsets": [
+            64
+          ],
+          "real_internal_jump_offsets_and_destinations": [],
+          "canonical_overlaps_reference_only": [],
+          "limits": "FIRSTprivate and identicalFIRSTpublic88 wholeBOTHactual+wholeJanuary CEXACT afterfullnative88/1772/104 all3+bothMAPs+EXESHA/rootname+bothinterval+heldinterval gates and instruction/memorycontractreview BEFOREpublicpeerbodyread. IncludeONLYadaptation/typedexistingextractor/defaultCDK-G8-G0/no variants/forcing/newtypes. RootONLY88C; provider1772/helper104 referenceONLY/no calleeC/ABI/padding.",
+          "native_memory_contract": {
+            "input": "Four16-B-stride records readingONLYS32words0/4/8; minimum60 not64, no originalvector16/padding/capacity/type/hostABI. Input[4*i+j], i0..3/j0..2 formsno unusedpointerpastminimum60.",
+            "local": "Frame72/copyall12fullwords into local48 BEFOREexternalcall/outputwrites. Sourcecoefficients[i], [i+4], [i+8]; all48written, no uninitializedword. Overlappinginput/output preservedbycompletecopyfirst.",
+            "output": "FULLoriginalA1 forwardedunchanged to genuinewhole1772 provider; minimum24 wordview/SIXfullwordwrites and reload0/8/16. No originalfractiontype/units/statusmeaning claim.",
+            "return": "FULLnativeV0 forwardedunchanged fromprovider/no normalization/narrowing/guard/clamp/domaincheck. CLOSED88/JR80+NOP84/all22instructionsreachable/noalignmentcredit.",
+            "output_provider_store_offsets": [
+              [
+                1596,
+                0
+              ],
+              [
+                1648,
+                8
+              ],
+              [
+                1652,
+                12
+              ],
+              [
+                1656,
+                16
+              ],
+              [
+                1660,
+                20
+              ],
+              [
+                1680,
+                4
+              ]
+            ],
+            "output_provider_load_offsets": [
+              [
+                1644,
+                0
+              ],
+              [
+                1684,
+                8
+              ],
+              [
+                1700,
+                16
+              ]
+            ]
+          }
+        },
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "sanitized_source_commit": "4c1435df07c7b0471ada975ab87e785aa38c2762",
+          "source_path": "src/recovered/linear_vector_parameters.c",
+          "source_blob": "0f2f45f447d0d35f7a2846d5a2a4454c7852b09b",
+          "header_blob": "cf2f1ef40329be6c217f2ce76c34f2545fa9530d",
+          "sf3_retail_address": "0x800245d8",
+          "sf3_retail_sha256": "603c1a1302e853dd0679857f042247de32f9a7348eb71392630eb7314b860fa4",
+          "limits": "Explicitpeerreconciliation+immutablecommitfilemetadataauthenticated BEFOREfetch. SF2 ownwhole88/1772/104 all3+bothMAPs+EXESHA/rootname+bothintervalgates and completeinstruction/memorycontractreview doneBEFOREpublicbodyread. No privatepeer104/324/bodyC or heldSF2scalarC read/retry."
+        },
+        "prior_scalar81_native_intervals_reference_only": [
+          {
+            "name": "EGSMathINT_ValueGetScaleForMultiplication",
+            "kind": "original",
+            "entry": "0x800232e4",
+            "size": 104,
+            "sha256": "a5b68b5214e33ef7505c88e56ed8f2f533ea541667699beb023326681d88e751",
+            "whole_shape_hits": [
+              "0x8002359c"
+            ],
+            "calls": [],
+            "cop2_instruction_offsets": []
+          },
+          {
+            "name": "EGSMathINT_ValueGetScaleForMultiplication",
+            "kind": "native",
+            "entry": "0x8002359c",
+            "size": 104,
+            "sha256": "8b7f34b09b679e1b3a64fa098f278b90f5420eab989427294f5ac2b3aea2a04f",
+            "whole_shape_hits": [
+              "0x8002359c"
+            ],
+            "calls": [],
+            "cop2_instruction_offsets": []
+          },
+          {
+            "name": "EGSMath_ValueLimitMagnitude",
+            "kind": "original",
+            "entry": "0x80023bd4",
+            "size": 56,
+            "sha256": "e5ac5c01ebb0b0d107708205f4a9e5bda3c39662e83c43d0220f89d6768e933a",
+            "whole_shape_hits": [
+              "0x80023e8c"
+            ],
+            "calls": [],
+            "cop2_instruction_offsets": []
+          },
+          {
+            "name": "EGSMath_ValueLimitMagnitude",
+            "kind": "native",
+            "entry": "0x80023e8c",
+            "size": 56,
+            "sha256": "a24e071f32c3dce5af9b14f8f816ee32e1a78b798ba80dbe645944db3e05f05a",
+            "whole_shape_hits": [
+              "0x80023e8c"
+            ],
+            "calls": [],
+            "cop2_instruction_offsets": []
+          }
+        ]
+      },
+      "behavior_notes": "Four16-byte-stride inputrecords readONLYFULLwords0/4/8 ->minimum60 (not64/no originalvector16/padding/type/capacity/ABI). Indexedinput[vector*4+j] formsno unusedpointerpastmin60. Transpose12fullS32words tofullywrittenlocal48 BEFOREanyoutputwrites, preservinginput/outputaliasing. PassFULLoriginaloutputpointer to independentlywhole1772nativeprovider/min24/SIXfullwordSW0,8,12,16,20,4 and reload0,8,16; returnFULLproviderV0 unchanged/no gating/normalization/narrowing/domain/zero guard/statusmeaning/fractiontype/units claim. RootCLOSED88/JR80+NOP84/all22instructionsreachable/noalignmentcredit. Native1772+104 EACHunmodifieduniqueall3; ONLY1wrapperJAL/3providerJAL+1closedJto136/2helperclosedJto96-92 relocate, ALLarithmeticLUI0x8000/thresholdconstants/branchesfixed. Provider1772/helper104/heldscalar81metadataonlyreference/noextraC, no privateC/body/read/retry; full263oldrows/bodies/APIs and own18421388 unchanged."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

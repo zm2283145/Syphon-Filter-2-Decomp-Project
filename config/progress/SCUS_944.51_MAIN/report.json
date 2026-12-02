@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6684482,
+    "fuzzy_match_percent": 2.6770942,
     "total_code": "1017820",
-    "matched_code": "27160",
-    "matched_code_percent": 2.6684482,
+    "matched_code": "27248",
+    "matched_code_percent": 2.6770942,
     "matched_data_percent": 100.0,
     "total_functions": 1949,
-    "matched_functions": 262,
-    "matched_functions_percent": 13.442791,
+    "matched_functions": 263,
+    "matched_functions_percent": 13.4941,
     "complete_data_percent": 100.0,
-    "total_units": 390
+    "total_units": 392
   },
   "units": [
     {
@@ -3428,18 +3428,18 @@
       }
     },
     {
-      "name": "Unrecovered_8002359C_80024470",
+      "name": "Unrecovered_8002359C_80023E34",
       "measures": {
-        "total_code": "3796",
+        "total_code": "2200",
         "matched_data_percent": 100.0,
-        "total_functions": 11,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3796",
+          "size": "2200",
           "metadata": {}
         }
       ],
@@ -3461,54 +3461,105 @@
           "size": "324",
           "metadata": {},
           "address": "1876"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80023E34",
+          "name": ".text",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2200"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/linear_vector_parameters.c"
+      }
+    },
+    {
+      "name": "Unrecovered_80023E8C_80024470",
+      "measures": {
+        "total_code": "1508",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1508",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80023E8C",
           "size": "56",
           "metadata": {},
-          "address": "2288"
+          "address": "0"
         },
         {
           "name": "Unknown_80023EC4",
           "size": "316",
           "metadata": {},
-          "address": "2344"
+          "address": "56"
         },
         {
           "name": "Unknown_80024000",
           "size": "148",
           "metadata": {},
-          "address": "2660"
+          "address": "372"
         },
         {
           "name": "Unknown_80024094",
           "size": "92",
           "metadata": {},
-          "address": "2808"
+          "address": "520"
         },
         {
           "name": "Unknown_800240F0",
           "size": "232",
           "metadata": {},
-          "address": "2900"
+          "address": "612"
         },
         {
           "name": "Unknown_800241D8",
           "size": "428",
           "metadata": {},
-          "address": "3132"
+          "address": "844"
         },
         {
           "name": "Unknown_80024384",
           "size": "236",
           "metadata": {},
-          "address": "3560"
+          "address": "1272"
         }
       ],
       "metadata": {

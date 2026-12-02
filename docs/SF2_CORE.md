@@ -198,7 +198,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,160 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,248 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -1955,6 +1955,28 @@ address, callback ABI, bank layout, startup and data remain reference-only
 with no additional C or padding credit. No source alternatives,
 flags, qualifiers, assembly, barriers, constraints or instruction
 forcing are used; all earlier private holds remain stopped.
+
+Round 104 adds only the shared SF3-derived linear-parameter wrapper88
+at actual `0x80023E34`, January `0x80023B7C`, not another own-ledger
+routine. Its complete native88, genuine provider1772 and scale-helper104
+are independently unique on all three inputs, with both original MAP
+orders and exact executable hashes checked before the public source is
+read. Canonical and both original/actual private-hold intervals exclude
+the new root. The helper is exactly the held round81 scale104 and the
+following limiter56 is also held: both remain native-reference-only,
+with no private C body read or compiler retry.
+
+The include-only public adaptation copies four16-byte-stride input
+records' words0/4/8, requiring only60 input bytes, into a fully written
+48-byte local transpose before any output writes. Indexed input reads
+avoid even an unused C pointer past that minimum. The full output
+pointer is forwarded to the independently qualified native provider,
+whose six full-word stores require24 bytes, and its full return is
+preserved. These are word views, not original vector16, padding,
+fraction, units, status, domain or formal ABI claims. Only the closed
+88-byte wrapper receives new C credit; native1772/104 and all held
+scalar work remain uncredited references. The own184 routines and
+21,388 bytes remain unchanged.
 
 Rebuild against the local retail executable:
 

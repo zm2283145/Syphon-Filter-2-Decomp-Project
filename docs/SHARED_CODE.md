@@ -90,8 +90,8 @@ initializer, 40-byte direction reset, 112-byte HMD sort offset and
 88/72-byte point-source controls, four graphics controls totaling132,
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
 and one176-byte local-axes reader, then the204-byte position setter,
-the16-byte SDK video getter and80-byte arccos.
-All fifty-four C bodies were adapted under SF3's MIT license
+the16-byte SDK video getter,80-byte arccos and88-byte linear-parameter wrapper.
+All fifty-five C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -113,6 +113,7 @@ the resulting bytes exactly.
 | `EGSDeviceGraphicsGetColorMode` | `0x80021F50` | `0x800217AC` | 20 |
 | `EGSDeviceGraphicsSetResolution` | `0x80021F64` | `0x800217C0` | 36 |
 | `EGSDeviceGraphicsGetResolution` | `0x80021F88` | `0x800217E4` | 32 |
+| `EGSMathINT_SolveLinear3VectorEquationForParameters` | `0x800245D8` | `0x80023E34` | 88 |
 | `EGSFrameUpdateNode` | `0x80024C14` | `0x80024470` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x8002504C` | `0x800248A8` | 36 |
 | `EGSFrameGetOrientation` | `0x80025758` | `0x80024FB4` | 80 |
@@ -152,12 +153,50 @@ the resulting bytes exactly.
 | `snd_MuteMIDIChannel` | `0x80100964` | `0x800FDBD0` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 
-Together, the SF1 and SF3 imports account for **5,772 exact main-code bytes** in
-78 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,860 exact main-code bytes** in
+79 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
 SF2 retail on both discs.
+
+Round 104 imports only the linear-parameter wrapper from sanitized
+SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
+`0f2f45f447d0d35f7a2846d5a2a4454c7852b09b` and header
+`cf2f1ef40329be6c217f2ce76c34f2545fa9530d`. BEFORE reading the
+body, full native88 at actual `0x80023E34` / January `0x80023B7C`,
+its genuine1772-byte provider at `0x80023604` / `0x8002334C`,
+and reference104-byte helper at `0x8002359C` / `0x800232E4`
+are each unmodified and unique on all three inputs. Both original
+MAP orders, original hashes, canonical intervals and the old
+scalar104/limiter56 hold intervals are independently checked.
+Only one wrapper JAL, three provider JALs and its one closed J
+to136, and two helper Js to96/92 relocate; every other instruction,
+arithmetic LUI `0x8000`, threshold and branch stays fixed.
+
+The source changes only its include path. Existing `int32_t` /
+`uint32_t` word views read four16-byte-stride inputs' words0/4/8
+(minimum60, not a vector16/padding/capacity claim), transpose all
+twelve words into initialized local48, then pass the full output
+pointer to the native provider's minimum24-byte six-word result.
+Indexed reads never form an unused C pointer past minimum60.
+All input copying precedes output writes, preserving aliasing.
+The full provider result is returned unchanged without domain,
+status, units, fraction-type or formal ABI assumptions. Its public
+file-scope provider declaration is additionally made available in
+the root header because the existing matching extractor drops
+file declarations; this preserves proper types without tool or
+flag changes.
+
+FIRST ordinary private and identical FIRST public C reproduce
+the complete88 on both actual inputs and the whole January
+original with default CDK/G8/G0. The root closes with JR80/NOP84,
+all22 instructions reachable and no alignment credit. Provider1772
+and helper104 remain native references only. The latter is exactly
+round81's held104, whose private C is neither read nor retried.
+All263 previous rows, bodies and APIs, own184 /21,388 bytes,
+and the original79 shared rows remain unchanged.
+
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against
 both actual SF2 executables and all three whole named January bodies.

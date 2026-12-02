@@ -1093,6 +1093,33 @@ New sanitized public `ae7a531` source
 as metadata only: its XA getter12 is already canonical own SF2
 round102 and excluded before body import or compilation.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty-four independently
+Round 104 resolves only the linear-wrapper lead above. The whole
+native88 /1772 /104 functions are independently unique on both
+actual inputs and the complete named January original, with both
+MAP orders, hashes, canonical addresses and held scalar intervals
+checked before reading the authenticated public4c source body.
+The source is adapted only by its include path; FIRST private
+and identical FIRST public C match the full88 on all three inputs
+with default CDK/G8/G0 and no variants or forcing.
+
+Four16-byte-stride records read only words0/4/8 require minimum60
+input bytes; indexed accesses do not form an unused pointer past
+that bound. All twelve words are transposed into local48 before
+any output writes. The full output pointer is forwarded to the
+native provider's six-word/minimum24 result, and the full return
+is preserved. No original vector16, padding, fraction type, units,
+status or formal ABI is inferred. Only88 adds shared C:55 SF3
+main functions /4,476 bytes, with own184 /21,388 unchanged.
+Native1772 and104 remain references. The private C bodies of the
+exact round81 scale104 and adjacent limiter56 are not read or
+retried. All263 prior C rows, bodies and APIs remain unchanged.
+
+New sanitized peer `24270d0` transfer predicate12 is already
+canonical own SF2 round103. Source `69c915369b453efcdee8cf1cfcc380fc99e469e8`
+and header `9ad78cd2d87f0015c525eea83cbefa6673ba0829` are
+authenticated as commit metadata only, excluded before body
+import or compilation; no duplicate transfer-state credit is taken.
+
+See the [shared-code batch](SHARED_CODE.md) for the fifty-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
