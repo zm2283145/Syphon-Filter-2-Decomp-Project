@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_944.51_MAIN",
+  "category": "overlay_data",
+  "name": "mMpModes",
+  "file": "BIN/TITLE.OVL",
+  "file_offset": "0xB6D4",
+  "size": 192,
+  "target_sha256": "1c91d82e9bfb7f0ff7f24c3a5c5fa1f440022f85a892f3672edb21f360eec758",
+  "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+  "source_path": "src/recovered/title_mp_modes.c",
+  "link_address": "0x80157024",
+  "retail_executables": [
+    "analysis/disc1/extracted/SCUS_944.51",
+    "analysis/disc3/extracted/SCUS_944.92"
+  ],
+  "retail_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "symbols": {
+    "mMpModes": "0x80157024"
+  },
+  "external_symbols": {
+    "mMpMainEntries": "0x80156DFC",
+    "iExecuteMpMain": "0x80154BC8",
+    "iChangeMpMain": "0x80154F38",
+    "iModifyMpMain": "0x801552B8",
+    "iSetupMpMain": "0x8015577C",
+    "iInitializeMpMain": "0x80155964",
+    "iLeaveMpMain": "0x80155E68",
+    "mMpOptionsEntries": "0x80156E2C",
+    "iExecuteMpOptions": "0x80154C30",
+    "iChangeMpOptions": "0x80154FE4",
+    "iModifyMpOptions": "0x801553CC",
+    "iSetupMpOptions": "0x80155840",
+    "iInitializeMpOptions": "0x80155B00",
+    "iLeaveMpOptions": "0x80155EDC",
+    "mMpPlayerEntries": "0x80156E88",
+    "iExecuteMpPlayer": "0x80154D10",
+    "iChangeMpPlayer": "0x80155094",
+    "iModifyMpPlayer": "0x80155568",
+    "iSetupMpPlayer": "0x80155924",
+    "iInitializeMpPlayer": "0x80155C28",
+    "iLeaveMpPlayer": "0x80155EE4",
+    "mMpControllerEntries": "0x80156F18",
+    "iExecuteMpControl": "0x80154E80",
+    "iChangeMpControl": "0x80155198",
+    "iModifyMpController": "0x80155734",
+    "iInitializeMpControl": "0x80155D3C"
+  }
+}

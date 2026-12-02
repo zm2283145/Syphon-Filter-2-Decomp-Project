@@ -918,3 +918,7 @@ build. The SF1 checkout was read-only.
 After the next 640-byte SF2 overlay code batch, SF1 continuation `27f2207`
 still had 222 exact functions and 24 unique SF2 main-code hits, with zero
 uncovered hits. Its source ledger had changed since build; SF1 stayed read-only.
+
+After the `CheckCallback` main match and subsequent overlay batch, SF1
+continuation `27f2207` had 223 exact functions and 24 unique SF2 main-code
+hits, with zero uncovered hits. Its source ledger was current; SF1 was read-only.

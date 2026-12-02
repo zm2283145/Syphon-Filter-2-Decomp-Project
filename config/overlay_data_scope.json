@@ -49,12 +49,25 @@
       "file": "MOVIE.OVL",
       "section": "data",
       "start": 17792,
-      "end": 21952,
-      "sha256": "7da373080711e238009e14644f7dbb19efe85b92b2e0abf193bd38b950930c25",
+      "end": 17876,
+      "sha256": "bf26251dbb34544881d0fd64c5c524d76e465aff2ca81cc829207ee6109d4758",
       "prototype_file": "jan_2000_movie",
       "prototype_start": 17872,
+      "prototype_end": 17956,
+      "evidence": "Jan MAP names 24 globals from gMovieFile to gMovieColorMode at the start of movie.data. Retail preserves all relative offsets and the exact 84-byte prototype sequence; typed C rebuilds all 84 initialized bytes on both discs.",
+      "name": "movieGlobals",
+      "validation": "source_rebuilt_movie_globals"
+    },
+    {
+      "file": "MOVIE.OVL",
+      "section": "data",
+      "start": 17876,
+      "end": 21952,
+      "sha256": "c6a5cca99f6baee6cb503ca514c574c65298842d822ae5e1ab9a5de6bb4662c2",
+      "prototype_file": "jan_2000_movie",
+      "prototype_start": 17956,
       "prototype_end": 22032,
-      "evidence": "Both prototype MAPs give movie.data length 0x1040 and movie.bss length 0x430; Jan prototype data is byte-identical to this retail range; retail suffix is exactly 0x430 zero bytes."
+      "evidence": "Unrecovered remainder of the same 0x1040-byte MOVIE .data section established by both prototype maps; exact to January prototype but not yet source-built."
     },
     {
       "file": "TITLE.OVL",
@@ -104,6 +117,19 @@
       "prototype_end": 45732,
       "validation": "source_rebuilt_title_mp_mode",
       "evidence": "Jan MAP names adjacent 28-byte mTitleMpMode and 8-byte mMpPositions objects. Their exact 36-byte contents occur at retail 0xB6B0 and rebuild from typed C on both discs; linker padding is excluded."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
+      "name": "mMpModes",
+      "start": 46804,
+      "end": 46996,
+      "sha256": "1c91d82e9bfb7f0ff7f24c3a5c5fa1f440022f85a892f3672edb21f360eec758",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 45732,
+      "prototype_end": 45924,
+      "validation": "source_rebuilt_title_mp_modes",
+      "evidence": "Jan MAP bounds six 32-byte mMpModes descriptors immediately before mTitleCheatKeys. Counts/null slots are unchanged; relocated named pointers and two interior entry-array offsets correspond in retail. Typed C rebuilds all 192 bytes on both discs."
     },
     {
       "file": "TITLE.OVL",
@@ -166,5 +192,5 @@
       "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
     }
   ],
-  "matched_data_bytes": 840
+  "matched_data_bytes": 1116
 }

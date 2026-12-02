@@ -4,6 +4,19 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "CheckCallback",
+      "scope": "main_core",
+      "address": "0x800F4CB4",
+      "size": 16,
+      "target_sha256": "04d2c7e9d660e54c377df03edd68a955c84303e9af17645f4e4c4ae20b0dff19",
+      "source_path": "src/recovered/check_callback.c",
+      "linker_symbols": {
+        "sf_main_half_8011bdf2": "0x8011BDF2"
+      },
+      "assembler_flags": [],
+      "evidence": "Retail 16-byte direct-JAL target at 0x800F4CB4 returns a zero-extended halfword at 0x8011BDF2. January SF2 SYPHON.MAP names the corresponding prototype interval CheckCallback at 0x800F2BD4. Its adjacent VSyncCallbacks and SetIntrMask functions have the same instruction shapes and a consistent +0x20E0 retail code shift; the CheckCallback body differs only in the data address immediate. Natural C compiles byte-exact against both NTSC-U retail discs. The original global name remains unresolved."
+    },
+    {
       "name": "SetNextTickAllowMsgLongText",
       "scope": "main_core",
       "address": "0x800AA090",

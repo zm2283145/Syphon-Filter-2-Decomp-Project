@@ -1758,3 +1758,6 @@ read-only.
 SF3 continuation `2154517` had 301 named candidates, 105 unique SF2
 main-code hits, and zero uncovered hits after the same overlay batch. SF3
 stayed read-only.
+
+SF3 continuation `04fc16f` had 305 named candidates and 105 unique SF2
+main-code hits, with zero uncovered hits in the same round. SF3 was read-only.

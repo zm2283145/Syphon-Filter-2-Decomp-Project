@@ -108,6 +108,79 @@ def verify_title_small_table(section: dict, region: bytes, prototype: bytes,
         raise ValueError(f"Unknown TITLE small table: {name}")
 
 
+
+def map_symbol_addresses(map_bytes: bytes) -> dict[int, set[str]]:
+    names: dict[int, set[str]] = {}
+    for address, symbol in re.findall(
+            r"^\s*([0-9A-F]{8}) ([A-Za-z_][A-Za-z_0-9]*)\s*$",
+            map_bytes.decode("ascii"), flags=re.MULTILINE):
+        names.setdefault(int(address, 16), set()).add(symbol)
+    return names
+
+
+def verify_movie_globals(section: dict, region: bytes, prototype: bytes,
+                         map_bytes: bytes, manifest: dict) -> None:
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0x4580, 0x45D4, 0x45D0, 0x4624):
+        raise ValueError("MOVIE globals bounds changed")
+    if region != prototype[0x45D0:0x4624]:
+        raise ValueError("MOVIE globals differ from January mapped data")
+    names = map_symbol_addresses(map_bytes)
+    if ("_movie_data_org" not in names.get(0x80147C90, set())
+            or len(manifest["symbols"]) != 24):
+        raise ValueError("MOVIE globals MAP or manifest changed")
+    for name, address in manifest["symbols"].items():
+        retail_address = int(address, 16)
+        if (not 0x801466D0 <= retail_address < 0x80146724
+                or name not in names.get(retail_address + 0x15C0, set())):
+            raise ValueError(f"MOVIE global MAP alignment changed: {name}")
+
+
+def verify_title_mp_modes(section: dict, region: bytes, prototype: bytes,
+                          map_bytes: bytes, manifest: dict) -> None:
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0xB6D4, 0xB794, 0xB2A4, 0xB364):
+        raise ValueError("TITLE mMpModes bounds changed")
+    old = prototype[0xB2A4:0xB364]
+    if len(region) != 192 or len(old) != 192:
+        raise ValueError("TITLE mMpModes must contain six 32-byte records")
+    names = map_symbol_addresses(map_bytes)
+    if ("mMpModes" not in names.get(0x80158164, set())
+            or "mTitleCheatKeys" not in names.get(0x80158224, set())):
+        raise ValueError("TITLE mMpModes MAP owner changed")
+    expected = (
+        (3, "mMpMainEntries", "iExecuteMpMain", "iChangeMpMain",
+         "iModifyMpMain", "iSetupMpMain", "iInitializeMpMain", "iLeaveMpMain"),
+        (7, "mMpOptionsEntries", "iExecuteMpOptions", "iChangeMpOptions",
+         "iModifyMpOptions", "iSetupMpOptions", "iInitializeMpOptions", "iLeaveMpOptions"),
+        (6, "mMpPlayerEntries", "iExecuteMpPlayer", "iChangeMpPlayer",
+         "iModifyMpPlayer", "iSetupMpPlayer", "iInitializeMpPlayer", "iLeaveMpPlayer"),
+        (6, ("mMpPlayerEntries", 72), "iExecuteMpPlayer", "iChangeMpPlayer",
+         "iModifyMpPlayer", "iSetupMpPlayer", "iInitializeMpPlayer", "iLeaveMpPlayer"),
+        (9, "mMpControllerEntries", "iExecuteMpControl", "iChangeMpControl",
+         "iModifyMpController", None, "iInitializeMpControl", None),
+        (9, ("mMpControllerEntries", 108), "iExecuteMpControl", "iChangeMpControl",
+         "iModifyMpController", None, "iInitializeMpControl", None),
+    )
+    symbols = manifest["external_symbols"]
+    for row_index, fields in enumerate(expected):
+        for column, item in enumerate(fields):
+            offset = (row_index * 8 + column) * 4
+            prior = int.from_bytes(old[offset:offset + 4], "little")
+            retail = int.from_bytes(region[offset:offset + 4], "little")
+            if isinstance(item, int) or item is None:
+                value = 0 if item is None else item
+                if (prior, retail) != (value, value):
+                    raise ValueError("TITLE mMpModes count/null slot changed")
+                continue
+            symbol, delta = item if isinstance(item, tuple) else (item, 0)
+            if symbol not in symbols:
+                raise ValueError(f"Missing TITLE mMpModes symbol: {symbol}")
+            if (symbol not in names.get(prior - delta, set())
+                    or retail != int(symbols[symbol], 16) + delta):
+                raise ValueError(f"TITLE mMpModes pointer changed: {symbol}")
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -146,7 +219,15 @@ def verify(root: Path, scope: dict) -> dict:
         if sha256(region) != section["sha256"]:
             raise ValueError(f"{section['file']}: data region SHA256 mismatch")
         validation = section.get("validation", "exact_prototype")
-        if validation == "source_rebuilt_title_movies":
+        if validation == "source_rebuilt_movie_globals":
+            prototype = references[section["prototype_file"]]
+            manifest = json.loads((root / "config/movie_data_globals.json").read_text())
+            verify_movie_globals(section, region, prototype, references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_title_mp_modes":
+            prototype = references[section["prototype_file"]]
+            manifest = json.loads((root / "config/title_mp_modes_data.json").read_text())
+            verify_title_mp_modes(section, region, prototype, references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_title_movies":
             if section.get("name") != "mTitleModeMovies" or len(region) != 216:
                 raise ValueError("TITLE movie descriptor range changed")
         elif validation in {"source_rebuilt_title_filename_array",
@@ -178,6 +259,8 @@ def verify(root: Path, scope: dict) -> dict:
                 raise ValueError(f"{section['file']}: data scope overlaps BSS")
 
     rebuilders = {
+        "movieGlobals": ("config/movie_data_globals.json", "tools/match_movie_globals.py"),
+        "mMpModes": ("config/title_mp_modes_data.json", "tools/match_title_mp_modes.py"),
         "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),
         "mTitleModeMovies": ("config/title_movies_data.json", "tools/match_title_movies.py"),
         "mFilenameArray": ("config/title_filename_array_data.json", "tools/match_title_filename_array.py"),

@@ -85,11 +85,13 @@ def expected_overlay_units():
     if names != {"INIT", "MENU", "MOVIE", "TITLE"}:
         raise ValueError("Expected all four retail overlays")
     data_rebuilders = {
+        "movieGlobals": ("src/recovered/movie_data_globals.c", "movie_data_globals"),
         "mModes": ("src/recovered/title_modes.c", "title_modes_data"),
         "mTitleModeMovies": ("src/recovered/title_movies.c", "title_movies_data"),
         "mFilenameArray": ("src/recovered/title_filename_array.c", "title_filename_array_data"),
         "mTitleMpMode_mMpPositions": ("src/recovered/title_mp_mode_data.c", "title_mp_mode_data"),
         "mTitleCheatKeys": ("src/recovered/title_cheat_keys.c", "title_cheat_keys_data"),
+        "mMpModes": ("src/recovered/title_mp_modes.c", "title_mp_modes_data"),
     }
     for section in data["confirmed_data"]:
         filename, start, end = (section["file"], section["start"], section["end"])

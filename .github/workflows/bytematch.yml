@@ -33,6 +33,10 @@ jobs:
         run: python tools/match_title_mp_mode.py --verify
       - name: Rebuild TITLE cheat-key data from C
         run: python tools/match_title_cheat_keys.py --verify
+      - name: Rebuild TITLE multiplayer descriptors from C
+        run: python tools/match_title_mp_modes.py --verify
+      - name: Rebuild MOVIE initialized globals from C
+        run: python tools/match_movie_globals.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

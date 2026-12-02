@@ -2516,6 +2516,11 @@ retail address shift. The named C matches both retail discs.
 `gNextTickAllowMsgLongText` only when the new value is larger. The January
 prototype has a unique same-shape 32-byte body and names both the routine and
 global. Typed C matches both retail discs.
+`CheckCallback` at `0x800F4CB4` returns the zero-extended halfword at
+`0x8011BDF2`. The January map names its 16-byte counterpart at `0x800F2BD4`;
+the preceding `VSyncCallbacks` and following `SetIntrMask` routines align
+with the same retail code shift and instruction shapes. The natural C matches
+both retail discs. The halfword's original name remains unknown.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using
