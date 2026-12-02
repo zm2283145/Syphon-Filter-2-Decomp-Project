@@ -1,5 +1,34 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "functions": []
+  "functions": [
+    {
+      "name": "SF2Mission_GarageSetFlagIfZero",
+      "scope": "mission_overlay",
+      "address": "0x8014BEDC",
+      "size": 40,
+      "target_sha256": "1b8a6c89198550ef45ac785f883ff624162c214b4b9343d4ad581ea500b4d34b",
+      "source_path": "src/recovered/mission_garage_set_flag_if_zero.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0x58C",
+      "address_role": "inferred_runtime_address_from_static_evidence; independently qualified actual INIT load destination and same-module A2 entry reference, not an original callback ABI or runtime invocation claim",
+      "linker_symbols": {
+        "SF2Mission_GarageFlag": "0x8014C948"
+      },
+      "native_reference": {
+        "caller_file_interval": ["0x5B4", "0xB8C"],
+        "caller_sha256": "82fd4bc209b2d8537524adb7bf678e2ba37ab0286bcba68a68d23b163de01f96",
+        "entry_high_low_offsets": ["0x730", "0x734"],
+        "genuine_call_offset": "0x744",
+        "genuine_call_target": "0x80077658",
+        "same_tail_zero_offsets": ["0x74C", "0x750"],
+        "actual_level_dispatch_entry_file_offset": "0xF64",
+        "limits": "A2 entry-address reference only. Actual GARAGE level entry F64 differs; no original registration, callback ABI or runtime invocation inference. Caller/tail/copy/data receive zero new credit."
+      },
+      "authorship": "Independently authored from complete actual SF2 GARAGE native40. SF3 published JUNGLE3 native metadata at 9bbbfc49619c7feec57b9ef816cd46a3f2a5a374 supplied an operation lead only; peer C body not read or imported.",
+      "proof": "Complete40 and preceding1356/reference1496 each closed-CFG/all words reachable and unique across all22 complete modules/43 placements. Pre-C owned metadata audit1971JSON resolved initial11 plus expanded84 conservative numeric observations by exact module/image/field/extent role; no prior same-module C/hold. Full GARAGE/main/INIT raw transfer/address-word census found only the real internal BNE; nearby hi/lo scan found only the exact A2 entry reference. No outside-root interior source observed. First ordinary private40 exact after authentic paired archives/43placements; unchanged public40 separately checked. Fixed CDK O2/G8/default adapterG0/noGP/no variants or instruction forcing.",
+      "bounded_effects": "Input address word at28 requires minimum32 bytes/natural4. Pointee unsigned byte18 requires minimum19 bytes/natural1. Only zero stores byte1 at8014C948/fileFF8, minimum1 byte. No calls, GP, data reconstruction or new null guards. Names describe observed behavior, not original names/types/layout/capacity/owner/return/callback ABI/runtime safety. Native incoming census is finite static evidence, not proof about dynamic indirect control."
+    }
+  ]
 }

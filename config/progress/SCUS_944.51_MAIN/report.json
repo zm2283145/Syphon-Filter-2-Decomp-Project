@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 4.188157,
-    "total_code": "1180376",
-    "matched_code": "49436",
-    "matched_code_percent": 4.188157,
+    "fuzzy_match_percent": 4.191404,
+    "total_code": "1180416",
+    "matched_code": "49476",
+    "matched_code_percent": 4.191404,
     "total_data": "6196",
     "matched_data": "2032",
     "matched_data_percent": 32.795353,
-    "total_functions": 2286,
-    "matched_functions": 517,
-    "matched_functions_percent": 22.615923,
-    "total_units": 844
+    "total_functions": 2287,
+    "matched_functions": 518,
+    "matched_functions_percent": 22.64976,
+    "total_units": 845
   },
   "units": [
     {
@@ -38374,7 +38374,7 @@
       }
     },
     {
-      "name": "UnrecoveredMission_GARAGE_Code",
+      "name": "UnrecoveredMission_GARAGE_Code_00040_0058C",
       "measures": {
         "total_code": "1356",
         "matched_data_percent": 100.0,
@@ -38391,7 +38391,7 @@
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_GARAGE_Code",
+          "name": "UnrecoveredMission_GARAGE_Code_00040_0058C",
           "size": "1356",
           "metadata": {},
           "address": "0"
@@ -38404,6 +38404,46 @@
           "overlay_code"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "SF2Mission_GarageSetFlagIfZero",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF2Mission_GarageSetFlagIfZero",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_garage_set_flag_if_zero.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_garage",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -39250,17 +39290,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 12.337902,
-        "total_code": "162556",
-        "matched_code": "20056",
-        "matched_code_percent": 12.337902,
+        "fuzzy_match_percent": 12.3594675,
+        "total_code": "162596",
+        "matched_code": "20096",
+        "matched_code_percent": 12.3594675,
         "total_data": "6196",
         "matched_data": "2032",
         "matched_data_percent": 32.795353,
-        "total_functions": 315,
-        "matched_functions": 193,
-        "matched_functions_percent": 61.269844,
-        "total_units": 358
+        "total_functions": 316,
+        "matched_functions": 194,
+        "matched_functions_percent": 61.392403,
+        "total_units": 359
       }
     },
     {
@@ -39429,10 +39469,15 @@
       "id": "overlay_garage",
       "name": "GARAGE.OVL (partial scope)",
       "measures": {
-        "total_code": "1356",
+        "fuzzy_match_percent": 2.8653295,
+        "total_code": "1396",
+        "matched_code": "40",
+        "matched_code_percent": 2.8653295,
         "total_data": "4",
-        "total_functions": 1,
-        "total_units": 2,
+        "total_functions": 2,
+        "matched_functions": 1,
+        "matched_functions_percent": 50.0,
+        "total_units": 3,
         "matched_data": "0",
         "matched_data_percent": 0.0
       }
@@ -39597,16 +39642,16 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 12.337902,
-        "total_code": "162556",
-        "matched_code": "20056",
-        "matched_code_percent": 12.337902,
+        "fuzzy_match_percent": 12.3594675,
+        "total_code": "162596",
+        "matched_code": "20096",
+        "matched_code_percent": 12.3594675,
         "matched_data_percent": 100.0,
-        "total_functions": 315,
-        "matched_functions": 193,
-        "matched_functions_percent": 61.269844,
+        "total_functions": 316,
+        "matched_functions": 194,
+        "matched_functions_percent": 61.392403,
         "complete_data_percent": 100.0,
-        "total_units": 315
+        "total_units": 316
       }
     },
     {

@@ -898,5 +898,6 @@ int EGSGeometry_ReverseTransformPoint(void *point);
 int EGSGeometry_ReverseTransformVector(void *source, void *dest);
 void GameCameraDisplay(void *camera, unsigned int flags);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);
+void SF2Mission_GarageSetFlagIfZero(const uint8_t *input);
 
 #endif

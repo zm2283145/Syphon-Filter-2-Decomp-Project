@@ -1,9 +1,9 @@
 # Mission overlay ByteMatch scopes
 
 SF2 retail stores mission-specific `.OVL` files inside `.FOG` archives.
-The tracker has one category per distinct overlay, with one reviewed complete native
-MIPS routine and its four-byte mission ID as target-only units. These are **partial**
-scopes: no source matches are credited, and all unreviewed code/data, zero-filled
+The tracker has one category per distinct overlay, with reviewed complete native
+MIPS routines and its four-byte mission ID. These are **partial**
+scopes: only GARAGE's 40-byte zero-gated flag setter has a source match; all unreviewed code/data, zero-filled
 header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 `ARENA1.OVL`; three FOG archives share `GULAG.OVL`. Each is counted once.
 
@@ -17,7 +17,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x174)` | 316 | 4 | 1 |
 | `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
 | `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0xCC)` | 116 | 4 | 1 |
-| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0x58C)` | 1356 | 4 | 1 |
+| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0x5B4)` | 1396 | 4 | 1 |
 | `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 4 | 3 |
 | `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
 | `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x250)` | 544 | 4 | 1 |
@@ -32,7 +32,9 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x7C)` | 68 | 4 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0xB0)` | 136 | 4 | 1 |
 
-**Total:** 5,172 reviewed code bytes and 88 ID bytes across 22 categories; zero matched bytes.
+**Total:** 5,212 reviewed code bytes and 88 ID bytes across 22 categories;
+40 source-matched code bytes and zero matched ID bytes. Each file has one reviewed
+routine except GARAGE, whose two adjacent complete routines are partitioned separately.
 
 The full file and interval SHA-256 hashes, sector positions, and all repeated
 instances are pinned in [`config/mission_overlay_scope.json`](../config/mission_overlay_scope.json).
@@ -54,10 +56,11 @@ boundaries need separate review before their bytes enter the denominator.
 
 ## Module-separated C matching
 
-`config/mission_overlay_functions.json` is the C ledger for these modules. It is
-currently empty: the interface adds **no matched functions, code or data**, and
-does not enlarge any reviewed interval. In particular, the native GARAGE helper
-at `[0x58C, 0x5B4)` remains outside its current scope.
+`config/mission_overlay_functions.json` is the C ledger for these modules. The
+first source match is independently authored `SF2Mission_GarageSetFlagIfZero`,
+the complete 40-byte routine at GARAGE `[0x58C, 0x5B4)`. It extends that module's
+reviewed code scope by exactly 40 bytes. The preceding 1,356 bytes remain
+target-only, as do the other mission modules and every mission ID.
 
 A future row uses `scope: "mission_overlay"`, the canonical `MISSION/<ID>.OVL`
 `target_file`, complete `target_file_sha256`, file offset, size, target hash,
@@ -77,3 +80,43 @@ checks the complete module size/hash at its canonical extracted input path.
 `build_progress.py` still verifies both archives and all placements before matching
 and report generation. Only an exact source-built unit gets report credit; gaps
 and mission IDs remain target-only. Missions are never passed off as TITLE.
+
+## GARAGE zero-gated flag setter
+
+The complete 6,144-byte module hash is
+`33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62`;
+the complete routine hash is
+`1b8a6c89198550ef45ac785f883ff624162c214b4b9343d4ad581ea500b4d34b`.
+The independently qualified actual INIT load destination gives the copy view
+`0x8014B950 + 0x58C = 0x8014BEDC`. In the same module, instructions at
+`0x730/0x734` form this exact entry in A2 before the genuine call at `0x744`
+to `0x80077658`. GARAGE's level-indexed entry is instead file `0xF64`; the
+address reference does not establish an original registration/callback ABI or
+runtime invocation of this helper.
+
+The routine reads an address word at input offset 28, then its pointee's
+unsigned byte 18. Only zero stores byte one to `0x8014C948`, module offset
+`0xFF8`. Minimum views are 32 bytes/natural alignment four for the input,
+19 bytes/natural alignment one for the pointee, and one destination byte.
+These are not original type, layout, capacity, ownership, return-ABI, lifetime
+or null-safety claims. The tail, its separate zeroing reference, native caller
+and data receive no additional credit.
+
+Before C, the complete root, preceding 1,356-byte routine and 1,496-byte native
+reference caller each had closed control flow, all words reachable, and one
+complete hit across all 22 authenticated modules/43 placements. A conservative
+1,971-JSON candidate audit resolved every initial 11 and expanded 84 numeric
+observation by exact image/module/field/extent role. Same-numbered INIT/MENU
+file offsets are not GARAGE source; FOG sectors and bounded list-pool fields
+are not code intervals. No prior same-module C/hold was found. Whole
+GARAGE/main/INIT raw direct-transfer/address-word scans found only the real
+internal branch; the nearby hi/lo scan found only the exact entry reference.
+This is finite static evidence, not proof about dynamic indirect control.
+
+The SF3 JUNGLE3 native operation metadata was a research lead; no peer C body
+was read or imported. The first ordinary private and unchanged public sources
+each reproduce all 40 bytes with the pinned CDK compiler/default adapter and
+no GP, variants, new flags or instruction forcing. Original ZIP extraction,
+Mode2/directory/full-file/interval checks and all existing report/compiler
+guards remain mandatory. No bytes from SF2's distinct native 140-byte
+gated-vector routine or its callee enter this scope or matched credit.

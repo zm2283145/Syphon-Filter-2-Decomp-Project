@@ -17,8 +17,8 @@ from authored C, or about **2.887%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
 **157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **20,056 bytes** are
 exactly rebuilt from C (7,980 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 5,416 `TITLE`).
-The 22 mission categories add **5,172 reviewed code bytes** with zero matched
-so far. The overlay-data category covers **6,108 confirmed initialized bytes**
+The 22 mission categories add **5,212 reviewed code bytes**, including **40 matched
+GARAGE bytes**. The overlay-data category covers **6,108 confirmed initialized bytes**
 in `MOVIE.OVL` and `TITLE.OVL`, with **2,032 matched data bytes** from typed C,
 plus **88 uncredited mission ID bytes**.
 Other overlay data boundaries are still under investigation,

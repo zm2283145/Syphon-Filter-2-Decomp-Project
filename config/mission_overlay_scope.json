@@ -439,9 +439,9 @@
       "file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
       "code": {
         "start": "0x40",
-        "end": "0x58C",
-        "sha256": "814ef5452f6f05b4a423a8be6d135ed82bc3047fd088a846ae6fdb9c5ce352ea",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x5B4",
+        "sha256": "e79cd6290827cc6b12bbd4ad2a72656efbf87d06e5c0c9bfbe3fa1c85ec6cd3c",
+        "evidence": "Two adjacent complete native routines [0x40,0x58C) and [0x58C,0x5B4); each independently closed-CFG/all words reachable with JR RA and real delay slot. New40 is unique across all22 complete modules; actual GARAGE caller materializes its exact entry in A2. No callback ABI, runtime invocation or data claim; no CD padding."
       },
       "data": {
         "start": "0x0",
