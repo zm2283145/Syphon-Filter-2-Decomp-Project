@@ -665,6 +665,9 @@ int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
 void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
                                   uint8_t rotate);
 int32_t EGSDisplayAddMovie(uint8_t *movie);
+int32_t EGSDisplayAddChar(uint8_t *display, uint8_t *object);
+int32_t EGSDisplayAddSprite(uint8_t *display, uint8_t *object);
+int32_t EGSDisplayAddPoly(uint8_t *display, uint8_t *object);
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
 int32_t EGSDisplayFogOn(uint8_t *display);
 void EGSDisplayPointSourceInit(uint8_t *light);

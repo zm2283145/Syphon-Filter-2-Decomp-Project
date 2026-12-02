@@ -1,11 +1,12 @@
 # SF2-specific core batches
 
-The initial eighty-five January 17 SF2 prototype linker-map names are attributed to
-reviewed intervals in the supplied NTSC-U retail main executable. Eighty-three
-complete prototype intervals have one aligned exact retail hit.
+The initial eighty-eight January 17 SF2 prototype linker-map names are attributed to
+reviewed intervals in the supplied NTSC-U retail main executable. Eighty-two
+complete prototype intervals have one aligned raw-identical retail hit.
 `snd_CDPosToLong` has two full hits, distinguished by mapped neighbors and
-direct callers; `EGSDisplayBuildPoly4FTrans` differs only by a relocated
-internal jump. Their MIPS code was
+direct callers. `EGSDisplayAddMovie` and `EGSDisplayBuildPoly4FTrans` differ
+by relocated internal jumps. The three list-add wrappers differ by relocated
+calls to the independently matched `EGSListAdd`. Their MIPS code was
 reviewed, and bounded C views were reconstructed for the observed fields.
 The authored C was compiled with the pinned PS1 toolchain and compared with
 the retail function bytes. Each function matched in full on both retail discs.
@@ -13,6 +14,9 @@ the retail function bytes. Each function matched in full on both retail discs.
 | Function | Retail address | Exact bytes | Observed behavior |
 | --- | --- | ---: | --- |
 | `EGSDisplayAddMovie` | `0x80012768` | 44 | Sets mask `2` in the movie halfword at offset 6, or returns 29 if already set |
+| `EGSDisplayAddChar` | `0x800127AC` | 52 | Adds the object to the display list at offset `0x94` and saves the returned node at object offset 0 |
+| `EGSDisplayAddSprite` | `0x80012828` | 52 | Adds the object to the display list at offset `0x90` and saves the returned node at object offset `0x28` |
+| `EGSDisplayAddPoly` | `0x800128A4` | 52 | Adds the object to the display list at offset `0x98` and saves the returned node at object offset 0 |
 | `EGSDisplayBuildPoly3F` | `0x80012920` | 52 | Builds a flat triangle packet from color and coordinates |
 | `EGSDisplayBuildPoly3FT` | `0x80012954` | 76 | Builds a flat textured triangle packet from color, coordinates, and packed UV words |
 | `EGSDisplayBuildPoly3G` | `0x800129A0` | 68 | Builds a shaded triangle packet with three colors and coordinates |
@@ -205,13 +209,17 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 192 routines add **21,568 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,144 main bytes** and **52 `INIT.OVL` bytes**.
+These 195 routines add **21,724 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **28,300 main bytes** and **52 `INIT.OVL` bytes**.
 `EGSDisplayAddMovie` has one complete 44-byte match in the January prototype and
 each retail disc. The January map names it twice, and its following 24 bytes are
 the already matched `EGSDisplayDeleteMovie`. The C matches all three inputs.
 The halfword at offset 6 is the minimum observed view, not a complete original
 movie type or a claim about callers.
+The three display list add wrappers each have one complete 52-byte hit in the
+January prototype and both retail discs. Each calls the already matched
+`EGSListAdd`; the verified C reproduces all three bodies in all three inputs.
+Their field offsets are observed minimum views, not complete object layouts.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.

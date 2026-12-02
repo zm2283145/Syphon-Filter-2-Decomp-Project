@@ -1,7 +1,7 @@
 {
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "evidence": "Eighty-five January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-three complete prototype intervals have unique aligned exact retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayBuildPoly4FTrans differs only by a relocated internal jump. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
+  "evidence": "Eighty-eight January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add wrappers have uniquely aligned matches after EGSListAdd call relocation. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
       "name": "EGSDisplayAddMovie",
@@ -10,6 +10,51 @@
       "target_sha256": "9ee83418540b9d8c1c601a7cc493b913b605bc69acd10437a473c197d27be102",
       "source_path": "src/recovered/display_add_movie.c",
       "sf2_prototype_address": "0x80012708",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayAddChar",
+      "address": "0x800127AC",
+      "size": 52,
+      "target_sha256": "f85079ac2123f4b4f52dd643d9f70dfb391476eb8411e33c5f1d9efb35b1dd1a",
+      "source_path": "src/recovered/display_list_adds.c",
+      "sf2_prototype_address": "0x8001274C",
+      "linker_symbols": {
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_symbols": {
+        "EGSListAdd": "0x80025A20"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayAddSprite",
+      "address": "0x80012828",
+      "size": 52,
+      "target_sha256": "c5ff47d307e3e853ef3e318ec6e5d6cf44d075a0320af967de509834e49fb9ad",
+      "source_path": "src/recovered/display_list_adds.c",
+      "sf2_prototype_address": "0x800127C8",
+      "linker_symbols": {
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_symbols": {
+        "EGSListAdd": "0x80025A20"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayAddPoly",
+      "address": "0x800128A4",
+      "size": 52,
+      "target_sha256": "d8e2889fedc95f25a6199cded8319ee999aba18fe6b21d2a7a445d350d20b83b",
+      "source_path": "src/recovered/display_list_adds.c",
+      "sf2_prototype_address": "0x80012844",
+      "linker_symbols": {
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_symbols": {
+        "EGSListAdd": "0x80025A20"
+      },
       "assembler_flags": []
     },
     {

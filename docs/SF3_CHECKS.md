@@ -1697,3 +1697,7 @@ candidates. The read-only scan finds 104 unique SF2 main-code hits and no
 uncovered span. SF3's `snd_GetGlobalExcite` has the same address, size, and
 bytes already tracked in SF2 as `snd_GetTick`. The scanner records that SF2
 name so this alias does not inflate new-function counts.
+
+After the three SF2 display-list add wrappers, the SF3 head is still
+`5592ece`. The scan finds 104 unique main-code hits among 292 named candidates;
+all are already covered by SF2 C. No SF3 source was changed.
