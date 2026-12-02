@@ -7,13 +7,15 @@ Only source rebuilt against retail bytes receives matched credit.
 import json
 from functools import lru_cache
 from pathlib import Path
+import re
 
-from bytematch import ROOT, sha256
+from bytematch import CONFIG_PATH, ROOT, sha256
 
 
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
 MISSION_SCOPE = ROOT / "config/mission_overlay_scope.json"
+MISSION_FUNCTIONS = ROOT / "config/mission_overlay_functions.json"
 OVERLAY_NAMES = ("INIT", "MENU", "MOVIE", "TITLE")
 
 
@@ -30,6 +32,86 @@ def mission_scopes():
                    or row["id"] in OVERLAY_NAMES for row in overlays)):
         raise ValueError("Invalid mission overlay identity")
     return tuple(overlays)
+
+
+def mission_function_scope(function):
+    """Bind a C target to one complete module and its reviewed code interval."""
+    overlays = [row for row in mission_scopes()
+                if row["file"] == function.get("target_file")]
+    if len(overlays) != 1 or function.get("scope") != "mission_overlay":
+        raise ValueError("Unknown mission function module or scope")
+    overlay = overlays[0]
+    offset = int(function["target_file_offset"], 16)
+    size = function["size"]
+    start, end = (int(overlay["code"][key], 16) for key in ("start", "end"))
+    if (function["target_file_sha256"] != overlay["file_sha256"]
+            or type(size) is not int or size <= 0 or (offset | size) & 3
+            or not 0 <= start <= offset < offset + size <= end <= overlay["file_size"]
+            or not re.fullmatch(r"[0-9a-f]{64}", function["target_sha256"])
+            or not function.get("address_role", "").startswith((
+                "nominal_link_anchor_only",
+                "inferred_runtime_address_from_static_evidence"))):
+        raise ValueError("Mission function differs from its reviewed module scope")
+    return overlay
+
+
+def validate_mission_functions(functions):
+    names, intervals = set(), {}
+    for function in functions:
+        overlay = mission_function_scope(function)
+        name = function["name"]
+        if name in names:
+            raise ValueError(f"Duplicate mission function: {name}")
+        names.add(name)
+        offset, size = int(function["target_file_offset"], 16), function["size"]
+        previous = intervals.setdefault(overlay["file"], [])
+        if any(max(offset, start) < min(offset + size, end) for start, end in previous):
+            raise ValueError(f"Overlapping mission functions: {overlay['id']}")
+        previous.append((offset, offset + size))
+
+
+def mission_functions():
+    manifest = json.loads(MISSION_FUNCTIONS.read_text(encoding="utf-8"))
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    if any(manifest[key] != config[key]
+           for key in ("version", "target_executable_sha256")):
+        raise ValueError("Mission manifest does not target the configured retail EXE")
+    validate_mission_functions(manifest["functions"])
+    return manifest["functions"]
+
+
+def mission_code_units(overlay, functions):
+    start, end = (int(overlay["code"][key], 16) for key in ("start", "end"))
+    functions = sorted(functions, key=lambda row: int(row["target_file_offset"], 16))
+    result, cursor = [], start
+    for function in functions + [None]:
+        next_offset = int(function["target_file_offset"], 16) if function else end
+        if cursor < next_offset:
+            name = f"UnrecoveredMission_{overlay['id']}_Code"
+            if functions:
+                name += f"_{cursor:05X}_{next_offset:05X}"
+            result.append({
+                "name": name, "file": overlay["file"], "file_offset": cursor,
+                "size": next_offset - cursor, "category": "overlay_code",
+                "kind": "code", "recovered": False,
+                "symbols": [{"name": name, "offset": 0, "size": next_offset - cursor}],
+                **({"target_sha256": overlay["code"]["sha256"]} if not functions else {}),
+            })
+        if function:
+            result.append({
+                "name": function["name"], "file": overlay["file"],
+                "file_offset": next_offset, "size": function["size"],
+                "target_sha256": function["target_sha256"],
+                "source_path": function["source_path"], "manifest": MISSION_FUNCTIONS.stem,
+                "category": "overlay_code", "kind": "code", "recovered": True,
+                "symbols": [{"name": function["name"], "offset": 0, "size": function["size"]}],
+            })
+            cursor = next_offset + function["size"]
+        else:
+            cursor = next_offset
+    if cursor != end or sum(unit["size"] for unit in result) != end - start:
+        raise ValueError("Mission code partition is incomplete")
+    return result
 
 
 def progress_categories():
@@ -169,6 +251,7 @@ def expected_overlay_units():
     if data["matched_data_bytes"] != sum(
             unit["size"] for unit in result if unit["kind"] == "data" and unit["recovered"]):
         raise ValueError("Overlay matched data differs from source-backed ranges")
+    mission_c = mission_functions()
     for overlay in mission_scopes():
         for kind in ("code", "data"):
             interval = overlay[kind]
@@ -177,6 +260,10 @@ def expected_overlay_units():
                     or (kind == "code" and (start | end) & 3)
                     or (kind == "data" and (start, end) != (0, 4))):
                 raise ValueError(f"Invalid mission {kind} interval: {overlay['id']}")
+            if kind == "code":
+                result.extend(mission_code_units(overlay, [
+                    row for row in mission_c if row["target_file"] == overlay["file"]]))
+                continue
             unit_name = f"UnrecoveredMission_{overlay['id']}_{kind.title()}"
             result.append({"name": unit_name, "file": overlay["file"],
                            "file_offset": start, "size": end - start,
@@ -211,6 +298,11 @@ def verify_overlay_inputs(executable):
         raw = path.read_bytes()
         if len(raw) != overlay["file_size"] or sha256(raw) != overlay["file_sha256"]:
             raise ValueError(f"Mission overlay fingerprint changed: {path}")
+        for kind in ("code", "data"):
+            interval = overlay[kind]
+            start, end = (int(interval[key], 16) for key in ("start", "end"))
+            if sha256(raw[start:end]) != interval["sha256"]:
+                raise ValueError(f"Mission {kind} scope fingerprint changed: {path}")
         binaries[overlay["file"]] = raw
     for unit in expected_overlay_units():
         raw = binaries[unit["file"]]

@@ -142,6 +142,10 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         raise ValueError("Supply the configured NTSC-U retail executable")
     rows = []
     names = set()
+    mission = [row for row in config["functions"] if row.get("scope") == "mission_overlay"]
+    if mission:
+        from overlay_progress import mission_function_scope, validate_mission_functions
+        validate_mission_functions(mission)
     for function in config["functions"]:
         name = function["name"]
         if name in names:
@@ -151,12 +155,19 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         size = function["size"]
         scope_name = function.get("scope", "main_core")
         if scope_name not in {"main_core", "init_overlay", "movie_overlay",
-                              "menu_overlay", "title_overlay"}:
+                              "menu_overlay", "title_overlay", "mission_overlay"}:
             raise ValueError(f"Unknown function scope: {scope_name}")
         if verify_only:
             target = None
         elif scope_name == "main_core":
             target = target_code(image, address, size)
+        elif scope_name == "mission_overlay":
+            overlay = mission_function_scope(function)
+            raw = (ROOT / overlay["input"]).read_bytes()
+            if len(raw) != overlay["file_size"] or sha(raw) != overlay["file_sha256"]:
+                raise ValueError(f"Retail mission module fingerprint changed: {name}")
+            offset = int(function["target_file_offset"], 16)
+            target = raw[offset:offset + size]
         elif scope_name.endswith("_overlay"):
             overlay_path = executable.parent / function["target_file"]
             overlay = overlay_path.read_bytes()
@@ -223,6 +234,9 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             "target_sha256": function["target_sha256"], "compiled_sha256": sha(compiled),
             "exact": exact,
         })
+        if scope_name == "mission_overlay":
+            rows[-1].update({key: function[key] for key in (
+                "target_file", "target_file_offset", "target_file_sha256")})
         print(f"{name}: {len(compiled)}/{size} bytes, " +
               ("EXACT" if exact else "nonmatching"), flush=True)
     result = {"version": config["version"],

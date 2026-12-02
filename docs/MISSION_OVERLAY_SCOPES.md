@@ -51,3 +51,29 @@ The 40-byte mission header begins with a nonzero identity word. Each reviewed
 code interval fully disassembles as MIPS and ends with `jr $ra` and its delay
 slot; its branch targets remain inside the selected routine. Wider code/data
 boundaries need separate review before their bytes enter the denominator.
+
+## Module-separated C matching
+
+`config/mission_overlay_functions.json` is the C ledger for these modules. It is
+currently empty: the interface adds **no matched functions, code or data**, and
+does not enlarge any reviewed interval. In particular, the native GARAGE helper
+at `[0x58C, 0x5B4)` remains outside its current scope.
+
+A future row uses `scope: "mission_overlay"`, the canonical `MISSION/<ID>.OVL`
+`target_file`, complete `target_file_sha256`, file offset, size, target hash,
+source path, link address and explicit `address_role`. These are separate module
+identities even when their link addresses overlap. The address is only a linker
+copy view unless independently supported by static runtime evidence; this
+interface does not establish a load lifecycle, original ABI or callback dispatch.
+Rows must fit the corresponding reviewed code interval and must not overlap
+within a module. Repeated archive placements do not create additional units.
+
+Run `python tools/match_shared.py --manifest config/mission_overlay_functions.json`
+against actual local inputs, or append `--verify` for a fingerprint-only rebuild
+without game inputs. The latter is not original-input certification. The ordinary
+pinned compiler, exact linked entry, external-symbol alignment, full function
+bytes and target hash checks remain unchanged. Actual-input matching additionally
+checks the complete module size/hash at its canonical extracted input path.
+`build_progress.py` still verifies both archives and all placements before matching
+and report generation. Only an exact source-built unit gets report credit; gaps
+and mission IDs remain target-only. Missions are never passed off as TITLE.

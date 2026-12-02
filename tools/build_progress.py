@@ -21,7 +21,8 @@ from overlay_progress import (category_membership, expected_overlay_units,
                               progress_categories, verify_overlay_inputs)
 
 
-MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions")
+MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions",
+             "mission_overlay_functions")
 
 
 def build(executable, disc1_archive=None, disc2_archive=None):

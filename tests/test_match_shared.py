@@ -8,6 +8,85 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from match_shared import linker_script, source_body, worker
+from overlay_progress import (CONFIG_PATH, expected_overlay_units, mission_function_scope,
+                              mission_functions, validate_mission_functions)
+
+
+def mission_fixture():
+    raw = bytes(16)
+    overlay = {
+        "id": "FIXTURE", "file": "MISSION/FIXTURE.OVL",
+        "input": "analysis/mission_overlays/FIXTURE.OVL",
+        "file_size": len(raw), "file_sha256": hashlib.sha256(raw).hexdigest(),
+        "code": {"start": "0x4", "end": "0xC",
+                 "sha256": hashlib.sha256(raw[4:12]).hexdigest()},
+        "data": {"start": "0x0", "end": "0x4",
+                 "sha256": hashlib.sha256(raw[:4]).hexdigest()},
+    }
+    function = {
+        "name": "caller", "scope": "mission_overlay", "address": "0x80010000",
+        "size": 4, "target_sha256": hashlib.sha256(raw[4:8]).hexdigest(),
+        "source_path": "fixture.c", "target_file": overlay["file"],
+        "target_file_offset": "0x4", "target_file_sha256": overlay["file_sha256"],
+        "address_role": "nominal_link_anchor_only",
+    }
+    return overlay, function, raw
+
+
+class MissionScopeTests(unittest.TestCase):
+    def test_mission_ledger_must_bind_the_configured_main_image(self):
+        config = json.loads(CONFIG_PATH.read_text())
+        manifest = {key: config[key] for key in ("version", "target_executable_sha256")}
+        manifest["functions"] = []
+        with patch("overlay_progress.MISSION_FUNCTIONS") as path:
+            path.read_text.return_value = json.dumps(manifest)
+            self.assertEqual(mission_functions(), [])
+            for changes in ({"version": "another image"},
+                            {"target_executable_sha256": "0" * 64}):
+                path.read_text.return_value = json.dumps(dict(manifest, **changes))
+                with self.subTest(changes=changes), self.assertRaisesRegex(
+                        ValueError, "configured retail EXE"):
+                    mission_functions()
+
+    def test_requires_full_module_identity_and_reviewed_aligned_code(self):
+        overlay, function, _ = mission_fixture()
+        with patch("overlay_progress.mission_scopes", return_value=(overlay,)):
+            self.assertEqual(mission_function_scope(function), overlay)
+            for changes in (
+                    {"scope": "title_overlay"}, {"target_file": "MISSION/OTHER.OVL"},
+                    {"target_file_sha256": "0" * 64}, {"target_file_offset": "0x0"},
+                    {"target_file_offset": "0x6"}, {"target_file_offset": "0xC"},
+                    {"size": 12}, {"size": -4}, {"size": True}, {"size": 2},
+                    {"target_sha256": "unverified"}, {"address_role": ""}):
+                with self.subTest(changes=changes), self.assertRaises(ValueError):
+                    mission_function_scope(dict(function, **changes))
+
+    def test_separates_modules_at_same_link_address_but_rejects_same_module_overlap(self):
+        overlay, first, _ = mission_fixture()
+        other = dict(overlay, id="OTHER", file="MISSION/OTHER.OVL")
+        second = dict(first, name="other", target_file=other["file"])
+        with patch("overlay_progress.mission_scopes", return_value=(overlay, other)):
+            validate_mission_functions([first, second])
+            with self.assertRaisesRegex(ValueError, "Duplicate mission"):
+                validate_mission_functions([first, dict(second, name=first["name"])])
+            with self.assertRaisesRegex(ValueError, "Overlapping mission"):
+                validate_mission_functions([first, dict(second, target_file=first["target_file"])])
+
+    def test_report_partitions_once_per_module_without_crediting_gaps_or_ids(self):
+        overlay, function, _ = mission_fixture()
+        with patch("overlay_progress.mission_scopes", return_value=(overlay,)), \
+                patch("overlay_progress.mission_functions", return_value=[function]):
+            units = [row for row in expected_overlay_units() if row["file"] == overlay["file"]]
+        self.assertEqual([(row["file_offset"], row["size"], row["recovered"])
+                          for row in units], [(4, 4, True), (8, 4, False), (0, 4, False)])
+        self.assertEqual(sum(row["size"] for row in units if row["kind"] == "code"), 8)
+        self.assertEqual(units[0]["manifest"], "mission_overlay_functions")
+        with patch("overlay_progress.mission_scopes", return_value=(overlay,)), \
+                patch("overlay_progress.mission_functions", return_value=[]):
+            units = [row for row in expected_overlay_units() if row["file"] == overlay["file"]]
+        self.assertEqual(units[0]["name"], "UnrecoveredMission_FIXTURE_Code")
+        self.assertEqual(units[0]["target_sha256"], overlay["code"]["sha256"])
+        self.assertFalse(any(row["recovered"] for row in units))
 
 
 class SourceBodyTests(unittest.TestCase):
@@ -186,8 +265,17 @@ class LinkerSymbolsTests(unittest.TestCase):
             self.run_byte_worker(
                 linked_address=0x80010004, symbol="halfword_count", value="0x80120002", size=2)
 
+    def test_worker_binds_actual_mission_bytes_and_preserves_exact_entry_guard(self):
+        self.run_byte_worker(mission=True, verify_only=False)
+        self.run_byte_worker(mission=True, verify_only=True)
+        with self.assertRaisesRegex(ValueError, "Linked function moved"):
+            self.run_byte_worker(mission=True, verify_only=False, linked_address=0x80010004)
+        with self.assertRaisesRegex(ValueError, "mission module fingerprint changed"):
+            self.run_byte_worker(mission=True, verify_only=False, changed_module=True)
+
     def run_byte_worker(self, linked_address=0x80010000,
-                        symbol="byte_flag", value="0x80120003", size=1):
+                        symbol="byte_flag", value="0x80120003", size=1,
+                        mission=False, verify_only=True, changed_module=False):
         repository = Path(__file__).resolve().parents[1]
         code = bytes(4)
         with tempfile.TemporaryDirectory(dir=repository) as folder:
@@ -195,13 +283,23 @@ class LinkerSymbolsTests(unittest.TestCase):
             source = root / "fixture.c"
             source.write_text(f"void caller(void) {{ {symbol} = 0; }}\n")
             manifest = root / "byte_test.json"
+            function = {
+                "name": "caller", "address": "0x80010000", "size": 4,
+                "target_sha256": hashlib.sha256(code).hexdigest(),
+                "source_path": "fixture.c", "linker_symbols": {symbol: value},
+            }
+            overlay, mission_function, raw = mission_fixture()
+            if mission:
+                function.update(mission_function)
+                path = root / overlay["input"]
+                path.parent.mkdir(parents=True)
+                path.write_bytes(raw if not changed_module else b"x" + raw[1:])
+            image = b"PS-X EXE" + bytes(2040)
+            executable = root / "fixture.exe"
+            executable.write_bytes(image)
             manifest.write_text(json.dumps({
-                "version": "test", "target_executable_sha256": "0" * 64,
-                "functions": [{
-                    "name": "caller", "address": "0x80010000", "size": 4,
-                    "target_sha256": hashlib.sha256(code).hexdigest(),
-                    "source_path": "fixture.c", "linker_symbols": {symbol: value},
-                }],
+                "version": "test", "target_executable_sha256": hashlib.sha256(image).hexdigest(),
+                "functions": [function],
             }))
             directory = root / "local" / "build" / "byte_test" / "caller"
 
@@ -219,11 +317,16 @@ class LinkerSymbolsTests(unittest.TestCase):
                     patch("match_shared.subprocess.run", side_effect=run) as checked, \
                     patch("match_shared.read_elf", return_value=elf), \
                     patch("match_shared.function_bytes", return_value=code), \
-                    patch("match_shared.write_text_elf"):
-                worker(root / "unused.exe", verify_only=True, manifest=manifest)
+                    patch("match_shared.write_text_elf"), \
+                    patch("overlay_progress.mission_scopes", return_value=(overlay,)):
+                worker(executable, verify_only=verify_only, manifest=manifest)
                 self.assertEqual(checked.call_count, 4)
             report = json.loads((directory.parent / "build.json").read_text())
             self.assertTrue(report["functions"][0]["exact"])
+            if mission:
+                self.assertEqual(report["functions"][0]["target_file"], overlay["file"])
+                self.assertEqual(report["verification_mode"],
+                                 "tracked_fingerprints" if verify_only else "retail_bytes")
 
 
 if __name__ == "__main__":
