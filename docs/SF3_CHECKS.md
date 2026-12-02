@@ -1714,3 +1714,8 @@ After the first overlay matching rounds, the active SF3 continuation at
 `0a0c9f4` supplied 294 named retail candidates and 105 unique SF2 main-code
 hits, with **zero new** uncovered spans. The check used the separately pinned
 SF3 retail executable; no SF3 file was changed.
+
+After the next 780-byte SF2 overlay matching batch, SF3 continuation
+`f4ed737` had 294 named candidates and 105 unique SF2 main-code hits,
+with **zero new** main-code hits. Separate overlay comparisons found shared
+code leads for subsequent SF2 batches; no SF3 file was changed.

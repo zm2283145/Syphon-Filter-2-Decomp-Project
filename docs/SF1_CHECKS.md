@@ -866,3 +866,7 @@ After the first overlay matching rounds, the active SF1 continuation at
 checkout at `100209b` yielded 13 unique hits and zero new hits, but its
 ledger source had changed since its build, so it supplies no new credit.
 Both SF1 checkouts remained read-only.
+
+After the next 780-byte SF2 overlay matching batch, SF1 continuation
+`72b4339` still had 222 exact functions and 24 unique SF2 main-code hits,
+with **zero new** hits. Its ledger source was current; no SF1 file was changed.

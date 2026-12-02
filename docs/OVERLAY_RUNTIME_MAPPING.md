@@ -42,6 +42,10 @@ entry; `iExecuteLevel` calls `0x8014D008`, mapping to file offset `0x16B8`,
 the mapped `iKillCursor` entry. Data references to `0x80156BE4` and
 `0x80158498` map to plausible initialized-data and zero-tail offsets
 `0xB294` and `0xCB48`. The exact retail TITLE data symbols remain unsettled.
+The January `mModes` pointer-table span `[0xAE94,0xB074)` aligns with retail
+TITLE data around `[0xB2A4,0xB484)`. Its mapped `iInitializeChooser` pointer
+changes from `0x801531B8` to retail `0x80151E28`; the latter subtracts to
+file offset `0x64D8` under the inferred base and lands on its retail code.
 
 The `MENU` rdata pointer table at file offsets `0x438`–`0x457` contains
 addresses `0x8014A860`, `0x8014A878`, `0x8014A898`, `0x8014A8DC`,

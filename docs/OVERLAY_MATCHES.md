@@ -1,33 +1,23 @@
 # Retail overlay C matches
 
-The functions below are authored C compiled with the pinned PS1 toolchain.
+The tracked functions are authored C compiled with the pinned PS1 toolchain.
 Each resulting function has the same length and SHA-256 as its retail overlay
 file interval on both NTSC-U discs. The January prototype map helps identify
 names, but prototype bytes alone earn no ByteMatch credit.
 
-| Retail overlay | Function | File offset | Exact bytes |
-| --- | --- | ---: | ---: |
-| `INIT.OVL` | `EGSFrameLinkParent` | `0xDE7C` | 52 |
-| `INIT.OVL` | `NIGHTVISIONObjInit` | `0x8530` | 28 |
-| `INIT.OVL` | `NIGHTVISIONSTRINGSObjInit` | `0x854C` | 16 |
-| `INIT.OVL` | `FaceListGobjInit` | `0xDC14` | 48 |
-| `INIT.OVL` | `SniperGobjInit` | `0xDC44` | 24 |
-| `INIT.OVL` | `AckVram` | `0x9C9C` | 20 |
-| `MENU.OVL` | `MenuFunction_00458` | `0x458` | 72 |
-| `MENU.OVL` | `MenuFunction_00EEC` | `0xEEC` | 64 |
-| `MENU.OVL` | `MenuFunction_01BCC` | `0x1BCC` | 40 |
-| `MENU.OVL` | `MenuFunction_01D20` | `0x1D20` | 52 |
-| `MENU.OVL` | `MenuFunction_03A6C` | `0x3A6C` | 72 |
-| `MENU.OVL` | `MenuSetPendingStateIfActive` | `0x4FE0` | 36 |
-| `MENU.OVL` | `MenuFunction_06F4C` | `0x6F4C` | 44 |
-| `MOVIE.OVL` | `MovieSetStreamBufferNumSectors` | `0xD00` | 16 |
-| `MOVIE.OVL` | `DecDCTBufSize` | `0x1424` | 12 |
-| `TITLE.OVL` | `iStartFirstLevel` | `0x4540` | 44 |
-| `TITLE.OVL` | `iExecuteLevel` | `0x4CD0` | 64 |
-| `TITLE.OVL` | `iInitializeSave` | `0x6434` | 44 |
-| `TITLE.OVL` | `iSetupMpPlayer` | `0x9FD4` | 64 |
-| `TITLE.OVL` | `iCardWaitForCompletion` | `0x3538` | 72 |
-| **Total** | | | **884** |
+| Retail overlay | Exact C bytes | Examples |
+| --- | ---: | --- |
+| `INIT.OVL` | 436 | `EGSFrameLinkParent`, `PathSetupEX`, `ShadowCreateAndLoadTexture` |
+| `MENU.OVL` | 620 | `MenuSetPendingStateIfActive`, provisional `MenuFunction_*` routines |
+| `MOVIE.OVL` | 320 | `DecDCTout`, `MemCardInit`, memory-card event callbacks |
+| `TITLE.OVL` | 288 | `iCardWaitForCompletion`, `iInitializeSave`, `iExecuteLevel` |
+| **Total** | **1,664** | |
+
+The complete, current function list with file offsets, sizes, hashes, and
+sources is `credited_exact_c` in `config/overlay_code_scope.json`. The linked
+build definitions are in `config/shared_functions.json` and
+`config/overlay_functions.json`. This summary does not stand in for those
+machine-checked inventories.
 
 The authoritative retail location is the overlay filename and file offset.
 `address` in `config/overlay_functions.json` is a link anchor used to encode

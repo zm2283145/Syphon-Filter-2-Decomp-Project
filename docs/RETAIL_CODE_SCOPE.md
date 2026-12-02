@@ -45,5 +45,5 @@ boundaries likewise do not prove original function ends. ByteMatch's
 percentage is approximate until retail boundaries are established.
 
 The map names and prototype byte comparisons are research leads. Only retail
-bytes reproduced by authored C count as matched code. `INIT.OVL` is outside
-this version's scope.
+bytes reproduced by authored C count as matched code. The overlays have
+separate `overlay_code` and `overlay_data` categories in the same report.
