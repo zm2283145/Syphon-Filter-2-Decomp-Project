@@ -2802,3 +2802,52 @@ Overlay code remains 20,096, initialized data 2,032 and all scope denominators
 unchanged. Native callee212/old helpers/next stub and functions/GARAGE caller
 add no C, data or duplicate credit. Round 150's first-C PathInfo104-to96
 nonmatch remains stopped, private, unshared and uncredited.
+
+## Resumed round 152: SF3 sound-excite word store
+
+`SysSoundSetExciteConstant` reproduces all 12 bytes at retail `0x8008E86C`,
+January `0x8008CD7C`, hashes
+`71d774dc230ea79f8def741852f2854bea652d74fa169b019bc6bf97d540a91d` /
+`4e3eebaeffb0024cdc650fb028f4d78b73ba5285835bee349f5620314ccc731f`.
+Before any candidate words, 2,071 owned JSONs contain zero overlapping
+MAX intervals, root/interior scalar values, scalar-list observations or
+named C paths. The conservative scan includes large size fields, bare
+hexadecimal and signed32 values; no namespace or MAX waiver is used.
+
+Identity requires the existing whole canonical
+`SysSoundSetShootingExciteLevel`52 at retail `0x8008E838` / January
+`0x8008CD48`, not generic12 shape. All three authenticated full images and
+real startup GPs, both map names and the +52/next12 boundary, unique
+complete52/12/context64, separate closed reachable CFGs, all raw incoming
+transfers including COP branches, and current 326 main ranges are checked.
+All 521 prior complete ELFs and source/API/tools/scopes are retained before C.
+The 64-byte context contains two routines, not a newly credited function.
+
+Only the SW's GP-relative low16 field varies. Genuine signed displacements
+1352/1432 select retail `0x8011F1AC` / January `0x8011D064`; these are decoded
+independently, not obtained with a blanket GP shift. The minimum view is
+one naturally aligned four-byte cell. All raw A0 bits are stored, followed
+by JR/NOP, without data loads, calls, readback or a V0 write. Before reading
+public C, 1,296 original three-instruction cases check ordered stores,
+canaries, initial cell/V0 values, all registers and the actual delay slot.
+These are not host-C or engine/runtime calls.
+
+Only then is public SF3 source
+[`494d12c`](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/494d12c2c6eed2f0bb9320f44c92ba6bc344cfb3),
+blob `2c1fa1984a7e30692c17dc4b581597633de031f3`, imported with only the
+header include changed. Its exact uint32 extern and function declarations
+are present before first private C, and the header stays identical through
+first public C. Both first controls match all three whole12 bodies using
+the existing CDK-G8/dont-force-G0 recipe selected from native GP evidence
+before source read. There are no type/source/qualifier/compiler/PSX/profile/
+flag/barrier/address-binder variants or retries. New-file LF formatting is
+completed before its first public marker/compiler.
+
+This adds only 12 SF3-attributed main bytes, not newly authored SF2 C.
+Own main remains 224 / 22,832; shared main becomes 103 / 6,772 and combined
+main 327 / 29,604. Physical matched code becomes 521 functions / 49,700 bytes;
+the raw 522 C rows retain the legacy INIT52 alias without duplicate credit.
+Overlay code stays 20,096, initialized data 2,032 and all scope denominators
+unchanged. No old52/callback/word-data/GP credit, original signedness,
+formal return ABI, allocation, ownership, initialization or runtime
+guarantee is inferred.

@@ -8594,6 +8594,65 @@
       "source_adaptation": "Only immutable PUBLIC SF3 25d8365 source a38fdf44 was read after independent SF2 native/MAX/boundary/callee/effects qualification. Only include sf3/recovered.h becomes sf/recovered.h. The complete function body, const byte-pointer view, existing SfAddress uint32 view and external alias/signature remain unchanged; body SHA256 f5e9fd3ee1f942ce84c6ac485320e501d4c3162cbaa45be736d8822ddb639de2. Both exact primitive declarations were added before FIRST private C; header stayed identical through FIRST public. This is SF3 source reuse, not a newly authored SF2 body. No peer private held body was read or requested.",
       "compiler_control": "FIRST ordinary private and identical FIRST public whole140 ALL3 EXACT, existing CDK fixedO2/G8/default adapterG0/noGP. No PSX/source/type/qualifier/condition/profile/flag/barrier/forcing variant or retry. Native GP-based callee212 profile was not applied to nonglobal caller140.",
       "behavior_notes": "Cache inputword28 as state. If stateword0bit80, request(signLHinput2,12) only when stateword4bit200 is clear; otherwise OR200 into word4. Then byte22=255 and RELOADword4/clear100/store. Minimum caller input32/state23 natural4, signedLH2 natural2. Constant12 and signed index are observed raw argument registers; void(int32,uint32) is a reconstructed calling view, not original formal ABI. No original layouts/types/capacity/owner/null/lifetime/runtime invocation or initialized-data claim. Root140 only adds C; native callee212/three old callees/nextstub8/nextfunctions/GARAGEcaller/data/scopes add zero."
+    },
+    {
+      "name": "SysSoundSetExciteConstant",
+      "address": "0x8008E86C",
+      "size": 12,
+      "source_path": "src/recovered/sound_excite_constant.c",
+      "target_sha256": "71d774dc230ea79f8def741852f2854bea652d74fa169b019bc6bf97d540a91d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf3_sound_excite_constant_word": "0x8011F1AC"
+      },
+      "sf3_source_commit": "494d12c2c6eed2f0bb9320f44c92ba6bc344cfb3",
+      "sf3_retail_address": "0x800910B0",
+      "sf3_size": 12,
+      "sf3_source_path": "src/recovered/sound_excite_constant.c",
+      "sf3_source_git_blob": "2c1fa1984a7e30692c17dc4b581597633de031f3",
+      "sf3_header_git_blob": "34c9883dcfea14254d43bcbdb357911cbf95f266",
+      "sf3_ledger_git_blob": "4d609695ef59a8b334cb26457739f1e5661632da",
+      "sf3_retail_sha256": "f9a1e1f7d11681b45700f61107e2c4818df8db6eec5dbfc418233f92bae47e40",
+      "sf2_prototype_address": "0x8008CD7C",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "4e3eebaeffb0024cdc650fb028f4d78b73ba5285835bee349f5620314ccc731f",
+      "sf2_prototype_symbols": {
+        "_gp": "0x8011CACC",
+        "sf3_sound_excite_constant_word": "0x8011D064"
+      },
+      "prototype_c_verified": true,
+      "native_identity_context": {
+        "full_original_and_both_retail_inputs_and_real_boot_GP_authenticated": true,
+        "both_original_MAP_occurrences": "SysSoundSetExciteConstant12",
+        "identity_anchor": "Root is exactly +52 from existing whole unique canonical SysSoundSetShootingExciteLevel on all3 inputs. Each whole12 and combined52+12 context64 is also unique; each separate CFG is closed/allreachable. Generic12 shape or address adjacency alone is not identity.",
+        "canonical52_original_entry": "0x8008CD48",
+        "canonical52_actual_entry": "0x8008E838",
+        "canonical52_original_sha256": "30e0410bb6098f46085f48b0a6d5f23b8d225f15b3523a61d9a192641cd2673c",
+        "canonical52_actual_sha256": "eb42e714dca97673c12fb2f0f3da17673a8fc2408d7d1e96a41f2f9aa6885506",
+        "two_function_context64_original_sha256": "ba697d92edd53564303ec6b5d2aa00ac2edaff3396dd3322479e6f967bb6de77",
+        "two_function_context64_actual_sha256": "8722718aa416cfbcf398312fa4e89e51345e70800b07f45c676c0def8922a6d7",
+        "complete_unique_closed_all_reachable_native_words": 3,
+        "all_loaded_word_incoming_including_COP_outside_interior_observations": 0,
+        "normalized_whole12_sha256": "07d19ed5397803d3b3287f83764d14af71561a21cebfa8dc2c1ddd0baaaf3ac2",
+        "only_variable_field": "Genuine SW rawA0,imm(GP) lower16 at byte0; JR/NOP and every other opcode/register/operand bit fixed.",
+        "prior_owned_JSONs_audited_before_candidate_words": 2071,
+        "prior_interval_MAX_scalar_scalar_list_or_named_Cstat_observations": 0,
+        "prebody_audit_includes_size_fields_above4096_barehex_signed32_and_scalar_lists": true,
+        "old_canonical_main_rows_checked_nonoverlapping": 326,
+        "all521_prior_entire_ELFs_and_old_source_API_tools_scopes_retained_before_C": true,
+        "native_effects_before_reading_public_C": {
+          "all3_cases": 1296,
+          "method": "Execute the original three R3000 instructions with real JR/NOP delay, full rawA0 bit cases, three seeded cell values and two seeded V0 values. Exactly one ordered SW, no data loads/calls/readback, surrounding word canaries and all32 registers including V0/GP/RA unchanged. Not host C, a mock, or an engine/runtime invocation."
+        }
+      },
+      "source_adaptation": "Only immutable PUBLIC SF3 494d12c source 2c1fa198 was read after independent own native/MAX/MAP/wholecanonical52/GP/effect qualification. Only include sf3/recovered.h becomes sf/recovered.h. Function body and uint32 primitive view are unchanged; body SHA256 eb3407374351ef72208f02c33c13970413b2128477b38a3fe46f79b5e58f93f1. Exact upstream function prototype and file-scope extern word declaration were added to own common header BEFORE FIRST private C because own lifter strips file-scope declarations. Header stayed identical through FIRST public. This is SF3 source reuse, not a newly authored SF2 body; no peer/private held C body read or import.",
+      "compiler_control": "Existing canonical EGSListAdd CDK-G8/dont-force-G0 recipe selected from genuine native GP store BEFORE public source read/FIRST C; not a profile/flag search. FIRST ordinary private and identical FIRST public ALL3 whole12 EXACT. No source/type/qualifier/condition/profile/compiler/PSX/flag/barrier/address-binder variant or retry. New public file LF normalization was completed before its first marker/compiler; unchanged function body and header.",
+      "behavior_notes": "One raw32 store to actual8011F1AC/original8011D064 via independently decoded signed GP displacements1352/1432, then JR/NOP. Minimum cell4/natural4. Full rawA0 bits, no masks/conversions/readback/calls/V0 write. uint32/void are unchanged reconstructed C views, not original signedness/return ABI/allocation/owner/initial contents or runtime guarantees. Root12 only adds code; canonical52/other callback12/word data/GP/scopes add zero."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

@@ -1827,3 +1827,17 @@ or source/compiler/type/qualifier/flag variants. This adds only 140 SF3-attribut
 main bytes; the external native212 and adjacent stub8 gain no C credit.
 No private peer body is read, imported or retried. See the
 [core qualification](SF2_CORE.md#resumed-round-151-sf3-crouch-release-source-reuse).
+
+Resumed round 152 independently qualifies and imports public
+`SysSoundSetExciteConstant`12 from SF3
+`494d12c2c6eed2f0bb9320f44c92ba6bc344cfb3`, blob
+`2c1fa1984a7e30692c17dc4b581597633de031f3`.
+Own complete canonical shooting52 pins retail `0x8008E86C` / January
+`0x8008CD7C`; this is not a generic three-word identity. All 2,071 prior
+JSONs, scalar lists and conservative extents are clear before candidate
+words. Full input/GP/MAP/unique closed roots/context and 1,296 original
+instruction cases precede the public C read. Include-only first private
+and public C each match whole12 on all three inputs with the existing
+native-GP-selected SDA recipe. Only 12 main bytes are added; the aligned
+word and old52 earn no data or duplicate credit. See the
+[core qualification](SF2_CORE.md#resumed-round-152-sf3-sound-excite-word-store).
