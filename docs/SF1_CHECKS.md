@@ -631,3 +631,11 @@ No drawing/CD body, SDK callee identity or private draft is
 imported or retried here. SF1-derived totals stay26 functions:
 25 main /1,416 bytes plus one overlay /52; all existing bodies,
 APIs and credits remain unchanged.
+
+Round 107 adds only the separately validated SF3-derived event
+controls40. The actual SF1 `484184f8fa8e462d20127dd1612a28d7a673e247`
+source/header tree hashes remain the reported unchanged
+`7f02fbebbe4522edd543f3807a052b3804f95524` /
+`653bdcee84ff3e8ed9512f779f9ccfa3ef5169cb`; no body import,
+regional-only duplicate credit or private SDK retry is taken.
+SF1-derived totals remain25 main /1,416 bytes plus one overlay /52.

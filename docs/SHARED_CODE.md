@@ -92,8 +92,8 @@ initializer, 40-byte direction reset, 112-byte HMD sort offset and
 and32/36-byte frame-node/local-rotation wrappers, then two80-byte frame readers
 and one176-byte local-axes reader, then the204-byte position setter,
 the16-byte SDK video getter,80-byte arccos,88-byte linear-parameter wrapper,
-and two MIDI pause stores totaling28 bytes.
-All fifty-seven C bodies were adapted under SF3's MIT license
+two MIDI pause stores totaling28 bytes, and three event controls totaling40.
+All sixty C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -156,9 +156,12 @@ the resulting bytes exactly.
 | `snd_UnmuteMIDIChannel` | `0x8010097C` | `0x800FDBE8` | 28 |
 | `snd_PauseAllMIDIStreams` | `0x80100B10` | `0x800FDD7C` | 16 |
 | `snd_UnpauseAllMIDIStreams` | `0x80100B20` | `0x800FDD8C` | 12 |
+| `snd_UnlockEventProcessing` | `0x80107E68` | `0x80105134` | 12 |
+| `snd_PauseAllSoundEvents` | `0x80107E74` | `0x80105140` | 16 |
+| `snd_UnpauseAllSoundEvents` | `0x80107E84` | `0x80105150` | 12 |
 
-Together, the SF1 and SF3 imports account for **5,920 exact main-code bytes** in
-82 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **5,960 exact main-code bytes** in
+85 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -260,6 +263,36 @@ CDK/G8, the existing native SDA profile and actual GP. All seven
 instructions, including real return-delay NOPs, are reachable.
 No parent296, callee, boot, data or alignment receives extra C
 credit. All265 prior C rows, bodies and APIs remain intact.
+
+Round 107 imports only the three event controls12/16/12 from sanitized
+SF3 `68138047906da2c297b44708167c831e288f0eb6`, source
+`27610587bfe41921f2e6beb557b3689f568ee9ac`, header
+`61cd0c0d7be3b07155171cfbe28da560f42e5612`, ledger
+`f40cbb8ff18d64235229022549fe412ee88f5b59`. BEFORE source selection,
+full168 parent128+controls40 is unique on all three inputs at actual
+`0x801050B4` / January `0x80102CB4`. Both MAP orders, six genuine
+GP fields, JAL84 address, every other fixed word, startup GP/BSS,
+canonical intervals and483 prior private JSON native-function metadata
+files exclude overlap without reading held C. The generic pair28
+repeats and supplies no independent function identity.
+
+The only adaptations are the include and two word identifiers:
+our BOTH MAP orders label January `0x8011D324` `gLockoutEventProcessing`
+and `0x8011D328` `gSEventsPaused`. Parent40/100+Unlock128 stores
+co-bind actual `0x8011F47C`; Pause144/Unpause156 co-bind distinct
+`0x8011F480`. Authored minimum4 unsigned word views and void
+store APIs preserve full zero/one/zero stores, not original SDK
+types, booleans, return/status, owner, units, storage class, initial
+values or ABI. Both words are before the freshly checked BSS range;
+no zero-initialization claim follows. File externs are mirrored in the
+root header for existing extraction, without new types or tools.
+FIRST ordinary private and identical FIRST public C reproduce whole
+12/16/12 on both actual inputs and the named original with default
+CDK/G8, existing native SDA and real GP, without variants or forcing.
+All3/4/3 instructions include real JR-delay NOPs, not padding.
+Only40 receives new C credit; parent128, reference-only JAL84
+callee, boot and data receive none. All267 prior C rows, bodies,
+APIs and every private hold remain unchanged.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against

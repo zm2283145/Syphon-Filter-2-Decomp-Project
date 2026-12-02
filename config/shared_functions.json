@@ -4319,6 +4319,978 @@
         "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h andidentifier sf3_midi_pause_word ->gPauseMIDIPlayback. OwnoriginalMAPBOTHorders independentlylabelsword8011D2EC gPauseMIDIPlayback; authoredunsigned32minimum4view NOToriginalCtype/owner/initialcontents/storageclass/status/units/SDKABI. No otherbody/qualifier/flag/typechange; originalSDKformalreturnnotinferredfromscratchV0. ExistingnativeSDAprofileONLYifactualbyteproof; allSDKparent/callee/boot/datareferenceONLY."
       },
       "behavior_notes": "OnlyFULL32store1(Pause16) orzero(Unpause12) throughminimum4mutableword. PauseADDIUV0=1/SW4/JR8+REALNOPdelay12; UnpauseSWzero0/JR4+REALNOPdelay8, all4/3instructionsreachable/noalignment. OriginalMAPD2ECgPauseMIDIPlaybackco-boundbyparentSW60/80/252 andnewSW300/312 ->actualF444 usingfreshbootGP/all3; originalwordlabelNOToriginalSDKCtype/owner/bool/status/units/storageclass/formalreturn/ABI. WordBEFORErealBSSstart/loadedsegment/noinitialcontents/BSS-zero claim. Parent296/5callees/canonicalvoice28/boot/datareferenceONLY/noextraC, other4JALfieldsNOTindependentcalleeidentity. No heldLock48/Unlock80/MIDI88/Vol124/math/scalar/frame/GPUCread/retry. All265priorrows/C/APIs/own18421388/shared81prefix unchanged."
+    },
+    {
+      "name": "snd_UnlockEventProcessing",
+      "address": "0x80105134",
+      "size": 12,
+      "target_sha256": "01d18b4d1d6e5eaa27981ecad9bc47bd4e0073eea79a69ff8ec4cd2fae4cd2fa",
+      "source_path": "src/recovered/sound_event_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gLockoutEventProcessing": "0x8011f47c",
+        "gSEventsPaused": "0x8011f480",
+        "_gp": "0x8011ec64"
+      },
+      "sf3_source_commit": "68138047906da2c297b44708167c831e288f0eb6",
+      "sf3_retail_address": "0x80107E68",
+      "sf3_size": 12,
+      "sf3_source_path": "src/recovered/sound_event_controls.c",
+      "sf3_source_git_blob": "27610587bfe41921f2e6beb557b3689f568ee9ac",
+      "sf3_header_git_blob": "61cd0c0d7be3b07155171cfbe28da560f42e5612",
+      "sf3_ledger_git_blob": "f40cbb8ff18d64235229022549fe412ee88f5b59",
+      "sf3_retail_sha256": "392e1c03ec1aff791235bafab52e93cf5ce3a854acaa5c9083fe36a417114dbd",
+      "sf2_prototype_address": "0x80102d34",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+      "sf2_prototype_symbols": {
+        "gLockoutEventProcessing": "0x8011d324",
+        "gSEventsPaused": "0x8011d328",
+        "_gp": "0x8011cacc"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h; sf3_event_processing_lock_word ->gLockoutEventProcessing andsf3_sound_event_pause_word ->gSEventsPaused. OwnMAPBOTHorders independentlylabelswordsD324/D328; minimum4unsigned32viewsNOToriginalCtypes/owner/contents/boolean/status/units/storageclass/formalreturns/SDKABI. BothwordviewsBEFOREstartupBSS/nozero-initializationclaim. Existingfileexternsmirroredheaderforextractortypes/no newtypes/tools/flags/variants/forcing. Whole168parent128/callee/boot/datareferenceONLY/noextraC.",
+      "compiler_control": "FIRSTordinaryprivate+identicalFIRSTpublicWHOLE12+16+12 ALL3EXACT/defaultCDK-G8/existingnativeSDA-realGP. No variants/newflags/qualifiers/asm/barriers/constraints/returnABIforcing/padding/newtypes/tools. BeforepeerC full168/BOTHMAPs/6GP/JAL84field/realbootBSS/canonical+483privateJSONmetadata intervalgates.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_UnlockEventProcessing",
+            "original": "0x80102d34",
+            "actual": "0x80105134",
+            "size": 12,
+            "target_sha256": "01d18b4d1d6e5eaa27981ecad9bc47bd4e0073eea79a69ff8ec4cd2fae4cd2fa",
+            "original_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_PauseAllSoundEvents",
+            "original": "0x80102d40",
+            "actual": "0x80105140",
+            "size": 16,
+            "target_sha256": "ba8936ce8837ac87072e7579b95ba3a4b3b7c6c06af2f56fc9c56a3183d14871",
+            "original_sha256": "d2a289aace821e970188482845930e292139ae294a177ce02281f707c22eb37f",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_UnpauseAllSoundEvents",
+            "original": "0x80102d50",
+            "actual": "0x80105150",
+            "size": 12,
+            "target_sha256": "1529744fd2a8fd99b18f521c4b760983985ebb157c706d812a71a797fb9eef00",
+            "original_sha256": "1a37323f86b6c74819d5351f64d12b130c5d4383d32a05c848c5a7bdd15a456c",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 168,
+        "native_parent_size": 128,
+        "context_unique_hits": [
+          "0x80102cb4",
+          "0x801050b4",
+          "0x801050b4"
+        ],
+        "gp_sites": [
+          32,
+          40,
+          100,
+          128,
+          144,
+          156
+        ],
+        "jal_sites": [
+          84
+        ],
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "input_sha256": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+            "kind": "original",
+            "parent": "0x80102cb4",
+            "context168_sha256": "d13a22644d2d7639922e7c43dba11f4d9fc07f21898b2946df2d5b012dea76bc",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011d320",
+              "0x8011d324": "0x8011d324",
+              "0x8011d328": "0x8011d328"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011d320"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011d328"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011d328"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80102b28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x801050b4",
+            "context168_sha256": "1e5073f6e1cb3a10f24e261514f5df86d4e8ab66f9ac2b6ed1f0aa75b3b3cfa4",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011f478",
+              "0x8011d324": "0x8011f47c",
+              "0x8011d328": "0x8011f480"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011f478"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80104f28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x801050b4",
+            "context168_sha256": "1e5073f6e1cb3a10f24e261514f5df86d4e8ab66f9ac2b6ed1f0aa75b3b3cfa4",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011f478",
+              "0x8011d324": "0x8011f47c",
+              "0x8011d328": "0x8011f480"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011f478"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80104f28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          }
+        ],
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 483,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full168uniqueALL3/BOTHMAPexact128-12-16-12/6realGPfields/genuineJAL84addressONLY/allotherwordsfixed/realstartupGP+BSSloop/rootcanonical+483priorprivateJSONintervalgates. THENFIRSTprivate+identicalFIRSTpublicWHOLE12+16+12 CconfirmedALL3/onlyinclude+twoidentifieradaptations/defaultCDK-G8/existingnativeSDA-realGP/no variants/forcing/newtypes. Genericpair28REPEATED/notidentity. Two separate min4fullwordviews/ownMAPD324gLockoutEventProcessing-D328gSEventsPaused notoriginalCtypes/bool/owner/contents/status/units/storageclass/formalreturns/ABI; BEFOREBSS/noinitialvalueclaim. Parent128/callee/boot/data/alignment0extraC. All267priorC/API/rowsunchanged; no heldprivateCread/retry.",
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "source_commit": "68138047906da2c297b44708167c831e288f0eb6",
+          "source_path": "src/recovered/sound_event_controls.c",
+          "source_blob": "27610587bfe41921f2e6beb557b3689f568ee9ac",
+          "header_blob": "61cd0c0d7be3b07155171cfbe28da560f42e5612",
+          "ledger_blob": "f40cbb8ff18d64235229022549fe412ee88f5b59",
+          "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole168/BOTHMAPs/6GP/JAL84/bootBSS/canonical+483privateJSONmetadata intervalgates. Standalone3functionsONLY; nootherbody/C/privateholdread."
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h; sf3_event_processing_lock_word ->gLockoutEventProcessing andsf3_sound_event_pause_word ->gSEventsPaused. OwnMAPBOTHorders independentlylabelswordsD324/D328; minimum4unsigned32viewsNOToriginalCtypes/owner/contents/boolean/status/units/storageclass/formalreturns/SDKABI. BothwordviewsBEFOREstartupBSS/nozero-initializationclaim. Existingfileexternsmirroredheaderforextractortypes/no newtypes/tools/flags/variants/forcing. Whole168parent128/callee/boot/datareferenceONLY/noextraC.",
+        "generic_pair28_NOT_identity": [
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "unqualified_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "unqualified_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "unqualified_hits": [
+              "0x800fb6f0",
+              "0x80102d40"
+            ]
+          }
+        ]
+      },
+      "behavior_notes": "ONLYfullzeroUnlock12 atactual80105134->min4gLockoutEventProcessing8011F47C, fullonePause16at80105140/fullzeroUnpause12at80105150->SEPARATEmin4gSEventsPaused8011F480. BothMAPorders labelsD324/D328; parentSW40one/100zero+Unlock128zero samefirstword; PauseSW144/Unpause156 secondword; parentLW32thirdheadwordreferenceONLY. All3/4/3instructionsreachable/JR+REALNOPdelays/noalignment. AuthoredvoidstoreAPIs/notoriginalSDKtypes/formalreturn/status/units/owner/ABI; unsigned32viewsnotbooleans/initialvalues/storageclass/dataemission. BothwordsBEFOREstartupBSS/nozero-initializationclaim. Parent128/calleeJAL84/boot/data0extraC/noindependentcalleeidentity/ABI. All267priorC/rows/APIs/own184+shared83prefix unchanged; allprivateSDK/math/scalar/frame/GPUholdsuntouched."
+    },
+    {
+      "name": "snd_PauseAllSoundEvents",
+      "address": "0x80105140",
+      "size": 16,
+      "target_sha256": "ba8936ce8837ac87072e7579b95ba3a4b3b7c6c06af2f56fc9c56a3183d14871",
+      "source_path": "src/recovered/sound_event_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gLockoutEventProcessing": "0x8011f47c",
+        "gSEventsPaused": "0x8011f480",
+        "_gp": "0x8011ec64"
+      },
+      "sf3_source_commit": "68138047906da2c297b44708167c831e288f0eb6",
+      "sf3_retail_address": "0x80107E74",
+      "sf3_size": 16,
+      "sf3_source_path": "src/recovered/sound_event_controls.c",
+      "sf3_source_git_blob": "27610587bfe41921f2e6beb557b3689f568ee9ac",
+      "sf3_header_git_blob": "61cd0c0d7be3b07155171cfbe28da560f42e5612",
+      "sf3_ledger_git_blob": "f40cbb8ff18d64235229022549fe412ee88f5b59",
+      "sf3_retail_sha256": "7e4f09f6f4d7738f753dc4d79bb3f60121f6afedfdbbbb639f4723a4d33c78db",
+      "sf2_prototype_address": "0x80102d40",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "d2a289aace821e970188482845930e292139ae294a177ce02281f707c22eb37f",
+      "sf2_prototype_symbols": {
+        "gLockoutEventProcessing": "0x8011d324",
+        "gSEventsPaused": "0x8011d328",
+        "_gp": "0x8011cacc"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h; sf3_event_processing_lock_word ->gLockoutEventProcessing andsf3_sound_event_pause_word ->gSEventsPaused. OwnMAPBOTHorders independentlylabelswordsD324/D328; minimum4unsigned32viewsNOToriginalCtypes/owner/contents/boolean/status/units/storageclass/formalreturns/SDKABI. BothwordviewsBEFOREstartupBSS/nozero-initializationclaim. Existingfileexternsmirroredheaderforextractortypes/no newtypes/tools/flags/variants/forcing. Whole168parent128/callee/boot/datareferenceONLY/noextraC.",
+      "compiler_control": "FIRSTordinaryprivate+identicalFIRSTpublicWHOLE12+16+12 ALL3EXACT/defaultCDK-G8/existingnativeSDA-realGP. No variants/newflags/qualifiers/asm/barriers/constraints/returnABIforcing/padding/newtypes/tools. BeforepeerC full168/BOTHMAPs/6GP/JAL84field/realbootBSS/canonical+483privateJSONmetadata intervalgates.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_UnlockEventProcessing",
+            "original": "0x80102d34",
+            "actual": "0x80105134",
+            "size": 12,
+            "target_sha256": "01d18b4d1d6e5eaa27981ecad9bc47bd4e0073eea79a69ff8ec4cd2fae4cd2fa",
+            "original_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_PauseAllSoundEvents",
+            "original": "0x80102d40",
+            "actual": "0x80105140",
+            "size": 16,
+            "target_sha256": "ba8936ce8837ac87072e7579b95ba3a4b3b7c6c06af2f56fc9c56a3183d14871",
+            "original_sha256": "d2a289aace821e970188482845930e292139ae294a177ce02281f707c22eb37f",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_UnpauseAllSoundEvents",
+            "original": "0x80102d50",
+            "actual": "0x80105150",
+            "size": 12,
+            "target_sha256": "1529744fd2a8fd99b18f521c4b760983985ebb157c706d812a71a797fb9eef00",
+            "original_sha256": "1a37323f86b6c74819d5351f64d12b130c5d4383d32a05c848c5a7bdd15a456c",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 168,
+        "native_parent_size": 128,
+        "context_unique_hits": [
+          "0x80102cb4",
+          "0x801050b4",
+          "0x801050b4"
+        ],
+        "gp_sites": [
+          32,
+          40,
+          100,
+          128,
+          144,
+          156
+        ],
+        "jal_sites": [
+          84
+        ],
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "input_sha256": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+            "kind": "original",
+            "parent": "0x80102cb4",
+            "context168_sha256": "d13a22644d2d7639922e7c43dba11f4d9fc07f21898b2946df2d5b012dea76bc",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011d320",
+              "0x8011d324": "0x8011d324",
+              "0x8011d328": "0x8011d328"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011d320"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011d328"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011d328"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80102b28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x801050b4",
+            "context168_sha256": "1e5073f6e1cb3a10f24e261514f5df86d4e8ab66f9ac2b6ed1f0aa75b3b3cfa4",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011f478",
+              "0x8011d324": "0x8011f47c",
+              "0x8011d328": "0x8011f480"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011f478"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80104f28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x801050b4",
+            "context168_sha256": "1e5073f6e1cb3a10f24e261514f5df86d4e8ab66f9ac2b6ed1f0aa75b3b3cfa4",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011f478",
+              "0x8011d324": "0x8011f47c",
+              "0x8011d328": "0x8011f480"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011f478"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80104f28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          }
+        ],
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 483,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full168uniqueALL3/BOTHMAPexact128-12-16-12/6realGPfields/genuineJAL84addressONLY/allotherwordsfixed/realstartupGP+BSSloop/rootcanonical+483priorprivateJSONintervalgates. THENFIRSTprivate+identicalFIRSTpublicWHOLE12+16+12 CconfirmedALL3/onlyinclude+twoidentifieradaptations/defaultCDK-G8/existingnativeSDA-realGP/no variants/forcing/newtypes. Genericpair28REPEATED/notidentity. Two separate min4fullwordviews/ownMAPD324gLockoutEventProcessing-D328gSEventsPaused notoriginalCtypes/bool/owner/contents/status/units/storageclass/formalreturns/ABI; BEFOREBSS/noinitialvalueclaim. Parent128/callee/boot/data/alignment0extraC. All267priorC/API/rowsunchanged; no heldprivateCread/retry.",
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "source_commit": "68138047906da2c297b44708167c831e288f0eb6",
+          "source_path": "src/recovered/sound_event_controls.c",
+          "source_blob": "27610587bfe41921f2e6beb557b3689f568ee9ac",
+          "header_blob": "61cd0c0d7be3b07155171cfbe28da560f42e5612",
+          "ledger_blob": "f40cbb8ff18d64235229022549fe412ee88f5b59",
+          "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole168/BOTHMAPs/6GP/JAL84/bootBSS/canonical+483privateJSONmetadata intervalgates. Standalone3functionsONLY; nootherbody/C/privateholdread."
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h; sf3_event_processing_lock_word ->gLockoutEventProcessing andsf3_sound_event_pause_word ->gSEventsPaused. OwnMAPBOTHorders independentlylabelswordsD324/D328; minimum4unsigned32viewsNOToriginalCtypes/owner/contents/boolean/status/units/storageclass/formalreturns/SDKABI. BothwordviewsBEFOREstartupBSS/nozero-initializationclaim. Existingfileexternsmirroredheaderforextractortypes/no newtypes/tools/flags/variants/forcing. Whole168parent128/callee/boot/datareferenceONLY/noextraC.",
+        "generic_pair28_NOT_identity": [
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "unqualified_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "unqualified_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "unqualified_hits": [
+              "0x800fb6f0",
+              "0x80102d40"
+            ]
+          }
+        ]
+      },
+      "behavior_notes": "ONLYfullzeroUnlock12 atactual80105134->min4gLockoutEventProcessing8011F47C, fullonePause16at80105140/fullzeroUnpause12at80105150->SEPARATEmin4gSEventsPaused8011F480. BothMAPorders labelsD324/D328; parentSW40one/100zero+Unlock128zero samefirstword; PauseSW144/Unpause156 secondword; parentLW32thirdheadwordreferenceONLY. All3/4/3instructionsreachable/JR+REALNOPdelays/noalignment. AuthoredvoidstoreAPIs/notoriginalSDKtypes/formalreturn/status/units/owner/ABI; unsigned32viewsnotbooleans/initialvalues/storageclass/dataemission. BothwordsBEFOREstartupBSS/nozero-initializationclaim. Parent128/calleeJAL84/boot/data0extraC/noindependentcalleeidentity/ABI. All267priorC/rows/APIs/own184+shared83prefix unchanged; allprivateSDK/math/scalar/frame/GPUholdsuntouched."
+    },
+    {
+      "name": "snd_UnpauseAllSoundEvents",
+      "address": "0x80105150",
+      "size": 12,
+      "target_sha256": "1529744fd2a8fd99b18f521c4b760983985ebb157c706d812a71a797fb9eef00",
+      "source_path": "src/recovered/sound_event_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gLockoutEventProcessing": "0x8011f47c",
+        "gSEventsPaused": "0x8011f480",
+        "_gp": "0x8011ec64"
+      },
+      "sf3_source_commit": "68138047906da2c297b44708167c831e288f0eb6",
+      "sf3_retail_address": "0x80107E84",
+      "sf3_size": 12,
+      "sf3_source_path": "src/recovered/sound_event_controls.c",
+      "sf3_source_git_blob": "27610587bfe41921f2e6beb557b3689f568ee9ac",
+      "sf3_header_git_blob": "61cd0c0d7be3b07155171cfbe28da560f42e5612",
+      "sf3_ledger_git_blob": "f40cbb8ff18d64235229022549fe412ee88f5b59",
+      "sf3_retail_sha256": "0e1f47f4d7b990a2b38b893e037d044e28acc86daa73df7f30a7d81082719b38",
+      "sf2_prototype_address": "0x80102d50",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "1a37323f86b6c74819d5351f64d12b130c5d4383d32a05c848c5a7bdd15a456c",
+      "sf2_prototype_symbols": {
+        "gLockoutEventProcessing": "0x8011d324",
+        "gSEventsPaused": "0x8011d328",
+        "_gp": "0x8011cacc"
+      },
+      "prototype_c_verified": true,
+      "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h; sf3_event_processing_lock_word ->gLockoutEventProcessing andsf3_sound_event_pause_word ->gSEventsPaused. OwnMAPBOTHorders independentlylabelswordsD324/D328; minimum4unsigned32viewsNOToriginalCtypes/owner/contents/boolean/status/units/storageclass/formalreturns/SDKABI. BothwordviewsBEFOREstartupBSS/nozero-initializationclaim. Existingfileexternsmirroredheaderforextractortypes/no newtypes/tools/flags/variants/forcing. Whole168parent128/callee/boot/datareferenceONLY/noextraC.",
+      "compiler_control": "FIRSTordinaryprivate+identicalFIRSTpublicWHOLE12+16+12 ALL3EXACT/defaultCDK-G8/existingnativeSDA-realGP. No variants/newflags/qualifiers/asm/barriers/constraints/returnABIforcing/padding/newtypes/tools. BeforepeerC full168/BOTHMAPs/6GP/JAL84field/realbootBSS/canonical+483privateJSONmetadata intervalgates.",
+      "native_identity_context": {
+        "functions": [
+          {
+            "name": "snd_UnlockEventProcessing",
+            "original": "0x80102d34",
+            "actual": "0x80105134",
+            "size": 12,
+            "target_sha256": "01d18b4d1d6e5eaa27981ecad9bc47bd4e0073eea79a69ff8ec4cd2fae4cd2fa",
+            "original_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_PauseAllSoundEvents",
+            "original": "0x80102d40",
+            "actual": "0x80105140",
+            "size": 16,
+            "target_sha256": "ba8936ce8837ac87072e7579b95ba3a4b3b7c6c06af2f56fc9c56a3183d14871",
+            "original_sha256": "d2a289aace821e970188482845930e292139ae294a177ce02281f707c22eb37f",
+            "canonical_overlaps": []
+          },
+          {
+            "name": "snd_UnpauseAllSoundEvents",
+            "original": "0x80102d50",
+            "actual": "0x80105150",
+            "size": 12,
+            "target_sha256": "1529744fd2a8fd99b18f521c4b760983985ebb157c706d812a71a797fb9eef00",
+            "original_sha256": "1a37323f86b6c74819d5351f64d12b130c5d4383d32a05c848c5a7bdd15a456c",
+            "canonical_overlaps": []
+          }
+        ],
+        "full_context_size": 168,
+        "native_parent_size": 128,
+        "context_unique_hits": [
+          "0x80102cb4",
+          "0x801050b4",
+          "0x801050b4"
+        ],
+        "gp_sites": [
+          32,
+          40,
+          100,
+          128,
+          144,
+          156
+        ],
+        "jal_sites": [
+          84
+        ],
+        "native_evidence_reference_only": [
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "input_sha256": "0ab032eeb7462744428f860ab1b15327c35527cbfd080fb890a5fe2103bedf62",
+            "kind": "original",
+            "parent": "0x80102cb4",
+            "context168_sha256": "d13a22644d2d7639922e7c43dba11f4d9fc07f21898b2946df2d5b012dea76bc",
+            "gp": "0x8011cacc",
+            "entry": "0x800f64f8",
+            "real_startup132_sha256": "1f46b74425a1516a5b67b8146e9cb6cdaa4d3c3ec149868226dd00948fd364d5",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011d334",
+              "end_exclusive": "0x801436c0"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011d320",
+              "0x8011d324": "0x8011d324",
+              "0x8011d328": "0x8011d328"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011d320"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011d324"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011d328"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011d328"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80102b28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          },
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x801050b4",
+            "context168_sha256": "1e5073f6e1cb3a10f24e261514f5df86d4e8ab66f9ac2b6ed1f0aa75b3b3cfa4",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011f478",
+              "0x8011d324": "0x8011f47c",
+              "0x8011d328": "0x8011f480"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011f478"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80104f28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "input_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+            "kind": "actual",
+            "parent": "0x801050b4",
+            "context168_sha256": "1e5073f6e1cb3a10f24e261514f5df86d4e8ab66f9ac2b6ed1f0aa75b3b3cfa4",
+            "gp": "0x8011ec64",
+            "entry": "0x800f8598",
+            "real_startup132_sha256": "69b946550f1f9e0b7883b21bb2fc85df1d517a8498fe3838c57eca9aec3561e7",
+            "closed_bss_loop": {
+              "branch_offset": 28,
+              "target_offset": 16,
+              "start": "0x8011f48c",
+              "end_exclusive": "0x80142150"
+            },
+            "minimum4_word_bindings": {
+              "0x8011d320": "0x8011f478",
+              "0x8011d324": "0x8011f47c",
+              "0x8011d328": "0x8011f480"
+            },
+            "individual_gp_fields": [
+              {
+                "offset": 32,
+                "original_word": "0x8011d320",
+                "actual_word_view": "0x8011f478"
+              },
+              {
+                "offset": 40,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 100,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 128,
+                "original_word": "0x8011d324",
+                "actual_word_view": "0x8011f47c"
+              },
+              {
+                "offset": 144,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              },
+              {
+                "offset": 156,
+                "original_word": "0x8011d328",
+                "actual_word_view": "0x8011f480"
+              }
+            ],
+            "both_map_word_labels": {
+              "0x8011d320": [
+                "gEventListHead"
+              ],
+              "0x8011d324": [
+                "gLockoutEventProcessing"
+              ],
+              "0x8011d328": [
+                "gSEventsPaused"
+              ]
+            },
+            "genuine_jal84_address_reference_only": "0x80104f28",
+            "limits": "Parent128/JALcallee/boot/dataREFERENCEONLY/noextraC/noindependentcalleeidentity/ABI. Three separate loaded min4word views BEFOREBSS, notoriginalCtypes/owner/initialvalues/storageclass/status/units/allocation/ABI."
+          }
+        ],
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "prior_private_native_metadata_interval_audit": {
+          "files_audited": 483,
+          "overlaps": [],
+          "scope": "Namedpositiveintsize/stringhexaddress records only; nativecontextmetadataaudit/notglobalbodyabsenceclaim. No heldC opened."
+        },
+        "limits": "NativequalificationBEFOREpeerdefinitionselection/C: full168uniqueALL3/BOTHMAPexact128-12-16-12/6realGPfields/genuineJAL84addressONLY/allotherwordsfixed/realstartupGP+BSSloop/rootcanonical+483priorprivateJSONintervalgates. THENFIRSTprivate+identicalFIRSTpublicWHOLE12+16+12 CconfirmedALL3/onlyinclude+twoidentifieradaptations/defaultCDK-G8/existingnativeSDA-realGP/no variants/forcing/newtypes. Genericpair28REPEATED/notidentity. Two separate min4fullwordviews/ownMAPD324gLockoutEventProcessing-D328gSEventsPaused notoriginalCtypes/bool/owner/contents/status/units/storageclass/formalreturns/ABI; BEFOREBSS/noinitialvalueclaim. Parent128/callee/boot/data/alignment0extraC. All267priorC/API/rowsunchanged; no heldprivateCread/retry.",
+        "peer_public_attribution": {
+          "repository": "zm2283145/Syphon-Filter-3-Decomp-Project",
+          "source_commit": "68138047906da2c297b44708167c831e288f0eb6",
+          "source_path": "src/recovered/sound_event_controls.c",
+          "source_blob": "27610587bfe41921f2e6beb557b3689f568ee9ac",
+          "header_blob": "61cd0c0d7be3b07155171cfbe28da560f42e5612",
+          "ledger_blob": "f40cbb8ff18d64235229022549fe412ee88f5b59",
+          "limits": "Immutablecommit+source/header/ledgergitblobSHAauthenticated AFTERownwhole168/BOTHMAPs/6GP/JAL84/bootBSS/canonical+483privateJSONmetadata intervalgates. Standalone3functionsONLY; nootherbody/C/privateholdread."
+        },
+        "source_adaptation": "ONLYinclude sf3/recovered.h ->sf/recovered.h; sf3_event_processing_lock_word ->gLockoutEventProcessing andsf3_sound_event_pause_word ->gSEventsPaused. OwnMAPBOTHorders independentlylabelswordsD324/D328; minimum4unsigned32viewsNOToriginalCtypes/owner/contents/boolean/status/units/storageclass/formalreturns/SDKABI. BothwordviewsBEFOREstartupBSS/nozero-initializationclaim. Existingfileexternsmirroredheaderforextractortypes/no newtypes/tools/flags/variants/forcing. Whole168parent128/callee/boot/datareferenceONLY/noextraC.",
+        "generic_pair28_NOT_identity": [
+          {
+            "input": "analysis/disc1/extracted/SCUS_944.51",
+            "unqualified_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc3/extracted/SCUS_944.92",
+            "unqualified_hits": [
+              "0x800fdd7c",
+              "0x80105140"
+            ]
+          },
+          {
+            "input": "analysis/disc8_1/extracted/PSRM0135.10",
+            "unqualified_hits": [
+              "0x800fb6f0",
+              "0x80102d40"
+            ]
+          }
+        ]
+      },
+      "behavior_notes": "ONLYfullzeroUnlock12 atactual80105134->min4gLockoutEventProcessing8011F47C, fullonePause16at80105140/fullzeroUnpause12at80105150->SEPARATEmin4gSEventsPaused8011F480. BothMAPorders labelsD324/D328; parentSW40one/100zero+Unlock128zero samefirstword; PauseSW144/Unpause156 secondword; parentLW32thirdheadwordreferenceONLY. All3/4/3instructionsreachable/JR+REALNOPdelays/noalignment. AuthoredvoidstoreAPIs/notoriginalSDKtypes/formalreturn/status/units/owner/ABI; unsigned32viewsnotbooleans/initialvalues/storageclass/dataemission. BothwordsBEFOREstartupBSS/nozero-initializationclaim. Parent128/calleeJAL84/boot/data0extraC/noindependentcalleeidentity/ABI. All267priorC/rows/APIs/own184+shared83prefix unchanged; allprivateSDK/math/scalar/frame/GPUholdsuntouched."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6829891,
+    "fuzzy_match_percent": 2.6869192,
     "total_code": "1017820",
-    "matched_code": "27308",
-    "matched_code_percent": 2.6829891,
+    "matched_code": "27348",
+    "matched_code_percent": 2.686919,
     "matched_data_percent": 100.0,
     "total_functions": 1951,
-    "matched_functions": 266,
-    "matched_functions_percent": 13.634033,
+    "matched_functions": 269,
+    "matched_functions_percent": 13.787802,
     "complete_data_percent": 100.0,
-    "total_units": 397
+    "total_units": 401
   },
   "units": [
     {
@@ -21861,18 +21861,18 @@
       }
     },
     {
-      "name": "Unrecovered_80104D3C_801087DC",
+      "name": "Unrecovered_80104D3C_80105134",
       "measures": {
-        "total_code": "15008",
+        "total_code": "1016",
         "matched_data_percent": 100.0,
-        "total_functions": 72,
+        "total_functions": 11,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15008",
+          "size": "1016",
           "metadata": {}
         }
       ],
@@ -21942,372 +21942,481 @@
           "size": "128",
           "metadata": {},
           "address": "888"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "snd_UnlockEventProcessing",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80105134",
+          "name": ".text",
           "size": "12",
-          "metadata": {},
-          "address": "1016"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_80105140",
+          "name": "snd_UnlockEventProcessing",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_event_controls.c"
+      }
+    },
+    {
+      "name": "snd_PauseAllSoundEvents",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "16",
-          "metadata": {},
-          "address": "1028"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_80105150",
-          "size": "12",
+          "name": "snd_PauseAllSoundEvents",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1044"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_event_controls.c"
+      }
+    },
+    {
+      "name": "snd_UnpauseAllSoundEvents",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_UnpauseAllSoundEvents",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_event_controls.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8010515C_801087DC",
+      "measures": {
+        "total_code": "13952",
+        "matched_data_percent": 100.0,
+        "total_functions": 58,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "13952",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8010515C",
           "size": "128",
           "metadata": {},
-          "address": "1056"
+          "address": "0"
         },
         {
           "name": "Unknown_801051DC",
           "size": "156",
           "metadata": {},
-          "address": "1184"
+          "address": "128"
         },
         {
           "name": "Unknown_80105278",
           "size": "48",
           "metadata": {},
-          "address": "1340"
+          "address": "284"
         },
         {
           "name": "Unknown_801052A8",
           "size": "56",
           "metadata": {},
-          "address": "1388"
+          "address": "332"
         },
         {
           "name": "Unknown_801052E0",
           "size": "16",
           "metadata": {},
-          "address": "1444"
+          "address": "388"
         },
         {
           "name": "Unknown_801052F0",
           "size": "16",
           "metadata": {},
-          "address": "1460"
+          "address": "404"
         },
         {
           "name": "Unknown_80105300",
           "size": "24",
           "metadata": {},
-          "address": "1476"
+          "address": "420"
         },
         {
           "name": "Unknown_80105318",
           "size": "16",
           "metadata": {},
-          "address": "1500"
+          "address": "444"
         },
         {
           "name": "Unknown_80105328",
           "size": "16",
           "metadata": {},
-          "address": "1516"
+          "address": "460"
         },
         {
           "name": "Unknown_80105338",
           "size": "76",
           "metadata": {},
-          "address": "1532"
+          "address": "476"
         },
         {
           "name": "Unknown_80105384",
           "size": "176",
           "metadata": {},
-          "address": "1608"
+          "address": "552"
         },
         {
           "name": "Unknown_80105434",
           "size": "284",
           "metadata": {},
-          "address": "1784"
+          "address": "728"
         },
         {
           "name": "Unknown_80105550",
           "size": "432",
           "metadata": {},
-          "address": "2068"
+          "address": "1012"
         },
         {
           "name": "Unknown_80105700",
           "size": "184",
           "metadata": {},
-          "address": "2500"
+          "address": "1444"
         },
         {
           "name": "Unknown_801057B8",
           "size": "140",
           "metadata": {},
-          "address": "2684"
+          "address": "1628"
         },
         {
           "name": "Unknown_80105844",
           "size": "56",
           "metadata": {},
-          "address": "2824"
+          "address": "1768"
         },
         {
           "name": "Unknown_8010587C",
           "size": "48",
           "metadata": {},
-          "address": "2880"
+          "address": "1824"
         },
         {
           "name": "Unknown_801058AC",
           "size": "176",
           "metadata": {},
-          "address": "2928"
+          "address": "1872"
         },
         {
           "name": "Unknown_8010595C",
           "size": "32",
           "metadata": {},
-          "address": "3104"
+          "address": "2048"
         },
         {
           "name": "Unknown_8010597C",
           "size": "96",
           "metadata": {},
-          "address": "3136"
+          "address": "2080"
         },
         {
           "name": "Unknown_801059DC",
           "size": "48",
           "metadata": {},
-          "address": "3232"
+          "address": "2176"
         },
         {
           "name": "Unknown_80105A0C",
           "size": "144",
           "metadata": {},
-          "address": "3280"
+          "address": "2224"
         },
         {
           "name": "Unknown_80105A9C",
           "size": "448",
           "metadata": {},
-          "address": "3424"
+          "address": "2368"
         },
         {
           "name": "Unknown_80105C5C",
           "size": "48",
           "metadata": {},
-          "address": "3872"
+          "address": "2816"
         },
         {
           "name": "Unknown_80105C8C",
           "size": "2304",
           "metadata": {},
-          "address": "3920"
+          "address": "2864"
         },
         {
           "name": "Unknown_8010658C",
           "size": "64",
           "metadata": {},
-          "address": "6224"
+          "address": "5168"
         },
         {
           "name": "Unknown_801065CC",
           "size": "20",
           "metadata": {},
-          "address": "6288"
+          "address": "5232"
         },
         {
           "name": "Unknown_801065E0",
           "size": "36",
           "metadata": {},
-          "address": "6308"
+          "address": "5252"
         },
         {
           "name": "Unknown_80106604",
           "size": "416",
           "metadata": {},
-          "address": "6344"
+          "address": "5288"
         },
         {
           "name": "Unknown_801067A4",
           "size": "208",
           "metadata": {},
-          "address": "6760"
+          "address": "5704"
         },
         {
           "name": "Unknown_80106874",
           "size": "464",
           "metadata": {},
-          "address": "6968"
+          "address": "5912"
         },
         {
           "name": "Unknown_80106A44",
           "size": "40",
           "metadata": {},
-          "address": "7432"
+          "address": "6376"
         },
         {
           "name": "Unknown_80106A6C",
           "size": "136",
           "metadata": {},
-          "address": "7472"
+          "address": "6416"
         },
         {
           "name": "Unknown_80106AF4",
           "size": "16",
           "metadata": {},
-          "address": "7608"
+          "address": "6552"
         },
         {
           "name": "Unknown_80106B04",
           "size": "16",
           "metadata": {},
-          "address": "7624"
+          "address": "6568"
         },
         {
           "name": "Unknown_80106B14",
           "size": "32",
           "metadata": {},
-          "address": "7640"
+          "address": "6584"
         },
         {
           "name": "Unknown_80106B34",
           "size": "1760",
           "metadata": {},
-          "address": "7672"
+          "address": "6616"
         },
         {
           "name": "Unknown_80107214",
           "size": "640",
           "metadata": {},
-          "address": "9432"
+          "address": "8376"
         },
         {
           "name": "Unknown_80107494",
           "size": "636",
           "metadata": {},
-          "address": "10072"
+          "address": "9016"
         },
         {
           "name": "Unknown_80107710",
           "size": "640",
           "metadata": {},
-          "address": "10708"
+          "address": "9652"
         },
         {
           "name": "Unknown_80107990",
           "size": "132",
           "metadata": {},
-          "address": "11348"
+          "address": "10292"
         },
         {
           "name": "Unknown_80107A14",
           "size": "68",
           "metadata": {},
-          "address": "11480"
+          "address": "10424"
         },
         {
           "name": "Unknown_80107A58",
           "size": "252",
           "metadata": {},
-          "address": "11548"
+          "address": "10492"
         },
         {
           "name": "Unknown_80107B54",
           "size": "40",
           "metadata": {},
-          "address": "11800"
+          "address": "10744"
         },
         {
           "name": "Unknown_80107B7C",
           "size": "40",
           "metadata": {},
-          "address": "11840"
+          "address": "10784"
         },
         {
           "name": "Unknown_80107BA4",
           "size": "104",
           "metadata": {},
-          "address": "11880"
+          "address": "10824"
         },
         {
           "name": "Unknown_80107C0C",
           "size": "32",
           "metadata": {},
-          "address": "11984"
+          "address": "10928"
         },
         {
           "name": "Unknown_80107C2C",
           "size": "232",
           "metadata": {},
-          "address": "12016"
+          "address": "10960"
         },
         {
           "name": "Unknown_80107D14",
           "size": "120",
           "metadata": {},
-          "address": "12248"
+          "address": "11192"
         },
         {
           "name": "Unknown_80107D8C",
           "size": "48",
           "metadata": {},
-          "address": "12368"
+          "address": "11312"
         },
         {
           "name": "Unknown_80107DBC",
           "size": "208",
           "metadata": {},
-          "address": "12416"
+          "address": "11360"
         },
         {
           "name": "Unknown_80107E8C",
           "size": "720",
           "metadata": {},
-          "address": "12624"
+          "address": "11568"
         },
         {
           "name": "Unknown_8010815C",
           "size": "32",
           "metadata": {},
-          "address": "13344"
+          "address": "12288"
         },
         {
           "name": "Unknown_8010817C",
           "size": "144",
           "metadata": {},
-          "address": "13376"
+          "address": "12320"
         },
         {
           "name": "Unknown_8010820C",
           "size": "16",
           "metadata": {},
-          "address": "13520"
+          "address": "12464"
         },
         {
           "name": "Unknown_8010821C",
           "size": "1232",
           "metadata": {},
-          "address": "13536"
+          "address": "12480"
         },
         {
           "name": "Unknown_801086EC",
           "size": "224",
           "metadata": {},
-          "address": "14768"
+          "address": "13712"
         },
         {
           "name": "Unknown_801087CC",
           "size": "16",
           "metadata": {},
-          "address": "14992"
+          "address": "13936"
         }
       ],
       "metadata": {

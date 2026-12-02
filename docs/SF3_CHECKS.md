@@ -1173,6 +1173,38 @@ their own whole168/244 native-context, GP, canonical and private-
 hold gates before any definition selection or compilation.
 No future C or callback-ABI credit is taken here.
 
-See the [shared-code batch](SHARED_CODE.md) for the fifty-seven independently
+Round 107 resolves only the public `68138047906da2c297b44708167c831e288f0eb6`
+event-control lead: source `27610587bfe41921f2e6beb557b3689f568ee9ac`,
+header `61cd0c0d7be3b07155171cfbe28da560f42e5612` and ledger
+`f40cbb8ff18d64235229022549fe412ee88f5b59` are Git-blob authenticated.
+BEFORE selecting its three definitions, whole168 at actual `0x801050B4`
+/ January `0x80102CB4` is independently unique on all three inputs.
+Both original MAP orders give128/12/16/12; six GP fields, genuine
+JAL84 address, all remaining words, real startup GP/BSS and canonical
+plus483 prior private JSON native-function interval gates are checked.
+The callee remains an address reference, not an independently verified
+identity, body, type or ABI. The generic pause28 still repeats twice
+per input and is not the root identity proof.
+
+Own MAP labels `gLockoutEventProcessing` at `0x8011D324` and
+`gSEventsPaused` at `0x8011D328` co-bind separate actual minimum4
+words `0x8011F47C` / `0x8011F480`. Parent stores40/100 and Unlock128
+bind the first; Pause144/Unpause156 bind the second; parent head32
+is a third reference-only word. Both public word identifiers and the
+include are the only adaptations; file externs are mirrored for the
+existing extractor. These are authored unsigned word/void store
+views, not original SDK types, booleans, return/status/units, owner,
+storage class, initial-value or ABI claims. Both words precede BSS,
+not claimed zeroed by it. FIRST ordinary private and identical FIRST
+public whole12/16/12 C match all three inputs using default CDK/G8
+and the existing native SDA profile/real GP, without variants,
+forcing, new types, flags or tools. All ten instructions including
+real return-delay NOPs are reachable; no alignment, parent128,
+callee, boot or data receives extra C credit. SF3-derived totals
+become60 main /4,544 bytes; all267 prior C rows, bodies and APIs
+remain unchanged. XA setter20/constructor24 stay metadata-only
+queued leads; private SDK/math/scalar/frame/GPU holds remain untouched.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

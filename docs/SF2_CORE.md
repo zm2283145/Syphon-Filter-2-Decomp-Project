@@ -198,7 +198,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 184 routines add **21,388 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,308 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,348 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2000,6 +2000,18 @@ The word is before the startup BSS range, not claimed zeroed
 by it. Only28 receives new C credit; native parent296, callees,
 boot and data remain references. Own184 /21,388 bytes and all
 earlier private holds remain unchanged.
+
+Round 107 adds only three separately attributed SF3-derived event
+controls totaling40 bytes at actual `0x80105134`, `0x80105140` and
+`0x80105150`, January `0x80102D34`, `0x80102D40` and `0x80102D50`.
+Their identity is the whole independently unique168-byte parent/control
+context, not the repeated generic pause pair. Own MAP labels
+`gLockoutEventProcessing` / `gSEventsPaused` bind separate minimum4
+full-word views at actual `0x8011F47C` / `0x8011F480`. Only zero/one/zero
+stores receive C credit; parent128, its JAL84 callee, boot and data
+remain references. Neither word is in the startup BSS range; no
+original C types, initial values, owner or formal SDK ABI follow.
+Own184 /21,388 bytes and all private holds remain unchanged.
 
 Rebuild against the local retail executable:
 
