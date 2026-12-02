@@ -2735,8 +2735,12 @@ the three hook slots, all naturally aligned to four. No bounds/null guards,
 original layout, ownership, lifetime or formal callback ABI is invented.
 
 SF3's native 72-byte metadata supplied a semantic lead, not imported C.
-SF2 stores the three raw words **before** dereferencing/updating object flags;
-SF3's described ordering is different. No peer private C body was read.
+SF2 saves the indexed object address, then stores the three raw words
+**before** dereferencing/updating object flags. SF3's subsequent native report
+describes the same order. The earlier comparison overinterpreted an unordered
+peer summary, not an independently established cross-game difference.
+This provenance correction changes no SF2 source, API or binary, and no peer C
+body was read or imported.
 The first ordinary private and identical public C each match all 72 bytes
 on all three SF2 inputs with CDK G8/default adapter G0, no GP and no variants.
 
