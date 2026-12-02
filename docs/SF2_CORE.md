@@ -2698,3 +2698,49 @@ Own main becomes 223 functions / 22,760 bytes; combined main becomes
 324 / 29,380. Shared main stays 6,620 bytes, overlay code 20,056,
 initialized data 2,032 and all 22 unique partial mission scopes across
 43 placements remain target-only. The legacy INIT52 alias is not added again.
+
+## Resumed round 148: native NPC hook installer
+
+`npcSetupHooks` reproduces the complete 72 bytes at retail `0x80077658`,
+January `0x80076798`, with hashes
+`0df40c7ca772094cade80cd96f4f293f68741d27362e6b0c342aae6ad125c8a2` and
+`52d325d872f24930645995eb27ddf9861d34911f8621a4b45a3f1dd58608dc37`.
+Both map occurrences name the original 72-byte interval. All three full
+executables, real startup/GP pins, previous JR/delay and next prologue were
+checked. Only four real absolute LUI/load-or-store address pairs differ;
+the complete remaining instructions and side-effect order are identical.
+The routine has no calls or GP references and includes its store delay slot.
+
+Before C, 519 canonical rows and 1,990 recursive JSON receipts were audited.
+The only three conservative interval/MAX observations were this new native
+receipt's three exact-image roots, explicitly with zero C attempts/credit.
+No prior same-image C/hold was found. Complete ALL3 payload raw direct-transfer
+and address-word scans found no root/interior incoming observations.
+Independently, GARAGE's complete 1,496-byte native reference caller forms
+A1/A2/A3 as `0x8014B990`, `0x8014BEDC`, `0x8014C6F0` before its real JAL at
+file `0x744` to this retail entry; signed LH at `0x738` supplies A0.
+This proves a raw four-argument reference, not original callback signatures
+or runtime registration/invocation.
+
+The existing `gGobjArray` pointer-word binding was cross-checked with both
+map occurrences and canonical `SysPostMessage`'s complete old ELF and both
+actual inputs. The native root reads the indexed object address, stores full
+A1/A2/A3 words to `0x80134ABC`, `0x80134AB4`, `0x80134AB8`, then follows the
+object's address at offset 28 and ORs `0x40000` into pointee word 4.
+January maps the three destinations to offsets 8/0/4 from `npcIQHookTable`
+at `0x8013605C`. These are three observed word slots, not a recovered original
+table declaration or capacity. Minimum views are four bytes for the pointer
+and indexed words, 32 for the object, eight for the flags pointee, and 12 for
+the three hook slots, all naturally aligned to four. No bounds/null guards,
+original layout, ownership, lifetime or formal callback ABI is invented.
+
+SF3's native 72-byte metadata supplied a semantic lead, not imported C.
+SF2 stores the three raw words **before** dereferencing/updating object flags;
+SF3's described ordering is different. No peer private C body was read.
+The first ordinary private and identical public C each match all 72 bytes
+on all three SF2 inputs with CDK G8/default adapter G0, no GP and no variants.
+
+Own main becomes 224 functions / 22,832 bytes; combined main becomes
+325 / 29,452. Overlay code stays 20,096, including the separately published
+GARAGE40 mission match; data stays 2,032. This round adds no mission/caller,
+global/data, duplicate-copy or legacy INIT52 credit.
