@@ -2578,3 +2578,45 @@ Four short wrappers now rebuild exactly on both retail discs:
 prototype counterparts. Each differs from retail in exactly one relocated
 call instruction; the callee symbols in the reconstructed C remain explicit
 address labels where their original names are not established.
+
+## Resumed round 139: camera list flush
+
+Independently authored `EGSDisplayFlushCamera` reproduces the complete 72 bytes
+at retail `0x8001792C`, January `0x8001789C`. The respective SHA-256 values are
+`3471e473aa10004c8d906e284b2b79cff381426858b965a19b8ace4f71c529a5`
+and `34a8b0da33260765330d65e2acee80ae90acd4c406a96f87227caca482d3ed91`.
+Before C, the whole 124-byte root/FogScrim20/NoSort32 context and the
+canonical 88-byte `EGSListFlush` provider are each unique on both retail
+discs and January. Both prototype MAP orders independently establish the
+72/88 boundaries, and direct-call sites `0x80016B8C` / `0x80016ACC` identify
+the entry. Complete input hashes, boot GP and 515 current rows plus 1,864
+current/prior metadata files are checked without reading held C.
+
+The initial conservative audit is preserved. Nine apparent overlaps are
+existing Text44 actual addresses compared with coincident January coordinates;
+their complete actual target hashes independently identify the correct image.
+The remaining record is failed Fuzzy emission: its explicitly recorded
+64-byte native target ends at the next MAP-established entry, whereas its
+nonmatching 68-byte compiler output is not a larger native interval.
+Only these exact hash-pinned records are qualified, without general
+metadata skips, width/mask changes, source variants or held-body retries.
+The failed Fuzzy body remains stopped, unshared and uncredited.
+
+FIRST ordinary private 10.2037369s and identical FIRST public 13.0411858s
+reproduce whole 72 on all three inputs with existing CDK/G8/default-G0.
+The byte-pointer input is a naturally word-aligned minimum-160-byte view:
+four ordered calls to the existing typed `EGSListFlush` receive base offsets
+140, 144, 148 and 152, followed by one full word-zero store at 156.
+This preserves call order and potential aliasing without a root guard,
+GP access or indirect call. It does not establish original object/head/field
+types, layout, owner, array size, count, capacity, units, formal prototype,
+return, ABI or lifetime/runtime guarantees. All 18 instructions, including
+the real JR64/NOP68 delay, are reachable; no padding is credited.
+Only the new root earns 72 C bytes. Existing provider88/reference20/32,
+native removal entry, caller, boot and data earn none.
+
+Own SF2 main totals become 221 functions / 22,604 bytes. Shared main remains
+6,620 bytes; combined main is 322 / 29,224. Overlay code stays 20,056,
+initialized data 2,032 and all 22 unique partial mission scopes across
+43 placements remain target-only. The legacy INIT52 alias remains included
+in the overlay total, not added again for its separately validated ledger row.

@@ -885,6 +885,7 @@ void EGSDisplayRegisterLevel(uint32_t value);
 void SYSGameInit(void);
 void EGSDisplayRegisterFogScrim(uint32_t value);
 void EGSDisplayTextOverMovies(uint8_t *display, uint8_t enabled);
+void EGSDisplayFlushCamera(uint8_t *display);
 uint32_t sf_level_model_lookup_call_view(SfAddress header, uint32_t value,
                                        uint32_t *output);
 uint32_t LevelGetMenuHogHeader(void);
