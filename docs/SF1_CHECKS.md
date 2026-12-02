@@ -808,3 +808,13 @@ native SDA/real GP. No SF1 body/tooling is selected or credited;
 the new public SF1 access-width tooling is metadata-only,
 not permission to retry mixed-GP/farword/math/SDK holds.
 SF1-derived totals and all private bodies stay unchanged.
+
+Round 129 independently qualifies only public SF3 register-level12
+from full112/referenceInit100 uniqueALL3/BOTHMAP12-100/hashes/
+current289/709 native-JSON/realGP gates before public body/C.
+Generic12 is not identity. First ordinary private and identical
+public complete12 match ALL3/existing CDK/G8/native SDA/realGP,
+no retries/variants/new flags/types/qualifiers/forcing/tools.
+Only full raw A0 is stored to min4 word, no original pointee/
+argument/global type/bounds/ABI/runtime guarantee. No SF1
+source/tooling is imported; SF1 totals and private holds stay fixed.

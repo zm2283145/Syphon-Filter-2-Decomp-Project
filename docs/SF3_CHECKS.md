@@ -1638,6 +1638,23 @@ guard/normalization. Only28 counts; canonical72/boot/data/alignment
 add none, all288 old rows/C/APIs/tools/profiles/private holds stay
 unchanged. SF3-derived totals become74 main /5,148.
 
-See the [shared-code batch](SHARED_CODE.md) for the seventy-four independently
+Round 129 independently imports public register-level12 from
+`e6268a78`, source1c5f/headerff30/ledger38ea, only after full112/
+referenceInit100 uniqueALL3/BOTHMAP12-100/full hashes/current289/
+709 native-JSON/realGP gates; generic12 is not identity.
+Five genuine JAL, three GP and one indexed LUI/ADDU/SW carrier
+vary; same-target calls76/84 and all other words/branches/delays
+are fixed. Only include/alias prefixes change. First ordinary
+private7.7012294s/public4.7963643s whole12 match ALL3/existing
+CDK/G8/native SDA/real GP, no retries/variants/newflags-types-
+qualifiers-barriers-forcing-tools. Root fullA0 store once to min4
+word8011ECA0-Jan8011CB08/no call/deref/guard/normalization or
+original types/bounds-owner-priorcontents-formalreturn-ABI/runtime
+guarantee. Reference100/callees/carrier/halfwords/boot/data/alignment
+add zero C; all289 old C/rows/APIs/tools/profiles, own189 /21,488
+and private holds remain unchanged/unread/unretried.
+SF3-derived totals become75 main /5,160.
+
+See the [shared-code batch](SHARED_CODE.md) for the seventy-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

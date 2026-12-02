@@ -177,9 +177,10 @@ the resulting bytes exactly.
 | `LevelRemoveContactMeiXingMsgForRadio` | `0x8002F160` | `0x8002E670` | 68 |
 | `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002F118` | `0x8002E628` | 72 |
 | `EGSDisplaySetTerrainFog` | `0x80016158` | `0x80015CFC` | 28 |
+| `EGSDisplayRegisterLevel` | `0x80012780` | `0x800126F8` | 12 |
 
-Together, the SF1 and SF3 imports account for **6,564 exact main-code bytes** in
-99 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,576 exact main-code bytes** in
+100 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -535,6 +536,37 @@ Fresh full actual build269.694s and every-ELF comparison against
 both actual discs0.257s retain all288 prior complete ELF hashes.
 Measured main totals are288 /28,052, overall289 /28,104;
 the report has1,962 candidates and432 units.
+
+Round 129 independently qualifies public register-level12 from
+`e6268a786c98d86f3ec9376b3fbc57a8b5c4485c`, source
+`1c5f1e3c6285466cb5c5b690cfbfc57896ac2a6c`, header
+`ff3054b411a02e465c609727d993b7be4655c56b`, ledger
+`38ea88757381d7b2c735ed67a6eed146bc0896eb`.
+Before peer body/C, full112 root12/reference Init100 is
+uniqueALL3/BOTHMAP12-100/full executable-MAP hashes/current289/
+709 prior native-JSON/real startup GP. Generic12 is not identity.
+Only three true GP fields, reference LUI44/dynamic ADDU48/SW52
+and five JAL20/28/68/76/84 vary; repeated76/84 fix the same
+entry and all180/20/loop60-to44/register/stack/delay words stay
+fixed. Init100 and its entries/halfwords/carrier are reference only.
+Only include/alias prefixes change. First ordinary private7.7012294s
+and identical first public4.7963643s whole12 match ALL3 with
+existing CDK/G8/native SDA/real GP, no PSX retry/variants/new
+flags/types/qualifiers/asm/barriers/constraints/forcing/tools.
+Full raw A0 is stored once to minimum4 aligned word actual
+`0x8011ECA0`, January `0x8011CB08`, no calls/dereference/
+guard/normalization. Authored uint32/void/word views establish
+no original global/argument/pointee types, bounds, owner/prior
+contents, formal return/prototype/ABI or runtime guarantee.
+Three reachable instructions/SW0/JR4/NOP8/no alignment count.
+Only12 earns C; reference100/callees/carrier/halfwords/boot/data/
+alignment add none. All289 old C/rows/APIs/tools/profiles,
+own189 /21,488 and private holds remain unchanged/unread/unretried.
+SF3-derived totals become75 main /5,160.
+Fresh full actual build286.400s/every-ELF comparison to both
+actual discs0.153s retain all289 prior complete ELF hashes.
+Measured main totals are289 /28,064, overall290 /28,116;
+the report has1,963 candidates and434 units.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

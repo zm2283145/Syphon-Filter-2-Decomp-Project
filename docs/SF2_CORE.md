@@ -203,7 +203,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 189 routines add **21,488 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,052 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **28,064 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2331,6 +2331,28 @@ owner/prior contents, formal return/prototype/ABI, guards or
 normalization are inferred. Canonical72/boot/data/alignment
 add zero C; own189 /21,488 and all288 prior rows/C/APIs/tools/
 profiles and private frame/GPU/math/SDK holds stay unchanged.
+
+Round 129 independently validates public SF3 register-level12
+at actual `0x800126F8`, January `0x80012698`. Before public
+body/C, full112 with native reference Init100 is uniqueALL3,
+with both MAP12/100 extents, executable/MAP hashes, real GP
+and current289/709 prior native-JSON gates. Generic12 is not
+identity. Only three real GP fields, reference LUI44/indexed
+ADDU48/SW52 and five JALs vary; repeated calls76/84 co-bind,
+all180/20/loop60-to44/register/stack/delay words stay fixed.
+Only include/alias prefixes change. First ordinary private
+7.7012294s and identical first public4.7963643s whole12 match
+ALL3 with existing CDK/G8/native SDA/real GP, no retries/new
+flags/types/qualifiers/variants/barriers/forcing/tools.
+The root stores full raw A0 once to aligned minimum4 word
+actual `0x8011ECA0`, January `0x8011CB08`, with no calls,
+dereference, guard or normalization. Authored uint32/void/
+word views imply no original global/argument/pointee types,
+bounds, owner/prior contents, formal return/prototype/ABI
+or runtime guarantee. Reference Init100/callees/halfwords/
+indexed carrier/boot/data/alignment add zero C; all289
+old C/rows/APIs/tools/profiles, own189 /21,488 and all
+private holds remain unchanged/unread/unretried.
 
 Rebuild against the local retail executable:
 
