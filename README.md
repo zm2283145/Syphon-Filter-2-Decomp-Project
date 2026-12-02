@@ -37,8 +37,9 @@ and comparison evidence; the retail game remains the target.
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
 - The 199 SF2 core routines independently reconstructed from its prototype
   map and retail MIPS now add **22,040 exact main-code bytes**. The verified total
-  is **28,616 main bytes** plus **52 overlay bytes**.
-  See [the SF2 core batch](docs/SF2_CORE.md).
+  is **28,616 main bytes** plus **412 overlay bytes**.
+See [the SF2 core batch](docs/SF2_CORE.md) and
+  [the overlay matches](docs/OVERLAY_MATCHES.md).
 
 After each matching round, run the [SF1 reuse check](docs/SF1_CHECKS.md) and
 [SF3 reuse check](docs/SF3_CHECKS.md) to identify newly shared retail bytes.
@@ -52,12 +53,14 @@ The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-P
 tracks `SCUS_944.51_MAIN` with three categories: **main code**, **overlay
 code**, and **overlay data**. The main category covers **1,017,820 bytes** with
 **28,616 bytes** reproduced by authored C (about **2.811%**). Four retail
-overlays add **157,384 scoped code bytes**, currently **52 matched bytes**.
+overlays add **157,384 scoped code bytes**, currently **412 matched bytes**.
 Confirmed initialized `MOVIE.OVL` data adds **4,160 scoped bytes**, currently
 **0 matched bytes**. Unrecovered bytes remain in each denominator; unresolved
 data and BSS are excluded. Main-code function entries are an estimate from
 direct-call targets and exact matches. See [tracker setup](docs/BYTEMATCH.md),
 [main-code evidence](docs/RETAIL_CODE_SCOPE.md), and [overlay boundaries](docs/OVERLAY_CODE_SCOPE.md).
+The [overlay RAM mapping](docs/OVERLAY_RUNTIME_MAPPING.md) records static
+load-address inferences and their remaining verification work.
 
 Locally supplied [developer design documents](docs/DEVELOPER_DOCUMENTS.md)
 provide additional level, script, and behavior leads; their original files

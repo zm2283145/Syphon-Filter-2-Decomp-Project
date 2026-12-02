@@ -150,13 +150,14 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         address = int(function["address"], 16)
         size = function["size"]
         scope_name = function.get("scope", "main_core")
-        if scope_name not in {"main_core", "init_overlay"}:
+        if scope_name not in {"main_core", "init_overlay", "movie_overlay",
+                              "menu_overlay", "title_overlay"}:
             raise ValueError(f"Unknown function scope: {scope_name}")
         if verify_only:
             target = None
         elif scope_name == "main_core":
             target = target_code(image, address, size)
-        elif scope_name == "init_overlay":
+        elif scope_name.endswith("_overlay"):
             overlay_path = executable.parent / function["target_file"]
             overlay = overlay_path.read_bytes()
             if sha(overlay) != function["target_file_sha256"]:
@@ -209,7 +210,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         symbols = [symbol for symbol in elf["symbols"]
                    if symbol["name"] == name and symbol["type"] == 2]
         if len(symbols) != 1 or symbols[0]["value"] != address:
-            raise ValueError(f"Linked function moved from the retail address: {name}")
+            raise ValueError(f"Linked function moved from its configured address: {name}")
         compiled = function_bytes(elf_path, name)
         if target is not None:
             write_text_elf(directory / "target.elf", target, address, name)

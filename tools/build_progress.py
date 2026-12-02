@@ -19,7 +19,7 @@ from match_shared import target_code
 from overlay_progress import expected_overlay_units, verify_overlay_inputs
 
 
-MANIFESTS = ("shared_functions", "sf2_functions")
+MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions")
 
 
 def build(executable):
@@ -122,6 +122,20 @@ def build(executable):
     report_path = output / "report.json"
     subprocess.run([str(objdiff), "report", "generate", "-p", str(output),
                     "-o", str(report_path), "-f", "json-pretty"], cwd=ROOT, check=True)
+    # objdiff omits zero-valued data-match fields for target-only sections.
+    # Record an explicit zero so ByteMatch can display the data denominator.
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    data_rows = [report] + [row for row in report["categories"]
+                            if row["id"] == "overlay_data"] + [
+        row for row in report["units"]
+        if row.get("metadata", {}).get("progress_categories") == ["overlay_data"]
+    ]
+    for row in data_rows:
+        measures = row["measures"]
+        if int(measures.get("total_data", 0)) and "matched_data" not in measures:
+            measures["matched_data"] = "0"
+            measures["matched_data_percent"] = 0.0
+    report_path.write_bytes((json.dumps(report, indent=2) + "\n").encode("utf-8"))
     subprocess.run([sys.executable, "tools/bytematch.py", "--stage-report",
                     str(report_path), "--target-exe", str(executable)], cwd=ROOT, check=True)
     print(f"Staged ByteMatch report from {len(units)} code/data units.")

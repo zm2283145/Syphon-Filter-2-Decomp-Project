@@ -58,6 +58,96 @@
       "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
       "source_path": "src/recovered/frame.c",
       "manifest": "config/shared_functions.json"
+    },
+    {
+      "name": "FaceListGobjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xDC14",
+      "size": 48,
+      "sha256": "8384f01160e844fa152a378f5972f4d61c5d62480d4df219813a4a7d561b5d8d",
+      "source_path": "src/recovered/overlay_init.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "SniperGobjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xDC44",
+      "size": 24,
+      "sha256": "97c1d8384bfb389761545dc15c9c6506234dba855194545ad131c6d6e22ebcc1",
+      "source_path": "src/recovered/overlay_init.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "NIGHTVISIONObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x8530",
+      "size": 28,
+      "sha256": "3ea0cde5e37e8b56d5292c01f340d5a6dddd6af32ceade0fddf92b51d514272f",
+      "source_path": "src/recovered/overlay_init.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "NIGHTVISIONSTRINGSObjInit",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x854c",
+      "size": 16,
+      "sha256": "2d23f0c66282fb7d1e324abdf149bc01c85b2989bb583ab024ecc5f354b19fbe",
+      "source_path": "src/recovered/overlay_init.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "DecDCTBufSize",
+      "file": "BIN/MOVIE.OVL",
+      "offset": "0x1424",
+      "size": 12,
+      "sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+      "source_path": "src/recovered/movie_overlay.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "MovieSetStreamBufferNumSectors",
+      "file": "BIN/MOVIE.OVL",
+      "offset": "0xD00",
+      "size": 16,
+      "sha256": "9bc512834037519be28474c08674ed203c8993e541d291af73a1ed61daf881f8",
+      "source_path": "src/recovered/movie_overlay.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iInitializeSave",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x6434",
+      "size": 44,
+      "sha256": "8b00f6c72073d054649de088f0ab311ce12f593682ead1bdf77d5941889ecdd0",
+      "source_path": "src/recovered/title_overlay.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iStartFirstLevel",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x4540",
+      "size": 44,
+      "sha256": "e07f9aa08e6f291f354d479ac19b14cbf2abd4665858c50058a3b1e7dc437cab",
+      "source_path": "src/recovered/title_overlay_round2.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iExecuteLevel",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x4CD0",
+      "size": 64,
+      "sha256": "4692afacf5ecce2eb9eefd7abb76339e5c6b8ce936e048666564c69518e1a2d7",
+      "source_path": "src/recovered/title_overlay_round2.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iSetupMpPlayer",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9FD4",
+      "size": 64,
+      "sha256": "8337b43c731eda7848193469ecf97368478cbef257e8a75a028c304ed85ef477",
+      "source_path": "src/recovered/title_overlay_round2.c",
+      "manifest": "config/overlay_functions.json"
     }
   ]
 }

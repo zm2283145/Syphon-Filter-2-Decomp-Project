@@ -11,8 +11,8 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 of **1,017,820 bytes**. Pinned PS1 builds reproduce **28,616 main-code bytes**
 from authored C, or about **2.811%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
-**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **52 bytes** in
-`INIT.OVL` are exactly rebuilt from C. The overlay-data category currently
+**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **412 bytes** are
+exactly rebuilt from C (168 `INIT`, 28 `MOVIE`, 216 `TITLE`). The overlay-data category currently
 covers only **4,160 confirmed initialized bytes** in `MOVIE.OVL`, with **zero**
 matched data bytes. Other overlay data boundaries are still under investigation,
 and BSS is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and

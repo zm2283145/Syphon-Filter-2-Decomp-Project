@@ -1,0 +1,164 @@
+{
+  "version": "SCUS_944.51_MAIN",
+  "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "functions": [
+    {
+      "name": "FaceListGobjInit",
+      "scope": "init_overlay",
+      "address": "0x801CA1A4",
+      "size": 48,
+      "target_sha256": "8384f01160e844fa152a378f5972f4d61c5d62480d4df219813a4a7d561b5d8d",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xDC14",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init.c",
+      "linker_symbols": {
+        "FaceListGobjStageOne": "0x80166158",
+        "FaceListGobjStageTwo": "0x801663E0"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SniperGobjInit",
+      "scope": "init_overlay",
+      "address": "0x801CA1D4",
+      "size": 24,
+      "target_sha256": "97c1d8384bfb389761545dc15c9c6506234dba855194545ad131c6d6e22ebcc1",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xDC44",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init.c",
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "NIGHTVISIONObjInit",
+      "scope": "init_overlay",
+      "address": "0x801C4AC0",
+      "size": 28,
+      "target_sha256": "3ea0cde5e37e8b56d5292c01f340d5a6dddd6af32ceade0fddf92b51d514272f",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x8530",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init.c",
+      "linker_symbols": {
+        "gNightVisionGobjID": "0x8011F648"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "NIGHTVISIONSTRINGSObjInit",
+      "scope": "init_overlay",
+      "address": "0x801C4ADC",
+      "size": 16,
+      "target_sha256": "2d23f0c66282fb7d1e324abdf149bc01c85b2989bb583ab024ecc5f354b19fbe",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x854c",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init.c",
+      "linker_symbols": {
+        "gNPCNightVisionStringsGobjID": "0x8011F8AC"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "DecDCTBufSize",
+      "scope": "movie_overlay",
+      "address": "0x80144B34",
+      "size": 12,
+      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1424",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_overlay.c",
+      "linker_symbols": {},
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MovieSetStreamBufferNumSectors",
+      "scope": "movie_overlay",
+      "address": "0x801443EC",
+      "size": 16,
+      "target_sha256": "9bc512834037519be28474c08674ed203c8993e541d291af73a1ed61daf881f8",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0xD00",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_overlay.c",
+      "linker_symbols": {
+        "movieStreamBufferSectorCount": "0x80146704"
+      },
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iInitializeSave",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "size": 44,
+      "target_sha256": "8b00f6c72073d054649de088f0ab311ce12f593682ead1bdf77d5941889ecdd0",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x6434",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay.c",
+      "linker_symbols": {
+        "titleModeWord": "0x80156BE4",
+        "titleContinueSaveInitialization": "0x80151C44"
+      },
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iStartFirstLevel",
+      "scope": "title_overlay",
+      "address": "0x801512BC",
+      "size": 44,
+      "target_sha256": "e07f9aa08e6f291f354d479ac19b14cbf2abd4665858c50058a3b1e7dc437cab",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4540",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round2.c",
+      "linker_symbols": {
+        "titleLevelStartState": "0x8011F61C",
+        "titleBeginLevel": "0x8014D580"
+      },
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iExecuteLevel",
+      "scope": "title_overlay",
+      "address": "0x801519D4",
+      "size": 64,
+      "target_sha256": "4692afacf5ecce2eb9eefd7abb76339e5c6b8ce936e048666564c69518e1a2d7",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4CD0",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round2.c",
+      "linker_symbols": {
+        "titleModeWord": "0x80156BE4",
+        "titleLevelStartState": "0x8011F61C",
+        "titleSelectedLevel": "0x801582D4",
+        "titleBeginLevel": "0x8014D580",
+        "titleFinishLevelSelection": "0x8014D008"
+      },
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iSetupMpPlayer",
+      "scope": "title_overlay",
+      "address": "0x80156A6C",
+      "size": 64,
+      "target_sha256": "8337b43c731eda7848193469ecf97368478cbef257e8a75a028c304ed85ef477",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x9FD4",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_round2.c",
+      "linker_symbols": {
+        "titleMpPlayerEntries": "0x80158498",
+        "titleMpPlayerSource": "0x80158764",
+        "titleMpPlayerCopy": "0x800F045C"
+      },
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    }
+  ]
+}

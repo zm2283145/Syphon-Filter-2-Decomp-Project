@@ -21,10 +21,12 @@ def scopes():
 
 def expected_overlay_units():
     code, data = scopes()
-    manifest = json.loads((ROOT / "config/shared_functions.json").read_text(encoding="utf-8"))
     credited = code["credited_exact_c"]
-    if len(credited) != 1:
-        raise ValueError("Unexpected overlay matching-C inventory")
+    manifests = {}
+    for function in credited:
+        path = ROOT / function["manifest"]
+        if path not in manifests:
+            manifests[path] = json.loads(path.read_text(encoding="utf-8"))
     result = []
     names = set()
     for overlay in code["overlays"]:
@@ -52,9 +54,11 @@ def expected_overlay_units():
                                             "size": next_offset - cursor}]})
                 cursor = next_offset
             if function:
-                source = next((row for row in manifest["functions"]
+                manifest_path = ROOT / function["manifest"]
+                source = next((row for row in manifests[manifest_path]["functions"]
                                if row["name"] == function["name"]), None)
-                if (source is None or source.get("scope") != "init_overlay"
+                if (source is None or source.get("scope") !=
+                        f"{Path(filename).stem.lower()}_overlay"
                         or source["target_file"] != filename
                         or int(source["target_file_offset"], 16) != next_offset
                         or source["size"] != function["size"]
@@ -62,6 +66,10 @@ def expected_overlay_units():
                         or source["source_path"] != function["source_path"]
                         or source["target_file_sha256"] != overlay["sha256"]):
                     raise ValueError("Credited overlay C differs from the exact manifest")
+                if (manifest_path.name == "overlay_functions.json"
+                        and not source.get("address_role", "").startswith(
+                            "nominal_link_anchor_only")):
+                    raise ValueError("Overlay link address must not claim a retail load address")
                 result.append({"name": function["name"], "file": filename,
                                "file_offset": next_offset, "size": function["size"],
                                "target_sha256": function["sha256"],
@@ -97,8 +105,8 @@ def expected_overlay_units():
 def verify_overlay_inputs(executable):
     """Check every overlay in the supplied retail disc before report staging."""
     code, data = scopes()
-    if executable.name != "SCUS_944.51":
-        raise ValueError("Expected the retail executable beside BIN/*.OVL")
+    if executable.name not in {"SCUS_944.51", "SCUS_944.92"}:
+        raise ValueError("Expected a retail executable beside BIN/*.OVL")
     binaries = {}
     for overlay in code["overlays"]:
         path = executable.parent / overlay["file"]

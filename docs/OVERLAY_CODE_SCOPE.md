@@ -10,11 +10,11 @@ offsets differ from retail and are not copied into the retail scope.
 
 | Overlay | Retail code offsets | Code bytes | Currently exact C bytes |
 | --- | --- | ---: | ---: |
-| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 52 |
+| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 168 |
 | `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 0 |
-| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 0 |
-| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 0 |
-| **Total** | | **157,384** | **52** |
+| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 28 |
+| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 216 |
+| **Total** | | **157,384** | **412** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The
@@ -38,12 +38,12 @@ these retail file offsets are **not** runtime load addresses. The retail
 main executable contains copies of some overlay files, but their locations
 inside that executable are likewise copy views.
 
-The only currently credited overlay C function is `EGSFrameLinkParent`:
-`src/recovered/frame.c`, `BIN/INIT.OVL` offset `0xDE7C`, 52 bytes, target
-SHA-256 `d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7`.
-Its existing exact-match entry is in `config/shared_functions.json`.
-Everything else in these code intervals remains target-only. Prototype exact
-hits or plausible disassembly do not receive C credit.
+The credited C functions are listed in `config/shared_functions.json` and
+`config/overlay_functions.json`, with a [match summary](OVERLAY_MATCHES.md).
+Each is compiled against the exact retail
+overlay bytes before ByteMatch counts it. Everything else in these intervals
+remains target-only. Prototype exact hits or plausible disassembly do not
+receive C credit.
 
 `config/overlay_code_scope.json` pins each entire retail overlay SHA-256, code
 interval, and code-region SHA-256. To validate both locally extracted retail
@@ -56,5 +56,5 @@ python tools/overlay_code_scope.py --verify
 For this repository's local extraction, retail Disc 1 is
 `analysis/disc1/extracted` and retail Disc 2 is `analysis/disc3/extracted`;
 `analysis/disc2` contains a prototype. The tool reports 157,384 scoped code
-bytes, 52 linked exact C bytes, and 157,332 target-only code bytes. Its SHA
+bytes, 412 linked exact C bytes, and 156,972 target-only code bytes. Its SHA
 and manifest checks do not replace the project's compiler comparison gate.

@@ -21,6 +21,8 @@ jobs:
         run: python tools/match_shared.py --verify
       - name: Rebuild SF2 core routines from C
         run: python tools/match_shared.py --verify --manifest config/sf2_functions.json
+      - name: Rebuild SF2 overlay routines from C
+        run: python tools/match_shared.py --verify --manifest config/overlay_functions.json
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

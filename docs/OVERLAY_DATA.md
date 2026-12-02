@@ -20,6 +20,14 @@ excluded from data progress. A prototype match identifies a section boundary;
 it does **not** mean source has been reconstructed. Matched overlay data remains
 **zero bytes**.
 
+The January map places `gNumDecodingBuffers` at `.data + 0x1C` and
+`gRingBufferNumSectors` at `.data + 0x34`. Retail code stores to their apparent
+counterparts at `0x801466EC` and `0x80146704`. Subtracting the matching file
+offsets (`0x459C` and `0x45B4`) independently gives `0x80142150` as a
+**candidate MOVIE load base**. A third `gMovieOpenFlag` reference to
+`0x80146710` agrees with `.data + 0x40`. This is a cross-checked static
+inference; a loader trace would establish the runtime mapping directly.
+
 ## Still unresolved
 
 - `INIT.OVL`: disassembly locates a pointer table at `0xFEF8`, a candidate
@@ -33,5 +41,5 @@ it does **not** mean source has been reconstructed. Matched overlay data remains
 
 The unresolved ranges are deliberately absent from the confirmed data scope.
 No zero-filled BSS or unverified region should increase a ByteMatch matched
-byte count. The retail file offset should not be treated as a runtime address;
-that mapping requires separate evidence from the loader.
+byte count. Retail file offsets are not runtime addresses; the candidate MOVIE
+mapping above needs direct loader corroboration.

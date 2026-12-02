@@ -166,7 +166,8 @@ def validate_report(report, expected_total, config):
     if total != expected_code or not 0 <= matched <= total:
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     if (int(measures.get("total_data", -1)) != expected_data
-            or int(measures.get("matched_data", 0)) != 0):
+            or int(measures.get("matched_data", -1)) != 0
+            or float(measures.get("matched_data_percent", -1)) != 0):
         raise ValueError("Objdiff data totals do not match the confirmed overlay scope")
     units = report.get("units")
     expected = [{**unit, "kind": "code", "category": "main_code"}
@@ -186,7 +187,9 @@ def validate_report(report, expected_total, config):
                              else "total_data", -1)) != planned["size"]
                 or int(measures.get("matched_code", 0)) !=
                 (planned["size"] if planned["recovered"] else 0)
-                or int(measures.get("matched_data", 0)) != 0
+                or int(measures.get("matched_data", -1 if planned["kind"] == "data" else 0)) != 0
+                or (planned["kind"] == "data" and
+                    float(measures.get("matched_data_percent", -1)) != 0)
                 or int(measures.get("total_functions", 0)) != len(planned["symbols"])
                 or int(measures.get("matched_functions", 0)) !=
                 (1 if planned["recovered"] else 0)):
@@ -233,7 +236,8 @@ def validate_report(report, expected_total, config):
                 or int(values.get("total_code", 0)) != code_bytes
                 or int(values.get("matched_code", 0)) != matched_bytes
                 or int(values.get("total_data", 0)) != data_bytes
-                or int(values.get("matched_data", 0)) != 0):
+                or int(values.get("matched_data", -1 if data_bytes else 0)) != 0
+                or (data_bytes and float(values.get("matched_data_percent", -1)) != 0)):
             raise ValueError(f"Incorrect {category_id} category totals")
 
     def metadata_only(value):
