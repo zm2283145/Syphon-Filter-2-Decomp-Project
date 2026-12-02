@@ -72,6 +72,19 @@
     {
       "file": "TITLE.OVL",
       "section": "data",
+      "name": "mMpModelFilenames",
+      "start": 44044,
+      "end": 44156,
+      "sha256": "811b6051c7b2b8657335db749005d8d04015d56cf8dc073f6696ce91907264cb",
+      "prototype_file": "jan_2000_title",
+      "prototype_start": 43028,
+      "prototype_end": 43140,
+      "validation": "source_rebuilt_title_mp_model_filenames",
+      "evidence": "Jan MAP bounds 28 pointers between mMpModelFilenames and mMpArenaNames. Every retail pointer targets the same named ASCII filename as the prototype after a 12-byte rdata shift. Typed C rebuilds 112 initialized pointer bytes on both discs; strings are not credited."
+    },
+    {
+      "file": "TITLE.OVL",
+      "section": "data",
       "name": "mTitleModeMovies",
       "start": 44180,
       "end": 44396,
@@ -296,5 +309,5 @@
       "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
     }
   ],
-  "matched_data_bytes": 1640
+  "matched_data_bytes": 1752
 }

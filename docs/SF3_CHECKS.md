@@ -1777,3 +1777,7 @@ remained read-only.
 The corresponding SF3 continuation `b52a680` check again found 310 named
 candidates, 107 unique SF2 main-code hits, and zero uncovered hits. SF3
 stayed read-only.
+
+SF3 continuation `ab4e82d` had 314 named candidates, 107 unique SF2
+main-code hits, and zero uncovered hits in the same round. SF3 remained
+read-only.

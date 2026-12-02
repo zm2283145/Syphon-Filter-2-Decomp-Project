@@ -7,11 +7,11 @@ names, but prototype bytes alone earn no ByteMatch credit.
 
 | Retail overlay | Exact C bytes | Examples |
 | --- | ---: | --- |
-| `INIT.OVL` | 5,264 | `UseObjectTeleportCameraSetup`, `iCalcOffsetOfFireFromObject`, `iObjHasPath` |
-| `MENU.OVL` | 4,468 | `MenuSetPendingStateIfActive`, provisional `MenuFunction_*` routines |
+| `INIT.OVL` | 5,440 | `UseObjectTeleportCameraSetup`, `iCalcOffsetOfFireFromObject`, `iObjHasPath` |
+| `MENU.OVL` | 5,060 | `MenuSetPendingStateIfActive`, provisional `MenuFunction_*` routines |
 | `MOVIE.OVL` | 1,056 | `MovieClose`, `MovieRewind`, `MoviePause`, `DecDCTin` |
-| `TITLE.OVL` | 2,888 | `iOperationFlush`, `iOperationNext`, `iOperationPop`, `iTitleRestart` |
-| **Total** | **13,676** | |
+| `TITLE.OVL` | 3,304 | `iOperationFlush`, `iOperationNext`, `iOperationPop`, `iTitleRestart` |
+| **Total** | **14,860** | |
 
 The complete, current function list with file offsets, sizes, hashes, and
 sources is `credited_exact_c` in `config/overlay_code_scope.json`. The linked
@@ -45,3 +45,8 @@ python tools/overlay_code_scope.py --verify
 
 CI uses `--verify` and the tracked target hashes because retail game files
 stay outside Git.
+
+`iSetupNamer` resets the retail word at `0x80156BE4`. The January map and
+other retail TITLE references identify that word as `mCurItem`; the adjacent
+`mTitleModeStackDepth` is at `0x80156BE0`. The linked source now uses the
+correct symbol while retaining the exact retail bytes.

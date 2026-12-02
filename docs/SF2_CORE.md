@@ -2543,3 +2543,10 @@ seven instructions, with retail using `+0x160` where the prototype uses
 `+0x15C`. Both natural C routines rebuild their 28 retail bytes exactly
 on Disc 1 and Disc 2. The complete struct layouts and global name remain
 unresolved.
+
+`ResetProbTimers` at `0x8004B9DC` clears observed state fields at `+0x3E`
+and `+0xDC`, stores `0x80000000` at `+0xE0`, and copies a global word to
+`+0xE4`. Seven of eight instructions match the January prototype interval
+at `0x8004B460`; only the global address differs. Natural C rebuilds all
+32 retail bytes exactly on both discs. The full state layout and global
+name remain unresolved.

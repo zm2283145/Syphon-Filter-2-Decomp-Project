@@ -939,3 +939,8 @@ hits. Its source ledger had changed since build; SF1 remained read-only.
 After the following 820-byte SF2 overlay code batch, the SF1 continuation
 `d2801a2` check again found 223 exact functions, 24 unique SF2 main-code
 hits, and zero uncovered hits. SF1 stayed read-only.
+
+After the `ResetProbTimers` main match and 1,088-byte overlay code batch,
+SF1 continuation `d2801a2` had 223 exact functions, 24 unique SF2
+main-code hits, and zero uncovered hits. Its source ledger had changed since
+build; SF1 remained read-only.

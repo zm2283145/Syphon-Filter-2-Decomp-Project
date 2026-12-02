@@ -282,6 +282,38 @@ def verify_title_pointer_group(section: dict, region: bytes, prototype: bytes,
             raise ValueError(f"TITLE {name} target changed: {symbol}")
 
 
+def verify_title_mp_model_filenames(section: dict, region: bytes, prototype: bytes,
+                                    map_bytes: bytes, retail: bytes, manifest: dict) -> None:
+    """Check all 28 mapped pointers against their actual model filenames."""
+    if (section["start"], section["end"], section["prototype_start"],
+            section["prototype_end"]) != (0xAC0C, 0xAC7C, 0xA814, 0xA884):
+        raise ValueError("TITLE model filename table boundaries changed")
+    names = map_symbol_addresses(map_bytes)
+    if ("mMpModelFilenames" not in names.get(0x801576D4, set())
+            or "mMpArenaNames" not in names.get(0x80157744, set())):
+        raise ValueError("TITLE model filename MAP owner or extent changed")
+    if (manifest["symbols"] != {"mMpModelFilenames": "0x8015655C"}
+            or len(manifest["external_symbols"]) != 28):
+        raise ValueError("TITLE model filename linker symbols changed")
+    old = prototype[0xA814:0xA884]
+    if len(old) != 112 or len(region) != 112:
+        raise ValueError("TITLE model filename pointer count changed")
+    seen = set()
+    for index in range(28):
+        old_address = int.from_bytes(old[index * 4:index * 4 + 4], "little")
+        new_address = int.from_bytes(region[index * 4:index * 4 + 4], "little")
+        old_offset, new_offset = old_address - 0x8014CEC0, new_address - 0x8014B950
+        if not (0x28 <= new_offset <= 0xF0 and old_offset == new_offset + 12):
+            raise ValueError("TITLE model filename rdata pointer moved unexpectedly")
+        old_name = prototype[old_offset:prototype.index(0, old_offset)]
+        new_name = retail[new_offset:retail.index(0, new_offset)]
+        symbol = f"mMpModelFile_{new_name.decode('ascii')}"
+        if (old_name != new_name or symbol in seen
+                or manifest["external_symbols"].get(symbol) != f"0x{new_address:08X}"):
+            raise ValueError("TITLE model filename string identity changed")
+        seen.add(symbol)
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -331,6 +363,11 @@ def verify(root: Path, scope: dict) -> dict:
             }[section["name"]]
             manifest = json.loads((root / "config" / f"{manifest_name}.json").read_text())
             verify_title_entry_table(section, region, prototype, references["jan_2000_map"], manifest)
+        elif validation == "source_rebuilt_title_mp_model_filenames":
+            prototype = references[section["prototype_file"]]
+            manifest = json.loads((root / "config/title_mp_model_filenames_data.json").read_text())
+            verify_title_mp_model_filenames(section, region, prototype,
+                                            references["jan_2000_map"], data, manifest)
         elif validation == "source_rebuilt_title_pointer_group":
             prototype = references[section["prototype_file"]]
             manifest_name = {
@@ -388,6 +425,7 @@ def verify(root: Path, scope: dict) -> dict:
         "mMpScorePtr_mMpTimePtr": ("config/title_mp_score_time_ptrs_data.json", "tools/match_title_mp_score_time_ptrs.py"),
         "mMpVolumePtrs": ("config/title_mp_volume_ptrs_data.json", "tools/match_title_mp_volume_ptrs.py"),
         "mMpPlayerHandicapPtr": ("config/title_mp_handicap_ptrs_data.json", "tools/match_title_mp_handicap_ptrs.py"),
+        "mMpModelFilenames": ("config/title_mp_model_filenames_data.json", "tools/match_title_mp_model_filenames.py"),
         "movieGlobals": ("config/movie_data_globals.json", "tools/match_movie_globals.py"),
         "mMpModes": ("config/title_mp_modes_data.json", "tools/match_title_mp_modes.py"),
         "mModes": ("config/title_modes_data.json", "tools/match_title_modes.py"),

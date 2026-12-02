@@ -4,6 +4,19 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "ResetProbTimers",
+      "scope": "main_core",
+      "address": "0x8004B9DC",
+      "size": 32,
+      "target_sha256": "86e3deeb0d44b8f41f1b7167029debb09e61fc319e2986a0a7cbb1d3204784ad",
+      "source_path": "src/recovered/reset_prob_timers.c",
+      "linker_symbols": {
+        "sf_prob_timer_word_8011f604": "0x8011F604"
+      },
+      "assembler_flags": [],
+      "evidence": "January SF2 SYPHON.MAP bounds ResetProbTimers at prototype 0x8004B460 as 32 bytes. Seven of eight instructions match the retail direct-JAL target at 0x8004B9DC; only the loaded global address changes. The instruction shape is unique among uncredited retail direct-call targets. Natural C rebuilds all 32 bytes exactly on both NTSC-U retail discs. The four observed state fields and global value role are partial layout evidence only."
+    },
+    {
       "name": "NPCGetGeneratorNumRemaining",
       "scope": "main_core",
       "address": "0x800801C8",

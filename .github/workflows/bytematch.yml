@@ -53,6 +53,8 @@ jobs:
         run: python tools/match_title_mp_volume_ptrs.py --verify
       - name: Rebuild TITLE handicap pointers from C
         run: python tools/match_title_mp_handicap_ptrs.py --verify
+      - name: Rebuild TITLE model filename pointers from C
+        run: python tools/match_title_mp_model_filenames.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

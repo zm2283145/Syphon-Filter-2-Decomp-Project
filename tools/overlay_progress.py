@@ -100,6 +100,7 @@ def expected_overlay_units():
         "mMpScorePtr_mMpTimePtr": ("src/recovered/title_mp_score_time_ptrs.c", "title_mp_score_time_ptrs_data"),
         "mMpVolumePtrs": ("src/recovered/title_mp_volume_ptrs.c", "title_mp_volume_ptrs_data"),
         "mMpPlayerHandicapPtr": ("src/recovered/title_mp_handicap_ptrs.c", "title_mp_handicap_ptrs_data"),
+        "mMpModelFilenames": ("src/recovered/title_mp_model_filenames.c", "title_mp_model_filenames_data"),
     }
     for section in data["confirmed_data"]:
         filename, start, end = (section["file"], section["start"], section["end"])

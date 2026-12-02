@@ -68,6 +68,7 @@ def build(executable):
     subprocess.run([sys.executable, "tools/match_title_mp_score_time_ptrs.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_mp_volume_ptrs.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_mp_handicap_ptrs.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_title_mp_model_filenames.py"], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
@@ -117,7 +118,8 @@ def build(executable):
                           "controllerAssignments": "movies.bin",
                           "mMpScorePtr_mMpTimePtr": "movies.bin",
                           "mMpVolumePtrs": "movies.bin",
-                          "mMpPlayerHandicapPtr": "movies.bin"}[unit["name"]]
+                          "mMpPlayerHandicapPtr": "movies.bin",
+                          "mMpModelFilenames": "movies.bin"}[unit["name"]]
                 compiled = (ROOT / "local/build" / unit["manifest"] / binary).read_bytes()
                 if compiled != payload or sha256(compiled) != unit["target_sha256"]:
                     raise ValueError(f"Source-built {unit['name']} differs from retail data")
