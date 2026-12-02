@@ -94,8 +94,9 @@ and one176-byte local-axes reader, then the204-byte position setter,
 the16-byte SDK video getter,80-byte arccos,88-byte linear-parameter wrapper,
 two MIDI pause stores totaling28 bytes, three event controls totaling40,
 the24-byte XA constructor with20-byte raw callback setter,
-and the24-byte full-word queued-XA predicate.
-All sixty-three C bodies were adapted under SF3's MIT license
+the24-byte full-word queued-XA predicate, and the20-byte signed
+game master-volume getter with40-byte ordered flush-XA wrapper.
+All sixty-five C bodies were adapted under SF3's MIT license
 and independently compiled at the SF2 addresses. Both retail discs match
 the resulting bytes exactly.
 
@@ -164,9 +165,11 @@ the resulting bytes exactly.
 | `snd_XAFunctionsNeeded` | `0x800FB5E4` | `0x800F9274` | 24 |
 | `snd_SetXACallbackFunction` | `0x800FB6C4` | `0x800F9354` | 20 |
 | `SysSoundIsXAQueued` | `0x80090B64` | `0x8008E320` | 24 |
+| `SysSoundGetMasterVolume` | `0x8008F4F4` | `0x8008CCB8` | 20 |
+| `SysFlushXA` | `0x8008F508` | `0x8008CCCC` | 40 |
 
-Together, the SF1 and SF3 imports account for **6,028 exact main-code bytes** in
-88 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,088 exact main-code bytes** in
+90 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -362,6 +365,51 @@ All6 instructions include real JR16/SLTIU1 delay20, not padding.
 Only24 receives C credit; reference56, SDK entry, boot and data
 receive none. All272 prior C rows, bodies, APIs and private holds
 remain unchanged.
+
+Round 110 imports only two standalone public routines:20-byte game
+master-volume getter from SF3 `f78f98fb584d759c30844d5b741c881e5c82a359`,
+source `e0d6c5fbeeaae3878e91c7166147af8552c1f831`, header
+`0de542ae7682250d8d6bc56484bd86c0940c6efb`, ledger
+`d1c58ebc8b453b2c98d256dd797e5502054f466b`; and40-byte flush
+from `4635e8eefb0da7cac3e962ed5c15b8a3182bff09`, source
+`d1f0e9003784fc74c707eb45caac9e951a5b8b78`, header
+`7f643840d1371e69c7fb4ac7a9a8db7e987d96b1`, ledger
+`abb4a9aee11d8b20e3ceaeaadfab9081df9eda6a`. BEFORE public
+definition selection, whole60 is unique on all three own inputs
+at actual `0x8008CCB8`, January `0x8008B3E8`. Both MAP orders
+give20/40, independent SDK112 and canonical Unpause20 are
+freshly native-hash bound, startup GP/BSS and current canonical
+intervals plus524 prior private JSON native-function metadata
+files pass. Only the indexed LUI0/ADDU4/SIGNED LB8 pair and
+genuine root JAL28/36 vary; every other word is fixed.
+
+The getter sign-extends a byte from minimum1 base actual
+`0x8011F1A4`, January `0x8011D05C`, plus FULL unmasked A0
+index. Both MAPs name `mMstrVol`, not an original C declaration
+or capacity. The authored int8 byte-address view, uint32 index
+and int32 result are not unsigned, clamp, low8 index, bounds,
+capacity, allocation, owner, units, scale, status or ABI.
+The following40 preserves two ordered calls to independently
+native-qualified SDK Unprepare112 actual `0x800F93E8`,
+January `0x800F7348`, then existing canonical Unpause20 actual
+`0x800A4A70`, January `0x800A2D54`. SDK112 varies only4 real
+GP fields, real LUI88/SW92 pair and4 genuine JALs; its internal
+callees are addresses only, not callee body/type/callback ABI.
+The nullary SDK call view/void wrapper does not assert original
+SDK prototype, formal return, status, runtime guarantee or ABI.
+Getter20 JR12/NOP16 and flush40 LWra24/SP28/JR32/NOP36 are
+complete reachable instructions, not alignment credit.
+
+Only include and alias prefix change; two file externs are
+mirrored for extraction without new types/tools. FIRST proper
+ordinary private5.4210608s and identical FIRST public7.9122478s
+whole20+40 match all three inputs with EXISTING public PSX
+profiles/default G8/G0/root no GP, without new flags, SDA,
+qualifiers, barriers, asm, variants or forcing. Only60 receives
+C credit; SDK112, canonical Unpause20 and its unchanged barrier
+C, boot and data receive none. No private SDK volume124,
+Unprepare or other held body is read or retried; all273 prior
+C rows, bodies, APIs and private holds remain unchanged.
 
 Round 67 authenticates SF3 `8c0b570` source blobs and independently
 compiles IR-off52, no-IR particle24 and an adapted packet-free80 against

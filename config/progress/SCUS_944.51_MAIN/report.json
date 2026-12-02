@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6936,
+    "fuzzy_match_percent": 2.699495,
     "total_code": "1017820",
-    "matched_code": "27416",
-    "matched_code_percent": 2.6936,
+    "matched_code": "27476",
+    "matched_code_percent": 2.6994948,
     "matched_data_percent": 100.0,
     "total_functions": 1952,
-    "matched_functions": 272,
-    "matched_functions_percent": 13.934426,
+    "matched_functions": 274,
+    "matched_functions_percent": 14.036885,
     "complete_data_percent": 100.0,
-    "total_units": 407
+    "total_units": 410
   },
   "units": [
     {
@@ -13840,18 +13840,18 @@
       }
     },
     {
-      "name": "Unrecovered_80087DEC_8008D804",
+      "name": "Unrecovered_80087DEC_8008CCB8",
       "measures": {
-        "total_code": "23064",
+        "total_code": "20172",
         "matched_data_percent": 100.0,
-        "total_functions": 36,
+        "total_functions": 25,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "23064",
+          "size": "20172",
           "metadata": {}
         }
       ],
@@ -14005,72 +14005,152 @@
           "size": "72",
           "metadata": {},
           "address": "20100"
-        },
+        }
+      ],
+      "metadata": {
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SysSoundGetMasterVolume",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8008CCB8",
+          "name": ".text",
           "size": "20",
-          "metadata": {},
-          "address": "20172"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_8008CCCC",
-          "size": "40",
+          "name": "SysSoundGetMasterVolume",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "20192"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_master_volume_get.c"
+      }
+    },
+    {
+      "name": "SysFlushXA",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysFlushXA",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sound_xa_flush.c"
+      }
+    },
+    {
+      "name": "Unrecovered_8008CCF4_8008D804",
+      "measures": {
+        "total_code": "2832",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2832",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8008CCF4",
           "size": "220",
           "metadata": {},
-          "address": "20232"
+          "address": "0"
         },
         {
           "name": "Unknown_8008CDD0",
           "size": "1100",
           "metadata": {},
-          "address": "20452"
+          "address": "220"
         },
         {
           "name": "Unknown_8008D21C",
           "size": "668",
           "metadata": {},
-          "address": "21552"
+          "address": "1320"
         },
         {
           "name": "Unknown_8008D4B8",
           "size": "228",
           "metadata": {},
-          "address": "22220"
+          "address": "1988"
         },
         {
           "name": "Unknown_8008D59C",
           "size": "220",
           "metadata": {},
-          "address": "22448"
+          "address": "2216"
         },
         {
           "name": "Unknown_8008D678",
           "size": "192",
           "metadata": {},
-          "address": "22668"
+          "address": "2436"
         },
         {
           "name": "Unknown_8008D738",
           "size": "44",
           "metadata": {},
-          "address": "22860"
+          "address": "2628"
         },
         {
           "name": "Unknown_8008D764",
           "size": "60",
           "metadata": {},
-          "address": "22904"
+          "address": "2672"
         },
         {
           "name": "Unknown_8008D7A0",
           "size": "100",
           "metadata": {},
-          "address": "22964"
+          "address": "2732"
         }
       ],
       "metadata": {

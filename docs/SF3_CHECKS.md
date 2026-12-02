@@ -1298,6 +1298,58 @@ commit/file metadata only: source
 native60/canonical/private gates before any definition selection;
 no private SDK volume124 or other held C is reopened.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-three independently
+Round 110 resolves only the distinct game master-volume20 and
+flush-XA40 leads from the two public commits just identified:
+master source `e0d6c5fbeeaae3878e91c7166147af8552c1f831`,
+header `0de542ae7682250d8d6bc56484bd86c0940c6efb`, ledger
+`d1c58ebc8b453b2c98d256dd797e5502054f466b`, and flush commit
+`4635e8eefb0da7cac3e962ed5c15b8a3182bff09`, source
+`d1f0e9003784fc74c707eb45caac9e951a5b8b78`, header
+`7f643840d1371e69c7fb4ac7a9a8db7e987d96b1`, ledger
+`abb4a9aee11d8b20e3ceaeaadfab9081df9eda6a`. All are
+Git-blob authenticated AFTER own whole60 is unique on all
+three inputs at actual `0x8008CCB8`, January `0x8008B3E8`,
+with both original MAP orders20/40, independent SDK112,
+fresh canonical Unpause20, startup GP/BSS, canonical intervals
+and524 prior private JSON native-function metadata files.
+Only the real indexed LUI0/ADDU4/SIGNED LB8 address pair
+and two genuine root JAL28/36 vary; all other words are fixed.
+The preceding76 is not guessed or used as identity context.
+
+The getter loads signed8 into full32 from actual `0x8011F1A4`,
+January `0x8011D05C`, with FULL unmasked A0 index. Its authored
+int8 minimum1 address view, uint32 index and int32 result are
+not unsigned data, clamp, low8 index, bounds, capacity, original
+type, allocation, owner, units, scale, status or ABI. Both
+MAPs name the base `mMstrVol`; the label does not establish a
+declaration, capacity or initial value. Root20 includes all5
+instructions, JR12/NOP16, not alignment.
+
+Flush40 then calls native SDK Unprepare112 at actual
+`0x800F93E8`, January `0x800F7348`, followed by unchanged
+canonical `UnpauseTerrainStream`20 at actual `0x800A4A70`,
+January `0x800A2D54`. Independent full112 is unique on all
+three inputs with only its real GP0/16/48/84 fields, LUI88/SW92
+pair and genuine JAL32/40/52/72 varying, every other word
+fixed. GP0/84 co-bind one full word; its internal four callees
+are address references only, not body, type or callback ABI.
+The authored nullary SDK call view and void wrapper preserve
+two ordered calls, not an original SDK prototype, formal return,
+status or runtime/ABI guarantee. Root40 includes all10
+instructions, LWra24/SP28/JR32/NOP36, not padding.
+
+ONLY include and `sf3_` alias prefix change; file externs are
+mirrored for existing extraction without new types/tools.
+FIRST proper ordinary private5.4210608s and identical FIRST
+public7.9122478s whole20+40 match all three inputs with their
+EXISTING public PSX profiles, default G8/G0/root no GP, without
+new flags, SDA, qualifiers, barriers, asm, variants or forcing.
+Only60 receives C credit: SDK112, canonical Unpause20 and its
+unchanged barrier C, boot and data receive none. No private
+SDK volume124, Unprepare or other held C is read or retried.
+All273 prior rows, bodies and APIs remain unchanged;
+SF3-derived totals become65 main /4,672.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-five independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

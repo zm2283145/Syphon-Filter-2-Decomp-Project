@@ -652,3 +652,11 @@ The latest checked SF1 `484184f8fa8e462d20127dd1612a28d7a673e247`
 remains regional-only metadata, not a new source lead or duplicate
 US C credit. SF1-derived totals stay25 main /1,416 plus overlay52;
 no private SDK or other body is imported or retried.
+
+Round 110 adds only two separately validated SF3-derived game
+sound routines,20+40 bytes. Existing SF1-derived
+`UnpauseTerrainStream`20 is freshly native-hash/MAP bound at
+the second genuine call, but its source and existing barriers
+are neither read, changed nor imported again. Latest SF1
+`484184f8fa8e462d20127dd1612a28d7a673e247` remains regional
+metadata only; SF1 main25 /1,416 plus overlay52 is unchanged.
