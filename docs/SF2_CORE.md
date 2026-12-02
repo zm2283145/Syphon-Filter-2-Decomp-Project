@@ -2504,13 +2504,18 @@ name and match both retail discs.
 The 16-byte direct-JAL target at `0x8008357C` returns a word from
 `0x801348D8`. Its natural C matches both retail discs. The original function
 and global names remain unresolved.
-The 16-byte direct-JAL target at `0x8008D824` returns a sign-extended halfword
-from `0x80134D24`. Its natural C matches both retail discs. The original
-function and global names remain unresolved.
+`SysXAGetQuipID` at `0x8008D824` returns a sign-extended halfword from
+`0x80134D24`. Its natural C matches both retail discs. The January SF2 map
+names the unique same-shape prototype interval. The global name and value
+semantics remain unresolved.
 `SYSMovementInit` at `0x80066B44` clears two GP-relative words. The January
 prototype map places the same four-instruction shape at `0x80066264`, with
 version-specific GP offsets; adjacent `iMovementInfoInitPathInfo` has the same
 retail address shift. The named C matches both retail discs.
+`SetNextTickAllowMsgLongText` at `0x800AA090` raises the unsigned global
+`gNextTickAllowMsgLongText` only when the new value is larger. The January
+prototype has a unique same-shape 32-byte body and names both the routine and
+global. Typed C matches both retail discs.
 `iTranslateString` was later matched using SF3 source and is documented in
 the shared-code batch.
 `iTextGetWindowOffsets` was later independently matched using

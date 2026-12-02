@@ -1014,15 +1014,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "EGSFrameLinkParent",
-      "file": "BIN/INIT.OVL",
-      "offset": "0xde7c",
-      "size": 52,
-      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
-      "source_path": "src/recovered/frame.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "MenuFunction_00F2C",
       "file": "BIN/MENU.OVL",
       "offset": "0xf2c",
@@ -1092,6 +1083,132 @@
       "size": 124,
       "sha256": "404a488c697e0c6c9e9c6578deee6977a7fbc5549d52ad2becd809d0f5b351b0",
       "source_path": "src/recovered/title_overlay_round24.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "InitFunction_07758",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x7758",
+      "size": 144,
+      "sha256": "31e078de7a3f396c2e9a389710498e4905a91360b75a480c039fa363ce0d8178",
+      "source_path": "src/recovered/overlay_init_round57.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "UseObjectTeleportCameraSetup",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x5f34",
+      "size": 164,
+      "sha256": "c221dacae3825914971e706fa96239db3d800955a133915568ed2c74c7e5377b",
+      "source_path": "src/recovered/overlay_init_round58.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iCalcOffsetOfFireFromObject",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x6148",
+      "size": 152,
+      "sha256": "b6feec975c33abd286412970c34a73251209513eaf280e369fa8710d35bf2ff1",
+      "source_path": "src/recovered/overlay_init_round59.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iOperationFlush",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x241C",
+      "size": 60,
+      "sha256": "938cfd515f43842483a2d75005beb23355762941e13d8186e2954486a0720076",
+      "source_path": "src/recovered/title_overlay_round25.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iOperationNext",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x2458",
+      "size": 96,
+      "sha256": "bb1a757367330d6d113114120f5df1b8cc530f6094d9757e2c7b397fe8a34c67",
+      "source_path": "src/recovered/title_overlay_round26.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iOperationPop",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x23A4",
+      "size": 120,
+      "sha256": "dbf0cd267211b4d8e79f5af2778d98361d30846473616ab1f7cd29984dc8e1b4",
+      "source_path": "src/recovered/title_overlay_round27.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iOperationPush",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x2338",
+      "size": 108,
+      "sha256": "6d7180daf0978970b74ba064302018b50130708263b1ab106ba24dea8563cdb6",
+      "source_path": "src/recovered/title_overlay_round28.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iModifyMpController",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x9DE4",
+      "size": 72,
+      "sha256": "2d43ffaa5f7578e404fc328433977d5a9aa14629b539ef1cfa9e49341330a3fc",
+      "source_path": "src/recovered/title_overlay_round29.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iTitleRestart",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x24B8",
+      "size": 156,
+      "sha256": "616675306644b68e81b2d4c5a18256c02414c13b974bddbb87f7e17b3402a371",
+      "source_path": "src/recovered/title_overlay_round30.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xde7c",
+      "size": 52,
+      "sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_path": "src/recovered/frame.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "NPCInitData",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xbdd8",
+      "size": 172,
+      "sha256": "b465149f2bb2e9d7b09b983fb63fdfc7262168de27e1f11cd7dd3b67ff6008f6",
+      "source_path": "src/recovered/overlay_init_round62.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "ObjectMakeMinimumBox",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x5af8",
+      "size": 188,
+      "sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "source_path": "src/recovered/overlay_init_round63.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "AnimateTitleMode",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x1318",
+      "size": 116,
+      "sha256": "bcf1345d1ee9ceab545edcf7c9bcc10b4513fca98b37403feda44c04b176b912",
+      "source_path": "src/recovered/title_overlay_round31.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "ObjectMakeMaximumBox",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x5bb4",
+      "size": 188,
+      "sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+      "source_path": "src/recovered/overlay_init_round65.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

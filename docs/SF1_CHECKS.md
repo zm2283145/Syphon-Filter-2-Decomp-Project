@@ -892,6 +892,10 @@ SF1 continuation `27f2207` read-only: 222 exact functions, 24 unique SF2
 main-code hits, and zero new uncovered hits. Its source ledger had changed
 since its last build, so this check supplies no additional C credit.
 
+After `SetNextTickAllowMsgLongText`, the same SF1 continuation still had
+222 exact functions, 24 unique SF2 main-code hits, and zero uncovered hits.
+Its ledger source had changed since build; no SF1 file was modified.
+
 The new SF2 32-byte target at `0x80017E8C` aligns with the January prototype
 map's `EGSAnimGetFrame` interval at `0x80017E6C`. SF1's recovered
 `EGSAnimGetFrame` uses the same `SfAnim.frame` field at offset `+12`; a typed
@@ -905,3 +909,8 @@ with zero uncovered hits. Its source ledger was current; SF1 remained read-only.
 After the `EGSAnimGetFrame` name update, the same SF1 checkout still had
 222 exact functions, 24 unique SF2 main-code hits, and zero uncovered hits.
 Its ledger source had changed since build; the SF1 checkout remained read-only.
+
+After the `SetNextTickAllowMsgLongText` and current overlay source batch, SF1
+continuation `27f2207` yielded 222 exact functions, 24 unique SF2 main-code
+hits, and zero uncovered hits. Its source ledger had changed since its last
+build. The SF1 checkout was read-only.
