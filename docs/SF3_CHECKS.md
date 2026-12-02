@@ -1584,6 +1584,28 @@ All285 old C/rows/APIs/tools/profiles, own188 /21,480 and
 all private holds remain unchanged.
 SF3-derived totals become72 main /5,048.
 
-See the [shared-code batch](SHARED_CODE.md) for the seventy-two independently
+Round 125 qualifies only public delayed72 from
+`3fd24df6279f59c70626ddde08fe01720814cef5`, source10002/
+headerdf7e/ledgerf0d1. Before public C, complete192 context
+and independent root72 are uniqueALL3 with both MAP72/68/52
+extents, hashes, real GP/BSS and current286/677 prior native-JSON
+gates. Canonical radio68 full hashes, contact-byte/Queue/first-call/
+callback-entry bindings independently fix self and Queue addresses.
+The previously entry-only callback is now independently complete72.
+Only include/alias prefixes change, reusing existing Queue view.
+First ordinary private and identical public whole72 match all
+three inputs with default CDK/G8/G0, no root GP or retries/new
+flags/types/qualifiers/variants/barriers/forcing/tools.
+Minimum1 byte actual8011F6D0/JanuaryD570 nonzero queues self
+raw entry/full1/full0, otherwise another ENTRYONLY gets full0.
+No direct root data store/recursive C call or original bool/XA
+state/units/scheduler/callee-body/prototype-formalreturn-ABI
+claim is made. Only72 counts; canonical radio68, neighbor52,
+callee entries, boot, data and alignment add none. All286
+old C/rows/APIs/tools/profiles, own188 /21,480 and private
+holds stay unchanged; no held52 body or farword data is read.
+SF3-derived totals become73 main /5,120.
+
+See the [shared-code batch](SHARED_CODE.md) for the seventy-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

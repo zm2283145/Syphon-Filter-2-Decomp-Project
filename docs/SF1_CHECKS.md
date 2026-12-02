@@ -764,3 +764,13 @@ No adjoining held52 body is read/imported/retried, no farword
 data contents are read, and no new types/flags/barriers/tools
 are introduced. SF1-derived25 main /1,416 plus overlay52 and
 all private bodies remain unchanged and unretried.
+
+Round 125 separately validates only public SF3-derived delayed72
+after fresh full192/independent72/current286/677 native gates,
+including canonical radio68 hashes and Queue/self-entry bindings.
+New public SF1 `60591f29473c90232a5bcb7a5f60c73a795b88d8`
+square-root caller-pair source-file metadata is checked only;
+names are not assumed to be aliases or matches. No math/SDK
+body, guest C or header definition is read/imported/retried in
+this round. SF1-derived25 main /1,416 plus overlay52 and all
+private holds remain unchanged.

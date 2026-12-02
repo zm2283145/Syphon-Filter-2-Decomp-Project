@@ -175,9 +175,10 @@ the resulting bytes exactly.
 | `LevelDoRestart` | `0x8002E3B8` | `0x8002D8D0` | 68 |
 | `LevelGetModel` | `0x8002E028` | `0x8002D4B4` | 72 |
 | `LevelRemoveContactMeiXingMsgForRadio` | `0x8002F160` | `0x8002E670` | 68 |
+| `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002F118` | `0x8002E628` | 72 |
 
-Together, the SF1 and SF3 imports account for **6,464 exact main-code bytes** in
-97 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,536 exact main-code bytes** in
+98 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -435,6 +436,51 @@ unread/unretried; its GP-range gate and holds are not worked around.
 All285 prior C/rows/APIs/tools/profiles, own188 /21,480 and
 unrelated private holds stay unchanged.
 SF3-derived totals become72 main /5,048.
+
+Round 125 independently validates only public SF3
+`iLevelAddingObjectiveMsgDelayedByXA`72 from
+`3fd24df6279f59c70626ddde08fe01720814cef5`, source
+`10002c8bda8eed56927abf96059fa2c864c0a054`, header
+`df7ee163094ba6c73d9c8207c91e91ebc3e889ce`, ledger
+`f0d1bddf6c8ced1f04918c1140822180c985c4c7`.
+Before public C, full192 callback72/radio68/neighbor52 context
+and independent root72 are each unique on all three SF2 inputs;
+both MAP72/68/52 extents, executable/MAP hashes, real startup
+GP/BSS and current286/677 prior JSON native-interval gates pass.
+Only four genuine GP fields, four real LUI pairs, five JALs
+and closed J40 to56 vary; every other word/branch/delay slot
+stays fixed. Fresh canonical radio68 full hashes and its four
+contact-byte, Queue, first-callee and callback-entry bindings
+independently fix this root's self address and Queue entry.
+Previously callback ENTRYONLY, it is now separately complete72,
+not a borrowed extent or a held C retry.
+
+Only include and alias prefixes change in public C; the existing
+SF2 Queue caller view is reused unchanged. First ordinary private
+10.6372403s and identical first public7.8226117s whole72 match all
+three inputs with default CDK/G8/G0 and no root GP, retry,
+variants, new flags, types, qualifiers, asm, barriers, constraints,
+forcing or tool changes.
+Minimum1 byte actual `0x8011F6D0`, January `0x8011D570`,
+nonzero queues raw self entry actual `0x8002E628`, January
+`0x8002E8B8`, full1 and full0 through existing Queue entry
+actual `0x8002C5EC`, January `0x8002C834`. Zero instead
+calls other ENTRYONLY actual `0x8002E5E0`, January `0x8002E870`,
+with full0. The root makes no direct data store or direct recursive
+C call. These authored byte/void/caller/raw-code-address views
+establish no original bool/XA state, units, scheduler/runtime
+guarantees, callee body, formal return/prototype/callback type or ABI.
+All18 instructions are reachable: closed J40 to56, RA56/SP60/
+JR64/NOP68. Only72 counts; canonical radio68, neighbor52, callee
+entries, boot, data and alignment add none. All286 prior C/rows/
+APIs/tools/profiles, own188 /21,480 and unrelated private holds
+stay unchanged. The separate52 UNLINKED body and math/SDK holds
+remain unread/unretried; no farword data contents are read.
+SF3-derived totals become73 main /5,120.
+Fresh full actual build256.039s and independent every-ELF comparison
+to both actual discs0.217s retain all286 old complete ELF hashes,
+C/rows/APIs/tools/profiles. The measured report has1,961 candidate
+entries and429 units, with main286 /28,016 and overall287 /28,068.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

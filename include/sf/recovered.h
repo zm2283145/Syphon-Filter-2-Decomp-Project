@@ -730,6 +730,8 @@ extern SfAddress sf_level_timer_target_word;
 extern SfAddress sf_level_permanent_hog_word;
 extern int16_t sf_level_death_land_selector;
 extern uint8_t sf_level_contact_message_byte;
+extern uint8_t sf_level_objective_delay_byte;
+void sf_level_objective_delay_call_view(uint32_t value);
 extern uint8_t sf_level_contact_delayed_entry[];
 void sf_level_replace_contact_message_view(uint32_t value);
 void sf_level_contact_queue_view(SfAddress entry, uint32_t second,
@@ -841,6 +843,7 @@ void LevelDoRestart(void);
 uint32_t LevelGetModel(uint32_t value, uint32_t *output);
 int32_t LevelGetDeathLandDistance(void);
 void LevelRemoveContactMeiXingMsgForRadio(void);
+void iLevelAddingObjectiveMsgDelayedByXA(void);
 uint32_t sf_level_model_lookup_call_view(SfAddress header, uint32_t value,
                                        uint32_t *output);
 uint32_t LevelGetMenuHogHeader(void);

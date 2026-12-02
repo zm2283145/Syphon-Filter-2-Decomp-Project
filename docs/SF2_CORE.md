@@ -202,7 +202,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 188 routines add **21,480 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,944 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **28,016 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2256,6 +2256,31 @@ is not read/imported/retried; no farword data contents are read
 and no type, array, address, profile or tooling workaround is used.
 All285 prior C/rows/APIs/tools/profiles, own188 /21,480 and
 unrelated private holds remain unchanged.
+
+Round 125 separately validates public SF3-derived
+`iLevelAddingObjectiveMsgDelayedByXA`72 at actual `0x8002E628`,
+January `0x8002E8B8`. Its previous use was code entry only.
+Before public C, complete callback72/radio68/neighbor52 context192
+and independent root72 are each unique on all three inputs;
+both MAP72/68/52 extents, executable/MAP hashes, real GP/BSS
+and current286/677 prior JSON native-metadata gates pass.
+Fresh canonical radio68 hashes and its contact-byte, Queue,
+first-callee and callback-entry bindings independently fix this
+root's self address and Queue entry. The root reads minimum1
+byte actual `0x8011F6D0`, January `0x8011D570`. Nonzero
+queues its raw self entry, full1 and full0; zero calls the
+other entry with full0. There are no direct root data stores
+or direct recursive C calls. Callee bodies, original byte/bool
+types, XA state, units, scheduler guarantees, formal returns,
+prototypes, callback types and ABI remain unclaimed.
+First ordinary private and identical public complete72 match
+all three inputs with default CDK/G8/G0 and no root GP,
+retry, new flags/types/qualifiers/barriers/forcing/tool changes.
+Only72 earns C credit; canonical radio68, neighbor52, callee
+entries, boot, data and alignment add none. All286 prior
+C/rows/APIs/tools/profiles, own188 /21,480 and unrelated
+private holds remain unchanged; no held52 or math/SDK body
+is read/imported/retried and no farword data contents are read.
 
 Rebuild against the local retail executable:
 
