@@ -202,7 +202,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 188 routines add **21,480 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,876 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,944 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2231,6 +2231,31 @@ Only48 counts; canonical getter12, boot, data and alignment add none.
 All284 old C/rows/APIs/tools/profiles, own187 prefix, shared97
 and every unrelated private hold remain unchanged.
 Own totals become188 /21,480.
+
+Round 124 separately validates public SF3-derived
+`LevelRemoveContactMeiXingMsgForRadio`68 at actual `0x8002E670`,
+January `0x8002E900`. Before public C, complete120 native context
+and independent root68 are each unique on all three SF2 inputs;
+both MAP orders give68/52, executable/MAP hashes, real GP/BSS
+and current285/663 JSON native-metadata gates pass.
+Four genuine LBU/SB fields co-bind byte actual `0x8011F5C4`,
+January `0x8011D46C`; actual delayed entry `0x8002E628` and
+January `0x8002E8B8` point back72 without callback-body/extent
+or original-type claims. First entry-only call receives full0,
+then the root reads the byte; if nonzero it clears0 before
+queueing the delayed entry, full40 and full0. Units, scheduler
+semantics, MeiXing runtime behavior, callback/callee types,
+formal returns, original prototypes and ABI remain unclaimed.
+First ordinary CDK68 differs only in three scheduling words.
+One unchanged existing public PSX profile privately and identically
+publicly matches whole68 with native SDA/real GP, no new flags,
+types, qualifiers, variants, barriers, forcing or tool changes.
+Only68 counts: adjacent52, callback/callee entries, boot, data
+and alignment add none. The separate52 private UNLINKED hold
+is not read/imported/retried; no farword data contents are read
+and no type, array, address, profile or tooling workaround is used.
+All285 prior C/rows/APIs/tools/profiles, own188 /21,480 and
+unrelated private holds remain unchanged.
 
 Rebuild against the local retail executable:
 

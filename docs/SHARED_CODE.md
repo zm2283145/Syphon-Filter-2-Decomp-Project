@@ -174,9 +174,10 @@ the resulting bytes exactly.
 | `LevelTimerSetParameterAndDeath` | `0x8002E7C4` | `0x8002DCD4` | 32 |
 | `LevelDoRestart` | `0x8002E3B8` | `0x8002D8D0` | 68 |
 | `LevelGetModel` | `0x8002E028` | `0x8002D4B4` | 72 |
+| `LevelRemoveContactMeiXingMsgForRadio` | `0x8002F160` | `0x8002E670` | 68 |
 
-Together, the SF1 and SF3 imports account for **6,396 exact main-code bytes** in
-96 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,464 exact main-code bytes** in
+97 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -392,6 +393,48 @@ Only48 earns C credit; getter12, boot, data and alignment add none.
 Shared97 /6,448 and all peer-derived totals remain unchanged.
 All284 prior C/rows/APIs/tools/profiles and unrelated private holds
 stay unchanged.
+
+Round 124 independently validates only public SF3
+`LevelRemoveContactMeiXingMsgForRadio`68 from
+`df47c41af722cab9b25e5b0ec1c5c7c0c28863c3`, source
+`d27333f4229dc0b43bfa203e7496ce438bdbb3e6`; immutable header
+and ledger pins are recorded in the verified manifest row.
+Before public C, full120 native context and independent root68
+are each unique on all three inputs, with both MAP68/52 extents,
+executable/MAP hashes, real GP/BSS and current285/663 prior JSON
+native-interval gates. Only four genuine GP fields, code LUI36/
+ADDIU40, neighbor native LUI84/LW88 and JAL8/44/96 vary;
+all other words, branches and delay slots remain fixed.
+The four LBU/SB fields bind minimum1 byte actual `0x8011F5C4`,
+January `0x8011D46C`. Code entry points back72, without any
+callback-body/type/extent claim. Native neighbor52 is context
+only: its farword address is decoded, never its data contents or C.
+
+Only include and alias prefixes change in the public C.
+First ordinary CDK68 differs at scheduling words28/36/40.
+One unchanged existing public PSX profile, first private6.4741075s
+and identical first public5.9721072s, matches complete68 on all
+three inputs with existing native SDA/G8 and real GP, without
+new flags, types, qualifiers, variants, asm, barriers, constraints,
+forcing or tool changes. Header mirrors minimum authored byte,
+address-only code and caller views. The unknown-length raw code
+entry view retains default word alignment; it is not a fabricated
+array size/base or a callback-type/extent assertion.
+
+First entry-only call actual `0x800A9F58`, January `0x800A8174`,
+receives full0. Then the byte is read; if nonzero, it is cleared0
+before queue entry actual `0x8002C5EC`, January `0x8002C834`,
+receives code entry actual `0x8002E628`, January `0x8002E8B8`,
+full40 and full0. No original byte/bool type, owner/prior contents,
+callback/callee body or type, formal return/prototype/ABI, units40,
+scheduler semantics or MeiXing runtime guarantee is inferred.
+All17 root instructions are reachable: RA52/SP56/JR60/NOP64.
+Only68 counts; neighbor52, callback/callee entries, boot, data
+and alignment add none. The separate private UNLINKED52 C is
+unread/unretried; its GP-range gate and holds are not worked around.
+All285 prior C/rows/APIs/tools/profiles, own188 /21,480 and
+unrelated private holds stay unchanged.
+SF3-derived totals become72 main /5,048.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

@@ -754,3 +754,13 @@ Own first ordinary CDK48 differs in branch/arm order; one unchanged
 existing PSX profile matches whole48 on all three inputs privately
 and identically publicly. SF1-derived25 main /1,416 plus overlay52
 and all private bodies remain unchanged and unretried.
+
+Round 124 separately validates only public SF3-derived radio68
+after strict complete native120 and independent68/current285/663
+metadata gates. No SF1 body is selected or credited.
+First CDK68's three scheduling differences are resolved by one
+unchanged existing public PSX profile, whole68 on all three inputs.
+No adjoining held52 body is read/imported/retried, no farword
+data contents are read, and no new types/flags/barriers/tools
+are introduced. SF1-derived25 main /1,416 plus overlay52 and
+all private bodies remain unchanged and unretried.

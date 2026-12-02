@@ -1560,6 +1560,30 @@ add none. Shared97 and SF3-derived71 main /4,980 remain unchanged;
 all private/held SDK/math/frame/GPU/stereo bodies remain unread
 and unretried, including SF3's unlinked objective-message52 hold.
 
-See the [shared-code batch](SHARED_CODE.md) for the seventy-one independently
+Round 124 qualifies only public radio68 from
+`df47c41af722cab9b25e5b0ec1c5c7c0c28863c3`, sourced273.
+Before the public body, complete120 native context and independent
+root68 are each uniqueALL3 with both MAP68/52 extents, hashes,
+real GP/BSS and current285/663 prior native-JSON gates.
+Four genuine LBU/SB fields co-bind minimum1 byte; code pair
+points back72. All non-relocation instructions remain fixed.
+Only include/alias prefixes change. First CDK68 has three
+scheduling differences; one unchanged existing public PSX
+profile matches whole68 privately and identically publicly
+with native SDA/real GP and no new flags/types/qualifiers/
+variants/barriers/forcing/tools. First entry-only call gets0,
+then the byte is read; nonzero clears0 before queueing code
+entry/full40/full0. No callback/callee body, actual callback
+extent, original type/prototype/formal-return/ABI, units40,
+scheduler or MeiXing runtime guarantee is inferred.
+Only68 counts; adjacent52, callback/callee entries, boot,
+data and alignment add none. The separate52 private UNLINKED
+body stays unread/unretried; no farword data contents are read
+or array/type/address/profile/tool workaround introduced.
+All285 old C/rows/APIs/tools/profiles, own188 /21,480 and
+all private holds remain unchanged.
+SF3-derived totals become72 main /5,048.
+
+See the [shared-code batch](SHARED_CODE.md) for the seventy-two independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.
