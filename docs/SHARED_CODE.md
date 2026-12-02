@@ -171,9 +171,10 @@ the resulting bytes exactly.
 | `SysSoundSetReverbDepth` | `0x80090B7C` | `0x8008E338` | 56 |
 | `SysSoundSetShootingExciteLevel` | `0x8009107C` | `0x8008E838` | 52 |
 | `DamageInit` | `0x8008B8F4` | `0x800892B8` | 28 |
+| `LevelTimerSetParameterAndDeath` | `0x8002E7C4` | `0x8002DCD4` | 32 |
 
-Together, the SF1 and SF3 imports account for **6,224 exact main-code bytes** in
-93 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,256 exact main-code bytes** in
+94 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -257,6 +258,43 @@ SB12/SB16, JR20/NOP24. Only28 receives C credit; canonical32,
 boot, data and alignment receive none. All280 prior rows/bodies/
 APIs/tools/profiles, own187 /21,432 and unrelated private holds
 stay unchanged. SF3-derived totals become68 main /4,808.
+
+Round 119 independently validates only public SF3
+`LevelTimerSetParameterAndDeath`32 from
+`16315e85bc7e958925637baac8ed22a3fc654293`, source blob
+`c6632d3bb4bf150264cbf8988813da78e1f018a2`, header
+`24063767e42403532d6fd791a45c7dc74862e86a` and ledger
+`5d75f0e6b1ff3321ea5e652181baebcc9a4c115f`.
+Before reading public C, whole32 is strictly unique on all
+three SF2 inputs; both MAP orders give32 and executable/MAP
+hashes, real startup GP/BSS and current281/607 prior JSON
+native-interval gates pass. Only real LUI0/LW4 and LUI16/LW20
+immediates vary. NOP8, SB-A0 at45, JR24 and SB-A1 at18 in
+the return delay slot remain fixed. The native audit distinguishes
+generic addresses in seven authenticated SF3 executable manifests
+from SF2 addresses; their explicit SF2 retail/prototype references
+and all unknown/SF2 metadata remain checked. No held C, filenames,
+body-based exclusions or loosened native masks are involved.
+
+Both pairs bind the same minimum4 raw-address word, actual
+`0x8011F6C4`, January `0x8011D564`. It is reloaded after the
+first byte write. Full A0/A1 inputs contribute only their low8,
+stored at dynamic-base offsets45 then18 using each loaded word.
+Only include and alias prefixes change in the public C.
+First ordinary private4.7551785s and identical first public
+5.5299819s complete32 match all three inputs with default
+CDK/G8/G0 and no root GP, PSX retry, new flags, types, qualifiers,
+variants, asm, barriers, constraints, forcing or tool changes.
+The reload is natural byte-aliasing behavior, not a volatile or
+barrier workaround. These authored raw-address/word/byte views
+do not establish original global/pointer/pointee types, bounds,
+capacity, nullability, ownership, field meaning, units, initial
+contents, status, formal returns, prototypes or ABI.
+All eight instructions are reachable; no alignment adds credit.
+Only32 counts: neighbor140, boot and data add none.
+All281 prior C/rows/APIs/tools/profiles, own187 /21,432 and
+unrelated private holds remain unchanged.
+SF3-derived totals become69 main /4,840.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

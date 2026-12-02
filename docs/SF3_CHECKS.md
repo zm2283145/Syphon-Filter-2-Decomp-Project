@@ -1475,6 +1475,26 @@ adds C; canonical32, boot, data and alignment add none.
 All280 prior C/rows/APIs/tools/profiles and all unrelated private
 holds stay unchanged. SF3-derived totals become68 main /4,808.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-eight independently
+Round 119 qualifies only public `LevelTimerSetParameterAndDeath`32
+from `16315e85bc7e958925637baac8ed22a3fc654293`, sourcec663/
+header2406/ledger5d75. Before the public body, strict whole32
+is uniqueALL3 with both MAP32 extents, executable/MAP hashes,
+real GP/BSS and current281/607 JSON native-metadata gates.
+Only two repeated LUI/LW pairs vary; the same minimum4 address
+word is reloaded between low-byte stores at offsets45 and18,
+the second in the JR delay slot. Foreign SF3 generic manifest
+addresses are not mistaken for SF2 intervals; explicit SF2
+retail/prototype and unknown/SF2 records remain checked.
+Only include/alias prefixes change. First private and identical
+public complete32 match all three inputs with default CDK/G8/G0,
+no root GP or new flags/types/qualifiers/barriers/forcing/tools.
+No original global/pointer/pointee types, bounds, capacity,
+nullability, ownership, field meaning, initial values or ABI
+are inferred. Only32 receives C credit; neighbor140, boot,
+data and alignment add none. All281 old C/rows/APIs/tools/
+profiles and private holds remain unchanged.
+SF3-derived totals become69 main /4,840.
+
+See the [shared-code batch](SHARED_CODE.md) for the sixty-nine independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

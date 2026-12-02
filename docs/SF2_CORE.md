@@ -201,7 +201,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 187 routines add **21,432 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,656 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,688 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2151,6 +2151,20 @@ callback/global types, boolean storage, capacity, timing, ownership,
 initial contents or ABI. Only28 receives C credit: canonical32,
 boot, data and alignment add none. Own187 /21,432, all280 prior
 rows/bodies/APIs/tools/profiles and unrelated private holds stay unchanged.
+
+Round 119 separately validates public SF3-derived
+`LevelTimerSetParameterAndDeath`32 at actual `0x8002DCD4`,
+January `0x8002DF6C`. Before public C, complete32 is unique on
+all three inputs, both MAP orders give32, and real GP/BSS plus
+current281/607 prior JSON native-metadata gates pass.
+Only two genuine repeated LUI/LW pairs vary; constants,
+NOP8, SB-A0 at45, JR24 and SB-A1 at18 in its delay slot stay fixed.
+The same minimum4 raw-address word is reloaded between byte
+writes. First ordinary private and identical public whole32
+match all three images without new profiles, types or barriers.
+Only32 receives C credit; neighbor140, boot, data and alignment
+add none. Own187 /21,432, all281 prior C/rows/APIs/tools/profiles
+and unrelated private holds remain unchanged.
 
 Rebuild against the local retail executable:
 

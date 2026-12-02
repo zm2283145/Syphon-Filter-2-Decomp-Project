@@ -711,3 +711,19 @@ SF1 `44ec202b1fa87f518aed368b7e39087455cee64c` remains
 already-canonical queued24, excluded before body selection.
 SF1-derived25 main /1,416 plus overlay52 and all private
 math/SDK/stereo/master bodies remain unchanged and unretried.
+
+Round 119 separately validates only public SF3-derived timer32
+after strict complete native32/current281/607 metadata gates.
+No SF1 source is selected, reimported or credited. The previously
+checked SF1 `44ec202b1fa87f518aed368b7e39087455cee64c`
+queued24 remains canonical here and excluded before body selection.
+SF1-derived25 main /1,416 plus overlay52 and all private
+math/SDK/stereo/master bodies remain unchanged and unretried.
+
+New public SF1 `7e7550940d54604260fe777badc907217dda0a3a`
+supplies its own linear-parameter88 wrapper. Immutable commit/source
+metadata authenticates `src/recovered/math_linear3.c`, blob
+`4fce9d0dae55d77454835595c833dbe630a70b7d`. The named root is
+already canonical here from Round104 at `0x80023E34`/88,
+so no new body, header or guest source is read, imported or credited.
+No provider body, extent, type or ABI is transferred from that lead.
