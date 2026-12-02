@@ -2,7 +2,7 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "sf1_project": "https://github.com/zm2283145/Syphon-Filter-Decompilation",
-  "evidence": "Twenty-five SF1-derived and fifty-four SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
+  "evidence": "The SF1- and SF3-derived C functions were independently compiled to exact SF2 NTSC-U retail bytes. Prototype names, reviewed boundaries, and callers corroborate attribution. Global bindings use independently traced retail addresses, not another build's addresses or a blanket GP shift. GameSysTableHook requires its independently decoded SF2 table and anonymous slot bindings, not raw SF3 byte identity. Both retreat predicates retain their observed identical threshold, SF2 owner offset, independently decoded actor words, and separate internal jumps. EGSDisplayFlashlightParams has a duplicate suffix elsewhere; its direct-call entry and 120-byte exact mapped flashlight neighborhood disambiguate it. The Hog block sources require independently checked whole-function internal-J26 relocation, not raw byte identity. HeaderInfo retains mutable output-alias reloads, unsigned counts and a separate sector view independently grounded by SF2's directory reader. EGSFrameLinkParent is in INIT.OVL outside the main-core count.",
   "sf2_global_pointer_evidence": {
     "retail_initial_pc": "0x800F8598",
     "retail_initialization_address": "0x800F8614",
@@ -8529,6 +8529,71 @@
       "source_adaptation": "Authenticated PUBLIC SF3 c0b4 source after own full108 and independent MAP44-64/inputSHA/bootGP/current514+1544JSON including latest other-AI metadata/build receipts. Only include sf3/recovered.h adapted to sf/recovered.h. Seven apparent overlaps independently pinned existing canonicalFog20 January178E4/cc01 vs actual17974/9f2f; no held-body retry or namespace loosening.",
       "compiler_control": "FIRST ordinary private 8.2068983s and identical FIRST public 6.5241187s whole44ALL3EXACT/defaultCDK-G8-G0/no GP/retry/variants/new flags/types/qualifiers/barriers/forcing.",
       "behavior_notes": "Low8 A1 nonzero sets halfword6 bit4, otherwise clears bit4, preserving all other low16 bits; incoming256 clears. Min8 opaque naturallyhalfword aligned input; one conditional LHU and one SH in JR delay. No calls/GP/pointer guard/frame setup. Authored byte-pointer/byte-flag/uint16/void views are not original types/layout/owner/priorcontents/Boolean domain/prototype/ABI/render guarantees. Eleven reachable instructions/JR36 SHdelay40, no padding. Reference64/boot/data/layout add0C; adjacent Fuzzy64 private68-byte nonmatch remains stopped/unshared/uncredited."
+    },
+    {
+      "name": "npcCrouchRelease",
+      "address": "0x80087758",
+      "size": 140,
+      "source_path": "src/recovered/npc_crouch_release.c",
+      "target_sha256": "e1e591ee7acdc273e0fcbf47460a6b18f1848b5e75d31d785ef52a1e73ced4f1",
+      "linker_symbols": {
+        "sf3_npc_crouch_request_action": "0x80042CF4"
+      },
+      "assembler_flags": [],
+      "sf3_source_commit": "25d8365138aa51b504137e318290c54269eab3d9",
+      "sf3_retail_address": "0x80089DE8",
+      "sf3_size": 140,
+      "sf3_source_path": "src/recovered/npc_crouch_release.c",
+      "sf3_source_git_blob": "a38fdf44ba2ca8f6b82a6e24c70155c1b2c79281",
+      "sf3_header_git_blob": "11822085223ff2e0e8140a5c1c60a46ed1ae452f",
+      "sf3_ledger_git_blob": "f888949759da1640efaced86e4d489456f614f8a",
+      "sf3_retail_sha256": "66306d53235f6e93af17696204d45ccb40ee620a4fb2475515fc7b634117fbf2",
+      "sf2_prototype_address": "0x80086168",
+      "sf2_prototype_size": 140,
+      "sf2_prototype_sha256": "e014a81ca3f285f997b1383059d409b0072060babf689fba7bc32b2760cccf74",
+      "sf2_prototype_symbols": {
+        "sf3_npc_crouch_request_action": "0x800427E0"
+      },
+      "prototype_c_verified": true,
+      "native_identity_context": {
+        "full_original_and_both_retail_inputs_and_real_boot_GP_authenticated": true,
+        "both_original_MAP_occurrences": "npcCrouchRelease140",
+        "complete_unique_closed_all_reachable_native_words": 35,
+        "all_loaded_word_incoming_including_COP_outside_interior_observations": 0,
+        "normalized_whole140_sha256": "72351b0d31b76524aac332a0ef8bfae3148d06fbb25798c7afe6fe84e5ca2c29",
+        "only_J26_variable_byte_offsets": [
+          64,
+          72
+        ],
+        "internal_J72_targets_entry_plus100": true,
+        "prior_owned_JSONs_audited_before_candidate_body": 2035,
+        "prior_caller140_interval_scalar_or_held_C_observations": 0,
+        "old_canonical_main_rows_checked_nonoverlapping": 325,
+        "callee_only_metadata_resolution": "All14 exact foreign demo-PAL-S coordinates belong to seven copies each of canonical BFSet60/BFCompEQ88, not caller140 or a local callee212 C definition. Their whole old ELFs and all3 native bindings were checked, with exact foreign-main and separate SF2-reference input pins preserved. All18 callee-only scalars resolved individually:14 same coordinates plus4 receipts for one independently rechecked genuine GARAGE1496 JAL. No blanket namespace/MAX waiver or callee212 C eligibility.",
+        "native_only_external_callee": {
+          "name": "CASRequestAction",
+          "reconstructed_external_C_alias": "sf3_npc_crouch_request_action",
+          "actual_entry": "0x80042CF4",
+          "original_entry": "0x800427E0",
+          "whole_native_bytes": 212,
+          "actual_sha256": "370d1e25790ca9c97e1d38298fb094503209566675384d0189f2412d5ee4b60b",
+          "original_sha256": "438c6690265c403eca6b6ad96194641134bc93addc6c19ebff2ded39244aa59d",
+          "normalized_whole212_sha256": "a8ef376face19c90d5fd0820728b39c2202dc6dac3b479744316c8f74196b0d4",
+          "strict_relocations": "Only two genuine same-register LUI/LW pairs at4/8 and92/96, seven genuine GP16 operands at56/72/100/124/128/160/180, internalJ132->entry+192 and genuine JAL140/164/184 to existing canonical iCASRequest56/EGSListFind64/EGSListAdd100 vary. Every other opcode/register/operand bit is fixed. Whole212 unique/closed/allreachable with no outside-interior raw direct targets on all3 inputs.",
+          "new_C_credit": 0,
+          "C_trial_or_held_retry_permission": false
+        },
+        "native_effects_before_reading_public_C": {
+          "all3_cases": 1920,
+          "genuine_calls_to_real_native212": 624,
+          "real_native212_GP_expiry_alias_reload_discriminators": 42,
+          "method": "Execute original R3000 instructions with actual load/branch delays, exact ordered nonstack reads/writes/values and SP/S0/GP/RA preservation. Real native212 early-return and expiry paths, not a C/mock/arbitrary side-effect hook. Its three existing C callees are statically bound but not executed or credited by these cases."
+        },
+        "next_boundary": "The next mapped entry at+140 is separate NPCFlashlightToggle JR/NOP8, not the next stack prologue. The prologue at+148 has a32-byte January frame and48-byte retail frame; it is uncredited and not asserted to be an independently matched whole next function."
+      },
+      "source_adaptation": "Only immutable PUBLIC SF3 25d8365 source a38fdf44 was read after independent SF2 native/MAX/boundary/callee/effects qualification. Only include sf3/recovered.h becomes sf/recovered.h. The complete function body, const byte-pointer view, existing SfAddress uint32 view and external alias/signature remain unchanged; body SHA256 f5e9fd3ee1f942ce84c6ac485320e501d4c3162cbaa45be736d8822ddb639de2. Both exact primitive declarations were added before FIRST private C; header stayed identical through FIRST public. This is SF3 source reuse, not a newly authored SF2 body. No peer private held body was read or requested.",
+      "compiler_control": "FIRST ordinary private and identical FIRST public whole140 ALL3 EXACT, existing CDK fixedO2/G8/default adapterG0/noGP. No PSX/source/type/qualifier/condition/profile/flag/barrier/forcing variant or retry. Native GP-based callee212 profile was not applied to nonglobal caller140.",
+      "behavior_notes": "Cache inputword28 as state. If stateword0bit80, request(signLHinput2,12) only when stateword4bit200 is clear; otherwise OR200 into word4. Then byte22=255 and RELOADword4/clear100/store. Minimum caller input32/state23 natural4, signedLH2 natural2. Constant12 and signed index are observed raw argument registers; void(int32,uint32) is a reconstructed calling view, not original formal ABI. No original layouts/types/capacity/owner/null/lifetime/runtime invocation or initialized-data claim. Root140 only adds C; native callee212/three old callees/nextstub8/nextfunctions/GARAGEcaller/data/scopes add zero."
     }
   ],
   "sf3_project": "https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project",

@@ -1814,3 +1814,16 @@ already canonical NoSort32, ReverseTransformPoint32 and GameCameraDisplay32.
 These are not new SF2 imports or duplicate credit. Its exact-head CI success
 is SF3 evidence only, not a substitute for SF2's own compilation or CI.
 No sibling checkout is modified or used to run validation.
+
+Resumed round 151 imports only public `npcCrouchRelease`140 from immutable
+SF3 `25d8365138aa51b504137e318290c54269eab3d9`, blob
+`a38fdf44ba2ca8f6b82a6e24c70155c1b2c79281`, after independent SF2
+whole-image/MAP/MAX/closed-boundary/callee qualification and 1,920 native
+effect cases on both retail discs and January. Only the include changes;
+the complete function body and external calling-view alias are unchanged.
+First ordinary private and public C each reproduce all 140 bytes at retail
+`0x80087758` / January `0x80086168`, with existing CDK/default G0 and no GP
+or source/compiler/type/qualifier/flag variants. This adds only 140 SF3-attributed
+main bytes; the external native212 and adjacent stub8 gain no C credit.
+No private peer body is read, imported or retried. See the
+[core qualification](SF2_CORE.md#resumed-round-151-sf3-crouch-release-source-reuse).

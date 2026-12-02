@@ -2748,3 +2748,57 @@ Own main becomes 224 functions / 22,832 bytes; combined main becomes
 325 / 29,452. Overlay code stays 20,096, including the separately published
 GARAGE40 mission match; data stays 2,032. This round adds no mission/caller,
 global/data, duplicate-copy or legacy INIT52 credit.
+
+## Resumed round 151: SF3 crouch-release source reuse
+
+`npcCrouchRelease` reproduces all 140 bytes at retail `0x80087758`,
+January `0x80086168`, with hashes
+`e1e591ee7acdc273e0fcbf47460a6b18f1848b5e75d31d785ef52a1e73ced4f1` and
+`e014a81ca3f285f997b1383059d409b0072060babf689fba7bc32b2760cccf74`.
+Before reading SF3 C, all three full inputs/startup/GP pins, both map names,
+unique complete closed CFGs, all reachable words, incoming raw transfers
+including COP branches, and 2,035 owned JSONs were checked. No prior caller
+C/hold or overlap with the 325 canonical main functions was found.
+Only genuine JAL64 and internal J72 address fields differ; J72 targets +100.
+
+The JAL targets native `CASRequestAction`212 at retail `0x80042CF4`,
+January `0x800427E0`. Its complete unique CFGs and precise two absolute
+LUI/LW pairs, seven GP operands, internal jump and three calls to existing
+`iCASRequest`56/`EGSListFind`64/`EGSListAdd`100 were independently bound.
+Fourteen foreign bitfield coordinates and 18 callee-only scalar observations
+were individually resolved without granting callee C/hold clearance.
+The next entry at +140 is a separate mapped JR/NOP8 stub, not a prologue.
+The uncredited prologue at +148 has different January/retail frame sizes.
+
+Before C, 1,920 original-instruction cases checked ordered nonstack accesses,
+values, saved registers and true R3000 load/branch delays on all three inputs.
+They include 624 genuine calls into the **real native** 212-byte callee,
+not a mock. Forty-two actual expiry-store/global-alias cases distinguish
+the caller's fresh post-call flags reload; only the callee's selected
+early-return/expiry paths were tested, not all its behavior or three helpers.
+
+Only then was SF3's public source imported from
+[`25d8365`](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/25d8365138aa51b504137e318290c54269eab3d9),
+blob `a38fdf44ba2ca8f6b82a6e24c70155c1b2c79281`.
+Only the header include changes. The function body and external calling-view
+alias remain unchanged; its exact primitive declarations were present before
+the first private attempt. First ordinary private and public C match the
+whole 140 bytes on all three inputs with existing CDK/default G0, no GP,
+new types/flags/qualifiers, compiler variants, barriers or retries.
+This is SF3-attributed reuse, not independently authored SF2 C.
+
+Input word28 supplies the cached state address. State word0 bit80 selects
+conditional request(signed input halfword2, 12) when flags word4 bit200 is
+clear; the other arm sets bit200. Then byte22 becomes 255 and a **fresh**
+word4 is masked to clear bit100. Minimum input/state views are 32/23 bytes,
+naturally word aligned; the halfword is naturally aligned to two. These
+are observed accesses and a reconstructed call view, not original layouts,
+capacity, ownership, formal return ABI, null/lifetime or runtime guarantees.
+
+Own main remains 224 / 22,832; shared main becomes 102 / 6,760 and combined
+main 326 / 29,592. Physical matched code becomes 520 functions / 49,688 bytes;
+the raw 521 C rows include the already-accounted legacy INIT52 alias.
+Overlay code remains 20,096, initialized data 2,032 and all scope denominators
+unchanged. Native callee212/old helpers/next stub and functions/GARAGE caller
+add no C, data or duplicate credit. Round 150's first-C PathInfo104-to96
+nonmatch remains stopped, private, unshared and uncredited.
