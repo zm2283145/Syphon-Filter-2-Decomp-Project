@@ -774,3 +774,27 @@ names are not assumed to be aliases or matches. No math/SDK
 body, guest C or header definition is read/imported/retried in
 this round. SF1-derived25 main /1,416 plus overlay52 and all
 private holds remain unchanged.
+
+Round 126 independently closes the public SF1 square-root pair
+before any C/header/guest-body read. Immutable60591 sourceed3d1bd/
+ledgera4ba14e8 metadata, full US/prototype executable hashes,
+four root48 hashes and prototypeMAPb9a37cd5 are authenticated.
+Complete five-wrapper240 is unique on both native SF1 inputs;
+only genuine JAL12/60/108/156/204 vary. Pair96 has two SF1 hits
+(square-root and Sin/Cos pairs), generic48 four, not identities.
+Full240, pair96 and generic48 each have zero hits on both actual
+SF2 inputs and January, with exact names absent from SF2 MAP
+and current287/prior JSON metadata. This is not a global function
+absence or SDK numerical/type/ABI claim. An initial unjustified
+pair96-uniqueness assertion is corrected only in the native proof
+helper; masks/native bytes stay unchanged. No compiler, import,
+C credit, public edit or held math/SDK retry occurs in that round.
+
+Round 127 first reconstructs own native frame-init8 from complete64
+with request-move56, strict uniqueALL3/BOTHMAP8+56/hashes/realGP/
+current287/689 native metadata gates. Generic empty8 is not identity.
+First ordinary private and identical public whole8 match all three
+inputs with default CDK/G8/G0 and no root GP or forcing.
+The authored empty void view makes no original ABI or runtime
+initialization claim. No SF1 body is selected or credited;
+SF1-derived totals and all private holds remain unchanged.

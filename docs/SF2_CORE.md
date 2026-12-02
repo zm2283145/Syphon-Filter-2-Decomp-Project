@@ -96,6 +96,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `GetHighestSetState` | `0x8002D134` | 108 | Scans a possibly unaligned bitfield from the highest state index down |
 | `LevelGetMenuHogHeader` | `0x8002E7FC` | 12 | Returns the full raw word from the independently bound menu-HOG-header slot |
 | `LevelGetDeathLandDistance` | `0x8002E808` | 48 | Reads one signed halfword; returns full 1024 for 9, 2112 for 17, otherwise 704 |
+| `GameSysFrameInit` | `0x8002CA78` | 8 | Returns immediately; no data access, call or frame setup |
 | `GameCameraSetCollision` | `0x80035858` | 8 | Sets the camera's collision-state byte |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80036050` | 60 | Looks up the current camera mode's default distance |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x8003608C` | 60 | Looks up the current camera mode's default pitch |
@@ -201,8 +202,8 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `TransMatrix` | `0x80100D70` | 36 | Copies three translation words to matrix offsets 20, 24, and 28, then returns the matrix |
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
-These 188 routines add **21,480 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **28,016 main bytes** and **52 `INIT.OVL` bytes**.
+These 189 routines add **21,488 exact main-code bytes**. With the SF1- and SF3-derived
+batches, the verified SF2 total is **28,024 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2281,6 +2282,38 @@ entries, boot, data and alignment add none. All286 prior
 C/rows/APIs/tools/profiles, own188 /21,480 and unrelated
 private holds remain unchanged; no held52 or math/SDK body
 is read/imported/retried and no farword data contents are read.
+
+Round 127 first reconstructs own `GameSysFrameInit`8 at actual
+`0x8002CA78`, January `0x8002CCBC`. The root is only JR0/NOP4,
+with no direct data access, callee, stack-frame setup or allocation.
+An empty authored void-call view matches these two instructions;
+no runtime initialization, original formal return/arguments,
+prototype or ABI is inferred from its name.
+Before first C, full64 with adjoining native `GameSysRequestMove`56
+is unique on both actual inputs and January, with both MAP8/56
+extents, executable/MAP hashes, real startup GP and current287/
+689 prior native-JSON gates. Generic empty8 alone is not identity.
+Only the reference's two genuine GP halfword fields and real
+LUI/indexed-word-store address pair vary; every other register,
+stack, arithmetic30, branch20 to52 and delay-slot word stays fixed.
+First ordinary private5.5302163s and identical first public5.8632533s
+whole8 match all three inputs with default CDK/G8/G0, no root GP,
+retries, new types/flags/qualifiers/variants/asm/barriers/forcing/tools.
+The initial conservative native audit compared January
+`GameSysIsTime` at `0x8002CA64`/28 with the actual frame root,
+not the separate January frame root. Explicit January prototype
+address fields now check their own input namespace; unknown
+fields retain both-root conservatism. No genuine interval overlap,
+native mask/source/profile/tool change or held retry is hidden.
+Only8 earns C credit. Reference56 and its halfword/indexed-word
+bindings, neighbors, boot, data and alignment add none; their
+original types/layout/capacity/owner/initial contents remain unclaimed.
+All287 prior C/rows/APIs/tools/profiles and shared99 /6,588 remain
+unchanged; own totals become189 /21,488.
+Fresh full actual build320.398s and independent every-ELF
+comparison to both actual discs0.209s preserve all287 old
+complete ELF hashes. The measured report has1,962 candidate
+entries and431 units, with main287 /28,024 and overall288 /28,076.
 
 Rebuild against the local retail executable:
 

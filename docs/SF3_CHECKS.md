@@ -1606,6 +1606,20 @@ old C/rows/APIs/tools/profiles, own188 /21,480 and private
 holds stay unchanged; no held52 body or farword data is read.
 SF3-derived totals become73 main /5,120.
 
+Round 127 independently reconstructs only own frame-init8 from
+strict unique64 context with reference request-move56 on all three
+SF2 inputs, both MAP8/56 bounds, hashes, real GP and current287/
+689 prior native-JSON gates. Generic JR/NOP8 alone is not identity.
+First ordinary private and identical public complete8 match ALL3
+with default CDK/G8/G0 and no root GP, retries or frame forcing.
+The root does no data access/call/stack setup; the empty authored
+void view claims no original ABI or runtime initialization.
+Explicit January prototype fields check the January namespace,
+not an unrelated same-number actual entry; all unknown metadata
+gates remain conservative. Reference56/data/boot/alignment add
+zero C; all287 old C/rows/APIs/tools/profiles and private holds stay
+unchanged. No new SF3 body is selected; SF3-derived73 /5,120 remain.
+
 See the [shared-code batch](SHARED_CODE.md) for the seventy-three independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

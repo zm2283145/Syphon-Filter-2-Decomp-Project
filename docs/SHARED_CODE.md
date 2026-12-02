@@ -482,6 +482,15 @@ to both actual discs0.217s retain all286 old complete ELF hashes,
 C/rows/APIs/tools/profiles. The measured report has1,961 candidate
 entries and429 units, with main286 /28,016 and overall287 /28,068.
 
+Round 127 adds only own frame-init8, not a peer import, after
+full64 uniqueALL3/BOTHMAP8+56/hashes/realGP/current287/689 metadata
+gates. First ordinary private and identical public whole8 match
+with default CDK/G8/G0; generic empty8 is not identity and its
+authored void view claims no original ABI/runtime initialization.
+Reference request-move56 has zero C credit. All99 shared rows/
+6,588 bytes and private holds remain unchanged; public SF1
+square-root pair240/96/48 native-only closure adds no import.
+
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob
 `0f2f45f447d0d35f7a2846d5a2a4454c7852b09b` and header
