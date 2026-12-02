@@ -172,9 +172,10 @@ the resulting bytes exactly.
 | `SysSoundSetShootingExciteLevel` | `0x8009107C` | `0x8008E838` | 52 |
 | `DamageInit` | `0x8008B8F4` | `0x800892B8` | 28 |
 | `LevelTimerSetParameterAndDeath` | `0x8002E7C4` | `0x8002DCD4` | 32 |
+| `LevelDoRestart` | `0x8002E3B8` | `0x8002D8D0` | 68 |
 
-Together, the SF1 and SF3 imports account for **6,256 exact main-code bytes** in
-94 functions, plus **52 overlay bytes** in one function. The original fourteen
+Together, the SF1 and SF3 imports account for **6,324 exact main-code bytes** in
+95 functions, plus **52 overlay bytes** in one function. The original fourteen
 SF3 sources are present in commit `45735b7`; `iTextGetWindowOffsets` comes
 from `4ac8236` and preserves the byte sign extension and LO dependency needed
 for the full 156-byte retail match. All were independently verified against
@@ -295,6 +296,40 @@ Only32 counts: neighbor140, boot and data add none.
 All281 prior C/rows/APIs/tools/profiles, own187 /21,432 and
 unrelated private holds remain unchanged.
 SF3-derived totals become69 main /4,840.
+
+Round 120 independently validates only public SF3 `LevelDoRestart`68
+from `89cc0a772809e73ddde0fa583d28b0d24922a037`, source blob
+`4036de2bcaf0aed1264a0b93a50fea64ebf29513`, header
+`9c136ef4cf0443d6a73041ae5840e1d1c73a3105` and ledger
+`2cd7ca33fa43f5faf19578338213b0007166f01e`.
+Before public C, complete68 is unique on all three SF2 inputs;
+both MAP orders give68 and executable/MAP hashes, real startup
+GP/BSS and current282/621 prior JSON native-metadata gates pass.
+Only genuine JAL8/16/28/36/44 targets vary; all other words stay fixed.
+Fresh full canonical `SysHalt`12 hashes bind the last call.
+Canonical pause native context has actual240 but DISTINCT January164
+bytes: each full hash and its genuine `InterfaceForceOff` call
+independently co-binds the third call, without cross-size C credit.
+The other three callees remain entry-address references only.
+
+Only include and alias prefixes change in the public C; existing
+SF2 `InterfaceForceOff`/`SysHalt` caller views are reused unchanged.
+First ordinary CDK68 differs only at32: MOVE-A1-from-A0 instead
+of native MOVE-A1-from-zero, in both actual and original.
+One unchanged-source existing public PSX profile, first private
+5.1532313s and identical first public8.5247898s, matches whole68
+on all three inputs. There are no new flags, types, qualifiers,
+variants, asm, barriers, constraints, forcing or tool changes.
+The ordered calls use two nullary views, `(0,0)`, full-word0
+and canonical halt full3. These authored views establish no
+original SDK/game prototypes, returns, status, runtime guarantees
+or ABI. The fourth entry does not transfer original
+`LevelSetMidiFlag`100's name, body or types, or earn actual16 C credit.
+All17 instructions are reachable: RA52/SP56/JR60/NOP64.
+Only68 counts; canonical12, pause context240-vs-164, entry references,
+boot, data and alignment add none. All282 prior C/rows/APIs/tools/
+profiles, own187 /21,432 and unrelated private holds remain unchanged.
+SF3-derived totals become70 main /4,908.
 
 Round 104 imports only the linear-parameter wrapper from sanitized
 SF3 `4c1435df07c7b0471ada975ab87e785aa38c2762`, source blob

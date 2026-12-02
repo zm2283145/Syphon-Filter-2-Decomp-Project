@@ -1495,6 +1495,29 @@ data and alignment add none. All281 old C/rows/APIs/tools/
 profiles and private holds remain unchanged.
 SF3-derived totals become69 main /4,840.
 
-See the [shared-code batch](SHARED_CODE.md) for the sixty-nine independently
+Round 120 qualifies only public `LevelDoRestart`68 from
+`89cc0a772809e73ddde0fa583d28b0d24922a037`, source4036/
+header9c13/ledger2cd7. Before public C, strict complete68 is
+uniqueALL3 with both MAP68 extents, executable/MAP hashes,
+real GP/BSS and current282/621 JSON native-metadata gates.
+Only five JAL fields vary. Fresh canonical halt12 binds the
+last call; full distinct pause actual240/original164 native
+hashes independently co-bind third-call `InterfaceForceOff`.
+The other three callees remain entry-address references only.
+Only include/alias prefixes change. First CDK68 differs at32's
+MOVE source in actual and original; one unchanged existing
+public PSX profile matches complete68 on all three inputs,
+both private and identical public. No new flags, types, qualifiers,
+barriers, forcing or tools are introduced. Authored nullary/word/
+void call views do not establish original SDK/game prototypes,
+returns, status, runtime guarantees or ABI. Fourth entry is
+address-only: no original MIDI100 name/body/type transfer,
+actual16 C claim, or private held-body read/retry.
+Only68 counts; canonical12, distinct pause context, entries,
+boot, data and alignment add none. All282 old C/rows/APIs/
+tools/profiles and private holds remain unchanged.
+SF3-derived totals become70 main /4,908.
+
+See the [shared-code batch](SHARED_CODE.md) for the seventy independently
 verified SF2 functions. SF3 is a read-only comparison input; all imports and
 tracker changes are made in this SF2 repository.

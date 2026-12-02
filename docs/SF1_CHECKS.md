@@ -727,3 +727,12 @@ metadata authenticates `src/recovered/math_linear3.c`, blob
 already canonical here from Round104 at `0x80023E34`/88,
 so no new body, header or guest source is read, imported or credited.
 No provider body, extent, type or ABI is transferred from that lead.
+
+Round 120 separately validates only public SF3-derived restart68
+after strict complete native68/current282/621 metadata gates
+and independent canonical halt12/pause actual240-vs-original164
+full native hashes. No SF1 source is selected, reimported or credited.
+Public `7e755094`'s linear88 remains already canonical here;
+its body/header/guest source stays unread. SF1-derived25 main
+/1,416 plus overlay52 and all private math/SDK/stereo bodies
+remain unchanged and unretried.

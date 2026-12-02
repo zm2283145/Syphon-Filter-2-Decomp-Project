@@ -201,7 +201,7 @@ the retail function bytes. Each function matched in full on both retail discs.
 | `snd_GetTick` | `0x80104D30` | 12 | Returns the full mutable sound-counter word without normalization or a time-unit assumption |
 
 These 187 routines add **21,432 exact main-code bytes**. With the SF1- and SF3-derived
-batches, the verified SF2 total is **27,688 main bytes** and **52 `INIT.OVL` bytes**.
+batches, the verified SF2 total is **27,756 main bytes** and **52 `INIT.OVL` bytes**.
 The partial C structure names describe observed offsets; they are not claims
 about the original declarations or complete layouts. Exact function bytes
 validate the PS1 build, not the entire game or a playable executable.
@@ -2165,6 +2165,21 @@ match all three images without new profiles, types or barriers.
 Only32 receives C credit; neighbor140, boot, data and alignment
 add none. Own187 /21,432, all281 prior C/rows/APIs/tools/profiles
 and unrelated private holds remain unchanged.
+
+Round 120 separately validates public SF3-derived `LevelDoRestart`68
+at actual `0x8002D8D0`, January `0x8002DB68`. Before public C,
+whole68 is unique on all three inputs, both MAP orders give68,
+and executable/MAP hashes, real GP/BSS and current282/621 prior
+JSON native-metadata gates pass. Only five genuine JAL targets
+vary. Fresh canonical halt12 and distinct pause actual240 versus
+original164 full native hashes bind the last and third calls.
+Other callee entries remain address-only, not SDK/game bodies,
+original prototypes, status or ABI. One unchanged existing PSX
+control resolves the first ordinary CDK's single MOVE-source word;
+identical private/public whole68 matches all three images.
+Only68 receives C credit: canonical12, pause context, other
+entries, boot, data and alignment add none. Own187 /21,432,
+all282 prior C/rows/APIs/tools/profiles and private holds remain unchanged.
 
 Rebuild against the local retail executable:
 
