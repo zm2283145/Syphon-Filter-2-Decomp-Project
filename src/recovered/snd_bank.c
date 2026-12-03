@@ -31,3 +31,15 @@ uint8_t *snd_FindBankByNum(uint8_t num)
     }
     return bank;
 }
+
+void snd_InsertMIDIBlockInList(uint8_t *block)
+{
+    uint8_t *walk;
+    if (gMIDIListHead == 0) {
+        gMIDIListHead = (SfAddress)(uintptr_t)block;
+    } else {
+        for (walk = (uint8_t *)(uintptr_t)gMIDIListHead; *(SfAddress *)(walk + 0x0c); walk = (uint8_t *)(uintptr_t)*(SfAddress *)(walk + 0x0c))
+            ;
+        *(SfAddress *)(walk + 0x0c) = (SfAddress)(uintptr_t)block;
+    }
+}
