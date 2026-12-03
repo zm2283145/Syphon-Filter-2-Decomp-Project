@@ -1633,4 +1633,17 @@ typedef struct SfLgPoly {
     SfLgVec normal;
 } SfLgPoly;
 
+/* Types/helpers for ActivateSector (activate_sector.c; authored names). */
+typedef struct SfAsTerr {
+    uint8_t *sector;
+    SfAddress parts[14];
+    uint8_t pad_3c[0x0];
+    uint8_t mode_3c;
+    uint8_t pad_3d[3];
+} SfAsTerr;
+
+typedef struct SfAsCounts { int16_t c[4]; } SfAsCounts;
+
+typedef struct SfAsMap { int32_t w0; uint8_t loc[4]; uint8_t pad_08[8]; } SfAsMap;
+
 #endif
