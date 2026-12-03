@@ -29717,6 +29717,80 @@
       "sf2_prototype_address": "0x80057118",
       "sf2_prototype_size": 296,
       "evidence": "January SYPHON.MAP names iDeleteDoodads at 0x80057118; relocation-masked prototype body maps uniquely to retail 0x80057884. Function and referenced global names are the MAP's original names. Authored C rebuilds all 296 retail bytes."
+    },
+    {
+      "name": "EGSDisplayMonitorOn",
+      "scope": "main_core",
+      "address": "0x80017C44",
+      "size": 76,
+      "target_sha256": "6f4a3e9fa7b8ee240f197d88cbb96dd863e844e9028e0d1a590995fc7c1239ea",
+      "source_path": "src/recovered/sf2_egsdisplay_monitor_on.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMonitorCam": "0x8011EC74",
+        "_gp": "0x8011EC64",
+        "sf_egs_display_monitor_rect_8011ed6c": "0x8011ED6C",
+        "sf_level_serial_8012099c": "0x8012099C"
+      },
+      "sf2_prototype_address": "0x80017bac",
+      "sf2_prototype_size": 144,
+      "evidence": "January SYPHON.MAP names EGSDisplayMonitorOn at 0x80017bac; relocation-masked prototype body maps uniquely to retail 0x80017C44. Function and referenced global names are the MAP's original names, except sf_egs_display_monitor_rect_8011ed6c, sf_level_serial_8012099c (no MAP symbol at that address; authored name). Authored C rebuilds all 76 retail bytes."
+    },
+    {
+      "name": "iObjectFlashlightHide",
+      "scope": "main_core",
+      "address": "0x80044984",
+      "size": 108,
+      "target_sha256": "64f42d4b6c76e554d4210eba1f5e7989c9cd6d23ab09a836f458428051f7e70a",
+      "source_path": "src/recovered/sf2_i_object_flashlight_hide.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovementRemoveGobj": "0x80066BE0",
+        "EGSDisplayFlashlightOff": "0x800176F4",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x80044428",
+      "sf2_prototype_size": 144,
+      "evidence": "January SYPHON.MAP names iObjectFlashlightHide at 0x80044428; relocation-masked prototype body maps uniquely to retail 0x80044984. Function and referenced global names are the MAP's original names. Authored C rebuilds all 108 retail bytes."
+    },
+    {
+      "name": "iTargetModeRelCB",
+      "scope": "main_core",
+      "address": "0x8004CF28",
+      "size": 100,
+      "target_sha256": "ec203e8b60a5b7dd080a979fd698191f79d7aa0d3af62066ed9be71802824eaa",
+      "source_path": "src/recovered/sf2_i_target_mode_rel_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TargetAcquire": "0x8004D878"
+      },
+      "sf2_prototype_address": "0x8004c8b0",
+      "sf2_prototype_size": 100,
+      "evidence": "January SYPHON.MAP names iTargetModeRelCB at 0x8004c8b0; relocation-masked prototype body maps uniquely to retail 0x8004CF28. Function and referenced global names are the MAP's original names. Authored C rebuilds all 100 retail bytes."
+    },
+    {
+      "name": "TargetAcquireNoneCAS",
+      "scope": "main_core",
+      "address": "0x8004D20C",
+      "size": 104,
+      "target_sha256": "3dd64b2777f16a325a79b1faa6d3f0be1faa23d0f8149be6899540932e4a45fa",
+      "source_path": "src/recovered/sf2_target_acquire_none_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "iTargetModeRelCB": "0x8004CF28",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "TargetAcquire": "0x8004D878"
+      },
+      "sf2_prototype_address": "0x8004cb94",
+      "sf2_prototype_size": 104,
+      "evidence": "January SYPHON.MAP names TargetAcquireNoneCAS at 0x8004cb94; relocation-masked prototype body maps uniquely to retail 0x8004D20C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 104 retail bytes."
     }
   ]
 }
