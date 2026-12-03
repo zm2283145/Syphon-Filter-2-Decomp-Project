@@ -32523,6 +32523,28 @@
       "sf2_prototype_address": "0x800240cc",
       "sf2_prototype_size": 236,
       "evidence": "January SYPHON.MAP names EGSFrameRemoveNode at 0x800240cc; relocation-masked prototype body maps uniquely to retail 0x80024384. Function and referenced global names are the MAP's original names. Authored C rebuilds all 236 retail bytes."
+    },
+    {
+      "name": "EGSAnimHMDLinkModel",
+      "scope": "main_core",
+      "address": "0x80017FA4",
+      "size": 108,
+      "target_sha256": "602f4e43652471fb2c0a293f90862d0899378e34beceb3d83521f1db71c31396",
+      "source_path": "src/recovered/sf2_egsanim_hmdlink_model.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "maxMasterAnims": "0x8011ED0C",
+        "masterAnims": "0x8011F4D4",
+        "masterAnimTMDs": "0x8011F4B8",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80017fc4",
+      "sf2_prototype_size": 108,
+      "evidence": "January SYPHON.MAP names EGSAnimHMDLinkModel at 0x80017fc4; relocation-masked prototype body maps uniquely to retail 0x80017FA4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 108 retail bytes."
     }
   ]
 }
