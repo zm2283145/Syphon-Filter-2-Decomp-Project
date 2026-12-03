@@ -13,8 +13,8 @@ void ssCheatEnable(uint32_t cheat)
 
 int32_t ssCheatIsEnabled(uint32_t cheat)
 {
-    extern uint32_t gCheatInfo[];
-    return (gCheatInfo[0] & (1 << cheat)) != 0;
+    extern uint32_t sf_gCheatInfo_alias[] __asm__("gCheatInfo");
+    return (sf_gCheatInfo_alias[0] & (1 << cheat)) != 0;
 }
 
 uint32_t ssHARD(void)
@@ -184,17 +184,17 @@ void SubtitleStart(int32_t subtitle)
 void SubtitleContinue(uint8_t *subtitle)
 {
     extern int32_t ssSubtitleXAPlaying;
-    extern void iSubtitle(uint8_t *subtitle, int32_t duration);
+    extern void sf_iSubtitle_alias(uint8_t *subtitle, int32_t duration) __asm__("iSubtitle");
     if (ssSubtitleXAPlaying != -1 && subtitle && subtitle[1]) {
-        iSubtitle(subtitle + 1, 0);
+        sf_iSubtitle_alias(subtitle + 1, 0);
     }
 }
 
 int32_t ssGabeIsNear(uint32_t index, uint32_t distance)
 {
-    extern uint8_t *gPlayerInfo;
+    extern uint8_t *sf_gPlayerInfo_alias __asm__("gPlayerInfo");
     extern uint32_t ssDistGobjToGobj(int32_t first, int32_t second);
-    return ssDistGobjToGobj(*(int16_t *)(gPlayerInfo + 2), (int16_t)index) <= (distance << 5);
+    return ssDistGobjToGobj(*(int16_t *)(sf_gPlayerInfo_alias + 2), (int16_t)index) <= (distance << 5);
 }
 
 void ssSceneryOp(uint32_t op, uint32_t value)
@@ -207,35 +207,35 @@ void ssSceneryOp(uint32_t op, uint32_t value)
 
 void ScriptEnable(SfAddress script)
 {
-    extern SfAddress ssScriptList;
-    extern uint8_t *FindScriptEntry(SfAddress script);
+    extern SfAddress sf_ssScriptList_alias __asm__("ssScriptList");
+    extern uint8_t *sf_findScriptEntry_alias(SfAddress script) __asm__("FindScriptEntry");
     extern void iScriptEvent(SfAddress script, uint32_t event, uint32_t argument);
-    if (!FindScriptEntry(script)) {
-        EGSListAdd(&ssScriptList, script);
+    if (!sf_findScriptEntry_alias(script)) {
+        EGSListAdd(&sf_ssScriptList_alias, script);
         iScriptEvent(script, 1, 0);
     }
 }
 
 void ssNightVision(uint32_t on)
 {
-    extern uint8_t *gPlayerInfo;
+    extern uint8_t *sf_gPlayerInfo_221 __asm__("gPlayerInfo");
     extern void CASRequestAction(int32_t index, uint32_t action);
     if ((uint16_t)on) {
-        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x7F);
+        CASRequestAction(*(int16_t *)(sf_gPlayerInfo_221 + 2), 0x7F);
     } else {
-        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x80);
+        CASRequestAction(*(int16_t *)(sf_gPlayerInfo_221 + 2), 0x80);
     }
 }
 
 void ScriptDisable(SfAddress script)
 {
-    extern SfAddress ssScriptList;
+    extern SfAddress sf_ssScriptList_232 __asm__("ssScriptList");
     extern uint8_t ssScriptListChanged;
-    extern uint8_t *FindScriptEntry(SfAddress script);
+    extern uint8_t *sf_FindScriptEntry_234(SfAddress script) __asm__("FindScriptEntry");
     extern void iScriptEvent(SfAddress script, uint32_t event, uint32_t argument);
-    uint8_t *entry = FindScriptEntry(script);
+    uint8_t *entry = sf_FindScriptEntry_234(script);
     if (entry) {
-        EGSListRemove(&ssScriptList, (SfListNode *)entry);
+        EGSListRemove(&sf_ssScriptList_232, (SfListNode *)entry);
         ssScriptListChanged = 1;
         iScriptEvent(script, 2, 0);
     }
@@ -249,12 +249,12 @@ void SubtitleXAStart(int16_t xa)
     extern char ssSubtitleText[];
     extern int32_t ssSubtitleFrames;
     extern char *strcpy(char *dest, const char *source);
-    extern void iSubtitle(char *text, int32_t frames);
+    extern void sf_iSubtitle_alias_252(char *text, int32_t frames) __asm__("iSubtitle");
     ssSubtitleXAPlaying = xa;
     if (ssQueuedSubtitleText && xa == ssThisXA) {
         strcpy(ssSubtitleText, ssQueuedSubtitleText);
         ssQueuedSubtitleText = 0;
-        iSubtitle(ssSubtitleText, ssSubtitleFrames);
+        sf_iSubtitle_alias_252(ssSubtitleText, ssSubtitleFrames);
     }
 }
 
@@ -279,12 +279,12 @@ void ScriptEvent(uint32_t event, uint32_t argument)
 uint8_t *FindScriptByName(const char *name)
 {
     extern int16_t ssScriptCount;
-    extern uint8_t *ssScriptArray[];
+    extern uint8_t *sf_ssScriptArray_alias[] __asm__("ssScriptArray");
     extern int strcmp(const char *a, const char *b);
     int32_t i;
     uint8_t *script;
     for (i = 0; i < ssScriptCount; i++) {
-        script = ssScriptArray[i];
+        script = sf_ssScriptArray_alias[i];
         if (strcmp(*(const char **)(script + 0x14), name) == 0) {
             return script;
         }
