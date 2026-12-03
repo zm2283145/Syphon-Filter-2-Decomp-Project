@@ -15,3 +15,10 @@ void iCollisionWall(uint8_t **faces, int32_t *count, uint8_t *gobj)
         }
     }
 }
+
+void PlayerCollisionWithWall(uint8_t *gobj)
+{
+    uint8_t *p = *(uint8_t **)(*(uint8_t **)(*(uint8_t **)(gobj + 0xC) + 0x160) + 0x120);
+    if (p != 0)
+        iCollisionWall(*(uint8_t ***)(p + 0x168), (int32_t *)(p + 0x164), gobj);
+}
