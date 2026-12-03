@@ -26006,6 +26006,55 @@
       "sf2_prototype_address": "0x80056d14",
       "sf2_prototype_size": 192,
       "evidence": "January SYPHON.MAP names _LOSPointAlongDirection at 0x80056d14; relocation-masked prototype body maps uniquely to retail 0x80057480. Function and referenced global names are the MAP's original names. Authored C rebuilds all 192 retail bytes."
+    },
+    {
+      "name": "iJoystickUpdateFlightControls",
+      "scope": "main_core",
+      "address": "0x80054188",
+      "size": 356,
+      "target_sha256": "bd6ce13e4307bb357f89b162765d59e47e105da6010ef52af1536ba8fef45b65",
+      "source_path": "src/recovered/sf2_i_joystick_update_flight_controls.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIX_VectorClipToLength": "0x80023010"
+      },
+      "sf2_prototype_address": "0x80053a50",
+      "sf2_prototype_size": 356,
+      "evidence": "January SYPHON.MAP names iJoystickUpdateFlightControls at 0x80053a50; relocation-masked prototype body maps uniquely to retail 0x80054188. Function and referenced global names are the MAP's original names. Authored C rebuilds all 356 retail bytes."
+    },
+    {
+      "name": "iEGSGeometryFIX_PointProjectOnPlaneAlongY",
+      "scope": "main_core",
+      "address": "0x80028220",
+      "size": 352,
+      "target_sha256": "b0a7dc318d9105d1b18c63dadfe06e9a3047e66ccf4bbf2c3e84d5078900aecf",
+      "source_path": "src/recovered/sf2_i_egsgeometry_fix_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "sf2_prototype_address": "0x80028214",
+      "sf2_prototype_size": 352,
+      "evidence": "January SYPHON.MAP names iEGSGeometryFIX_PointProjectOnPlaneAlongY at 0x80028214; relocation-masked prototype body maps uniquely to retail 0x80028220. Function and referenced global names are the MAP's original names. Authored C rebuilds all 352 retail bytes."
+    },
+    {
+      "name": "iEGSGeometryINT_PointProjectOnPlaneAlongY",
+      "scope": "main_core",
+      "address": "0x80028100",
+      "size": 288,
+      "target_sha256": "6301439017c7ab5f255c095e7124ac636b1083b83c17e8cf850ae0313d82c318",
+      "source_path": "src/recovered/sf2_i_egsgeometry_int_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800280f4",
+      "sf2_prototype_size": 288,
+      "evidence": "January SYPHON.MAP names iEGSGeometryINT_PointProjectOnPlaneAlongY at 0x800280f4; relocation-masked prototype body maps uniquely to retail 0x80028100. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
     }
   ]
 }
