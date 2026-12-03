@@ -29333,6 +29333,73 @@
       "sf2_prototype_address": "0x80078be8",
       "sf2_prototype_size": 256,
       "evidence": "January SYPHON.MAP names NPCDeadContactTheLiving at 0x80078be8; relocation-masked prototype body maps uniquely to retail 0x80079B7C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
+    },
+    {
+      "name": "EGSDisplayMonitorOff",
+      "scope": "main_core",
+      "address": "0x80017E1C",
+      "size": 32,
+      "target_sha256": "eaa70adbfb4498c01a3bbd64622d06d1f00cd09f5eb9739fe742f03034fa9444",
+      "source_path": "src/recovered/sf2_egsdisplay_monitor_off.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMonitorCam": "0x8011EC74",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80017dc8",
+      "sf2_prototype_size": 84,
+      "evidence": "January SYPHON.MAP names EGSDisplayMonitorOff at 0x80017dc8; relocation-masked prototype body maps uniquely to retail 0x80017E1C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 32 retail bytes."
+    },
+    {
+      "name": "MovementInfoInit",
+      "scope": "main_core",
+      "address": "0x80066900",
+      "size": 36,
+      "target_sha256": "58069ab0c343731480d172fb7bc110fe87f1bf9653cea4cbc4ee620844ba711c",
+      "source_path": "src/recovered/sf2_movement_info_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "memset": "0x800F4190"
+      },
+      "sf2_prototype_address": "0x80065ff4",
+      "sf2_prototype_size": 80,
+      "evidence": "January SYPHON.MAP names MovementInfoInit at 0x80065ff4; relocation-masked prototype body maps uniquely to retail 0x80066900. Function and referenced global names are the MAP's original names. Authored C rebuilds all 36 retail bytes."
+    },
+    {
+      "name": "EGSAnimShowDetailDef",
+      "scope": "main_core",
+      "address": "0x80017F3C",
+      "size": 52,
+      "target_sha256": "2eb7152dbf51cd7fcaff593eb82a8332847de0aeebccc00f7c61f9ef4e302ade",
+      "source_path": "src/recovered/sf2_egsanim_show_detail_def.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSAnimInitBox": "0x80017EAC"
+      },
+      "sf2_prototype_address": "0x80017f1c",
+      "sf2_prototype_size": 116,
+      "evidence": "January SYPHON.MAP names EGSAnimShowDetailDef at 0x80017f1c; relocation-masked prototype body maps uniquely to retail 0x80017F3C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 52 retail bytes."
+    },
+    {
+      "name": "EGSDeviceControllerRead",
+      "scope": "main_core",
+      "address": "0x800222BC",
+      "size": 56,
+      "target_sha256": "660f0ccf33384ca15e41c02535e94caf6c274df44503936a6773a30e6e445daa",
+      "source_path": "src/recovered/sf2_egsdevice_controller_read.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gControllerInfo": "0x80122FEC"
+      },
+      "sf2_prototype_address": "0x80021c10",
+      "sf2_prototype_size": 96,
+      "evidence": "January SYPHON.MAP names EGSDeviceControllerRead at 0x80021c10; relocation-masked prototype body maps uniquely to retail 0x800222BC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
     }
   ]
 }
