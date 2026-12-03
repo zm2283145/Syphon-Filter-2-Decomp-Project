@@ -29544,6 +29544,44 @@
       "sf2_prototype_size": 1180,
       "map_name": "snd_PlaySoundVolPan",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. Jump table 0x8010BDD8 (60 bytes, 15 entries; GNU as pads the compiled .rdata to 64 - accepted by match_shared rdata_matches)."
+    },
+    {
+      "name": "iTextGetCharUVCoords",
+      "scope": "main_core",
+      "address": "0x800A8964",
+      "size": 308,
+      "target_sha256": "db468560021162888194c2b8a15a51e40372709bfc2f12ef554a116a8034ae3f",
+      "source_path": "src/recovered/text_get_char_uv_coords.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mCapitalLetterCoords": "0x8010AC30",
+        "mLowerLetterCoords": "0x8010AC80",
+        "mNumberCoords": "0x8010ACD0",
+        "mColonCoords": "0x8011F264",
+        "mSlashCoords": "0x8011F268",
+        "mPeriodCoords": "0x8011F26C",
+        "mQuestionCoords": "0x8011F270",
+        "mExclamationCoords": "0x8011F274",
+        "mSingleQuoteCoords": "0x8011F278",
+        "mQuoteCoords": "0x8011F27C",
+        "mCommaCoords": "0x8011F280",
+        "mDashCoords": "0x8011F284",
+        "mLParenCoords": "0x8011F288",
+        "mRParenCoords": "0x8011F28C",
+        "mSemicolonCoords": "0x8011F290",
+        "mDegreeCoords": "0x8011F294",
+        "mUnderscoreCoords": "0x8011F298"
+      },
+      "rdata_address": "0x8010AD98",
+      "rdata_sha256": "f1649180d968807ecee3351212ad33bdd684374634ccbe5ab7d06829e2acffd8",
+      "sf2_prototype_address": "0x800A6C50",
+      "sf2_prototype_size": 308,
+      "map_name": "iTextGetCharUVCoords",
+      "source_provenance": "main-b SF2 port of SF3 main-b text_get_char_uv_coords.c; SYPHON.MAP function and glyph-table names (retail addresses from the prototype layout). Jump table 0x8010AD98 (576 bytes, 144 entries)."
     }
   ]
 }
