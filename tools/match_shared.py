@@ -114,7 +114,39 @@ def validate_external_alignment(symbol, address, assembly):
         raise ValueError(f"Invalid external PS1 address: {symbol}")
 
 
-def linker_script(address, name, symbols, assembly="", rdata_address=None):
+ABSOLUTE_SYMBOL_OPCODES = {"la", "li", "lui", "addiu", "ori"}
+
+
+def validate_absolute_symbols(absolute_symbols, symbols, name, assembly):
+    """Rows may declare link-time constants (e.g. an overlay size the original program
+    took from a linker-defined symbol such as _SN_OVL_<name>_size, reached with lui/addiu).
+    They are plain values, never PS1 addresses: each must be listed per ledger row, lie
+    below 0x80000000, and may only be used to materialise the value (no memory access)."""
+    if not isinstance(absolute_symbols, dict):
+        raise ValueError("Absolute symbols must map names to constant values")
+    lines = [line.split("#", 1)[0].strip() for line in assembly.splitlines()]
+    assignments = []
+    for symbol, value in absolute_symbols.items():
+        if (not isinstance(symbol, str)
+                or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
+                or symbol == name or symbol in symbols or symbol == "_gp"):
+            raise ValueError(f"Invalid absolute linker symbol: {symbol}")
+        if (not isinstance(value, str)
+                or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
+                or int(value, 16) >= 0x80000000):
+            raise ValueError(f"Invalid absolute symbol value: {symbol}")
+        reference = re.compile(rf"(?<![A-Za-z_0-9.$]){re.escape(symbol)}(?![A-Za-z_0-9.$])")
+        for line in lines:
+            if not line or line.startswith(".") or not reference.search(line):
+                continue
+            if line.split(None, 1)[0] not in ABSOLUTE_SYMBOL_OPCODES:
+                raise ValueError(f"Absolute symbol used as memory: {symbol}: {line}")
+        assignments.append(f"{symbol} = {value};\n")
+    return "".join(assignments)
+
+
+def linker_script(address, name, symbols, assembly="", rdata_address=None,
+                  absolute_symbols=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
             or address % 4):
         raise ValueError("Invalid PS1 code address")
@@ -140,6 +172,8 @@ def linker_script(address, name, symbols, assembly="", rdata_address=None):
                 or rdata_address % 4):
             raise ValueError("Invalid PS1 .rdata address")
         rdata = f".rdata 0x{rdata_address:08X} : SUBALIGN(4) {{ *(.rdata) *(.rodata) }} "
+    if absolute_symbols is not None:
+        assignments.append(validate_absolute_symbols(absolute_symbols, symbols, name, assembly))
     return ("".join(assignments)
             + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} " + rdata
             + "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
@@ -196,7 +230,8 @@ def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, a
     )
     ld_path.write_text(
         linker_script(address, name, function.get("linker_symbols", {}),
-                      asm_path.read_text(encoding="utf-8"), rdata_address(function)),
+                      asm_path.read_text(encoding="utf-8"), rdata_address(function),
+                      function.get("absolute_symbols")),
         encoding="utf-8"
     )
     with asm_path.open("rb") as assembly:
@@ -288,6 +323,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
                 pp_path.read_text(encoding="utf-8"), function.get("compiler", "gcc-2.7.2-cdk"),
                 function.get("assembler_flags", []), function.get("linker_symbols", {}),
                 address, name, TOOL_FINGERPRINT]
+                + ([function["absolute_symbols"]] if "absolute_symbols" in function else [])
                 + ([function["rdata_address"]] if "rdata_address" in function else [])).encode())
         if cache is not None and (cache / "function.elf").exists():
             for suffix in ("s", "o", "ld", "elf"):

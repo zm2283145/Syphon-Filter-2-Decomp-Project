@@ -32675,6 +32675,33 @@
       "sf2_prototype_address": "0x80018dd4",
       "sf2_prototype_size": 208,
       "evidence": "January SYPHON.MAP names HMDInitOT at 0x80018dd4; relocation-masked prototype body maps uniquely to retail 0x80019340. Function and referenced global names are the MAP's original names. Authored C rebuilds all 208 retail bytes."
+    },
+    {
+      "name": "SysStreamTextureCacheOverlay",
+      "scope": "main_core",
+      "address": "0x8002B2A0",
+      "size": 180,
+      "target_sha256": "c7a8781442af153cfad523bdebb552171761b9ddecdc6c8545e9aa13b3596b02",
+      "source_path": "src/recovered/sf2_sys_stream_texture_cache_overlay.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "DrawSync": "0x800F1384",
+        "sprintf": "0x800F045C",
+        "tcOverlay": "0x8010C60C",
+        "strcmp": "0x800F8248",
+        "StreamOverlay": "0x800A3DB8",
+        "strcpy": "0x800F8258",
+        "_SN_OVL_tcache_org": "0x80142150"
+      },
+      "rdata_address": "0x80109094",
+      "rdata_sha256": "34f76a86059df8da7edc3cea9336dd7bbf3274ea979958681ea7acb3d7e49a6c",
+      "absolute_symbols": {
+        "_SN_OVL_tcache_size": "0x00009800"
+      },
+      "sf2_prototype_address": "0x8002b488",
+      "sf2_prototype_size": 180,
+      "evidence": "January SYPHON.MAP names SysStreamTextureCacheOverlay at 0x8002b488; relocation-masked prototype body maps uniquely to retail 0x8002B2A0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 180 retail bytes."
     }
   ]
 }

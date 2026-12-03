@@ -33,6 +33,26 @@ def mission_fixture():
     return overlay, function, raw
 
 
+class AbsoluteSymbolTests(unittest.TestCase):
+    ASM = "\tlui\t$6,%hi(_SN_OVL_tcache_size)\n\taddiu\t$6,$6,%lo(_SN_OVL_tcache_size)\n"
+
+    def test_absolute_symbol_is_assigned_when_only_materialised(self):
+        script = linker_script(0x8002B2A0, "f", {}, self.ASM,
+                               absolute_symbols={"_SN_OVL_tcache_size": "0x00009800"})
+        self.assertIn("_SN_OVL_tcache_size = 0x00009800;", script)
+
+    def test_absolute_symbol_rejects_addresses_memory_use_and_clashes(self):
+        with self.assertRaises(ValueError):
+            linker_script(0x8002B2A0, "f", {}, self.ASM,
+                          absolute_symbols={"_SN_OVL_tcache_size": "0x80009800"})
+        with self.assertRaises(ValueError):
+            linker_script(0x8002B2A0, "f", {}, "\tlw\t$2,_SN_OVL_tcache_size\n",
+                          absolute_symbols={"_SN_OVL_tcache_size": "0x00009800"})
+        with self.assertRaises(ValueError):
+            linker_script(0x8002B2A0, "f", {"x": "0x80010000"}, self.ASM,
+                          absolute_symbols={"x": "0x00009800"})
+
+
 class JumpTableTests(unittest.TestCase):
     def test_rdata_is_placed_at_its_retail_address_only_when_configured(self):
         self.assertNotIn(".rdata", linker_script(0x8002D4FC, "f", {}))
