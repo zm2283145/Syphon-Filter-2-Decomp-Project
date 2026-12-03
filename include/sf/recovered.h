@@ -1727,4 +1727,10 @@ typedef struct SfLoopSongView {
     int32_t word_18;
 } SfLoopSongView;
 
+/* Types/helpers for DeactivateCurrentTerrain (deactivate_current_terrain.c; authored names). */
+typedef struct SfActivationList {
+    int32_t count_00;
+    uint8_t **objects_04;
+} SfActivationList;
+
 #endif

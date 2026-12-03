@@ -33500,6 +33500,27 @@
       "sf2_prototype_size": 216,
       "map_name": "SysStopSound",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "DeactivateCurrentTerrain",
+      "scope": "main_core",
+      "address": "0x800A3278",
+      "size": 408,
+      "target_sha256": "32e03c19d73dc9aa07534b61abde3ac28eed55ce8754e13e4fd7c42dd34d0517",
+      "source_path": "src/recovered/deactivate_current_terrain.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gLevData": "0x8011F6E0",
+        "objActivationList": "0x8011F590",
+        "DeactivateSector": "0x800A3690",
+        "SHReq": "0x800A3170"
+      },
+      "sf2_prototype_address": "0x800A1510",
+      "sf2_prototype_size": 408,
+      "map_name": "DeactivateCurrentTerrain",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }
