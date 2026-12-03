@@ -3135,3 +3135,41 @@ Only16 unique main bytes are added: shared main108/6,864, combined main332/
 All R161 full48 observations, neighboring unproved212 and R154/R158/R112/Path
 and other historical reservations remain unchanged; no complete incoming
 absence is asserted across held exclusions.
+
+## Resumed rounds 163-164: generator maximum-active field
+
+The separate mapped `ParachuteCAS96` research stops at its first private
+actual C96-to96 nonmatch. Its complete emitted96 `[800413AC,8004140C)`,
+private source, original header, compiler log and exit status remain held.
+No January/public compilation, variants, retries, C credit or rollback of the
+adjacent confirmed no-fall16 occurs.
+
+`NPCSetGeneratorMaxActive` now adds48 exact main bytes: both retail discs at
+`0x80080334`, January at `0x8007EFF0`. SF3 `4dd2552` supplied a source-free
+identity lead only; the C is independently reconstructed using the existing
+SF2 generator-family source and minimum pointer-word view, not imported peer C.
+The original MAP has both named48 occurrences. Only the genuine adjacent
+LUI2/LW2 lower16 fields at8/12 differ across the complete48; strict normalized
+SHA-256 is `b30a76588d6e6e599ffe7f27a43c8f1e08459d0faf52abdc87539f2877e92dc1`.
+
+The routine computes wrapped32-bit `base+(index<<4)` before dereferencing,
+then replaces only bits11..13 of one fullword with the low3 limit bits. Its
+sole store executes in the JR delay slot. The pointer word is the existing
+generator binding at retail `0x8011F5B8` / January `0x8011D460`; no new storage,
+16-byte original record, bounds, ownership or formal/return ABI is claimed.
+All4,896 own original cases cover each limit bit, raw-index wrap, pointer-slot
+aliasing and real load/JR delays. Scoped incoming queries retain every old
+unsearched exclusion; no complete incoming absence is inferred.
+
+Own same-family ordinary CDK/defaultG0/[] is fixed before source. First
+private5.8899584s and unchanged first public6.0281168s match all three inputs,
+without variants. Each actual full allocation is only `.text48`/STT_FUNC48:
+retail `[80080334,80080364)`, January `[8007EFF0,8007F020)`. No tail, hidden
+runtime allocation, adjacent code or data gains credit. Distinct preflighted
+logs, exit status and full allocation metadata are retained immediately.
+
+Own main becomes225/22,880; shared main remains108/6,864, giving333/29,744
+combined main. Physical code becomes527/49,840; raw528 retains the legacy
+INIT52 alias. Overlay194/20,096, initialized data2,032 and all denominators
+remain unchanged. All527 previous complete positive ELFs, old matched units,
+R163 full96, R161 full48/neighbor212 and all other independent holds remain.

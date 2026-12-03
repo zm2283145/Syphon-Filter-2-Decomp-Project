@@ -859,6 +859,7 @@ uint32_t CheckCallback(void);
 void GameCameraSetScrimFlag(void *camera, uint8_t flag);
 void GameCameraSetScrimFR(void *camera, uint32_t fr);
 uint32_t NPCGetGeneratorNumRemaining(uint32_t index);
+void NPCSetGeneratorMaxActive(uint32_t index, uint32_t limit);
 void iCollisionGobjGetLowCeilingBox(void *gobj, void **out);
 void ResetProbTimers(void *state);
 uint8_t *CdLastPos(void);

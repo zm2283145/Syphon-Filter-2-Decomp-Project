@@ -1922,3 +1922,15 @@ All first private/public real `.text16` extents are retained without variants
 or padding credit. SF3 reuse is83 routines/5,448 bytes. Reference96, provider796,
 data, old R161 full48 tails and every independent hold gain no credit or waiver.
 See the [core qualification](SF2_CORE.md#resumed-round-162-clearing-the-player-no-fall-byte).
+
+Round164 independently reconstructs `NPCSetGeneratorMaxActive`48 after the
+source-free SF3 `4dd2552` lead. No peer C/API/profile/vector is imported.
+Original MAP48, complete all-input native identity, existing own generator
+pointer binding and4,896 original wrap/alias/real-delay cases precede C.
+The existing own generator-family CDK/defaultG0 recipe matches first private
+and unchanged first public on both retail discs and January; every actual
+full allocation is48, with no tail or extra credit. These48 bytes enter the
+own-SF2 ledger, not SF3-source reuse: the latter stays83/5,448. The separate
+first `ParachuteCAS96` C nonmatch stays held without variants or replay, and
+all other full-emission/native/unknown reservations remain. See the
+[core qualification](SF2_CORE.md#resumed-rounds-163-164-generator-maximum-active-field).

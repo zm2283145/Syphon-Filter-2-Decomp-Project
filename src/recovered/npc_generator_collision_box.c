@@ -7,6 +7,13 @@ uint32_t NPCGetGeneratorNumRemaining(uint32_t index)
     return *(uint32_t *)index & 0x7ff;
 }
 
+void NPCSetGeneratorMaxActive(uint32_t index, uint32_t limit)
+{
+    extern uint8_t *sf_npc_generator_table_8011f5b8;
+    index = (index << 4) + (uint32_t)sf_npc_generator_table_8011f5b8;
+    *(uint32_t *)index = (*(uint32_t *)index & 0xffffc7ffu) | ((limit & 7u) << 11);
+}
+
 void iCollisionGobjGetLowCeilingBox(void *gobj, void **out)
 {
     uint8_t *model = *(uint8_t **)((uint8_t *)gobj + 12);
