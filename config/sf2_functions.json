@@ -23465,7 +23465,7 @@
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     },
     {
-      "name": "FriendlyGobjEdgeProcess",
+      "name": "iFriendlyGobjEdgeObjectIsMoving",
       "scope": "main_core",
       "address": "0x800BDCCC",
       "size": 140,
@@ -23476,10 +23476,7 @@
       "linker_symbols": {
         "EGSMath_VectorModulus": "0x80022A18"
       },
-      "sf2_prototype_address": "0x800BBD30",
-      "sf2_prototype_size": 1052,
-      "map_name": "FriendlyGobjEdgeProcess",
-      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted). Authored name: this 140-byte helper has no SYPHON.MAP symbol (it sits inside the prototype's FriendlyGobjEdgeProcess range, which is the real routine at retail 0x800BDD58 that calls it); previously misnamed FriendlyGobjEdgeProcess. Name iFriendlyGobjEdgeObjectIsMoving as in SF3 main-b."
     },
     {
       "name": "MATRIX_180_AROUND_Y_cobj_copy",
