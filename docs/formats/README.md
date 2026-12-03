@@ -55,7 +55,7 @@ is known well enough to convert the data offline and a tool in `docs/formats/too
 | Level BIN / DAT (+ DAT section stream: briefing, objectives, use/lock/object/NPC strings, sounds, movies) | [LEVEL.md](LEVEL.md) | high (object parameter words medium) | yes (JSON) | `level.py` |
 | SBNK / MMID sound banks, VB | [SOUND.md](SOUND.md) | high (a few header words open) | yes: WAV per sample (loops, unity note) + JSON sounds/programs/tones, MIDI per stream | `rff.py` (split), `sound.py` |
 | MOVIE*.HOG (STR) | [MISC.md](MISC.md) | high | yes (sector offsets) | `psxdisc.py` |
-| DISK*.INF / GLOBAL.DAT tables | [MISC.md](MISC.md) | high (weapon parameter meanings low) | yes (JSON, incl. weapon table and bitfields) | `level.py` |
+| DISK*.INF / GLOBAL.DAT tables | [MISC.md](MISC.md) | high (weapon ammo / damage / rate / noise / flash fields traced; a few flags open) | yes (JSON, incl. weapon table and bitfields) | `level.py` |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes | `hog.py`, `tim.py` |
 | `.SS` level scripts | [../LEVEL_SCRIPTS.md](../LEVEL_SCRIPTS.md) (data agent) | - | see that doc | - |
 | STR / XA | - | Sony standard | yes | - |
