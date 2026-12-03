@@ -1851,4 +1851,10 @@ typedef struct SfEdgeDetectionInfo {
     int32_t words[1341];
 } SfEdgeDetectionInfo;
 
+/* Types/helpers for iSndRegisterXA (sound_register_xa.c; authored names). */
+typedef union SfXaName {
+    char s[12];
+    int32_t align;
+} SfXaName;
+
 #endif

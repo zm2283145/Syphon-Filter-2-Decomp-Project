@@ -1,27 +1,20 @@
 #include "sf/recovered.h"
 
-/* iSndRegisterXA: SYPHON.MAP name by position (between SysSoundStartSystem and SysSoundSetStereoFlag) with the same SF2 references; .rdata at 0x8010D724 holds the SCENES format string and the TRASH.XA name (static const union copied into the name buffer, word-aligned). */
-
 /* iSndRegisterXA: SYPHON.MAP name by position (between SysSoundStartSystem and SysSoundSetStereoFlag) with the same SF2
  * references (gCurrentDisc, mXADisc, sprintf, gMultiPlayerFlag, mXAScenesCDLoc, EGSFileSearchCD, snd_CDPosToLong,
  * gXAScenes1/gXAScenes2, mXAScenes, mXATrash, gXATrash, snd_RegisterXABlockWithLoc). Registers the disc's SCENES<n>.XA
- * file and, once, TRASH.XA with the 989snd XA player. */
-extern int8_t gCurrentDisc;
-extern int32_t mXADisc;
-extern int32_t mXAScenesCDLoc;
-extern uint8_t *mXAScenes;
-extern uint8_t *mXATrash;
-extern uint8_t gXAScenes1[];
-extern uint8_t gXAScenes2[];
-extern uint8_t gXATrash[];
-
-typedef union SfXaName {
-    char s[12];
-    int32_t align;
-} SfXaName;
+ * file and, once, TRASH.XA with the 989snd XA player. Port of SF3 main-b; SF2 .rdata at 0x8010AA24 holds the SCENES\n * format string and the TRASH.XA name (static const union copied into the name buffer). */
 
 void iSndRegisterXA(void)
 {
+    extern int8_t gCurrentDisc;
+    extern int32_t mXADisc;
+    extern int32_t mXAScenesCDLoc;
+    extern uint8_t *mXAScenes;
+    extern uint8_t *mXATrash;
+    extern uint8_t gXAScenes1[];
+    extern uint8_t gXAScenes2[];
+    extern uint8_t gXATrash[];
     char name[32];
     SfCdFileInfo file;
     int32_t disc = gCurrentDisc;
