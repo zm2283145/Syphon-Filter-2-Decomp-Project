@@ -28996,6 +28996,38 @@
       "sf2_prototype_address": "0x80058b58",
       "sf2_prototype_size": 204,
       "evidence": "January SYPHON.MAP names InterfaceRadarRemoveGobj at 0x80058b58; relocation-masked prototype body maps uniquely to retail 0x800592B0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 204 retail bytes."
+    },
+    {
+      "name": "CameraResetFrameInfo",
+      "scope": "main_core",
+      "address": "0x8002EFF0",
+      "size": 156,
+      "target_sha256": "46bde19810bc726e1a13b9b5ebffc7601e9b4e42927d931e0feeb4ad4a689f4e",
+      "source_path": "src/recovered/sf2_camera_reset_frame_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCameraUpdateFrameInfo": "0x8002FD34"
+      },
+      "sf2_prototype_address": "0x8002f280",
+      "sf2_prototype_size": 268,
+      "evidence": "January SYPHON.MAP names CameraResetFrameInfo at 0x8002f280; relocation-masked prototype body maps uniquely to retail 0x8002EFF0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 156 retail bytes."
+    },
+    {
+      "name": "InterfaceRadarAddGobj",
+      "scope": "main_core",
+      "address": "0x80059220",
+      "size": 144,
+      "target_sha256": "c648f2d09c2360b3419578ac1b3a9475db29da26425feb02ae1560b78e4994d0",
+      "source_path": "src/recovered/sf2_interface_radar_add_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x80058afc",
+      "sf2_prototype_size": 92,
+      "evidence": "January SYPHON.MAP names InterfaceRadarAddGobj at 0x80058afc; relocation-masked prototype body maps uniquely to retail 0x80059220. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
     }
   ]
 }
