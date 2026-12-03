@@ -84,6 +84,26 @@ build and emits no unit for it.
 
 (Main-code totals include the four executable overlays.)
 
+## SDK library routines per build
+
+`python regional/regional.py sdk --build <version>` places each of the 217 US PsyQ routines
+(`config/sdk_functions.json`) in the regional build with the `tools/match_sdk.py` rules: the
+routine's `.text` from the original LIB object must equal the build's bytes outside relocation
+fields, relocated words keep their instruction bits, and calls between listed routines reach
+their regional addresses. Results are tracked in `regional/sdk/<version>.json` (addresses,
+sizes, SHA-256 of the build's bytes) and credited in the `main_sdk` view of each regional report;
+the LIB files stay local and are never committed.
+
+Release check (all nine builds identical): PsyQ **4.4** matches **217/217** routines (64,652
+bytes); PsyQ 4.3 matches only 193 (54,752 bytes; it lacks the 4.4 forms of `_GPU_ResetCallback`,
+`SetDrawMode`, the `Pad*`/`_pad*` controller library, `CdRead`/`CdReadSync` and `_mcxSetRC2wait`/
+`_mcxChkRC2wait`). So the PAL builds use the same 4.4 libraries as US.
+
+Differences from US: none in routine bytes. The only layout difference is the LIBAPI `COUNTER`
+module (`SetRCnt`, `StartRCnt`, `ResetRCnt`), which the PAL link places earlier (SCES_022.85 at
+`0x800F62A0`; US `0x801051DC`); its bytes still match the 4.4 object. The other routines sit at
+constant per-run shifts from US (SCES_022.85: +0x8C, +0x1C8, +0xC4).
+
 ## Files
 
 - `regional/versions.json` - registry: build id, version id, executable name and

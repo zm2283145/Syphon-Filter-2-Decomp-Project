@@ -7,7 +7,14 @@ linker-symbol values) and its bytes equal that build's executable or overlay.
 
   python regional/regional.py derive  --build pal-e-1.0   # local inputs
   python regional/regional.py report  --build pal-e-1.0   # local inputs
+  python regional/regional.py sdk     --build pal-e-1.0   # local inputs + PsyQ LIBs
   python regional/regional.py --ci                        # ROM-free
+
+PsyQ library routines (config/sdk_functions.json in US coordinates) are
+credited per build from regional/sdk/<version>.json: each routine's .text from
+the original LIB object (never committed) is placed at that build's address
+and must equal the build's bytes outside relocation fields (tools/match_sdk.py
+rules), with calls between listed routines reaching their regional addresses.
 """
 
 import argparse
@@ -362,12 +369,32 @@ def main_exclusions(scope):
     return [(int(r["start"], 16), int(r["end"], 16)) for r in scope["main"].get("exclusions", [])]
 
 
+def sdk_path(build):
+    return HERE / "sdk" / f"{build['version']}.json"
+
+
+def sdk_manifest(build):
+    path = sdk_path(build)
+    if not path.exists():
+        return None
+    sdk = load_json(path)
+    if (sdk["version"] != build["version"]
+            or sdk["target_executable_sha256"] != build["executable_sha256"]):
+        raise ValueError(f"{build['version']}: SDK manifest identity differs")
+    return sdk
+
+
 def planned_units(build, manifest):
     """Deterministic unit plan from tracked metadata only."""
     scope = build["scope"]
     main = [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
              "source_path": r["source_path"]}
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
+    sdk = sdk_manifest(build)
+    if sdk:
+        source = sdk_path(build).relative_to(ROOT).as_posix()
+        main += [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
+                  "source_path": source, "sdk": True} for r in sdk["functions"]]
     units = [{**u, "category": "main_code"} for u in partition(
         main, int(scope["main"]["start"], 16), int(scope["main"]["end"], 16),
         [int(a, 16) for a in scope["main"]["call_targets"]], "",
@@ -384,19 +411,25 @@ def planned_units(build, manifest):
 
 def categories():
     return ([{"id": "main_code", "name": "Main executable code"},
+             {"id": "main_sdk", "name": "Sony PsyQ library routines (verified, in main code)"},
              {"id": "overlay_code", "name": "Overlay code (INIT/MENU/MOVIE/TITLE)"}]
             + [{"id": f"overlay_{n.lower()}", "name": f"{n}.OVL code"} for n in OVERLAYS])
 
 
 def membership(unit):
-    return ["main_code"] if unit["category"] == "main_code" else ["overlay_code", unit["category"]]
+    if unit["category"] == "main_code":
+        return ["main_code", "main_sdk"] if unit.get("sdk") else ["main_code"]
+    return ["overlay_code", unit["category"]]
 
 
 def provenance(build, manifest_bytes, report_bytes, manifest):
     bodies = {row["name"]: source_body_sha(row["source_path"], row["name"])
               for row in manifest["functions"]}
+    sdk = sdk_path(build)
     return {"report_sha256": sha(report_bytes),
             "manifest_sha256": sha(manifest_bytes.replace(b"\r\n", b"\n")),
+            "sdk_manifest_sha256": (sha(sdk.read_bytes().replace(b"\r\n", b"\n"))
+                                    if sdk.exists() else None),
             "scope_sha256": sha(json.dumps(build["scope"], sort_keys=True).encode()),
             "target_executable_sha256": build["executable_sha256"],
             "source_body_sha256": dict(sorted(bodies.items()))}
@@ -491,7 +524,7 @@ def cmd_report(args):
         metadata = {"progress_categories": membership(unit)}
         row = {"name": unit["name"]}
         if unit["recovered"]:
-            folder = ROOT / "local/build" / path.stem / unit["name"]
+            folder = ROOT / "local/build" / (path.stem + ("_sdk" if unit.get("sdk") else "")) / unit["name"]
             if (function_bytes(folder / "target.elf", unit["name"]) != target
                     or function_bytes(folder / "base.elf", unit["name"]) != target):
                 raise SystemExit(f"Stale or nonmatching build: {unit['name']}")
@@ -520,6 +553,75 @@ def cmd_report(args):
               provenance(build, path.read_bytes(), report_bytes, manifest))
     m = report["measures"]
     print(f"{build['version']}: {m.get('matched_code', 0)}/{m['total_code']} code bytes")
+
+
+def cmd_sdk(args):
+    """Place and check every US PsyQ routine in a regional build (local LIBs)."""
+    import hashlib
+    import match_sdk
+    from elf32 import write_text_elf
+    build = build_entry(args.build)
+    exe = input_dir(build, args.input) / build["executable"]
+    image = exe.read_bytes()
+    if sha(image) != build["executable_sha256"]:
+        raise SystemExit("Regional executable fingerprint differs from the registry")
+    lib = Path(args.lib or os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/psx/lib"))
+    table = match_sdk.library_routines(lib)
+    us_rows = load_json(ROOT / "config/sdk_functions.json")["functions"]
+    scope = build["scope"]["main"]
+    start, end = int(scope["start"], 16), int(scope["end"], 16)
+
+    def fits(row, routine, address, addresses):
+        try:
+            return match_sdk.link({**row, "address": f"0x{address:08X}"}, routine, image, addresses)
+        except ValueError:
+            return None
+
+    found, delta, moved = {}, 0, []
+    for row in us_rows:
+        routine = table.get((row["library"], row["module"], row["symbol"]))
+        if routine is None:
+            continue
+        us = int(row["address"], 16)
+        near = [us + delta] + [us + delta + 4 * k * sign
+                               for k in range(1, 0x200) for sign in (1, -1)]
+        hit = next((a for a in near if start <= a and a + row["size"] <= end
+                    and fits(row, routine, a, {}) is not None), None)
+        if hit is None:
+            spots = [a for a in range(start, end - row["size"] + 1, 4)
+                     if fits(row, routine, a, {}) is not None]
+            if len(spots) == 1:
+                hit = spots[0]
+                moved.append(row["symbol"])
+        else:
+            delta = hit - us
+        if hit is not None:
+            found[row["symbol"]] = hit
+    rows, missing = [], []
+    for row in us_rows:
+        key = (row["library"], row["module"], row["symbol"])
+        linked = (fits(row, table[key], found[row["symbol"]], found)
+                  if row["symbol"] in found and key in table else None)
+        if linked is None:
+            missing.append(row["symbol"])
+            continue
+        address = found[row["symbol"]]
+        rows.append({"name": row["name"], "symbol": row["symbol"], "library": row["library"],
+                     "module": row["module"], "address": f"0x{address:08X}",
+                     "size": row["size"], "target_sha256": hashlib.sha256(linked).hexdigest(),
+                     "us_address": row["address"]})
+        folder = ROOT / "local/build" / f"{build['version']}_sdk" / row["name"]
+        folder.mkdir(parents=True, exist_ok=True)
+        write_text_elf(folder / "target.elf", linked, address, row["name"])
+        write_text_elf(folder / "base.elf", linked, address, row["name"])
+    rows.sort(key=lambda r: int(r["address"], 16))
+    dump_json(sdk_path(build), {
+        "version": build["version"], "target_executable_sha256": build["executable_sha256"],
+        "psyq_release": args.release,
+        "method": "tools/match_sdk.py link rules at regional addresses (LIB objects local only)",
+        "moved_from_us_order": moved, "not_matched": missing, "functions": rows})
+    print(f"{build['version']}: {len(rows)}/{len(us_rows)} SDK routines, "
+          f"{sum(r['size'] for r in rows)} bytes; moved {moved}; not matched {missing}")
 
 
 def cmd_register(args):
@@ -638,6 +740,11 @@ def main():
     p = sub.add_parser("register")
     for option in ("--build", "--version", "--label", "--executable", "--input"):
         p.add_argument(option, required=True)
+    p = sub.add_parser("sdk")
+    p.add_argument("--build", required=True)
+    p.add_argument("--input", help="extracted directory (default: registry default_input)")
+    p.add_argument("--lib", help="PsyQ psx/lib directory (default: SF_PSYQ_LIB or ../../sdk/4.4/psx/lib)")
+    p.add_argument("--release", default="4.4")
     for name in ("derive", "report"):
         p = sub.add_parser(name)
         p.add_argument("--build", required=True)
@@ -655,6 +762,8 @@ def main():
         cmd_derive(args)
     elif args.command == "report":
         cmd_report(args)
+    elif args.command == "sdk":
+        cmd_sdk(args)
     elif args.command == "register":
         cmd_register(args)
     else:
