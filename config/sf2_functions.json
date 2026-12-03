@@ -33915,6 +33915,32 @@
       "sf2_prototype_size": 372,
       "map_name": "TerrainStreamCallback",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "sf_collision_gobj_get_mode_word",
+      "scope": "main_core",
+      "address": "0x8008F8EC",
+      "size": 28,
+      "target_sha256": "c9b8ff3e39f4044e385238d90682304ea53fe6444288b333a8600ce469eae01f",
+      "source_path": "src/recovered/collision_gobj_mode_word.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "main-b SF2 reconstruction from retail asm; authored name (retail-only helper, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "sf_collision_gobj_clamp_by_mode_word",
+      "scope": "main_core",
+      "address": "0x8008F908",
+      "size": 116,
+      "target_sha256": "8bfca924df8085f81f81fb568942d4bb30959d1bd610656f36f9c705a3a8f635",
+      "source_path": "src/recovered/collision_gobj_mode_word.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_collision_gobj_get_mode_word": "0x8008F8EC"
+      },
+      "source_provenance": "main-b SF2 reconstruction from retail asm; authored name (retail-only helper, no SYPHON.MAP counterpart)"
     }
   ]
 }
