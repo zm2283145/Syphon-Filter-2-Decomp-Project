@@ -28713,6 +28713,48 @@
       "sf2_prototype_size": 328,
       "map_name": "CollisionGobjBasicUpdate_PathHuman",
       "source_provenance": "main-b SF2 port of SF3 main-b collision_gobj_basic_update_path_human.c; SYPHON.MAP names; iCollisionPathZeroVector authored."
+    },
+    {
+      "name": "DeactivateSector",
+      "scope": "main_core",
+      "address": "0x800A3690",
+      "size": 256,
+      "target_sha256": "493e5800c967d9382561d4ffb3054dc5e94d04b7fbd98c787211e48b1e7e5cd5",
+      "source_path": "src/recovered/deactivate_sector.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTerrSector": "0x8011F680",
+        "gNumTerrainDataBlocks": "0x8011F96C",
+        "gTUTime": "0x8011F1F8",
+        "gTerrainCache": "0x8011F968",
+        "gTerrainCacheInactiveBlocks": "0x8011F980",
+        "gTerrainCacheFreeBlocks": "0x8011F970",
+        "FlushStreamRequests": "0x800A4A84",
+        "GSDeleteAnim": "0x800A37BC"
+      },
+      "sf2_prototype_address": "0x800A1928",
+      "sf2_prototype_size": 256,
+      "map_name": "DeactivateSector",
+      "source_provenance": "main-b SF2 port of SF1 main-a DeactivateSector; SYPHON.MAP names."
+    },
+    {
+      "name": "FindSectorInNewMap",
+      "scope": "main_core",
+      "address": "0x800A2564",
+      "size": 108,
+      "target_sha256": "042da442d5638f5d10ebfb0945d09f4773e2caca8beeb7f4bc2ad2df6a59f6ba",
+      "source_path": "src/recovered/find_sector_in_new_map.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800A088C",
+      "sf2_prototype_size": 108,
+      "map_name": "FindSectorInNewMap",
+      "source_provenance": "main-b SF2 port of SF1 main-a FindSectorInNewMap; SYPHON.MAP name."
     }
   ]
 }
