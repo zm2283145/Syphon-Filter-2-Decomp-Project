@@ -19485,6 +19485,122 @@
       "sf2_prototype_address": "0x80062914",
       "sf2_prototype_size": 200,
       "evidence": "January SYPHON.MAP names WeaponRemove at 0x80062914; relocation-masked prototype body maps uniquely to retail 0x80063108. Function and referenced global names are the MAP's original names. Authored C rebuilds all 200 retail bytes."
+    },
+    {
+      "name": "EGSFrameGetMatrix",
+      "scope": "main_core",
+      "address": "0x80024684",
+      "size": 324,
+      "target_sha256": "2d7222d5690db88e4b66af1a42f20b256e525d2343240d9d428158a50c1cac40",
+      "source_path": "src/recovered/sf2_egsframe_get_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gEGSIdentityMatrix": "0x8010C3B4",
+        "EGSMath_MatrixInvert": "0x80023450",
+        "CompMatrixLV": "0x800F6918"
+      },
+      "sf2_prototype_address": "0x800243cc",
+      "sf2_prototype_size": 324,
+      "evidence": "January SYPHON.MAP names EGSFrameGetMatrix at 0x800243cc; relocation-masked prototype body maps uniquely to retail 0x80024684. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+    },
+    {
+      "name": "iEGSFrameUpdateHierarchyAbove",
+      "scope": "main_core",
+      "address": "0x80023EC4",
+      "size": 316,
+      "target_sha256": "9afc937632fbdecb6b2fc2fbeb13075f92326fd381dc4bd41c8db552d3d3549f",
+      "source_path": "src/recovered/sf2_i_egsframe_update_hierarchy_above.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CompMatrixLV": "0x800F6918"
+      },
+      "sf2_prototype_address": "0x80023c0c",
+      "sf2_prototype_size": 316,
+      "evidence": "January SYPHON.MAP names iEGSFrameUpdateHierarchyAbove at 0x80023c0c; relocation-masked prototype body maps uniquely to retail 0x80023EC4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 316 retail bytes."
+    },
+    {
+      "name": "NPCPickAimer",
+      "scope": "main_core",
+      "address": "0x80082EA0",
+      "size": 320,
+      "target_sha256": "a517a8e502e3d9c63affa0cddd91c4f45ddbb69b545a480be687e30717cf65a1",
+      "source_path": "src/recovered/sf2_npcpick_aimer.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "aimID": "0x8011F890",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gWeaponInfo": "0x8012F624",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80081a0c",
+      "sf2_prototype_size": 320,
+      "evidence": "January SYPHON.MAP names NPCPickAimer at 0x80081a0c; relocation-masked prototype body maps uniquely to retail 0x80082EA0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 320 retail bytes."
+    },
+    {
+      "name": "ObjectRefMultiSYSPOSTMSG4Ex",
+      "scope": "main_core",
+      "address": "0x80045EB4",
+      "size": 324,
+      "target_sha256": "68509929b2f66f528b58f1ae083bfcd8679962078cda196533ddfb75027ef5eb",
+      "source_path": "src/recovered/sf2_object_ref_multi_syspostmsg4_ex.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x80045970",
+      "sf2_prototype_size": 324,
+      "evidence": "January SYPHON.MAP names ObjectRefMultiSYSPOSTMSG4Ex at 0x80045970; relocation-masked prototype body maps uniquely to retail 0x80045EB4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+    },
+    {
+      "name": "ssUpdateAndDisplay",
+      "scope": "main_core",
+      "address": "0x800769E4",
+      "size": 316,
+      "target_sha256": "4de1788a001050aa75c1aef29b15034a56773c3f9027307bc0653b95b5522213",
+      "source_path": "src/recovered/sf2_ss_update_and_display.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "groupUpdateList": "0x8011F7F0",
+        "particleGroupPool": "0x8011F80C",
+        "SysPostMessage": "0x8002AC88",
+        "updateFunc": "0x80114C68",
+        "drawFunc": "0x80114C84",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80075b9c",
+      "sf2_prototype_size": 316,
+      "evidence": "January SYPHON.MAP names ssUpdateAndDisplay at 0x80075b9c; relocation-masked prototype body maps uniquely to retail 0x800769E4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 316 retail bytes."
+    },
+    {
+      "name": "WeaponGetSaveInfo",
+      "scope": "main_core",
+      "address": "0x800658E0",
+      "size": 316,
+      "target_sha256": "9cbb6ddc1363ce500679e34e7afe53db3701089a11fac616a44db369c8f31fda",
+      "source_path": "src/recovered/sf2_weapon_get_save_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWeaponUsed": "0x8012F5AC",
+        "WeaponDrop": "0x80063DC4",
+        "mWeaponFramePool": "0x8012F0A0",
+        "mWeaponAnimPool": "0x8012F534"
+      },
+      "sf2_prototype_address": "0x800650a0",
+      "sf2_prototype_size": 316,
+      "evidence": "January SYPHON.MAP names WeaponGetSaveInfo at 0x800650a0; relocation-masked prototype body maps uniquely to retail 0x800658E0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 316 retail bytes."
     }
   ]
 }
