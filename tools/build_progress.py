@@ -19,6 +19,10 @@ from extract_mission_overlays import extract_verified
 from match_shared import target_code
 from overlay_progress import (category_membership, expected_overlay_units,
                               progress_categories, verify_overlay_inputs)
+from main_data_progress import (expected_main_data_units, retail_slice,
+                                verify_main_data_inputs)
+from level_script_progress import (expected_level_script_units, extract_level_scripts,
+                                   verify_level_script_inputs)
 
 
 MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions",
@@ -40,6 +44,10 @@ def build(executable, disc1_archive=None, disc2_archive=None):
         raise ValueError("Tracked JAL targets differ from the supplied retail code")
     extract_verified(disc1_archive, disc2_archive)
     overlays = verify_overlay_inputs(executable)
+    verify_main_data_inputs(executable.read_bytes())
+    if disc1_archive is not None:
+        extract_level_scripts(disc1_archive, disc2_archive)
+    scripts = verify_level_script_inputs()
     objdiff = bootstrap()
     units = []
     output = ROOT / "local/build/bytematch" / config["version"]
@@ -77,6 +85,8 @@ def build(executable, disc1_archive=None, disc2_archive=None):
     subprocess.run([sys.executable, "tools/match_title_mp_setup_globals.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_filename_letter_pointers.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_query_namer_state.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_main_data.py", "--exe",
+                    executable.relative_to(ROOT).as_posix()], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
@@ -90,8 +100,7 @@ def build(executable, disc1_archive=None, disc2_archive=None):
                     or function_bytes(base_path, unit["name"]) != target
                     or sha256(target) != unit["target_sha256"]):
                 raise ValueError(f"Stale or nonmatching build: {unit['name']}")
-            metadata = {"source_path": unit["source_path"],
-                        "progress_categories": ["main_code"]}
+            metadata = {"source_path": unit["source_path"]}
         else:
             target_path = output / f"{unit['name']}.elf"
             write_text_elf(target_path, target, address, functions=[
@@ -99,8 +108,8 @@ def build(executable, disc1_archive=None, disc2_archive=None):
                 for symbol in unit["symbols"]
             ])
             base_path = None
-            metadata = {"auto_generated": True,
-                        "progress_categories": ["main_code"]}
+            metadata = {"auto_generated": True}
+        metadata["progress_categories"] = category_membership({**unit, "category": "main_code"})
         row = {"name": unit["name"], "target_path": str(target_path),
                "metadata": metadata}
         if base_path is not None:
@@ -165,6 +174,40 @@ def build(executable, disc1_archive=None, disc2_archive=None):
             row["base_path"] = str(base_path)
         units.append(row)
 
+    for unit in expected_main_data_units():
+        payload = retail_slice(image, unit["address"], unit["size"])
+        if unit["recovered"]:
+            compiled = (ROOT / "local/build/main_data" / f"{unit['name']}.bin").read_bytes()
+            if compiled != payload or sha256(compiled) != unit["target_sha256"]:
+                raise ValueError(f"Source-built {unit['name']} differs from retail main data")
+            directory = output / unit["name"]
+            directory.mkdir(parents=True, exist_ok=True)
+            target_path, base_path = directory / "target.elf", directory / "base.elf"
+            write_data_elf(target_path, payload)
+            write_data_elf(base_path, compiled)
+            metadata = {"source_path": unit["source_path"]}
+        else:
+            target_path = output / f"{unit['name']}.elf"
+            write_data_elf(target_path, payload)
+            base_path = None
+            metadata = {"auto_generated": True}
+        metadata["progress_categories"] = category_membership(unit)
+        row = {"name": unit["name"], "target_path": str(target_path),
+               "metadata": metadata}
+        if base_path is not None:
+            row["base_path"] = str(base_path)
+        units.append(row)
+
+    for unit in expected_level_script_units():
+        payload = scripts[unit["file"]][:unit["size"]]
+        if unit["recovered"]:
+            raise ValueError("Level script credit requires a script rebuilder")
+        target_path = output / f"{unit['name']}.elf"
+        write_data_elf(target_path, payload)
+        units.append({"name": unit["name"], "target_path": str(target_path),
+                      "metadata": {"auto_generated": True,
+                                   "progress_categories": category_membership(unit)}})
+
     (output / "objdiff.json").write_text(json.dumps({
         "build_target": False, "build_base": False,
         "progress_categories": progress_categories(),
@@ -178,7 +221,8 @@ def build(executable, disc1_archive=None, disc2_archive=None):
     report = json.loads(report_path.read_text(encoding="utf-8"))
     data_rows = [report] + report["categories"] + [
         row for row in report["units"]
-        if "overlay_data" in row.get("metadata", {}).get("progress_categories", [])
+        if {"overlay_data", "main_data", "level_scripts"} & set(
+            row.get("metadata", {}).get("progress_categories", []))
     ]
     for row in data_rows:
         measures = row["measures"]

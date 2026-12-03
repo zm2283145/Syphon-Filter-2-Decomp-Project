@@ -36,6 +36,15 @@ boundaries and fingerprints are established.
 See [mission overlay scopes](MISSION_OVERLAY_SCOPES.md) for each partial
 interval and the repeated-file accounting.
 
+## Main data and SDK views
+
+The `main_data` category covers all **93,360** initialized bytes of the main executable's
+`.rdata`, `.data` and `.sdata` (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
+credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.py`; see
+[main data](MAIN_DATA.md). The `main_sdk` category is a view of the main-code units that lie in
+the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
+Neither changes the main-code denominator.
+
 ## Repository wiring
 
 `config/bytematch.json` records the project, version, retail executable hash,

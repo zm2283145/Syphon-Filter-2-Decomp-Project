@@ -65,6 +65,8 @@ jobs:
         run: python tools/match_title_filename_letter_pointers.py --verify
       - name: Rebuild TITLE query and namer state from C
         run: python tools/match_title_query_namer_state.py --verify
+      - name: Rebuild main executable data from C
+        run: python tools/match_main_data.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

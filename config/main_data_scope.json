@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_944.51_MAIN",
+  "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "coordinate_system": "retail RAM addresses in SCUS_944.51 (PS-X EXE load address 0x80010000, payload at file offset 0x800); half-open intervals",
+  "sections": [
+    {
+      "name": "rdata",
+      "start": "0x801087DC",
+      "end": "0x8010C1E4",
+      "sha256": "f467cf121ba7d525e047221ac2466ebcb3bb2fca18e7e6a0bcc07f6c08f48778",
+      "evidence": "Starts at the established retail .text end (docs/RETAIL_CODE_SCOPE.md). Ends where the January 2000 prototype's first .data object (hmdMin, the 48 bytes at prototype __data_org 0x8010A0FC) occurs in retail; the preceding bytes ('wait (dmaf clear/W)' and zero padding) equal the prototype's last .rdata bytes."
+    },
+    {
+      "name": "data",
+      "start": "0x8010C1E4",
+      "end": "0x8011EC64",
+      "sha256": "8c30c25308713ac02b57d81b740807a0b674f039263cec1b81a97eb18f6f2028",
+      "evidence": "From the retail hmdMin position to the retail GP base. The prototype MAP places __data_orgend = __sdata_org = __SN_GP_BASE; retail startup code at 0x800F8614 loads GP = 0x8011EC64."
+    },
+    {
+      "name": "sdata",
+      "start": "0x8011EC64",
+      "end": "0x8011F48C",
+      "sha256": "228482852828c0bf0862367ad3bfeee80efe0a138afc6a889106324685e25ec5",
+      "evidence": "From GP to the start of the zeroed BSS: the retail entry routine at 0x800F8598 clears [0x8011F48C, 0x80142150) before main, matching the prototype where .sbss starts at __sdata_orgend."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "bss",
+      "start": "0x8011F48C",
+      "end": "0x80142150",
+      "reason": ".sbss/.bss: zero-initialized by startup code, no initialized bytes to match."
+    },
+    {
+      "name": "overlay_area",
+      "start": "0x80142150",
+      "end": "0x8016A408",
+      "reason": "All-zero payload where BIN/*.OVL and mission overlays are loaded at run time; tracked in the overlay categories."
+    },
+    {
+      "name": "embedded_hogs",
+      "start": "0x8016A408",
+      "end": "0x801EC800",
+      "reason": "Linked binary asset archives (prototype MAP group 'load': INTRFACEHog, SPFXHog, XLOADHog). They are game assets, not compiled source, so they are documented but not counted as decompilation data."
+    }
+  ]
+}

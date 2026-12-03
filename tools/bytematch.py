@@ -13,6 +13,32 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config/bytematch.json"
 CALL_TARGETS_PATH = ROOT / "config/retail_call_targets.json"
+SDK_RANGES_PATH = ROOT / "config/sdk_ranges.json"
+
+
+def sdk_ranges(config):
+    """Sony library code ranges inside retail .text (a view of main_code)."""
+    document = json.loads(SDK_RANGES_PATH.read_text(encoding="utf-8"))
+    start, end, _ = scope(config)
+    if (document.get("version") != config["version"]
+            or document.get("target_executable_sha256") != config["target_executable_sha256"]):
+        raise ValueError("SDK ranges do not target the configured retail executable")
+    ranges, cursor = [], start
+    for row in document["ranges"]:
+        low, high = int(row["start"], 16), int(row["end"], 16)
+        if low < cursor or high <= low or high > end or (low | high) & 3:
+            raise ValueError("SDK ranges must be sorted, disjoint and inside retail .text")
+        ranges.append((low, high))
+        cursor = high
+    return ranges
+
+
+def in_sdk(address, size, ranges):
+    inside = [low <= address and address + size <= high for low, high in ranges]
+    if not any(inside) and any(max(low, address) < min(high, address + size)
+                               for low, high in ranges):
+        raise ValueError(f"Unit at 0x{address:08X} straddles an SDK range boundary")
+    return any(inside)
 
 
 def sha256(data):
@@ -108,7 +134,15 @@ def expected_units(config):
     units = []
     cursor = start
 
+    sdk = sdk_ranges(config)
+    cuts = sorted({point for low, high in sdk for point in (low, high)})
+
     def add_gap(gap_start, gap_end):
+        inner = [point for point in cuts if gap_start < point < gap_end]
+        if inner:
+            for low, high in zip([gap_start] + inner, inner + [gap_end]):
+                add_gap(low, high)
+            return
         entries = [gap_start] + [address for address in targets
                                  if gap_start < address < gap_end]
         symbols = [{"name": f"Unknown_{address:08X}",
@@ -118,9 +152,11 @@ def expected_units(config):
             "name": f"Unrecovered_{gap_start:08X}_{gap_end:08X}",
             "address": gap_start, "size": gap_end - gap_start,
             "recovered": False, "symbols": symbols,
+            "sdk": in_sdk(gap_start, gap_end - gap_start, sdk),
         })
 
     for function in functions:
+        function["sdk"] = in_sdk(function["address"], function["size"], sdk)
         address = function["address"]
         if (address < cursor or address + function["size"] > end
                 or (address | function["size"]) & 3):
@@ -153,13 +189,16 @@ def verify_target(path, config):
 def validate_report(report, expected_total, config):
     from overlay_progress import (category_membership, expected_overlay_units,
                                   progress_categories)
+    from main_data_progress import expected_main_data_units
+    from level_script_progress import expected_level_script_units
 
     if not isinstance(report, dict) or not isinstance(report.get("version"), int):
         raise ValueError("Expected a versioned objdiff JSON report")
     measures = report.get("measures", {})
     total = int(measures.get("total_code", -1))
     matched = int(measures.get("matched_code", -1))
-    overlay = expected_overlay_units()
+    overlay = (expected_overlay_units() + expected_main_data_units()
+               + expected_level_script_units())
     overlay_code = [unit for unit in overlay if unit["kind"] == "code"]
     overlay_data = [unit for unit in overlay if unit["kind"] == "data"]
     expected_code = expected_total + sum(unit["size"] for unit in overlay_code)
@@ -171,7 +210,7 @@ def validate_report(report, expected_total, config):
             or int(measures.get("matched_data", -1)) != expected_matched_data
             or abs(float(measures.get("matched_data_percent", -1)) -
                    100 * expected_matched_data / expected_data) > 0.01):
-        raise ValueError("Objdiff data totals do not match the confirmed overlay scope")
+        raise ValueError("Objdiff data totals do not match the main and overlay data scope")
     units = report.get("units")
     expected = [{**unit, "kind": "code", "category": "main_code"}
                 for unit in expected_units(config)] + overlay
@@ -265,6 +304,8 @@ def validate_report(report, expected_total, config):
 
 def prepare(config):
     from overlay_progress import CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE
+    from main_data_progress import MAIN_DATA_OBJECTS, MAIN_DATA_SCOPE
+    from level_script_progress import LEVEL_SCRIPT_SCOPE
 
     version = config["version"]
     folder = ROOT / config["report_directory"] / version
@@ -286,6 +327,9 @@ def prepare(config):
         "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
         "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
         "mission_overlay_scope_sha256": sha256(MISSION_SCOPE.read_bytes()),
+        "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
+        "main_data_objects_sha256": sha256(MAIN_DATA_OBJECTS.read_bytes()),
+        "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
     validate_report(json.loads(raw), end - start, config)
@@ -320,6 +364,9 @@ def main():
     if args.stage_report:
         from overlay_progress import (CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE,
                                       verify_overlay_inputs)
+        from main_data_progress import (MAIN_DATA_OBJECTS, MAIN_DATA_SCOPE,
+                                        verify_main_data_inputs)
+        from level_script_progress import LEVEL_SCRIPT_SCOPE, verify_level_script_inputs
 
         if not args.target_exe:
             parser.error("--stage-report requires --target-exe")
@@ -327,6 +374,8 @@ def main():
             raise ValueError("First establish the retail code scope and matching build")
         expected_total = verify_target(args.target_exe, config)
         verify_overlay_inputs(args.target_exe)
+        verify_main_data_inputs(args.target_exe.read_bytes())
+        verify_level_script_inputs()
         raw = args.stage_report.read_bytes()
         validate_report(json.loads(raw), expected_total, config)
         start, end, expected_code_hash = scope(config)
@@ -343,6 +392,9 @@ def main():
             "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
             "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
             "mission_overlay_scope_sha256": sha256(MISSION_SCOPE.read_bytes()),
+            "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
+            "main_data_objects_sha256": sha256(MAIN_DATA_OBJECTS.read_bytes()),
+            "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
         }
         (folder / "provenance.json").write_bytes(
             (json.dumps(provenance, indent=2) + "\n").encode("utf-8")

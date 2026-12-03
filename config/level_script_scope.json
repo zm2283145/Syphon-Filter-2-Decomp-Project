@@ -1,0 +1,698 @@
+{
+ "schema_version": 1,
+ "version": "SCUS_944.51_MAIN",
+ "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+ "scope": "Each distinct <LEVEL>.SS level-script container embedded in the retail FOG archives, from offset 0 through the 4-byte word after the last script (header-derived); the 0xCD sector fill is excluded. Identical containers (e.g. the 1-script ARENA files) are counted once.",
+ "scripts": [
+  {
+   "id": "AIRBASE",
+   "file": "SCRIPT/AIRBASE.SS",
+   "input": "analysis/level_scripts/disc1/AIRBASE/AIRBASE.SS",
+   "size": 2072,
+   "sha256": "6e558bb785c56fcd27229e0089059f97b8f10df19d47b92c88dc8786618f082d",
+   "script_count": 9,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/AIRBASE.FOG",
+     "fog_lba": 35594,
+     "fog_size": 4091566,
+     "entry": "AIRBASE.SS",
+     "start_sector": 1989,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc1/AIRBASE/AIRBASE.SS"
+    }
+   ]
+  },
+  {
+   "id": "AIRBASEX",
+   "file": "SCRIPT/AIRBASEX.SS",
+   "input": "analysis/level_scripts/disc1/AIRBASEX/AIRBASEX.SS",
+   "size": 5896,
+   "sha256": "a90fdf3990c81708ff9db8789caa8a8dc514b732da9c560d6df1012c6c96e2fb",
+   "script_count": 16,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/AIRBASEX.FOG",
+     "fog_lba": 37592,
+     "fog_size": 3334560,
+     "entry": "AIRBASEX.SS",
+     "start_sector": 1578,
+     "sector_count": 3,
+     "input": "analysis/level_scripts/disc1/AIRBASEX/AIRBASEX.SS"
+    }
+   ]
+  },
+  {
+   "id": "ARENA01",
+   "file": "SCRIPT/ARENA01.SS",
+   "input": "analysis/level_scripts/disc1/ARENA01/ARENA01.SS",
+   "size": 60,
+   "sha256": "573e8a5a03615d08a5077eeaac98d8adeffe87e2b7510853ba9b2eae3bc5edfe",
+   "script_count": 1,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA01.FOG",
+     "fog_lba": 39221,
+     "fog_size": 2322546,
+     "entry": "ARENA01.SS",
+     "start_sector": 1127,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA01/ARENA01.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA02.FOG",
+     "fog_lba": 40356,
+     "fog_size": 3278778,
+     "entry": "ARENA02.SS",
+     "start_sector": 1593,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA02/ARENA02.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA04.FOG",
+     "fog_lba": 43670,
+     "fog_size": 3284299,
+     "entry": "ARENA04.SS",
+     "start_sector": 1596,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA04/ARENA04.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA05.FOG",
+     "fog_lba": 45274,
+     "fog_size": 2251207,
+     "entry": "ARENA05.SS",
+     "start_sector": 1092,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA05/ARENA05.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA06.FOG",
+     "fog_lba": 46374,
+     "fog_size": 2342463,
+     "entry": "ARENA06.SS",
+     "start_sector": 1137,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA06/ARENA06.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA07.FOG",
+     "fog_lba": 47518,
+     "fog_size": 2250555,
+     "entry": "ARENA07.SS",
+     "start_sector": 1092,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA07/ARENA07.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA08.FOG",
+     "fog_lba": 48617,
+     "fog_size": 2116492,
+     "entry": "ARENA08.SS",
+     "start_sector": 1026,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA08/ARENA08.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA09.FOG",
+     "fog_lba": 49651,
+     "fog_size": 3358887,
+     "entry": "ARENA09.SS",
+     "start_sector": 1633,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA09/ARENA09.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA10.FOG",
+     "fog_lba": 51292,
+     "fog_size": 2429408,
+     "entry": "ARENA10.SS",
+     "start_sector": 1178,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA10/ARENA10.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA11.FOG",
+     "fog_lba": 52479,
+     "fog_size": 2287624,
+     "entry": "ARENA11.SS",
+     "start_sector": 1110,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA11/ARENA11.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA12.FOG",
+     "fog_lba": 53597,
+     "fog_size": 2355243,
+     "entry": "ARENA12.SS",
+     "start_sector": 1143,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA12/ARENA12.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA13.FOG",
+     "fog_lba": 54748,
+     "fog_size": 2520422,
+     "entry": "ARENA13.SS",
+     "start_sector": 1223,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA13/ARENA13.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA15.FOG",
+     "fog_lba": 57611,
+     "fog_size": 2239604,
+     "entry": "ARENA15.SS",
+     "start_sector": 1086,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA15/ARENA15.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA16.FOG",
+     "fog_lba": 58705,
+     "fog_size": 2303862,
+     "entry": "ARENA16.SS",
+     "start_sector": 1118,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA16/ARENA16.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA17.FOG",
+     "fog_lba": 59830,
+     "fog_size": 2173275,
+     "entry": "ARENA17.SS",
+     "start_sector": 1054,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA17/ARENA17.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA18.FOG",
+     "fog_lba": 60892,
+     "fog_size": 2109683,
+     "entry": "ARENA18.SS",
+     "start_sector": 1023,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA18/ARENA18.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA19.FOG",
+     "fog_lba": 61923,
+     "fog_size": 2359252,
+     "entry": "ARENA19.SS",
+     "start_sector": 1144,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA19/ARENA19.SS"
+    },
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA20.FOG",
+     "fog_lba": 63075,
+     "fog_size": 2318391,
+     "entry": "ARENA20.SS",
+     "start_sector": 1125,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA20/ARENA20.SS"
+    }
+   ]
+  },
+  {
+   "id": "ARENA03",
+   "file": "SCRIPT/ARENA03.SS",
+   "input": "analysis/level_scripts/disc1/ARENA03/ARENA03.SS",
+   "size": 3820,
+   "sha256": "39c906565f0b572c33321a7a7a97df2bc7ddfda2fe03613699ac1ef50e9c135e",
+   "script_count": 2,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA03.FOG",
+     "fog_lba": 41957,
+     "fog_size": 3506751,
+     "entry": "ARENA03.SS",
+     "start_sector": 1703,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc1/ARENA03/ARENA03.SS"
+    }
+   ]
+  },
+  {
+   "id": "ARENA14",
+   "file": "SCRIPT/ARENA14.SS",
+   "input": "analysis/level_scripts/disc1/ARENA14/ARENA14.SS",
+   "size": 396,
+   "sha256": "33169f14b8e6c0287ef24730e7811bd5ae5a0c05268eb699dd22b4e11a0785ee",
+   "script_count": 2,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/ARENA14.FOG",
+     "fog_lba": 55979,
+     "fog_size": 3340707,
+     "entry": "ARENA14.SS",
+     "start_sector": 1624,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/ARENA14/ARENA14.SS"
+    }
+   ]
+  },
+  {
+   "id": "BRIDGE",
+   "file": "SCRIPT/BRIDGE.SS",
+   "input": "analysis/level_scripts/disc1/BRIDGE/BRIDGE.SS",
+   "size": 2504,
+   "sha256": "e06f3abb39070b7e672a49881323af33b9b773f3e973b845bcf882f0e043583a",
+   "script_count": 6,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/BRIDGE.FOG",
+     "fog_lba": 64208,
+     "fog_size": 4060943,
+     "entry": "BRIDGE.SS",
+     "start_sector": 1974,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc1/BRIDGE/BRIDGE.SS"
+    }
+   ]
+  },
+  {
+   "id": "CHINBOSS",
+   "file": "SCRIPT/CHINBOSS.SS",
+   "input": "analysis/level_scripts/disc3/CHINBOSS/CHINBOSS.SS",
+   "size": 5992,
+   "sha256": "dfec4740a3310fdb18576002775650c3755d89d85afd6fb94f4fbd04fea37e95",
+   "script_count": 19,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/CHINBOSS.FOG",
+     "fog_lba": 32145,
+     "fog_size": 3943676,
+     "entry": "CHINBOSS.SS",
+     "start_sector": 1915,
+     "sector_count": 3,
+     "input": "analysis/level_scripts/disc3/CHINBOSS/CHINBOSS.SS"
+    }
+   ]
+  },
+  {
+   "id": "COLO",
+   "file": "SCRIPT/COLO.SS",
+   "input": "analysis/level_scripts/disc1/COLO/COLO.SS",
+   "size": 5492,
+   "sha256": "25530d658f06d0a846e3e86709b34cb660d748ad0020ee01edae9bb7dc0dcd9d",
+   "script_count": 14,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/COLO.FOG",
+     "fog_lba": 66191,
+     "fog_size": 4190264,
+     "entry": "COLO.SS",
+     "start_sector": 2036,
+     "sector_count": 3,
+     "input": "analysis/level_scripts/disc1/COLO/COLO.SS"
+    }
+   ]
+  },
+  {
+   "id": "DARKMUSE",
+   "file": "SCRIPT/DARKMUSE.SS",
+   "input": "analysis/level_scripts/disc3/DARKMUSE/DARKMUSE.SS",
+   "size": 7300,
+   "sha256": "9b4a8d5f1c08ba760df9240b710f9d6236983ed7469aca1880a813c273df3122",
+   "script_count": 19,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/DARKMUSE.FOG",
+     "fog_lba": 34071,
+     "fog_size": 4491413,
+     "entry": "DARKMUSE.SS",
+     "start_sector": 2182,
+     "sector_count": 4,
+     "input": "analysis/level_scripts/disc3/DARKMUSE/DARKMUSE.SS"
+    }
+   ]
+  },
+  {
+   "id": "DISCO",
+   "file": "SCRIPT/DISCO.SS",
+   "input": "analysis/level_scripts/disc3/DISCO/DISCO.SS",
+   "size": 3188,
+   "sha256": "a0ec7ac40382473646ddbdf1e5a8f4ee2464b204ae01a9348911a0ac124f433b",
+   "script_count": 9,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/DISCO.FOG",
+     "fog_lba": 36265,
+     "fog_size": 4108923,
+     "entry": "DISCO.SS",
+     "start_sector": 1998,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc3/DISCO/DISCO.SS"
+    }
+   ]
+  },
+  {
+   "id": "GARAGE",
+   "file": "SCRIPT/GARAGE.SS",
+   "input": "analysis/level_scripts/disc3/GARAGE/GARAGE.SS",
+   "size": 1128,
+   "sha256": "f68739d54a0965902d2c56f9ec81e9cb482324a70f79481340452c0fda0356c6",
+   "script_count": 5,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/GARAGE.FOG",
+     "fog_lba": 38272,
+     "fog_size": 3787304,
+     "entry": "GARAGE.SS",
+     "start_sector": 1841,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc3/GARAGE/GARAGE.SS"
+    }
+   ]
+  },
+  {
+   "id": "GULAG",
+   "file": "SCRIPT/GULAG.SS",
+   "input": "analysis/level_scripts/disc3/GULAG/GULAG.SS",
+   "size": 6612,
+   "sha256": "2865073b8b2587dee688831e689a376baaf4f8fbf757c737e788bd48ea092266",
+   "script_count": 7,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/GULAG.FOG",
+     "fog_lba": 40122,
+     "fog_size": 4203826,
+     "entry": "GULAG.SS",
+     "start_sector": 2042,
+     "sector_count": 4,
+     "input": "analysis/level_scripts/disc3/GULAG/GULAG.SS"
+    }
+   ]
+  },
+  {
+   "id": "GULAG2",
+   "file": "SCRIPT/GULAG2.SS",
+   "input": "analysis/level_scripts/disc3/GULAG2/GULAG2.SS",
+   "size": 5996,
+   "sha256": "e7cb7f80bc6c51639c63ed379564d17577bbbb0077549b0a7976e1f20dc33ed6",
+   "script_count": 9,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/GULAG2.FOG",
+     "fog_lba": 42175,
+     "fog_size": 4284736,
+     "entry": "GULAG2.SS",
+     "start_sector": 2082,
+     "sector_count": 3,
+     "input": "analysis/level_scripts/disc3/GULAG2/GULAG2.SS"
+    }
+   ]
+  },
+  {
+   "id": "HWAY",
+   "file": "SCRIPT/HWAY.SS",
+   "input": "analysis/level_scripts/disc1/HWAY/HWAY.SS",
+   "size": 5740,
+   "sha256": "4b00901040d5532fd8081c459506d652834a926e1077aeb6a6e962788adc9b1c",
+   "script_count": 8,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/HWAY.FOG",
+     "fog_lba": 68238,
+     "fog_size": 4290276,
+     "entry": "HWAY.SS",
+     "start_sector": 2084,
+     "sector_count": 3,
+     "input": "analysis/level_scripts/disc1/HWAY/HWAY.SS"
+    }
+   ]
+  },
+  {
+   "id": "LABS1",
+   "file": "SCRIPT/LABS1.SS",
+   "input": "analysis/level_scripts/disc3/LABS1/LABS1.SS",
+   "size": 9176,
+   "sha256": "3f17a38e1f2d5d8796ccdeba9c4fff825470ed591d7eee8215b90a2feb7c395f",
+   "script_count": 18,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/LABS1.FOG",
+     "fog_lba": 44268,
+     "fog_size": 4650276,
+     "entry": "LABS1.SS",
+     "start_sector": 2227,
+     "sector_count": 5,
+     "input": "analysis/level_scripts/disc3/LABS1/LABS1.SS"
+    }
+   ]
+  },
+  {
+   "id": "LABS2",
+   "file": "SCRIPT/LABS2.SS",
+   "input": "analysis/level_scripts/disc3/LABS2/LABS2.SS",
+   "size": 3808,
+   "sha256": "1edd7ca75c51efc4ec8cd650ecd1bfa05f2d81fe37570b8a335422414feb0911",
+   "script_count": 9,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/LABS2.FOG",
+     "fog_lba": 46539,
+     "fog_size": 4637568,
+     "entry": "LABS2.SS",
+     "start_sector": 2231,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc3/LABS2/LABS2.SS"
+    }
+   ]
+  },
+  {
+   "id": "MOSCOW",
+   "file": "SCRIPT/MOSCOW.SS",
+   "input": "analysis/level_scripts/disc3/MOSCOW/MOSCOW.SS",
+   "size": 3584,
+   "sha256": "1add3fc72722f5b4dce16f668e79a12c872fa176dfba1a6c775105f5d51d432f",
+   "script_count": 14,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/MOSCOW.FOG",
+     "fog_lba": 48804,
+     "fog_size": 4284967,
+     "entry": "MOSCOW.SS",
+     "start_sector": 2083,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc3/MOSCOW/MOSCOW.SS"
+    }
+   ]
+  },
+  {
+   "id": "MOSCOW2",
+   "file": "SCRIPT/MOSCOW2.SS",
+   "input": "analysis/level_scripts/disc3/MOSCOW2/MOSCOW2.SS",
+   "size": 2360,
+   "sha256": "a7627de5295019614852820c440b68a18f5de8bb9f383426b1a5221021734bf7",
+   "script_count": 10,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/MOSCOW2.FOG",
+     "fog_lba": 50897,
+     "fog_size": 4399638,
+     "entry": "MOSCOW2.SS",
+     "start_sector": 2139,
+     "sector_count": 2,
+     "input": "analysis/level_scripts/disc3/MOSCOW2/MOSCOW2.SS"
+    }
+   ]
+  },
+  {
+   "id": "MOSCOW3",
+   "file": "SCRIPT/MOSCOW3.SS",
+   "input": "analysis/level_scripts/disc3/MOSCOW3/MOSCOW3.SS",
+   "size": 604,
+   "sha256": "c474af242f25006a3091b201d807ba2a54c6fde67d42508d98f5e4705ed1e0c7",
+   "script_count": 4,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/MOSCOW3.FOG",
+     "fog_lba": 53046,
+     "fog_size": 3506970,
+     "entry": "MOSCOW3.SS",
+     "start_sector": 1704,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc3/MOSCOW3/MOSCOW3.SS"
+    }
+   ]
+  },
+  {
+   "id": "MOVIE1",
+   "file": "SCRIPT/MOVIE1.SS",
+   "input": "analysis/level_scripts/disc1/MOVIE1/MOVIE1.SS",
+   "size": 516,
+   "sha256": "27738642b16773613900a4defe88909eab946d24a8ff22c4af8841ab87143df2",
+   "script_count": 3,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/MOVIE1.FOG",
+     "fog_lba": 75698,
+     "fog_size": 2553024,
+     "entry": "MOVIE1.SS",
+     "start_sector": 1239,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/MOVIE1/MOVIE1.SS"
+    }
+   ]
+  },
+  {
+   "id": "MOVIE2",
+   "file": "SCRIPT/MOVIE2.SS",
+   "input": "analysis/level_scripts/disc3/MOVIE2/MOVIE2.SS",
+   "size": 492,
+   "sha256": "afe22d2f3aa2fdf2c0277904b5858945d6e2b9c5a61c532220111ea1ad056cc3",
+   "script_count": 3,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/MOVIE2.FOG",
+     "fog_lba": 58981,
+     "fog_size": 2551432,
+     "entry": "MOVIE2.SS",
+     "start_sector": 1239,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc3/MOVIE2/MOVIE2.SS"
+    }
+   ]
+  },
+  {
+   "id": "SLUMS",
+   "file": "SCRIPT/SLUMS.SS",
+   "input": "analysis/level_scripts/disc3/SLUMS/SLUMS.SS",
+   "size": 8872,
+   "sha256": "933f640c6d7fd94882869a7cfd486b0bcb549f22ea7a0f41c68b23d2b419ef36",
+   "script_count": 20,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/SLUMS.FOG",
+     "fog_lba": 54759,
+     "fog_size": 4297554,
+     "entry": "SLUMS.SS",
+     "start_sector": 2087,
+     "sector_count": 5,
+     "input": "analysis/level_scripts/disc3/SLUMS/SLUMS.SS"
+    }
+   ]
+  },
+  {
+   "id": "SLUMS2",
+   "file": "SCRIPT/SLUMS2.SS",
+   "input": "analysis/level_scripts/disc3/SLUMS2/SLUMS2.SS",
+   "size": 8092,
+   "sha256": "6dc68642a06bfa1b39201c1a514b22727acdb55899d8c103ecedb203d7d671f3",
+   "script_count": 18,
+   "instances": [
+    {
+     "disc": 3,
+     "fog": "FOG/SLUMS2.FOG",
+     "fog_lba": 56858,
+     "fog_size": 4347629,
+     "entry": "SLUMS2.SS",
+     "start_sector": 2110,
+     "sector_count": 4,
+     "input": "analysis/level_scripts/disc3/SLUMS2/SLUMS2.SS"
+    }
+   ]
+  },
+  {
+   "id": "TRAIN",
+   "file": "SCRIPT/TRAIN.SS",
+   "input": "analysis/level_scripts/disc1/TRAIN/TRAIN.SS",
+   "size": 776,
+   "sha256": "ec355ce118b83a06d6e3d2af8f8fd225a4aff7c7bebb9b3923cbd14312f450dd",
+   "script_count": 3,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/TRAIN.FOG",
+     "fog_lba": 70333,
+     "fog_size": 2951730,
+     "entry": "TRAIN.SS",
+     "start_sector": 1434,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/TRAIN/TRAIN.SS"
+    }
+   ]
+  },
+  {
+   "id": "TRAIN2",
+   "file": "SCRIPT/TRAIN2.SS",
+   "input": "analysis/level_scripts/disc1/TRAIN2/TRAIN2.SS",
+   "size": 864,
+   "sha256": "57e9232c640f5f6ea310cd2f42978f889846c46523e93a33865c449189654757",
+   "script_count": 4,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/TRAIN2.FOG",
+     "fog_lba": 71775,
+     "fog_size": 3991722,
+     "entry": "TRAIN2.SS",
+     "start_sector": 1941,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/TRAIN2/TRAIN2.SS"
+    }
+   ]
+  },
+  {
+   "id": "WRECK",
+   "file": "SCRIPT/WRECK.SS",
+   "input": "analysis/level_scripts/disc1/WRECK/WRECK.SS",
+   "size": 1992,
+   "sha256": "be777daa46974f492a91cd551317858fa4979264ffc2716116327474c2f7d933",
+   "script_count": 6,
+   "instances": [
+    {
+     "disc": 1,
+     "fog": "FOG/WRECK.FOG",
+     "fog_lba": 73725,
+     "fog_size": 4039496,
+     "entry": "WRECK.SS",
+     "start_sector": 1964,
+     "sector_count": 1,
+     "input": "analysis/level_scripts/disc1/WRECK/WRECK.SS"
+    }
+   ]
+  }
+ ]
+}

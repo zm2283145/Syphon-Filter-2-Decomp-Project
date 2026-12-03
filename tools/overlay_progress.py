@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 
 from bytematch import CONFIG_PATH, ROOT, sha256
+from main_data_progress import main_data_categories, main_data_membership
+from level_script_progress import level_script_categories, level_script_membership
 
 
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
@@ -123,12 +125,19 @@ def progress_categories():
             + [{"id": row["category_id"], "name": row["name"]}
                for row in mission_scopes()]
             + [{"id": "overlay_code", "name": "Overlay code"},
-               {"id": "overlay_data", "name": "Overlay data"}])
+               {"id": "overlay_data", "name": "Overlay data"}]
+            + main_data_categories()
+            + [{"id": "main_sdk", "name": "Main executable SDK library code (Sony PsyQ)"}]
+            + level_script_categories())
 
 
 def category_membership(unit):
     if unit["category"] == "main_code":
-        return ["main_code"]
+        return ["main_code", "main_sdk"] if unit.get("sdk") else ["main_code"]
+    if unit["category"] == "main_data":
+        return main_data_membership(unit)
+    if unit["category"] == "level_script":
+        return level_script_membership(unit)
     name = Path(unit["file"]).stem.upper()
     supported = name in OVERLAY_NAMES if unit["file"].startswith("BIN/") else any(
         row["id"] == name for row in mission_scopes())
