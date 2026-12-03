@@ -1299,4 +1299,136 @@ typedef struct SfFpEdgeList {
     SfFpEdge *edges[1];
 } SfFpEdgeList;
 
+/* Types/helpers for iEdgeCheckYRange (edge_check_y_range.c; authored names). */
+typedef struct SfYrVec4 {
+    int32_t x, y, z, pad;
+} SfYrVec4;
+
+typedef struct SfYrLine {
+    SfYrVec4 point;
+    SfYrVec4 dir;
+} SfYrLine;
+
+typedef struct SfYrRange {
+    uint8_t opaque_00[0x0c];
+    int32_t low_0c;
+    int32_t high_10;
+    uint8_t opaque_14[0x14];
+    uint32_t flags_28;
+} SfYrRange;
+
+/* Types/helpers for iFriendlyGobjHandleEdges0 (friendly_gobj_handle_edges0.c; authored names). */
+typedef struct SfEdgeList {
+    uint8_t opaque_00[0x48];
+    int32_t count_48;
+    uint8_t *edges_4c[1];
+} SfEdgeList;
+
+static inline void iFriendlySwap(void *first, void *second, uint32_t size)
+{
+    uint8_t *a = first;
+    uint8_t *b = second;
+    uint32_t align = (uint32_t)a | (uint32_t)b | size;
+    int32_t unit;
+    uint32_t count;
+
+    if (align & 1)
+        unit = 1;
+    else if (align & 2)
+        unit = 2;
+    else
+        unit = 4;
+    count = size / unit;
+    while (count--) {
+        switch (unit) {
+        case 4: {
+            uint32_t t = *(uint32_t *)a;
+            *(uint32_t *)a = *(uint32_t *)b;
+            *(uint32_t *)b = t;
+            break;
+        }
+        case 2: {
+            uint16_t t = *(uint16_t *)a;
+            *(uint16_t *)a = *(uint16_t *)b;
+            *(uint16_t *)b = t;
+            break;
+        }
+        case 1: {
+            uint8_t t = *a;
+            *a = *b;
+            *b = t;
+            break;
+        }
+        }
+        a += unit;
+        b += unit;
+    }
+}
+
+/* Types/helpers for CollisionGobjRegisterShake (collision_gobj_register_shake.c; authored names). */
+typedef struct SfShakeVector {
+    int32_t vx, vy, vz, pad;
+} SfShakeVector;
+
+/* Types/helpers for iPlasmaHotspot (plasma_hotspot.c; authored names). */
+typedef struct SfPlasma {
+    uint32_t type : 8;
+    uint32_t flag : 1;
+    uint32_t mode : 7;
+    uint32_t width : 8;
+    uint32_t height : 8;
+    uint8_t x_4;
+    uint8_t y_5;
+    uint8_t range_x_6;
+    uint8_t range_y_7;
+    int32_t speed;
+    uint8_t data[1];
+} SfPlasma;
+
+/* Types/helpers for iCollisionCopy_tEGSAnimFace_To_tEGSFace (collision_copy_anim_face.c; authored names). */
+typedef struct SfAnimFace {
+    uint8_t pad_00[8];
+    int16_t *normal_08;
+    uint8_t pad_0c[8];
+    int32_t count_14;
+    int16_t *vertex_18[4];
+} SfAnimFace;
+
+typedef struct SfFaceVertex { int32_t x, y, z, pad; } SfFaceVertex;
+
+typedef struct SfFace {
+    int32_t count_00;
+    SfFaceVertex vertex_04[4];
+    int32_t normal_44[3];
+    int32_t pad_50;
+    uint8_t valid_54;
+} SfFace;
+
+/* Types/helpers for iGameSysGobjForceFemaleSkeletonHackStep1 (game_sys_force_female_skeleton.c; authored names). */
+typedef struct SfBoneFrame {
+    uint8_t pad_00[0x14];
+    int32_t x_14;
+    int32_t y_18;
+    uint8_t pad_1c[0x10];
+    uint8_t dirty_2c;
+} SfBoneFrame;
+
+typedef struct SfBone {
+    uint8_t pad_00[0x20];
+    SfBoneFrame *frame_20;
+} SfBone;
+
+/* Types/helpers for CollisionGetBox / CollisionHumanSphere2Cylinder (collision_get_box.c; authored names). */
+typedef struct SfCollisionBox {
+    int32_t min[4];
+    int32_t max[4];
+} SfCollisionBox;
+
+static inline int32_t iCollisionMax(int32_t a, int32_t b)
+{
+    if (a < b)
+        a = b;
+    return a;
+}
+
 #endif
