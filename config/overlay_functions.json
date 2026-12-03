@@ -4319,6 +4319,69 @@
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iWeaponChangeAllowed",
+      "scope": "menu_overlay",
+      "address": "0x80143F78",
+      "size": 284,
+      "target_sha256": "e234125427223883b247cf731e370c8f69878db9d3b9e5aa2cb8574c97591e29",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x1E28",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_ovlb6.c",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MDEC_status",
+      "scope": "movie_overlay",
+      "address": "0x80143974",
+      "size": 24,
+      "target_sha256": "4b48a2dc16af547a35f65142fcc8d89a25427f86892b8364c6cb8e1a04a59529",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1824",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_overlay_ovlb4.c",
+      "linker_symbols": {
+        "movieMdec1Reg": "0x80146874"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "movieCardResultCode",
+      "scope": "movie_overlay",
+      "address": "0x80144FCC",
+      "size": 84,
+      "target_sha256": "c036637d4b94dc132182cc0355c2a3988554e971a155f95de4c2ea5fed22446c",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2E7C",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_overlay_ovlb4.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "movieCardMakeDeviceName",
+      "scope": "movie_overlay",
+      "address": "0x801450CC",
+      "size": 92,
+      "target_sha256": "071eb1da59d4a6e74619cdb337e22c776cff9a2c8993f8ead0f297878b3acb5d",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2F7C",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_overlay_ovlb4.c",
+      "linker_symbols": {
+        "movieCardDeviceNameTemplate": "0x80142454"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
     }
   ]
 }

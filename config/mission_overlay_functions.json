@@ -453,6 +453,35 @@
       "target_file_offset": "0x28",
       "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
       "linker_symbols": {}
+    },
+    {
+      "name": "AirBaseLeafObjDispatch",
+      "scope": "mission_overlay",
+      "address": "0x8014B998",
+      "size": 652,
+      "target_sha256": "17016cd7ae80e2cc2ca4b140c616453ce9f53b626af5757f57f10ae8137b4992",
+      "source_path": "src/recovered/mission_ovlb_round4.c",
+      "target_file": "MISSION/AIRBASEX.OVL",
+      "target_file_sha256": "c4639ea17a0c4b84047ad9640e53f1158537a885148527d4d4802afd7d45f8fb",
+      "target_file_offset": "0x48",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "AirbasexLeafDirection": "0x8014B978",
+        "AirbasexLeafEmitterMask": "0x8014B988",
+        "particleInitFlag": "0x8011F7D8",
+        "particleInitRadius": "0x8011F7CC",
+        "AirbasexLeafActive": "0x8011F6E4",
+        "rand": "0x800F41F0",
+        "ParticleInitEmitterMask": "0x8006D284",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitLifeColorFade": "0x8006D59C",
+        "ParticleInitDirection": "0x8006D6B4",
+        "ParticleStart": "0x8006D758",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
