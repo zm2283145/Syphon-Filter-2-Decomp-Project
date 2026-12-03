@@ -54,3 +54,10 @@ void snd_InsertMIDI(uint8_t *stream)
         *(SfAddress *)(walk + 0xa4) = (SfAddress)(uintptr_t)stream;
     }
 }
+
+int16_t snd_MIDITo360Pan(uint8_t pan)
+{
+    if (pan < 64)
+        return pan * 90 / 64 + 270;
+    return (pan - 64) * 90 / 63;
+}

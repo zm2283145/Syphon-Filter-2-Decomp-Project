@@ -25024,6 +25024,243 @@
       "sf2_prototype_size": 100,
       "map_name": "snd_StartEvent",
       "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_FindMatchingEvent",
+      "scope": "main_core",
+      "address": "0x80105048",
+      "size": 108,
+      "target_sha256": "eefacc53442206a8639e72699160c1d60a8b18fe414a810eef8d8d26cdad4f77",
+      "source_path": "src/recovered/snd_events.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gEventListHead": "0x8011F478",
+        "gLockoutEventProcessing": "0x8011F47C"
+      },
+      "sf2_prototype_address": "0x80102C48",
+      "sf2_prototype_size": 108,
+      "map_name": "snd_FindMatchingEvent",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_RemoveEvent",
+      "scope": "main_core",
+      "address": "0x80104F28",
+      "size": 112,
+      "target_sha256": "94072f7e06d5eb3e49c1b6279e217632c1353637d6e557811982c97c5520f2dd",
+      "source_path": "src/recovered/snd_events.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gEventListHead": "0x8011F478"
+      },
+      "sf2_prototype_address": "0x80102B28",
+      "sf2_prototype_size": 112,
+      "map_name": "snd_RemoveEvent",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_PrepareMovieSound",
+      "scope": "main_core",
+      "address": "0x800F877C",
+      "size": 104,
+      "target_sha256": "3437610c4831529f2bb2c7dee114bd814a7ad5b1fe9f45377b100b7ae2e26e70",
+      "source_path": "src/recovered/snd_system.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SpuSetCommonAttr": "0x801047C0"
+      },
+      "sf2_prototype_address": "0x800F66DC",
+      "sf2_prototype_size": 104,
+      "map_name": "snd_PrepareMovieSound",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_SetSoundPitch",
+      "scope": "main_core",
+      "address": "0x800FB730",
+      "size": 104,
+      "target_sha256": "31080a471423ef7e6b8a082eb9aacedadf3a453e5aa8d3689840077a047dd758",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_SetSoundNoteFine": "0x800FB4C4"
+      },
+      "sf2_prototype_address": "0x800F90B8",
+      "sf2_prototype_size": 104,
+      "map_name": "snd_SetSoundPitch",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_StopAndFreeVoice",
+      "scope": "main_core",
+      "address": "0x800FD2A4",
+      "size": 104,
+      "target_sha256": "f129c0de09eed2ef5bd2ce09fb4d9c1ceae1b53e872e009808b9c05520a97818",
+      "source_path": "src/recovered/snd_voice.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SpuSetKey": "0x80105A9C",
+        "gChannelStatus": "0x801412C0"
+      },
+      "sf2_prototype_address": "0x800FAC18",
+      "sf2_prototype_size": 104,
+      "map_name": "snd_StopAndFreeVoice",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_UnprepareXA",
+      "scope": "main_core",
+      "address": "0x800F93E8",
+      "size": 112,
+      "target_sha256": "404017db8fb04325f1bd827e43ad96011ec456c5fa63e59867207433c06fa7fd",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G4"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_prepared_word": "0x8011F39C",
+        "sf_xa_playing_word": "0x8011F3A0",
+        "snd_StopXA": "0x800F9A10",
+        "SpuSetCommonCDMix": "0x80104D6C",
+        "oldreadycallback": "0x8011F3C0",
+        "CdReadyCallback": "0x800F5D9C",
+        "CdControlF": "0x800F5EEC",
+        "gCurrentXAVolGroup": "0x8011F3F4"
+      },
+      "sf2_prototype_address": "0x800F7348",
+      "sf2_prototype_size": 112,
+      "map_name": "snd_UnprepareXA",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_MIDITo360Pan",
+      "scope": "main_core",
+      "address": "0x800FC0A8",
+      "size": 124,
+      "target_sha256": "2f1ce608d72058871bc6b50a62481e1c4c7ea6f5d7957db245ae4354fe363cd5",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F9A1C",
+      "sf2_prototype_size": 124,
+      "map_name": "snd_MIDITo360Pan",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_PrepareXA",
+      "scope": "main_core",
+      "address": "0x800F9368",
+      "size": 128,
+      "target_sha256": "a97b7a66c255cf9e239322d8a14633e037ffac04ac54691e317fcd4ce2cc8a0c",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_prepared_word": "0x8011F39C",
+        "snd_XAReadyCallback": "0x800F9C24",
+        "done_lag": "0x8011F3C8",
+        "sf_xa_half_8011F3AC": "0x8011F3AC",
+        "CdReadyCallback": "0x800F5D9C",
+        "oldreadycallback": "0x8011F3C0",
+        "CdControlB": "0x800F6020",
+        "snd_ClearXACue": "0x800F9BEC",
+        "sf_xa_playing_word": "0x8011F3A0",
+        "sf_xa_word_8011F3A4": "0x8011F3A4",
+        "SpuSetCommonCDMix": "0x80104D6C"
+      },
+      "sf2_prototype_address": "0x800F72C8",
+      "sf2_prototype_size": 128,
+      "map_name": "snd_PrepareXA",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_PauseXA",
+      "scope": "main_core",
+      "address": "0x800F97B0",
+      "size": 128,
+      "target_sha256": "f5e303b424373486ec28c9b24df77dcae19babcee0a5048bbfe2fd7bd0f7a3c8",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_playing_word": "0x8011F3A0",
+        "CdControlF": "0x800F5EEC",
+        "SpuSetCommonCDVolume": "0x80104DEC",
+        "sf_xa_word_8011F3A4": "0x8011F3A4",
+        "oldreadycallback": "0x8011F3C0",
+        "CdReadyCallback": "0x800F5D9C",
+        "sf_xa_prepared_word": "0x8011F39C",
+        "SpuSetCommonCDMix": "0x80104D6C"
+      },
+      "sf2_prototype_address": "0x800F7710",
+      "sf2_prototype_size": 128,
+      "map_name": "snd_PauseXA",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_VoiceIsDone",
+      "scope": "main_core",
+      "address": "0x800FD30C",
+      "size": 128,
+      "target_sha256": "7f7f8eb94c67d06ce01ce18fb1073c46cfbae595241531d177f99e7a13006a9a",
+      "source_path": "src/recovered/snd_voice_done.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gChannelStatus": "0x801412C0",
+        "gKeyedOffVoices": "0x8011F438"
+      },
+      "sf2_prototype_address": "0x800FAC80",
+      "sf2_prototype_size": 128,
+      "map_name": "snd_VoiceIsDone",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_RemoveAllEventsForSound",
+      "scope": "main_core",
+      "address": "0x801050B4",
+      "size": 128,
+      "target_sha256": "7b035c5fb8bb82e815acc339638f42bd7f0983da1366c382fa122351f85e7e61",
+      "source_path": "src/recovered/snd_events.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gEventListHead": "0x8011F478",
+        "gLockoutEventProcessing": "0x8011F47C",
+        "snd_RemoveEvent": "0x80104F28"
+      },
+      "sf2_prototype_address": "0x80102CB4",
+      "sf2_prototype_size": 128,
+      "map_name": "snd_RemoveAllEventsForSound",
+      "source_provenance": "main-b 2026-12-03"
     }
   ]
 }
