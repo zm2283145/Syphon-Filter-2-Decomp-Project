@@ -29618,6 +29618,47 @@
       "sf2_prototype_size": 416,
       "map_name": "iEdgeINT_IsIntersectXZLine2LineSegment",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names. Addressable num/den/t filled through static inline helpers (sf/recovered.h)."
+    },
+    {
+      "name": "iFriendlyGobjHandleEdges",
+      "scope": "main_core",
+      "address": "0x800BC7C8",
+      "size": 564,
+      "target_sha256": "af898273570627cfe419f56fd90215e52c4b778465e800d8a95e07194030b45b",
+      "source_path": "src/recovered/i_friendly_gobj_handle_edges.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEdgeListUpdateMovingEdgePositions": "0x800B9AA8",
+        "iEdgeFind": "0x800BBABC",
+        "iEdgeValidate": "0x800BA7F8",
+        "CollisionGobj2ConstrainingEdge": "0x8008FC1C",
+        "iEdgeCheckYRange": "0x800BC63C",
+        "mEdgeDetectionInfo": "0x8011567C"
+      },
+      "sf2_prototype_address": "0x800BA868",
+      "sf2_prototype_size": 564,
+      "map_name": "iFriendlyGobjHandleEdges",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types/helpers in sf/recovered.h, authored)."
+    },
+    {
+      "name": "iFriendlyGobjPutUpFakeEdgePolys",
+      "scope": "main_core",
+      "address": "0x800BC9FC",
+      "size": 580,
+      "target_sha256": "d96e4448bbdf4be0a0cdc9b91b8eee1ded06c31c175878e86a5a904dab63733d",
+      "source_path": "src/recovered/i_friendly_gobj_put_up_fake_edge_polys.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "JoystickGobjShouldCollideWithEdges": "0x80050448",
+        "EGSMathFIXMul": "0x80010654",
+        "CollisionGobjAddFakeFace": "0x800B8F24"
+      },
+      "sf2_prototype_address": "0x800BAA9C",
+      "sf2_prototype_size": 580,
+      "map_name": "iFriendlyGobjPutUpFakeEdgePolys",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types/helpers in sf/recovered.h, authored)."
     }
   ]
 }

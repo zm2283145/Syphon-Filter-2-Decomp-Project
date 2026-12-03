@@ -1230,4 +1230,73 @@ static inline void iEdgeXZFraction(int32_t *t, int32_t num, int32_t den)
     *t = EGSMathFIXDiv(num, den);
 }
 
+/* Types/helpers for iFriendlyGobjHandleEdges (i_friendly_gobj_handle_edges.c; authored names). */
+typedef struct SfHeEdges {
+    int32_t mode_any;
+    int32_t mode_a;
+    int32_t mode_b;
+    uint8_t pad_0c[24];
+    uint8_t *faces;
+} SfHeEdges;
+
+typedef struct SfHeEdge {
+    uint8_t pad_00[68];
+    uint32_t flags;
+} SfHeEdge;
+
+typedef struct SfHeState {
+    uint8_t pad_000[340];
+    uint32_t edge_modes;
+} SfHeState;
+
+typedef struct SfHeGobj {
+    uint8_t pad_00[12];
+    SfHeState *state;
+    uint8_t *bits;
+} SfHeGobj;
+
+static inline uint8_t iEdgeBitArrayTest(uint32_t *bits, int32_t index)
+{
+    uint32_t tag = (uint32_t)bits & 3;
+    int32_t word;
+    uint32_t mask;
+
+    if (tag) {
+        index += tag << 3;
+        bits = (uint32_t *)((uint32_t)bits & ~3u);
+    }
+    word = index >> 5;
+    mask = 1 << (index & 0x1f);
+    return (bits[word] & mask) != 0;
+}
+
+/* Types/helpers for iFriendlyGobjPutUpFakeEdgePolys (i_friendly_gobj_put_up_fake_edge_polys.c; authored names). */
+typedef struct SfFpVec {
+    int32_t x;
+    int32_t y;
+    int32_t z;
+    int32_t w;
+} SfFpVec;
+
+typedef struct SfFpFace {
+    int32_t count;
+    SfFpVec v[4];
+    SfFpVec normal;
+} SfFpFace;
+
+typedef struct SfFpEdge {
+    SfFpVec p0;
+    SfFpVec p1;
+    uint8_t pad_20[16];
+    SfFpVec normal;
+    uint8_t pad_40[40];
+    int32_t id_68;
+} SfFpEdge;
+
+typedef struct SfFpEdgeList {
+    uint8_t pad_00[72];
+    int32_t count;
+    SfFpEdge *edges[1];
+} SfFpEdgeList;
+
 #endif
