@@ -27586,6 +27586,86 @@
       "sf2_prototype_size": 112,
       "map_name": "ssGabeAddAmmo",
       "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "iSndExciteShootCB",
+      "scope": "main_core",
+      "address": "0x8008E82C",
+      "size": 12,
+      "target_sha256": "1f14ce9be8e56bd8132262c8018f0e8d61cff69d6e50da5487f072ebd4758e00",
+      "source_path": "src/recovered/sound_song_control.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mExciteShootFlag": "0x8011F1A7"
+      },
+      "sf2_prototype_address": "0x8008CD3C",
+      "sf2_prototype_size": 12,
+      "map_name": "iSndExciteShootCB",
+      "source_provenance": "main-b SF2 port of SF3 origin/main source; SYPHON.MAP names."
+    },
+    {
+      "name": "PopScriptState",
+      "scope": "main_core",
+      "address": "0x800B2AC4",
+      "size": 68,
+      "target_sha256": "949c96f1ba2f8c80a29fb702920d5e08aa35f8a8a7ace56066616b75e2044076",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssScriptStackDepth": "0x8011F320",
+        "ssScriptStack": "0x8013C130",
+        "ssEventStack": "0x8013BC80",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssCurrentEvent": "0x8011F9DC"
+      },
+      "sf2_prototype_address": "0x800B0F98",
+      "sf2_prototype_size": 68,
+      "map_name": "PopScriptState",
+      "source_provenance": "main-b SF2 port of SF3 origin/main source; SYPHON.MAP names."
+    },
+    {
+      "name": "TerrainReplaceVram",
+      "scope": "main_core",
+      "address": "0x800A3AAC",
+      "size": 228,
+      "target_sha256": "745d0489504ec296251ce8cb236951d103d228e7406fbe1dca07390b63c81871",
+      "source_path": "src/recovered/terrain_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gTexturePageMap": "0x80136B4C",
+        "StreamVramPage": "0x800A212C",
+        "StreamSynchronous": "0x800A3ED0"
+      },
+      "sf2_prototype_address": "0x800A1DF4",
+      "sf2_prototype_size": 228,
+      "map_name": "TerrainReplaceVram",
+      "source_provenance": "main-b SF2 port of SF3 origin/main source; SYPHON.MAP names."
+    },
+    {
+      "name": "DamageGOBJDestroy",
+      "scope": "main_core",
+      "address": "0x8008BAD4",
+      "size": 120,
+      "target_sha256": "548db67c8a38e1fe9680b2b1e0f625a48eb526b6e16e1f0f615079d339b9f8a5",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "DamageGobjCAS": "0x8008A5FC"
+      },
+      "sf2_prototype_address": "0x8008A2A0",
+      "sf2_prototype_size": 120,
+      "map_name": "DamageGOBJDestroy",
+      "source_provenance": "main-b SF2 port of SF3 origin/main source; SYPHON.MAP names."
     }
   ]
 }

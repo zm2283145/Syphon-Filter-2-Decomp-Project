@@ -44,3 +44,9 @@ void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t a3, int32
     snd_SetSoundNoteFine(mSndBankList[bank], (int16_t)sound, pan, 0, 30, 4);
     snd_SetSoundVolPan(mSndBankList[bank], sound, vol, -2);
 }
+
+void iSndExciteShootCB(void)
+{
+    extern uint8_t mExciteShootFlag;
+    mExciteShootFlag = 0;
+}

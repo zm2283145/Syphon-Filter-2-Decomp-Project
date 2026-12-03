@@ -33,3 +33,23 @@ void StreamVramPage(int32_t page, int32_t row)
     StreamRequest(gTextureCache_near, CdPosToInt(entry + 4), 16, 0, VramSwap, page + (row << 5));
     SysLoadTextureCacheOverlay(0, 0);
 }
+
+void TerrainReplaceVram(uint8_t (*pages)[32])
+{
+    extern uint8_t gTexturePageMap[2][32];
+    void StreamVramPage(int32_t x, int32_t y);
+    int32_t streamed = 0;
+    int32_t y;
+    int32_t x;
+    for (y = 0; y < 2; y++) {
+        for (x = 0; x < 32; x++) {
+            if ((x & 15) < 12 && pages[y][x] != 0 && gTexturePageMap[y][x] == 0) {
+                StreamVramPage(x, y);
+                streamed++;
+            }
+        }
+    }
+    if (streamed != 0) {
+        StreamSynchronous();
+    }
+}
