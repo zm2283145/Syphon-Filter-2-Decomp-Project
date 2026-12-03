@@ -32606,6 +32606,30 @@
       "sf2_prototype_address": "0x80059e2c",
       "sf2_prototype_size": 716,
       "evidence": "January SYPHON.MAP names iAddTargetCursor at 0x80059e2c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005A584. Function and referenced global names are the MAP's original names. Authored C rebuilds all 716 retail bytes."
+    },
+    {
+      "name": "TargetInitGobj",
+      "scope": "main_core",
+      "address": "0x8004CD34",
+      "size": 432,
+      "target_sha256": "eabef3c58fd63e7aa4aed83cfd9fbc249a4594945242f072b343b37f2b24b01f",
+      "source_path": "src/recovered/sf2_target_init_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80025AD0",
+        "iTargetProbDistance": "0x8004ABE4",
+        "iTargetProbCrouch": "0x8004AD70",
+        "iTargetProbLos": "0x8004AE90",
+        "iTargetProbMotion": "0x8004B1F8",
+        "iTargetProbAiming": "0x8004B5C8",
+        "memset": "0x800F4190",
+        "mProbTable": "0x80114040",
+        "gExeTick": "0x8011F604"
+      },
+      "sf2_prototype_address": "0x8004c6b0",
+      "sf2_prototype_size": 444,
+      "evidence": "January SYPHON.MAP names TargetInitGobj at 0x8004c6b0; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8004CD34. Function and referenced global names are the MAP's original names. Authored C rebuilds all 432 retail bytes."
     }
   ]
 }
