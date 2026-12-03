@@ -58,21 +58,6 @@
 #define SF_SCRATCHPAD_ASM_CALL1(fn, arg) fn(arg)
 #endif
 
-/* Two-argument variant (FriendlyGobjEdgeProcess). */
-#ifdef SF_PS1_MATCHING
-#define SF_SCRATCHPAD_ASM_CALL2(fn, a, b)                                    \
-    __asm__ volatile (".set noat\n\tlui $1, 0x1f80\n\tsw $29, 1020($1)\n\t" \
-                      "lui $29, 0x1f80\n\tori $29, $29, 0x3dc\n\t.set at\n\t" \
-                      "move $4, %0\n\tmove $5, %1\n\tjal " #fn "\n\t"       \
-                      "lui $29, 0x1f80\n\tlw $29, 1020($29)"               \
-                      : : "r" (a), "r" (b)                                 \
-                      : "$1", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", \
-                        "$10", "$11", "$12", "$13", "$14", "$15", "$24",   \
-                        "$25", "$31", "memory")
-#else
-#define SF_SCRATCHPAD_ASM_CALL2(fn, a, b) fn(a, b)
-#endif
-
 /* Call through a function pointer with two arguments on the scratchpad stack,
  * all inside one asm block (switch, arguments, jalr, restore). Retail
  * MovementGobjMoveCAS passes its arguments unconverted here. The nop is the
@@ -91,6 +76,21 @@
 #define SF_SCRATCHPAD_ASM_CALLR2(fn, arg0, arg1) (fn)(arg0, arg1)
 #endif
 
+/* Two-argument variant (FriendlyGobjEdgeProcess). */
+#ifdef SF_PS1_MATCHING
+#define SF_SCRATCHPAD_ASM_CALL2(fn, a, b)                                    \
+    __asm__ volatile (".set noat\n\tlui $1, 0x1f80\n\tsw $29, 1020($1)\n\t" \
+                      "lui $29, 0x1f80\n\tori $29, $29, 0x3dc\n\t.set at\n\t" \
+                      "move $4, %0\n\tmove $5, %1\n\tjal " #fn "\n\t"       \
+                      "lui $29, 0x1f80\n\tlw $29, 1020($29)"               \
+                      : : "r" (a), "r" (b)                                 \
+                      : "$1", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", \
+                        "$10", "$11", "$12", "$13", "$14", "$15", "$24",   \
+                        "$25", "$31", "memory")
+#else
+#define SF_SCRATCHPAD_ASM_CALL2(fn, a, b) fn(a, b)
+#endif
+
 /* GTE (coprocessor 2) operations, using the macro names of Sony's PsyQ
  * inline_c.h. Only the macros a matched function needs are defined. */
 #ifdef SF_PS1_MATCHING
@@ -101,4 +101,22 @@
 #define gte_ldbkdir(r0, r1, r2) ((void)(r0), (void)(r1), (void)(r2))
 #endif
 
+/* GTE leading-zero count: LZCS (data register 30) in, LZCR (data register 31) out.
+ * 'out' is an in/out operand: callers that clear it first keep that store. */
+#ifdef SF_PS1_MATCHING
+#define gte_lzc(out, in)                                                     \
+    __asm__ volatile ("mtc2 %1, $30\n\tnop\n\tnop\n\tmfc2 %0, $31"            \
+                      : "=r" (out) : "r" (in), "0" (out))
+#else
+#define gte_lzc(out, in)                                                     \
+    do {                                                                     \
+        unsigned long lzc_v_ = (unsigned long)(in);                          \
+        int lzc_n_ = 0;                                                      \
+        while (lzc_n_ < 32 && !(lzc_v_ & 0x80000000UL)) {                    \
+            lzc_v_ <<= 1;                                                    \
+            lzc_n_++;                                                        \
+        }                                                                    \
+        (out) = lzc_n_;                                                      \
+    } while (0)
+#endif
 #endif

@@ -536,7 +536,7 @@ extern char gStallName[];
 /* Address-only format binding; its original extent and payload are unknown. */
 extern const char sf2_stall_name_format;
 void InterfaceSetMode(uint32_t first, uint32_t second);
-void InterfaceSetDoneCallback(uint32_t first, SfAddress callback);
+SfAddress InterfaceSetDoneCallback(uint32_t first, SfAddress callback);
 void SysPauseXA(uint32_t value);
 int32_t sprintf(char *destination, const char *format, ...);
 void SysStreamTextureCacheOverlay(const char *name, SfAddress callback);
@@ -564,7 +564,7 @@ extern const char sf2_change_fog_format[], sf2_change_sound_format[];
 extern char sf2_change_overlay_name[];
 extern uint8_t sf2_change_overlay_destination[];
 extern SfAddress gLevelStartHeap[], gLevelPostSoundHeap[];
-void EGSFileOpenFog(char *name);
+int32_t EGSFileOpenFog(char *name);
 void sf2_change_init_sound(char *name, uint32_t second, void *third,
                            uint32_t fourth);
 void sf2_change_clear_heap(SfAddress heap);
