@@ -1865,4 +1865,11 @@ typedef struct SfSwapState {
     uint8_t opened : 1;
 } SfSwapState;
 
+/* Types/helpers for TerrainStreamCallback (terrain_stream_callback.c; authored names). */
+typedef struct SfTerrSectorEntry {
+    uint8_t *model_00;
+    uint32_t *blocks_04[4];
+    uint8_t pad_14[44];
+} SfTerrSectorEntry;
+
 #endif
