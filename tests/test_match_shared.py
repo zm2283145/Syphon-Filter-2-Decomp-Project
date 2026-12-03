@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import linker_script, source_body, worker
+from match_shared import linker_script, rdata_address, source_body, worker
 from overlay_progress import (CONFIG_PATH, expected_overlay_units, mission_function_scope,
                               mission_functions, validate_mission_functions)
 
@@ -31,6 +31,24 @@ def mission_fixture():
         "address_role": "nominal_link_anchor_only",
     }
     return overlay, function, raw
+
+
+class JumpTableTests(unittest.TestCase):
+    def test_rdata_is_placed_at_its_retail_address_only_when_configured(self):
+        self.assertNotIn(".rdata", linker_script(0x8002D4FC, "f", {}))
+        script = linker_script(0x8002D4FC, "f", {}, rdata_address=0x80109164)
+        self.assertIn(".rdata 0x80109164 : SUBALIGN(4) { *(.rdata) *(.rodata) }", script)
+        for bad in (0x80109166, 0x7FFFFFFC, 0x80200000):
+            with self.assertRaises(ValueError):
+                linker_script(0x8002D4FC, "f", {}, rdata_address=bad)
+
+    def test_rdata_address_requires_a_table_fingerprint(self):
+        row = {"name": "f", "rdata_address": "0x80109164"}
+        with self.assertRaises(ValueError):
+            rdata_address(row)
+        row["rdata_sha256"] = "0" * 64
+        self.assertEqual(rdata_address(row), 0x80109164)
+        self.assertIsNone(rdata_address({"name": "g"}))
 
 
 class MissionScopeTests(unittest.TestCase):
