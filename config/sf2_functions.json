@@ -28276,6 +28276,112 @@
       "sf2_prototype_size": 88,
       "map_name": "CobjAddWindowGobj",
       "source_provenance": "main-b SF2 port of SF3 main-b cobj_add_bullet_window_gobj.c; SYPHON.MAP names."
+    },
+    {
+      "name": "EGSLensFlareRemoveLightSourceFromCamera",
+      "scope": "main_core",
+      "address": "0x800BE4F4",
+      "size": 152,
+      "target_sha256": "fd1b13778b1404475821f720d265970284d7a648f93342d42d96ed7941eb8a1f",
+      "source_path": "src/recovered/lens_flare_remove_light_source.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSListFind": "0x80025BFC",
+        "EGSListRemove": "0x80025D3C"
+      },
+      "sf2_prototype_address": "0x800BC528",
+      "sf2_prototype_size": 152,
+      "map_name": "EGSLensFlareRemoveLightSourceFromCamera",
+      "source_provenance": "main-b SF2 port of SF3 main-b lens_flare_remove_light_source.c; SYPHON.MAP name."
+    },
+    {
+      "name": "PlasmaInit",
+      "scope": "main_core",
+      "address": "0x800C2460",
+      "size": 124,
+      "target_sha256": "ca0f6604327727d60f844955181bb19d1fc63d8335f9f046d6b9d8851ccd6437",
+      "source_path": "src/recovered/plasma_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemset": "0x80025E40"
+      },
+      "sf2_prototype_address": "0x800C0434",
+      "sf2_prototype_size": 124,
+      "map_name": "PlasmaInit",
+      "source_provenance": "main-b SF2 port of SF3 main-b plasma_init.c; SYPHON.MAP name."
+    },
+    {
+      "name": "SysPlayWpnSnd",
+      "scope": "main_core",
+      "address": "0x8008E370",
+      "size": 216,
+      "target_sha256": "c61d338cae599cff0b443798ee5d612e0898f384b7adb8abd8d5e5d78c07353d",
+      "source_path": "src/recovered/sys_play_wpn_snd.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndBankList": "0x80134CF4",
+        "snd_GetSoundNote": "0x800FB798",
+        "rand": "0x800F41F0",
+        "snd_SetSoundNoteFine": "0x800FB4C4",
+        "SysPlaySong": "0x8008D21C"
+      },
+      "sf2_prototype_address": "0x8008C8A0",
+      "sf2_prototype_size": 216,
+      "map_name": "SysPlayWpnSnd",
+      "source_provenance": "main-b SF2 port of SF3 main-b sys_play_wpn_snd.c; SYPHON.MAP name."
+    },
+    {
+      "name": "DamageKillAllPeople",
+      "scope": "main_core",
+      "address": "0x8008BB4C",
+      "size": 276,
+      "target_sha256": "ab22cf74be77966cf204b2b2cfd6e7aab35f5c2371364b1724f3e88da6b9a0d0",
+      "source_path": "src/recovered/damage_kill_all_people.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "DamageDestroyImmediately": "0x8008BA18",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "NPCEndActivationFlag": "0x8011F87C"
+      },
+      "sf2_prototype_address": "0x8008A318",
+      "sf2_prototype_size": 276,
+      "map_name": "DamageKillAllPeople",
+      "source_provenance": "main-b SF2 port of SF3 main-b damage_kill_all_people.c; SYPHON.MAP name."
+    },
+    {
+      "name": "StringContactMeiXingMsg",
+      "scope": "main_core",
+      "address": "0x800A9EA0",
+      "size": 184,
+      "target_sha256": "fb6854efaad9982c5c49cbddfb5c057a37bfee4597d3275faec9cfcd55f23048",
+      "source_path": "src/recovered/string_contact_mei_xing_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gButtonStrings": "0x8011412C",
+        "gJoyMap": "0x801140E4",
+        "mContactLianXingMsg": "0x801382C4",
+        "gStringTable": "0x80138554",
+        "sprintf": "0x800F045C",
+        "InterfaceMessage": "0x800613D4",
+        "LevelRemoveContactMeiXingMsgForAddingObjectiveMsg": "0x8002E6B4",
+        "gContactLianXingMsgH": "0x8011F2E0",
+        "SysExeTickQueueTimer": "0x8002C5EC",
+        "TextStringMakeNoise": "0x800A7390"
+      },
+      "sf2_prototype_address": "0x800A80BC",
+      "sf2_prototype_size": 184,
+      "map_name": "StringContactMeiXingMsg",
+      "source_provenance": "main-b SF2 port of SF3 main-b string_contact_mei_xing_msg.c; SYPHON.MAP names; iStringGetButtonForAction is an authored inline helper name."
     }
   ]
 }

@@ -1148,4 +1148,17 @@ typedef struct SfPositionState {
 
 #include "sf/psx_inline.h"
 
+/* Button-name lookup inlined into StringContactMeiXingMsg (authored helper name, from SF3 main-b):
+ * the inline parameter copy is what puts 'li a1,1' before 'i = 0'. */
+static inline char *iStringGetButtonForAction(int32_t action)
+{
+    extern char *string_button_names[] __asm__("gButtonStrings");
+    extern int32_t string_joy_map[] __asm__("gJoyMap");
+    uint32_t i;
+    for (i = 0; i < 9; i++) {
+        if (string_joy_map[i] == action)
+            return string_button_names[i];
+    }
+    return 0;
+}
 #endif
