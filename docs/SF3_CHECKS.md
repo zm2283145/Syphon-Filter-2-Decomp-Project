@@ -1943,3 +1943,12 @@ CDK/defaultG0 recipe; first private/public match all three required inputs
 with complete real48-byte allocations. These48 bytes are own reconstruction;
 SF3-source reuse remains83/5,448 and all independent holds remain. See the
 [core qualification](SF2_CORE.md#resumed-round-165-generator-force-flag).
+
+Round166 adds own `UseSetLevSpecObjCallback`16 at retail800AC6A4/
+January800AAA4C from independent MAP/native qualification. The existing
+own native16 GP-exchange recipe, not peer C or a new callback typedef,
+matches first private/public on all three required images. It returns the
+prior fullword before replacing it with raw input; no callback is invoked.
+SF3-source reuse remains83/5,448. Only16 own bytes receive credit; neighbor84,
+data and all independent holds remain unchanged. See the
+[core qualification](SF2_CORE.md#resumed-round-166-level-specific-object-callback-word).

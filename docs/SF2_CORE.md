@@ -3208,3 +3208,35 @@ raw529 retains the legacy INIT52 alias. Overlay194/20,096, initialized
 data2,032 and all denominators stay unchanged. All528 previous entire
 positive ELFs, old matched units, R16396, R161 full48/neighbor212 and every
 other hold are preserved.
+
+### Resumed round 166: level-specific object callback word
+
+`UseSetLevSpecObjCallback`16 is independently reconstructed at retail
+`800AC6A4` / January `800AAA4C`. Both original MAP occurrences and the
+`gObjectInteractionCallback` word label, adjacency to own unchanged
+`IsWideDoor`84 and authenticated real GP bind identity; a tiny generic
+GP instruction shape alone is not the evidence. Only signed LW2@0/SW4@4
+displacement fields change between inputs. Minimum4 natural4 slots are
+retail8011F2E8/January8011D194. Native LW captures the prior fullword before
+SW writes rawA0; the prior value returns inV0. Nothing calls or dereferences
+the stored word.
+
+A fresh53.800s query covers2,387 JSONs/1,131 entire ELF headers without
+allocated overlap, interior symbol or named C path. All9,584 range roles,
+one entry scalar and three target-only names are resolved; four historical
+driver coordinate aliases are delta-closed without repeating9,580 resolved
+roles, retaining the initial STOP. All1,536 own native cases preserve real
+load/JR delays, other registers and eight neighboring bytes. Own positive
+`DamageSetDamagedCallback` supplies the same native16 CDK/defaultG8/
+`--dont-force-G0` recipe before source. First private6.290559s and unchanged
+first public5.434s match both retail discs and January without variants.
+Every real emission is only `.text16`/STT_FUNC16, retail
+`[800AC6A4,800AC6B4)` / January `[800AAA4C,800AAA5C)`.
+
+Only16 own bytes are credited, not neighbor84/context100, callback
+implementation, original function-pointer signature/formal ABI, validation,
+atomicity, ownership, initialization or data. Own main227/22,944 plus
+shared108/6,864 gives335/29,808; physical529/49,904 and raw530 preserve the
+INIT52 alias. Overlay194/20,096, initialized data2,032 and all denominators
+remain unchanged. All529 previous entire positive ELFs, old matched units
+and every independent reservation remain intact.
