@@ -1799,4 +1799,30 @@ typedef struct SfDetVec { int32_t x, y, z, pad; } SfDetVec;
 /* Types/helpers for iCollisionGobjUpdateStiffDetectorInfo (collision_gobj_update_stiff_detector_info.c; authored names). */
 typedef struct SfStiffVec { int32_t x, y, z, pad; } SfStiffVec;
 
+/* Types/helpers for GTELOSFinish (gte_los_finish.c; authored names). */
+typedef struct SfLosWindow {
+    uint8_t *poly_00;
+    uint32_t *verts_04;
+    uint8_t *gobj_08;
+    int32_t data_0c;
+} SfLosWindow;
+
+typedef struct SfLosFaceBuf {
+    uint8_t pad_00[0x14];
+    int32_t count_14;
+    uint32_t *vertex_18[4];
+    uint8_t pad_28[0x28 - 0x28];
+} SfLosFaceBuf;
+
+typedef struct SfLosHitRec {
+    uint8_t pad_00[8];
+    int32_t data_08;
+    int32_t type_0c;
+    int32_t normal_10[4];
+    int32_t point_20[4];
+    uint8_t pad_30[0x18];
+    uint8_t *gobj_48;
+    uint8_t *poly_4c;
+} SfLosHitRec;
+
 #endif
