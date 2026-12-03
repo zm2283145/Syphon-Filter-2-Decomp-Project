@@ -30803,6 +30803,32 @@
       "sf2_prototype_size": 440,
       "map_name": "iFaceListCalculateHumanBox",
       "source_provenance": "main-b SF2 reconstruction from retail asm (gcc-2.7.2-cdk); SYPHON.MAP name; iFaceListHumanBoxBones authored."
+    },
+    {
+      "name": "iTextGetButton",
+      "scope": "main_core",
+      "address": "0x800A8C24",
+      "size": 464,
+      "target_sha256": "903894c4a4daf559c32ed1b6d015b7eeba5044771e25d22d4e942217349200ff",
+      "source_path": "src/recovered/text_get_button.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mButtonCoords": "0x8010AD60",
+        "mPercentCoords": "0x8011F29C",
+        "mButtonDCoords": "0x8011F2C4",
+        "mButtonUCoords": "0x8011F2C8",
+        "mButtonRLCoords": "0x8011F2CC"
+      },
+      "rdata_address": "0x8010B140",
+      "rdata_sha256": "c758e1f9160a0abc2fc0d003d6673a94303b8d4b8ddbec6fef7e3324c64d7743",
+      "sf2_prototype_address": "0x800A6F10",
+      "sf2_prototype_size": 464,
+      "map_name": "iTextGetButton",
+      "source_provenance": "main-b SF2 match from the SF3 main-b draft (gcc-2.7.2-psx, jump table 0x8010B140); SYPHON.MAP names; mButtonD/U/RLCoords authored."
     }
   ]
 }
