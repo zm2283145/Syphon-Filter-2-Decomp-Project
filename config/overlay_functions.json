@@ -4357,6 +4357,52 @@
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iSaveGame",
+      "scope": "title_overlay",
+      "address": "0x8014ECB0",
+      "size": 204,
+      "target_sha256": "45fce577d2d369099b06a663dc7481f5c4779ef685dc8d0610503bc5ae79ef49",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3360",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "linker_symbols": {
+        "mData": "0x80158568",
+        "titleCardGameFileTemplate": "0x8014BD84",
+        "gSaveBufferSize": "0x8011F2F4",
+        "mCardSuccessCallback": "0x80156BEC",
+        "SavePrepareMemoryCardSave": "0x800ADDE4",
+        "iOperationPush": "0x8014DC88",
+        "iSaveGameComplete": "0x8014EC78"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLeaveTally",
+      "scope": "title_overlay",
+      "address": "0x80152968",
+      "size": 296,
+      "target_sha256": "3bd578af4c9030edde6315f52c87fb9d4996ef8f575f725db40c3ed87c8d38e3",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x7018",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "linker_symbols": {
+        "mData": "0x80158568",
+        "mMpArenasLoaded": "0x801565D4",
+        "mMpPlayersLoaded": "0x801565DC",
+        "gTextCamera": "0x8011F9C4",
+        "EGSDisplayDeleteSprite": "0x8001285C",
+        "FlushAllStreamRequests": "0x800A40C0",
+        "InterfaceForceOff": "0x800579AC"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
     }
   ]
 }

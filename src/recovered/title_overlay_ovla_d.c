@@ -393,3 +393,57 @@ void iInitializeMpControl(int32_t player)
         }
     }
 }
+
+void iSaveGame(int32_t start)
+{
+    extern uint8_t *mData;
+    extern int32_t titleCardGameFileTemplate[];
+    extern int32_t gSaveBufferSize;
+    extern void *mCardSuccessCallback;
+    extern void SavePrepareMemoryCardSave(uint8_t *save);
+    extern void iOperationPush(int32_t operation);
+    extern void iSaveGameComplete(void);
+    extern void *memcpy(void *destination, const void *source, uint32_t size);
+    if (start) {
+        int32_t *name = (int32_t *)(mData + 0x9A38);
+        memcpy(name, titleCardGameFileTemplate, 13);
+        *(int32_t *)(mData + 0x9A84) = gSaveBufferSize;
+        *(int32_t *)(mData + 0x9A88) = 512;
+        *(void (**)(int32_t))(mData + 0x9A8C) = iSaveGame;
+        SavePrepareMemoryCardSave(mData + 4);
+        iOperationPush(4);
+        mCardSuccessCallback = iSaveGameComplete;
+    }
+}
+
+void iLeaveTally(void)
+{
+    typedef struct { uint8_t unknown_00[20]; uint8_t r, g, b; uint8_t unknown_17[17]; int32_t handle; } SfTallySprite;
+    extern uint8_t *mData;
+    extern int32_t mMpArenasLoaded;
+    extern int32_t mMpPlayersLoaded;
+    SfTallySprite *sprite;
+    int32_t i;
+    int32_t j;
+    uint32_t k;
+
+    mMpArenasLoaded = 0;
+    mMpPlayersLoaded = 0;
+    sprite = (SfTallySprite *)(mData + 0x1E4C4);
+    for (i = 0; i < 20; i++) {
+        sprite[i].r = sprite[i].g = sprite[i].b = 0;
+        if (sprite[i].handle)
+            EGSDisplayDeleteSprite((uint8_t *)(uintptr_t)gTextCamera, (uint8_t *)&sprite[i]);
+    }
+    for (j = 0; j < 2; j++) {
+        sprite = (SfTallySprite *)(mData + (j * 1232 + 0x1E834));
+        for (k = 0; k < 28; k++) {
+            sprite[k].r = sprite[k].g = sprite[k].b = 0;
+            if (sprite[k].handle)
+                EGSDisplayDeleteSprite((uint8_t *)(uintptr_t)gTextCamera, (uint8_t *)&sprite[k]);
+        }
+    }
+    FlushAllStreamRequests();
+    InterfaceForceOff(0, 0);
+    *(int32_t *)(mData + 0x19CBC) = 4075;
+}
