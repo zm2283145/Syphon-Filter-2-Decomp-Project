@@ -17,8 +17,31 @@ import maspsx
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
 ABSOLUTE_EXTERNS=()
+MFHI_LOAD_HAZARD=False
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
+    def process_line(self, line):
+        res=super().process_line(line)
+        if not MFHI_LOAD_HAZARD:
+            return res
+        text=maspsx.strip_comments(line).strip()
+        op=text.split('\t')[0] if text else ''
+        if not op or op.startswith('.') or op.endswith(':'):
+            return res
+        previous=getattr(self,'_adapter_previous_op','')
+        self._adapter_previous_op=op
+        # ASPSX keeps two instructions between mflo/mfhi and the next mult/div
+        # even when the one instruction in between is a register-based load;
+        # pinned maspsx leaves that case to its load handling and emits no nop.
+        if (previous in ('mflo','mfhi') and op in maspsx.load_mnemonics
+                and re.search(r'\t\$\w+,-?\d*\(\$\w+\)$',text) and res
+                and any(maspsx.strip_comments(r).strip()==text for r in res)
+                and not any(maspsx.strip_comments(r).strip()=='nop' for r in res)):
+            after=self.get_next_instruction(skip=0,ignore_nop=True,ignore_set=True)
+            if any(after.startswith(x) for x in ('mult\t','multu\t','div\t','divu\t')):
+                res=res+['nop  # adapter: mflo/mfhi, load, mult/div hazard']
+        return res
+
     def preprocess_lines(self):
         if ABSOLUTE_EXTERNS:
             # Symbols that the original module reached with absolute (lui)
@@ -81,10 +104,13 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS
+    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
+    if '--mfhi-load-hazard' in sys.argv:
+        sys.argv.remove('--mfhi-load-hazard')
+        MFHI_LOAD_HAZARD=True
     for arg in list(sys.argv):
         if arg.startswith('--pic-local-calls='):
             sys.argv.remove(arg)

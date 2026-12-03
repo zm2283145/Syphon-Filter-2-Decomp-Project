@@ -26460,6 +26460,35 @@
       "sf2_prototype_size": 480,
       "map_name": "snd_ContinueXA",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. sf_xa_reverb_word (0x8011F3B4, proto 0x801186B4) is an authored name for a 989snd static with no map symbol."
+    },
+    {
+      "name": "snd_SetMIDIStreamVolumePan",
+      "scope": "main_core",
+      "address": "0x800FECC0",
+      "size": 472,
+      "target_sha256": "4eedad0a9fa787aa8f3dc4ae115b9a9e23128879d9770287b68f6839b152fafc",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--mfhi-load-hazard"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPauseMIDIPlayback": "0x8011F444",
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_GetVoiceStatusPtr": "0x800FD584",
+        "snd_MakeVolumes": "0x800FBC30",
+        "snd_AdjustVolToGroup": "0x800FBF64",
+        "SpuSetVoiceVolume": "0x8010515C",
+        "snd_UnlockVoiceAllocator": "0x800FCE58",
+        "gMIDITickSuspended": "0x8011F448",
+        "snd_ProcessMIDITick": "0x800FDD98"
+      },
+      "sf2_prototype_address": "0x800FC634",
+      "sf2_prototype_size": 472,
+      "map_name": "snd_SetMIDIStreamVolumePan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. Assembler flag --mfhi-load-hazard (new adapter option): ASPSX keeps a nop between mflo/mfhi, a register-based load and the next mult/div."
     }
   ]
 }
