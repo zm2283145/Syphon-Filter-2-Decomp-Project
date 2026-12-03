@@ -482,6 +482,268 @@
         "SysPostMessage": "0x8002AC88"
       },
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iColoDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014BAC4",
+      "size": 144,
+      "target_sha256": "b1accfbd28bb029e7e9fe3c83a007ac6ce9987a8d1cf715e1ce084cc264df8fe",
+      "source_path": "src/recovered/mission_ovlb_round5.c",
+      "target_file": "MISSION/COLO.OVL",
+      "target_file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "target_file_offset": "0x174",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "mColoTimerRunning": "0x8014C96D",
+        "iColoTimerEndCallback": "0x8014B988"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iColoUseCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014BB54",
+      "size": 124,
+      "target_sha256": "8d7971af7a0fedf8dd6ca9fea8e072c222d703b5be7466f8bf23cb2e0283abbe",
+      "source_path": "src/recovered/mission_ovlb_round5.c",
+      "target_file": "MISSION/COLO.OVL",
+      "target_file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "target_file_offset": "0x204",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "mColoTimerRunning": "0x8014C96D",
+        "gLevData2": "0x8011F6C4",
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceStartCountdown": "0x8005CB60",
+        "iColoTimerEndCallback": "0x8014B988"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "ColoInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BBD0",
+      "size": 132,
+      "target_sha256": "8308a7090f7701d7a8ee42f57286517fa909b08a210a3a5eb4f50497b6f8e785",
+      "source_path": "src/recovered/mission_ovlb_round5.c",
+      "target_file": "MISSION/COLO.OVL",
+      "target_file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "target_file_offset": "0x280",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "mColoTimerRunning": "0x8014C96D",
+        "mColoState_C964": "0x8014C964",
+        "mColoState_C968": "0x8014C968",
+        "mColoFlag_C96C": "0x8014C96C",
+        "iColoDamageDestroyedCallback": "0x8014BAC4",
+        "iColoUseCallback": "0x8014BB54",
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "UseSetLevSpecObjCallback": "0x800AC6A4",
+        "gContinueLevel": "0x8011F61C",
+        "gPlayerInfo": "0x8012A574",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "AirbasexInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BC24",
+      "size": 20,
+      "target_sha256": "24cc293a6d7f91cc16bd170157c6f061901550786ed031f655f110fe0bf78ded",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/AIRBASEX.OVL",
+      "target_file_sha256": "c4639ea17a0c4b84047ad9640e53f1158537a885148527d4d4802afd7d45f8fb",
+      "target_file_offset": "0x2D4",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gLevelFlag_8011F6D8": "0x8011F6D8"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "BridgeInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B9E8",
+      "size": 40,
+      "target_sha256": "3e6c4099a105078ee824dc307f248e2dd192b81189b6c2a1f3b530ec0a349ea9",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/BRIDGE.OVL",
+      "target_file_sha256": "ddce43e885a22c09bed9610219b4a13eb36b99cdcb61306f8c2dce884adedfb1",
+      "target_file_offset": "0x98",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "iBridgeDamageDestroyedCallback": "0x8014B978"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FLOORDISCOObjDispatch",
+      "scope": "mission_overlay",
+      "address": "0x8014BA5C",
+      "size": 92,
+      "target_sha256": "59b85888310c65ea7d2d55ca60ed226f960ea60a270624b8e6375acee41fa019",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0x10C",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "LevelCreateGOBJ": "0x8015BB50"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLabs1FinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BB4C",
+      "size": 36,
+      "target_sha256": "92dcbd62c025bea01f2fddf17ee827a56f6e8cf118f7968e7f4f6adae284fc4c",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/LABS1.OVL",
+      "target_file_sha256": "bc8313268e1135da2caf88db7c0f88f8601fc45f419ad102b09f2e92903524fd",
+      "target_file_offset": "0x1FC",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {},
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Labs1Init",
+      "scope": "mission_overlay",
+      "address": "0x8014BB70",
+      "size": 56,
+      "target_sha256": "5744ad01e55a86435024221e95d054914808bb05055bae372d5c478d343065c5",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/LABS1.OVL",
+      "target_file_sha256": "bc8313268e1135da2caf88db7c0f88f8601fc45f419ad102b09f2e92903524fd",
+      "target_file_offset": "0x220",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "mLabs1Value_262": "0x8014BBB2",
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "npcCluelessVisibilityOverride": "0x8011F888",
+        "iLabs1FinishInit": "0x8014BB4C"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iSlums2FinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BAFC",
+      "size": 92,
+      "target_sha256": "5a380184daf5eb7b8630fca61c12337b3068c091d1df7990bbb08aa11c5f5638",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/SLUMS2.OVL",
+      "target_file_sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
+      "target_file_offset": "0x1AC",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Slums2Init",
+      "scope": "mission_overlay",
+      "address": "0x8014BB58",
+      "size": 24,
+      "target_sha256": "01a780760cd506b88a55868894f0bcf61f8399df2273da21114195b23b04498b",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/SLUMS2.OVL",
+      "target_file_sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
+      "target_file_offset": "0x208",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iSlums2FinishInit": "0x8014BAFC"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "WreckInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BA84",
+      "size": 96,
+      "target_sha256": "4483ff2f3d7c7a8427316cd765578fdeda18a6002a73495c34e2de8786d16635",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/WRECK.OVL",
+      "target_file_sha256": "5183fa72d5b5fc02e1e7f85eb79b83a8e7fd9f4e89be073dae3c277b6efb22b9",
+      "target_file_offset": "0x134",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gContinueLevel": "0x8011F61C",
+        "gPlayerInfo": "0x8012A574",
+        "CASRequestAction": "0x80042CF4",
+        "gUsingSndBigFire": "0x8011F6E8",
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iWreckFinishInit": "0x8014BA00",
+        "gLevelFlag_8011F6D8": "0x8011F6D8"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "DiscoInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BA1C",
+      "size": 64,
+      "target_sha256": "edaafc043a42f36c84a3de2cfd01c99142046d11b41e02322cef932bc71c88ca",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0xCC",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "iDiscoDamageDestroyedCallback": "0x8014B9A8",
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iDiscoFinishInit": "0x8014C550",
+        "mDiscoState_1008": "0x8014C958"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iHwayFinishTGTSpecialInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BBA0",
+      "size": 244,
+      "target_sha256": "0ae114958d2c14e480dc0f49b037d9a8774a524d29f38e9e01e5c61e1c1ff0fa",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x250",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "HwayInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BC94",
+      "size": 64,
+      "target_sha256": "22262628bbf898149723eca0547a6117c07efc27551071d5b107b6a6f18655c8",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x344",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "iHwayDamageDestroyedCallback": "0x8014B980",
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iHwayFinishTGTSpecialInit": "0x8014BBA0",
+        "iHwaySetup_384": "0x8014BCD4"
+      },
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }

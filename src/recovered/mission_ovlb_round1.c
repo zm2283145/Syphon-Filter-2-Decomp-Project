@@ -35,7 +35,7 @@ void iDiscoDamageDestroyedCallback(int16_t index, int16_t target)
     }
 }
 
-void iWreckFinishInit(SF2MissionActor *actor)
+void wreckBossAction(SF2MissionActor *actor)
 {
     SfVector3Words12 position;
     SfMatrixTranslation32View *frame = actor->node->frame;

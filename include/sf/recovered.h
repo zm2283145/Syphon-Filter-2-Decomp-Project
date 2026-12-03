@@ -1008,7 +1008,7 @@ void GulagInit(void);
 void Moscow2Init(void);
 void iBridgeDamageDestroyedCallback(int16_t index);
 void iDiscoDamageDestroyedCallback(int16_t index, int16_t target);
-void iWreckFinishInit(SF2MissionActor *actor);
+void wreckBossAction(SF2MissionActor *actor);
 void iTrainDamageDestroyedCallback(int16_t index);
 void iColoTimerEndCallback(void);
 >>>>>>> 93280d9 (Match seven SF2 mission overlay routines)

@@ -44,9 +44,9 @@
       "file_sha256": "c4639ea17a0c4b84047ad9640e53f1158537a885148527d4d4802afd7d45f8fb",
       "code": {
         "start": "0x48",
-        "end": "0x2D4",
-        "sha256": "17016cd7ae80e2cc2ca4b140c616453ce9f53b626af5757f57f10ae8137b4992",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x2E8",
+        "sha256": "8325b65c1f3f12e0f43e4042243583fc8675423edbda5e6e7e53fed068784277",
+        "evidence": "Two adjacent complete native routines [0x48,0x2D4) and [0x2D4,0x2E8) (AirbasexInit); each closed-CFG with JR RA and real delay slot; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -279,9 +279,9 @@
       "file_sha256": "ddce43e885a22c09bed9610219b4a13eb36b99cdcb61306f8c2dce884adedfb1",
       "code": {
         "start": "0x28",
-        "end": "0x98",
-        "sha256": "e536000846efdb79d3b2fbf1dd9872ebf392db5ad7c6deb37a4879deae9fb2ad",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0xC0",
+        "sha256": "4dd7d97b08812031d56324f864bf54aa8a2a7575e1a80afcde1a3319770af37c",
+        "evidence": "Two adjacent complete native routines [0x28,0x98) and [0x98,0xC0); BridgeInit registers the damage callback at its exact entry address; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -343,9 +343,9 @@
       "file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
       "code": {
         "start": "0x38",
-        "end": "0x174",
-        "sha256": "cb546ffc4ffb07c1ce70208a4e07da5c352cecb4b48078ece3879b6dfd7f05a8",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0x304",
+        "sha256": "2d245b55308d1c131ae7aa88d25e2218e52dcfa485d4dce83eff58ee763ff3c1",
+        "evidence": "Four adjacent complete native routines [0x38,0x174), [0x174,0x204), [0x204,0x280) and [0x280,0x304); each closed-CFG with JR RA and real delay slot; ColoInit registers the two callbacks by exact entry address. No data claim; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -407,9 +407,9 @@
       "file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
       "code": {
         "start": "0x58",
-        "end": "0xCC",
-        "sha256": "47913b485303c26b13fa8bc2cd7d7287b46a7d8acbadde28775381281f51cea5",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0x168",
+        "sha256": "84a7863ac0f619fff05a4dd42508b102ef969c4a4638c058c0d68fa1aebcaa55",
+        "evidence": "Three adjacent complete native routines [0x58,0xCC), [0xCC,0x10C) and [0x10C,0x168); each closed-CFG with JR RA and real delay slot; DiscoInit registers the damage callback at its exact entry; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -553,9 +553,9 @@
       "file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
       "code": {
         "start": "0x30",
-        "end": "0x250",
-        "sha256": "e058cf128c6893676b9abf17408ef2ec47f42f39e95e0fb1993088bb8749cf54",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x384",
+        "sha256": "f8839d590ef433e8fc2dab7e01ec4cf4293cc23c7609c0799fe061f7c8752982",
+        "evidence": "Three adjacent complete native routines [0x30,0x250), [0x250,0x344) and [0x344,0x384); HwayInit registers both callbacks by exact entry address; each closed-CFG with JR RA and real delay slot; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -585,9 +585,9 @@
       "file_sha256": "bc8313268e1135da2caf88db7c0f88f8601fc45f419ad102b09f2e92903524fd",
       "code": {
         "start": "0x28",
-        "end": "0x1FC",
-        "sha256": "555360609b494b22c9324a4981da7a41abd2484f0b0a5a5a887f0602719f7a0a",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x258",
+        "sha256": "b8a75de049b0bcaa9d20e03a5224105b3cdf9d5415589c5576d3319c95968778",
+        "evidence": "Three adjacent complete native routines [0x28,0x1FC), [0x1FC,0x220) and [0x220,0x258); Labs1Init installs [0x1FC,0x220) as the finish-init callback by exact entry; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -777,9 +777,9 @@
       "file_sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
       "code": {
         "start": "0x28",
-        "end": "0x1AC",
-        "sha256": "259afd095bd5f4d8a906175fda252dd5a1a108a76fc09dc5a1556a9008557bd0",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x220",
+        "sha256": "9f3a2755675691cea8ea1d1079336fde8b2826d6447ee322c6b07bddbf771ad1",
+        "evidence": "Three adjacent complete native routines [0x28,0x1AC), [0x1AC,0x208) and [0x208,0x220); Slums2Init installs [0x1AC,0x208) as the finish-init callback by exact entry; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -873,9 +873,9 @@
       "file_sha256": "5183fa72d5b5fc02e1e7f85eb79b83a8e7fd9f4e89be073dae3c277b6efb22b9",
       "code": {
         "start": "0x28",
-        "end": "0xB0",
-        "sha256": "3a87d2101fe7e9526bfcaa85b81cbe866d0dc012de28cae9974de56ad14362da",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0x194",
+        "sha256": "b18a2295459a4e2b3b9e86f419b426667bb32e97b9f2cae6761cf51a1ed60ca7",
+        "evidence": "Three adjacent complete native routines [0x28,0xB0), [0xB0,0x134) and [0x134,0x194); WreckInit installs [0xB0,0x134) as the finish-init callback and that routine hooks [0x28,0xB0), each by exact entry; trailing alignment NOP and CD padding excluded."
       },
       "data": {
         "start": "0x0",
