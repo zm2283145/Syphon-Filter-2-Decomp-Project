@@ -29904,6 +29904,30 @@
       "sf2_prototype_address": "0x8005c204",
       "sf2_prototype_size": 248,
       "evidence": "January SYPHON.MAP names iInterfaceCountdownUpdate at 0x8005c204; relocation-masked prototype body maps uniquely to retail 0x8005C95C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 248 retail bytes."
+    },
+    {
+      "name": "iInterfaceCountdownDisplay",
+      "scope": "main_core",
+      "address": "0x8005C7C8",
+      "size": 284,
+      "target_sha256": "179c7afb056e7116b0c98735d5dfe7b4a6c9680db8f4db0d68de36799a66a94a",
+      "source_path": "src/recovered/sf2_i_interface_countdown_display.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "iInterfaceCountdownGenerateString": "0x8005CA54",
+        "TextReplaceString": "0x800A8068",
+        "TextAddPersistentString": "0x800A7038",
+        "TextSetStringJustification": "0x800A7430",
+        "TextSetStringIntensity": "0x800A8010",
+        "_gp": "0x8011EC64",
+        "sf_interface_ir_color_8011f12c": "0x8011F12C"
+      },
+      "sf2_prototype_address": "0x8005c070",
+      "sf2_prototype_size": 284,
+      "evidence": "January SYPHON.MAP names iInterfaceCountdownDisplay at 0x8005c070; relocation-masked prototype body maps uniquely to retail 0x8005C7C8. Function and referenced global names are the MAP's original names, except sf_interface_ir_color_8011f12c (no MAP symbol at that address; authored name). Authored C rebuilds all 284 retail bytes."
     }
   ]
 }
