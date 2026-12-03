@@ -3,7 +3,7 @@
  * placeholders; <overlay>_<offset> label code addresses inside the overlay. Element types are storage
  * widths; the original declarations are not reconstructed. */
 
-unsigned int D_801566F8[128] = {
+unsigned int mFileHeader[128] = {
     0x02134353, 0x99827282, 0x88829082, 0x8E828F82, 0x65824081, 0x8C828982,
     0x85829482, 0x40819282, 0x00005182, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -27,7 +27,7 @@ unsigned int D_801566F8[128] = {
     0x76213249, 0x46CEEDDB, 0x85514449, 0x64BDEDCB, 0x765243AF, 0x43ACDCBB,
     0xA752439F, 0x268CDDCB,
 };
-unsigned int D_801568F8[128] = {
+unsigned int mSettingsHeader[128] = {
     0x01134353, 0x65827282, 0x40815182, 0x90826C82, 0x72824081, 0x94828582,
     0x89829482, 0x87828E82, 0x40819382, 0x8E828182, 0x40818482, 0x88826282,
     0x81828582, 0x93829482, 0x00000000, 0x00000000, 0x00000000, 0x00000000,

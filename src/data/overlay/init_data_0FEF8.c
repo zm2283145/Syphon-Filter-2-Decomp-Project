@@ -66,7 +66,7 @@ extern char init_0230C[];
 extern char init_025BC[];
 extern char init_02750[];
 
-unsigned int D_80168770[43] = {
+unsigned int gLevelOverlays[43] = {
     (unsigned int)init_000D4, (unsigned int)init_000CC, (unsigned int)init_000C4, (unsigned int)init_000BC, (unsigned int)init_000B0, (unsigned int)init_000A8,
     (unsigned int)init_000A0, (unsigned int)init_00098, (unsigned int)init_0008C, (unsigned int)init_00080, (unsigned int)init_00078, (unsigned int)init_00070,
     (unsigned int)init_00068, (unsigned int)init_00060, (unsigned int)init_00058, (unsigned int)init_00050, (unsigned int)init_00048, (unsigned int)init_00040,
@@ -76,18 +76,18 @@ unsigned int D_80168770[43] = {
     (unsigned int)init_00020, (unsigned int)init_00020, (unsigned int)init_00020, (unsigned int)init_00020, (unsigned int)init_00020, (unsigned int)init_00020,
     (unsigned int)init_00020,
 };
-unsigned int D_8016881C[23] = {
+unsigned int LoadLevFileBlock[23] = {
     0x00000000, (unsigned int)init_00CF4, (unsigned int)init_00F8C, (unsigned int)init_01100, (unsigned int)init_012C4, (unsigned int)init_0150C,
     (unsigned int)init_01688, (unsigned int)init_017CC, (unsigned int)init_019D4, (unsigned int)init_01D44, (unsigned int)init_01E10, (unsigned int)init_01F14,
     (unsigned int)init_02018, (unsigned int)iLevFileIRModel, (unsigned int)init_0230C, (unsigned int)init_02750, (unsigned int)InitFunction_02EDC, (unsigned int)init_01C28,
     (unsigned int)init_018D0, (unsigned int)iLevFileMovies, (unsigned int)init_025BC, (unsigned int)init_01AF4, (unsigned int)init_02238,
 };
-unsigned int D_80168878[4] = {
+unsigned int mBorderPaletteColors[4] = {
     0x14090840, 0x0914089E, 0x091414C0, 0x001F1FFF,
 };
-unsigned int D_80168888 = 0xFFFFFFFF;
-unsigned int D_8016888C = 0x00000000;
-unsigned int D_80168890[43] = {
+unsigned int gLoadingString = 0xFFFFFFFF;
+unsigned int timeRunning = 0x00000000;
+unsigned int mLevelLoadTime[43] = {
     0x00000071, 0x0000006B, 0x00000076, 0x0000006D, 0x00000076, 0x0000006F,
     0x0000006C, 0x00000069, 0x0000005F, 0x00000066, 0x00000073, 0x00000077,
     0x00000066, 0x0000003F, 0x0000006F, 0x0000006A, 0x0000007D, 0x0000006D,
@@ -102,7 +102,7 @@ unsigned int D_80168940 = 0x00000000;
 unsigned int D_80168944[4] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-unsigned int D_80168954[67] = {
+unsigned int gSpriteFnames[67] = {
     (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350,
     (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350,
     (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350,
@@ -116,17 +116,17 @@ unsigned int D_80168954[67] = {
     (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00350, (unsigned int)init_00404, (unsigned int)init_00350,
     0x00000000,
 };
-unsigned int D_80168A60[4] = {
+unsigned int gParticleTextureFnames[4] = {
     (unsigned int)init_00448, (unsigned int)init_00438, (unsigned int)init_0042C, (unsigned int)init_00420,
 };
-unsigned int D_80168A70[6] = {
+unsigned int gBulletTextureFnames[6] = {
     (unsigned int)init_00350, (unsigned int)init_00488, (unsigned int)init_0047C, (unsigned int)init_00470, (unsigned int)init_00464, (unsigned int)init_00458,
 };
-unsigned int D_80168A88 = (unsigned int)init_004A0;
+unsigned int gFootFxTextureFnames = (unsigned int)init_004A0;
 unsigned int D_80168A8C = (unsigned int)init_00494;
-unsigned int D_80168A90[4] = {
+unsigned int gLensFlareTextureFnames[4] = {
     (unsigned int)init_004D0, (unsigned int)init_004C4, (unsigned int)init_004B8, (unsigned int)init_004AC,
 };
-unsigned int D_80168AA0[2] = {
+unsigned int gCameraAnimIds[2] = {
     0x00000000, 0x00000000,
 };

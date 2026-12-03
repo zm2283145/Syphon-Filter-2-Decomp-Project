@@ -91,15 +91,15 @@ extern char menu_0946C[];
 extern char menu_09470[];
 extern char menu_09478[];
 
-unsigned int D_8014AC30 = 0xFFFFFFFF;
-unsigned int D_8014AC34 = 0xFFFFFFFF;
-unsigned int D_8014AC38 = 0xFFFFFFFF;
-unsigned int D_8014AC3C = 0xFFFFFFFF;
-unsigned short D_8014AC40 = 0x0000;
+unsigned int mMenuWindow = 0xFFFFFFFF;
+unsigned int mMainMenuWindow = 0xFFFFFFFF;
+unsigned int mInstructionsWindow = 0xFFFFFFFF;
+unsigned int mSecondaryWindow = 0xFFFFFFFF;
+unsigned short mCurItem = 0x0000;
 unsigned short D_8014AC42 = 0x0000;
-unsigned int D_8014AC44 = 0x00000000;
-unsigned int D_8014AC48 = 0x00000000;
-unsigned int D_8014AC4C = 0x00000000;
+unsigned int mVramComplete = 0x00000000;
+unsigned int mVramDamaged = 0x00000000;
+unsigned int mGenericMenuEntries = 0x00000000;
 unsigned int D_8014AC50 = 0x00000000;
 unsigned int D_8014AC54 = 0x00000000;
 unsigned int D_8014AC58 = 0x00000000;
@@ -114,7 +114,7 @@ unsigned int D_8014AC60[43] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000,
 };
-unsigned int D_8014AD0C[2] = {
+unsigned int mMainMenuEntries[2] = {
     0x00000000, (unsigned int)menu_0939C,
 };
 unsigned int D_8014AD14[16] = {
@@ -122,7 +122,7 @@ unsigned int D_8014AD14[16] = {
     (unsigned int)menu_09090, 0x00000000, (unsigned int)menu_093A8, (unsigned int)menu_09094, 0x00000000, (unsigned int)menu_093AC,
     (unsigned int)menu_09098, 0x00000000, (unsigned int)menu_093B0, (unsigned int)menu_0909C,
 };
-unsigned int D_8014AD54[21] = {
+unsigned int mOptionMenuEntries[21] = {
     0x00000000, (unsigned int)menu_09410, 0x00000000, 0x00000000, (unsigned int)menu_09414, 0x00000000,
     0x00000000, (unsigned int)menu_09418, 0x00000000, 0x00000000, (unsigned int)menu_0941C, 0x00000000,
     0x00000000, (unsigned int)menu_093F8, 0x00000000, 0x00000000, (unsigned int)menu_093FC, 0x00000000,
@@ -132,16 +132,16 @@ unsigned int D_8014ADA8[9] = {
     0x00000004, (unsigned int)menu_09424, 0x00000000, 0x00000000, (unsigned int)menu_09404, 0x00000000,
     0x00000000, (unsigned int)menu_09420, 0x00000000,
 };
-unsigned int D_8014ADCC[12] = {
+unsigned int mMapPlayerPointerOffsets[12] = {
     0x03FD0006, 0x0404FDFD, 0xFB0000FC, 0xFCFC06FF, 0x04FBFD03, 0x0005FA00,
     0xFD0300FA, 0xFBFB0303, 0x04000006, 0x0303FAFF, 0xFB0504FC, 0x00FB0300,
 };
-unsigned int D_8014ADFC = 0x0000000F;
-unsigned int D_8014AE00 = 0x00000000;
+unsigned int mPlayerMapLocation = 0x0000000F;
+unsigned int mMapStandinEntry = 0x00000000;
 unsigned int D_8014AE04[2] = {
     0x00000000, 0x00000000,
 };
-unsigned int D_8014AE0C[2] = {
+unsigned int mControllerMenuEntries[2] = {
     0x00000003, (unsigned int)menu_09464,
 };
 unsigned int D_8014AE14[9] = {
@@ -156,23 +156,23 @@ unsigned int D_8014AE38[34] = {
     0x00000000, 0x00000006, (unsigned int)menu_09450, 0x00000000, 0x00000006, (unsigned int)menu_09454,
     0x00000000, 0x00000007, (unsigned int)menu_09458, 0x00000000,
 };
-unsigned int D_8014AEC0 = 0x00000000;
-unsigned int D_8014AEC4[3] = {
+unsigned int mQueryString = 0x00000000;
+unsigned int mQueryMenuEntries[3] = {
     0x00000000, (unsigned int)menu_08D70, 0x00000000,
 };
 unsigned int D_8014AED0 = 0x00000000;
 unsigned int D_8014AED4 = 0x00000000;
 unsigned int D_8014AED8 = 0x00000000;
-unsigned int D_8014AEDC = 0x00000000;
-unsigned int D_8014AEE0 = 0x00000000;
-unsigned int D_8014AEE4 = 0xFFFFFFFF;
-unsigned int D_8014AEE8 = 0xFFFFFFFF;
-unsigned int D_8014AEEC[2] = {
+unsigned int mQueryType = 0x00000000;
+unsigned int mQueryCallback = 0x00000000;
+unsigned int mMenuStartTime = 0xFFFFFFFF;
+unsigned int mMenuChangeTime = 0xFFFFFFFF;
+unsigned int mMainLinks[2] = {
     0x0908060C, 0x0000030A,
 };
-unsigned int D_8014AEF4 = 0x00000000;
-unsigned int D_8014AEF8 = 0x00000000;
-unsigned int D_8014AEFC = 0x00000006;
+unsigned int mMenuMode = 0x00000000;
+unsigned int mPrevMenuDepth = 0x00000000;
+unsigned int mMenuModes = 0x00000006;
 unsigned int D_8014AF00[4] = {
     (unsigned int)menu_08BBC, (unsigned int)menu_01AE8, 0x00000000, 0x00000000,
 };
@@ -217,22 +217,22 @@ unsigned int D_8014B03C[32] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, (unsigned int)MenuFunction_06848, 0x00000000,
     0x00000000, (unsigned int)iCheckForSwappedCD,
 };
-unsigned int D_8014B0BC[3] = {
+unsigned int mMenuCheatKeys[3] = {
     0x20660400, 0x01E10100, 0x20E30000,
 };
-unsigned int D_8014B0C8[4] = {
+unsigned int mCheats[4] = {
     0x00000003, 0x00000004, 0x00000010, 0x003FFFFF,
 };
-char D_8014B0D8[4] = "\n";
+char mCurrentInstructions[4] = "\n";
 char D_8014B0DC[4] = "\n";
-unsigned int D_8014B0E0[3] = {
+unsigned int controllerAssignments[3] = {
     0xFFFFFFFF, 0xFFFFFFFF, 0x000000FF,
 };
-unsigned int D_8014B0EC[5] = {
+unsigned int mPresetControllerConfiguration[5] = {
     0x02000403, 0x07060501, 0x07020108, 0x00040506, 0x00000803,
 };
 unsigned int D_8014B100 = 0x00000000;
-unsigned int D_8014B104 = (unsigned int)menu_09258;
+unsigned int strbufPtr = (unsigned int)menu_09258;
 unsigned int D_8014B108 = (unsigned int)menu_092BC;
 unsigned int D_8014B10C = (unsigned int)menu_09320;
 unsigned int D_8014B110 = 0x00000000;
