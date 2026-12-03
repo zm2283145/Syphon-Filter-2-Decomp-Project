@@ -33640,6 +33640,150 @@
       "sf2_prototype_address": "0x800861f4",
       "sf2_prototype_size": 8,
       "evidence": "January SYPHON.MAP names NPCFlashlightToggle; its 8-byte empty body occurs many times in retail, so this copy is placed by position: in the gap between the resolved MAP neighbours npcCrouchRelease and NPCRadio the MAP order is NPCFlashlightToggle then NPCKillParachuter, and retail 0x800877E4 is the 8-byte empty routine that starts the gap. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
+    },
+    {
+      "name": "iShrinkPlayerWhenCrawling",
+      "scope": "main_core",
+      "address": "0x800BFBCC",
+      "size": 588,
+      "target_sha256": "7e667d76364bfbbbb0fe18a4afa7840e165b4bf3f491f5ddf82531fa48e10c18",
+      "source_path": "src/recovered/shrink_player_when_crawling.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "EGSFrameGetPosition": "0x80025004",
+        "EGSFrameSetPositionParent": "0x800251FC",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x800BDBA4",
+      "sf2_prototype_size": 588,
+      "map_name": "iShrinkPlayerWhenCrawling",
+      "source_provenance": "main-b SF2 round 7; SYPHON.MAP name"
+    },
+    {
+      "name": "AnimateGobjRequestAim",
+      "scope": "main_core",
+      "address": "0x800A0768",
+      "size": 644,
+      "target_sha256": "5c4e70cfb8cbe988f41e871a719da91d7d94b765a93137194a020afdbc316957",
+      "source_path": "src/recovered/animate_gobj_request_aim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iAnimateGobjAddToAimList": "0x800A05D8",
+        "mAnimateAimListInfo": "0x8013627C",
+        "gGobjArray": "0x8011EEFC",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x8009E99C",
+      "sf2_prototype_size": 644,
+      "map_name": "AnimateGobjRequestAim",
+      "source_provenance": "main-b SF2 round 7; SYPHON.MAP names"
+    },
+    {
+      "name": "iFaceListNegateY",
+      "scope": "main_core",
+      "address": "0x800B90E8",
+      "size": 320,
+      "target_sha256": "ee117bd621efa27c30edec21bd7746c6defdacce0fdda6897d2faf53589ebcb8",
+      "source_path": "src/recovered/face_list_negate_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "numNegated": "0x8011F358",
+        "negatedList": "0x8013C1A8"
+      },
+      "sf2_prototype_address": "0x800B7240",
+      "sf2_prototype_size": 320,
+      "map_name": "iFaceListNegateY",
+      "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name; negatedList = MAP static negatedList.394"
+    },
+    {
+      "name": "iPickupObjectTakenMsg",
+      "scope": "main_core",
+      "address": "0x800ABC48",
+      "size": 336,
+      "target_sha256": "647faa0af0818a9cf11f575530c2d4156505e8b348e3be9a1101d7f685a6b76f",
+      "source_path": "src/recovered/pickup_object_taken_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "TextIsStringShowing": "0x800A7258",
+        "TextComputeChecksum": "0x800A7938",
+        "strlen": "0x800F9244",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextRemoveString": "0x800A716C",
+        "InterfaceMessage": "0x800613D4",
+        "sf_player_info_npc": "0x8012A018"
+      },
+      "sf2_prototype_address": "0x800A9EE4",
+      "sf2_prototype_size": 336,
+      "map_name": "iPickupObjectTakenMsg",
+      "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name; sf_player_info_npc authored (0x8012A018)"
+    },
+    {
+      "name": "iCollisionGobjHandleLowCeiling",
+      "scope": "main_core",
+      "address": "0x80091B9C",
+      "size": 656,
+      "target_sha256": "90220d5c73916367a1ea827010e3b9b2ebc2fa9fe9a3724fc81c9adb7b930e2a",
+      "source_path": "src/recovered/collision_gobj_handle_low_ceiling.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetLowCeilingBox": "0x80091B80"
+      },
+      "sf2_prototype_address": "0x8008FEB0",
+      "sf2_prototype_size": 656,
+      "map_name": "iCollisionGobjHandleLowCeiling",
+      "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
+    },
+    {
+      "name": "iCollisionPhysicsApplySquish",
+      "scope": "main_core",
+      "address": "0x80096A24",
+      "size": 692,
+      "target_sha256": "b743009ebefaac488ea253eb28c14d4380a0a171520543b83333e798af83c3a9",
+      "source_path": "src/recovered/collision_physics_apply_squish.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x80022A18",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "rdata_address": "0x8010AAA0",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "sf2_prototype_address": "0x80094D10",
+      "sf2_prototype_size": 692,
+      "map_name": "iCollisionPhysicsApplySquish",
+      "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
+    },
+    {
+      "name": "iAnimateFrameRestoreLocalMatrix",
+      "scope": "main_core",
+      "address": "0x800A0C94",
+      "size": 696,
+      "target_sha256": "e1a6b8b2cf19af3c144188b96a1900ebe14ba05f38e97ab5e09e90d7ae6d5503",
+      "source_path": "src/recovered/animate_frame_restore_local_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationMatrixParent": "0x800249B8",
+        "EGSFrameSetPositionParent": "0x800251FC"
+      },
+      "sf2_prototype_address": "0x8009EEC8",
+      "sf2_prototype_size": 696,
+      "map_name": "iAnimateFrameRestoreLocalMatrix",
+      "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
     }
   ]
 }

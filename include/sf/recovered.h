@@ -1663,4 +1663,28 @@ typedef struct SfDamageTerrainPacket {
     uint32_t rest : 15;
 } SfDamageTerrainPacket;
 
+/* Types/helpers for iFaceListNegateY (face_list_negate_y.c; authored names). */
+typedef struct SfNegFace {
+    int16_t x;
+    int16_t y;
+    int16_t z;
+    uint16_t flags;
+} SfNegFace;
+
+typedef struct SfNegNode {
+    uint32_t pad_00;
+    struct SfNegNode *next;
+    uint32_t pad_08[2];
+    SfNegFace *origin;
+    uint32_t pad_14[2];
+    int32_t count;
+    SfNegFace *faces[1];
+} SfNegNode;
+
+/* Types/helpers for iPickupObjectTakenMsg (pickup_object_taken_msg.c; authored names). */
+typedef struct SfTakenMsgList {
+    int32_t string_00[35];
+    uint8_t checksum_8c[35];
+} SfTakenMsgList;
+
 #endif
