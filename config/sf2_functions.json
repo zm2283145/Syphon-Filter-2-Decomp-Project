@@ -29115,6 +29115,29 @@
       "sf2_prototype_address": "0x80017c3c",
       "sf2_prototype_size": 312,
       "evidence": "January SYPHON.MAP names LoopThroughBitField at 0x80017c3c; relocation-masked prototype body maps uniquely to retail 0x80017C90. Function and referenced global names are the MAP's original names. Authored C rebuilds all 312 retail bytes."
+    },
+    {
+      "name": "SysExeTickQueueTimer",
+      "scope": "main_core",
+      "address": "0x8002C5EC",
+      "size": 212,
+      "target_sha256": "6cf9107bb59570d994345d03ba9acee33b2a197dd0252159e7527153b248f649",
+      "source_path": "src/recovered/sf2_sys_exe_tick_queue_timer.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "exeTickTimerList": "0x8011F540",
+        "EGSListRemove": "0x80025D3C",
+        "exeTickTimerArray": "0x80126298",
+        "_gp": "0x8011EC64",
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_address": "0x8002c834",
+      "sf2_prototype_size": 276,
+      "evidence": "January SYPHON.MAP names SysExeTickQueueTimer at 0x8002c834; relocation-masked prototype body maps uniquely to retail 0x8002C5EC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 212 retail bytes."
     }
   ]
 }
