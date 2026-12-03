@@ -38,7 +38,10 @@ def compile_object(row):
     from match_shared import source_body
     body = source_body(ROOT / row["source_path"], row["name"])
     compiler = row.get("compiler", "gcc-2.7.2-cdk")
-    if compiler not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"}:
+    pinned = json.loads((ROOT / "config/matching_toolchain.json").read_text(encoding="utf-8"))
+    allowed = {pinned["gcc"]["version"],
+               *(entry["version"] for entry in pinned.get("additional_compilers", []))}
+    if compiler not in allowed:
         raise ValueError(f"Unsupported compiler: {compiler}")
     flags = row.get("assembler_flags", [])
     header = (ROOT / "include/sf/recovered.h").read_bytes()
@@ -86,15 +89,18 @@ def target_bytes(row, files):
 
 def link(version, row, obj, files):
     from elf32 import function_bytes, read_elf, write_text_elf
-    from match_shared import linker_script
+    from match_shared import linker_script, rdata_address, rdata_bytes, rdata_matches, target_code
     name, address = row["name"], int(row["address"], 16)
     from bootstrap_matching import unit_dir
     directory = ROOT / "local/build" / version / unit_dir(name)
     directory.mkdir(parents=True, exist_ok=True)
     asm = (obj.parent / "function.s").read_text(encoding="utf-8")
     ld_path, elf_path = directory / "function.ld", directory / "function.elf"
-    ld_path.write_text(linker_script(address, name, row.get("linker_symbols", {}), asm),
-                       encoding="utf-8")
+    # Jump-table routines: this build's own table address (derived per build by
+    # regional.py) so the lui/addiu and the table's code addresses come out right.
+    tables_at = rdata_address(row)
+    ld_path.write_text(linker_script(address, name, row.get("linker_symbols", {}), asm,
+                                     tables_at), encoding="utf-8")
     subprocess.run(["mipsel-linux-gnu-ld", "-T", rel(ld_path), "-e", name, "-o",
                     rel(elf_path), rel(obj)], cwd=ROOT, check=True)
     symbols = [s for s in read_elf(elf_path)["symbols"] if s["name"] == name and s["type"] == 2]
@@ -107,6 +113,12 @@ def link(version, row, obj, files):
     write_text_elf(directory / "base.elf", compiled, address, name)
     exact = (len(compiled) == row["size"] and sha(compiled) == row["target_sha256"]
              and (target is None or compiled == target))
+    if tables_at is not None:
+        tables = rdata_matches(rdata_bytes(elf_path), row["rdata_sha256"])
+        retail_tables = (None if not files or not tables
+                         or row.get("scope", "main_core") != "main_core"
+                         else target_code(files["exe"], tables_at, len(tables)))
+        exact = exact and bool(tables) and (retail_tables is None or tables == retail_tables)
     return {"name": name, "scope": row.get("scope", "main_core"), "address": row["address"],
             "target_size": row["size"], "compiled_size": len(compiled),
             "target_sha256": row["target_sha256"], "compiled_sha256": sha(compiled),
