@@ -51,7 +51,8 @@ def source_digest():
         ["git", "ls-files", "-z", "--", "src", "include", "config", "tools"],
         cwd=ROOT).split(b"\0")
     paths = [ROOT / os.fsdecode(path) for path in tracked if path]
-    for path in sorted(paths):
+    # Case-sensitive POSIX order, identical on Windows and Linux checkouts.
+    for path in sorted(paths, key=lambda item: item.relative_to(ROOT).as_posix()):
         relative = path.relative_to(ROOT).as_posix()
         if "progress" in path.relative_to(ROOT).parts or path.suffix == ".pyc":
             continue
