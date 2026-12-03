@@ -30554,6 +30554,27 @@
       "sf2_prototype_size": 732,
       "map_name": "snd_XAReadyCallback",
       "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names; sf_xa_* statics authored."
+    },
+    {
+      "name": "snd_AutoVerbHandler",
+      "scope": "main_core",
+      "address": "0x800FCCF8",
+      "size": 232,
+      "target_sha256": "3ec32889ba781c711de5d62aa6874ddd532210fb980ae2025cc95877378da223",
+      "source_path": "src/recovered/snd_auto_verb_handler.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--absolute-externs=gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "gReverbDepthL": "0x8011F45C",
+        "gReverbDepthR": "0x8011F45E",
+        "snd_SetReverbDepth": "0x801001C4"
+      },
+      "sf2_prototype_address": "0x800FA66C",
+      "sf2_prototype_size": 232,
+      "map_name": "snd_AutoVerbHandler",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names."
     }
   ]
 }
