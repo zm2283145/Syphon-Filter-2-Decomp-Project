@@ -1857,4 +1857,12 @@ typedef union SfXaName {
     int32_t align;
 } SfXaName;
 
+/* Types/helpers for SwapStart (swap_start.c; authored names). */
+typedef struct SfSwapState {
+    uint8_t disc : 1;
+    uint8_t busy : 1;
+    uint8_t started : 1;
+    uint8_t opened : 1;
+} SfSwapState;
+
 #endif

@@ -33860,6 +33860,32 @@
       "sf2_prototype_size": 300,
       "map_name": "iSndRegisterXA",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "SwapStart",
+      "scope": "main_core",
+      "address": "0x800A4450",
+      "size": 272,
+      "target_sha256": "2538b6b3c0c032c35ff6e3339d4fbeb491abae3533517ba906551b51ffa84535",
+      "source_path": "src/recovered/swap_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentDisc"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSwapState": "0x8011F994",
+        "CdSync": "0x800F5D48",
+        "CdControl": "0x800F5DB0",
+        "gCurrentDisc": "0x8011F608",
+        "cdResult": "0x8011F99C",
+        "SysStatePush": "0x8002BC44"
+      },
+      "sf2_prototype_address": "0x800A2740",
+      "sf2_prototype_size": 240,
+      "map_name": "SwapStart",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }
