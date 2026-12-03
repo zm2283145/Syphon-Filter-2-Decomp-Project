@@ -37,21 +37,56 @@ file sectors `offsets[i] + 1` .. `offsets[i+1]` (verified: each starts with the 
 header `60 01 01 80`). 27 movies on disc 1 (`2_1.STR` .. `ZINTRO.STR`). Payload =
 standard STR v2 (MDEC + XA). Read the sectors raw (`psxdisc.Disc.xa_sector`) to split it.
 ## DISK1.INF / DISK2.INF / GLOBAL.DAT
-Sectioned table files (`DISK*.INF` per disc, `GLOBAL.DAT` inside `XLOAD.HOG` / the EXE):
+Common table files, read by INIT.OVL `iLoadCommonDatFile` (SF2 prototype 0x8015DF84) with the
+same section reader and handler table as the level DAT ([LEVEL.md](LEVEL.md)), starting at
+offset 0 and with the "level file" flag clear:
 
 ```
-u16 section_count
-section := u16 0xFEFE ; u16 kind ; u16 record_count ; records...
+s16 section_count
+section := 0xFE* ; s16 type ; s16 count ; count x (0xFE* ; entry)
 ```
-| kind | records (DISK1.INF) |
+| File | Sections (type:count) |
 |---|---|
-| 0x0E | 62 x `{u16 id; char text[]}` - level names, HUD/status messages, format strings (`%02d:%02d:%02d`) |
-| 0x14 | 36 weapons x `{u16 id; 4 NUL-terminated strings}` - name, "taken", "ammo taken", "ammo maxed" |
-| 0x10 | binary weapon/item records (sizes, flags) followed by the model and texture names they use (`GLOKSIL.GMD PISTOL1A.TIM PISTOL1B.TIM`) - record layout not decoded |
+| SF2 `DISK1.INF` | 14:62, 20:36, 16:2, 15:34 |
+| SF2 `GLOBAL.DAT` (XLOAD) | 14:75, 20:36, 22:21, 16:2, 15:34 |
+| SF3 `GLOBAL.DAT` (XLOAD) | 14:75, 20:42, 22:19, 16:2, 15:40 |
 
-The header declares 4 sections; only 3 `0xFEFE` markers were found in DISK1.INF (the 4th
-section may be empty or the binary section contains its own sub-tables).
-**Confidence:** sectioning and the two string kinds high; binary section low.
+`docs/formats/tools/level.py FILE` dumps them; every file is consumed to its last byte (SF3
+`GLOBAL.DAT` has one pad byte).
+
+* **14 string table** - `{s16 id; text}`: the first 41 entries go to one global table
+  (level names, HUD messages), the next ones (up to 73) to a second; the rest are skipped.
+* **20 item strings** - `{s16 item; name; "taken"; "ammo taken"; "ammo maxed"}`.
+* **22 movie data** - `{u8 movie; u8; u8}` stored into two byte tables indexed by movie.
+* **16 level bitfields** - two u32, no entry framing.
+* **15 weapon table** - one record per weapon (`iCmnFileWeaponTable` fills a 0x24-byte runtime
+  record; the field names below are the runtime offsets they land in):
+
+| Bytes | Field |
+|---|---|
+| s16 | weapon id (record index) |
+| s16 | first description-string index (0xFFFF = none) |
+| u8 x3 | record +0x0C, +0x0D, +0x0E |
+| u8 | bits 24-26 of word +0x0C |
+| u8 | bit 6 of word +0x10 |
+| u8 | bits 8-13 of word +0x10 |
+| u8 x2 | +0x12, +0x13 |
+| s16 | +0x14 (multiplied by 32 when stored) |
+| s16 | +0x16 |
+| u32 x4 | packed into word +0x18: bits 0-5, 6-15, 16-25, 26-30 |
+| u8 x2 | bits 0-2 and 3-5 of word +0x10 |
+| u8 | bits 27-29 of word +0x0C |
+| u8 x4 | +0x1C..+0x1F |
+| u8 x3 | 24-bit value at +0x20 |
+| u8 prev, u8 next | `WeaponSetPreviousNextIDs` (weapon-cycle order) |
+| string | weapon name (record +0x00) |
+| u8 n | number of description strings |
+| n strings | description lines (into a global table at the index above); when the index is 0xFFFF a single string is skipped instead |
+
+The layout is from the SF2 prototype handler and parses every retail SF2/SF3 file exactly;
+the meanings of the packed parameter fields (damage, range, clip, model/texture selection...)
+are not traced - see the weapon code (`Weapon*` in the map) for that.
+**Confidence:** framing and string sections high; weapon parameter meanings low.
 ## XA
 `SCENES1.XA` / `SCENES2.XA` (cut-scene audio) and `TRASH.XA` are standard interleaved
 XA-ADPCM; the per-level XA index of SF1 (`INGAME.XH`) is gone.

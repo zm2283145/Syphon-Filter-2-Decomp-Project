@@ -52,10 +52,10 @@ is known well enough to convert the data offline and a tool in `docs/formats/too
 | EMD world sectors / object EMDs | [EMD.md](EMD.md) | high | yes | `models.py` |
 | GMD / HMD models (levels, MPLAYER, NPC.HOG) | [MODELS.md](MODELS.md) | high | yes (rest pose) | `models.py` |
 | HAN / UPR / LWR animations (incl. EXE-embedded HOG) | [ANIM.md](ANIM.md) | high | yes | `anim.py` |
-| Level BIN / DAT | [LEVEL.md](LEVEL.md) | medium | partial | - |
+| Level BIN / DAT (+ DAT section stream: briefing, objectives, use/lock/object/NPC strings, sounds, movies) | [LEVEL.md](LEVEL.md) | high (object parameter words medium) | yes (JSON) | `level.py` |
 | SBNK / MMID sound banks, VB | [SOUND.md](SOUND.md) | medium | VB yes; SBNK/MMID headers partial -> no | `rff.py` (split) |
 | MOVIE*.HOG (STR) | [MISC.md](MISC.md) | high | yes (sector offsets) | `psxdisc.py` |
-| DISK*.INF / GLOBAL.DAT string tables | [MISC.md](MISC.md) | medium-low | strings yes, binary sections no | - |
+| DISK*.INF / GLOBAL.DAT tables | [MISC.md](MISC.md) | high (weapon parameter meanings low) | yes (JSON, incl. weapon table and bitfields) | `level.py` |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes | `hog.py`, `tim.py` |
 | `.SS` level scripts | [../LEVEL_SCRIPTS.md](../LEVEL_SCRIPTS.md) (data agent) | - | see that doc | - |
 | STR / XA | - | Sony standard | yes | - |
