@@ -30737,6 +30737,36 @@
       "sf2_prototype_size": 460,
       "map_name": "CobjInit",
       "source_provenance": "main-b SF2 reconstruction from retail asm (gcc-2.7.2-psx); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageGasCloud",
+      "scope": "main_core",
+      "address": "0x8008C8E8",
+      "size": 444,
+      "target_sha256": "f38f9d21f1f1be3298750e94bfbb7bf59db99d2d29a8b3b4f03d400f063cf153",
+      "source_path": "src/recovered/damage_gas_cloud.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "DamageRadius": "0x8008BC60",
+        "gasCloudSoundID": "0x8011F194",
+        "SysPlaySong": "0x8008D21C",
+        "NPCSoundGobj": "0x80078AC8",
+        "ParticleExplosion": "0x80070520",
+        "ParticleFire": "0x80070804",
+        "iDamageGasCloudCB": "0x8008C798",
+        "mGasDamageInfo": "0x80134CD0",
+        "SysExeTickQueueTimer": "0x8002C5EC"
+      },
+      "rdata_address": "0x8010A984",
+      "rdata_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+      "sf2_prototype_address": "0x8008B04C",
+      "sf2_prototype_size": 444,
+      "map_name": "DamageGasCloud",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (gcc-2.7.2-psx); SYPHON.MAP names; velocity initialiser in .rodata 0x8010A984."
     }
   ]
 }
