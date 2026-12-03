@@ -31619,6 +31619,27 @@
       "sf2_prototype_size": 364,
       "map_name": "iDamageTerrain",
       "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name"
+    },
+    {
+      "name": "TerrainGetCollisionSector",
+      "scope": "main_core",
+      "address": "0x800A25D0",
+      "size": 500,
+      "target_sha256": "836bf8f7381128e40643dab6afcdf11655c375167b8fcd123d08faf8fdf60a90",
+      "source_path": "src/recovered/terrain_get_collision_sector.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTerrSectorCount": "0x8011F660",
+        "gTerrSector": "0x8011F680"
+      },
+      "sf2_prototype_address": "0x800A08F8",
+      "sf2_prototype_size": 500,
+      "map_name": "TerrainGetCollisionSector",
+      "source_provenance": "main-b SF2 round 7 (from the SF3 main-b draft); SYPHON.MAP name"
     }
   ]
 }
