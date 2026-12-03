@@ -1,6 +1,6 @@
 # Sound banks - SF2 (SBNK / MMID)
 
-SF1 used Sony VAB headers with an Eidetic prefix ([SF1 AUDIO.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/AUDIO.md)). SF2
+SF1 used Sony VAB headers with an Eidetic prefix ([AUDIO.md](AUDIO.md)). SF2
 switched the headers to the **989 Studios sound-library** formats (`SBNK` banks and
 `MMID` MIDI collections); the bodies (`.VB`) are still raw SPU ADPCM.
 The `SLF.RFF` container is unchanged: HOG #1 = `*.VB`, HOG #2 (at word offset in HOG #1's
