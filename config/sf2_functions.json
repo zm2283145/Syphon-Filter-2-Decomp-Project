@@ -33633,6 +33633,31 @@
       "sf2_prototype_size": 404,
       "map_name": "RegisterScenery",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names, authored names as noted in the source"
+    },
+    {
+      "name": "SaveEOL",
+      "scope": "main_core",
+      "address": "0x800AD014",
+      "size": 592,
+      "target_sha256": "8f12095e5ddb510f225cc58ab1b60e1328a6836a03862882b84f4cf6dca8afe2",
+      "source_path": "src/recovered/save_eol.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelIsGabe": "0x8011F6AC",
+        "gLevelIsCarryover": "0x8011F6B4",
+        "gSysInfo": "0x8012B02C",
+        "mLevelData": "0x8013A238",
+        "mSolData": "0x80138808",
+        "mPlayerData": "0x8013A198",
+        "SavePlayerPreserve": "0x800AD264",
+        "EGSMiscMemcpy": "0x80010750",
+        "mSaveEOLLock": "0x8011F63C"
+      },
+      "sf2_prototype_address": "0x800AB4B0",
+      "sf2_prototype_size": 572,
+      "map_name": "SaveEOL",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; mSaveEOLLock and the bit helpers authored"
     }
   ]
 }

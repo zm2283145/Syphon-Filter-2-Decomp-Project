@@ -1762,4 +1762,34 @@ typedef struct SfSceneryObjectInfo {
 
 typedef struct SfSceneryGobjId { int16_t pad_00; int16_t id_02; } SfSceneryGobjId;
 
+/* Bit-array helpers inlined into SaveEOL (save_eol.c; port of SF3's iBitArrayTest/iBitArrayGet; authored names). */
+static inline int32_t iSaveBitArrayTest(uint32_t *bits, int32_t index)
+{
+    uint32_t tag = (uint32_t)bits & 3;
+    int32_t word;
+    uint32_t mask;
+
+    if (tag) {
+        index += tag << 3;
+        bits = (uint32_t *)((uint32_t)bits & ~3u);
+    }
+    word = index >> 5;
+    mask = 1 << (index & 0x1f);
+    return (bits[word] & mask) != 0;
+}
+
+static inline uint32_t iSaveBitArrayGet(uint32_t *bits, int32_t index)
+{
+    uint32_t tag = (uint32_t)bits & 3;
+    int32_t word;
+    uint32_t mask;
+
+    if (tag) {
+        index += tag << 3;
+        bits = (uint32_t *)((uint32_t)bits & ~3u);
+    }
+    word = index >> 5;
+    mask = 1 << (index & 0x1f);
+    return bits[word] & mask;
+}
 #endif
