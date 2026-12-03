@@ -31717,6 +31717,52 @@
       "sf2_prototype_size": 644,
       "map_name": "AnimateGobjRequestAim",
       "source_provenance": "main-b SF2 round 7; SYPHON.MAP names"
+    },
+    {
+      "name": "iFaceListNegateY",
+      "scope": "main_core",
+      "address": "0x800B90E8",
+      "size": 320,
+      "target_sha256": "ee117bd621efa27c30edec21bd7746c6defdacce0fdda6897d2faf53589ebcb8",
+      "source_path": "src/recovered/face_list_negate_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "numNegated": "0x8011F358",
+        "negatedList": "0x8013C1A8"
+      },
+      "sf2_prototype_address": "0x800B7240",
+      "sf2_prototype_size": 320,
+      "map_name": "iFaceListNegateY",
+      "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name; negatedList = MAP static negatedList.394"
+    },
+    {
+      "name": "iPickupObjectTakenMsg",
+      "scope": "main_core",
+      "address": "0x800ABC48",
+      "size": 336,
+      "target_sha256": "647faa0af0818a9cf11f575530c2d4156505e8b348e3be9a1101d7f685a6b76f",
+      "source_path": "src/recovered/pickup_object_taken_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "TextIsStringShowing": "0x800A7258",
+        "TextComputeChecksum": "0x800A7938",
+        "strlen": "0x800F9244",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextRemoveString": "0x800A716C",
+        "InterfaceMessage": "0x800613D4",
+        "sf_player_info_npc": "0x8012A018"
+      },
+      "sf2_prototype_address": "0x800A9EE4",
+      "sf2_prototype_size": 336,
+      "map_name": "iPickupObjectTakenMsg",
+      "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name; sf_player_info_npc authored (0x8012A018)"
     }
   ]
 }
