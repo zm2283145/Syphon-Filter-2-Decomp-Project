@@ -28799,6 +28799,37 @@
       "sf2_prototype_size": 232,
       "map_name": "ScriptReset",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names; ssLevelScriptName authored."
+    },
+    {
+      "name": "iSoundPlayPeriodicSongCB",
+      "scope": "main_core",
+      "address": "0x8008E878",
+      "size": 280,
+      "target_sha256": "0d9eb4183fda8856a111d9187668acfd477f0d4f4d34dc70274155d244c4fb48",
+      "source_path": "src/recovered/sound_periodic_song.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "rand": "0x800F41F0",
+        "mPeriodicSongFlag": "0x8011F924",
+        "mPeriodicSndBankIndex": "0x8011F910",
+        "mPeriodicSongIndex": "0x8011F920",
+        "SysStopSong": "0x8008D4B8",
+        "mPeriodicGobj": "0x8011F1B8",
+        "mPeriodicPos": "0x8011F1B4",
+        "SysPlaySong": "0x8008D21C",
+        "gSystemTick": "0x8011F668",
+        "mPeriodicDelay": "0x8011F1C0",
+        "mPeriodicTick": "0x8011F1BC"
+      },
+      "sf2_prototype_address": "0x8008CD88",
+      "sf2_prototype_size": 280,
+      "map_name": "iSoundPlayPeriodicSongCB",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }
