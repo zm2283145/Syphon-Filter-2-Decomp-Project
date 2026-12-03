@@ -28445,6 +28445,79 @@
       "sf2_prototype_size": 192,
       "map_name": "iTextAllocateSpriteBlock",
       "source_provenance": "main-b SF2 port of SF3 main-b text_allocate_sprite_block.c; SYPHON.MAP names."
+    },
+    {
+      "name": "FriendlyGobjUpdateAfterCollision",
+      "scope": "main_core",
+      "address": "0x800A9AD8",
+      "size": 76,
+      "target_sha256": "5b6c8206fc678c83bd26b9f97524aa08d434d35a1855390046461fbd167dde86",
+      "source_path": "src/recovered/friendly_gobj_update_after_collision.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobj2HotBoxes": "0x800A8DF4",
+        "CollisionClearFakeFaces": "0x800B8E8C"
+      },
+      "sf2_prototype_address": "0x800A7CF4",
+      "sf2_prototype_size": 76,
+      "map_name": "FriendlyGobjUpdateAfterCollision",
+      "source_provenance": "main-b SF2 port of SF3 main-b friendly_gobj_update_after_collision.c; SYPHON.MAP name."
+    },
+    {
+      "name": "iFaceListCollectGameObjectPolys",
+      "scope": "main_core",
+      "address": "0x800B96EC",
+      "size": 148,
+      "target_sha256": "d6c7bf70fbb3b09d90977039955793e9dee7694890b7d72f48ccfb3c60128961",
+      "source_path": "src/recovered/face_list_prepare.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetSp": "0x800F9264",
+        "iFacelistTransformEmdGameObjectFaces": "0x800B9228",
+        "GobjCollideLoop": "0x8009C044"
+      },
+      "sf2_prototype_address": "0x800B7758",
+      "sf2_prototype_size": 148,
+      "map_name": "iFaceListCollectGameObjectPolys",
+      "source_provenance": "main-b SF2 port of SF3 main-b face_list_prepare.c; SYPHON.MAP names."
+    },
+    {
+      "name": "iFaceListPrepare",
+      "scope": "main_core",
+      "address": "0x800B9780",
+      "size": 236,
+      "target_sha256": "9399140902ef6955c8901fd2750c381c0adab2437cf3f70dd4f05b76eb7eb3b0",
+      "source_path": "src/recovered/face_list_prepare.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetSp": "0x800F9264",
+        "iFaceListNegateY": "0x800B90E8"
+      },
+      "sf2_prototype_address": "0x800B77EC",
+      "sf2_prototype_size": 236,
+      "map_name": "iFaceListPrepare",
+      "source_provenance": "main-b SF2 port of SF3 main-b face_list_prepare.c; SYPHON.MAP names."
+    },
+    {
+      "name": "iFaceListRevert",
+      "scope": "main_core",
+      "address": "0x800B986C",
+      "size": 236,
+      "target_sha256": "a8be9a641b9a79adc02a13c8fba73e8e15b16444aced34fdebacf719947753fd",
+      "source_path": "src/recovered/face_list_prepare.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetSp": "0x800F9264",
+        "iFaceListNegateY": "0x800B90E8"
+      },
+      "sf2_prototype_address": "0x800B78D8",
+      "sf2_prototype_size": 236,
+      "map_name": "iFaceListRevert",
+      "source_provenance": "main-b SF2 port of SF3 main-b face_list_prepare.c; SYPHON.MAP names."
     }
   ]
 }
