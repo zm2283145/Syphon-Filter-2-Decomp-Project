@@ -23,30 +23,39 @@ python docs/formats/tools/models.py obj --hog local/assets/sf2-d1/fogx/AIRBASE/W
 | `DISK1.INF` / `DISK2.INF` | string/table database (level names, messages, weapon table) | [MISC.md](MISC.md) | new |
 | `FOG\*.FOG` | level container, 20 slots x 28 bytes | [FOG.md](FOG.md) | changed |
 | - `SLF.RFF` | chained HOGs, VB + **SBNK** banks + **MMID** | [SOUND.md](SOUND.md) | changed |
-| - `VLF.RFF`, `VRAM.HOG`, `VRAM1.HOG` | VRAM pages | [SF1 VRAM.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/VRAM.md) | same |
+| - `VLF.RFF`, `VRAM.HOG`, `VRAM1.HOG` | VRAM pages | [VRAM.md](VRAM.md) | same |
 | - `DLF.RFF` | level data image; adds BNR HOG | [RFF.md](RFF.md), [BNR.md](BNR.md) | changed |
-| - `WLDEMD.HOG` | world sectors `.EMD` (`03 05` / `03 04` variants) | [SF1 EMD.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/EMD.md) | same (all 272 SF2 disc-1 sectors parse) |
-| - `<LEVEL>.BIN/.DAT/.OVL`, `MENU.HOG`, `INIT.OVL` | as SF1 | [SF1 LEVEL.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/LEVEL.md) | same layout of headers |
+| - `WLDEMD.HOG` | world sectors `.EMD` (`03 05` / `03 04` variants) | [EMD.md](EMD.md) | same (all 272 SF2 disc-1 sectors parse) |
+| - `<LEVEL>.BIN/.DAT/.OVL`, `MENU.HOG`, `INIT.OVL` | as SF1 | [LEVEL.md](LEVEL.md) | same layout of headers |
 | - `<LEVEL>.SS` | level script (owned by agent "data") | - | new |
 | - `NPC.HOG` | HOG of per-NPC HOGs (`BUDDY.HOG` -> `BUDDY.HMD`) | [MISC.md](MISC.md) | new |
 | - `MUSIC.HOG` | slot present, empty in every retail FOG | - | new (unused) |
 | `TITLE.HOG`, `XLOAD.HOG` | TIMs + text; boot bundle (BEEPSX bank, GLOBAL.DAT, overlays, TITLE.HOG) | [MISC.md](MISC.md) | new |
 | `MPLAYER\<CHAR>1.HOG` | multiplayer characters: `AMODEL.TIM` + `MODEL.HMD` + `MODELX.HMD` | [MISC.md](MISC.md) | new |
-| `MPLAYER\MPTITLE.HOG` | multiplayer menu TIMs (arena pictures) | [SF1 TIM.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/TIM.md) | new |
+| `MPLAYER\MPTITLE.HOG` | multiplayer menu TIMs (arena pictures) | [TIM.md](TIM.md) | new |
 | `MOVIE1.HOG` / `MOVIE2.HOG` | HOG of STR movies in Mode 2 Form 2 sectors | [MISC.md](MISC.md) | new (SF1 used loose `.STR`) |
 | `SCENES1.XA`, `SCENES2.XA`, `TRASH.XA` | XA-ADPCM (Form 2) | standard | renamed |
 
 ## Coverage
 
-| Format | SF2 status |
-|---|---|
-| FOG | high (code: `EGSFileSearchCD` 20 x 0x1C) |
-| HOG / RFF / VRAM / TIM | high (unchanged) |
-| DLF additions (+0x6C/+0x70 BNR HOG) | high |
-| BNR object modules | high (structure), contents = code |
-| EMD / GMD / HMD | high (unchanged; verified by parsing every block on disc 1) |
-| HAN / UPR / LWR | high (unchanged; 165 of 166 anims in the EXE HOG decode exactly) |
-| SBNK / MMID sound banks | medium (identified, header partly decoded) |
-| MOVIE*.HOG | high (directory), STR standard |
-| DISK*.INF / GLOBAL.DAT | low-medium |
-| .SS scripts | see agent "data" |
+All documents in this directory are standalone (SF2-verified). "Extractor-ready" = the layout
+is known well enough to convert the data offline and a tool in `docs/formats/tools/` does it
+(or the format is a Sony standard).
+
+| Format | Doc | SF2 confidence | Extractor-ready | Tool |
+|---|---|---|---|---|
+| FOG container | [FOG.md](FOG.md) | high | yes | `fog.py` |
+| HOG archive | [HOG.md](HOG.md) | high | yes | `hog.py` |
+| SLF / VLF / DLF images (+ BNR HOG) | [RFF.md](RFF.md) | high | yes | `rff.py` |
+| BNR object-code modules | [BNR.md](BNR.md) | high (container); payload is MIPS code | yes (split) | `rff.py -x` |
+| VRAM pages / TIM | [VRAM.md](VRAM.md), [TIM.md](TIM.md) | high | yes | `vram.py`, `tim.py` |
+| EMD world sectors / object EMDs | [EMD.md](EMD.md) | high | yes | `models.py` |
+| GMD / HMD models (levels, MPLAYER, NPC.HOG) | [MODELS.md](MODELS.md) | high | yes (rest pose) | `models.py` |
+| HAN / UPR / LWR animations (incl. EXE-embedded HOG) | [ANIM.md](ANIM.md) | high | yes | `anim.py` |
+| Level BIN / DAT | [LEVEL.md](LEVEL.md) | medium | partial | - |
+| SBNK / MMID sound banks, VB | [SOUND.md](SOUND.md) | medium | VB yes; SBNK/MMID headers partial -> no | `rff.py` (split) |
+| MOVIE*.HOG (STR) | [MISC.md](MISC.md) | high | yes (sector offsets) | `psxdisc.py` |
+| DISK*.INF / GLOBAL.DAT string tables | [MISC.md](MISC.md) | medium-low | strings yes, binary sections no | - |
+| Text / fonts | [TEXT.md](TEXT.md) | medium | yes | `hog.py`, `tim.py` |
+| `.SS` level scripts | [../LEVEL_SCRIPTS.md](../LEVEL_SCRIPTS.md) (data agent) | - | see that doc | - |
+| STR / XA | - | Sony standard | yes | - |

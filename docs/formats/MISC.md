@@ -13,7 +13,7 @@ follow the SF1 pattern `gINTRFACEHog` / `gSPFXHog`):
 | 0x1C4310 | 0x801D3B10 | TITLE.HOG |
 
 (The RAM addresses are past the end of `.bss`; these HOGs occupy the load-time heap.)
-Animation encoding is unchanged ([SF1 ANIM.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/ANIM.md)).
+Animation encoding is unchanged ([ANIM.md](ANIM.md)).
 
 ## XLOAD.HOG / TITLE.HOG
 Disc copies of the bundles above. `TITLE.HOG`: `LOAD/NEW/ONEPLAY/TWOPLAY/SEARCH/VIDEO.TIM`
@@ -22,7 +22,7 @@ and `TITLE.TXT`.
 ## MPLAYER
 `MPLAYER\<NAME>1.HOG` (29 characters, ~47 KB each): `AMODEL.TIM` (the character's own
 texture page as a TIM), `MODEL.HMD` (full detail) and `MODELX.HMD` (low detail, flag bit 0)
-- the same HMD format as SF1 ([SF1 MODELS.md](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/MODELS.md)). `MPTITLE.HOG` holds the
+- the same HMD format as SF1 ([MODELS.md](MODELS.md)). `MPTITLE.HOG` holds the
 arena preview TIMs. Disc 2 carries only `MPTITLE.HOG`.
 
 ## NPC.HOG (in some FOGs, e.g. AIRBASEX)
@@ -37,11 +37,21 @@ file sectors `offsets[i] + 1` .. `offsets[i+1]` (verified: each starts with the 
 header `60 01 01 80`). 27 movies on disc 1 (`2_1.STR` .. `ZINTRO.STR`). Payload =
 standard STR v2 (MDEC + XA). Read the sectors raw (`psxdisc.Disc.xa_sector`) to split it.
 ## DISK1.INF / DISK2.INF / GLOBAL.DAT
-Table/string databases: `u16 section_count, u16 0xFEFE, ...` then records of
-`u16 id` + NUL-terminated string (level names, HUD messages, weapon names) and binary
-weapon records that reference `.GMD` / `.TIM` names (`M16.GMD AS2A.TIM AS2B.TIM`).
-Confidence low - not traced in code yet.
+Sectioned table files (`DISK*.INF` per disc, `GLOBAL.DAT` inside `XLOAD.HOG` / the EXE):
 
+```
+u16 section_count
+section := u16 0xFEFE ; u16 kind ; u16 record_count ; records...
+```
+| kind | records (DISK1.INF) |
+|---|---|
+| 0x0E | 62 x `{u16 id; char text[]}` - level names, HUD/status messages, format strings (`%02d:%02d:%02d`) |
+| 0x14 | 36 weapons x `{u16 id; 4 NUL-terminated strings}` - name, "taken", "ammo taken", "ammo maxed" |
+| 0x10 | binary weapon/item records (sizes, flags) followed by the model and texture names they use (`GLOKSIL.GMD PISTOL1A.TIM PISTOL1B.TIM`) - record layout not decoded |
+
+The header declares 4 sections; only 3 `0xFEFE` markers were found in DISK1.INF (the 4th
+section may be empty or the binary section contains its own sub-tables).
+**Confidence:** sectioning and the two string kinds high; binary section low.
 ## XA
 `SCENES1.XA` / `SCENES2.XA` (cut-scene audio) and `TRASH.XA` are standard interleaved
 XA-ADPCM; the per-level XA index of SF1 (`INGAME.XH`) is gone.
