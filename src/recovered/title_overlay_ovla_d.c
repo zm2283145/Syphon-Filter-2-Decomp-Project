@@ -365,3 +365,31 @@ void iInitializeMpPlayer(int32_t player)
     iModifyMpBool(entries[2].rectangles + 1, (info->flags >> 9) & 1);
     iModifyMpBool(entries[3].rectangles + 1, (info->flags >> 10) & 1);
 }
+
+void iInitializeMpControl(int32_t player)
+{
+    typedef struct { int32_t value; void *text; int32_t *rectangles; } SfTitleMpEntry;
+    typedef struct { int32_t count; SfTitleMpEntry *entries; uint8_t unknown[24]; } SfTitleMpMode;
+    extern int32_t mTitleMpMode[7];
+    extern SfTitleMpMode mMpModes[6];
+    extern uint8_t controllerAssignments[2][8];
+    extern int32_t gJoyMap[][9];
+    extern uint8_t *gButtonStrings[];
+    extern int32_t TextReplaceString(int32_t string, uint8_t *text);
+    extern void TextSetStringJustification(int32_t string, int32_t justification);
+    SfTitleMpEntry *entries = mMpModes[mTitleMpMode[player + 1]].entries;
+    int32_t i;
+    int32_t string;
+
+    for (i = 0; i < 8; i++) {
+        controllerAssignments[player][i] = gJoyMap[player][i];
+    }
+    for (i = 0; i < 8; i++) {
+        int32_t index = controllerAssignments[player][i];
+        if (index >= 0) {
+            string = TextReplaceString(entries[index].rectangles[1], gButtonStrings[i]);
+            TextSetStringJustification(string, 0);
+            entries[index].rectangles[1] = string;
+        }
+    }
+}
