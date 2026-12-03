@@ -139,13 +139,18 @@ def progress_categories():
             + [{"id": "overlay_code", "name": "Overlay code"},
                {"id": "overlay_data", "name": "Overlay data"}]
             + main_data_categories()
-            + [{"id": "main_sdk", "name": "Main executable SDK library code (Sony PsyQ)"}]
+            + [{"id": "main_sdk", "name": "Main executable SDK library code (Sony PsyQ)"},
+               {"id": "main_asm",
+                "name": "Main executable code matched as hand-written assembly (src/asm)"}]
             + level_script_categories())
 
 
 def category_membership(unit):
     if unit["category"] == "main_code":
-        return ["main_code", "main_sdk"] if unit.get("sdk") else ["main_code"]
+        # Hand-written assembly (src/asm/*.s) is also shown on its own, so the C-matched
+        # share of main_code is main_code minus main_asm.
+        return (["main_code"] + (["main_sdk"] if unit.get("sdk") else [])
+                + (["main_asm"] if str(unit.get("source_path", "")).endswith(".s") else []))
     if unit["category"] == "main_data":
         return main_data_membership(unit)
     if unit["category"] == "level_script":
