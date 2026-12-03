@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config/bytematch.json"
 CALL_TARGETS_PATH = ROOT / "config/retail_call_targets.json"
 SDK_RANGES_PATH = ROOT / "config/sdk_ranges.json"
+MAIN_CODE_EXCLUSIONS_PATH = ROOT / "config/main_code_exclusions.json"
 
 
 def sdk_ranges(config):
@@ -31,6 +32,28 @@ def sdk_ranges(config):
         ranges.append((low, high))
         cursor = high
     return ranges
+
+
+def main_code_exclusions(config):
+    """Non-code ranges inside retail .text left out of the main_code denominator."""
+    document = json.loads(MAIN_CODE_EXCLUSIONS_PATH.read_text(encoding="utf-8"))
+    start, end, _ = scope(config)
+    if document.get("version") != config["version"]:
+        raise ValueError("Main-code exclusions do not target the configured retail executable")
+    ranges, cursor = [], start
+    for row in document["ranges"]:
+        low, high = int(row["start"], 16), int(row["end"], 16)
+        if (low < cursor or high <= low or high > end or (low | high) & 3
+                or row["size"] != high - low or len(row["sha256"]) != 64):
+            raise ValueError("Main-code exclusions must be sorted, disjoint and inside retail .text")
+        ranges.append((low, high, row["sha256"]))
+        cursor = high
+    return ranges
+
+
+def main_code_total(config):
+    start, end, _ = scope(config)
+    return end - start - sum(high - low for low, high, _ in main_code_exclusions(config))
 
 
 def in_sdk(address, size, ranges):
@@ -137,9 +160,12 @@ def expected_units(config):
     cursor = start
 
     sdk = sdk_ranges(config)
-    cuts = sorted({point for low, high in sdk for point in (low, high)})
+    excluded = [(low, high) for low, high, _ in main_code_exclusions(config)]
+    cuts = sorted({point for low, high in sdk + excluded for point in (low, high)})
 
     def add_gap(gap_start, gap_end):
+        if any(low <= gap_start and gap_end <= high for low, high in excluded):
+            return
         inner = [point for point in cuts if gap_start < point < gap_end]
         if inner:
             for low, high in zip([gap_start] + inner, inner + [gap_end]):
@@ -158,6 +184,9 @@ def expected_units(config):
         })
 
     for function in functions:
+        if any(max(low, function["address"]) < min(high, function["address"] + function["size"])
+               for low, high in excluded):
+            raise ValueError(f"Function inside an excluded non-code range: {function['name']}")
         function["sdk"] = in_sdk(function["address"], function["size"], sdk)
         address = function["address"]
         if (address < cursor or address + function["size"] > end
@@ -169,7 +198,7 @@ def expected_units(config):
         cursor = address + function["size"]
     if cursor < end:
         add_gap(cursor, end)
-    if sum(unit["size"] for unit in units) != end - start:
+    if sum(unit["size"] for unit in units) != main_code_total(config):
         raise ValueError("Code units do not cover the configured retail .text")
     return units
 
@@ -185,7 +214,10 @@ def verify_target(path, config):
     code = raw[2048 + start - load:2048 + end - load]
     if sha256(code) != expected_hash:
         raise ValueError("Configured main-code hash does not match retail target")
-    return end - start
+    for low, high, digest in main_code_exclusions(config):
+        if sha256(raw[2048 + low - load:2048 + high - load]) != digest:
+            raise ValueError(f"Excluded range 0x{low:08X} does not match retail target")
+    return main_code_total(config)
 
 
 def validate_report(report, expected_total, config):
@@ -336,7 +368,7 @@ def prepare(config):
         "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
-    validate_report(json.loads(raw), end - start, config)
+    validate_report(json.loads(raw), main_code_total(config), config)
     output = ROOT / "local/build/bytematch" / version
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(report_path, output / "report.json")

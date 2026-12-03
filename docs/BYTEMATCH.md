@@ -12,7 +12,10 @@ The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
-of **1,017,820 bytes**. Pinned PS1 builds reproduce **29,960 main-code bytes**
+(`0x80010000`-`0x801087DC`, 1,017,820 bytes) minus the non-code ranges of
+`config/main_code_exclusions.json`: the embedded player-animation HOG archive at
+`0x800C33F0`-`0x800EFC6C` (182,396 bytes; see below). The main-code denominator is
+therefore **835,424 bytes** (it was 1,017,820 before 2026-12-03). Pinned PS1 builds reproduce **29,960 main-code bytes**
 from authored C, or about **2.944%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
 **157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **20,056 bytes** are
@@ -44,6 +47,30 @@ credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.
 [main data](MAIN_DATA.md). The `main_sdk` category is a view of the main-code units that lie in
 the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
 Neither changes the main-code denominator.
+
+## Main-code exclusions
+
+`config/main_code_exclusions.json` lists ranges inside the main-code range that are not
+code (user decision 2026-12-03: embedded archives that are not code leave the code and
+data denominators). `tools/bytematch.py` checks each range's size and SHA-256 against
+the retail executable and emits no objdiff unit for it; no recovered function or tracked
+JAL target may lie inside one.
+
+| Range | Bytes | SHA-256 | Content |
+| --- | ---: | --- | --- |
+| `0x800C33F0`-`0x800EFC6C` | 182,396 | `b3aa5c58...e9dd248f` | Player-animation HOG: header stamp `0x3888AF5B`, 166 blocks `CLIMBA.HAN` ... `WKRHL2.UPR` (`.HAN`/`.UPR`/`.LWR`), names at +0x2B0, data at +0x9B4, data ends `0x800EFC50`, then 28 zero bytes |
+
+Evidence: the function before the header ends with `jr ra` + delay slot at `0x800C33E8`;
+the first PsyQ routine (`Gssub_make_matrix`) starts at `0x800EFC6C`. The header layout and
+stamp equal SF3's animation HOG (`0x800C6168`-`0x800F2980`, excluded the same way).
+Main-code denominator: **1,017,820 -> 835,424 bytes**.
+
+The other embedded HOG archives in the executable (`AMGA.TIM` ... at `0x8016A408`,
+`90SIDE.TIM` ... at `0x80190418`, `BEEPSX.VB` ... at `0x801B92A8`, `LOAD.TIM` ... at
+`0x801D3B10`) all lie in `0x8016A408`-`0x801EC800`, which `config/main_data_scope.json`
+already excludes from the data denominator (`embedded_hogs`); a scan of the whole
+executable finds no other HOG header. Compiled data tables inside `.text` (`gCASDat`,
+`gXAScenes1/2`, `gXATrash`, `gCASAnimDat`) are not archives and stay counted.
 
 ## Repository wiring
 
