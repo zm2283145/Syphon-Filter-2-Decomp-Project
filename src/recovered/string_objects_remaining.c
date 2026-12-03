@@ -26,18 +26,3 @@ void StringInteractObjectsRemaining(char *buffer, char *plural, char *singular, 
         mStringSubObjectiveInfo[slot].string_00 = InterfaceMessage(0, buffer, 0);
     }
 }
-
-void StringObjectiveObjectsRemaining(char *buffer, const char *none, const char *many, const char *one, int32_t done, int32_t total)
-{
-    int32_t remaining = total;
-    if (done != total) {
-        remaining -= done;
-    }
-    if (remaining == total)
-        sprintf(buffer, none, remaining);
-    else if (remaining < 2)
-        sprintf(buffer, one, remaining);
-    else
-        sprintf(buffer, many, remaining);
-}
-
