@@ -33753,6 +33753,49 @@
       "sf2_prototype_size": 408,
       "map_name": "ScriptSave",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "UseLockedStringMsg",
+      "scope": "main_core",
+      "address": "0x800AA6E8",
+      "size": 380,
+      "target_sha256": "293d1d1e50e777b4c65489a986cf5995fcbc4a267c703d88459cf7ab89dbfae3",
+      "source_path": "src/recovered/use_locked_string_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gMultiPlayerFlag,gameObjectsInfo_far"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iUseCheckLockedStringTable": "0x800AA658",
+        "TextIsStringShowing": "0x800A7258",
+        "TextComputeChecksum": "0x800A7938",
+        "TextChangeStringDuration": "0x800A78C0",
+        "InterfaceMessage": "0x800613D4",
+        "gameObjectsInfo_far": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800A8904",
+      "sf2_prototype_size": 380,
+      "map_name": "UseLockedStringMsg",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "EdgeGobjInit",
+      "scope": "main_core",
+      "address": "0x800B9A58",
+      "size": 80,
+      "target_sha256": "96b0dca3b6662e8f8743099c89399bf032a6708621e9030aa6535d6f0b89c642",
+      "source_path": "src/recovered/edge_gobj_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mEdgeDetectionInfo": "0x8011567C"
+      },
+      "sf2_prototype_address": "0x800B7AC4",
+      "sf2_prototype_size": 132,
+      "map_name": "EdgeGobjInit",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }

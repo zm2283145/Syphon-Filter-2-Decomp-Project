@@ -1825,4 +1825,30 @@ typedef struct SfLosHitRec {
     uint8_t *poly_4c;
 } SfLosHitRec;
 
+/* Types/helpers for UseLockedStringMsg (use_locked_string_msg.c; authored names). */
+typedef struct SfLockedStringHud {
+    uint8_t pad_000[0xB0];
+    uint32_t handle_0b0;
+    uint8_t checksum_0b4;
+} SfLockedStringHud;
+
+typedef struct SfPlayerInfoLocked {
+    uint8_t *gobj_000;
+    uint8_t pad_004[0xD4];
+    char *iface_0d8;
+    uint8_t pad_0dc[0x470 - 0xDC];
+    SfLockedStringHud hud_470;
+    uint8_t pad_525[0x55C - 0x470 - sizeof(SfLockedStringHud)];
+} SfPlayerInfoLocked;
+
+typedef struct SfLockedObjectInfo {
+    uint8_t pad_00[74];
+    int16_t locked_4a;
+} SfLockedObjectInfo;
+
+/* Types/helpers for EdgeGobjInit (edge_gobj_init.c; authored names). */
+typedef struct SfEdgeDetectionInfo {
+    int32_t words[1341];
+} SfEdgeDetectionInfo;
+
 #endif
