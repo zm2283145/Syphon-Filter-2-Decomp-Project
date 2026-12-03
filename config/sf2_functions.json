@@ -31908,6 +31908,25 @@
       "sf2_prototype_size": 800,
       "map_name": "DamageExplosion",
       "source_provenance": "main-b SF2 round 8; SYPHON.MAP names"
+    },
+    {
+      "name": "CollisionHumanSphere2Box",
+      "scope": "main_core",
+      "address": "0x8009CA4C",
+      "size": 268,
+      "target_sha256": "1ca9c70cbe812d5beee0a2e5ea717b3b8ea967df9f0f004cfff1076caa9a518c",
+      "source_path": "src/recovered/collision_get_box.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CollisionGetHumanSphereCenter": "0x8009C78C",
+        "EGSFrameTransformPoint": "0x80025620",
+        "CollisionGetBox": "0x8009C7C4"
+      },
+      "sf2_prototype_address": "0x8009ACE4",
+      "sf2_prototype_size": 1504,
+      "map_name": "CollisionHumanSphere2Box",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP name (inline iCollisionIsPointInBox in sf/recovered.h, authored)"
     }
   ]
 }

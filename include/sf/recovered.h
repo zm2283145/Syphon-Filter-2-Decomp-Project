@@ -1431,6 +1431,17 @@ static inline int32_t iCollisionMax(int32_t a, int32_t b)
     return a;
 }
 
+/* Point-in-grown-box test inlined into CollisionHumanSphere2Box (writes the flag through a pointer; authored name). */
+static inline void iCollisionIsPointInBox(int32_t *point, SfCollisionBox *box, int32_t grow, uint8_t *inside)
+{
+    if (point[0] >= box->min[0] - grow && box->max[0] + grow >= point[0]
+        && point[1] >= box->min[1] - grow && box->max[1] + grow >= point[1]
+        && point[2] >= box->min[2] - grow && box->max[2] + grow >= point[2]) {
+        *inside = 1;
+    } else {
+        *inside = 0;
+    }
+}
 /* Types/helpers for iFriendlyGobjEdgeProcess (i_friendly_gobj_edge_process.c; authored names). */
 typedef struct SfFeVec {
     int32_t x;
