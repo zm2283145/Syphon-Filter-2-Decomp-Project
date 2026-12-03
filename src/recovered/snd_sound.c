@@ -53,3 +53,94 @@ void snd_StopAllSoundsInBank(uint8_t *bank)
         }
     }
 }
+
+int32_t snd_GetSoundVol(uint8_t *bank, int32_t sound, int32_t which)
+{
+    typedef struct SfSoundTone36 {
+        uint32_t type_00;
+        uint8_t opaque_04[0x0e];
+        uint8_t volume_12;
+        uint8_t volume_13;
+        uint8_t opaque_14[0x10];
+    } SfSoundTone36;
+    SfSoundTone36 *first, *tone;
+    uint8_t *base;
+
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return -1;
+    base = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20);
+    first = (SfSoundTone36 *)((uintptr_t)(sound * 36) + (uintptr_t)base);
+    if (first->type_00 == 14) {
+        tone = &((SfSoundTone36 *)base)[sound + 1];
+        which = -1;
+    } else tone = first;
+    if (which == -1)
+        return tone->volume_13;
+    return tone->volume_12;
+}
+
+int32_t snd_GetSoundPitch(uint8_t *bank, int32_t sound, int32_t which)
+{
+    typedef struct SfSoundTone36 {
+        int32_t type_00;
+        uint8_t opaque_04[0x0a];
+        uint8_t note_0e;
+        uint8_t note_0f;
+        uint8_t fine_10;
+        uint8_t fine_11;
+        uint8_t opaque_12[0x12];
+    } SfSoundTone36;
+    SfSoundTone36 *first, *tone;
+    uint8_t *base;
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return -1;
+    base = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20);
+    first = (SfSoundTone36 *)((uintptr_t)(sound * 36) + (uintptr_t)base);
+    if (first->type_00 == 4 || first->type_00 == 5)
+        return -1;
+    if (first->type_00 == 14) {
+        tone = &((SfSoundTone36 *)base)[sound + 1];
+        which = -1;
+    } else tone = first;
+    if (which == -1)
+        return tone->note_0f * 127 + tone->fine_11;
+    return tone->note_0e * 127 + tone->fine_10;
+}
+
+void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event)
+{
+    if (event < 5) {
+        if (event > 0)
+            *(uint32_t *)(owner + 0x1c) &= ~(1 << tone);
+    }
+}
+
+int32_t snd_CollectTones(uint8_t *bank, int32_t sound, int32_t note, SfAddress *out)
+{
+    typedef struct SfTone24 {
+        uint8_t opaque_00[6];
+        uint8_t low_06;
+        uint8_t high_07;
+        uint8_t opaque_08[16];
+    } SfTone24;
+    typedef struct SfProgram8 {
+        uint8_t count_00;
+        uint8_t opaque_01[3];
+        SfTone24 *tones_04;
+    } SfProgram8;
+    SfProgram8 *program;
+    SfTone24 *tone;
+    int32_t i, count, found = 0;
+    if (sound >= *(int16_t *)(bank + 0x1a))
+        return found;
+    program = (SfProgram8 *)(uintptr_t)(sound * 8 + *(uint32_t *)(bank + 0x24));
+    count = program->count_00;
+    tone = program->tones_04;
+    for (i = 0; i < count; i++) {
+        if (note >= tone[i].low_06 && note <= tone[i].high_07) {
+            *out++ = (SfAddress)(uintptr_t)&tone[i];
+            found++;
+        }
+    }
+    return found;
+}
