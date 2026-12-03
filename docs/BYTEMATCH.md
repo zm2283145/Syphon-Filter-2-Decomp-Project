@@ -12,8 +12,8 @@ The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
-of **1,017,820 bytes**. Pinned PS1 builds reproduce **29,616 main-code bytes**
-from authored C, or about **2.910%**. The remaining code bytes are present as
+of **1,017,820 bytes**. Pinned PS1 builds reproduce **29,628 main-code bytes**
+from authored C, or about **2.911%**. The remaining code bytes are present as
 unrecovered target-only objdiff units. The overlay-code category covers
 **157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **20,056 bytes** are
 exactly rebuilt from C (7,980 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 5,416 `TITLE`).

@@ -2910,3 +2910,62 @@ Overlay code remains 20,096, initialized data 2,032 and all denominators
 unchanged. Old52, raw code-entry alias, Queue reference, wordstore12 and byte
 data gain no duplicate credit. No original callback/return ABI, bool type,
 ownership, initialization, service registration or runtime behavior is inferred.
+
+## Resumed round 155: SF3 FriendlyInit word clear
+
+`FriendlyInit` reproduces all 12 bytes at retail `0x800B8E80` and January
+`0x800B6FD8`, hashes
+`98d400c8901ba67f75f0353211f293e4407ca05dbfbfcfbf34fe9329c311360c` /
+`582c4f27aa10c91ac3a1a6d6228e7ffe15ecdc50e7d8ce6d45ddbdb1f018293e`.
+Both original MAP occurrences pin its 12-byte boundary immediately before
+`CollisionClearFakeFaces`152. That entire unique canonical body is identical
+on all three own images and already matches C; the new whole12 and combined
+164-byte context are independently unique, with closed/reachable separate
+CFGs. Generic three-word store shape and adjacency alone are not identity.
+
+Before new candidate words, all 2,135 owned JSONs and 1,102 historical/current
+ELF header/section/symbol inventories are audited, with zero emitted MAX overlaps.
+The 5,867 ordinary and 8,541 supplemental conservative range possibilities are
+traced individually to 548 exact original field-role nodes. Copied observations
+do not become new physical C ranges. Typed caller/hit/index enumerations,
+linker-symbol addresses, separately paired BSS bounds and full reviewed code
+domains are distinguished from function extents. Seven explicitly foreign
+SF3 AUGUST coordinates remain foreign, not primary SF3 retail or either own
+SF2 input. One scalar, five texts and 19 C-path STAT-only roles are resolved.
+A historical whole-provenance-node assertion stops before native words;
+the exact old published node is then authenticated and only its already-closed
+R153 report/source digest differences are permitted. No range is waived.
+
+All three full images, real startup/GP, both MAP boundaries, 328 old main
+ranges, 523 prior complete current ELFs and source/API/tools/scopes are checked.
+Raw loaded-word transfers including COP branches and literal address words
+have no outside-root interior references. Genuine SW-zero GP offsets1776/1844
+select retail `0x8011F354` / January `0x8011D200`, minimum4/natural4.
+Before peer source/API, 3,264 original-instruction cases use 68 initial word
+patterns, four A0 values, two V0 values and two eight-neighbor canary patterns.
+Only one zero-word store occurs, with the real JR/NOP delay and all32 registers
+preserved. These are not host-C, callee, mock or runtime invocations.
+
+Only then is public SF3
+[`25a2bd1`](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/25a2bd10c310f5d9ad7fe59a370947a260e3b361),
+blob `cbf8cd210bc67b47f42aa5f4e01ec6861acba425`, reused. Only the include changes;
+the uint32 extern and body remain unchanged. The exact public file-scope
+extern and common-header void prototype are installed in the own common
+header before first private C, because the lifter strips source-file
+declarations. Both first controls match whole12 on all three inputs with the
+existing canonical GP-word-store CDK-G8 recipe selected before peer source,
+not the neighboring152's PSX recipe. A public Python-template CRLF/LF setup
+stop precedes its first compiler and changes no candidate source, header,
+profile or binding. No C failure, type/qualifier/profile/flag/PSX variant or
+retry is hidden. Header/body stay identical through first public.
+
+Only 12 SF3-attributed main bytes are added. Own main stays 224 / 22,832;
+shared main becomes 105 / 6,796, combined main 329 / 29,628. Physical code
+is 523 functions / 49,724 bytes; raw524 retains the legacy INIT52 alias.
+Overlay code remains 20,096, initialized data 2,032 and all denominators
+unchanged. New FIRST-private emitted .text16 MAX ranges
+`[800B8E80,800B8E90)` / `[800B6FD8,800B6FE8)` are retained, not counted as
+16 native bytes or waived for future candidates. The preceding round's five
+Crouch140/.text144 overlaps still block its proposed adjacent8 before body
+read or C. No original global/return ABI, bool, allocation, owner, initialization,
+registration or runtime claim follows from either source name.

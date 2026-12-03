@@ -905,5 +905,7 @@ void sf3_npc_crouch_request_action(int32_t index, uint32_t action);
 extern uint32_t sf3_sound_excite_constant_word;
 void SysSoundSetExciteConstant(uint32_t value);
 void iSndExciteShootCB(void);
+extern uint32_t sf3_friendly_word;
+void FriendlyInit(void);
 
 #endif

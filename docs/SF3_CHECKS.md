@@ -1859,3 +1859,19 @@ unaligned minimum-byte view is unchanged; no types/tools/flags/variants or
 held retry are introduced. Only 12 main bytes gain SF3-attributed credit;
 the old52, aliases, Queue reference and byte data gain none. See the
 [core qualification](SF2_CORE.md#resumed-round-153-sf3-shooting-excite-byte-clear).
+
+Resumed round 155 independently qualifies and reuses public `FriendlyInit`12
+from SF3 `25a2bd10c310f5d9ad7fe59a370947a260e3b361`, blob
+`cbf8cd210bc67b47f42aa5f4e01ec6861acba425`. Own retail `0x800B8E80` /
+January `0x800B6FD8` require the complete identical canonical152 and unique
+context164, full own-image/MAP/GP/CFG/incoming evidence and all prior MAX
+roles, not generic12 identity. All 2,135 owned JSONs / 1,102 ELF metadata
+inventories, 14,408 conservative possibilities traced to 548 exact origin
+nodes, one scalar, five texts and 19 C-path stats precede candidate words.
+The 3,264 original-instruction cases precede peer source/API. Only the include
+changes; the exact public uint32 extern and void prototype precede first C.
+First private/public each match all three whole12 images with the existing
+native-preselected CDK GP-word-store recipe, not neighboring PSX152.
+Only 12 main bytes gain SF3-attributed credit; the canonical152, word, GP
+and scopes gain none. All actual emitted16 MAX and prior adjacent8 holds
+remain intact. See the [core qualification](SF2_CORE.md#resumed-round-155-sf3-friendlyinit-word-clear).
