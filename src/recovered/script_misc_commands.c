@@ -240,3 +240,78 @@ void ScriptDisable(SfAddress script)
         iScriptEvent(script, 2, 0);
     }
 }
+
+void SubtitleXAStart(int16_t xa)
+{
+    extern char *ssQueuedSubtitleText;
+    extern int32_t ssSubtitleXAPlaying;
+    extern int16_t ssThisXA;
+    extern char ssSubtitleText[];
+    extern int32_t ssSubtitleFrames;
+    extern char *strcpy(char *dest, const char *source);
+    extern void iSubtitle(char *text, int32_t frames);
+    ssSubtitleXAPlaying = xa;
+    if (ssQueuedSubtitleText && xa == ssThisXA) {
+        strcpy(ssSubtitleText, ssQueuedSubtitleText);
+        ssQueuedSubtitleText = 0;
+        iSubtitle(ssSubtitleText, ssSubtitleFrames);
+    }
+}
+
+void ScriptEvent(uint32_t event, uint32_t argument)
+{
+    extern uint8_t *ssScriptList;
+    extern uint8_t ssScriptListChanged;
+    extern void iScriptEvent(SfAddress script, uint32_t event, uint32_t argument);
+    uint8_t *entry = ssScriptList;
+    uint8_t *next;
+    ssScriptListChanged = 0;
+    while (entry) {
+        next = *(uint8_t **)(entry + 8);
+        iScriptEvent(*(SfAddress *)entry, event, argument);
+        if (ssScriptListChanged) {
+            break;
+        }
+        entry = next;
+    }
+}
+
+uint8_t *FindScriptByName(const char *name)
+{
+    extern int16_t ssScriptCount;
+    extern uint8_t *ssScriptArray[];
+    extern int strcmp(const char *a, const char *b);
+    int32_t i;
+    uint8_t *script;
+    for (i = 0; i < ssScriptCount; i++) {
+        script = ssScriptArray[i];
+        if (strcmp(*(const char **)(script + 0x14), name) == 0) {
+            return script;
+        }
+    }
+    return 0;
+}
+
+uint32_t ssProbIsPct(uint16_t percent)
+{
+    extern int rand(void);
+    return rand() % 100 <= percent;
+}
+
+uint8_t ssObjectiveIsCompleted(uint32_t objective)
+{
+    extern uint8_t *gObjectives;
+    return gObjectives != 0 ? *(uint32_t *)(gObjectives + 4) & (1 << objective) : 0;
+}
+
+uint8_t ssObjectiveIsFailed(uint32_t objective)
+{
+    extern uint8_t *gObjectives;
+    return gObjectives != 0 ? *(uint32_t *)(gObjectives + 8) & (1 << objective) : 0;
+}
+
+uint8_t ssParameterIsFailed(uint32_t parameter)
+{
+    extern uint8_t *gObjectives;
+    return gObjectives != 0 ? *(uint32_t *)(gObjectives + 0x1C) & (1 << parameter) : 0;
+}

@@ -30,3 +30,43 @@ void StringObjectiveMsg(SfAddress *out, uint32_t unused, uint32_t objective, uin
         *out = gStringTable[7];
     }
 }
+
+void StringReplaceContactMeiXingMsg(SfAddress message)
+{
+    extern int32_t gContactLianXingMsgH;
+    extern int32_t TextIsStringShowing(int32_t ticket);
+    extern void TextRemoveString(int32_t ticket);
+    extern int32_t InterfaceMessage(uint32_t a, SfAddress message, uint32_t c);
+    extern void TextStringMakeNoise(int32_t ticket, uint32_t noise);
+    if (TextIsStringShowing(gContactLianXingMsgH)) {
+        TextRemoveString(gContactLianXingMsgH);
+    }
+    if (message) {
+        TextStringMakeNoise(InterfaceMessage(0, message, 0), 1);
+    }
+    gContactLianXingMsgH = -1;
+}
+
+void StringTakeObjectMsg(uint32_t unused, SfAddress *out, int32_t count, int32_t type, int32_t index)
+{
+    extern SfAddress gUseMsgs[][4];
+    if ((type != 0x10 && type != 0x12) || count == 1) {
+        *out = gUseMsgs[type][index];
+    } else if (type == 0x10) {
+        *out = gUseMsgs[17][index];
+    } else {
+        *out = gUseMsgs[19][index];
+    }
+}
+
+void StringObjectiveObjectsRemaining(char *buffer, const char *format, const char *plural, const char *single, int32_t done, int32_t total)
+{
+    int32_t remaining = total;
+    if (done != total) {
+        remaining = total - done;
+    }
+    if (remaining != total) {
+        format = remaining >= 2 ? plural : single;
+    }
+    sprintf(buffer, format, remaining);
+}

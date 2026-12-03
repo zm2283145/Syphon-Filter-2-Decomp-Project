@@ -327,3 +327,119 @@ void ssNpcThrowGrenade(uint32_t npc, uint32_t target)
         (*(uint8_t **)(object + 0x1C))[0x14] = target;
     }
 }
+
+void ssLevelDisableNPCs(void)
+{
+    extern int32_t gLevelGameObjCount;
+    int32_t i;
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[i];
+        if (object[0x26] == 2) {
+            object[0x27] |= 2;
+        }
+    }
+}
+
+void ssNpcFakeMakeCop(uint32_t npc, uint32_t cop)
+{
+    extern uint8_t *gameObjectsInfo;
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    int16_t *target;
+    if (cop) {
+        *(uint32_t *)(*(int16_t *)(object + 2) * 0x4C + gameObjectsInfo + 0x28) |= 0x100;
+    } else {
+        *(uint32_t *)(*(int16_t *)(object + 2) * 0x4C + gameObjectsInfo + 0x28) &= ~0x100;
+    }
+    target = *(int16_t **)(object + 0x14);
+    if (target) {
+        *target = -1;
+    }
+}
+
+void ssNpcCrouch(uint32_t npc, uint32_t crouch)
+{
+    extern void CASRequestAction(int32_t index, uint32_t action);
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint8_t *data;
+    if (crouch) {
+        data = *(uint8_t **)(object + 0x1C);
+        if (*(uint32_t *)data & 0x80) {
+            if (!(*(uint32_t *)(data + 4) & 0x100)) {
+                CASRequestAction(*(int16_t *)(object + 2), 11);
+            }
+        } else {
+            *(uint32_t *)(data + 4) |= 0x100;
+        }
+        *(uint32_t *)(*(uint8_t **)(object + 0x1C) + 4) &= ~0x200;
+        (*(uint8_t **)(object + 0x1C))[0x16] = 0xFF;
+        return;
+    }
+    npcCrouchRelease(object);
+}
+
+void ssNpcFollowGabe(uint32_t npc, uint32_t distance)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    if (distance) {
+        **(uint32_t **)(object + 0x1C) |= 0x20800000;
+        **(uint32_t **)(object + 0x1C) &= 0xE7FCFFFF;
+        npcCrouchRelease(object);
+        (*(uint8_t **)(object + 0x1C))[0x15] = distance;
+        return;
+    }
+    **(uint32_t **)(object + 0x1C) |= 0x20800000;
+    **(uint32_t **)(object + 0x1C) &= 0xE7FCFFFF;
+    npcCrouchRelease(object);
+    (*(uint8_t **)(object + 0x1C))[0x15] = 0xFF;
+}
+
+void ssNpcRun(uint32_t npc, uint32_t run)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    **(uint32_t **)(object + 0x1C) &= ~0x40000000;
+    **(uint32_t **)(object + 0x1C) = (**(uint32_t **)(object + 0x1C) & 0x7FFFFFFF) | (run << 31);
+}
+
+void ssNpcWalk(uint32_t npc, uint32_t walk)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    **(uint32_t **)(object + 0x1C) &= 0x7FFFFFFF;
+    **(uint32_t **)(object + 0x1C) = (**(uint32_t **)(object + 0x1C) & ~0x40000000) | ((walk & 1) << 30);
+}
+
+void ssNpcDestinationPoint(uint32_t npc, uint32_t point)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint8_t *data;
+    **(uint32_t **)(object + 0x1C) |= 0x10800000;
+    **(uint32_t **)(object + 0x1C) &= 0xD7FCFFFF;
+    data = *(uint8_t **)(object + 0x1C);
+    if (*(uint32_t *)data & 0x100) {
+        *(uint32_t *)(data + 4) |= 0x2000;
+    }
+    (*(uint8_t **)(object + 0x1C))[0x15] = point;
+}
+
+void ssNpcSetTargetNormal(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint8_t *data = *(uint8_t **)(object + 0x1C);
+    int16_t *target;
+    if (*(uint32_t *)data & 0x80) {
+        *(uint32_t *)(*(uint8_t **)(data + 8) + 0x24) &= 0xFFE0FFFF;
+        target = *(int16_t **)(object + 0x14);
+        if (*target == *(int16_t *)(*(uint8_t **)(object + 0x1C) + 0x10)) {
+            *target = -1;
+        }
+    }
+    *(int16_t *)(*(uint8_t **)(object + 0x1C) + 0x10) = -1;
+    **(uint32_t **)(object + 0x1C) &= ~0x40000;
+}
+
+void ssNpcGetAmmoCountFcn(int16_t index)
+{
+    /* gGobjArray_far: authored alias of gGobjArray; the incomplete array type keeps absolute LUI addressing. */
+    extern SfAddress *gGobjArray_far[];
+    extern int32_t WeaponGetTotalAmmoCount(SfAddress gobj);
+    ssData = WeaponGetTotalAmmoCount(gGobjArray_far[0][index]);
+}

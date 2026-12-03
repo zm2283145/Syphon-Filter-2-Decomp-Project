@@ -50,3 +50,30 @@ void SysPauseSound(uint32_t pause)
         snd_UnpauseAllSound();
     }
 }
+
+void SoundStopAmbientsBeforeEOLM(void)
+{
+    extern int32_t gLevelEOLMSounds[];
+    extern void SysStopSong(uint32_t bank, int32_t song);
+    int32_t count = gLevelEOLMSounds[0];
+    int32_t i;
+    for (i = 0; i < count; i++) {
+        SysStopSong(((uint8_t *)gLevelEOLMSounds)[0x14 + i], ((int16_t *)&gLevelEOLMSounds[1])[i]);
+    }
+}
+
+void SoundStartAmbientsAfterSOLM(void)
+{
+    extern int32_t gLevelSOLMSounds[];
+    extern void SysPlaySong(uint32_t bank, int32_t song, uint32_t c, uint32_t d);
+    extern void SysSoundPlayPeriodicSong(uint32_t bank, int32_t song, uint32_t c, uint32_t d);
+    int32_t count = gLevelSOLMSounds[0];
+    int32_t i;
+    for (i = 0; i < count; i++) {
+        if (((uint8_t *)gLevelSOLMSounds)[0x1C + i] == 0) {
+            SysPlaySong(((uint8_t *)gLevelSOLMSounds)[0x14 + i], ((int16_t *)&gLevelSOLMSounds[1])[i], 0, 0);
+        } else {
+            SysSoundPlayPeriodicSong(((uint8_t *)gLevelSOLMSounds)[0x14 + i], ((int16_t *)&gLevelSOLMSounds[1])[i], 0, 0);
+        }
+    }
+}
