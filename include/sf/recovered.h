@@ -1431,4 +1431,114 @@ static inline int32_t iCollisionMax(int32_t a, int32_t b)
     return a;
 }
 
+/* Types/helpers for iFriendlyGobjEdgeProcess (i_friendly_gobj_edge_process.c; authored names). */
+typedef struct SfFeVec {
+    int32_t x;
+    int32_t y;
+    int32_t z;
+    int32_t w;
+} SfFeVec;
+
+typedef struct SfFeBone {
+    uint8_t pad_00[20];
+    int32_t x;
+    int32_t y;
+    int32_t z;
+} SfFeBone;
+
+typedef struct SfFeHandler {
+    uint8_t done;
+    uint8_t pad_01[3];
+    int32_t count;
+    uint8_t pad_08[288];
+} SfFeHandler;
+
+typedef struct SfFeWork {
+    uint8_t pad_0000[68];
+    SfFeHandler handler[5];
+    uint8_t last_done;
+    uint8_t pad_060d[3];
+    int32_t last_count;
+    uint8_t pad_0614[220];
+    uint8_t processed;
+    uint8_t pad_06f1[3];
+    SfFeVec pos;
+    uint8_t pad_0704[16];
+    int32_t vel[3];
+    uint8_t pad_0720[4];
+    SfFeVec ref;
+    int32_t bone0[3];
+    int32_t pad_0740;
+    int32_t bone1[3];
+    int32_t pad_0750;
+    uint8_t *ptr_0754;
+    uint8_t edges[3480];
+    int32_t edge_count;
+} SfFeWork;
+
+typedef struct SfFeMotion {
+    uint8_t pad_00[96];
+    int32_t a[3];
+    int32_t pad_6c;
+    int32_t b[3];
+} SfFeMotion;
+
+typedef struct SfFeSkeleton {
+    uint8_t pad_00[8];
+    SfFeBone *bone8;
+    uint8_t pad_0c[20];
+    SfFeBone *bone32;
+} SfFeSkeleton;
+
+typedef struct SfFeInfo {
+    uint8_t pad_00[24];
+    SfFeSkeleton *skeleton;
+} SfFeInfo;
+
+typedef struct SfFeGobj {
+    uint8_t pad_00[8];
+    SfFeInfo *info;
+    SfFeVec *pos;
+    uint8_t pad_10[16];
+    uint8_t *player;
+} SfFeGobj;
+
+/* Types/helpers for FriendlyGobjEdgeProcess (friendly_gobj_edge_process.c; authored names). */
+typedef struct SfFepVec {
+    int32_t v[4];
+} SfFepVec;
+
+typedef struct SfFepEdge {
+    SfFepVec p0;
+    uint8_t pad_10[16];
+    SfFepVec p1;
+    SfFepVec p2;
+    uint8_t pad_40[8];
+    SfFepVec a;
+    int32_t b[3];
+    uint8_t pad_64[4];
+    int32_t kind_68;
+} SfFepEdge;
+
+typedef struct SfFepGrabData {
+    SfFepVec p0;
+    SfFepVec p1;
+    SfFepVec p2;
+    SfFepVec a;
+    int32_t d[3];
+    int32_t pad_e4;
+    int32_t kind_e8;
+} SfFepGrabData;
+
+typedef struct SfFepGrab {
+    uint8_t pad_000[152];
+    SfFepGrabData data;
+} SfFepGrab;
+
+typedef struct SfFepState {
+    uint8_t pad_000[340];
+    uint32_t edge_modes;
+    uint8_t *grab;
+} SfFepState;
+
 #endif

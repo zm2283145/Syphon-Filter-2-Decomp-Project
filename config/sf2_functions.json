@@ -29829,6 +29829,56 @@
       "sf2_prototype_size": 180,
       "map_name": "ssGobjForceSorting",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types/helpers in sf/recovered.h, authored)."
+    },
+    {
+      "name": "iFriendlyGobjEdgeProcess",
+      "scope": "main_core",
+      "address": "0x800BD944",
+      "size": 904,
+      "target_sha256": "9f7e3b7ce535db6764ed041c426af541def06f5f15f023d4ab7297a8fc3027a1",
+      "source_path": "src/recovered/i_friendly_gobj_edge_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "FriendlyGobjGetReferenceY": "0x800A9760",
+        "iFriendlyLinkUpEdges": "0x800B9EB4",
+        "iFriendlyGobjClassifyEdge": "0x800BA32C",
+        "iFriendlyGobjHandleEdges0": "0x800BCD88",
+        "iFriendlyGobjHandleEdges0Jump": "0x800BCF14",
+        "iFriendlyGobjHandleEdges4": "0x800BCF34",
+        "iFriendlyGobjHandleEdges8": "0x800BCF54",
+        "iFriendlyGobjHandleEdges8Up": "0x800BCF74",
+        "iFriendlyGobjHandleEdges12": "0x800BCF94",
+        "JoystickGobjGetIntendedClimbDir": "0x800509F0"
+      },
+      "rdata_address": "0x8010B52C",
+      "rdata_sha256": "cf845d414655f64777c4deadbac647497f2901655e9c0aeb437519136f7513cd",
+      "sf2_prototype_address": "0x800BB9A8",
+      "sf2_prototype_size": 904,
+      "map_name": "iFriendlyGobjEdgeProcess",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types in sf/recovered.h, authored). Jump table 0x8010B52C:80."
+    },
+    {
+      "name": "FriendlyGobjEdgeProcess",
+      "scope": "main_core",
+      "address": "0x800BDD58",
+      "size": 960,
+      "target_sha256": "a8ae121e879dcd37254f18be79b68e887aaacfb383bda2e8cc26ec96275d66bf",
+      "source_path": "src/recovered/friendly_gobj_edge_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "GetSp": "0x800F9264",
+        "iFriendlyGobjEdgeProcess": "0x800BD944",
+        "iFriendlyGobjEdgeObjectIsMoving": "0x800BDCCC"
+      },
+      "rdata_address": "0x8010B57C",
+      "rdata_sha256": "abc592fad19ac24bf3e59aeb18d9e65e2e4594ee2dd504f1e92423c936ee73a7",
+      "sf2_prototype_address": "0x800BBD30",
+      "sf2_prototype_size": 960,
+      "map_name": "FriendlyGobjEdgeProcess",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types in sf/recovered.h, authored). Jump table 0x8010B57C:80."
     }
   ]
 }
