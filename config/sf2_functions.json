@@ -32842,6 +32842,24 @@
       "sf2_prototype_address": "0x8007c708",
       "sf2_prototype_size": 328,
       "evidence": "January SYPHON.MAP names NPCPeekStart at 0x8007c708; no masked byte hit (retail sets 0x20000001 instead of 0x20100001 in the AI flags); placed by position: retail 0x8007D99C is the first routine of the gap between the resolved MAP neighbours NPCGoFromSafePoint and doPointAction, in MAP order NPCPeekStart then NPCPeekStop, and its body follows the prototype's instruction for instruction. Function and referenced global names are the MAP's original names (gWeaponInfo is reached at +12 of its 36-byte entries). Authored C rebuilds all 320 retail bytes."
+    },
+    {
+      "name": "NPCPeekStop",
+      "scope": "main_core",
+      "address": "0x8007DADC",
+      "size": 300,
+      "target_sha256": "d3ba0babd716ee843f961c00e6d01959f1c0e9ed2510968326108b3d548912af",
+      "source_path": "src/recovered/sf2_npcpeek_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "npcForceReload": "0x8007D404",
+        "rand": "0x800F41F0"
+      },
+      "sf2_prototype_address": "0x8007c850",
+      "sf2_prototype_size": 312,
+      "evidence": "January SYPHON.MAP names NPCPeekStop at 0x8007c850; no masked byte hit (retail clears only 0x20000000 of the AI flags where the prototype also clears 0x00100000); placed by position: retail 0x8007DADC follows NPCPeekStart and ends exactly at the resolved MAP neighbour doPointAction, and its body follows the prototype's instruction for instruction (npcForceReload, rand). Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
     }
   ]
 }
