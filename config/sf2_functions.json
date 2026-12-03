@@ -27917,6 +27917,65 @@
       "sf2_prototype_address": "0x80032878",
       "sf2_prototype_size": 404,
       "evidence": "January SYPHON.MAP names iGameCameraSetModeParams at 0x80032878; relocation-masked prototype body maps uniquely to retail 0x80032578. Function and referenced global names are the MAP's original names. Authored C rebuilds all 404 retail bytes."
+    },
+    {
+      "name": "iCameraUpdateMoveInfoList",
+      "scope": "main_core",
+      "address": "0x8002FF04",
+      "size": 408,
+      "target_sha256": "e971fbf80820cac1e4484b7e88ac9f5e0a2cc9323f3738ca189888458ac8e26d",
+      "source_path": "src/recovered/sf2_i_camera_update_move_info_list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "updateBasicMoveInfo": "0x8002FA10",
+        "iCameraSeekToTarget": "0x8003009C",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "sf2_prototype_address": "0x80030204",
+      "sf2_prototype_size": 408,
+      "evidence": "January SYPHON.MAP names iCameraUpdateMoveInfoList at 0x80030204; relocation-masked prototype body maps uniquely to retail 0x8002FF04. Function and referenced global names are the MAP's original names. Authored C rebuilds all 408 retail bytes."
+    },
+    {
+      "name": "NPCGoFromSafePoint",
+      "scope": "main_core",
+      "address": "0x8007D804",
+      "size": 408,
+      "target_sha256": "8563897cffdb4473f154c15d816ef7b7f72104b738ed0a71afba9e6fe951c403",
+      "source_path": "src/recovered/sf2_npcgo_from_safe_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "pathInfo": "0x8011F848",
+        "pointActionMoveMode": "0x8011F85C",
+        "NPCDeltaToPathPoint": "0x8007C2B0",
+        "npcMovementGobjSetPathEndPoints": "0x800776A0",
+        "NPCNavigateActionPath": "0x8007D1C8",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007c570",
+      "sf2_prototype_size": 408,
+      "evidence": "January SYPHON.MAP names NPCGoFromSafePoint at 0x8007c570; relocation-masked prototype body maps uniquely to retail 0x8007D804. Function and referenced global names are the MAP's original names. Authored C rebuilds all 408 retail bytes."
+    },
+    {
+      "name": "EGSTextureCreateSprite",
+      "scope": "main_core",
+      "address": "0x80025840",
+      "size": 412,
+      "target_sha256": "2b01283e97d1284169efd6159ec28ed166d1de0ad83d7ac0c460d0f75e573068",
+      "source_path": "src/recovered/sf2_egstexture_create_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetTPage": "0x800F4860",
+        "POSITION": "0x8013E6A8"
+      },
+      "sf2_prototype_address": "0x80025588",
+      "sf2_prototype_size": 412,
+      "evidence": "January SYPHON.MAP names EGSTextureCreateSprite at 0x80025588; relocation-masked prototype body maps uniquely to retail 0x80025840. Function and referenced global names are the MAP's original names. Authored C rebuilds all 412 retail bytes."
     }
   ]
 }
