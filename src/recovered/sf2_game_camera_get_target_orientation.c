@@ -1,0 +1,26 @@
+#include "sf/recovered.h"
+
+void GameCameraGetTargetOrientation(uint8_t *camera, int *dir, int *roll)
+{
+    struct vec4 { int x, y, z, w; };
+    extern void GameCameraGetTargetPosition(uint8_t *, struct vec4 *);
+    struct vec4 pos;
+    struct vec4 target;
+    struct vec4 r;
+    uint8_t *mode;
+    GameCameraGetTargetPosition(camera, &pos);
+    mode = *(uint8_t **)(camera + 164);
+    if (!*(int *)(mode + 976))
+        target.x = *(int *)(mode + 1032);
+    else
+        target = *(struct vec4 *)(mode + 1032);
+    mode = *(uint8_t **)(camera + 164);
+    if (!*(int *)(mode + 2272))
+        r.x = *(int *)(mode + 2328);
+    else
+        r = *(struct vec4 *)(mode + 2328);
+    dir[0] = target.x - pos.x;
+    dir[1] = target.y - pos.y;
+    dir[2] = target.z - pos.z;
+    *roll = r.z;
+}
