@@ -928,8 +928,6 @@ void SpriteCreateMap(uint8_t *tim, int32_t index);
 void iLevelTextureAnimationInit(void);
 void iFinishElevatorSwitchInit(uint8_t *object);
 void SetupMultiplayer(void);
-void iLeaveMpMain(void);
-void iLeaveMpPlayer(int32_t player);
 void Title_iCreateMultiString(int32_t count, char *buffer, char **locations, ...);
 void iInitializeNamer(void);
 int32_t iVerifyFileBuffers(void);
