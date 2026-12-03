@@ -1753,4 +1753,13 @@ typedef struct SfCollisionMode {
     uint8_t enable_11c[3];
 } SfCollisionMode;
 
+/* Types/helpers for RegisterScenery (register_scenery.c; authored names). */
+typedef struct SfSceneryObjectInfo {
+    uint8_t pad_00[40];
+    int16_t kind_28;
+    uint8_t pad_2a[34];
+} SfSceneryObjectInfo;
+
+typedef struct SfSceneryGobjId { int16_t pad_00; int16_t id_02; } SfSceneryGobjId;
+
 #endif

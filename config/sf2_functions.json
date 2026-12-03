@@ -33598,6 +33598,41 @@
       "sf2_prototype_size": 404,
       "map_name": "CollisionGobjUpdate",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "RegisterScenery",
+      "scope": "main_core",
+      "address": "0x800C2CD4",
+      "size": 408,
+      "target_sha256": "de4dd4b564261c3b0674b93df98093ee316e08e7e0359dfe08c140b81cd24973",
+      "source_path": "src/recovered/register_scenery.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo_far,ssSceneryId"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gRestartFlag": "0x8011F374",
+        "gSceneryCount": "0x8011F378",
+        "gActiveSceneryCount": "0x8011F37A",
+        "gTunnelMode": "0x8011F37E",
+        "gSceneryMasterAnimCount": "0x8011F376",
+        "gTrackOffset": "0x8011F370",
+        "gSceneryMasterAnims": "0x8013CBA0",
+        "ssSceneryId": "0x8011F310",
+        "SysSceneryUpdate": "0x8002C770",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "mLastSceneryId": "0x8011F388",
+        "mSceneryResetByte": "0x8011F380",
+        "gSceneryAnims": "0x8013CB70",
+        "mSceneryKindModels": "0x80117078"
+      },
+      "sf2_prototype_address": "0x800C0CA8",
+      "sf2_prototype_size": 404,
+      "map_name": "RegisterScenery",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names, authored names as noted in the source"
     }
   ]
 }
