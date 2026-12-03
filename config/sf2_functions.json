@@ -33451,6 +33451,27 @@
       "sf2_prototype_size": 1504,
       "map_name": "CollisionHumanSphere2Box",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP name (inline iCollisionIsPointInBox in sf/recovered.h, authored)"
+    },
+    {
+      "name": "CollisionGobjSetModeEdgeGrab",
+      "scope": "main_core",
+      "address": "0x80090F24",
+      "size": 672,
+      "target_sha256": "eeffaf197f5d73946dce8eaa179fdc781b4bf8836db88f0b7b06d0e74e42b74d",
+      "source_path": "src/recovered/collision_gobj_set_mode_edge_grab.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EdgeGobjGetUpdatedGrabEdge": "0x800BE118",
+        "EGSMathFIXMul": "0x80010654",
+        "MovementGobjAttachToParent": "0x80067178",
+        "CollisionGobjSetModeGrab": "0x80090204",
+        "iCollisionGobjGrabEdgeInitCallback": "0x80090AEC"
+      },
+      "sf2_prototype_address": "0x8008F238",
+      "sf2_prototype_size": 672,
+      "map_name": "CollisionGobjSetModeEdgeGrab",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }

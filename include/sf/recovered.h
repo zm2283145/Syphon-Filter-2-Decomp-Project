@@ -1698,4 +1698,24 @@ typedef struct SfTakenMsgList {
     uint8_t checksum_8c[35];
 } SfTakenMsgList;
 
+/* Types/helpers for CollisionGobjSetModeEdgeGrab (collision_gobj_set_mode_edge_grab.c; authored names). */
+typedef struct SfGrabEdge {
+    uint8_t type_00;
+    uint8_t opaque_01[0x17];
+    SfAddress callback_18;
+    struct SfGrabEdge *data_1c;
+    uint8_t opaque_20[0x5c];
+    uint32_t flags_7c;
+} SfGrabEdge;
+
+typedef struct SfGrabMode {
+    uint8_t opaque_00[0x18];
+    SfGrabEdge edges[2];
+    SfGrabEdge *current_118;
+} SfGrabMode;
+
+typedef struct SfEdgeVector {
+    int32_t vx, vy, vz, pad;
+} SfEdgeVector;
+
 #endif
