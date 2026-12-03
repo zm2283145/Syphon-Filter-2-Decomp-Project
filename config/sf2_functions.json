@@ -22900,6 +22900,26 @@
       "sf2_prototype_size": 156,
       "map_name": "FriendlyPreparePlayerAndCameraFaceListsBeforeUse",
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ElevatorDoorSetInfo",
+      "scope": "main_core",
+      "address": "0x800AC708",
+      "size": 188,
+      "target_sha256": "bf86d9caa7dce3f5c2a33269fddeca956364032d6ea9ab40f5a31cc29dabb987",
+      "source_path": "src/recovered/elevator_door_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_elevator_door_info_npc": "0x8012A540",
+        "ObjectRefMultiSYSPOSTMSG4Ex": "0x80045EB4"
+      },
+      "sf2_prototype_address": "0x800AAAB0",
+      "sf2_prototype_size": 188,
+      "map_name": "ElevatorDoorSetInfo",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     }
   ]
 }
