@@ -22920,6 +22920,27 @@
       "sf2_prototype_size": 188,
       "map_name": "ElevatorDoorSetInfo",
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ElevatorDoorStopCheck",
+      "scope": "main_core",
+      "address": "0x800AC7C4",
+      "size": 204,
+      "target_sha256": "1b68dc20e9a2211a0636ba35f0b8e583f6c7a35c5361dc904df11b3e39dda90a",
+      "source_path": "src/recovered/elevator_door_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_elevator_door_info_npc": "0x8012A540",
+        "SysPostMessage": "0x8002AC88",
+        "ElevatorDoorSetInfo": "0x800AC708"
+      },
+      "sf2_prototype_address": "0x800AAB6C",
+      "sf2_prototype_size": 204,
+      "map_name": "ElevatorDoorStopCheck",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     }
   ]
 }
