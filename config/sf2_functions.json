@@ -30623,6 +30623,29 @@
       "sf2_prototype_size": 516,
       "map_name": "HMDLOSLoop",
       "source_provenance": "main-b port of SF3 main-b hmd_los_loop.c (gcc-2.7.2-psx); SYPHON.MAP names."
+    },
+    {
+      "name": "PlasmaInitPalette",
+      "scope": "main_core",
+      "address": "0x800C20F8",
+      "size": 600,
+      "target_sha256": "492b53acdf3228998a551a16839e7b599456dc5f4bc44053263d6452f5bc294a",
+      "source_path": "src/recovered/plasma_init_palette.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "DrawSync": "0x800F1384",
+        "LoadImage": "0x800F1598",
+        "mPlasmaPaletteRect": "0x8011F364"
+      },
+      "sf2_prototype_address": "0x800C00CC",
+      "sf2_prototype_size": 600,
+      "map_name": "PlasmaInitPalette",
+      "source_provenance": "main-b port of SF3 main-b plasma_init_palette.c (gcc-2.7.2-psx); SYPHON.MAP names; mPlasmaPaletteRect authored."
     }
   ]
 }
