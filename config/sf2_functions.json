@@ -28172,6 +28172,110 @@
       "sf2_prototype_size": 792,
       "map_name": "snd_SetSoundVolPan",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "evgobjCheck",
+      "scope": "main_core",
+      "address": "0x800B3560",
+      "size": 100,
+      "target_sha256": "208eef8cf2a2fca4ce9b7aa35537005d16995901acee285ed7cc17f953ec4cbd",
+      "source_path": "src/recovered/script_ev_check.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800B199C",
+      "sf2_prototype_size": 100,
+      "map_name": "evgobjCheck",
+      "source_provenance": "main-b SF2 port of SF3 main-b script_evgobj_check.c; SYPHON.MAP name."
+    },
+    {
+      "name": "evgenCheck",
+      "scope": "main_core",
+      "address": "0x800B35C4",
+      "size": 128,
+      "target_sha256": "e7ec57ebfdc674b6b66160d32ac0fd6e9eece32e55bcfe032da5ad7ed628ced5",
+      "source_path": "src/recovered/script_ev_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "NPCGetGeneratorIndex": "0x80080170"
+      },
+      "sf2_prototype_address": "0x800B1A00",
+      "sf2_prototype_size": 128,
+      "map_name": "evgenCheck",
+      "source_provenance": "main-b SF2 port of SF3 main-b script_evgen_check.c; SYPHON.MAP name."
+    },
+    {
+      "name": "iEdgeIsIntersectXZPointToFace",
+      "scope": "main_core",
+      "address": "0x800BB76C",
+      "size": 168,
+      "target_sha256": "ca0f240bf1db31ea66cee0433890100947dddd8389aa14881e03cf165b7809ab",
+      "source_path": "src/recovered/edge_point_to_face.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B980C",
+      "sf2_prototype_size": 168,
+      "map_name": "iEdgeIsIntersectXZPointToFace",
+      "source_provenance": "main-b SF2 port of SF3 main-b edge_point_to_face.c; SYPHON.MAP name."
+    },
+    {
+      "name": "iEdgeIsIntersectXYPointToFace",
+      "scope": "main_core",
+      "address": "0x800BB814",
+      "size": 168,
+      "target_sha256": "f4240950cbe458136f6d566de12c3ab8315e0c6e440b9702cd7ede89c3d31877",
+      "source_path": "src/recovered/edge_point_to_face.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B98B4",
+      "sf2_prototype_size": 168,
+      "map_name": "iEdgeIsIntersectXYPointToFace",
+      "source_provenance": "main-b SF2 port of SF3 main-b edge_point_to_face.c; SYPHON.MAP name."
+    },
+    {
+      "name": "CobjAddBulletCollisionBoxGobj",
+      "scope": "main_core",
+      "address": "0x800974FC",
+      "size": 88,
+      "target_sha256": "f867f8141b4f2209bbdf6e4e5f398046ea3388845377f006f3a9d85d7dd7a471",
+      "source_path": "src/recovered/cobj_add_bullet_window_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCobjDummySector_Gobj": "0x80136080",
+        "iCobjAdd": "0x8009739C"
+      },
+      "sf2_prototype_address": "0x800957F0",
+      "sf2_prototype_size": 88,
+      "map_name": "CobjAddBulletCollisionBoxGobj",
+      "source_provenance": "main-b SF2 port of SF3 main-b cobj_add_bullet_window_gobj.c; SYPHON.MAP names."
+    },
+    {
+      "name": "CobjAddWindowGobj",
+      "scope": "main_core",
+      "address": "0x80097554",
+      "size": 88,
+      "target_sha256": "9b6656abb67cca30e34c3973fcf04c6f3c5da26100708d6e669fe74e3f4e0f26",
+      "source_path": "src/recovered/cobj_add_bullet_window_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCobjDummySector_Gobj": "0x80136080",
+        "iCobjAdd": "0x8009739C"
+      },
+      "sf2_prototype_address": "0x80095848",
+      "sf2_prototype_size": 88,
+      "map_name": "CobjAddWindowGobj",
+      "source_provenance": "main-b SF2 port of SF3 main-b cobj_add_bullet_window_gobj.c; SYPHON.MAP names."
     }
   ]
 }
