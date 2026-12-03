@@ -443,3 +443,11 @@ void ssNpcGetAmmoCountFcn(int16_t index)
     extern int32_t WeaponGetTotalAmmoCount(SfAddress gobj);
     ssData = WeaponGetTotalAmmoCount(gGobjArray_far[0][index]);
 }
+
+void ssNpcGetHitpointsFcn(int16_t index)
+{
+    /* gGobjArray_far: authored alias of gGobjArray; the incomplete array type keeps absolute LUI addressing. */
+    extern SfAddress *gGobjArray_far[];
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray_far[0][index];
+    ssData = *(int16_t *)(*(uint8_t **)(object + 0x18) + 8);
+}
