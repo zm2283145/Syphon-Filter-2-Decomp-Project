@@ -2,9 +2,9 @@
 
 /* 989 Studios sound driver (989snd), sound effect control. Names from SYPHON.MAP. */
 
-void snd_SetSoundPitch(uint32_t handle, uint32_t bank, int32_t pitch)
+void snd_SetSoundPitch(uint8_t *handle, int32_t bank, int32_t pitch)
 {
-    void snd_SetSoundNoteFine(uint32_t handle, uint32_t bank, int32_t note, int32_t fine);
+    void snd_SetSoundNoteFine(uint8_t *bank, int32_t sound, int32_t note, int32_t fine);
     if (handle) {
         if (pitch == -1)
             snd_SetSoundNoteFine(handle, bank, -1, -1);
@@ -259,4 +259,139 @@ void snd_SetSoundPitchBend(uint8_t *bank, int32_t sound, int16_t bend)
         }
     }
     snd_UnlockVoiceAllocator();
+}
+
+void snd_SetSoundNoteFine(uint8_t *bank, int32_t sound, int32_t note, int32_t fine)
+{
+    int32_t snd_CollectTones(uint8_t *bank, int32_t sound, int32_t note, SfAddress *out);
+    int32_t snd_GetSoundPitch(uint8_t *bank, int32_t sound, int32_t which);
+    int32_t snd_LockVoiceAllocator(int32_t needs);
+    void snd_UnlockVoiceAllocator(void);
+    void SpuSetVoiceNote(int32_t voice, uint16_t note);
+    SfAddress tones[18];
+    uint8_t *snd;
+    int32_t i, pitch, count, value, bend, scaled, type;
+    uint16_t n;
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return;
+    snd = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20) + sound * 36;
+    if (*(SfAddress *)(snd + 4) == 0)
+        return;
+    type = *(int32_t *)snd;
+    if (type >= 4)
+        return;
+    if (type <= 0)
+        return;
+    if (note == -1)
+        snd[0x0e] = snd[0x0f];
+    else if (note != -2)
+        snd[0x0e] = note;
+    if (fine == -1) {
+        uint8_t *p = (uint8_t *)((uintptr_t)(sound * 36) + (uintptr_t)*(SfAddress *)(bank + 0x20));
+        p[0x10] = p[0x11];
+    } else if (fine != -2)
+        ((uint8_t *)((uintptr_t)(sound * 36) + (uintptr_t)*(SfAddress *)(bank + 0x20)))[0x10] = fine;
+    if (*(uint32_t *)(snd + 0x1c) == 0)
+        return;
+    {
+        uint8_t *again = (uint8_t *)((uintptr_t)(sound * 36) + (uintptr_t)*(SfAddress *)(bank + 0x20));
+        count = snd_CollectTones((uint8_t *)(uintptr_t)*(SfAddress *)(again + 4), again[0x0d], again[0x0e], tones);
+    }
+    pitch = snd_GetSoundPitch(bank, sound, -2);
+    snd_LockVoiceAllocator(0);
+    for (i = 0; i < count; i++) {
+        if (*(uint32_t *)(snd + 0x1c) & (1 << ((uint8_t *)(uintptr_t)tones[i])[0x10])) {
+            bend = *(int16_t *)(snd + 0x1a);
+            if (bend < 0) {
+                scaled = bend * 127;
+                value = pitch + ((uint8_t *)(uintptr_t)tones[i])[8] * scaled / 32768;
+            } else {
+                scaled = bend * 127;
+                value = pitch + ((uint8_t *)(uintptr_t)tones[i])[9] * scaled / 32767;
+            }
+            n = ((value / 127) << 8) | (value % 127);
+            *(int16_t *)((uint8_t *)(uintptr_t)snd_GetVoiceStatusPtr(((uint8_t *)(uintptr_t)tones[i])[0x10]) + 0x18) = n;
+            SpuSetVoiceNote(((uint8_t *)(uintptr_t)tones[i])[0x10], n);
+        }
+    }
+    snd_UnlockVoiceAllocator();
+}
+
+void snd_SetSoundVolPan(uint8_t *bank, int32_t sound, int32_t vol, int32_t pan)
+{
+    extern SfAddress g_sndproc_GetRealMIDIStream;
+    extern SfAddress g_sndproc_SetMIDIStreamVolumePan;
+    int32_t snd_IsSoundPlaying(uint8_t *bank, int32_t sound);
+    int32_t snd_CollectTones(uint8_t *bank, int32_t sound, int32_t note, SfAddress *out);
+    int32_t snd_LockVoiceAllocator(int32_t needs);
+    void snd_UnlockVoiceAllocator(void);
+    void snd_MakeVolumes(int32_t a, int32_t volume, int32_t pan, int32_t b, int32_t c,
+                         int32_t d, int32_t e, int16_t *out);
+    int16_t snd_AdjustVolToGroup(int16_t volume, int32_t group);
+    void SpuSetVoiceVolume(int32_t voice, int16_t left, int16_t right);
+    SfAddress tones[16];
+    int16_t level[2];
+    uint8_t *snd;
+    uint8_t *sbank;
+    uint8_t *voice;
+    uint8_t *prog;
+    uint8_t **tone;
+    uint8_t *stream;
+    int32_t i, count;
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return;
+    snd = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20) + sound * 36;
+    if (*(SfAddress *)(snd + 4) == 0)
+        return;
+    if (*(int32_t *)snd == 14)
+        return;
+    if (vol == -1)
+        snd[0x12] = snd[0x13];
+    else if (vol != -2)
+        snd[0x12] = vol;
+    if (pan == -1) {
+        uint8_t *p = (uint8_t *)((uintptr_t)(sound * 36) + (uintptr_t)*(SfAddress *)(bank + 0x20));
+        *(int16_t *)(p + 0x14) = *(int16_t *)(p + 0x16);
+    } else if (pan != -2)
+        *(int16_t *)((uint8_t *)((uintptr_t)(sound * 36) + (uintptr_t)*(SfAddress *)(bank + 0x20)) + 0x14) = pan;
+    if (!snd_IsSoundPlaying(bank, sound))
+        return;
+    switch (*(int32_t *)snd) {
+    case 1:
+    case 2:
+    case 3:
+        sbank = (uint8_t *)(uintptr_t)*(SfAddress *)(snd + 4);
+        {
+            uint8_t *again = (uint8_t *)((uintptr_t)(sound * 36) + (uintptr_t)*(SfAddress *)(bank + 0x20));
+            count = snd_CollectTones(sbank, again[0x0d], again[0x0e], tones);
+        }
+        snd_LockVoiceAllocator(0);
+        for (i = 0; i < count; i++) {
+            tone = (uint8_t **)&tones[i];
+            if (*(uint32_t *)(snd + 0x1c) & (1 << (*tone)[0x10])) {
+                voice = (uint8_t *)(uintptr_t)snd_GetVoiceStatusPtr((*tone)[0x10]);
+                prog = (uint8_t *)((uintptr_t)(snd[0x0d] * 8) + (uintptr_t)*(SfAddress *)(sbank + 0x24));
+                snd_MakeVolumes(*(int16_t *)(sbank + 0x12), snd[0x12], *(int16_t *)(snd + 0x14), prog[1], *(int16_t *)(prog + 2),
+                                (*tone)[1], *(int16_t *)(*tone + 4), (int16_t *)(voice + 12));
+                level[0] = snd_AdjustVolToGroup(*(int16_t *)(voice + 12), snd[0x18]);
+                level[1] = snd_AdjustVolToGroup(*(int16_t *)(voice + 14), snd[0x18]);
+                SpuSetVoiceVolume((*tone)[0x10], level[0], level[1]);
+            }
+        }
+        snd_UnlockVoiceAllocator();
+        break;
+    case 4:
+        if (g_sndproc_GetRealMIDIStream && g_sndproc_SetMIDIStreamVolumePan)
+            ((void (*)(int32_t, int32_t, int32_t))(uintptr_t)g_sndproc_SetMIDIStreamVolumePan)(
+                ((int32_t (*)(uint8_t *))(uintptr_t)g_sndproc_GetRealMIDIStream)(snd), snd[0x12], *(int16_t *)(snd + 0x14));
+        break;
+    case 5:
+        if (g_sndproc_SetMIDIStreamVolumePan) {
+            stream = (uint8_t *)(uintptr_t)*(SfAddress *)(snd + 0x1c);
+            for (i = 0; i < stream[7]; i++)
+                ((void (*)(int32_t, int32_t, int32_t))(uintptr_t)g_sndproc_SetMIDIStreamVolumePan)(
+                    ((int32_t *)(stream + 0x10))[i], snd[0x12], *(int16_t *)(snd + 0x14));
+        }
+        break;
+    }
 }

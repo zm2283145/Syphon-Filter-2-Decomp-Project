@@ -28120,6 +28120,58 @@
       "sf2_prototype_size": 540,
       "map_name": "snd_SetSoundPitchBend",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_SetSoundNoteFine",
+      "scope": "main_core",
+      "address": "0x800FB4C4",
+      "size": 620,
+      "target_sha256": "f8cff1e896e46019816e52c1ca0b7a91d719e2df606cbf361f5b789b0f9f72a2",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_CollectTones": "0x800FA720",
+        "snd_GetSoundPitch": "0x800FB824",
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_GetVoiceStatusPtr": "0x800FD584",
+        "SpuSetVoiceNote": "0x801058AC",
+        "snd_UnlockVoiceAllocator": "0x800FCE58"
+      },
+      "sf2_prototype_address": "0x800F8E4C",
+      "sf2_prototype_size": 620,
+      "map_name": "snd_SetSoundNoteFine",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_SetSoundVolPan",
+      "scope": "main_core",
+      "address": "0x800FA8D8",
+      "size": 792,
+      "target_sha256": "b699496c5c54e29ae29be75fd89936855548b5d8a54e0cb5adf577e8737e4cae",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=g_sndproc_GetRealMIDIStream"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "snd_IsSoundPlaying": "0x800FA560",
+        "snd_CollectTones": "0x800FA720",
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_GetVoiceStatusPtr": "0x800FD584",
+        "snd_MakeVolumes": "0x800FBC30",
+        "snd_AdjustVolToGroup": "0x800FBF64",
+        "SpuSetVoiceVolume": "0x8010515C",
+        "snd_UnlockVoiceAllocator": "0x800FCE58",
+        "g_sndproc_GetRealMIDIStream": "0x8011F3D0",
+        "g_sndproc_SetMIDIStreamVolumePan": "0x8011F3DC"
+      },
+      "sf2_prototype_address": "0x800F881C",
+      "sf2_prototype_size": 792,
+      "map_name": "snd_SetSoundVolPan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }
