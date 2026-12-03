@@ -26311,6 +26311,40 @@
       "sf2_prototype_size": 300,
       "map_name": "snd_BankTransfer",
       "source_provenance": "main-b SF2 port of SF3 main-b 989snd source (claude/sf3-main-b); SYPHON.MAP names."
+    },
+    {
+      "name": "snd_GetSoundNote",
+      "scope": "main_core",
+      "address": "0x800FB798",
+      "size": 140,
+      "target_sha256": "c959ac066ef0f77f516b23629d855ff88c1c43e39c831f09fe267eea78dc12df",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F9120",
+      "sf2_prototype_size": 140,
+      "map_name": "snd_GetSoundNote",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_SRAMMarkUsed",
+      "scope": "main_core",
+      "address": "0x80105550",
+      "size": 432,
+      "target_sha256": "6dee05fdb3635395ffd9733b3a059d610ca4d96606f8b7e153d9c3cfacae1f25",
+      "source_path": "src/recovered/snd_sram.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSRAMFreeNodeStorage": "0x80141F20",
+        "snd_SRAMRemoveNode": "0x80105700",
+        "snd_SRAMAddNode": "0x801057B8"
+      },
+      "sf2_prototype_address": "0x80103150",
+      "sf2_prototype_size": 432,
+      "map_name": "snd_SRAMMarkUsed",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }
