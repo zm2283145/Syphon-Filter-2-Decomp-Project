@@ -30264,6 +30264,44 @@
       "sf2_prototype_address": "0x80077868",
       "sf2_prototype_size": 164,
       "evidence": "January SYPHON.MAP names NPCSetHearSound at 0x80077868; relocation-masked prototype body maps uniquely to retail 0x80078740. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
+    },
+    {
+      "name": "ObjectBeamRemoveLensFlare",
+      "scope": "main_core",
+      "address": "0x800471D8",
+      "size": 64,
+      "target_sha256": "7bf1328059decde237e4a3224f529e68c2c2636d0b51cd314c6a5d45fcb99c1c",
+      "source_path": "src/recovered/sf2_object_beam_remove_lens_flare.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectBeamGetLensFlareSourceObject": "0x8004714C",
+        "MultiPlayerLensFlare": "0x800419C0"
+      },
+      "sf2_prototype_address": "0x80046e3c",
+      "sf2_prototype_size": 64,
+      "evidence": "January SYPHON.MAP names ObjectBeamRemoveLensFlare at 0x80046e3c; relocation-masked prototype body maps uniquely to retail 0x800471D8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 64 retail bytes."
+    },
+    {
+      "name": "ObjectBeamCheckAndDestroy",
+      "scope": "main_core",
+      "address": "0x80047218",
+      "size": 224,
+      "target_sha256": "41ac98645699261646b7aa66cc8f684371efc9ff8f4c817bd9031746d7c6967d",
+      "source_path": "src/recovered/sf2_object_beam_check_and_destroy.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "ObjectBeamLightHide": "0x80046F18",
+        "ObjectBeamRemoveLensFlare": "0x800471D8",
+        "EGSDisplayDeleteAnim": "0x80012D70",
+        "gCameraArray": "0x80120900"
+      },
+      "sf2_prototype_address": "0x80046e7c",
+      "sf2_prototype_size": 208,
+      "evidence": "January SYPHON.MAP names ObjectBeamCheckAndDestroy at 0x80046e7c; relocation-masked prototype body maps uniquely to retail 0x80047218. Function and referenced global names are the MAP's original names. Authored C rebuilds all 224 retail bytes."
     }
   ]
 }
