@@ -85,6 +85,8 @@ def build(executable, disc1_archive=None, disc2_archive=None):
     subprocess.run([sys.executable, "tools/match_title_mp_setup_globals.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_filename_letter_pointers.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_title_query_namer_state.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_sdk.py", "--exe",
+                    executable.relative_to(ROOT).as_posix()], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_main_data.py", "--exe",
                     executable.relative_to(ROOT).as_posix()], cwd=ROOT, check=True)
 

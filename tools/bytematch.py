@@ -112,7 +112,7 @@ def expected_units(config):
     targets = call_targets(config)
     functions = []
     names = set()
-    for manifest_name in ("shared_functions", "sf2_functions"):
+    for manifest_name in ("shared_functions", "sf2_functions", "sdk_functions"):
         manifest = json.loads((ROOT / "config" / f"{manifest_name}.json").read_text())
         if (manifest["version"] != config["version"]
                 or manifest["target_executable_sha256"] != config["target_executable_sha256"]):
@@ -126,7 +126,8 @@ def expected_units(config):
             names.add(name)
             functions.append({
                 "name": name, "address": int(function["address"], 16),
-                "size": function["size"], "source_path": function["source_path"],
+                "size": function["size"],
+                "source_path": function.get("source_path", f"config/{manifest_name}.json"),
                 "target_sha256": function["target_sha256"],
                 "manifest": manifest_name, "recovered": True,
                 "symbols": [{"name": name, "offset": 0, "size": function["size"]}],

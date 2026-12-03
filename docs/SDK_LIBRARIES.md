@@ -44,9 +44,23 @@ Version strings linked into the retail executable:
 * LIBCD `$Id: bios.c,v 1.86 1997/03/28 07:42:42 makoto Exp yos $`
 * `Library Programs (c) 1993-1997 Sony Computer Entertainment Inc., All Rights Reserved.`
 
-A LIBGPU dated January 1998 indicates a PsyQ runtime library release from the first half
-of 1998 (the 4.2/4.3 generation). Matching these ranges byte-for-byte is best done
-from the original library objects rather than C: the needed files are that release's
-`LIBGS.LIB`, `LIBGPU.LIB`, `LIBGTE.LIB`, `LIBETC.LIB`, `LIBAPI.LIB`, `LIBC2.LIB`,
-`LIBCD.LIB`, `LIBDS.LIB`, `LIBPAD.LIB`, `LIBSPU.LIB` and the SN startup object
-(`2MBYTE.OBJ`/`LIBSN.LIB`). They are not downloaded or committed by this project.
+Comparing the library objects themselves settles the release: with relocated fields
+masked, **Runtime Library 4.4** reproduces 265 functions (69,192 of the 71,532 bytes in
+the SDK ranges), while 4.3 reproduces only 56,904 bytes and is a strict subset (for
+example LIBGPU `P41` and LIBPAD `PADIF`/`PADPORTD`/`PADSEQD` exist only in 4.4).
+Library modules are not always contiguous in retail (in LIBGPU `SYS`, `ResetGraph` is
+followed directly by `SetDispMask`), so matching is done per function.
+
+## Credit from the original library objects
+
+`config/sdk_functions.json` lists 217 library routines (64,652 bytes) not already
+rebuilt from C: library, module, symbol, retail address, size and retail SHA-256.
+`tools/match_sdk.py` reads each routine's `.text` from the PsyQ 4.4 LIB file with the
+repository's own parser (`tools/psyq_lib.py`; the LIB files stay outside Git, path
+`SF_PSYQ_LIB`, default `../../sdk/4.4/psx/lib`), places it at its retail address and
+requires every non-relocated byte to equal retail, every relocated word to keep its
+instruction bits, and calls between listed routines to reach their retail addresses.
+Only relocation fields take their linked values from the image, as a linker would.
+`build_progress.py` credits these units in `main_code`/`main_sdk`; CI cannot read the
+SDK, so `match_sdk.py --verify` checks the manifest and its placement only. Routines
+rebuilt from C (`src/sdk/`) are listed in `config/sf2_functions.json` instead.
