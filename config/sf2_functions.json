@@ -24834,7 +24834,7 @@
       "linker_symbols": {
         "TerrainUpdateActivation": "0x800A27C4",
         "gMultiPlayerFlag": "0x8011F624",
-        "gPlayerInfo": "0x8012A5EC",
+        "gPlayerInfo": "0x8012A574",
         "TerrainGetCollisionSector": "0x800A25D0",
         "CheckStreamRequests": "0x800A4560",
         "SysPostMessage": "0x8002AC88"
@@ -25168,6 +25168,81 @@
       "sf2_prototype_address": "0x80012e0c",
       "sf2_prototype_size": 164,
       "evidence": "January SYPHON.MAP names EGSDisplayFindSectorWithLight at 0x80012e0c; relocation-masked prototype body maps uniquely to retail 0x80012E6C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
+    },
+    {
+      "name": "iSysStartMovie",
+      "scope": "main_core",
+      "address": "0x8002C188",
+      "size": 324,
+      "target_sha256": "87e999b790ee38b7555ab3837d3c25ab27bcdcf829455407ed8796e333614b03",
+      "source_path": "src/recovered/sf2_i_sys_start_movie.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mStrings": "0x80158680",
+        "gSystemState": "0x8011EE90",
+        "SysStatePop": "0x8002BC80",
+        "MovieSetStreamBufferNumSectors": "0x80142E50",
+        "MovieSetDoubleDecodeBuffers": "0x80142E2C",
+        "gMovieInfo": "0x801279A8",
+        "EGSDeviceGraphicsSetColorMode": "0x80021780",
+        "gMovieCount": "0x8011EE9C",
+        "SysStopMovie": "0x8002BE68",
+        "gMovieStartSector": "0x801279D0",
+        "gMovieEndSector": "0x80127A3C",
+        "MovieOpen": "0x80142E60",
+        "SysPlayMovieCB": "0x8002C0BC",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8002c36c",
+      "sf2_prototype_size": 324,
+      "evidence": "January SYPHON.MAP names iSysStartMovie at 0x8002c36c; relocation-masked prototype body maps uniquely to retail 0x8002C188. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+    },
+    {
+      "name": "NPCFindGeneratorPath",
+      "scope": "main_core",
+      "address": "0x800804B8",
+      "size": 324,
+      "target_sha256": "b73ab74f6bfc3487dd261772eb6b4cedb6a1e54c017c18749dc356051bb6146b",
+      "source_path": "src/recovered/sf2_npcfind_generator_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "generatorInfo": "0x8011F5B8",
+        "rand": "0x800F41F0",
+        "generatorSlotID": "0x8011F8C0",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007f174",
+      "sf2_prototype_size": 324,
+      "evidence": "January SYPHON.MAP names NPCFindGeneratorPath at 0x8007f174; relocation-masked prototype body maps uniquely to retail 0x800804B8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+    },
+    {
+      "name": "MovementGobjGetSetPositionCAS",
+      "scope": "main_core",
+      "address": "0x8006C5E8",
+      "size": 328,
+      "target_sha256": "86d9d02ceee36111005d2936100e9fc2ddb1d2ba74cd410a1ab3c58bbc1b26a1",
+      "source_path": "src/recovered/sf2_movement_gobj_get_set_position_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "CollisionGobjAllowSlidingFlag": "0x8008F898",
+        "MovementGobjReset": "0x80066610",
+        "movementExecuteResetFunction_ByRotation": "0x8006ADE0"
+      },
+      "sf2_prototype_address": "0x8006bb00",
+      "sf2_prototype_size": 328,
+      "evidence": "January SYPHON.MAP names MovementGobjGetSetPositionCAS at 0x8006bb00; relocation-masked prototype body maps uniquely to retail 0x8006C5E8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 328 retail bytes."
     }
   ]
 }

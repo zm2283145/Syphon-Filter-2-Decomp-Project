@@ -4,7 +4,7 @@ void GameSysUpdate(void)
 {
     extern void TerrainUpdateActivation(int);
     extern void TerrainGetCollisionSector(int);
-    extern struct { uint8_t *gobj; uint8_t unknown_04[0x64]; int *sector; uint8_t unknown_6c[0x4f0]; } gPlayerInfo[];
+    extern struct { uint8_t *gobj; uint8_t unknown_04[0xdc]; int *sector; uint8_t unknown_e4[0x478]; } gPlayerInfo[];
     SF_SCRATCHPAD_CALL(TerrainUpdateActivation(0));
     if (gMultiPlayerFlag)
         TerrainGetCollisionSector(*gPlayerInfo[1].sector);
