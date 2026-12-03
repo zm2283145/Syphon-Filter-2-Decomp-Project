@@ -68,3 +68,51 @@ void Title_iCreateMultiString(int32_t count, char *buffer, char **locations, ...
         locations++;
     }
 }
+
+void iInitializeNamer(void)
+{
+    extern uint8_t *mData;
+    extern uint8_t mFilenameLetters[8][4];
+    extern SfAddress mNamerEntries;
+    extern SfAddress TextReplaceString(SfAddress text, uint8_t *replacement);
+    int32_t i;
+    for (i = 0; i < 8; i++) {
+        uint8_t letter = mData[i + 0x9A44];
+        if (letter == 0) {
+            break;
+        }
+        if (letter == ' ') {
+            mFilenameLetters[i][1] = '_';
+        } else {
+            mFilenameLetters[i][1] = letter;
+        }
+        ((SfAddress *)(uintptr_t)(&mNamerEntries)[5])[i] =
+            TextReplaceString(((SfAddress *)(uintptr_t)(&mNamerEntries)[5])[i],
+                              mFilenameLetters[i]);
+    }
+}
+
+int32_t iVerifyFileBuffers(void)
+{
+    extern uint8_t *mData;
+    extern int32_t *mCardErrors;
+    extern int32_t memcmp(const void *first, const void *second, int32_t size);
+    extern void iOperationFlush(void);
+    extern void iTitleRestart(void);
+    extern void iQuery(void *, int, int, int);
+    void (*callback)(int32_t);
+    if (memcmp(mData + 4, mData + 0x4004, *(int32_t *)(mData + 0x9A84)) == 0) {
+        return 1;
+    }
+    iOperationFlush();
+    if (++*(int32_t *)(mData + 0x9A80) < 10) {
+        callback = *(void (**)(int32_t))(mData + 0x9A8C);
+        if (callback) {
+            callback(1);
+            return 0;
+        }
+    }
+    iTitleRestart();
+    iQuery((void *)(uintptr_t)mCardErrors[2], 1, 0, 0);
+    return 0;
+}
