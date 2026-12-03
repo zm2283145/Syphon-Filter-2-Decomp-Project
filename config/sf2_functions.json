@@ -29791,6 +29791,61 @@
       "sf2_prototype_address": "0x8004cb94",
       "sf2_prototype_size": 104,
       "evidence": "January SYPHON.MAP names TargetAcquireNoneCAS at 0x8004cb94; relocation-masked prototype body maps uniquely to retail 0x8004D20C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 104 retail bytes."
+    },
+    {
+      "name": "iPlayerCheckGrenadeThrowInterruptionCallback",
+      "scope": "main_core",
+      "address": "0x8003FB98",
+      "size": 108,
+      "target_sha256": "18e78467d85087765f798e2e1095857241de3b222e48ff3ad5db005710fef46d",
+      "source_path": "src/recovered/sf2_i_player_check_grenade_throw_interruption_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x8003f71c",
+      "sf2_prototype_size": 108,
+      "evidence": "January SYPHON.MAP names iPlayerCheckGrenadeThrowInterruptionCallback at 0x8003f71c; relocation-masked prototype body maps uniquely to retail 0x8003FB98. Function and referenced global names are the MAP's original names. Authored C rebuilds all 108 retail bytes."
+    },
+    {
+      "name": "PlayerRecordGrenadeTargetPointUponManualAimRelease",
+      "scope": "main_core",
+      "address": "0x8003EC00",
+      "size": 136,
+      "target_sha256": "1d618e02d4764d126fe65db393b63212c16906986bfc2e873b9db716d7acf5d1",
+      "source_path": "src/recovered/sf2_player_record_grenade_target_point_upon_manual_aim_release.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SniperGetTarget": "0x80048F30",
+        "iPlayerCountdownGrenadeTargetPointAvailableTime_Callback": "0x8003EBB0",
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x8003e7f4",
+      "sf2_prototype_size": 136,
+      "evidence": "January SYPHON.MAP names PlayerRecordGrenadeTargetPointUponManualAimRelease at 0x8003e7f4; relocation-masked prototype body maps uniquely to retail 0x8003EC00. Function and referenced global names are the MAP's original names. Authored C rebuilds all 136 retail bytes."
+    },
+    {
+      "name": "PlayerGrenadeStartCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8003FC04",
+      "size": 148,
+      "target_sha256": "5ec5cc328ced4ff85d25f77257adc194857856093051fa8a5ef23a16e0acb9af",
+      "source_path": "src/recovered/sf2_player_grenade_start_casanim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "WeaponStartThrowGrenade": "0x8004092C",
+        "gPlayerInfo": "0x8012A574",
+        "iPlayerCheckGrenadeThrowInterruptionCallback": "0x8003FB98",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8003f788",
+      "sf2_prototype_size": 148,
+      "evidence": "January SYPHON.MAP names PlayerGrenadeStartCASAnimCB at 0x8003f788; relocation-masked prototype body maps uniquely to retail 0x8003FC04. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 148 retail bytes."
     }
   ]
 }
