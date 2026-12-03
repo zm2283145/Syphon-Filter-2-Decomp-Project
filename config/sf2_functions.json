@@ -32903,6 +32903,25 @@
       "sf2_prototype_address": "0x80018ea4",
       "sf2_prototype_size": 304,
       "evidence": "January SYPHON.MAP names EGSDisplayInfraredOn at 0x80018ea4; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80019410. Function and referenced global names are the MAP's original names. Authored C rebuilds all 232 retail bytes."
+    },
+    {
+      "name": "iObjectFlashlightShow",
+      "scope": "main_core",
+      "address": "0x80044870",
+      "size": 276,
+      "target_sha256": "334e7e5d030d7a3fca7abaf1f01b7e19ebda0aadcc797420a551a0a00e13e2d6",
+      "source_path": "src/recovered/sf2_i_object_flashlight_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "SysPostMessage": "0x8002AC88",
+        "MovementAddGobj": "0x80066B54",
+        "EGSDisplayFlashlightOn": "0x8001769C"
+      },
+      "sf2_prototype_address": "0x800442f0",
+      "sf2_prototype_size": 312,
+      "evidence": "January SYPHON.MAP names iObjectFlashlightShow at 0x800442f0; no masked byte hit (retail drops the prototype's EGSDebugAssert range check); placed by position: retail 0x80044870 (276 bytes) is exactly the gap between its resolved MAP neighbours, and the body follows the prototype's (SysPostMessage, MovementAddGobj, EGSDisplayFlashlightOn; mirror of the matched iObjectFlashlightHide). Function and referenced global names are the MAP's original names. Authored C rebuilds all 276 retail bytes."
     }
   ]
 }
