@@ -33658,6 +33658,28 @@
       "sf2_prototype_size": 572,
       "map_name": "SaveEOL",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; mSaveEOLLock and the bit helpers authored"
+    },
+    {
+      "name": "iCollisionGobjUpdateDetectorsInfo",
+      "scope": "main_core",
+      "address": "0x8008F238",
+      "size": 780,
+      "target_sha256": "cf1cb76d8a64807602cd5d06f636173e2ecf1cd33ef01bcd1ee7f2895757a1ce",
+      "source_path": "src/recovered/collision_gobj_update_detectors_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025620",
+        "MovementBasicInfoUpdateCurrent": "0x80066588",
+        "MovementBasicInfoUpdate": "0x800664BC",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "EGSMathINT_VectorScaleToLength": "0x80022E1C",
+        "mCollisionDetectorOffset": "0x8010AA60"
+      },
+      "sf2_prototype_address": "0x8008D718",
+      "sf2_prototype_size": 780,
+      "map_name": "iCollisionGobjUpdateDetectorsInfo",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; mCollisionDetectorOffset (rdata 0x8010AA60) authored"
     }
   ]
 }
