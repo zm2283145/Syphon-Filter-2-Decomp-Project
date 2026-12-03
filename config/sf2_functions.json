@@ -31676,6 +31676,26 @@
       "sf2_prototype_size": 620,
       "map_name": "iCollisionCalculateRelocation",
       "source_provenance": "main-b SF2 round 7; SYPHON.MAP name"
+    },
+    {
+      "name": "iShrinkPlayerWhenCrawling",
+      "scope": "main_core",
+      "address": "0x800BFBCC",
+      "size": 588,
+      "target_sha256": "7e667d76364bfbbbb0fe18a4afa7840e165b4bf3f491f5ddf82531fa48e10c18",
+      "source_path": "src/recovered/shrink_player_when_crawling.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "EGSFrameGetPosition": "0x80025004",
+        "EGSFrameSetPositionParent": "0x800251FC",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x800BDBA4",
+      "sf2_prototype_size": 588,
+      "map_name": "iShrinkPlayerWhenCrawling",
+      "source_provenance": "main-b SF2 round 7; SYPHON.MAP name"
     }
   ]
 }
