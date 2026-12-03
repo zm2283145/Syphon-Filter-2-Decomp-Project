@@ -30003,6 +30003,51 @@
       "sf2_prototype_size": 548,
       "map_name": "LosTransformFaceToWorld",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types/helpers in sf/recovered.h, authored)."
+    },
+    {
+      "name": "snd_PlayXA",
+      "scope": "main_core",
+      "address": "0x800F957C",
+      "size": 564,
+      "target_sha256": "a078f888c548752b7493f8968e68892c4779ad70849e5781943d7a6482658765",
+      "source_path": "src/recovered/snd_play_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentXAVolGroup,gCurrentXAVol,gCurrentXAPan,gAwaitingReverbChange,gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_word_8011F3A4": "0x8011F3A4",
+        "sf_xa_word_8011F3B0": "0x8011F3B0",
+        "sf_xa_word_8011F398": "0x8011F398",
+        "sf_xa_word_8011F3A8": "0x8011F3A8",
+        "sf_xa_reverb_word": "0x8011F3B4",
+        "gEndPos": "0x8011FA3C",
+        "gStartPos": "0x8011FA38",
+        "gIndex": "0x8011FA40",
+        "gCurrentXAVolGroup": "0x8011F3F4",
+        "gCurrentXAVol": "0x8011F3F8",
+        "gCurrentXAPan": "0x8011F3FC",
+        "gAwaitingReverbChange": "0x8011F460",
+        "gReverbDepthL": "0x8011F45C",
+        "gReverbDepthR": "0x8011F45E",
+        "CueNextWrite": "0x8011FA34",
+        "TheCue": "0x80141180",
+        "snd_PlayingXA": "0x800F9A50",
+        "snd_RemoveAllEventsForSound": "0x801050B4",
+        "CdControlF": "0x800F5EEC",
+        "snd_MakeVolumes": "0x800FBC30",
+        "snd_AdjustVolToGroup": "0x800FBF64",
+        "SpuSetCommonCDVolume": "0x80104DEC",
+        "SpuSetCommonCDReverb": "0x80104DAC",
+        "snd_PlayXA_LL": "0x800F9F10",
+        "SpuSetReverbModeDepth": "0x80104D3C"
+      },
+      "sf2_prototype_address": "0x800F74DC",
+      "sf2_prototype_size": 564,
+      "map_name": "snd_PlayXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names; sf_xa_word_* statics authored."
     }
   ]
 }
