@@ -23,6 +23,7 @@ from main_data_progress import (expected_main_data_units, retail_slice,
                                 verify_main_data_inputs)
 from level_script_progress import (expected_level_script_units, extract_level_scripts,
                                    verify_level_script_inputs)
+from level_script_asm import assemble as assemble_level_script
 
 
 MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions",
@@ -203,7 +204,20 @@ def build(executable, disc1_archive=None, disc2_archive=None):
     for unit in expected_level_script_units():
         payload = scripts[unit["file"]][:unit["size"]]
         if unit["recovered"]:
-            raise ValueError("Level script credit requires a script rebuilder")
+            compiled = assemble_level_script(
+                (ROOT / unit["source_path"]).read_text(encoding="latin-1"))
+            if compiled != payload or sha256(compiled) != unit["target_sha256"]:
+                raise ValueError(f"Assembled {unit['name']} differs from the retail script")
+            directory = output / unit["name"]
+            directory.mkdir(parents=True, exist_ok=True)
+            target_path, base_path = directory / "target.elf", directory / "base.elf"
+            write_data_elf(target_path, payload)
+            write_data_elf(base_path, compiled)
+            units.append({"name": unit["name"], "target_path": str(target_path),
+                          "base_path": str(base_path),
+                          "metadata": {"source_path": unit["source_path"],
+                                       "progress_categories": category_membership(unit)}})
+            continue
         target_path = output / f"{unit['name']}.elf"
         write_data_elf(target_path, payload)
         units.append({"name": unit["name"], "target_path": str(target_path),

@@ -69,6 +69,8 @@ jobs:
         run: python tools/match_sdk.py --verify
       - name: Rebuild main executable data from C
         run: python tools/match_main_data.py --verify
+      - name: Assemble and verify the decompiled level scripts
+        run: python tools/level_script_asm.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

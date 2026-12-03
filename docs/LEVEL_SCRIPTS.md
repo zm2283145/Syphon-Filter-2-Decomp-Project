@@ -2,67 +2,109 @@
 
 Every mission FOG archive (FOG layout: marker `0x80000001`, 28-byte directory
 entries at offset 16: `name[20]`, start sector, sector count) contains one
-`<LEVEL>.SS` entry. It is **compiled level-script bytecode**: plain data
-interpreted by the main executable, not MIPS code and not a relocatable module.
-The original scripts were written in a text language and compiled by an offline
-tool; reproducing a `.SS` byte-for-byte means writing the script source plus an
-assembler for this format. ByteMatch tracks the containers in the
-`level_scripts` category (`config/level_script_scope.json`, built by
-`tools/level_script_progress.py`) with zero credit until such a rebuilder exists.
+`<LEVEL>.SS` entry: compiled level-script bytecode, plain data interpreted by
+the main executable. All 26 distinct containers (97,332 bytes) are decompiled
+into `src/scripts/<LEVEL>.ss` and rebuilt byte for byte by
+`tools/level_script_asm.py`. ByteMatch credits a container in the
+`level_scripts` category only while its source assembles to the SHA-256 pinned
+in `config/level_script_scope.json` (`tools/level_script_progress.py`).
+The tool and the text syntax are shared with the SF3 repository (same engine).
+
+```sh
+python tools/level_script_asm.py --survey              # round-trip every extracted .SS
+python tools/level_script_asm.py --disassemble [LEVEL]  # (re)write src/scripts/*.ss (exact only)
+python tools/level_script_asm.py --verify              # assemble the sources, check hashes (CI)
+```
+
+`--verify` needs no game files. `--survey`/`--disassemble` read the containers
+that `tools/build_progress.py --disc1-archive ... --disc2-archive ...` extracts
+to the ignored `analysis/level_scripts/`.
 
 ## Inventory
 
 43 FOG archives (29 on disc 1, 14 on disc 2) carry 43 `.SS` entries of 1-5
 sectors. The bytes through the end of the last script are tracked; the rest of
-the last sector is `0xCD` fill (the compiler's uninitialized-heap pattern) and is
-excluded. 18 multiplayer `ARENAxx.SS` files are the identical one-script
-container (`LEVEL`), so the scope has **26 distinct containers, 97,332 bytes**.
-Script counts range from 1 (`ARENA*`) to 20 (`SLUMS`); most mission files start
-with a script named `DAMNIT` and end with `LEVEL`.
+the last sector is `0xCD` fill and is excluded. 18 multiplayer `ARENAxx.SS`
+files are the identical one-script container (`LEVEL`), so the scope has 26
+distinct containers. Script counts range from 1 (`ARENA*`) to 20 (`SLUMS`).
 
-## Container format (little-endian)
+## Container
+
+All values little endian.
 
 ```
-u32 script_count
-u32 script_offset[script_count]      ; from file start, 4-byte aligned
--- per script, at script_offset[i] --
-u8  flags[4]                         ; e.g. 01 01 00 00; 01 00 FF 04
-u32 reserved                         ; 0 in every retail file
-u32 block_a, block_b, block_c        ; offsets from the script start (pointers after load)
-u32 name_offset                      ; 0x24; FindScriptByName strcmp()s the word at script+20
-u32 block_d, block_e                 ; offsets from the script start
-u32 end_offset                       ; script size; one further u32 follows each script
-char name[]                          ; e.g. "DAMNIT", "OPEN_SESAME", NUL-padded to 4
-u16 bytecode[]                       ; event/condition/command blocks
+u32 count                       number of script records
+u32 offset[count]               file offset of each record (records are contiguous)
+record (size = header.size + 4):
+  +0  u32 flags                 byte 0 = state/enable flags, byte 3 = timer count
+  +4  u32 0                     runtime link
+  +8  u32 events                -> event table (timers + 2*timerCount, rounded up to 4)
+  +12 u32 data                  -> u16 operand table ("DATA"), up to +16
+  +16 u32 timers                -> s16 timer array (timerCount entries)
+  +20 u32 0x24                  -> NUL-padded script name; FindScriptByName compares it
+  +24 u32 timers                (always equal to +16)
+  +28 u32 start                 usually a position inside the event table (some point past
+                                the record; kept verbatim)
+  +32 u32 size                  offset of the record's last u32 word
+  +36 name[]                    padded to 4
+  data[], timers[], pad to 4
+  event table, terminated by 0xFF00, padded to 4 with one u16 (old buffer contents)
+  u32 leftover                  old compiler-buffer contents (e.g. "ONTR"), kept verbatim
 ```
 
-The word after each script's end is sometimes zero and sometimes leftover text
-from the compiler's buffer (e.g. `ONTR`, `RATA`), which confirms the files were
-written from an unscrubbed buffer and must be reproduced verbatim.
+Text form per record: `script NAME`, `flags`, optional `namefield`, `data`,
+`timers`, `timerpad`, `start`, then `event <id> <filter>` ... `endevent`
+blocks, optional `eventend`/`tail`, `leftover`, `endscript`.
 
-## Interpreter (main executable, prototype names)
+## Events (`iScriptEvent`, `ScriptEvent` 0x800B38B0)
 
-* `ScriptInit` (INIT overlay) loads the container, fills `ssScriptArray`/
-  `ssScriptCount`/`ssLevelScript`, and converts the header offsets to pointers.
-* `FindScriptByName`, `FindScriptEntry`, `ScriptEnable`/`ScriptDisable`,
-  `ScriptSave`/`ScriptRestore`/`ScriptReset`, `ScriptEvent`/`iScriptEvent`
-  manage scripts at run time.
-* `ssBlockExecute` runs a block of 16-bit instructions. For instruction `h`:
-  * `h == 0xFF00`: end of block.
-  * high byte `0xFE`: `if`: `ssEvaluateIf(p + 2 halfwords)` evaluates a condition
-    list through `ssCondArray`; when false, skip `p[1]` halfwords, else the low
-    byte gives the instruction length in halfwords.
-  * `0xFD`/`0xFA`: skip `low byte` halfwords; `0xFC`: `InterfaceMessage`;
-    `0xF9`: `Subtitle` (inline text).
-  * otherwise `(h >> 8) & 0x7F` indexes `ssCmdArray` (8-byte entries:
-    function pointer, `s16` argument-1 kind, `s16` argument-2 kind; 128 entries,
-    retail `0x8011527C`). Bit `0x80` of the low byte makes argument 1 an
-    immediate 7-bit value (else the next halfword); bit `0x40` likewise makes
-    argument 2 a 6-bit immediate. Argument values with bit `0x2000` are variable
-    references (`ssData`/`ssThis` tables); `0x1FFF` means "this object"; kind
-    `0xFF` means no argument. Special argument values iterate a command over all
-    matching NPCs/objects before calling the `ss*` handler (the ~150 `ss*` command
-    and condition functions in the map, e.g. `ssNpcEnable`, `ssVarIsEqual`).
+An event-table entry is `[0xC0 | id, length]`, a filter word, then a command
+block ending in `0xFF00`. Filter `0x3FFF` = any; bit `0x8000` = a range of DATA
+entries; bit `0x4000` = members of a generator; bit `0x2000` = through DATA;
+otherwise it must equal the event parameter. Only the first matching entry
+runs. Most events arrive as system messages (`SysScriptEvent` 0x8002A4EC:
+`ScriptEvent(value >> 16, value & 0xFFFF)`). Ids confirmed from their senders:
 
-The `ssCmdArray` and `ssCondArray` tables themselves are main `.data` objects
-tracked in the `main_data` category.
+| Id | Meaning (parameter) | Sender |
+| ---: | --- | --- |
+| 0 | every tick (timers count down; event 8 when one reaches 0) | `iScriptEvent` |
+| 1 / 2 | script enabled / disabled | `ScriptEnable` / `ScriptDisable` |
+| 8 | timer expired (timer index) | `iScriptEvent` |
+| 10 | object used / picked up (object id) | `sf_pickup_complete_notify` 0x800AB8E8, `OBJ_INTR.BNR` |
+| 11 | XA/subtitle start (`SubtitleXAStart`) and the `ssDo` command | `SubtitleXAStart`, `ssDo` |
+| 16 | script flush / restart | `ScriptFlush` |
+
+## Command blocks (`ssBlockExecute`)
+
+| Word | Meaning | Text form |
+| --- | --- | --- |
+| `0xFF00` | end of block | `end` |
+| `0xFE ll`, `ss`, conditions, body | `if`: true continues at word `ss`, false skips `ll` words | `if` / `cond ...` / `then` / body / `endif` |
+| `0xFD ll` | skip `ll` words; as the last word counted by an `if` it jumps over the `else` body | `else`; stand-alone `skip` ... `endskip` |
+| `0xFC ll` text | `InterfaceMessage` | `message "..."` |
+| `0xFA ll` text | subtitle | `subtitle "..."` |
+| `0xF9 ll` text | subtitle, waits | `subtitle_wait "..."` |
+| other | `ssCmdArray[hi & 0x7F]` | `<handler> <op1> [<op2>]`; `!` keeps bit 7 of the high byte |
+
+Operand 1 is always read: low-byte bit 7 set = 7-bit immediate (`#n`),
+otherwise the next word. Operand 2 is read when the table's second kind is not
+255: low-byte bit 6 set (with a word operand 1) = 6-bit immediate, otherwise
+the next word. Unused low-byte bits are kept as `/lo=0xNN`. Operand aliases:
+`THIS` = `0x1FFF`, `NPCS` = `0x1FFE`.
+
+Conditions (`ssEvaluateIf`, `ssCondArray[hi & 0x3F]`): `cond <handler> <op1>
+[<op2>] [/not,and,or,all,any]` (flag bits 0x80, 0x40, 0x20, 0x08, 0x04; other
+bits as `x=0x....`).
+
+## Handler tables and names
+
+`src/data/script_commands.c` (`ssCmdArray`, retail 0x8011527C, 128 entries)
+and `src/data/script_conditions.c` (`ssCondArray`, 0x801150FC, 48 entries) are
+matched main `.data`; the text form names each instruction after its handler.
+Names come from the prototype `SYPHON.MAP`: the prototype `ssCmdArray`
+(disc 8 build 0x801130E4) has the same 128 slots, which gives the map names of
+the four retail handlers that have no symbol of their own
+(`ssGobjUseTerrainModel` 0x800AFE50, `ssGobjMessage` 0x800B1DE4, `ssCheckpoint`
+0x800B1F90, `ssNpcRadarBlink` 0x800B0DF0). Condition slot 0x26
+(`func_800B0B14`) is new in retail (empty in the prototype) and keeps a
+placeholder name. A handler used by several slots is written `name@index`.
