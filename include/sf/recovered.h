@@ -1743,4 +1743,14 @@ typedef struct SfWeaponPickupView {
     uint8_t pad_11[19];
 } SfWeaponPickupView;
 
+/* Types/helpers for CollisionGobjUpdate (collision_gobj_update.c; authored names). */
+typedef struct SfCollisionMode {
+    uint8_t mode_00;
+    uint8_t opaque_01[3];
+    uint32_t flags_04;
+    int32_t push_08[3];
+    uint8_t opaque_14[0x108];
+    uint8_t enable_11c[3];
+} SfCollisionMode;
+
 #endif

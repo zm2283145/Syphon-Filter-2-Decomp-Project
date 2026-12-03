@@ -33574,6 +33574,30 @@
       "sf2_prototype_size": 396,
       "map_name": "TextUpdate",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; mLastTextTick authored"
+    },
+    {
+      "name": "CollisionGobjUpdate",
+      "scope": "main_core",
+      "address": "0x80093B20",
+      "size": 404,
+      "target_sha256": "dd89bf93a5cac05aafc59582e70c2d76cdad176e609bdee3b09b99191bfe3476",
+      "source_path": "src/recovered/collision_gobj_update.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjUpdateModeGrab": "0x800902E8",
+        "iCollisionGobjUpdateModeDetectorMotion": "0x80091220",
+        "iCollisionGobjHandleLowCeiling": "0x80091B9C",
+        "MovementGobjUpdatePosition": "0x80067830",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "iCollisionGobjUpdateFallState": "0x80091240",
+        "iCollisionGobjUpdateInAir": "0x800A92DC",
+        "iCollisionGobjUpdateRotation": "0x80091610"
+      },
+      "sf2_prototype_address": "0x80091E34",
+      "sf2_prototype_size": 404,
+      "map_name": "CollisionGobjUpdate",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }
