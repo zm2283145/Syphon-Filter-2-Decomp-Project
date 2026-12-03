@@ -31878,6 +31878,36 @@
       "sf2_prototype_size": 776,
       "map_name": "iCollisionGobjGetRelativeVelocityAndRelativeForce",
       "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
+    },
+    {
+      "name": "DamageExplosion",
+      "scope": "main_core",
+      "address": "0x8008C478",
+      "size": 800,
+      "target_sha256": "bcc069a4a40915dcc2b1325ad5219401321e5351d005aaaee5b23c5f6953d206",
+      "source_path": "src/recovered/damage_explosion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponDoFiredCallback": "0x80064464",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "SysPlaySong": "0x8008D21C",
+        "MultiPlayerDamageRadius": "0x8014C528",
+        "gWeaponInfo": "0x8012F624",
+        "DamageRadius": "0x8008BC60",
+        "NPCSoundGobj": "0x80078AC8",
+        "ParticleExplosion": "0x80070520",
+        "ParticleFire": "0x80070804",
+        "GameCameraShakeStart": "0x80036AAC",
+        "npcGrenadeLandedCheck": "0x8011F8B0"
+      },
+      "rdata_address": "0x8010A984",
+      "rdata_sha256": "aa22f88fe1ded71ee7f7b65b44d17c60188017b443a6758db199ecf8fc67a368",
+      "sf2_prototype_address": "0x8008ABDC",
+      "sf2_prototype_size": 800,
+      "map_name": "DamageExplosion",
+      "source_provenance": "main-b SF2 round 8; SYPHON.MAP names"
     }
   ]
 }
