@@ -28382,6 +28382,69 @@
       "sf2_prototype_size": 184,
       "map_name": "StringContactMeiXingMsg",
       "source_provenance": "main-b SF2 port of SF3 main-b string_contact_mei_xing_msg.c; SYPHON.MAP names; iStringGetButtonForAction is an authored inline helper name."
+    },
+    {
+      "name": "SwapCancel",
+      "scope": "main_core",
+      "address": "0x800A4154",
+      "size": 88,
+      "target_sha256": "ffd91ed9638beff5e0706cfafc37b2199948887ede06785bcb667fa8a40d1f45",
+      "source_path": "src/recovered/swap_cancel.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x80114704",
+        "TextRemoveWindowNow": "0x800A5DCC",
+        "gSystemState": "0x8011EE90",
+        "SysStatePop": "0x8002BC80"
+      },
+      "sf2_prototype_address": "0x800A250C",
+      "sf2_prototype_size": 88,
+      "map_name": "SwapCancel",
+      "source_provenance": "main-b SF2 port of SF3 main-b swap_cancel.c; SYPHON.MAP names."
+    },
+    {
+      "name": "SavePlayerPreserve",
+      "scope": "main_core",
+      "address": "0x800AD264",
+      "size": 248,
+      "target_sha256": "d38dbd92a7589e9c47cab66a993001254b8be36f80d12ed707c0c26d4440bb30",
+      "source_path": "src/recovered/save_player_preserve.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "mPlayerData": "0x8013A198",
+        "gSysInfo": "0x8012B02C",
+        "mLevelData": "0x8013A238",
+        "SaveIsPlayerVirginal": "0x800AE2D4",
+        "SaveSOLState": "0x800ACFC4"
+      },
+      "sf2_prototype_address": "0x800AB6EC",
+      "sf2_prototype_size": 248,
+      "map_name": "SavePlayerPreserve",
+      "source_provenance": "main-b SF2 port of SF3 main-b save_player_preserve.c; SYPHON.MAP names."
+    },
+    {
+      "name": "iTextAllocateSpriteBlock",
+      "scope": "main_core",
+      "address": "0x800A6290",
+      "size": 192,
+      "target_sha256": "2cae5eb7ad0b76254e872241d09067708e3bcfacd07d0a773e607efd7472111e",
+      "source_path": "src/recovered/text_allocate_sprite_block.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mCurSpriteIndex": "0x8011F258",
+        "mTextSpriteCache": "0x80137014"
+      },
+      "sf2_prototype_address": "0x800A4574",
+      "sf2_prototype_size": 192,
+      "map_name": "iTextAllocateSpriteBlock",
+      "source_provenance": "main-b SF2 port of SF3 main-b text_allocate_sprite_block.c; SYPHON.MAP names."
     }
   ]
 }
