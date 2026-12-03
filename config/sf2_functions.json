@@ -30081,6 +30081,33 @@
       "sf2_prototype_address": "0x800784ac",
       "sf2_prototype_size": 184,
       "evidence": "January SYPHON.MAP names NPCSetSurrenderFlag at 0x800784ac; relocation-masked prototype body maps uniquely to retail 0x800793B4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
+    },
+    {
+      "name": "NPCRadarAdd",
+      "scope": "main_core",
+      "address": "0x8007BA34",
+      "size": 300,
+      "target_sha256": "9d4f20f471c32b04490593ce60998b5a198bc6347e905ed927b4a764a147c293",
+      "source_path": "src/recovered/sf2_npcradar_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gNPCNightVisionStringsGobjID": "0x8011F8AC",
+        "gNPCNightVisionStringsOn": "0x8011F8D0",
+        "SysPostMessage": "0x8002AC88",
+        "NPCGetSpecialString": "0x80077890",
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceAddMarker": "0x80061464",
+        "ObjectTurnOnString": "0x80045FF8",
+        "ObjectRadarAdd": "0x80044308",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007a838",
+      "sf2_prototype_size": 252,
+      "evidence": "January SYPHON.MAP names NPCRadarAdd at 0x8007a838; relocation-masked prototype body maps uniquely to retail 0x8007BA34. Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
     }
   ]
 }
