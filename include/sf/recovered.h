@@ -1057,6 +1057,17 @@ static inline uint32_t iBitArrayTest(int32_t index, uint32_t bits)
     return (((uint32_t *)(uintptr_t)bits)[word] & mask) != 0;
 }
 
+/* BonesMod* gate: the gobj is player 1 or 2, or its state bits have bit 30 set (authored helper name).
+ * The uint8_t return reproduces retail's copy of the result into v0 before the test (SF3 main-b). */
+static inline uint8_t iBonesModApplies(uint8_t *gobj)
+{
+    extern SfAddress bones_mod_players[] __asm__("gPlayerInfo");
+    uint32_t result = 0;
+    if (gobj == (uint8_t *)(uintptr_t)bones_mod_players[0] || gobj == (uint8_t *)(uintptr_t)bones_mod_players[0x157]
+        || iBitArrayTest(30, *(uint32_t *)(gobj + 0x10)))
+        result = 1;
+    return result;
+}
 /* Objective completion test (authored helper name). */
 static inline uint32_t iObjectiveIsIncomplete(uint8_t *state, uint32_t mask)
 {

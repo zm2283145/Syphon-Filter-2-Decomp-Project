@@ -27666,6 +27666,115 @@
       "sf2_prototype_size": 120,
       "map_name": "DamageGOBJDestroy",
       "source_provenance": "main-b SF2 port of SF3 origin/main source; SYPHON.MAP names."
+    },
+    {
+      "name": "BonesModLengths",
+      "scope": "main_core",
+      "address": "0x800BFE18",
+      "size": 180,
+      "target_sha256": "18121aed65f05e2a2ab9cde2bd72a147591888936eb937271bf4e05c5153e1e2",
+      "source_path": "src/recovered/bones_mod.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "iGameSysGobjForceFemaleSkeletonHackStep1": "0x800BF0FC",
+        "iShrinkPlayerWhenCrawling": "0x800BFBCC"
+      },
+      "sf2_prototype_address": "0x800BDDF0",
+      "sf2_prototype_size": 180,
+      "map_name": "BonesModLengths",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; gate helper iBonesModApplies (authored) in include/sf/recovered.h."
+    },
+    {
+      "name": "BonesModScalesAndAngles",
+      "scope": "main_core",
+      "address": "0x800BFECC",
+      "size": 164,
+      "target_sha256": "21db00eeaf212f7151012b853e2038e3e2b59e143521f697f83f1b21f8f2562e",
+      "source_path": "src/recovered/bones_mod.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "iGameSysGobjForceFemaleSkeletonHackStep2": "0x800BF24C"
+      },
+      "sf2_prototype_address": "0x800BDEA4",
+      "sf2_prototype_size": 164,
+      "map_name": "BonesModScalesAndAngles",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; gate helper iBonesModApplies (authored) in include/sf/recovered.h."
+    },
+    {
+      "name": "BonesModUndo",
+      "scope": "main_core",
+      "address": "0x800BFF70",
+      "size": 176,
+      "target_sha256": "65e1988c5fd9e79bd31270c17782bed04bb6b012709fcedbfd8ed50709628819",
+      "source_path": "src/recovered/bones_mod.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "EGSFrameUpdateHierarchy": "0x80011084"
+      },
+      "sf2_prototype_address": "0x800BDF48",
+      "sf2_prototype_size": 176,
+      "map_name": "BonesModUndo",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; gate helper iBonesModApplies (authored) in include/sf/recovered.h."
+    },
+    {
+      "name": "ssXAPlayGobj",
+      "scope": "main_core",
+      "address": "0x800B23D0",
+      "size": 156,
+      "target_sha256": "505ac000fe62e4b0ca394386a24c654d8de0426ed136377ae72aeab901d3f734",
+      "source_path": "src/recovered/script_xa_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssExecuteTime": "0x8011F318",
+        "gGobjArray": "0x8011EEFC",
+        "ssThisXA": "0x8011F312",
+        "ssThisXATime": "0x8011F314",
+        "ssXAAttenuation": "0x8011F31C",
+        "SysPlayXA": "0x8008DBE4"
+      },
+      "sf2_prototype_address": "0x800B08A4",
+      "sf2_prototype_size": 156,
+      "map_name": "ssXAPlayGobj",
+      "source_provenance": "main-b SF2 port of SF3 origin/main source (K&R uint16_t/int16_t parameters); SYPHON.MAP names; gGobjArray_far is a block-scope alias of gGobjArray."
+    },
+    {
+      "name": "ssXAPlayGobjLow",
+      "scope": "main_core",
+      "address": "0x800B2570",
+      "size": 156,
+      "target_sha256": "23612fffe60a6f72a9add8f8a7ee1da09aafbe9198293b7ffca0b6f75e554d78",
+      "source_path": "src/recovered/script_xa_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssExecuteTime": "0x8011F318",
+        "gGobjArray": "0x8011EEFC",
+        "ssThisXA": "0x8011F312",
+        "ssThisXATime": "0x8011F314",
+        "ssXAAttenuation": "0x8011F31C",
+        "SysPlayXA": "0x8008DBE4"
+      },
+      "sf2_prototype_address": "0x800B0A44",
+      "sf2_prototype_size": 156,
+      "map_name": "ssXAPlayGobjLow",
+      "source_provenance": "main-b SF2 port of SF3 origin/main source (K&R uint16_t/int16_t parameters); SYPHON.MAP names; gGobjArray_far is a block-scope alias of gGobjArray."
     }
   ]
 }
