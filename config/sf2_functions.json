@@ -29271,6 +29271,34 @@
       "sf2_prototype_address": "0x8001c29c",
       "sf2_prototype_size": 176,
       "evidence": "January SYPHON.MAP names SortDamage at 0x8001c29c; relocation-masked prototype body maps uniquely to retail 0x8001C758. Function and referenced global names are the MAP's original names. Authored C rebuilds all 160 retail bytes."
+    },
+    {
+      "name": "main",
+      "scope": "main_core",
+      "address": "0x80029624",
+      "size": 220,
+      "target_sha256": "f49fc80e95f98e81e5d5bbd20ae9cc2fc670077f92c7123bcc837aa45c386759",
+      "source_path": "src/recovered/sf2_main.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMpGameInfo": "0x8012A4B8",
+        "EGSMiscMemset": "0x80025E40",
+        "ResetCallback": "0x800F4BC0",
+        "EGSDeviceSetVideoType": "0x800214C0",
+        "gCurrentDisc": "0x8011F608",
+        "MainLoop": "0x80029700",
+        "_gp": "0x8011EC64",
+        "sf_main_default_player_name_8011ee74": "0x8011EE74",
+        "sf_main_cheat_available_8011f654": "0x8011F654",
+        "__main": "0x800F8640"
+      },
+      "sf2_prototype_address": "0x80029618",
+      "sf2_prototype_size": 220,
+      "evidence": "January SYPHON.MAP names main at 0x80029618; relocation-masked prototype body maps uniquely to retail 0x80029624. Function and referenced global names are the MAP's original names, except sf_main_default_player_name_8011ee74, sf_main_cheat_available_8011f654 (no MAP symbol at that address; authored name). Authored C rebuilds all 220 retail bytes."
     }
   ]
 }
