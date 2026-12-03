@@ -58,4 +58,14 @@
 #define SF_SCRATCHPAD_ASM_CALL1(fn, arg) fn(arg)
 #endif
 
+/* GTE (coprocessor 2) operations, using the macro names of Sony's PsyQ
+ * inline_c.h. Only the macros a matched function needs are defined. */
+#ifdef SF_PS1_MATCHING
+#define gte_ldbkdir(r0, r1, r2)                                  \
+    __asm__ volatile ("ctc2 %0, $13\n\tctc2 %1, $14\n\tctc2 %2, $15" \
+                      : : "r" (r0), "r" (r1), "r" (r2))
+#else
+#define gte_ldbkdir(r0, r1, r2) ((void)(r0), (void)(r1), (void)(r2))
+#endif
+
 #endif
