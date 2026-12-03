@@ -31640,6 +31640,24 @@
       "sf2_prototype_size": 500,
       "map_name": "TerrainGetCollisionSector",
       "source_provenance": "main-b SF2 round 7 (from the SF3 main-b draft); SYPHON.MAP name"
+    },
+    {
+      "name": "iCollisionPhysicsVectorProjectOnFaces",
+      "scope": "main_core",
+      "address": "0x800966D0",
+      "size": 524,
+      "target_sha256": "26a5586c9914e69040173d245181ab12fee6a6e47674fba27a3c6fe51b90bbaf",
+      "source_path": "src/recovered/collision_physics_vector_project_on_faces.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18"
+      },
+      "sf2_prototype_address": "0x800949BC",
+      "sf2_prototype_size": 524,
+      "map_name": "iCollisionPhysicsVectorProjectOnFaces",
+      "source_provenance": "main-b SF2 round 7; SYPHON.MAP name"
     }
   ]
 }
