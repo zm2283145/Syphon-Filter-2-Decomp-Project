@@ -25463,6 +25463,197 @@
       "sf2_prototype_address": "0x80046294",
       "sf2_prototype_size": 376,
       "evidence": "January SYPHON.MAP names ObjectMultiStateSetModel at 0x80046294; relocation-masked prototype body maps uniquely to retail 0x800467D8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 376 retail bytes."
+    },
+    {
+      "name": "npcGetActive",
+      "scope": "main_core",
+      "address": "0x80077DA4",
+      "size": 120,
+      "target_sha256": "475d1ce799c2e15dae94c87e04c46b6d6dd5b20636944c0385e335fddefff4d0",
+      "source_path": "src/recovered/sf2_npc_get_active.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "npcList": "0x801348DC",
+        "_gp": "0x8011EC64",
+        "npcGetActiveIndex": "0x8011F840"
+      },
+      "sf2_prototype_address": "0x80076ef0",
+      "sf2_prototype_size": 120,
+      "evidence": "January SYPHON.MAP names npcGetActive at 0x80076ef0; relocation-masked prototype body maps uniquely to retail 0x80077DA4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 120 retail bytes."
+    },
+    {
+      "name": "EGSDisplayRegisterFootprint",
+      "scope": "main_core",
+      "address": "0x80017130",
+      "size": 144,
+      "target_sha256": "55c3dc4f34528b893389462ec9101d817a42d5d12488ccea9d1f7ed2b311ab12",
+      "source_path": "src/recovered/sf2_egsdisplay_register_footprint.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayRegisterDamage": "0x80016DA4"
+      },
+      "sf2_prototype_address": "0x80017070",
+      "sf2_prototype_size": 144,
+      "evidence": "January SYPHON.MAP names EGSDisplayRegisterFootprint at 0x80017070; relocation-masked prototype body maps uniquely to retail 0x80017130. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
+    },
+    {
+      "name": "NPCFindGobjIDForGenerator",
+      "scope": "main_core",
+      "address": "0x80080394",
+      "size": 148,
+      "target_sha256": "59a9decffad5cff3645bf608f1b79f4d4a28a9ac5528540f5c8c26c17a7e4caa",
+      "source_path": "src/recovered/sf2_npcfind_gobj_idfor_generator.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "generatorSlotID": "0x8011F8C0",
+        "gGobjArray": "0x8011EEFC",
+        "npcGenSlotInc": "0x8011F8A0",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007f050",
+      "sf2_prototype_size": 148,
+      "evidence": "January SYPHON.MAP names NPCFindGobjIDForGenerator at 0x8007f050; relocation-masked prototype body maps uniquely to retail 0x80080394. Function and referenced global names are the MAP's original names. Authored C rebuilds all 148 retail bytes."
+    },
+    {
+      "name": "NPCGeneratorDeactivateNPCsImmediate",
+      "scope": "main_core",
+      "address": "0x80080288",
+      "size": 172,
+      "target_sha256": "6b089646fd9f9c9a38ae30779e554c75b27018e16251dba72f74da239f6bcbef",
+      "source_path": "src/recovered/sf2_npcgenerator_deactivate_npcs_immediate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "NPCGetGeneratorIndex": "0x80080170",
+        "NPCDeactivateImmediate": "0x800874C0",
+        "npcGetActive": "0x80077DA4",
+        "generatedID": "0x8011F8A8",
+        "gGobjArray": "0x8011EEFC",
+        "NPCAbortGenerator": "0x80080A60",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007ef44",
+      "sf2_prototype_size": 172,
+      "evidence": "January SYPHON.MAP names NPCGeneratorDeactivateNPCsImmediate at 0x8007ef44; relocation-masked prototype body maps uniquely to retail 0x80080288. Function and referenced global names are the MAP's original names. Authored C rebuilds all 172 retail bytes."
+    },
+    {
+      "name": "EGSMath_ValueLimitMagnitude",
+      "scope": "main_core",
+      "address": "0x80023E8C",
+      "size": 56,
+      "target_sha256": "a24e071f32c3dce5af9b14f8f816ee32e1a78b798ba80dbe645944db3e05f05a",
+      "source_path": "src/recovered/sf2_egsmath_value_limit_magnitude.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80023bd4",
+      "sf2_prototype_size": 56,
+      "evidence": "January SYPHON.MAP names EGSMath_ValueLimitMagnitude at 0x80023bd4; relocation-masked prototype body maps uniquely to retail 0x80023E8C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
+    },
+    {
+      "name": "iGameCameraGetFrameFromFrameNumber",
+      "scope": "main_core",
+      "address": "0x80031730",
+      "size": 96,
+      "target_sha256": "bfc7283c8299f20bf53cb66ef6275a8513440532b39bd6fde73ddc75f3e8efd5",
+      "source_path": "src/recovered/sf2_i_game_camera_get_frame_from_frame_number.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80031a30",
+      "sf2_prototype_size": 96,
+      "evidence": "January SYPHON.MAP names iGameCameraGetFrameFromFrameNumber at 0x80031a30; relocation-masked prototype body maps uniquely to retail 0x80031730. Function and referenced global names are the MAP's original names. Authored C rebuilds all 96 retail bytes."
+    },
+    {
+      "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
+      "scope": "main_core",
+      "address": "0x80027828",
+      "size": 116,
+      "target_sha256": "35a81d5da2aaa6da0257e225ebb8122b127608e87262024e626cad3e49b91eec",
+      "source_path": "src/recovered/sf2_egsgeometry_int_vector_get_angle_from_xzplane.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F63A4",
+        "ratan2": "0x800F02AC"
+      },
+      "sf2_prototype_address": "0x800278b0",
+      "sf2_prototype_size": 116,
+      "evidence": "January SYPHON.MAP names EGSGeometryINT_VectorGetAngleFromXZPlane at 0x800278b0; relocation-masked prototype body maps uniquely to retail 0x80027828. Function and referenced global names are the MAP's original names. Authored C rebuilds all 116 retail bytes."
+    },
+    {
+      "name": "ParticleFireSetTime",
+      "scope": "main_core",
+      "address": "0x80070FB4",
+      "size": 136,
+      "target_sha256": "b60cd109dbf01eb3c0104d34ba1a2e83984a511a58933cd598495b163921ea07",
+      "source_path": "src/recovered/sf2_particle_fire_set_time.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ParticleFindGroup": "0x80070934"
+      },
+      "sf2_prototype_address": "0x80070350",
+      "sf2_prototype_size": 136,
+      "evidence": "January SYPHON.MAP names ParticleFireSetTime at 0x80070350; relocation-masked prototype body maps uniquely to retail 0x80070FB4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 136 retail bytes."
+    },
+    {
+      "name": "NPCGetGeneratorSinglePointPath",
+      "scope": "main_core",
+      "address": "0x80080428",
+      "size": 144,
+      "target_sha256": "1a6a1349078a31799a573aca53275045690cd8957a3cd888f5cecdd00889d7cf",
+      "source_path": "src/recovered/sf2_npcget_generator_single_point_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "generatorInfo": "0x8011F5B8"
+      },
+      "sf2_prototype_address": "0x8007f0e4",
+      "sf2_prototype_size": 144,
+      "evidence": "January SYPHON.MAP names NPCGetGeneratorSinglePointPath at 0x8007f0e4; relocation-masked prototype body maps uniquely to retail 0x80080428. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
+    },
+    {
+      "name": "SpriteGetMulti",
+      "scope": "main_core",
+      "address": "0x80056C30",
+      "size": 160,
+      "target_sha256": "3ee9af22487024d3a92496ffe6640188249eeeea92bb2d8016c7da4f25daeff1",
+      "source_path": "src/recovered/sf2_sprite_get_multi.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SpriteGet": "0x80056B84"
+      },
+      "sf2_prototype_address": "0x800564f4",
+      "sf2_prototype_size": 160,
+      "evidence": "January SYPHON.MAP names SpriteGetMulti at 0x800564f4; relocation-masked prototype body maps uniquely to retail 0x80056C30. Function and referenced global names are the MAP's original names. Authored C rebuilds all 160 retail bytes."
+    },
+    {
+      "name": "ObjectSndGenStart",
+      "scope": "main_core",
+      "address": "0x800450A0",
+      "size": 196,
+      "target_sha256": "c9bca27b97ddbdff12735f69a5ee13b7eaf17576940f60ad2d73b2a92140b650",
+      "source_path": "src/recovered/sf2_object_snd_gen_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "ObjectPlaySong": "0x80044E38"
+      },
+      "sf2_prototype_address": "0x80044b34",
+      "sf2_prototype_size": 196,
+      "evidence": "January SYPHON.MAP names ObjectSndGenStart at 0x80044b34; relocation-masked prototype body maps uniquely to retail 0x800450A0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 196 retail bytes."
     }
   ]
 }
