@@ -30766,6 +30766,20 @@
       "sf2_prototype_address": "0x8004ec34",
       "sf2_prototype_size": 112,
       "evidence": "January SYPHON.MAP names iJoystickSetDeactivateDirInputMode at 0x8004ec34; relocation-masked prototype body matches 3 identical retail copies; this copy (retail 0x8004F2FC) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 112 retail bytes."
+    },
+    {
+      "name": "GameCameraShakeStop",
+      "scope": "main_core",
+      "address": "0x80036C38",
+      "size": 8,
+      "target_sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27",
+      "source_path": "src/recovered/sf2_game_camera_shake_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80036dd4",
+      "sf2_prototype_size": 8,
+      "evidence": "January SYPHON.MAP names GameCameraShakeStop at 0x80036dd4; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80036C38) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 8 retail bytes."
     }
   ]
 }
