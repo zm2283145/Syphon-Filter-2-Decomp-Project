@@ -25409,6 +25409,41 @@
       "sf2_prototype_address": "0x800335a8",
       "sf2_prototype_size": 360,
       "evidence": "January SYPHON.MAP names GameCameraGetDirectionToTarget at 0x800335a8; relocation-masked prototype body maps uniquely to retail 0x800332A8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 360 retail bytes."
+    },
+    {
+      "name": "NPCRemoveDead",
+      "scope": "main_core",
+      "address": "0x80081294",
+      "size": 368,
+      "target_sha256": "5656a52bde7cc41e8983113e7e9fc4033b40d72394b288310c442aea0a5f1b3b",
+      "source_path": "src/recovered/sf2_npcremove_dead.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "npcGetActive": "0x80077DA4",
+        "NPCDeactivateGenerated": "0x80080E14"
+      },
+      "sf2_prototype_address": "0x8007ff50",
+      "sf2_prototype_size": 368,
+      "evidence": "January SYPHON.MAP names NPCRemoveDead at 0x8007ff50; relocation-masked prototype body maps uniquely to retail 0x80081294. Function and referenced global names are the MAP's original names. Authored C rebuilds all 368 retail bytes."
+    },
+    {
+      "name": "PathObjectIsAtClosestPoint",
+      "scope": "main_core",
+      "address": "0x80039D5C",
+      "size": 368,
+      "target_sha256": "e4fc1e35249595f0e05b5b62673b9e80b858b704b25d958edf96e9a1a3326de4",
+      "source_path": "src/recovered/sf2_path_object_is_at_closest_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PathGetPoint": "0x80039C7C"
+      },
+      "sf2_prototype_address": "0x80039ef8",
+      "sf2_prototype_size": 368,
+      "evidence": "January SYPHON.MAP names PathObjectIsAtClosestPoint at 0x80039ef8; relocation-masked prototype body maps uniquely to retail 0x80039D5C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 368 retail bytes."
     }
   ]
 }
