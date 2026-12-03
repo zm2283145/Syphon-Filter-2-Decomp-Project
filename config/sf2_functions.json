@@ -33174,6 +33174,27 @@
       "sf2_prototype_address": "0x80085f44",
       "sf2_prototype_size": 136,
       "evidence": "January SYPHON.MAP names NPCActivateImmediate at 0x80085f44 (136 B); no masked byte hit (SF2 retail calls NPCActivate first and only shows/counts the NPC when it succeeds, 164 B); placed positionally between its resolved MAP neighbours NPCDeactivateImmediate and NPCDamagedByPC at retail 0x80087518. The callee 0x80086D4C is NPCActivate by MAP order (the slot after NPCListDelete) and by the prototype call; NPCNumActive is the MAP global at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
+    },
+    {
+      "name": "NPCKillParachuter",
+      "scope": "main_core",
+      "address": "0x800877EC",
+      "size": 292,
+      "target_sha256": "c0bcb4501528d45ebf56db64262665754194351b400561a06178e96f423e3d78",
+      "source_path": "src/recovered/sf2_npckill_parachuter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCShortScream": "0x80077948",
+        "DamageDestroyImmediately": "0x8008BA18",
+        "CASRequestAction": "0x80042CF4",
+        "NPCRadarRemove": "0x8007BB60",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "pcPos": "0x801340B4"
+      },
+      "sf2_prototype_address": "0x800861fc",
+      "sf2_prototype_size": 164,
+      "evidence": "January SYPHON.MAP names NPCKillParachuter at 0x800861fc (164 B); no masked byte hit (SF2 retail adds the fall-height scream test against pcPos and the collision-box removal, 292 B); placed positionally between its resolved MAP neighbours NPCFlashlightToggle and NPCRadio at retail 0x800877EC. Callees are the existing retail rows (NPCShortScream, DamageDestroyImmediately, CASRequestAction, NPCRadarRemove, CobjRemoveCollisionBoxGobj); pcPos is the existing pcPos symbol (0x801340B4, read at +4). Function and referenced global names are the MAP's original names. Authored C rebuilds all 292 retail bytes."
     }
   ]
 }
