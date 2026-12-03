@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 6.150374,
+    "fuzzy_match_percent": 6.2398343,
     "total_code": "1180416",
-    "matched_code": "72600",
-    "matched_code_percent": 6.1503744,
+    "matched_code": "73656",
+    "matched_code_percent": 6.239834,
     "total_data": "196888",
-    "matched_data": "70154",
-    "matched_data_percent": 35.631424,
-    "total_functions": 2432,
-    "matched_functions": 816,
-    "matched_functions_percent": 33.55263,
-    "total_units": 1370
+    "matched_data": "70586",
+    "matched_data_percent": 35.850838,
+    "total_functions": 2443,
+    "matched_functions": 846,
+    "matched_functions_percent": 34.629555,
+    "total_units": 1421
   },
   "units": [
     {
@@ -35845,18 +35845,18 @@
       }
     },
     {
-      "name": "Unrecovered_800EFC6C_800F3FF0",
+      "name": "Unrecovered_800EFC6C_800F042C",
       "measures": {
-        "total_code": "17284",
+        "total_code": "1984",
         "matched_data_percent": 100.0,
-        "total_functions": 54,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "17284",
+          "size": "1984",
           "metadata": {}
         }
       ],
@@ -35890,300 +35890,424 @@
           "size": "384",
           "metadata": {},
           "address": "1600"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "GsSetProjection",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F042C",
+          "name": ".text",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GsSetProjection",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1984"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/GsSetProjection.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F044C_800F0CEC",
+      "measures": {
+        "total_code": "2208",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2208",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800F044C",
           "size": "16",
           "metadata": {},
-          "address": "2016"
+          "address": "0"
         },
         {
           "name": "Unknown_800F045C",
           "size": "2192",
           "metadata": {},
-          "address": "2032"
-        },
+          "address": "16"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "GsDrawOt",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F0CEC",
-          "size": "48",
+          "name": ".text",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GsDrawOt",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4224"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/GsDrawOt.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F0D10_800F3FF0",
+      "measures": {
+        "total_code": "13024",
+        "matched_data_percent": 100.0,
+        "total_functions": 46,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "13024",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_800F0D10",
+          "size": "12",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_800F0D1C",
           "size": "224",
           "metadata": {},
-          "address": "4272"
+          "address": "12"
         },
         {
           "name": "Unknown_800F0DFC",
           "size": "164",
           "metadata": {},
-          "address": "4496"
+          "address": "236"
         },
         {
           "name": "Unknown_800F0EA0",
           "size": "172",
           "metadata": {},
-          "address": "4660"
+          "address": "400"
         },
         {
           "name": "Unknown_800F0F4C",
           "size": "352",
           "metadata": {},
-          "address": "4832"
+          "address": "572"
         },
         {
           "name": "Unknown_800F10AC",
           "size": "88",
           "metadata": {},
-          "address": "5184"
+          "address": "924"
         },
         {
           "name": "Unknown_800F1104",
           "size": "88",
           "metadata": {},
-          "address": "5272"
+          "address": "1012"
         },
         {
           "name": "Unknown_800F115C",
           "size": "28",
           "metadata": {},
-          "address": "5360"
+          "address": "1100"
         },
         {
           "name": "Unknown_800F1178",
           "size": "372",
           "metadata": {},
-          "address": "5388"
+          "address": "1128"
         },
         {
           "name": "Unknown_800F12EC",
           "size": "152",
           "metadata": {},
-          "address": "5760"
+          "address": "1500"
         },
         {
           "name": "Unknown_800F1384",
           "size": "104",
           "metadata": {},
-          "address": "5912"
+          "address": "1652"
         },
         {
           "name": "Unknown_800F13EC",
           "size": "284",
           "metadata": {},
-          "address": "6016"
+          "address": "1756"
         },
         {
           "name": "Unknown_800F1508",
           "size": "144",
           "metadata": {},
-          "address": "6300"
+          "address": "2040"
         },
         {
           "name": "Unknown_800F1598",
           "size": "192",
           "metadata": {},
-          "address": "6444"
+          "address": "2184"
         },
         {
           "name": "Unknown_800F1658",
           "size": "184",
           "metadata": {},
-          "address": "6636"
+          "address": "2376"
         },
         {
           "name": "Unknown_800F1710",
           "size": "172",
           "metadata": {},
-          "address": "6820"
+          "address": "2560"
         },
         {
           "name": "Unknown_800F17BC",
           "size": "112",
           "metadata": {},
-          "address": "6992"
+          "address": "2732"
         },
         {
           "name": "Unknown_800F182C",
           "size": "192",
           "metadata": {},
-          "address": "7104"
+          "address": "2844"
         },
         {
           "name": "Unknown_800F18EC",
           "size": "1272",
           "metadata": {},
-          "address": "7296"
+          "address": "3036"
         },
         {
           "name": "Unknown_800F1DE4",
           "size": "52",
           "metadata": {},
-          "address": "8568"
+          "address": "4308"
         },
         {
           "name": "Unknown_800F1E18",
           "size": "128",
           "metadata": {},
-          "address": "8620"
+          "address": "4360"
         },
         {
           "name": "Unknown_800F1E98",
           "size": "568",
           "metadata": {},
-          "address": "8748"
+          "address": "4488"
         },
         {
           "name": "Unknown_800F20D0",
           "size": "624",
           "metadata": {},
-          "address": "9316"
+          "address": "5056"
         },
         {
           "name": "Unknown_800F2340",
           "size": "32",
           "metadata": {},
-          "address": "9940"
+          "address": "5680"
         },
         {
           "name": "Unknown_800F2360",
           "size": "152",
           "metadata": {},
-          "address": "9972"
+          "address": "5712"
         },
         {
           "name": "Unknown_800F23F8",
           "size": "152",
           "metadata": {},
-          "address": "10124"
+          "address": "5864"
         },
         {
           "name": "Unknown_800F2490",
           "size": "28",
           "metadata": {},
-          "address": "10276"
+          "address": "6016"
         },
         {
           "name": "Unknown_800F24AC",
           "size": "2268",
           "metadata": {},
-          "address": "10304"
+          "address": "6044"
         },
         {
           "name": "Unknown_800F2D88",
           "size": "72",
           "metadata": {},
-          "address": "12572"
+          "address": "8312"
         },
         {
           "name": "Unknown_800F2DD0",
           "size": "84",
           "metadata": {},
-          "address": "12644"
+          "address": "8384"
         },
         {
           "name": "Unknown_800F2E24",
           "size": "688",
           "metadata": {},
-          "address": "12728"
+          "address": "8468"
         },
         {
           "name": "Unknown_800F30D4",
           "size": "608",
           "metadata": {},
-          "address": "13416"
+          "address": "9156"
         },
         {
           "name": "Unknown_800F3334",
           "size": "652",
           "metadata": {},
-          "address": "14024"
+          "address": "9764"
         },
         {
           "name": "Unknown_800F35C0",
           "size": "52",
           "metadata": {},
-          "address": "14676"
+          "address": "10416"
         },
         {
           "name": "Unknown_800F35F4",
           "size": "324",
           "metadata": {},
-          "address": "14728"
+          "address": "10468"
         },
         {
           "name": "Unknown_800F3738",
           "size": "200",
           "metadata": {},
-          "address": "15052"
+          "address": "10792"
         },
         {
           "name": "Unknown_800F3800",
           "size": "40",
           "metadata": {},
-          "address": "15252"
+          "address": "10992"
         },
         {
           "name": "Unknown_800F3828",
           "size": "160",
           "metadata": {},
-          "address": "15292"
+          "address": "11032"
         },
         {
           "name": "Unknown_800F38C8",
           "size": "128",
           "metadata": {},
-          "address": "15452"
+          "address": "11192"
         },
         {
           "name": "Unknown_800F3948",
           "size": "96",
           "metadata": {},
-          "address": "15580"
+          "address": "11320"
         },
         {
           "name": "Unknown_800F39A8",
           "size": "384",
           "metadata": {},
-          "address": "15676"
+          "address": "11416"
         },
         {
           "name": "Unknown_800F3B28",
           "size": "176",
           "metadata": {},
-          "address": "16060"
+          "address": "11800"
         },
         {
           "name": "Unknown_800F3BD8",
           "size": "116",
           "metadata": {},
-          "address": "16236"
+          "address": "11976"
         },
         {
           "name": "Unknown_800F3C4C",
           "size": "284",
           "metadata": {},
-          "address": "16352"
+          "address": "12092"
         },
         {
           "name": "Unknown_800F3D68",
           "size": "104",
           "metadata": {},
-          "address": "16636"
+          "address": "12376"
         },
         {
           "name": "Unknown_800F3DD0",
           "size": "544",
           "metadata": {},
-          "address": "16740"
+          "address": "12480"
         }
       ],
       "metadata": {
@@ -36418,18 +36542,18 @@
       }
     },
     {
-      "name": "Unrecovered_800F489C_800F4CB4",
+      "name": "Unrecovered_800F489C_800F4BC0",
       "measures": {
-        "total_code": "1048",
+        "total_code": "804",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1048",
+          "size": "804",
           "metadata": {}
         }
       ],
@@ -36463,30 +36587,6 @@
           "size": "192",
           "metadata": {},
           "address": "612"
-        },
-        {
-          "name": "Unknown_800F4BC0",
-          "size": "48",
-          "metadata": {},
-          "address": "804"
-        },
-        {
-          "name": "Unknown_800F4BF0",
-          "size": "48",
-          "metadata": {},
-          "address": "852"
-        },
-        {
-          "name": "Unknown_800F4C20",
-          "size": "48",
-          "metadata": {},
-          "address": "900"
-        },
-        {
-          "name": "Unknown_800F4C50",
-          "size": "100",
-          "metadata": {},
-          "address": "948"
         }
       ],
       "metadata": {
@@ -36495,6 +36595,194 @@
           "main_sdk"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "ResetCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ResetCallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/ResetCallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "InterruptCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InterruptCallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/InterruptCallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "DMACallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DMACallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/DMACallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F4C50_800F4C84",
+      "measures": {
+        "total_code": "52",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "52",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_800F4C50",
+          "size": "52",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "VSyncCallbacks",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "VSyncCallbacks",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/VSyncCallbacks.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
       }
     },
     {
@@ -36537,18 +36825,18 @@
       }
     },
     {
-      "name": "Unrecovered_800F4CC4_800F5D1C",
+      "name": "Unrecovered_800F4CC4_800F5868",
       "measures": {
-        "total_code": "4184",
+        "total_code": "2980",
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4184",
+          "size": "2980",
           "metadata": {}
         }
       ],
@@ -36582,60 +36870,6 @@
           "size": "932",
           "metadata": {},
           "address": "2048"
-        },
-        {
-          "name": "Unknown_800F5868",
-          "size": "32",
-          "metadata": {},
-          "address": "2980"
-        },
-        {
-          "name": "Unknown_800F5888",
-          "size": "204",
-          "metadata": {},
-          "address": "3012"
-        },
-        {
-          "name": "Unknown_800F5954",
-          "size": "460",
-          "metadata": {},
-          "address": "3216"
-        },
-        {
-          "name": "Unknown_800F5B20",
-          "size": "56",
-          "metadata": {},
-          "address": "3676"
-        },
-        {
-          "name": "Unknown_800F5B58",
-          "size": "84",
-          "metadata": {},
-          "address": "3732"
-        },
-        {
-          "name": "Unknown_800F5BAC",
-          "size": "144",
-          "metadata": {},
-          "address": "3816"
-        },
-        {
-          "name": "Unknown_800F5C3C",
-          "size": "192",
-          "metadata": {},
-          "address": "3960"
-        },
-        {
-          "name": "Unknown_800F5CFC",
-          "size": "16",
-          "metadata": {},
-          "address": "4152"
-        },
-        {
-          "name": "Unknown_800F5D0C",
-          "size": "16",
-          "metadata": {},
-          "address": "4168"
         }
       ],
       "metadata": {
@@ -36644,6 +36878,185 @@
           "main_sdk"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "PadStartCom",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PadStartCom",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/PadStartCom.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F5888_800F5CFC",
+      "measures": {
+        "total_code": "1140",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1140",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_800F5888",
+          "size": "204",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "Unknown_800F5954",
+          "size": "460",
+          "metadata": {},
+          "address": "204"
+        },
+        {
+          "name": "Unknown_800F5B20",
+          "size": "56",
+          "metadata": {},
+          "address": "664"
+        },
+        {
+          "name": "Unknown_800F5B58",
+          "size": "84",
+          "metadata": {},
+          "address": "720"
+        },
+        {
+          "name": "Unknown_800F5BAC",
+          "size": "144",
+          "metadata": {},
+          "address": "804"
+        },
+        {
+          "name": "Unknown_800F5C3C",
+          "size": "192",
+          "metadata": {},
+          "address": "948"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "CdStatus",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdStatus",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdStatus.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdMode",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdMode.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
       }
     },
     {
@@ -36686,105 +37099,401 @@
       }
     },
     {
-      "name": "Unrecovered_800F5D28_800F6228",
+      "name": "CdFlush",
       "measures": {
-        "total_code": "1280",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1280",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800F5D28",
+          "name": "CdFlush",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdFlush.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdSync",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F5D48",
+          "name": ".text",
           "size": "32",
-          "metadata": {},
-          "address": "32"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800F5D68",
+          "name": "CdSync",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "64"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdSync.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdReady",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdReady",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdReady.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F5D88_800F616C",
+      "measures": {
+        "total_code": "996",
+        "matched_data_percent": 100.0,
+        "total_functions": 5,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "996",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800F5D88",
           "size": "20",
           "metadata": {},
-          "address": "96"
+          "address": "0"
         },
         {
           "name": "Unknown_800F5D9C",
           "size": "20",
           "metadata": {},
-          "address": "116"
+          "address": "20"
         },
         {
           "name": "Unknown_800F5DB0",
           "size": "316",
           "metadata": {},
-          "address": "136"
+          "address": "40"
         },
         {
           "name": "Unknown_800F5EEC",
           "size": "308",
           "metadata": {},
-          "address": "452"
+          "address": "356"
         },
         {
           "name": "Unknown_800F6020",
           "size": "332",
           "metadata": {},
-          "address": "760"
-        },
+          "address": "664"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "CdMix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F616C",
+          "name": ".text",
           "size": "32",
-          "metadata": {},
-          "address": "1092"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800F618C",
+          "name": "CdMix",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1124"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdMix.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdGetSector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F61AC",
+          "name": ".text",
           "size": "32",
-          "metadata": {},
-          "address": "1156"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800F61CC",
+          "name": "CdGetSector",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdGetSector.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdGetSector2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdGetSector2",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdGetSector2.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdDataCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "36",
-          "metadata": {},
-          "address": "1188"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_800F61F0",
+          "name": "CdDataCallback",
           "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1224"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdDataCallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "CdDataSync",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdDataSync",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdDataSync.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F6210_800F6228",
+      "measures": {
+        "total_code": "24",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "24",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_800F6210",
+          "size": "4",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_800F6214",
           "size": "20",
           "metadata": {},
-          "address": "1260"
+          "address": "4"
         }
       ],
       "metadata": {
@@ -36918,18 +37627,18 @@
       }
     },
     {
-      "name": "Unrecovered_800F63A4_800F8268",
+      "name": "Unrecovered_800F63A4_800F6574",
       "measures": {
-        "total_code": "7876",
+        "total_code": "464",
         "matched_data_percent": 100.0,
-        "total_functions": 26,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "7876",
+          "size": "464",
           "metadata": {}
         }
       ],
@@ -36951,144 +37660,203 @@
           "size": "160",
           "metadata": {},
           "address": "304"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "rsin",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_800F6574",
+          "name": ".text",
           "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "rsin",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "464"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/rsin.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800F65B0_800F8268",
+      "measures": {
+        "total_code": "7352",
+        "matched_data_percent": 100.0,
+        "total_functions": 22,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "7352",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800F65B0",
           "size": "148",
           "metadata": {},
-          "address": "524"
+          "address": "0"
         },
         {
           "name": "Unknown_800F6644",
           "size": "440",
           "metadata": {},
-          "address": "672"
+          "address": "148"
         },
         {
           "name": "Unknown_800F67FC",
           "size": "284",
           "metadata": {},
-          "address": "1112"
+          "address": "588"
         },
         {
           "name": "Unknown_800F6918",
           "size": "592",
           "metadata": {},
-          "address": "1396"
+          "address": "872"
         },
         {
           "name": "Unknown_800F6B68",
           "size": "656",
           "metadata": {},
-          "address": "1988"
+          "address": "1464"
         },
         {
           "name": "Unknown_800F6DF8",
           "size": "272",
           "metadata": {},
-          "address": "2644"
+          "address": "2120"
         },
         {
           "name": "Unknown_800F6F08",
           "size": "240",
           "metadata": {},
-          "address": "2916"
+          "address": "2392"
         },
         {
           "name": "Unknown_800F6FF8",
           "size": "904",
           "metadata": {},
-          "address": "3156"
+          "address": "2632"
         },
         {
           "name": "Unknown_800F7380",
           "size": "488",
           "metadata": {},
-          "address": "4060"
+          "address": "3536"
         },
         {
           "name": "Unknown_800F7568",
           "size": "412",
           "metadata": {},
-          "address": "4548"
+          "address": "4024"
         },
         {
           "name": "Unknown_800F7704",
           "size": "260",
           "metadata": {},
-          "address": "4960"
+          "address": "4436"
         },
         {
           "name": "Unknown_800F7808",
           "size": "176",
           "metadata": {},
-          "address": "5220"
+          "address": "4696"
         },
         {
           "name": "Unknown_800F78B8",
           "size": "728",
           "metadata": {},
-          "address": "5396"
+          "address": "4872"
         },
         {
           "name": "Unknown_800F7B90",
           "size": "32",
           "metadata": {},
-          "address": "6124"
+          "address": "5600"
         },
         {
           "name": "Unknown_800F7BB0",
           "size": "708",
           "metadata": {},
-          "address": "6156"
+          "address": "5632"
         },
         {
           "name": "Unknown_800F7E74",
           "size": "164",
           "metadata": {},
-          "address": "6864"
+          "address": "6340"
         },
         {
           "name": "Unknown_800F7F18",
           "size": "668",
           "metadata": {},
-          "address": "7028"
+          "address": "6504"
         },
         {
           "name": "Unknown_800F81B4",
           "size": "116",
           "metadata": {},
-          "address": "7696"
+          "address": "7172"
         },
         {
           "name": "Unknown_800F8228",
           "size": "16",
           "metadata": {},
-          "address": "7812"
+          "address": "7288"
         },
         {
           "name": "Unknown_800F8238",
           "size": "16",
           "metadata": {},
-          "address": "7828"
+          "address": "7304"
         },
         {
           "name": "Unknown_800F8248",
           "size": "16",
           "metadata": {},
-          "address": "7844"
+          "address": "7320"
         },
         {
           "name": "Unknown_800F8258",
           "size": "16",
           "metadata": {},
-          "address": "7860"
+          "address": "7336"
         }
       ],
       "metadata": {
@@ -39286,18 +40054,18 @@
       }
     },
     {
-      "name": "Unrecovered_80100D94_80104B40",
+      "name": "Unrecovered_80100D94_80102408",
       "measures": {
-        "total_code": "15788",
+        "total_code": "5748",
         "matched_data_percent": 100.0,
-        "total_functions": 59,
+        "total_functions": 30,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15788",
+          "size": "5748",
           "metadata": {}
         }
       ],
@@ -39481,180 +40249,239 @@
           "size": "16",
           "metadata": {},
           "address": "5732"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "_padSetAct",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80102408",
+          "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_padSetAct",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5748"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/_padSetAct.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80102414_80104B40",
+      "measures": {
+        "total_code": "10028",
+        "matched_data_percent": 100.0,
+        "total_functions": 28,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "10028",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80102414",
           "size": "132",
           "metadata": {},
-          "address": "5760"
+          "address": "0"
         },
         {
           "name": "Unknown_80102498",
           "size": "624",
           "metadata": {},
-          "address": "5892"
+          "address": "132"
         },
         {
           "name": "Unknown_80102708",
           "size": "56",
           "metadata": {},
-          "address": "6516"
+          "address": "756"
         },
         {
           "name": "Unknown_80102740",
           "size": "1396",
           "metadata": {},
-          "address": "6572"
+          "address": "812"
         },
         {
           "name": "Unknown_80102CB4",
           "size": "332",
           "metadata": {},
-          "address": "7968"
+          "address": "2208"
         },
         {
           "name": "Unknown_80102E00",
           "size": "32",
           "metadata": {},
-          "address": "8300"
+          "address": "2540"
         },
         {
           "name": "Unknown_80102E20",
           "size": "20",
           "metadata": {},
-          "address": "8332"
+          "address": "2572"
         },
         {
           "name": "Unknown_80102E34",
           "size": "32",
           "metadata": {},
-          "address": "8352"
+          "address": "2592"
         },
         {
           "name": "Unknown_80102E54",
           "size": "32",
           "metadata": {},
-          "address": "8384"
+          "address": "2624"
         },
         {
           "name": "Unknown_80102E74",
           "size": "32",
           "metadata": {},
-          "address": "8416"
+          "address": "2656"
         },
         {
           "name": "Unknown_80102E94",
           "size": "40",
           "metadata": {},
-          "address": "8448"
+          "address": "2688"
         },
         {
           "name": "Unknown_80102EBC",
           "size": "1380",
           "metadata": {},
-          "address": "8488"
+          "address": "2728"
         },
         {
           "name": "Unknown_80103420",
           "size": "640",
           "metadata": {},
-          "address": "9868"
+          "address": "4108"
         },
         {
           "name": "Unknown_801036A0",
           "size": "712",
           "metadata": {},
-          "address": "10508"
+          "address": "4748"
         },
         {
           "name": "Unknown_80103968",
           "size": "1036",
           "metadata": {},
-          "address": "11220"
+          "address": "5460"
         },
         {
           "name": "Unknown_80103D74",
           "size": "136",
           "metadata": {},
-          "address": "12256"
+          "address": "6496"
         },
         {
           "name": "Unknown_80103DFC",
           "size": "212",
           "metadata": {},
-          "address": "12392"
+          "address": "6632"
         },
         {
           "name": "Unknown_80103ED0",
           "size": "240",
           "metadata": {},
-          "address": "12604"
+          "address": "6844"
         },
         {
           "name": "Unknown_80103FC0",
           "size": "480",
           "metadata": {},
-          "address": "12844"
+          "address": "7084"
         },
         {
           "name": "Unknown_801041A0",
           "size": "360",
           "metadata": {},
-          "address": "13324"
+          "address": "7564"
         },
         {
           "name": "Unknown_80104308",
           "size": "256",
           "metadata": {},
-          "address": "13684"
+          "address": "7924"
         },
         {
           "name": "Unknown_80104408",
           "size": "472",
           "metadata": {},
-          "address": "13940"
+          "address": "8180"
         },
         {
           "name": "Unknown_801045E0",
           "size": "36",
           "metadata": {},
-          "address": "14412"
+          "address": "8652"
         },
         {
           "name": "Unknown_80104604",
           "size": "96",
           "metadata": {},
-          "address": "14448"
+          "address": "8688"
         },
         {
           "name": "Unknown_80104664",
           "size": "192",
           "metadata": {},
-          "address": "14544"
+          "address": "8784"
         },
         {
           "name": "Unknown_80104724",
           "size": "140",
           "metadata": {},
-          "address": "14736"
+          "address": "8976"
         },
         {
           "name": "Unknown_801047B0",
           "size": "16",
           "metadata": {},
-          "address": "14876"
+          "address": "9116"
         },
         {
           "name": "Unknown_801047C0",
           "size": "896",
           "metadata": {},
-          "address": "14892"
+          "address": "9132"
         }
       ],
       "metadata": {
@@ -39735,18 +40562,18 @@
       }
     },
     {
-      "name": "Unrecovered_80104D3C_80104E0C",
+      "name": "Unrecovered_80104D3C_80104D6C",
       "measures": {
-        "total_code": "208",
+        "total_code": "48",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "208",
+          "size": "48",
           "metadata": {}
         }
       ],
@@ -39756,24 +40583,155 @@
           "size": "48",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SpuSetCommonCDMix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "64",
+        "matched_code": "64",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80104D6C",
+          "name": ".text",
           "size": "64",
-          "metadata": {},
-          "address": "48"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_80104DAC",
+          "name": "SpuSetCommonCDMix",
           "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "112"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuSetCommonCDMix.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "SpuSetCommonCDReverb",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "64",
+        "matched_code": "64",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80104DEC",
-          "size": "32",
+          "name": ".text",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SpuSetCommonCDReverb",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "176"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuSetCommonCDReverb.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "SpuSetCommonCDVolume",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SpuSetCommonCDVolume",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuSetCommonCDVolume.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80104E04_80104E0C",
+      "measures": {
+        "total_code": "8",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80104E04",
+          "size": "8",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -40164,25 +41122,64 @@
       }
     },
     {
-      "name": "Unrecovered_8010587C_801087DC",
+      "name": "SpuInit",
       "measures": {
-        "total_code": "12128",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 42,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "12128",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8010587C",
-          "size": "48",
+          "name": "SpuInit",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuInit.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8010589C_8010595C",
+      "measures": {
+        "total_code": "192",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "192",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_8010589C",
+          "size": "16",
           "metadata": {},
           "address": "0"
         },
@@ -40190,247 +41187,696 @@
           "name": "Unknown_801058AC",
           "size": "176",
           "metadata": {},
-          "address": "48"
-        },
+          "address": "16"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SpuSetCommonMasterVolume",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8010595C",
-          "size": "32",
+          "name": ".text",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SpuSetCommonMasterVolume",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "224"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuSetCommonMasterVolume.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80105978_801059DC",
+      "measures": {
+        "total_code": "100",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "100",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80105978",
+          "size": "4",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_8010597C",
           "size": "96",
           "metadata": {},
-          "address": "256"
-        },
+          "address": "4"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SpuSetTransferCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_801059DC",
-          "size": "48",
+          "name": ".text",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SpuSetTransferCallback",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "352"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuSetTransferCallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80105A00_80105C5C",
+      "measures": {
+        "total_code": "604",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "604",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80105A00",
+          "size": "12",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_80105A0C",
           "size": "144",
           "metadata": {},
-          "address": "400"
+          "address": "12"
         },
         {
           "name": "Unknown_80105A9C",
           "size": "448",
           "metadata": {},
-          "address": "544"
-        },
+          "address": "156"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SpuSetReverbVoice",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80105C5C",
-          "size": "48",
+          "name": ".text",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SpuSetReverbVoice",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "992"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuSetReverbVoice.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80105C80_801065E0",
+      "measures": {
+        "total_code": "2400",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2400",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80105C80",
+          "size": "12",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_80105C8C",
           "size": "2304",
           "metadata": {},
-          "address": "1040"
+          "address": "12"
         },
         {
           "name": "Unknown_8010658C",
           "size": "64",
           "metadata": {},
-          "address": "3344"
+          "address": "2316"
         },
         {
           "name": "Unknown_801065CC",
           "size": "20",
           "metadata": {},
-          "address": "3408"
-        },
+          "address": "2380"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "DsDataCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_801065E0",
+          "name": ".text",
           "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DsDataCallback",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3428"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/DsDataCallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80106604_80107204",
+      "measures": {
+        "total_code": "3072",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3072",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80106604",
           "size": "416",
           "metadata": {},
-          "address": "3464"
+          "address": "0"
         },
         {
           "name": "Unknown_801067A4",
           "size": "208",
           "metadata": {},
-          "address": "3880"
+          "address": "416"
         },
         {
           "name": "Unknown_80106874",
           "size": "464",
           "metadata": {},
-          "address": "4088"
+          "address": "624"
         },
         {
           "name": "Unknown_80106A44",
           "size": "40",
           "metadata": {},
-          "address": "4552"
+          "address": "1088"
         },
         {
           "name": "Unknown_80106A6C",
           "size": "136",
           "metadata": {},
-          "address": "4592"
+          "address": "1128"
         },
         {
           "name": "Unknown_80106AF4",
           "size": "16",
           "metadata": {},
-          "address": "4728"
+          "address": "1264"
         },
         {
           "name": "Unknown_80106B04",
           "size": "16",
           "metadata": {},
-          "address": "4744"
+          "address": "1280"
         },
         {
           "name": "Unknown_80106B14",
           "size": "32",
           "metadata": {},
-          "address": "4760"
+          "address": "1296"
         },
         {
           "name": "Unknown_80106B34",
-          "size": "1760",
+          "size": "1744",
           "metadata": {},
-          "address": "4792"
-        },
+          "address": "1328"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "ReadInitPadFlag",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ReadInitPadFlag",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/ReadInitPadFlag.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80107214_80107C0C",
+      "measures": {
+        "total_code": "2552",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2552",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_80107214",
           "size": "640",
           "metadata": {},
-          "address": "6552"
+          "address": "0"
         },
         {
           "name": "Unknown_80107494",
           "size": "636",
           "metadata": {},
-          "address": "7192"
+          "address": "640"
         },
         {
           "name": "Unknown_80107710",
           "size": "640",
           "metadata": {},
-          "address": "7828"
+          "address": "1276"
         },
         {
           "name": "Unknown_80107990",
           "size": "132",
           "metadata": {},
-          "address": "8468"
+          "address": "1916"
         },
         {
           "name": "Unknown_80107A14",
           "size": "68",
           "metadata": {},
-          "address": "8600"
+          "address": "2048"
         },
         {
           "name": "Unknown_80107A58",
           "size": "252",
           "metadata": {},
-          "address": "8668"
+          "address": "2116"
         },
         {
           "name": "Unknown_80107B54",
           "size": "40",
           "metadata": {},
-          "address": "8920"
+          "address": "2368"
         },
         {
           "name": "Unknown_80107B7C",
           "size": "40",
           "metadata": {},
-          "address": "8960"
+          "address": "2408"
         },
         {
           "name": "Unknown_80107BA4",
           "size": "104",
           "metadata": {},
-          "address": "9000"
-        },
+          "address": "2448"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SpuGetVoiceEnvelope",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80107C0C",
-          "size": "32",
+          "name": ".text",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SpuGetVoiceEnvelope",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "9104"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/SpuGetVoiceEnvelope.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80107C28_80107D8C",
+      "measures": {
+        "total_code": "356",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "356",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80107C28",
+          "size": "4",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_80107C2C",
           "size": "232",
           "metadata": {},
-          "address": "9136"
+          "address": "4"
         },
         {
           "name": "Unknown_80107D14",
           "size": "120",
           "metadata": {},
-          "address": "9368"
-        },
+          "address": "236"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "_SpuDataCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_80107D8C",
-          "size": "48",
+          "name": ".text",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_SpuDataCallback",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "9488"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/_SpuDataCallback.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_80107DB0_801087DC",
+      "measures": {
+        "total_code": "2604",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2604",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_80107DB0",
+          "size": "12",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "Unknown_80107DBC",
           "size": "208",
           "metadata": {},
-          "address": "9536"
+          "address": "12"
         },
         {
           "name": "Unknown_80107E8C",
           "size": "720",
           "metadata": {},
-          "address": "9744"
+          "address": "220"
         },
         {
           "name": "Unknown_8010815C",
           "size": "32",
           "metadata": {},
-          "address": "10464"
+          "address": "940"
         },
         {
           "name": "Unknown_8010817C",
           "size": "144",
           "metadata": {},
-          "address": "10496"
+          "address": "972"
         },
         {
           "name": "Unknown_8010820C",
           "size": "16",
           "metadata": {},
-          "address": "10640"
+          "address": "1116"
         },
         {
           "name": "Unknown_8010821C",
           "size": "1232",
           "metadata": {},
-          "address": "10656"
+          "address": "1132"
         },
         {
           "name": "Unknown_801086EC",
           "size": "224",
           "metadata": {},
-          "address": "11888"
+          "address": "2364"
         },
         {
           "name": "Unknown_801087CC",
           "size": "16",
           "metadata": {},
-          "address": "12112"
+          "address": "2588"
         }
       ],
       "metadata": {
@@ -53452,11 +54898,11 @@
       }
     },
     {
-      "name": "UnrecoveredData_rdata_801087DC_8010913C",
+      "name": "UnrecoveredData_rdata_801087DC_801088E0",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
-        "total_data": "2400",
+        "total_data": "260",
         "matched_functions_percent": 100.0,
         "complete_code_percent": 100.0,
         "total_units": 1,
@@ -53466,7 +54912,62 @@
       "sections": [
         {
           "name": ".data",
-          "size": "2400",
+          "size": "260",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_data",
+          "main_data_rdata"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "MainRdataEGSMathConstants",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "144",
+        "matched_data": "144",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "source_path": "src/data/egs_math_constants.c",
+        "progress_categories": [
+          "main_data",
+          "main_data_rdata"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredData_rdata_80108970_8010913C",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "1996",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1,
+        "matched_data": "0",
+        "matched_data_percent": 0.0
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "1996",
           "metadata": {}
         }
       ],
@@ -53562,11 +55063,11 @@
       }
     },
     {
-      "name": "UnrecoveredData_rdata_80109E28_8010C1E4",
+      "name": "UnrecoveredData_rdata_80109E28_8010A490",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
-        "total_data": "9148",
+        "total_data": "1640",
         "matched_functions_percent": 100.0,
         "complete_code_percent": 100.0,
         "total_units": 1,
@@ -53576,7 +55077,117 @@
       "sections": [
         {
           "name": ".data",
-          "size": "9148",
+          "size": "1640",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_data",
+          "main_data_rdata"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "MainRdataBarRGB",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_data": "16",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "source_path": "src/data/bar_rgb.c",
+        "progress_categories": [
+          "main_data",
+          "main_data_rdata"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredData_rdata_8010A4A0_8010AC30",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "1936",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1,
+        "matched_data": "0",
+        "matched_data_percent": 0.0
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "1936",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_data",
+          "main_data_rdata"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "MainRdataTextCoords",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "272",
+        "matched_data": "272",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "272",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "source_path": "src/data/text_letter_coords.c",
+        "progress_categories": [
+          "main_data",
+          "main_data_rdata"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredData_rdata_8010AD40_8010C1E4",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "5284",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1,
+        "matched_data": "0",
+        "matched_data_percent": 0.0
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "5284",
           "metadata": {}
         }
       ],
@@ -55548,16 +57159,16 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 5.158476,
+        "fuzzy_match_percent": 5.262227,
         "total_code": "1017820",
-        "matched_code": "52504",
-        "matched_code_percent": 5.158476,
+        "matched_code": "53560",
+        "matched_code_percent": 5.262227,
         "matched_data_percent": 100.0,
-        "total_functions": 2116,
-        "matched_functions": 622,
-        "matched_functions_percent": 29.395086,
+        "total_functions": 2127,
+        "matched_functions": 652,
+        "matched_functions_percent": 30.653503,
         "complete_data_percent": 100.0,
-        "total_units": 934
+        "total_units": 979
       }
     },
     {
@@ -55949,11 +57560,11 @@
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
         "total_data": "93360",
-        "matched_data": "68122",
-        "matched_data_percent": 72.96701,
+        "matched_data": "68554",
+        "matched_data_percent": 73.42973,
         "matched_functions_percent": 100.0,
         "complete_code_percent": 100.0,
-        "total_units": 51
+        "total_units": 57
       }
     },
     {
@@ -55963,11 +57574,11 @@
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
         "total_data": "14856",
-        "matched_data": "2145",
-        "matched_data_percent": 14.438611,
+        "matched_data": "2577",
+        "matched_data_percent": 17.346527,
         "matched_functions_percent": 100.0,
         "complete_code_percent": 100.0,
-        "total_units": 5
+        "total_units": 11
       }
     },
     {
@@ -56002,16 +57613,16 @@
       "id": "main_sdk",
       "name": "Main executable SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 1.2022592,
+        "fuzzy_match_percent": 2.6785214,
         "total_code": "71532",
-        "matched_code": "860",
-        "matched_code_percent": 1.2022591,
+        "matched_code": "1916",
+        "matched_code_percent": 2.6785216,
         "matched_data_percent": 100.0,
-        "total_functions": 285,
-        "matched_functions": 11,
-        "matched_functions_percent": 3.8596492,
+        "total_functions": 296,
+        "matched_functions": 41,
+        "matched_functions_percent": 13.851352,
         "complete_data_percent": 100.0,
-        "total_units": 28
+        "total_units": 73
       }
     },
     {

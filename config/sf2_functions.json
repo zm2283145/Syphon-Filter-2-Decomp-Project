@@ -16226,6 +16226,394 @@
       "sf2_prototype_address": "0x8004041c",
       "sf2_prototype_size": 52,
       "evidence": "January SYPHON.MAP names WeaponStartThrowGrenade at 0x8004041c; relocation-masked prototype body maps uniquely to retail 0x8004092C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 52 retail bytes."
+    },
+    {
+      "name": "_padSetAct",
+      "scope": "main_core",
+      "address": "0x80102408",
+      "size": 12,
+      "target_sha256": "223c2878731da8ce91e18d2701c2c6e3b44145cc3a7958ca01a0cfaaaa03bf13",
+      "source_path": "src/sdk/_padSetAct.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine _padSetAct named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "_SpuDataCallback",
+      "scope": "main_core",
+      "address": "0x80107D8C",
+      "size": 36,
+      "target_sha256": "c247ab3268b39f64f4f774dbe8fa6c9df0bb2f6b3f3f30e8fa9776641aa1f14a",
+      "source_path": "src/sdk/_SpuDataCallback.c",
+      "linker_symbols": {
+        "DMACallback": "0x800F4C20"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine _SpuDataCallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdDataCallback",
+      "scope": "main_core",
+      "address": "0x800F61CC",
+      "size": 36,
+      "target_sha256": "9adad67e9acf88ec6c3ef7969651222c94371b0909878042b95f1108ef37bdb8",
+      "source_path": "src/sdk/CdDataCallback.c",
+      "linker_symbols": {
+        "DMACallback": "0x800F4C20"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdDataCallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdDataSync",
+      "scope": "main_core",
+      "address": "0x800F61F0",
+      "size": 32,
+      "target_sha256": "a3c692c29606781cf7a2b4fb67380cbef649915cebccb9dc02fa8c020db19ec0",
+      "source_path": "src/sdk/CdDataSync.c",
+      "linker_symbols": {
+        "CD_datasync": "0x801041A0"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdDataSync named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdFlush",
+      "scope": "main_core",
+      "address": "0x800F5D28",
+      "size": 32,
+      "target_sha256": "575d5b53f23d82f8a0a3d0ebe284bb411360dd10cd9792d304fee69ae26bf9dd",
+      "source_path": "src/sdk/CdFlush.c",
+      "linker_symbols": {
+        "CD_flush": "0x80103DFC"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdFlush named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdGetSector",
+      "scope": "main_core",
+      "address": "0x800F618C",
+      "size": 32,
+      "target_sha256": "0cc6eac28db59f57b7ec9eaf1665b39ac3d06f79fb96bd7fccc00ddf43579618",
+      "source_path": "src/sdk/CdGetSector.c",
+      "linker_symbols": {
+        "CD_getsector": "0x80104308"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdGetSector named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdGetSector2",
+      "scope": "main_core",
+      "address": "0x800F61AC",
+      "size": 32,
+      "target_sha256": "0dbc551b91557d95a1763361bc3c5cb88a8876df8bc5c052a56b74f699287070",
+      "source_path": "src/sdk/CdGetSector2.c",
+      "linker_symbols": {
+        "CD_getsector2": "0x80104408"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdGetSector2 named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdMix",
+      "scope": "main_core",
+      "address": "0x800F616C",
+      "size": 32,
+      "target_sha256": "ea0eef7e77ef341e15e7a2dcc34158b7540305c7d1a02e84eebf6988ff7e89a8",
+      "source_path": "src/sdk/CdMix.c",
+      "linker_symbols": {
+        "CD_vol": "0x80103D74"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdMix named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdMode",
+      "scope": "main_core",
+      "address": "0x800F5D0C",
+      "size": 16,
+      "target_sha256": "d0a12a1998061cdacb6525a373d73b7ba404a80910d6331af98365a99781022f",
+      "source_path": "src/sdk/CdMode.c",
+      "linker_symbols": {
+        "CD_mode": "0x8011D1D8"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdMode named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdReady",
+      "scope": "main_core",
+      "address": "0x800F5D68",
+      "size": 32,
+      "target_sha256": "115177bfa0fcc1668fe4ca5a08c51d8103a68ce5d7fd3adba28f2227e5022e0a",
+      "source_path": "src/sdk/CdReady.c",
+      "linker_symbols": {
+        "CD_ready": "0x801036A0"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdReady named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdStatus",
+      "scope": "main_core",
+      "address": "0x800F5CFC",
+      "size": 16,
+      "target_sha256": "9efa44058c7752812587c5f8e833ed77b7e7f566581f5bdb2c878619b1409a12",
+      "source_path": "src/sdk/CdStatus.c",
+      "linker_symbols": {
+        "CD_status": "0x8011D1C8"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdStatus named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "CdSync",
+      "scope": "main_core",
+      "address": "0x800F5D48",
+      "size": 32,
+      "target_sha256": "870158fa644b453af09cf5ad351d140048f87512807cc0a7d156ab2c6fe0e03c",
+      "source_path": "src/sdk/CdSync.c",
+      "linker_symbols": {
+        "CD_sync": "0x80103420"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine CdSync named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "DMACallback",
+      "scope": "main_core",
+      "address": "0x800F4C20",
+      "size": 48,
+      "target_sha256": "19055dd2c568d53dfb874ea005bf1ccb34113f9e00b4d330d3856017b85e7d5e",
+      "source_path": "src/sdk/DMACallback.c",
+      "linker_symbols": {
+        "sf_lib_callback_table": "0x8011CE78"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine DMACallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "DsDataCallback",
+      "scope": "main_core",
+      "address": "0x801065E0",
+      "size": 36,
+      "target_sha256": "9adad67e9acf88ec6c3ef7969651222c94371b0909878042b95f1108ef37bdb8",
+      "source_path": "src/sdk/DsDataCallback.c",
+      "linker_symbols": {
+        "DMACallback": "0x800F4C20"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine DsDataCallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "GsDrawOt",
+      "scope": "main_core",
+      "address": "0x800F0CEC",
+      "size": 36,
+      "target_sha256": "1a806b75fa79daf54bb3e3e60c6a0552677542766d016066447f51a8552b7a08",
+      "source_path": "src/sdk/GsDrawOt.c",
+      "linker_symbols": {
+        "DrawOTag": "0x800F17BC"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine GsDrawOt named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "GsSetProjection",
+      "scope": "main_core",
+      "address": "0x800F042C",
+      "size": 32,
+      "target_sha256": "08c6f0a07a37c79bba18c1c93cec78c5a799ae57f98a96b4bab3de09860fffbb",
+      "source_path": "src/sdk/GsSetProjection.c",
+      "linker_symbols": {
+        "SetGeomScreen": "0x801002A0"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine GsSetProjection named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "InterruptCallback",
+      "scope": "main_core",
+      "address": "0x800F4BF0",
+      "size": 48,
+      "target_sha256": "ea08df4343bf8851f38fa346729c786aa17491cea44ffdf4e8a28815f246b765",
+      "source_path": "src/sdk/InterruptCallback.c",
+      "linker_symbols": {
+        "sf_lib_callback_table": "0x8011CE78"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine InterruptCallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "PadStartCom",
+      "scope": "main_core",
+      "address": "0x800F5868",
+      "size": 32,
+      "target_sha256": "fbaa96f2fb9316df41641b4f3d8f8fc375627be64c16f49f74b03eeaa20dabf6",
+      "source_path": "src/sdk/PadStartCom.c",
+      "linker_symbols": {
+        "_padStartCom": "0x801014FC"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine PadStartCom named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "ReadInitPadFlag",
+      "scope": "main_core",
+      "address": "0x80107204",
+      "size": 16,
+      "target_sha256": "618e51fcb17454c7dc6ad2d5b2df6ed717a0d5d5fcad21d213d0481a6f61b7ed",
+      "source_path": "src/sdk/ReadInitPadFlag.c",
+      "linker_symbols": {
+        "padIntFunc": "0x8011E344"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine ReadInitPadFlag named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "ResetCallback",
+      "scope": "main_core",
+      "address": "0x800F4BC0",
+      "size": 48,
+      "target_sha256": "e4390d52616c5897dec75879852bf93be8002f3ac33b45aef69aa2a7330090b3",
+      "source_path": "src/sdk/ResetCallback.c",
+      "linker_symbols": {
+        "sf_lib_callback_table": "0x8011CE78"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine ResetCallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "rsin",
+      "scope": "main_core",
+      "address": "0x800F6574",
+      "size": 60,
+      "target_sha256": "837397c6777f9112b23d5a00de1aa156cbd2ec81fc7147074b5d193985202ab2",
+      "source_path": "src/sdk/rsin.c",
+      "linker_symbols": {
+        "sin_1": "0x800F65B0"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine rsin named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuGetVoiceEnvelope",
+      "scope": "main_core",
+      "address": "0x80107C0C",
+      "size": 28,
+      "target_sha256": "b4c77009ac451a6351601ea289eac008447ea85c6ab2ca3bd6b7445cfa8eab4c",
+      "source_path": "src/sdk/SpuGetVoiceEnvelope.c",
+      "linker_symbols": {
+        "_spu_RXX": "0x8011E374"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuGetVoiceEnvelope named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuInit",
+      "scope": "main_core",
+      "address": "0x8010587C",
+      "size": 32,
+      "target_sha256": "e39c028aa8db982e7fdeff3ba0cb55f0cb0278142c0076c2c2e3e178836aa9a2",
+      "source_path": "src/sdk/SpuInit.c",
+      "linker_symbols": {
+        "_SpuInit": "0x80107C2C"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuInit named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuSetCommonCDMix",
+      "scope": "main_core",
+      "address": "0x80104D6C",
+      "size": 64,
+      "target_sha256": "5124332396c0cd3e6b3ce7c76038b70b5f6942c78b1816cbd4ef0399a28900dc",
+      "source_path": "src/sdk/SpuSetCommonCDMix.c",
+      "linker_symbols": {
+        "_spu_RXX": "0x8011E374"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuSetCommonCDMix named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuSetCommonCDReverb",
+      "scope": "main_core",
+      "address": "0x80104DAC",
+      "size": 64,
+      "target_sha256": "09702644671726a74847b747be4707b30a74dc0a2c4adc633ed7a3ba2580b3f0",
+      "source_path": "src/sdk/SpuSetCommonCDReverb.c",
+      "linker_symbols": {
+        "_spu_RXX": "0x8011E374"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuSetCommonCDReverb named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuSetCommonCDVolume",
+      "scope": "main_core",
+      "address": "0x80104DEC",
+      "size": 24,
+      "target_sha256": "5d06e511a7f1233166877cc8e262e75230d1382b993443ee81c8a735a6f38b10",
+      "source_path": "src/sdk/SpuSetCommonCDVolume.c",
+      "linker_symbols": {
+        "_spu_RXX": "0x8011E374"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuSetCommonCDVolume named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuSetCommonMasterVolume",
+      "scope": "main_core",
+      "address": "0x8010595C",
+      "size": 28,
+      "target_sha256": "c09635ecdba924d07dcc1799e71eb78cbf70301be88f9abba66bee7bdff39d09",
+      "source_path": "src/sdk/SpuSetCommonMasterVolume.c",
+      "linker_symbols": {
+        "_spu_RXX": "0x8011E374"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuSetCommonMasterVolume named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuSetReverbVoice",
+      "scope": "main_core",
+      "address": "0x80105C5C",
+      "size": 36,
+      "target_sha256": "3e33a9fcc02a0463ca36f39ccf2e2342aca620104ae84d5c7f8a11c0894f0aed",
+      "source_path": "src/sdk/SpuSetReverbVoice.c",
+      "linker_symbols": {
+        "_SpuSetAnyVoice": "0x80107E8C"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuSetReverbVoice named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "SpuSetTransferCallback",
+      "scope": "main_core",
+      "address": "0x801059DC",
+      "size": 36,
+      "target_sha256": "996c55a227b7236998c7ffc9feb05ec5cf799f1ba0c89035ff6c667b403e6e9b",
+      "source_path": "src/sdk/SpuSetTransferCallback.c",
+      "linker_symbols": {
+        "_spu_transferCallback": "0x8011E3AC"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine SpuSetTransferCallback named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
+    },
+    {
+      "name": "VSyncCallbacks",
+      "scope": "main_core",
+      "address": "0x800F4C84",
+      "size": 48,
+      "target_sha256": "37583f38a90689a39284933628f04e719ac86e6c919b1227c480e784a125146c",
+      "source_path": "src/sdk/VSyncCallbacks.c",
+      "linker_symbols": {
+        "sf_lib_callback_table": "0x8011CE78"
+      },
+      "assembler_flags": [],
+      "evidence": "Sony PsyQ library routine VSyncCallbacks named by the January SF2 SYPHON.MAP; inside the SDK range of config/sdk_ranges.json. Typed C compiled byte-exact against the NTSC-U retail executable."
     }
   ]
 }

@@ -4,6 +4,22 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "objects": [
     {
+      "name": "MainRdataEGSMathConstants",
+      "section": "rdata",
+      "address": "0x801088E0",
+      "size": 144,
+      "target_sha256": "a0582919fbe3044675c02530da857eb453280c7f8ad3e7b0a0b78368680a81ae",
+      "source_path": "src/data/egs_math_constants.c",
+      "symbols": {
+        "gEGSMathIdentityMatrix": "0x801088E0",
+        "gEGSZeroVector": "0x80108930",
+        "gEGSUnitVectorX": "0x80108940",
+        "gEGSUnitVectorY": "0x80108950",
+        "gEGSUnitVectorZ": "0x80108960"
+      },
+      "external_symbols": {}
+    },
+    {
       "name": "MainDataLevelNames",
       "source_path": "src/data/level_names.c",
       "parts": [
@@ -57,6 +73,33 @@
       "symbols": {
         "gGabeAnimFiles": "0x801132C8",
         "gAddlLevelAnimFiles": "0x80113560"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "MainRdataBarRGB",
+      "section": "rdata",
+      "address": "0x8010A490",
+      "size": 16,
+      "target_sha256": "e1258bb48ec3ba82be8345e79e3fe7152bb77288d60c319c72d9cf13eee6be99",
+      "source_path": "src/data/bar_rgb.c",
+      "symbols": {
+        "mBarRGB": "0x8010A490"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "MainRdataTextCoords",
+      "section": "rdata",
+      "address": "0x8010AC30",
+      "size": 272,
+      "target_sha256": "d5ddac131cf977e8cbb151cb2160aebf90aa689ea9ab73229a69e0dda26f4e88",
+      "source_path": "src/data/text_letter_coords.c",
+      "symbols": {
+        "mCapitalLetterCoords": "0x8010AC30",
+        "mLowerLetterCoords": "0x8010AC80",
+        "mNumberCoords": "0x8010ACD0",
+        "mMiniLetterCoords": "0x8010ACF0"
       },
       "external_symbols": {}
     },
