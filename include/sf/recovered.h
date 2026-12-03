@@ -1203,4 +1203,31 @@ static inline void iCollisionSwap(void *first, void *second, uint32_t size)
         b += unit;
     }
 }
+
+/* XZ line pair used by iEdgeINT_IsIntersectXZLine2Line(+Segment): point at +0, direction at +0x10.
+   Authored names (SF3 main-b); the addressable num/den/t locals filled by these helpers reproduce
+   retail's stack reloads. */
+typedef struct SfEdgeLine {
+    int32_t x, y, z, pad;
+    int32_t dx, dy, dz, pad2;
+} SfEdgeLine;
+
+static inline void iEdgeXZCross(SfEdgeLine *a, SfEdgeLine *b, int32_t *num, int32_t *den)
+{
+    int32_t ndx = -a->dx;
+    int32_t ndz = -a->dz;
+    int32_t p1 = ndx * b->dz;
+    int32_t p2 = ndz * b->dx;
+    int32_t p3 = (a->z - b->z) * ndx;
+    int32_t p4 = (a->x - b->x) * ndz;
+
+    *den = p1 - p2;
+    *num = p3 - p4;
+}
+
+static inline void iEdgeXZFraction(int32_t *t, int32_t num, int32_t den)
+{
+    *t = EGSMathFIXDiv(num, den);
+}
+
 #endif
