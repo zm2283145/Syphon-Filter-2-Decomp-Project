@@ -58,6 +58,24 @@
 #define SF_SCRATCHPAD_ASM_CALL1(fn, arg) fn(arg)
 #endif
 
+/* Call through a function pointer with two arguments on the scratchpad stack,
+ * all inside one asm block (switch, arguments, jalr, restore). Retail
+ * MovementGobjMoveCAS passes its arguments unconverted here. The nop is the
+ * jalr delay slot the original assembler filled. */
+#ifdef SF_PS1_MATCHING
+#define SF_SCRATCHPAD_ASM_CALLR2(fn, arg0, arg1)                             \
+    __asm__ volatile (".set noat\n\tlui $1, 0x1f80\n\tsw $29, 1020($1)\n\t" \
+                      "lui $29, 0x1f80\n\tori $29, $29, 0x3dc\n\t.set at\n\t" \
+                      "move $4, %1\n\tmove $5, %2\n\tjalr %0\n\tnop\n\t"  \
+                      "lui $29, 0x1f80\n\tlw $29, 1020($29)"               \
+                      : : "r" (fn), "r" (arg0), "r" (arg1)                 \
+                      : "$1", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", \
+                        "$10", "$11", "$12", "$13", "$14", "$15", "$24",   \
+                        "$25", "$31", "memory")
+#else
+#define SF_SCRATCHPAD_ASM_CALLR2(fn, arg0, arg1) (fn)(arg0, arg1)
+#endif
+
 /* GTE (coprocessor 2) operations, using the macro names of Sony's PsyQ
  * inline_c.h. Only the macros a matched function needs are defined. */
 #ifdef SF_PS1_MATCHING
