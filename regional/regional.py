@@ -144,6 +144,33 @@ def locate(index, pattern, expected, base):
     return min(hits, key=lambda h: abs(base + 4 * h - expected)), len(hits)
 
 
+def derive_rdata(row, us_words, us_addr, us_gp, rg_words, rg_addr, rg_gp, us_payload, rg_payload):
+    """This build's jump-table address and fingerprint for a routine with rdata_address.
+
+    The US fingerprint fixes the table length; the build's table address is read
+    from the same lui/addiu references in the build's own copy of the routine.
+    Returns (fields, None) or (None, problem)."""
+    from mips_align import references
+    us_table = int(row["rdata_address"], 16)
+    start = us_table - LOAD
+    length = next((n for n in range(4, 4097, 4)
+                   if sha(us_payload[start:start + n]) == row["rdata_sha256"]), None)
+    if length is None:
+        return None, "us_rdata_fingerprint_not_found"
+    us_refs = references(us_words, us_addr, us_gp)
+    rg_refs = dict(references(rg_words, rg_addr, rg_gp))
+    found = {None if rg_refs.get(i) is None else (rg_refs[i] - (value - us_table)) & 0xFFFFFFFF
+             for i, value in us_refs if us_table <= value < us_table + length}
+    if len(found) != 1 or None in found:
+        return None, "rdata_address_not_derived"
+    table = found.pop()
+    if table % 4 or not LOAD <= table < LOAD + len(rg_payload) - length:
+        return None, "rdata_address_not_derived"
+    data = rg_payload[table - LOAD:table - LOAD + length]
+    return {"rdata_address": f"0x{table:08X}", "rdata_sha256": sha(data),
+            "us_rdata_address": row["rdata_address"]}, None
+
+
 def derive(build, exe_override=None, only=None):
     directory = input_dir(build, exe_override)
     rg_raw = (directory / build["executable"]).read_bytes()
@@ -206,6 +233,14 @@ def derive(build, exe_override=None, only=None):
         new.update({"address": f"0x{new_address:08X}", "target_sha256": sha(target),
                     "linker_symbols": symbols, "us_manifest": manifest,
                     "us_address": row["address"]})
+        if "rdata_address" in row:
+            tables, problem = (derive_rdata(row, pattern, address, us_gp, words(target),
+                                            new_address, rg_gp, us_payload, rg_payload)
+                               if scope == "main_core" else (None, "overlay_rdata_unsupported"))
+            if problem:
+                missing.append({**miss, "status": problem})
+                continue
+            new.update(tables)
         if count > 1:
             new["masked_candidates"] = count
         if scope != "main_core":
@@ -240,6 +275,7 @@ def add_variants(build, rg_payload, usw, us_gp, rg_gp, expected, candidates, mis
     if not path.exists():
         return
     us_rows = {row["name"]: (manifest, row) for manifest, row in us_functions()}
+    _, us_payload = exe_payload(US_EXE.read_bytes())
     for variant in load_json(path)["variants"]:
         name = variant["name"]
         if build["id"] not in variant["builds"] or (only and name not in only):
@@ -257,6 +293,14 @@ def add_variants(build, rg_payload, usw, us_gp, rg_gp, expected, candidates, mis
                                                rg_gp, row.get("linker_symbols", {}))
             if problems:
                 continue
+        tables = {}
+        if "rdata_address" in row:
+            if size != row["size"]:
+                continue
+            tables, problem = derive_rdata(row, pattern, us_address, us_gp, words(target),
+                                           address, rg_gp, us_payload, rg_payload)
+            if problem:
+                continue
         refs = dict(references(words(target), address, rg_gp))
         for symbol, (index, addend) in variant.get("extra_symbols", {}).items():
             symbols[symbol] = f"0x{(refs[index] - addend) & 0xFFFFFFFF:08X}"
@@ -265,7 +309,7 @@ def add_variants(build, rg_payload, usw, us_gp, rg_gp, expected, candidates, mis
         new.update({"address": f"0x{address:08X}", "size": size, "target_sha256": sha(target),
                     "source_path": variant["source_path"], "linker_symbols": symbols,
                     "us_manifest": manifest, "us_address": row["address"],
-                    "regional_variant": True})
+                    "regional_variant": True, **tables})
         candidates[:] = [c for c in candidates if c["name"] != name]
         missing[:] = [m for m in missing if m["name"] != name]
         candidates.append(new)
