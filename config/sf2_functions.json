@@ -28518,6 +28518,75 @@
       "sf2_prototype_size": 236,
       "map_name": "iFaceListRevert",
       "source_provenance": "main-b SF2 port of SF3 main-b face_list_prepare.c; SYPHON.MAP names."
+    },
+    {
+      "name": "ScriptRestore",
+      "scope": "main_core",
+      "address": "0x800B3C2C",
+      "size": 264,
+      "target_sha256": "c13e3be1af3b6e8531d882b0bd7ec14ba60c931a4f5cbb67995ddd4da40037b8",
+      "source_path": "src/recovered/script_restore.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ScriptFlush": "0x800B3A84",
+        "ssScriptArray": "0x8013C030",
+        "EGSListAdd": "0x80025C3C",
+        "ssScriptList": "0x8011F304",
+        "iScriptEvent": "0x800B36A0"
+      },
+      "sf2_prototype_address": "0x800B20A8",
+      "sf2_prototype_size": 264,
+      "map_name": "ScriptRestore",
+      "source_provenance": "main-b SF2 port of SF3 main-b script_restore.c; SYPHON.MAP names."
+    },
+    {
+      "name": "iCobjAdd",
+      "scope": "main_core",
+      "address": "0x8009739C",
+      "size": 204,
+      "target_sha256": "5b137e8eb62e21d9b0fce00a4067380d2c10a122502c4997149ec888c2ef1ebb",
+      "source_path": "src/recovered/cobj_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mCobjInfoUnusedList": "0x8011F1CC",
+        "iCobjInfoAdd": "0x8009734C"
+      },
+      "sf2_prototype_address": "0x80095690",
+      "sf2_prototype_size": 204,
+      "map_name": "iCobjAdd",
+      "source_provenance": "main-b SF2 port of SF3 main-b cobj_add.c; SYPHON.MAP names."
+    },
+    {
+      "name": "VramSwap",
+      "scope": "main_core",
+      "address": "0x800A1B44",
+      "size": 276,
+      "target_sha256": "b28eac2f41e0492a8c23ea2a134bca439e9e1546c95de5070a270db97933ea5c",
+      "source_path": "src/recovered/vram_swap.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mVramSwapRect": "0x8011F1EC",
+        "gTexturePageMap": "0x80136B4C",
+        "gTextureCache": "0x8011F984",
+        "LoadImage": "0x800F1598"
+      },
+      "sf2_prototype_address": "0x8009FD78",
+      "sf2_prototype_size": 276,
+      "map_name": "VramSwap",
+      "source_provenance": "main-b SF2 port of SF3 main-b vram_swap.c; SYPHON.MAP names; mVramSwapRect authored."
     }
   ]
 }
