@@ -29516,6 +29516,42 @@
       "sf2_prototype_address": "0x80047a28",
       "sf2_prototype_size": 172,
       "evidence": "January SYPHON.MAP names ObjectOrientHuman at 0x80047a28; relocation-masked prototype body maps uniquely to retail 0x80047DEC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 80 retail bytes."
+    },
+    {
+      "name": "PlayerFootCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8003BC7C",
+      "size": 88,
+      "target_sha256": "cdd0825cff8c26d53c253b9a60a705c58f3be0114dba43cee1e733baefa773a9",
+      "source_path": "src/recovered/sf2_player_foot_casanim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x8003bd48",
+      "sf2_prototype_size": 88,
+      "evidence": "January SYPHON.MAP names PlayerFootCASAnimCB at 0x8003bd48; relocation-masked prototype body maps uniquely to retail 0x8003BC7C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 88 retail bytes."
+    },
+    {
+      "name": "PlayerRequestRadio",
+      "scope": "main_core",
+      "address": "0x80041054",
+      "size": 132,
+      "target_sha256": "1c687870801ce9e1ae20e11fceb782809cc74ca481718bdbe4660d3d6cf72c18",
+      "source_path": "src/recovered/sf2_player_request_radio.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysSoundQueueXA": "0x8008E194",
+        "gPlayerInfo": "0x8012A574",
+        "CASRequestAction": "0x80042CF4",
+        "WeaponTaser": "0x80064A74",
+        "StringContactMeiXingMsg": "0x800A9EA0"
+      },
+      "sf2_prototype_address": "0x80040b28",
+      "sf2_prototype_size": 136,
+      "evidence": "January SYPHON.MAP names PlayerRequestRadio at 0x80040b28; relocation-masked prototype body maps uniquely to retail 0x80041054. Function and referenced global names are the MAP's original names. Authored C rebuilds all 132 retail bytes."
     }
   ]
 }
