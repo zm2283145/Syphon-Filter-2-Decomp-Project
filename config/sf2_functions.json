@@ -32722,6 +32722,23 @@
       "sf2_prototype_address": "0x80066898",
       "sf2_prototype_size": 488,
       "evidence": "January SYPHON.MAP names MovementGobjAttachToParent at 0x80066898; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80067178. Function and referenced global names are the MAP's original names. Authored C rebuilds all 460 retail bytes."
+    },
+    {
+      "name": "MovementGobjInitCAS",
+      "scope": "main_core",
+      "address": "0x80069AC0",
+      "size": 276,
+      "target_sha256": "9043fb64d151328a7bbadf44cf2dff3a44603da213a833f99a0d1e66041a8171",
+      "source_path": "src/recovered/sf2_movement_gobj_init_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80025AD0",
+        "MovementGobjResetCAS": "0x80069804"
+      },
+      "sf2_prototype_address": "0x800691c8",
+      "sf2_prototype_size": 276,
+      "evidence": "January SYPHON.MAP names MovementGobjInitCAS at 0x800691c8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80069AC0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 276 retail bytes."
     }
   ]
 }
