@@ -30575,6 +30575,23 @@
       "sf2_prototype_size": 232,
       "map_name": "snd_AutoVerbHandler",
       "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names."
+    },
+    {
+      "name": "TransformGobjFaceToWorld",
+      "scope": "main_core",
+      "address": "0x80098C80",
+      "size": 204,
+      "target_sha256": "b8b7e21edb66dfa89d5dbe59d1658aaf9be4aaea21622546fa32aa6f9cf51648",
+      "source_path": "src/recovered/transform_gobj_face_to_world.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800F83F8"
+      },
+      "sf2_prototype_address": "0x80096F98",
+      "sf2_prototype_size": 204,
+      "map_name": "TransformGobjFaceToWorld",
+      "source_provenance": "main-b 2026-12-03"
     }
   ]
 }
