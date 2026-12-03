@@ -32473,6 +32473,23 @@
       "sf2_prototype_address": "0x8005fba4",
       "sf2_prototype_size": 96,
       "evidence": "January SYPHON.MAP names iAnimateLoading at 0x8005fba4; relocation-masked prototype body maps uniquely to retail 0x80060318. Function and referenced global names are the MAP's original names. Authored C rebuilds all 96 retail bytes."
+    },
+    {
+      "name": "NPCIsSpecial",
+      "scope": "main_core",
+      "address": "0x800777FC",
+      "size": 148,
+      "target_sha256": "cc40be80121c8c64f0bde0442c354cea0588a8e5d0f7d459410ea98b127450f9",
+      "source_path": "src/recovered/sf2_npcis_special.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gSpecialNPCTable": "0x80134908"
+      },
+      "sf2_prototype_address": "0x8007693c",
+      "sf2_prototype_size": 148,
+      "evidence": "January SYPHON.MAP names NPCIsSpecial at 0x8007693c; relocation-masked prototype body maps uniquely to retail 0x800777FC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 148 retail bytes."
     }
   ]
 }
