@@ -17,9 +17,9 @@ int32_t collideTransformBox(uint8_t *box_, uint8_t *matrix_, uint8_t *out_)
     } SfCollideMatrix16;
     typedef struct SfCollideBoxAxes {
         SfBoxVector origin;
-        extern void EGSGeometry_TransformPoint(uint8_t *box, uint8_t *matrix, uint8_t *out);
-    int32_t axis[3][4];
+        int32_t axis[3][4];
     } SfCollideBoxAxes;
+    extern void EGSGeometry_TransformPoint(uint8_t *box, uint8_t *matrix, uint8_t *out);
 #define box ((SfCollideBox *)box_)
 #define matrix ((SfCollideMatrix16 *)matrix_)
 #define out ((SfCollideBoxAxes *)out_)
