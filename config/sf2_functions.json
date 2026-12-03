@@ -28094,6 +28094,72 @@
       "sf2_prototype_address": "0x80023f20",
       "sf2_prototype_size": 428,
       "evidence": "January SYPHON.MAP names EGSFrameAddNode at 0x80023f20; relocation-masked prototype body maps uniquely to retail 0x800241D8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 428 retail bytes."
+    },
+    {
+      "name": "LevelGameObjectIsInvisibleClass",
+      "scope": "main_core",
+      "address": "0x8002D4FC",
+      "size": 104,
+      "target_sha256": "a63e1154743d36925205ec6867875ef87746e1cde2fe454d95102a93981b4306",
+      "source_path": "src/recovered/sf2_level_game_object_is_invisible_class.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "_gp": "0x8011EC64"
+      },
+      "rdata_address": "0x80109164",
+      "rdata_sha256": "530f9f4bdedcb797f1c6909093bb10ef149f8dd823b9d9a952fa9ef6047439d4",
+      "sf2_prototype_address": "0x8002d7b8",
+      "sf2_prototype_size": 104,
+      "evidence": "January SYPHON.MAP names LevelGameObjectIsInvisibleClass at 0x8002d7b8; relocation-masked prototype body maps uniquely to retail 0x8002D4FC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 104 retail bytes."
+    },
+    {
+      "name": "iGameCameraApplyStackValue",
+      "scope": "main_core",
+      "address": "0x800366F0",
+      "size": 356,
+      "target_sha256": "0aedf21201a6092b176cfea0c48c088667e9c8fe1e1daea1b5875e9f810de685",
+      "source_path": "src/recovered/sf2_i_game_camera_apply_stack_value.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002F208"
+      },
+      "rdata_address": "0x8010946C",
+      "rdata_sha256": "349157538ed649064e5669fa4eb8c280ed5a18c0a106a26e0e2b97576ed87d90",
+      "sf2_prototype_address": "0x8003688c",
+      "sf2_prototype_size": 356,
+      "evidence": "January SYPHON.MAP names iGameCameraApplyStackValue at 0x8003688c; relocation-masked prototype body maps uniquely to retail 0x800366F0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 356 retail bytes."
+    },
+    {
+      "name": "PlayerEdgeGrabCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8003C44C",
+      "size": 348,
+      "target_sha256": "a92069c092c07bd9714f1fba1339e02527e5831e72048b4e5a65057cb52fe7cc",
+      "source_path": "src/recovered/sf2_player_edge_grab_casanim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "iPlayerEdgeGrabInfoPul4": "0x801135B4",
+        "iPlayerEdgeGrabInfoPul8": "0x80113734",
+        "iPlayerEdgeGrabInfoClimbA": "0x801137B4",
+        "SysPlaySong": "0x8008D21C",
+        "iPlayerEdgeGrabInfoShimL": "0x801139B4",
+        "iPlayerEdgeGrabInfoShimR": "0x80113AB4",
+        "iPlayerEdgeGrabInfoIdle13": "0x80113BB4",
+        "CollisionGobjSetModeEdgeGrab": "0x80090F24"
+      },
+      "rdata_address": "0x80109F40",
+      "rdata_sha256": "49146d643bdac23c24a8bc790699380991d9fff3fbbf49e63829bcbb283fe6c1",
+      "sf2_prototype_address": "0x8003c51c",
+      "sf2_prototype_size": 348,
+      "evidence": "January SYPHON.MAP names PlayerEdgeGrabCASAnimCB at 0x8003c51c; relocation-masked prototype body maps uniquely to retail 0x8003C44C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 348 retail bytes."
     }
   ]
 }
