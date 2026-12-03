@@ -25297,6 +25297,65 @@
       "sf2_prototype_address": "0x80045ab4",
       "sf2_prototype_size": 356,
       "evidence": "January SYPHON.MAP names ObjectTurnOnString at 0x80045ab4; relocation-masked prototype body maps uniquely to retail 0x80045FF8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 356 retail bytes."
+    },
+    {
+      "name": "EGSDisplayCameraMalloc",
+      "scope": "main_core",
+      "address": "0x800155EC",
+      "size": 348,
+      "target_sha256": "90861e67d331b4b2ad72c2ce31e99a2fc910224703f28f28b7e1d294864b3d0c",
+      "source_path": "src/recovered/sf2_egsdisplay_camera_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gOtbl": "0x80120510",
+        "EGSMemMalloc": "0x80025AD0",
+        "GsClearOt": "0x800F3948",
+        "gINTRFACEHog": "0x8016A408",
+        "gOutPacket": "0x8011F4A0",
+        "gPacketAreaSize": "0x8011ECD0",
+        "gPacketAreaSafeSize": "0x8011ECD4",
+        "gInitHeap": "0x8011ECDC",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80015504",
+      "sf2_prototype_size": 348,
+      "evidence": "January SYPHON.MAP names EGSDisplayCameraMalloc at 0x80015504; relocation-masked prototype body maps uniquely to retail 0x800155EC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 348 retail bytes."
+    },
+    {
+      "name": "iGetTargetCursorPosition",
+      "scope": "main_core",
+      "address": "0x8005BED0",
+      "size": 348,
+      "target_sha256": "d9316bfbf6f54c7e3c7aa554ccecd23fbb5db400171ba47c7e96b22785091d24",
+      "source_path": "src/recovered/sf2_i_get_target_cursor_position.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x8005b778",
+      "sf2_prototype_size": 348,
+      "evidence": "January SYPHON.MAP names iGetTargetCursorPosition at 0x8005b778; relocation-masked prototype body maps uniquely to retail 0x8005BED0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 348 retail bytes."
+    },
+    {
+      "name": "ObjectGetTransformedBoundingBox",
+      "scope": "main_core",
+      "address": "0x800441B0",
+      "size": 344,
+      "target_sha256": "235c232868a46f651c144b252bbd16b7ae982e33c6c661e3b83e851699d33a5c",
+      "source_path": "src/recovered/sf2_object_get_transformed_bounding_box.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSCollideGetTransformedBox": "0x8008EE30",
+        "EGSGeometry_GetBoundingBox": "0x80028864"
+      },
+      "sf2_prototype_address": "0x80043c30",
+      "sf2_prototype_size": 344,
+      "evidence": "January SYPHON.MAP names ObjectGetTransformedBoundingBox at 0x80043c30; relocation-masked prototype body maps uniquely to retail 0x800441B0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 344 retail bytes."
     }
   ]
 }
