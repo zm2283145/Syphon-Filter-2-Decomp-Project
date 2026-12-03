@@ -30248,6 +30248,22 @@
       "sf2_prototype_address": "0x80045de8",
       "sf2_prototype_size": 148,
       "evidence": "January SYPHON.MAP names ObjectHugeExplosion at 0x80045de8; relocation-masked prototype body maps uniquely to retail 0x8004632C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 148 retail bytes."
+    },
+    {
+      "name": "NPCSetHearSound",
+      "scope": "main_core",
+      "address": "0x80078740",
+      "size": 164,
+      "target_sha256": "d4465205f9553fc6be3dba80f887869e5d23fed140278b7b2ceb1622176f4427",
+      "source_path": "src/recovered/sf2_npcset_hear_sound.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x80077868",
+      "sf2_prototype_size": 164,
+      "evidence": "January SYPHON.MAP names NPCSetHearSound at 0x80077868; relocation-masked prototype body maps uniquely to retail 0x80078740. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
     }
   ]
 }
