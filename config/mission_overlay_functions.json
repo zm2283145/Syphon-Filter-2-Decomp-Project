@@ -316,6 +316,124 @@
         "SysPostMessage": "0x8002AC88",
         "GENObjInit": "0x8015FB98"
       }
+    },
+    {
+      "name": "iBridgeDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 112,
+      "target_sha256": "e536000846efdb79d3b2fbf1dd9872ebf392db5ad7c6deb37a4879deae9fb2ad",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/BRIDGE.OVL",
+      "target_file_sha256": "ddce43e885a22c09bed9610219b4a13eb36b99cdcb61306f8c2dce884adedfb1",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceCountdownAbort": "0x8005CC3C"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iColoTimerEndCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B988",
+      "size": 316,
+      "target_sha256": "cb546ffc4ffb07c1ce70208a4e07da5c352cecb4b48078ece3879b6dfd7f05a8",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/COLO.OVL",
+      "target_file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "target_file_offset": "0x38",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "gPlayerInfo": "0x8012A574",
+        "mColoTimerRunning": "0x8014C96D",
+        "ObjectExplosion": "0x800463C0",
+        "InterfaceCountdownAbort": "0x8005CC3C",
+        "LevelObjectiveComplete": "0x8002DF04"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iDiscoDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B9A8",
+      "size": 116,
+      "target_sha256": "47913b485303c26b13fa8bc2cd7d7287b46a7d8acbadde28775381281f51cea5",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0x58",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "ObjectIDGetPosition": "0x80043F24",
+        "DamageExplosion": "0x8008C478"
+      }
+    },
+    {
+      "name": "GulagInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/GULAG.OVL",
+      "target_file_sha256": "a87cd0982e32a93590579b30fc29ef8b0943db8b0eaa26d7b5ea339353f2188a",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {}
+    },
+    {
+      "name": "Moscow2Init",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 40,
+      "target_sha256": "163840216725e1b7956754136fbb6123e4a3d57f7e9272e31bb7a51210acce5a",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/MOSCOW2.OVL",
+      "target_file_sha256": "6ce2144a525ae1fd60b22f89d31891fd0d264b9bb5efe8a283f6e13d4faeb266",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "fogScrim": "0x8014C350",
+        "EGSDisplayRegisterFogScrim": "0x80017974"
+      }
+    },
+    {
+      "name": "iTrainDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B9A8",
+      "size": 260,
+      "target_sha256": "7f5f0d42f55812c646c21988a772bb39f4857c82df287c79736f46e19e8d326c",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x58",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "NPCShortScream": "0x80077948"
+      }
+    },
+    {
+      "name": "iWreckFinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 136,
+      "target_sha256": "3a87d2101fe7e9526bfcaa85b81cbe866d0dc012de28cae9974de56ad14362da",
+      "source_path": "src/recovered/mission_ovlb_round1.c",
+      "target_file": "MISSION/WRECK.OVL",
+      "target_file_sha256": "5183fa72d5b5fc02e1e7f85eb79b83a8e7fd9f4e89be073dae3c277b6efb22b9",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {}
     }
   ]
 }

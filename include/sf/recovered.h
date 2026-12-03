@@ -904,6 +904,7 @@ int EGSGeometry_ReverseTransformVector(void *source, void *dest);
 void GameCameraDisplay(void *camera, unsigned int flags);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);
 void SF2Mission_GarageSetFlagIfZero(const uint8_t *input);
+<<<<<<< HEAD
 void DarkmuseInit(void);
 void Gulag2Init(void);
 void Labs2Init(void);
@@ -941,6 +942,76 @@ void iFinishWeaponCrateInit(uint8_t *object, int32_t kind);
 void FixupTerrain(void);
 void DOORObjInit(uint8_t *gobj, int32_t kind);
 void OBJ_GEN_Dispatch(uint8_t *message);
+=======
+/* Mission overlay views (ovl-b): authored type/field names, observed layouts only. */
+typedef struct SF2MissionEntry76 {
+    uint32_t unknown_00[10];
+    uint8_t unknown_28[2];
+    uint8_t kind;
+    uint8_t unknown_2b[31];
+    int16_t group;
+} SF2MissionEntry76;
+
+typedef struct SF2PlayerInfoView {
+    uint8_t unknown_00[0xd8];
+    SfAddress countdown_d8;
+} SF2PlayerInfoView;
+
+typedef struct SF2MissionNode {
+    uint8_t unknown_00[12];
+    SfMatrixTranslation32View *frame;
+} SF2MissionNode;
+
+typedef struct SF2MissionHealth {
+    uint8_t unknown_00[6];
+    int16_t maximum;
+    int16_t current;
+} SF2MissionHealth;
+
+typedef struct SF2MissionBody {
+    uint8_t unknown_00[0x2e];
+    int16_t value_2e;
+    uint8_t unknown_30[7];
+    uint8_t value_37;
+} SF2MissionBody;
+
+typedef struct SF2MissionInfo {
+    uint32_t flags;
+    uint8_t unknown_04[4];
+    SF2MissionBody *body;
+    uint8_t unknown_0c[6];
+    uint8_t record;
+} SF2MissionInfo;
+
+typedef struct SF2MissionRecord12 {
+    uint8_t unknown_00[6];
+    uint16_t flags;
+    uint8_t unknown_08[4];
+} SF2MissionRecord12;
+
+typedef struct SF2MissionActor {
+    uint8_t flags;
+    uint8_t unknown_01;
+    int16_t id;
+    uint8_t unknown_04[4];
+    SF2MissionNode *node;
+    uint8_t *state;
+    uint8_t unknown_10[8];
+    SF2MissionHealth *health;
+    SF2MissionInfo *info;
+    uint8_t unknown_20[6];
+    uint8_t kind;
+    uint8_t flags_27;
+} SF2MissionActor;
+
+void GulagInit(void);
+void Moscow2Init(void);
+void iBridgeDamageDestroyedCallback(int16_t index);
+void iDiscoDamageDestroyedCallback(int16_t index, int16_t target);
+void iWreckFinishInit(SF2MissionActor *actor);
+void iTrainDamageDestroyedCallback(int16_t index);
+void iColoTimerEndCallback(void);
+>>>>>>> 93280d9 (Match seven SF2 mission overlay routines)
 void npcSetupHooks(uint32_t index, SfAddress first, SfAddress second, SfAddress third);
 void npcCrouchRelease(const uint8_t *input);
 void sf3_npc_crouch_request_action(int32_t index, uint32_t action);
