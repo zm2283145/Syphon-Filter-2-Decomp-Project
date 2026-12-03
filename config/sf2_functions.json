@@ -33224,6 +33224,46 @@
       "sf2_prototype_address": "0x80079ee8",
       "sf2_prototype_size": 484,
       "evidence": "January SYPHON.MAP names NPCSetAwarenessLevel at 0x80079ee8 (484 B); no masked byte hit (SF2 retail adds the scripted-path cleanup, the reason-4 message suppression and the level-14 pcPos target, 580 B); placed positionally between its resolved MAP neighbours NPCRecordPlayerSighting and npcSetLevelAlert at retail 0x8007AE9C. Callees are existing retail rows; npcPCInvisibleFlag, mNPCCombatModeCallback and aimID are the MAP globals at the matching gp slots; pcPos and gSysInfo are existing symbols. Function and referenced global names are the MAP's original names. Authored C rebuilds all 580 retail bytes."
+    },
+    {
+      "name": "ObjectInitData",
+      "scope": "main_core",
+      "address": "0x80043CA8",
+      "size": 560,
+      "target_sha256": "fe2db9f241096fc76f8b047158ddefca83bb8589562d425d64db01b33deafe56",
+      "source_path": "src/recovered/sf2_object_init_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo"
+      ],
+      "linker_symbols": {
+        "mObjectTargetableList": "0x8012C724",
+        "gNotKilledByMovingObject": "0x8011F714",
+        "mFlashlightData": "0x8012C908",
+        "iObjectFlashlightShow": "0x80044870",
+        "iObjectFlashlightHide": "0x80044984",
+        "ObjectSpecialLightDataInit": "0x80044468",
+        "mFallingCatwalkSndData": "0x80113D80",
+        "ObjectSoundBlockInit": "0x80044FDC",
+        "mFallingDebrisSndData": "0x80113DC0",
+        "mFanSndData": "0x80113E00",
+        "mGenSndData": "0x80113E40",
+        "mSmallFireSndData": "0x80113E80",
+        "mMedFireSndData": "0x80113EC0",
+        "mTgtSpecialSndData": "0x80113F40",
+        "mSirenSndData": "0x80113F00",
+        "mVehicleSndData": "0x80113F80",
+        "mWaterSndData": "0x80113FC0",
+        "gObjectSoundTable": "0x8012C77C",
+        "gObjectStringTable": "0x8012C758",
+        "mHStringObjectInfo": "0x8012C734",
+        "_gp": "0x8011EC64",
+        "gSysInfo": "0x8012B02C"
+      },
+      "sf2_prototype_address": "0x80043778",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names ObjectInitData at 0x80043778 (480 B); no masked byte hit (SF2 retail adds the level 18/20 fan and level 4/11 vehicle sound-mode overrides, 560 B); placed positionally between its resolved MAP neighbours PostEventCAS and objIDGetInitPosition at retail 0x80043CA8. Callees are existing retail rows. The object data symbols keep the prototype MAP's data order and relative layout: mObjectTargetableList, mHStringObjectInfo, gObjectStringTable, gObjectSoundTable (0x8012C724..; same 0x58 spacing as the prototype), mFlashlightData, the ten m*SndData blocks (0x80113D80.., 64 bytes apart, in MAP order) and gNotKilledByMovingObject at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 560 retail bytes."
     }
   ]
 }
