@@ -1646,4 +1646,21 @@ typedef struct SfAsCounts { int16_t c[4]; } SfAsCounts;
 
 typedef struct SfAsMap { int32_t w0; uint8_t loc[4]; uint8_t pad_08[8]; } SfAsMap;
 
+/* Types/helpers for iDamageTerrain (damage_terrain_internal.c; authored names). */
+typedef struct SfDamageTerrainPacket {
+    int32_t x_00;
+    int32_t z_04;
+    int16_t y_08;
+    int16_t dir_0a[3];
+    int16_t gobj_10;
+    int16_t pad_12;
+    int16_t index_14;
+    int16_t pad_16;
+    int32_t effect_18;
+    uint32_t delay_1c : 8;
+    uint32_t next_1d : 8;
+    uint32_t pending : 1;
+    uint32_t rest : 15;
+} SfDamageTerrainPacket;
+
 #endif
