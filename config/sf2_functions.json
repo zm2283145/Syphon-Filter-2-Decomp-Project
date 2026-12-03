@@ -30718,6 +30718,38 @@
       "sf2_prototype_address": "0x8004ea4c",
       "sf2_prototype_size": 112,
       "evidence": "January SYPHON.MAP names iJoystickSetHangMode at 0x8004ea4c; relocation-masked prototype body matches 3 identical retail copies; this copy (retail 0x8004F114) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 112 retail bytes."
+    },
+    {
+      "name": "EGSDisplayMalloc",
+      "scope": "main_core",
+      "address": "0x80015748",
+      "size": 312,
+      "target_sha256": "b4ed2af2b0078ab096b2239736c31e0e6cae02abedfce4ff5f49535e130c83e6",
+      "source_path": "src/recovered/sf2_egsdisplay_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSortInfo"
+      ],
+      "linker_symbols": {
+        "gHMDVertTriplets": "0x8011F4E8",
+        "gInitHeap": "0x8011ECDC",
+        "EGSMemMalloc": "0x80025AD0",
+        "gCameraID": "0x8011EC70",
+        "gSortInfo": "0x8001C754",
+        "HMDInitOT": "0x80019340",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayCameraMalloc": "0x800155EC",
+        "gPacketAreaSize": "0x8011ECD0",
+        "gPacketAreaSafeSize": "0x8011ECD4",
+        "gPacketAreaMallocSize": "0x8011ECD8",
+        "gOutPacket": "0x8011F4A0",
+        "gMaxPackets": "0x8011F4F0",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80015660",
+      "sf2_prototype_size": 308,
+      "evidence": "January SYPHON.MAP names EGSDisplayMalloc at 0x80015660; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80015748. Function and referenced global names are the MAP's original names. Authored C rebuilds all 312 retail bytes."
     }
   ]
 }
