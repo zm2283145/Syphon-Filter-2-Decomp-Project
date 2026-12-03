@@ -32922,6 +32922,41 @@
       "sf2_prototype_address": "0x800442f0",
       "sf2_prototype_size": 312,
       "evidence": "January SYPHON.MAP names iObjectFlashlightShow at 0x800442f0; no masked byte hit (retail drops the prototype's EGSDebugAssert range check); placed by position: retail 0x80044870 (276 bytes) is exactly the gap between its resolved MAP neighbours, and the body follows the prototype's (SysPostMessage, MovementAddGobj, EGSDisplayFlashlightOn; mirror of the matched iObjectFlashlightHide). Function and referenced global names are the MAP's original names. Authored C rebuilds all 276 retail bytes."
+    },
+    {
+      "name": "LevelDoEOL",
+      "scope": "main_core",
+      "address": "0x8002D6D8",
+      "size": 404,
+      "target_sha256": "d0e003729eb05fe17d369a64765aef0c5b9f9220a83ac1947d534b1093abe972",
+      "source_path": "src/recovered/sf2_level_do_eol.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMissionFailed,gPlayerHitpoints,gPlayerArmor"
+      ],
+      "linker_symbols": {
+        "gMissionFailed": "0x8011F640",
+        "iLevelObjectivesAreComplete": "0x8002DDFC",
+        "mGameOverMsgFlag": "0x8011EEF5",
+        "mMissionFailedMsgFlag": "0x8011EEF4",
+        "gPlayerInfo": "0x8012A574",
+        "WeaponRemove": "0x80063108",
+        "InterfaceSetMode": "0x800609A8",
+        "gPlayerHitpoints": "0x8011F698",
+        "gPlayerArmor": "0x8011F670",
+        "EGSDeviceControllerVibrate": "0x80022428",
+        "LevelDoRestart": "0x8002D8D0",
+        "InterfaceSetDoneCallback": "0x80057D50",
+        "SysStopAllSongs": "0x8008D59C",
+        "SysStatePush": "0x8002BC44",
+        "LevelObjectivesIncomplete": "0x8002DE78",
+        "gSysInfo": "0x8012B02C",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8002d994",
+      "sf2_prototype_size": 368,
+      "evidence": "January SYPHON.MAP names LevelDoEOL at 0x8002d994; no masked byte hit (retail also removes weapon 17 on level 14); placed by position: retail 0x8002D6D8 (404 bytes) is exactly the gap between the resolved MAP neighbours LevelMissionCenterMsg and LevelSetMidiFlag, and the body follows the prototype's. Global names are the MAP's for the prototype's referenced data at the same use (gMissionFailed, mGameOverMsgFlag, mMissionFailedMsgFlag, gPlayerInfo, gPlayerHitpoints, gPlayerArmor; gSysInfo for the level number); LevelDoRestart is the MAP name of the done callback the prototype passes at the same point (retail 0x8002D8D0 from this routine's own reference). Authored C rebuilds all 404 retail bytes."
     }
   ]
 }
