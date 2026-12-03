@@ -535,7 +535,7 @@ extern SfAddress gStallCallback;
 extern char gStallName[];
 /* Address-only format binding; its original extent and payload are unknown. */
 extern const char sf2_stall_name_format;
-void InterfaceSetMode(uint32_t first, uint32_t second);
+uint32_t InterfaceSetMode(uint32_t first, uint32_t second);
 SfAddress InterfaceSetDoneCallback(uint32_t first, SfAddress callback);
 void SysPauseXA(uint32_t value);
 int32_t sprintf(char *destination, const char *format, ...);
