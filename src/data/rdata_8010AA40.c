@@ -1,0 +1,44 @@
+/* MAIN .rdata 0x8010AA40-0x8010ABD0 (400 bytes), 11 object(s).
+ * SF3 counterpart span 0x8010D740-0x8010D8D0 (same size and pointer layout); object extents follow the SF3 split.
+ * Names come from the prototype SYPHON.MAP where it has the object; D_/jtbl_<address> are placeholders.
+ * Element types are storage widths; the original declarations are not reconstructed. */
+
+const unsigned int D_8010AA40[8] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000,
+};
+const unsigned int D_8010AA60[4] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+const unsigned int D_8010AA70[12] = {
+    0x00000000, 0x00001000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+const unsigned int D_8010AAA0[20] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000,
+};
+const unsigned int D_8010AAF0[4] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+const unsigned int D_8010AB00[4] = {
+    0xFFFFFFE8, 0xFFFFFF9C, 0xFFFFFFE8, 0x00000000,
+};
+const unsigned int D_8010AB10[12] = {
+    0x00000018, 0x00000064, 0x00000018, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+const unsigned int D_8010AB40[20] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000,
+};
+const char D_8010AB90[16] = "\\MOVIE2.HOG;1";
+const char D_8010ABA0[16] = "\\MOVIE1.HOG;1";
+const unsigned int D_8010ABB0[8] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000,
+};
