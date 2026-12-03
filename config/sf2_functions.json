@@ -30108,6 +30108,24 @@
       "sf2_prototype_address": "0x8007a838",
       "sf2_prototype_size": 252,
       "evidence": "January SYPHON.MAP names NPCRadarAdd at 0x8007a838; relocation-masked prototype body maps uniquely to retail 0x8007BA34. Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
+    },
+    {
+      "name": "npcMovementGobjSetPathEndPoints",
+      "scope": "main_core",
+      "address": "0x800776A0",
+      "size": 348,
+      "target_sha256": "413cca724deee50a52b8a0dcc63a5c7514e8dc7ce3196169229082294eb5ecba",
+      "source_path": "src/recovered/sf2_npc_movement_gobj_set_path_end_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8",
+        "MovementGobjTeleport": "0x8006AB40",
+        "movementExecuteResetFunction_ByRotation": "0x8006ADE0"
+      },
+      "sf2_prototype_address": "0x800767e0",
+      "sf2_prototype_size": 348,
+      "evidence": "January SYPHON.MAP names npcMovementGobjSetPathEndPoints at 0x800767e0; relocation-masked prototype body maps uniquely to retail 0x800776A0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 348 retail bytes."
     }
   ]
 }
