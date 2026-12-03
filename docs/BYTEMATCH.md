@@ -21,21 +21,18 @@ unrecovered target-only objdiff units. The overlay-code category covers
 **157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **20,056 bytes** are
 exactly rebuilt from C (7,980 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 5,416 `TITLE`).
 The 22 mission categories add **5,212 reviewed code bytes**, including **40 matched
-GARAGE bytes**. The overlay-data category covers **6,108 confirmed initialized bytes**
-in `MOVIE.OVL` and `TITLE.OVL`, with **2,032 matched data bytes** from typed C,
-plus **88 uncredited mission ID bytes**.
-Other overlay data boundaries are still under investigation,
-and BSS is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
+GARAGE bytes**. The overlay-data category covers the whole initialized `.rdata` and `.data`
+of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in
+`config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
+rebuilders and 12,508 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
+plus **88 uncredited mission ID bytes**. The zero BSS suffix of each file (its length equals the
+January 2000 prototype MAP's BSS) is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.
 They do not count toward ByteMatch progress.
 
 The per-file categories use the same objdiff units as the aggregate views;
-they do not add their bytes a second time. `INIT.OVL` and `MENU.OVL` currently
-have reviewed code scopes only. `MOVIE.OVL` also has 4,160 confirmed data
-bytes (84 matched), and `TITLE.OVL` has 1,948 confirmed data bytes (all
-matched). Further files or data ranges enter the tracker after their retail
-boundaries and fingerprints are established.
+they do not add their bytes a second time. Each of the four files also has its own data units in these categories.
 See [mission overlay scopes](MISSION_OVERLAY_SCOPES.md) for each partial
 interval and the repeated-file accounting.
 
