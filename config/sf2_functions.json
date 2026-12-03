@@ -32730,6 +32730,89 @@
       "sf2_prototype_size": 452,
       "map_name": "CollisionGobjAddFakeFace",
       "source_provenance": "main-b SF2 reconstruction from retail asm (gcc-2.7.2-psx); SYPHON.MAP name; bit-array set macro from SF2 main-a."
+    },
+    {
+      "name": "LOSCalculateZ",
+      "scope": "main_core",
+      "address": "0x80099EB4",
+      "size": 60,
+      "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38",
+      "source_path": "src/asm/los_calculate_z.s",
+      "linker_symbols": {},
+      "map_name": "LOSCalculateZ",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Retail bytes show 1 trapping add/sub/addi instruction(s) (sub@0x80099EB8), which gcc 2.7.2/2.8.1 never emit for C (they use addu/subu/addiu); no stack frame; raw GTE (cop2) instructions. Same routine matched as assembly in SF1/SF3. Verified by the SF2 integrator against SCUS_944.51.",
+      "source_provenance": "SF2 main-b assembly draft (round 6) from the retail disassembly; SYPHON.MAP name; landed by the integrator."
+    },
+    {
+      "name": "LOSOnScreen",
+      "scope": "main_core",
+      "address": "0x80099EF0",
+      "size": 120,
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_path": "src/asm/los_on_screen.s",
+      "linker_symbols": {},
+      "map_name": "LOSOnScreen",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Retail bytes show 5 trapping add/sub/addi instruction(s) (sub@0x80099F1C, sub@0x80099F44, sub@0x80099F48, add@0x80099F54, ...), which gcc 2.7.2/2.8.1 never emit for C (they use addu/subu/addiu); no stack frame; raw GTE (cop2) instructions. Same routine matched as assembly in SF1/SF3. Verified by the SF2 integrator against SCUS_944.51.",
+      "source_provenance": "SF2 main-b assembly draft (round 6) from the retail disassembly; SYPHON.MAP name; landed by the integrator."
+    },
+    {
+      "name": "LOSVectorNormal",
+      "scope": "main_core",
+      "address": "0x80099D84",
+      "size": 304,
+      "target_sha256": "342b0add2f651168582dcee10e9161496bce8a36ac74712438e2346034f9182f",
+      "source_path": "src/asm/los_vector_normal.s",
+      "linker_symbols": {},
+      "map_name": "LOSVectorNormal",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Retail bytes show 10 trapping add/sub/addi instruction(s) (sub@0x80099D98, sub@0x80099DA4, sub@0x80099DB0, sub@0x80099DD0, ...), which gcc 2.7.2/2.8.1 never emit for C (they use addu/subu/addiu); no stack frame; $at used as a data register; raw GTE (cop2) instructions. Same routine matched as assembly in SF1/SF3. Verified by the SF2 integrator against SCUS_944.51.",
+      "source_provenance": "SF2 main-b assembly draft (round 6) from the retail disassembly; SYPHON.MAP name; landed by the integrator."
+    },
+    {
+      "name": "LOSSetupGTE",
+      "scope": "main_core",
+      "address": "0x80099F68",
+      "size": 436,
+      "target_sha256": "b7e5cd298606b6bfa29e9f32d252be6222567022c22cbbaf015a30ca76d9025b",
+      "source_path": "src/asm/los_setup_gte.s",
+      "linker_symbols": {},
+      "map_name": "LOSSetupGTE",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Retail bytes show 3 trapping add/sub/addi instruction(s) (add@0x8009A0C0, add@0x8009A0C4, add@0x8009A0C8), which gcc 2.7.2/2.8.1 never emit for C (they use addu/subu/addiu); 36-byte stack frame (not 8-byte aligned; gcc always rounds to 8); raw GTE (cop2) instructions. Same routine matched as assembly in SF1/SF3. Verified by the SF2 integrator against SCUS_944.51.",
+      "source_provenance": "SF2 main-b assembly draft (round 6) from the retail disassembly; SYPHON.MAP name; landed by the integrator."
+    },
+    {
+      "name": "gLOSFace",
+      "scope": "main_core",
+      "address": "0x80099604",
+      "size": 380,
+      "target_sha256": "b529680ede6321028dde657d316070e893febcecb59c8b8da1cc5f6a90848bd4",
+      "source_path": "src/asm/los_face.s",
+      "linker_symbols": {
+        "LosTransformFaceToWorld": "0x8009A11C",
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009A7E0"
+      },
+      "map_name": "gLOSFace",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Retail bytes show 3 trapping add/sub/addi instruction(s) (add@0x8009969C, add@0x800996B4, add@0x800996CC), which gcc 2.7.2/2.8.1 never emit for C (they use addu/subu/addiu); 28-byte stack frame (not 8-byte aligned; gcc always rounds to 8); raw GTE (cop2) instructions. Same routine matched as assembly in SF1/SF3. Verified by the SF2 integrator against SCUS_944.51.",
+      "source_provenance": "SF2 main-b assembly draft (round 6) from the retail disassembly; SYPHON.MAP name; landed by the integrator."
+    },
+    {
+      "name": "LOSRotBoxV",
+      "scope": "main_core",
+      "address": "0x80099788",
+      "size": 1532,
+      "target_sha256": "2d371a976314ff717f6cf526954aa0adec9f092c58a4298a58eb8b0aa899a09e",
+      "source_path": "src/asm/los_rot_box_v.s",
+      "linker_symbols": {
+        "gLOSFace": "0x80099604"
+      },
+      "map_name": "LOSRotBoxV",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Retail bytes show 14 trapping add/sub/addi instruction(s) (addi@0x80099854, addi@0x80099860, addi@0x8009986C, addi@0x800998AC, ...), which gcc 2.7.2/2.8.1 never emit for C (they use addu/subu/addiu); 72-byte stack frame; raw GTE (cop2) instructions. Same routine matched as assembly in SF1/SF3. Verified by the SF2 integrator against SCUS_944.51.",
+      "source_provenance": "SF2 main-b assembly draft (round 6) from the retail disassembly; SYPHON.MAP name; landed by the integrator."
     }
   ]
 }

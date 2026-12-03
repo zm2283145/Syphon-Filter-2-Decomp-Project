@@ -46,6 +46,17 @@ credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.
 the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
 Neither changes the main-code denominator.
 
+## Hand-written assembly (`main_asm`)
+
+Routines that the original wrote in assembly (trapping `add`/`sub`/`addi`, `$at` as a data
+register, frames that are not 8-byte aligned, non-ABI register interfaces, raw GTE code) may be
+matched as assembly sources under `src/asm/` (one routine per file, with labels, comments and
+SYPHON.MAP names). Their ledger rows carry `hand_written_assembly: true` and a per-routine
+`hand_written_evidence`, take no compiler or assembler settings, and are assembled with GNU as
+(`-march=r3000 -mabi=32 -EL -no-pad-sections`), then linked and verified exactly like C. They
+count in `main_code` and also form the `main_asm` view, so the C-matched share of main code is
+`main_code` minus `main_asm`. Anything that looks compiled must be matched in C instead.
+
 ## Main-code exclusions
 
 `config/main_code_exclusions.json` lists ranges inside the main-code range that are not

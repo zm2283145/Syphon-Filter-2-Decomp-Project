@@ -75,6 +75,9 @@ def input_dir(build, override=None):
 
 def source_body_sha(path, name):
     from match_shared import source_body
+    if str(path).endswith(".s"):
+        # Hand-written assembly: the whole tracked file is the routine's source.
+        return sha((ROOT / path).read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8"))
     return sha(source_body(ROOT / path, name).replace("\r\n", "\n").encode("utf-8"))
 
 # ---------------------------------------------------------------- derive
