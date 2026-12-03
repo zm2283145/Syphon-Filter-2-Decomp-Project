@@ -11,7 +11,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from bootstrap_matching import ROOT, bootstrap
+from bootstrap_matching import ROOT, bootstrap, unit_dir
 from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
 from elf32 import function_bytes, write_data_elf, write_text_elf
@@ -98,7 +98,7 @@ def build(executable, disc1_archive=None, disc2_archive=None):
             raise ValueError(f"Out-of-scope unit: {unit['name']}")
         target = target_code(image, address, length)
         if unit["recovered"]:
-            directory = ROOT / "local/build" / unit["manifest"] / unit["name"]
+            directory = ROOT / "local/build" / unit["manifest"] / unit_dir(unit["name"])
             target_path, base_path = directory / "target.elf", directory / "base.elf"
             if (function_bytes(target_path, unit["name"]) != target
                     or function_bytes(base_path, unit["name"]) != target
@@ -163,7 +163,7 @@ def build(executable, disc1_archive=None, disc2_archive=None):
                 write_data_elf(target_path, payload)
                 write_data_elf(base_path, compiled)
             else:
-                directory = ROOT / "local/build" / unit["manifest"] / unit["name"]
+                directory = ROOT / "local/build" / unit["manifest"] / unit_dir(unit["name"])
                 target_path, base_path = directory / "target.elf", directory / "base.elf"
                 if (function_bytes(target_path, unit["name"]) != payload
                         or function_bytes(base_path, unit["name"]) != payload

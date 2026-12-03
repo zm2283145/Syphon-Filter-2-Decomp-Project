@@ -17,7 +17,7 @@ import os
 from pathlib import Path
 import struct
 
-from bootstrap_matching import ROOT
+from bootstrap_matching import ROOT, unit_dir
 from elf32 import write_text_elf
 import psyq_lib
 
@@ -116,7 +116,7 @@ def main():
         except (KeyError, ValueError) as error:
             failures.append(f"{row['name']}: {error!r}")
             continue
-        directory = BUILD / row["name"]
+        directory = BUILD / unit_dir(row["name"])
         directory.mkdir(parents=True, exist_ok=True)
         address = int(row["address"], 16)
         write_text_elf(directory / "target.elf", linked, address, row["name"])

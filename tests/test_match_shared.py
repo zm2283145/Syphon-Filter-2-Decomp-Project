@@ -93,6 +93,7 @@ class MissionScopeTests(unittest.TestCase):
     def test_report_partitions_once_per_module_without_crediting_gaps_or_ids(self):
         overlay, function, _ = mission_fixture()
         with patch("overlay_progress.mission_scopes", return_value=(overlay,)), \
+                patch("overlay_progress.overlay_data_units", return_value=[]), \
                 patch("overlay_progress.mission_functions", return_value=[function]):
             units = [row for row in expected_overlay_units() if row["file"] == overlay["file"]]
         self.assertEqual([(row["file_offset"], row["size"], row["recovered"])
@@ -100,6 +101,7 @@ class MissionScopeTests(unittest.TestCase):
         self.assertEqual(sum(row["size"] for row in units if row["kind"] == "code"), 8)
         self.assertEqual(units[0]["manifest"], "mission_overlay_functions")
         with patch("overlay_progress.mission_scopes", return_value=(overlay,)), \
+                patch("overlay_progress.overlay_data_units", return_value=[]), \
                 patch("overlay_progress.mission_functions", return_value=[]):
             units = [row for row in expected_overlay_units() if row["file"] == overlay["file"]]
         self.assertEqual(units[0]["name"], "UnrecoveredMission_FIXTURE_Code")

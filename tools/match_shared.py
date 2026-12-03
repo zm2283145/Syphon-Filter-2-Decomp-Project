@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import sys
 
-from bootstrap_matching import ROOT, bootstrap, linux_run
+from bootstrap_matching import ROOT, bootstrap, linux_run, unit_dir
 from elf32 import function_bytes, read_elf, write_text_elf
 
 
@@ -250,7 +250,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         if target is not None and sha(target) != function["target_sha256"]:
             raise ValueError(f"Retail target fingerprint changed: {name}")
         source_path = ROOT / function["source_path"]
-        directory = build_root / name
+        directory = build_root / unit_dir(name)
         directory.mkdir(parents=True, exist_ok=True)
         c_path, pp_path, asm_path, obj_path, elf_path, ld_path = (
             directory / ("function." + suffix)
