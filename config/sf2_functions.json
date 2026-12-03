@@ -215,17 +215,17 @@
       "evidence": "Retail direct-JAL target at 0x8008D824. It sign-extends the halfword at absolute address 0x80134D24 and returns it. Natural C compiled byte-exact against both NTSC-U retail discs. The January SF2 SYPHON.MAP names the unique same-shape 16-byte prototype interval at 0x8008BEE8 SysXAGetQuipID; its instruction pattern differs only in the halfword address immediate. Global name and value semantics remain unconfirmed."
     },
     {
-      "name": "MainFunction_8008357C",
+      "name": "LOSOverrideGetValue",
       "scope": "main_core",
       "address": "0x8008357C",
       "size": 16,
       "target_sha256": "3bb27222cbe96f8c42ea2809c9e006b930d2f155d56f32c7061834f4787b15c0",
       "source_path": "src/recovered/main_word_get.c",
       "linker_symbols": {
-        "sf_main_word_801348d8": "0x801348D8"
+        "mLosOverride": "0x801348CC"
       },
       "assembler_flags": [],
-      "evidence": "Retail direct-JAL target at 0x8008357C. It loads a word from absolute address 0x801348D8, returns it, and has no other observable instruction. Natural C compiled byte-exact against both NTSC-U retail discs. Original function/global names and value semantics remain unconfirmed."
+      "evidence": "AUTHORED function name: retail-only 16-byte getter with no SYPHON.MAP symbol (the prototype has no counterpart; iPlayerHandleWeapons calls it where the prototype called iPlayerFindCloseTarget directly). Renamed from the generic MainFunction_8008357C. It returns the word at 0x801348D8 = mLosOverride[3] (the MAP's mLosOverride at 0x801348CC, whose [3] LOSOverride writes). Natural C compiled byte-exact against both NTSC-U retail discs."
     },
     {
       "name": "EGSAnimGetFrame",
