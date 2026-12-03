@@ -29664,6 +29664,27 @@
       "sf2_prototype_address": "0x8005c840",
       "sf2_prototype_size": 380,
       "evidence": "January SYPHON.MAP names iMakeWeaponMenuSprites at 0x8005c840; relocation-masked prototype body maps uniquely to retail 0x8005CFC8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 352 retail bytes."
+    },
+    {
+      "name": "ParticleFindFloor",
+      "scope": "main_core",
+      "address": "0x80071E58",
+      "size": 180,
+      "target_sha256": "4cee0405b15b0218baf167135bb81565e937915e628211ffce3375fb1e688c0e",
+      "source_path": "src/recovered/sf2_particle_find_floor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gLevData2": "0x8011F6C4",
+        "_gp": "0x8011EC64",
+        "sf_particle_find_floor_override_8011f7c8": "0x8011F7C8",
+        "gSysInfo": "0x8012B02C"
+      },
+      "sf2_prototype_address": "0x800711f4",
+      "sf2_prototype_size": 124,
+      "evidence": "January SYPHON.MAP names ParticleFindFloor at 0x800711f4; relocation-masked prototype body maps uniquely to retail 0x80071E58. Function and referenced global names are the MAP's original names, except sf_particle_find_floor_override_8011f7c8 (no MAP symbol at that address; authored name). Authored C rebuilds all 180 retail bytes."
     }
   ]
 }
