@@ -3906,6 +3906,95 @@
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iExecuteWeapon",
+      "scope": "menu_overlay",
+      "address": "0x801441D4",
+      "size": 200,
+      "target_sha256": "14b8797badbe0f96d9a0a6034e1e9fedd5e54263aa6b86b4adf62612f47f4686",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x2084",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_ovlb2.c",
+      "linker_symbols": {
+        "gInterface": "0x80114704",
+        "mCurItem": "0x8014AC40",
+        "iGetWeaponID": "0x80144094",
+        "iMenuQueryDirect": "0x80143680",
+        "iSelectWeapon": "0x801440F4",
+        "iWeaponChangeAllowed": "0x80143F78",
+        "iDrawInstructions": "0x80142DE0",
+        "StreamSynchronous": "0x800A3ED0"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iSelectWeapon",
+      "scope": "menu_overlay",
+      "address": "0x801440F4",
+      "size": 224,
+      "target_sha256": "d4a33135ef0dfedb0e444006a7d3593ac14fab0cc6364172748e83f86f1086e6",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x1FA4",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_ovlb2.c",
+      "linker_symbols": {
+        "gInterface": "0x80114704",
+        "gPlayerInfo": "0x8012A574",
+        "mPrevMenuDepth": "0x8014AEF8",
+        "mPrevMenuModes": "0x8014B388",
+        "gTextCamera": "0x8011F9C4",
+        "iGetWeaponID": "0x80144094",
+        "iWeaponChangeAllowed": "0x80143F78",
+        "EGSDisplayDeleteSprite": "0x8001285C",
+        "iMenuStop": "0x8014A1AC",
+        "WeaponSelect": "0x80063C50",
+        "iMenuQuery": "0x80143784"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iSetTargetRect",
+      "scope": "menu_overlay",
+      "address": "0x80142F4C",
+      "size": 240,
+      "target_sha256": "fc91dbc882a5e41ba4c48a79232cc3bd08492348ffc223fcf455bc89fa9ea81e",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0xDFC",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_ovlb4.c",
+      "linker_symbols": {
+        "mSelectionRect": "0x8014B1B8"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iMenuPushMenu",
+      "scope": "menu_overlay",
+      "address": "0x801433C4",
+      "size": 260,
+      "target_sha256": "4911ca7e1cbf9f219d6cb4be5734777f69f0d78d0804390f567832d3222bb41c",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x1274",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_ovlb4.c",
+      "linker_symbols": {
+        "mPrevMenuDepth": "0x8014AEF8",
+        "mPrevMenuModes": "0x8014B388",
+        "mMenuMode": "0x8014AEF4",
+        "mCurItem": "0x8014AC40",
+        "iMenuSetMenu": "0x801430DC"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }

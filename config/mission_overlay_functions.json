@@ -389,6 +389,25 @@
       "linker_symbols": {}
     },
     {
+      "name": "iHwayDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B980",
+      "size": 544,
+      "target_sha256": "e058cf128c6893676b9abf17408ef2ec47f42f39e95e0fb1993088bb8749cf54",
+      "source_path": "src/recovered/mission_ovlb_round3.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x30",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "Moscow2Init",
       "scope": "mission_overlay",
       "address": "0x8014B978",
