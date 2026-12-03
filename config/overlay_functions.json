@@ -4403,6 +4403,24 @@
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLevFileMovies",
+      "scope": "init_overlay",
+      "address": "0x8015A9FC",
+      "size": 180,
+      "target_sha256": "2baa8b32e5ed833b5659bd2e0bb5f209ef60bd93b45295589905977fd0fe0764",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x2184",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla_d.c",
+      "linker_symbols": {
+        "iLevelDatGetShort": "0x801594F4",
+        "strlen": "0x800F9244"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
     }
   ]
 }
