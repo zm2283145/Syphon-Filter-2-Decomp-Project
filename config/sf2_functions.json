@@ -28830,6 +28830,24 @@
       "sf2_prototype_size": 280,
       "map_name": "iSoundPlayPeriodicSongCB",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "EGSLensFlareAddLightSourceToCamera",
+      "scope": "main_core",
+      "address": "0x800BE3D4",
+      "size": 288,
+      "target_sha256": "54569a4e4186c14a7ffe7aad779f1780649a32daab60833067d136c881487bef",
+      "source_path": "src/recovered/lens_flare_remove_light_source.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F63A4",
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_address": "0x800BC408",
+      "sf2_prototype_size": 288,
+      "map_name": "EGSLensFlareAddLightSourceToCamera",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (modelled on the Remove port); SYPHON.MAP names."
     }
   ]
 }
