@@ -2969,3 +2969,62 @@ unchanged. New FIRST-private emitted .text16 MAX ranges
 Crouch140/.text144 overlaps still block its proposed adjacent8 before body
 read or C. No original global/return ABI, bool, allocation, owner, initialization,
 registration or runtime claim follows from either source name.
+
+## Resumed round 157: SF3 NPC deactivation word exchange
+
+`NPCSetDeactivateCallback` reproduces all 16 bytes at retail `0x800875D4`,
+SHA-256 `42930687cb3bc5129ef4d0e512cf6009df40a74787cd1f7bbf5889cb805e9fec`,
+on both retail discs. It loads the previous raw word into V0 before storing
+full raw A0 to the same aligned minimum-four-byte cell, `0x8011F174`, through
+real GP `0x8011EC64`; JR/NOP returns the previous word. This is not a void
+setter, callback invocation, validation or atomicity claim.
+
+Before any context words, 2,174 JSON pins and 1,107 historical/current ELF
+metadata inventories yield zero executable MAX overlaps. All 466,095
+conservative observations trace to 979 exact origin-role nodes, with five
+scalars, ten texts and 16 C-path stats individually resolved. Two existing
+`NPCInitData` ELF symbols are zero-size ABS STT_NOTYPE external-address aliases
+`InitCallee_800875C4/D4`, not callee C/native/MAX extents. All 524 previous
+complete current ELFs, 329 old main ranges, source/API/tools and scopes remain
+unchanged before C.
+
+Separate complete canonical `npcCrouchRelease`140 at `0x80087758` derives
+context40 at canonical-412 and selected16 at canonical-388. Whole40, the
+8+16+16 MAP-metadata layout, and selected16 are unique on both actual inputs.
+Strict context40 SHA-256
+`9250688ce0b44fda4dd8b3536f2a626c587811c4b1fdf2ae7cb60ae5d6c89e1c`
+clears only the four genuine GP signed-low16 fields at bytes8/12/24/28;
+every other bit is fixed. Context raw SHA-256 is
+`ac3ec5f219f3da278aac255c48c242c00743843a3bafc8d9d390503462312166`.
+The intervening372 and held8 are not read as bodies or context148.
+Loaded-word transfer/address-field probes exclude held8 as a source, so no
+complete-global incoming-absence assertion across those two unsearched words
+is made. There are no searched outside-interior or literal-address hits.
+Before peer source/API, 36,992 original four-instruction cases execute the real
+R3000 load and JR/NOP delays: 68 old words, 68 new raw words, two initial V0
+values and two eight-neighbor canaries on each retail image. Only V0 receives
+the old word; other registers and neighboring bytes remain unchanged.
+
+Public SF3
+[`3c68dd3`](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/3c68dd3e1b3dab9a6a1473643da28efe33214efc),
+blob `942bff1dc161adaeb1e574f6b7b714e8fd9fbcaf`, is read only after those
+gates. Only the include changes. The exact extern and prototype precede first
+C; existing `SfAddress` remains the unchanged uint32 view, not an original
+callback-target signature. Own same-native16 `DamageSetDamagedCallback`
+preselects CDK/default-G8 with `--dont-force-G0`, not a transferred SF3
+profile. First private4.092s and unchanged first public3.842s each match
+whole16 on both retail discs, with no variants or retry. Each emitted
+`.text16` MAX is retained as `[800875D4,800875E4)`.
+
+January `0x80085FE4` remains **unqualified and uncompiled**. The peer-reported
+raw J at `0x800D6A40` targeting interior `0x80085FE8` is not dismissed using
+the large `gPCHan` MAP interval. No new January16/context40 words or caller body
+are selected, and no January C target is added.
+
+Only 16 SF3-attributed main bytes are added. Own main stays 224 / 22,832;
+shared main is 106 / 6,812 and combined main 330 / 29,644. Physical code is
+524 functions / 49,740 bytes; raw525 retains the legacy INIT52 alias.
+Overlay code remains 20,096, initialized data 2,032 and all denominators
+unchanged. Sibling8/16, context40, canonical140, original16, gaps and word data
+earn no extra credit. No original ABI, owner, allocation, initialization or
+runtime behavior is inferred; all previous native/emitted MAX holds remain.

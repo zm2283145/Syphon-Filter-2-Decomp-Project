@@ -907,5 +907,7 @@ void SysSoundSetExciteConstant(uint32_t value);
 void iSndExciteShootCB(void);
 extern uint32_t sf3_friendly_word;
 void FriendlyInit(void);
+extern SfAddress mNPCDeactivateCallback;
+SfAddress NPCSetDeactivateCallback(SfAddress callback);
 
 #endif

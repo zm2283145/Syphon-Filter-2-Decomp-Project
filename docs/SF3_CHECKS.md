@@ -1875,3 +1875,23 @@ native-preselected CDK GP-word-store recipe, not neighboring PSX152.
 Only 12 main bytes gain SF3-attributed credit; the canonical152, word, GP
 and scopes gain none. All actual emitted16 MAX and prior adjacent8 holds
 remain intact. See the [core qualification](SF2_CORE.md#resumed-round-155-sf3-friendlyinit-word-clear).
+
+Resumed round 157 reuses public `NPCSetDeactivateCallback`16 from SF3
+`3c68dd3e1b3dab9a6a1473643da28efe33214efc`, blob
+`942bff1dc161adaeb1e574f6b7b714e8fd9fbcaf`, after independent **retail-only**
+qualification at `0x800875D4`. All 2,174 JSONs, 1,107 ELF metadata inventories,
+466,095 observations traced to 979 exact roles, five scalars, ten texts,
+16 C-path stats and two zero-size ABS external aliases precede context words.
+Full actual inputs/GP, separate canonical140, unique strict full40 context
+and 36,992 original-instruction/load-delay cases precede peer source/API.
+Only the include changes; the exact public extern/prototype and existing
+uint32 `SfAddress` precede first C. Own same-native16 canonical word-exchange
+recipe is preselected, not SF3 flags. Both first private and unchanged first
+public reproduce whole16 on both actual discs; each emitted MAX is16.
+Only 16 main bytes gain SF3-attributed credit, totaling 81 reused routines /
+5,396 bytes. January16 stays unqualified/uncompiled because its reported
+raw interior J is unresolved; no new January context words or caller body,
+MAP-interval dismissal, original C target, held8/context148 or gap372 expansion
+is permitted. Xref probes exclude held8 and make no global absence claim
+across it. Siblings, data and scopes gain no credit. See the
+[core qualification](SF2_CORE.md#resumed-round-157-sf3-npc-deactivation-word-exchange).
