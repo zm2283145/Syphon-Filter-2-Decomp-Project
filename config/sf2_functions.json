@@ -28844,6 +28844,28 @@
       "sf2_prototype_address": "0x8002ec18",
       "sf2_prototype_size": 1640,
       "evidence": "January SYPHON.MAP names CameraSetMode at 0x8002ec18; relocation-masked prototype body maps uniquely to retail 0x8002E988. Function and referenced global names are the MAP's original names. Authored C rebuilds all 1640 retail bytes."
+    },
+    {
+      "name": "NPCRandomActions",
+      "scope": "main_core",
+      "address": "0x8007E248",
+      "size": 472,
+      "target_sha256": "874ed3734a1f805cf12066552c124365f5d5271360692c5d42547b45e20e8ccf",
+      "source_path": "src/recovered/sf2_npcrandom_actions.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "EGSDisplayHMDInActiveSector": "0x800192B8",
+        "gameObjectsInfo": "0x8011EEF8",
+        "NPCSurrender": "0x800792C8",
+        "rand": "0x800F41F0",
+        "npcRequestKneelRelease": "0x80079E7C",
+        "npcRequestKneel": "0x80079D50"
+      },
+      "sf2_prototype_address": "0x8007cf9c",
+      "sf2_prototype_size": 472,
+      "evidence": "January SYPHON.MAP names NPCRandomActions at 0x8007cf9c; relocation-masked prototype body maps uniquely to retail 0x8007E248. Function and referenced global names are the MAP's original names. Authored C rebuilds all 472 retail bytes."
     }
   ]
 }
