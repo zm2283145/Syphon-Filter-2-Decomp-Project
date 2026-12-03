@@ -32585,6 +32585,27 @@
       "sf2_prototype_address": "0x8005c73c",
       "sf2_prototype_size": 88,
       "evidence": "January SYPHON.MAP names InterfaceWeaponDisplayUpdate at 0x8005c73c; relocation-masked prototype body maps uniquely to retail 0x8005CEC4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 88 retail bytes."
+    },
+    {
+      "name": "iAddTargetCursor",
+      "scope": "main_core",
+      "address": "0x8005A584",
+      "size": 716,
+      "target_sha256": "130fd80d767588c7ddf0801f2663df08fce971c4b2ae5fcd7d48417f16b7c030",
+      "source_path": "src/recovered/sf2_i_add_target_cursor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCreateLines": "0x80057780",
+        "EGSDisplayBuildLineG": "0x80012C4C",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayBuildPoly3F": "0x80012920"
+      },
+      "rdata_address": "0x8010A608",
+      "rdata_sha256": "248425efa278421172ceb47492c77a4a933bf44727674dd6a79ee9c5b7e0c8e2",
+      "sf2_prototype_address": "0x80059e2c",
+      "sf2_prototype_size": 716,
+      "evidence": "January SYPHON.MAP names iAddTargetCursor at 0x80059e2c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005A584. Function and referenced global names are the MAP's original names. Authored C rebuilds all 716 retail bytes."
     }
   ]
 }
