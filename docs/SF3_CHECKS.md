@@ -1934,3 +1934,12 @@ own-SF2 ledger, not SF3-source reuse: the latter stays83/5,448. The separate
 first `ParachuteCAS96` C nonmatch stays held without variants or replay, and
 all other full-emission/native/unknown reservations remain. See the
 [core qualification](SF2_CORE.md#resumed-rounds-163-164-generator-maximum-active-field).
+
+Round165 follows the own mapped generator family with independently
+reconstructed `NPCSetGeneratorForceFlag`48, retail80080364/January8007F020.
+No new peer C/API/profile/vector is read. Fresh whole-allocation metadata
+qualification and4,896 own original native cases precede the existing own
+CDK/defaultG0 recipe; first private/public match all three required inputs
+with complete real48-byte allocations. These48 bytes are own reconstruction;
+SF3-source reuse remains83/5,448 and all independent holds remain. See the
+[core qualification](SF2_CORE.md#resumed-round-165-generator-force-flag).

@@ -14,6 +14,13 @@ void NPCSetGeneratorMaxActive(uint32_t index, uint32_t limit)
     *(uint32_t *)index = (*(uint32_t *)index & 0xffffc7ffu) | ((limit & 7u) << 11);
 }
 
+void NPCSetGeneratorForceFlag(uint32_t index, uint32_t flag)
+{
+    extern uint8_t *sf_npc_generator_table_8011f5b8;
+    index = (index << 4) + (uint32_t)sf_npc_generator_table_8011f5b8;
+    *(uint32_t *)index = (*(uint32_t *)index & 0xffffbfffu) | ((flag & 1u) << 14);
+}
+
 void iCollisionGobjGetLowCeilingBox(void *gobj, void **out)
 {
     uint8_t *model = *(uint8_t **)((uint8_t *)gobj + 12);

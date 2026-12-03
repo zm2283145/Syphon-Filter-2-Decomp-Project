@@ -11150,6 +11150,39 @@
       "source_provenance": "OWN reconstruction from independently authenticated SF2 native48. SF3 4dd2552 supplied source-free identity metadata only; no peer C/API/vector/profile read or import. Follow existing own generator-family source and minimum pointer-word view, not an original16-byte record.",
       "compiler_control": "FIRST ordinary private ALL3 exact48/full.text48,5.8899584s; own same-family CDK/defaultG0/[] locked before source. No source/type/profile/flag/linker variants.",
       "bounded_effects": "Read one pointer word and one selected fullword, natural4. Compute uint32(base+(raw_index<<4)) before pointer conversion; replace only bits11..13 using low3(limit), fullword store in JR delay. Pointer-slot alias and unsigned wrap retained. No bounds, narrowing, calls, original formal/returnABI, array capacity, record16, ownership, neighboring code or data credit."
+    },
+    {
+      "name": "NPCSetGeneratorForceFlag",
+      "scope": "main_core",
+      "address": "0x80080364",
+      "size": 48,
+      "target_sha256": "22549782e651ced6d83a9baa5c369056ca6b5a1daa8d4d28c046c930c63f5234",
+      "source_path": "src/recovered/npc_generator_collision_box.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_npc_generator_table_8011f5b8": "0x8011F5B8"
+      },
+      "sf2_prototype_address": "0x8007F020",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_sha256": "3c17dbd33a406bf0bb1d74933eb62662054721961042b4ef4292c6a8c67cd00c",
+      "sf2_prototype_symbols": {
+        "sf_npc_generator_table_8011f5b8": "0x8011D460"
+      },
+      "prototype_c_verified": true,
+      "native_identity_context": {
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "original_MAP": "Both occurrences name NPCSetGeneratorForceFlag at8007F020; next entry at+48.",
+        "strict_complete48_normalized_sha256": "3364513b4eacc228d4f93a02c41b83ccb783d1d0830260f2cf2232c9b15c7bd2",
+        "normalization_ONLY": "Genuine adjacent LUI2/LW2 lower16@8/12; every other instruction bit fixed on both retail discs and January.",
+        "existing_pointer_word": "Same independently verified pointer word as own NPCDisableGenerator, NPCGetGeneratorNumRemaining and NPCSetGeneratorMaxActive, actual8011F5B8/original8011D460; no new storage/record-layout/owner credit.",
+        "pre_native_census": "2352 JSONs/1126 complete historical-current ELF headers,15718 resolved range roles/4scalarENDs/6target-only mentions; no executable MAX overlap or root/interior symbol. Five named C STAT paths are exactly preceding published R16448 emissions. Eight END+size aliases resolved as deltas without repeating15710 resolved roles; original STOP retained. Exact unchanged whole-source/node/role-keyed NONPHYSICAL certificates reused; no other-root physical clearance.",
+        "original_native_cases_ALL3": 4896,
+        "incoming_limits": "Field-only direct control/address-word query over each full image, retaining all prior explicit unsearched exclusions and excluding new R163 actual failed96. No whole-global incoming absence or dynamic indirect-call guarantee."
+      },
+      "source_provenance": "OWN reconstruction from independently authenticated SF2 native48 and original MAP. No peer C/API/vector/profile read or import. Follow existing own generator-family source and minimum pointer-word view, not an original16-byte record.",
+      "compiler_control": "FIRST ordinary private ALL3 exact48/full.text48,6.028472s; own same-family CDK/defaultG0/[] locked before source. No source/type/profile/flag/linker variants.",
+      "bounded_effects": "Read one pointer word and one selected fullword, natural4. Compute uint32(base+(raw_index<<4)) before pointer conversion; replace only bit14 using low1(flag), fullword store in JR delay. Pointer-slot alias and unsigned wrap retained. No bounds, narrowing, calls, original formal/returnABI, array capacity, record16, ownership, neighboring code or data credit."
     }
   ]
 }

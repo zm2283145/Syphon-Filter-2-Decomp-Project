@@ -3173,3 +3173,38 @@ combined main. Physical code becomes527/49,840; raw528 retains the legacy
 INIT52 alias. Overlay194/20,096, initialized data2,032 and all denominators
 remain unchanged. All527 previous complete positive ELFs, old matched units,
 R163 full96, R161 full48/neighbor212 and all other independent holds remain.
+
+### Resumed round 165: generator force flag
+
+The original MAP independently names `NPCSetGeneratorForceFlag`48 at
+`8007F020`; both retail discs bind the complete counterpart at `80080364`.
+Only the genuine adjacent LUI2/LW2 lower16 fields at8/12 change between
+images. The same canonical generator pointer word is read before wrapped
+32-bit index/address arithmetic. A single fullword load/store replaces only
+bit14 with the input's low bit; the store executes in the JR delay slot.
+There is no original16-byte record, bounds, owner, formal-return ABI or data
+claim.
+
+Before native bytes, a fresh66.883s query checks2,352 JSONs and1,126 complete
+ELF headers with no allocated overlap or interior symbol. All15,718 range
+roles, four exact exclusive-END scalars and six original target-only region
+mentions are resolved. Eight END-plus-size aliases are finished as deltas
+from four immutable R164 nodes without repeating15,710 resolved roles; the
+initial STOP remains. Five named source STATs are the existing positive
+R16448 emissions, not force-flag C. Unproved target-only native remainder
+and every independent reservation remain intact.
+
+All4,896 own original native wrap/alias/real-delay cases pass before C.
+The existing own generator-family CDK/defaultG0/[] profile is locked first;
+first private6.028472s and unchanged first public11.241s match all three
+inputs. Actual allocations are exactly `.text48`/STT_FUNC48, retail
+`[80080364,80080394)` and January `[8007F020,8007F050)`, without tails,
+hidden runtime allocations, retries or variants. Unique first logs, exit
+statuses and whole artifacts remain.
+
+Only48 own bytes are added: own main226/22,928 plus unchanged shared108/
+6,864 gives334/29,792 combined main. Physical code becomes528/49,888;
+raw529 retains the legacy INIT52 alias. Overlay194/20,096, initialized
+data2,032 and all denominators stay unchanged. All528 previous entire
+positive ELFs, old matched units, R16396, R161 full48/neighbor212 and every
+other hold are preserved.
