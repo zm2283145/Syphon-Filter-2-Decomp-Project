@@ -30126,6 +30126,24 @@
       "sf2_prototype_address": "0x800767e0",
       "sf2_prototype_size": 348,
       "evidence": "January SYPHON.MAP names npcMovementGobjSetPathEndPoints at 0x800767e0; relocation-masked prototype body maps uniquely to retail 0x800776A0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 348 retail bytes."
+    },
+    {
+      "name": "ObjectHierarchialPartsProcessing",
+      "scope": "main_core",
+      "address": "0x80045850",
+      "size": 404,
+      "target_sha256": "2dff4ab8ce7bb946d066ef8133efd7803ceda0793874a83eb035e8368f0ded71",
+      "source_path": "src/recovered/sf2_object_hierarchial_parts_processing.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x8011F564",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800452e4",
+      "sf2_prototype_size": 444,
+      "evidence": "January SYPHON.MAP names ObjectHierarchialPartsProcessing at 0x800452e4; relocation-masked prototype body maps uniquely to retail 0x80045850. Function and referenced global names are the MAP's original names. Authored C rebuilds all 404 retail bytes."
     }
   ]
 }
