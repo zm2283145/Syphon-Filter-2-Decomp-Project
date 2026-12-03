@@ -1,0 +1,106 @@
+{
+  "builds": [
+    {
+      "id": "pal-e-1.0",
+      "version": "SCES_022.85_MAIN",
+      "label": "PAL English v1.0 (SCES-02285)",
+      "executable": "SCES_022.85",
+      "executable_sha256": "69855806e45e2e811b55e13f1455563b41fffe4aaf788c159c09b9affa56addf",
+      "default_input": "analysis/pal-e-1.0-d1/extracted",
+      "startup_gp": "0x8011ED28"
+    },
+    {
+      "id": "pal-e-1.1",
+      "version": "SCES_022.85_REV1_MAIN",
+      "label": "PAL English v1.1 (SCES-02285)",
+      "executable": "SCES_022.85",
+      "executable_sha256": "00b44ecf727b351a3ee0be1c5693ffbfdbd7f37af5a10e69c2264b4db797b2d6",
+      "default_input": "analysis/pal-e-1.1-d1/extracted",
+      "startup_gp": "0x8011ED28"
+    },
+    {
+      "id": "pal-f-1.0",
+      "version": "SCES_022.86_MAIN",
+      "label": "PAL French v1.0 (SCES-02286)",
+      "executable": "SCES_022.86",
+      "executable_sha256": "81c4cfda2550e10b0f14ed477b665d2837f7f9945990ee2d6767dd228f8433b3",
+      "default_input": "analysis/pal-f-1.0-d1/extracted",
+      "startup_gp": "0x8011EAA4"
+    },
+    {
+      "id": "pal-f-1.1",
+      "version": "SCES_022.86_REV1_MAIN",
+      "label": "PAL French v1.1 (SCES-02286)",
+      "executable": "SCES_022.86",
+      "executable_sha256": "24f7ef361517a17ebfd8f6f517774ac1c5ae1a02ae34225d2d287c3e44ff6bc1",
+      "default_input": "analysis/pal-f-1.1-d1/extracted",
+      "startup_gp": "0x8011EAA4"
+    },
+    {
+      "id": "pal-g",
+      "version": "SCES_022.87_MAIN",
+      "label": "PAL German (SCES-02287; EDC and No EDC dumps identical)",
+      "executable": "SCES_022.87",
+      "executable_sha256": "957ea9d6883706ce340953ad55d0f9c6a96a78c52fa690e905c3b33c97a77be5",
+      "default_input": "analysis/pal-g-edc-d1/extracted",
+      "startup_gp": "0x8011E900"
+    },
+    {
+      "id": "pal-i-1.0",
+      "version": "SCES_022.88_MAIN",
+      "label": "PAL Italian v1.0 (SCES-02288)",
+      "executable": "SCES_022.88",
+      "executable_sha256": "a6c81260f20ad3d3e7ef695f9179c99533da9a5e5770d4a6223479baf39a5c67",
+      "default_input": "analysis/pal-i-1.0-d1/extracted",
+      "startup_gp": "0x8011EAA4"
+    },
+    {
+      "id": "pal-i-1.1",
+      "version": "SCES_022.88_REV1_MAIN",
+      "label": "PAL Italian v1.1 (SCES-02288)",
+      "executable": "SCES_022.88",
+      "executable_sha256": "10b3de54de04bd8d3a2d9672802b29df66b5d80291e6c99c2489b0fcc03c47a6",
+      "default_input": "analysis/pal-i-1.1-d1/extracted",
+      "startup_gp": "0x8011EAA4"
+    },
+    {
+      "id": "pal-s-1.0",
+      "version": "SCES_022.89_MAIN",
+      "label": "PAL Spanish v1.0 (SCES-02289, Conspiracion Mortal)",
+      "executable": "SCES_022.89",
+      "executable_sha256": "c0fd5bec3c19f0b6284eaf92eed889490eceb2ff6c5571c8279a7e28a7557f69",
+      "default_input": "analysis/pal-s-1.0-d1/extracted",
+      "startup_gp": "0x8011EAA4"
+    },
+    {
+      "id": "pal-s-1.1",
+      "version": "SCES_022.89_REV1_MAIN",
+      "label": "PAL Spanish v1.1 (SCES-02289, Conspiracion Mortal)",
+      "executable": "SCES_022.89",
+      "executable_sha256": "f8d42846c1de29d3548f2d6e89e36b08eb2a936a7ecfb3caf5ea236358ef22c9",
+      "default_input": "analysis/pal-s-1.1-d1/extracted",
+      "startup_gp": "0x8011EAA4"
+    }
+  ],
+  "aliases": [
+    {
+      "build": "gh",
+      "label": "NTSC-U Greatest Hits (SCUS-94451, 2 discs)",
+      "same_as": "SCUS_944.51_MAIN",
+      "executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+      "basis": "SCUS_944.51/SCUS_944.92, INIT/MENU/MOVIE/TITLE.OVL and every file in both disc inventories (73 and 29 files) have the US retail SHA-256"
+    },
+    {
+      "build": "pal-g-noedc",
+      "label": "PAL German (SCES-02287) No EDC dump",
+      "same_as": "SCES_022.87_MAIN",
+      "executable_sha256": "957ea9d6883706ce340953ad55d0f9c6a96a78c52fa690e905c3b33c97a77be5",
+      "basis": "every extracted file equals the EDC dump; the images differ only in sector EDC"
+    }
+  ],
+  "us_version": "SCUS_944.51_MAIN",
+  "notes": [
+    "Disc 1 and disc 2 executables (SCES_0228x/SCES_1228x) are byte-identical in every release; one version covers both discs.",
+    "The PAL Spanish v1.0 disc-2 image supplied is truncated (MOVIE2.HOG); its executable and overlays equal disc 1."
+  ]
+}

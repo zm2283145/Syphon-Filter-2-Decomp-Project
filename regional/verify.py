@@ -1,0 +1,193 @@
+"""Build tracked C once and link it at every regional build's addresses.
+
+Objects depend only on the source body, compiler and assembler flags, so each
+routine is compiled once and then linked per build. Exactness is decided per
+build by the linked bytes (and, with --retail, by the build's own files).
+
+  python regional/verify.py                  # ROM-free: all registry builds
+  python regional/verify.py --retail         # also compare local game files
+  python regional/verify.py --manifest local/regional/X.json --retail
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(HERE))
+
+JOBS = int(os.environ.get("SF_REGIONAL_JOBS", "3"))
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def rel(path):
+    return Path(path).resolve().relative_to(ROOT.resolve()).as_posix()
+
+
+def compile_object(row):
+    from match_shared import source_body
+    body = source_body(ROOT / row["source_path"], row["name"])
+    compiler = row.get("compiler", "gcc-2.7.2-cdk")
+    if compiler not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"}:
+        raise ValueError(f"Unsupported compiler: {compiler}")
+    flags = row.get("assembler_flags", [])
+    header = (ROOT / "include/sf/recovered.h").read_bytes()
+    key = sha(json.dumps([row["name"], body, compiler, flags]).encode() + header)[:24]
+    directory = ROOT / "local/build/regional-obj" / key
+    obj = directory / "function.o"
+    if obj.exists():
+        return obj
+    directory.mkdir(parents=True, exist_ok=True)
+    import threading
+    tag = f"{os.getpid()}-{threading.get_ident()}"
+    c_path, pp_path, asm_path = (directory / f"function.{tag}.{s}" for s in ("c", "i", "s"))
+    c_path.write_text('#include "sf/recovered.h"\n' + body + "\n", encoding="utf-8")
+    subprocess.run(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
+                    "-Iinclude", rel(c_path), "-o", rel(pp_path)], cwd=ROOT, check=True)
+    subprocess.run([f"local/toolchain/{compiler}/cc1", "-quiet", "-O2", "-G8", "-mips1",
+                    "-mcpu=3000", "-msoft-float", rel(pp_path), "-o", rel(asm_path)],
+                   cwd=ROOT, check=True)
+    tmp = directory / f"function.{tag}.o"
+    with asm_path.open("rb") as assembly:
+        subprocess.run(["python3", "tools/maspsx_adapter.py", "--aspsx-version=2.77",
+                        "--run-assembler", *flags, "-o", rel(tmp)],
+                       stdin=assembly, cwd=ROOT, check=True)
+    final_asm = directory / "function.s"
+    if not final_asm.exists():
+        os.replace(asm_path, final_asm)
+    os.replace(tmp, obj)
+    for leftover in (c_path, pp_path, asm_path):
+        if leftover.exists():
+            leftover.unlink()
+    return obj
+
+
+def target_bytes(row, files):
+    from match_shared import target_code
+    scope = row.get("scope", "main_core")
+    if scope == "main_core":
+        return target_code(files["exe"], int(row["address"], 16), row["size"])
+    data = files[row["target_file"]]
+    if sha(data) != row["target_file_sha256"]:
+        raise ValueError(f"Overlay fingerprint changed: {row['name']}")
+    offset = int(row["target_file_offset"], 16)
+    return data[offset:offset + row["size"]]
+
+
+def link(version, row, obj, files):
+    from elf32 import function_bytes, read_elf, write_text_elf
+    from match_shared import linker_script
+    name, address = row["name"], int(row["address"], 16)
+    directory = ROOT / "local/build" / version / name
+    directory.mkdir(parents=True, exist_ok=True)
+    asm = (obj.parent / "function.s").read_text(encoding="utf-8")
+    ld_path, elf_path = directory / "function.ld", directory / "function.elf"
+    ld_path.write_text(linker_script(address, name, row.get("linker_symbols", {}), asm),
+                       encoding="utf-8")
+    subprocess.run(["mipsel-linux-gnu-ld", "-T", rel(ld_path), "-e", name, "-o",
+                    rel(elf_path), rel(obj)], cwd=ROOT, check=True)
+    symbols = [s for s in read_elf(elf_path)["symbols"] if s["name"] == name and s["type"] == 2]
+    if len(symbols) != 1 or symbols[0]["value"] != address:
+        raise ValueError(f"{version}: {name} moved from its configured address")
+    compiled = function_bytes(elf_path, name)
+    target = target_bytes(row, files) if files else None
+    if target is not None:
+        write_text_elf(directory / "target.elf", target, address, name)
+    write_text_elf(directory / "base.elf", compiled, address, name)
+    exact = (len(compiled) == row["size"] and sha(compiled) == row["target_sha256"]
+             and (target is None or compiled == target))
+    return {"name": name, "scope": row.get("scope", "main_core"), "address": row["address"],
+            "target_size": row["size"], "compiled_size": len(compiled),
+            "target_sha256": row["target_sha256"], "compiled_sha256": sha(compiled),
+            "exact": exact}
+
+
+def load_files(manifest, directory):
+    exe = (directory / manifest["executable"]).read_bytes()
+    if sha(exe) != manifest["target_executable_sha256"]:
+        raise ValueError(f"{manifest['version']}: executable fingerprint differs")
+    files = {"exe": exe}
+    for row in manifest["functions"]:
+        if row.get("scope", "main_core") != "main_core" and row["target_file"] not in files:
+            files[row["target_file"]] = (directory / row["target_file"]).read_bytes()
+    return files
+
+
+def run(jobs, retail):
+    """jobs: list of (manifest dict, input directory or None, output version)."""
+    rows = {}
+    for manifest, _, _ in jobs:
+        for row in manifest["functions"]:
+            rows.setdefault(json.dumps([row["name"], row["source_path"], row.get("compiler"),
+                                        row.get("assembler_flags", [])]), row)
+    with ThreadPoolExecutor(JOBS) as pool:
+        objects = dict(zip(rows, pool.map(compile_object, rows.values())))
+    results = {}
+    for manifest, directory, version in jobs:
+        files = load_files(manifest, directory) if retail else None
+        keyed = [(row, objects[json.dumps([row["name"], row["source_path"], row.get("compiler"),
+                                           row.get("assembler_flags", [])])])
+                 for row in manifest["functions"]]
+        with ThreadPoolExecutor(JOBS) as pool:
+            out = list(pool.map(lambda item: link(version, item[0], item[1], files), keyed))
+        result = {"version": version, "target_executable_sha256": manifest["target_executable_sha256"],
+                  "verification_mode": "retail_bytes" if retail else "tracked_fingerprints",
+                  "functions": out}
+        path = ROOT / "local/build" / version / "build.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        exact = sum(r["exact"] for r in out)
+        print(f"{version}: {exact}/{len(out)} exact "
+              f"({sum(r['target_size'] for r in out if r['exact'])} bytes)", flush=True)
+        for r in out:
+            if not r["exact"]:
+                print(f"  nonmatching {r['name']} {r['compiled_size']}/{r['target_size']}")
+        results[version] = result
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--retail", action="store_true")
+    parser.add_argument("--build", action="append", help="registry id or version (repeatable)")
+    parser.add_argument("--manifest", help="explicit manifest (with --input and --version)")
+    parser.add_argument("--input")
+    parser.add_argument("--version")
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if not args.worker:
+        from bootstrap_matching import bootstrap, linux_run
+        bootstrap()
+        if os.name == "nt":
+            linux_run(["python3", "regional/verify.py", "--worker", *sys.argv[1:]])
+            return
+    registry = json.loads((HERE / "versions.json").read_text(encoding="utf-8"))
+    jobs = []
+    if args.manifest:
+        manifest = json.loads((ROOT / args.manifest).read_text(encoding="utf-8"))
+        jobs.append((manifest, ROOT / args.input if args.input else None,
+                     args.version or manifest["version"]))
+    else:
+        for build in registry["builds"]:
+            if args.build and build["id"] not in args.build and build["version"] not in args.build:
+                continue
+            manifest = json.loads((HERE / f"{build['version']}.json").read_text(encoding="utf-8"))
+            jobs.append((manifest, ROOT / build["default_input"], build["version"]))
+    results = run(jobs, args.retail)
+    if not args.manifest and not all(r["exact"] for res in results.values() for r in res["functions"]):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

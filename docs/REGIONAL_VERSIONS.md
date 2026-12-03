@@ -1,0 +1,111 @@
+# Regional SF2 builds
+
+The US retail build (`SCUS_944.51_MAIN`, see [BYTEMATCH.md](BYTEMATCH.md)) remains
+the matching target for new work. Every other retail release is tracked as its
+own ByteMatch version under `regional/`, kept outside the US report's source
+digest so regional bookkeeping never invalidates the US provenance.
+
+All builds use the same authored C under `src/`. A routine counts for a
+regional build only after that same C is compiled with the pinned toolchain,
+linked at **that build's** address with **that build's** linker-symbol values,
+and its bytes equal that build's executable or overlay. A relocation-masked
+byte match, an address shift or a shared name earns no credit by itself.
+
+## Supplied releases and identity
+
+| Release (archive) | Tracked as | Notes |
+| --- | --- | --- |
+| NTSC-U retail (SCUS-94451/94492) | `SCUS_944.51_MAIN` | existing US version |
+| NTSC-U Greatest Hits (SCUS-94451) | alias of `SCUS_944.51_MAIN` | executable, 4 overlays and every file of both disc inventories byte-identical to US retail |
+| PAL English v1.0 (SCES-02285/12285) | `SCES_022.85_MAIN` | |
+| PAL English v1.1 | `SCES_022.85_REV1_MAIN` | see v1.1 below |
+| PAL French v1.0 (SCES-02286/12286) | `SCES_022.86_MAIN` | |
+| PAL French v1.1 | `SCES_022.86_REV1_MAIN` | |
+| PAL German (SCES-02287/12287), EDC and No EDC dumps | `SCES_022.87_MAIN` | the two dumps differ only in sector EDC; every extracted file is identical |
+| PAL Italian v1.0 (SCES-02288/12288) | `SCES_022.88_MAIN` | |
+| PAL Italian v1.1 | `SCES_022.88_REV1_MAIN` | |
+| PAL Spanish v1.0, *Conspiracion Mortal* (SCES-02289/12289) | `SCES_022.89_MAIN` | disc-2 image of this dump is truncated (MOVIE2.HOG short); its executable and overlays still equal disc 1 |
+| PAL Spanish v1.1 | `SCES_022.89_REV1_MAIN` | |
+
+In every release the disc-1 and disc-2 executables (`SCES_0228x` / `SCES_1228x`)
+are byte-identical, so one version per release covers both discs.
+Identity aliases are recorded in `regional/versions.json` and get no report of
+their own.
+
+**v1.0 vs v1.1** (E/F/I/S): `MENU.OVL` v1.1 inserts 76 bytes of code at file
+offset `0x34D4` (later code and data pointers move by 0x48), and the main
+executable changes one `jal` in `MainLoop` to call the moved MENU routine.
+PAL English v1.1 additionally grows one interface routine's stack frame
+(`0x80060F8C`, 0x38 to 0x68 bytes) and three data words. INIT, MOVIE and TITLE
+are unchanged between v1.0 and v1.1. `MOVIE.OVL` is identical in PAL F/I/S.
+
+## Regional code differences (research, not credit)
+
+`regional/compare.py` aligns each executable with US retail at span level
+(spans split at `jal` targets and after `jr ra`), masking J/JAL targets, LUI/low
+pairs and GP offsets. Main `.text`, US 1,017,820 bytes in 2,528 spans:
+
+| Build | identical | relocated only | immediate only | changed | US only | region only | code end |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| PAL-E | 22 / 3,520 B | 2,444 / 791,996 B | 9 / 7,736 B | 51 / 214,088 B | 2 / 480 B | 3 / 248 B | `0x801088A0` |
+| PAL-F, PAL-I | 22 / 3,520 B | 2,382-2,383 / ~749.7 KB | 64 / 45,660 B | 57-58 / ~218.5 KB | 2 / 480 B | 3-4 / 248-352 B | `0x8010866C` |
+| PAL-G | 22 / 3,520 B | 2,381 / 749,916 B | 63 / 45,456 B | 58 / 218,316 B | 4 / 612 B | 4 / 296 B | `0x801084CC` |
+| PAL-S | 22 / 3,520 B | 2,382 / 748,872 B | 63 / 45,456 B | 59 / 219,492 B | 2 / 480 B | 5 / 720 B | `0x8010866C` |
+
+About 182 KB of "changed" is a single block at US `0x800C3490` with no call
+entries whose masked content is the same apart from 140 added bytes; the real
+code changes are roughly 30 KB: PAL video and display setup (`main`,
+`MainLoop`, `EGSDisplaySort*`, `EGSDisplayAddMovie/DeleteMovie`,
+`EGSDeviceGraphicsInit`, `EGSFrameSetMatrix`), CAS/player equipment setup
+(`CASInit`, `CASReset`, `iCASProcessAnim`, `IRModeCB`, goggles/knife-taser CAS),
+targeting (`TargetCalcProb`, `ValidateTarget`, `iTargetCameraUpdate`), NPC AI
+(`NPCIQEveryFrame`, `NPCStrafe*`, `NPCCreateGenerator`, `NPCGenerate`), XA and
+sound (`SysPlayXA`, `SysStopXA`, `iSndRegisterXA`, `SysSoundSetStereoFlag`),
+subtitles (`iSubtitle`) and the SDK tail (`MulMatrix`, `MulMatrix2`, `_padSioRW`).
+F/G/I/S additionally change immediates in about 64 menu/interface/text layout
+routines. Region-only code is a handful of small routines. Names come from the
+January prototype SYPHON.MAP via the same alignment and are leads only.
+
+## Files
+
+- `regional/versions.json` - registry: build id, version id, executable name and
+  SHA-256, default local input folder, startup GP, identity aliases.
+- `regional/scopes/<VERSION>.json` - main `.text` interval (US end mapped by the
+  final relocation-masked span), its SHA-256 and in-scope `jal` targets; the four
+  overlay code intervals mapped from the reviewed US intervals.
+- `regional/<VERSION>.json` - verified rows (`functions`, same schema as the US
+  manifests plus `us_address`/`us_manifest`) and `not_verified` rows with the
+  reason (`not_found_relocation_masked`, `same_c_not_exact_at_regional_address`,
+  `ambiguous_location_overlaps_another_routine`, `symbol_not_derived`).
+- `regional/progress/<VERSION>/report.json` + `provenance.json` - objdiff report
+  and its binding to the manifest, scope and every credited source body.
+
+Mission overlays inside the FOG archives and data sections are not yet tracked
+for regional builds.
+
+## Commands
+
+Extract a release with `tools/inspect_psx_disc.py IMAGE.bin --out analysis/<build>-d1`
+(inputs stay under ignored `analysis/` and `local/`), then:
+
+```sh
+python regional/regional.py register --build pal-e-1.0 --version SCES_022.85_MAIN \
+    --label "PAL English v1.0" --executable SCES_022.85 --input analysis/pal-e-1.0-d1/extracted
+python regional/regional.py derive --build pal-e-1.0     # locate + link + byte-compare every US row
+python regional/regional.py derive --build pal-e-1.0 --only NewFunction   # incremental
+python regional/regional.py report --build pal-e-1.0     # objdiff report + provenance
+python regional/verify.py --build SCES_022.85_MAIN       # ROM-free relink vs tracked hashes
+python regional/regional.py --ci                         # ROM-free report/provenance check
+```
+
+`derive` locates each US routine by relocation-masked search (main code uses the
+span alignment to choose among duplicates; overlays use nearby unique anchors and
+a per-file load base recovered from intra-routine `j`/`jal` targets), recovers each
+linker symbol's regional value from the same instruction references, then links
+and byte-compares. `verify.py` compiles each routine once and links it per build.
+
+CI (`.github/workflows/bytematch.yml`, job `regional`) rebuilds each version from C
+against its tracked hashes, validates the report and provenance, and uploads one
+`<VERSION>_report` artifact per version. That job is `continue-on-error`: a US push
+that makes a regional report stale is not blocked, the version's artifact is simply
+withheld until the regional report is regenerated.

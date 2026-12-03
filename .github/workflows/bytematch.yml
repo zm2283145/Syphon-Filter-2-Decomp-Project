@@ -77,3 +77,40 @@ jobs:
           name: SCUS_944.51_MAIN_report
           path: local/build/bytematch/SCUS_944.51_MAIN/report.json
           if-no-files-found: error
+
+  regional:
+    # Other SF2 retail builds: same tracked C linked at each build's addresses.
+    # A stale regional report must not block US matching pushes, so failures
+    # here only withhold that build's artifact (see docs/REGIONAL_VERSIONS.md).
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - SCES_022.85_MAIN
+          - SCES_022.85_REV1_MAIN
+          - SCES_022.86_MAIN
+          - SCES_022.86_REV1_MAIN
+          - SCES_022.87_MAIN
+          - SCES_022.88_MAIN
+          - SCES_022.88_REV1_MAIN
+          - SCES_022.89_MAIN
+          - SCES_022.89_REV1_MAIN
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PS1 assembler and linker
+        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+      - name: Rebuild ${{ matrix.version }} routines from C at regional addresses
+        run: python regional/verify.py --build ${{ matrix.version }}
+      - name: Validate ${{ matrix.version }} report and provenance
+        run: python regional/regional.py --ci --build ${{ matrix.version }}
+      - name: Upload objdiff report for ByteMatch
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_report
+          path: local/build/bytematch/${{ matrix.version }}/report.json
+          if-no-files-found: error
