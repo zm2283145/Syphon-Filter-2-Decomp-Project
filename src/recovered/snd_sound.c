@@ -114,3 +114,33 @@ void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event)
             *(uint32_t *)(owner + 0x1c) &= ~(1 << tone);
     }
 }
+
+int32_t snd_CollectTones(uint8_t *bank, int32_t sound, int32_t note, SfAddress *out)
+{
+    typedef struct SfTone24 {
+        uint8_t opaque_00[6];
+        uint8_t low_06;
+        uint8_t high_07;
+        uint8_t opaque_08[16];
+    } SfTone24;
+    typedef struct SfProgram8 {
+        uint8_t count_00;
+        uint8_t opaque_01[3];
+        SfTone24 *tones_04;
+    } SfProgram8;
+    SfProgram8 *program;
+    SfTone24 *tone;
+    int32_t i, count, found = 0;
+    if (sound >= *(int16_t *)(bank + 0x1a))
+        return found;
+    program = (SfProgram8 *)(uintptr_t)(sound * 8 + *(uint32_t *)(bank + 0x24));
+    count = program->count_00;
+    tone = program->tones_04;
+    for (i = 0; i < count; i++) {
+        if (note >= tone[i].low_06 && note <= tone[i].high_07) {
+            *out++ = (SfAddress)(uintptr_t)&tone[i];
+            found++;
+        }
+    }
+    return found;
+}

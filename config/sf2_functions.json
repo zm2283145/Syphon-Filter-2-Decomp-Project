@@ -26223,6 +26223,94 @@
       "sf2_prototype_size": 176,
       "map_name": "snd_SRAMMalloc",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_CollectTones",
+      "scope": "main_core",
+      "address": "0x800FA720",
+      "size": 140,
+      "target_sha256": "89f2e9638421bb931e1d68b4c1d1b651f1dbb24519f96c3e8d7ec5ad225a7919",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F8664",
+      "sf2_prototype_size": 140,
+      "map_name": "snd_CollectTones",
+      "source_provenance": "main-b SF2 port of SF3 main-b 989snd source (claude/sf3-main-b); SYPHON.MAP names."
+    },
+    {
+      "name": "snd_SRAMAddNode",
+      "scope": "main_core",
+      "address": "0x801057B8",
+      "size": 140,
+      "target_sha256": "5dd96770b66f5f8052baac00d04089cc767f1a685867e5a1fc5661988c7eb871",
+      "source_path": "src/recovered/snd_sram.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSRAMFreeListHead": "0x8011F484",
+        "gSRAMFreeNodesInUse": "0x8011F488"
+      },
+      "sf2_prototype_address": "0x801033B8",
+      "sf2_prototype_size": 140,
+      "map_name": "snd_SRAMAddNode",
+      "source_provenance": "main-b SF2 port of SF3 main-b 989snd source (claude/sf3-main-b); SYPHON.MAP names."
+    },
+    {
+      "name": "snd_ResolveBankXREFS",
+      "scope": "main_core",
+      "address": "0x800FC3F0",
+      "size": 696,
+      "target_sha256": "3b1345eac193c5badc36f9be2f7419fc1af12c6e9b442678dcb2cfaebdfd4fa3",
+      "source_path": "src/recovered/snd_bank.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gBankListHead": "0x8011F408",
+        "snd_FindBankByID": "0x800FC6A8",
+        "snd_FindBankByNum": "0x800FC6E8",
+        "snd_FindMIDIBlock": "0x800FC910"
+      },
+      "sf2_prototype_address": "0x800F9D64",
+      "sf2_prototype_size": 696,
+      "map_name": "snd_ResolveBankXREFS",
+      "source_provenance": "main-b SF2 port of SF3 main-b 989snd source (claude/sf3-main-b); SYPHON.MAP names."
+    },
+    {
+      "name": "snd_BankTransfer",
+      "scope": "main_core",
+      "address": "0x800FC13C",
+      "size": 300,
+      "target_sha256": "321320396b5db2458a37965bc5f58e323e8bf4d5d18c796002051af0c1763309",
+      "source_path": "src/recovered/snd_bank.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTransfering": "0x8011F400",
+        "gTransferDoneCallback": "0x8011F404",
+        "snd_SRAMMalloc": "0x80105384",
+        "snd_SRAMMarkUsed": "0x80105550",
+        "SpuSetTransferStartAddr": "0x8010597C",
+        "SpuSetTransferCallback": "0x801059DC",
+        "SpuWritePartly": "0x80105A0C",
+        "snd_TransCallback": "0x800FC994"
+      },
+      "sf2_prototype_address": "0x800F9AB0",
+      "sf2_prototype_size": 300,
+      "map_name": "snd_BankTransfer",
+      "source_provenance": "main-b SF2 port of SF3 main-b 989snd source (claude/sf3-main-b); SYPHON.MAP names."
     }
   ]
 }

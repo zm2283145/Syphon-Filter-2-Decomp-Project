@@ -86,3 +86,46 @@ again:
     }
     return address;
 }
+
+void snd_SRAMAddNode(uint8_t *node_bytes)
+{
+    typedef struct SfSRAMNode {
+        uint32_t addr;
+        uint32_t size;
+        uint32_t in_use;
+        struct SfSRAMNode *parent;
+        struct SfSRAMNode *smaller;
+        struct SfSRAMNode *larger;
+    } SfSRAMNode;
+    extern SfSRAMNode *sram_free_list_head __asm__("gSRAMFreeListHead");
+    extern int32_t gSRAMFreeNodesInUse;
+    SfSRAMNode *node = (SfSRAMNode *)node_bytes;
+    SfSRAMNode *walk;
+    if (node == 0)
+        return;
+    walk = sram_free_list_head;
+    node->in_use = 1;
+    gSRAMFreeNodesInUse += 1;
+    if (walk == 0) {
+        sram_free_list_head = node;
+        node->parent = 0;
+        return;
+    }
+    while (1) {
+        if (node->size < walk->size) {
+            if (walk->smaller == 0) {
+                walk->smaller = node;
+                node->parent = walk;
+                return;
+            }
+            walk = walk->smaller;
+        } else {
+            if (walk->larger == 0) {
+                walk->larger = node;
+                node->parent = walk;
+                return;
+            }
+            walk = walk->larger;
+        }
+    }
+}
