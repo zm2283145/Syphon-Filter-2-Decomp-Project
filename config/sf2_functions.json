@@ -30592,6 +30592,37 @@
       "sf2_prototype_size": 204,
       "map_name": "TransformGobjFaceToWorld",
       "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "HMDLOSLoop",
+      "scope": "main_core",
+      "address": "0x80098408",
+      "size": 516,
+      "target_sha256": "d18e048224acc10eed93912d5bf493f23936c2bb300ad7b4981748468bc4714d",
+      "source_path": "src/recovered/hmd_los_loop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "losBlocker": "0x8011F930",
+        "losAnimFace": "0x801360EC",
+        "gPlayerInfo": "0x8012A574",
+        "gWeaponInfo": "0x8012F624",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "InitBxv2": "0x80098854",
+        "LOSSetupGTE": "0x80099F68",
+        "LOSRotBoxV": "0x80099788",
+        "losEndPointZ": "0x8011F960",
+        "losRay": "0x8013613C"
+      },
+      "sf2_prototype_address": "0x80096720",
+      "sf2_prototype_size": 516,
+      "map_name": "HMDLOSLoop",
+      "source_provenance": "main-b port of SF3 main-b hmd_los_loop.c (gcc-2.7.2-psx); SYPHON.MAP names."
     }
   ]
 }
