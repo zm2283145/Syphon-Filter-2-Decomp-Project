@@ -282,8 +282,16 @@ def overlay_data_units(code, data, data_rebuilders):
     into source-built objects and unrecovered gaps."""
     objects = json.loads(DATA_OBJECTS.read_text(encoding="utf-8"))
     overlay_files = {row["file"]: row for row in code["overlays"]}
-    if set(objects["files"]) != set(overlay_files):
+    if not set(overlay_files) <= set(objects["files"]):
         raise ValueError("Overlay data manifest must list every retail overlay")
+    # OBJ_*.BNR modules may add data ranges after their reviewed code interval.
+    for row in mission_scopes():
+        if row["file"].startswith("BNR/") and row["file"] in objects["files"]:
+            overlay_files[row["file"]] = {"sha256": row["file_sha256"],
+                                          "code_start": row["code"]["start"],
+                                          "code_end": row["code"]["end"]}
+    if set(objects["files"]) != set(overlay_files):
+        raise ValueError("Overlay data manifest lists an unknown file")
     built = []
     for section in data["confirmed_data"]:
         filename, start, end = (f"BIN/{section['file']}", section["start"], section["end"])

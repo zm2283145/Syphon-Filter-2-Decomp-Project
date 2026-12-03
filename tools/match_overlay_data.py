@@ -196,7 +196,7 @@ def main() -> None:
     images = {}
     if not args.verify:
         for name, info in manifest["files"].items():
-            images[name] = (ROOT / args.bin / name).read_bytes()
+            images[name] = (ROOT / info["input"] if "input" in info else ROOT / args.bin / name).read_bytes()
             if sha256(images[name]) != info["sha256"]:
                 raise ValueError(f"Target is not the configured retail {name}")
     bootstrap()

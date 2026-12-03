@@ -99,6 +99,96 @@
           "evidence": "title.data: from code_end in config/overlay_code_scope.json to the zero BSS suffix; the suffix is 0x1750 bytes, equal to title.bss in the January 2000 prototype SYPHON.MAP, and the file ends with it."
         }
       ]
+    },
+    "BNR/OBJ_PARA.BNR": {
+      "sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "input": "analysis/bnr_modules/OBJ_PARA.BNR",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal: position-independent DLF.RFF module, linked at offset 0",
+      "bss_start": "0x2aa0",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x2a58",
+          "end": "0x2aa0",
+          "evidence": "Initialized data after the reviewed code interval (ends at code_end 0x2A58) up to the last nonzero byte rounded to a word; the remaining 16 zero bytes (BSS or zero padding, not distinguishable) are excluded."
+        }
+      ]
+    },
+    "BNR/OBJ_RAIN.BNR": {
+      "sha256": "2a3586b157116ae16fbabcf72b8289fe7de396751bfca670f5a1573906cc5a5c",
+      "input": "analysis/bnr_modules/OBJ_RAIN.BNR",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal: position-independent DLF.RFF module, linked at offset 0",
+      "bss_start": "0xf6c",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0xf10",
+          "end": "0xf6c",
+          "evidence": "Initialized data after the reviewed code interval (ends at code_end 0xF10) up to the last nonzero byte rounded to a word; the remaining 60 zero bytes (BSS or zero padding, not distinguishable) are excluded."
+        }
+      ]
+    },
+    "BNR/OBJ_SCEN.BNR": {
+      "sha256": "b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d",
+      "input": "analysis/bnr_modules/OBJ_SCEN.BNR",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal: position-independent DLF.RFF module, linked at offset 0",
+      "bss_start": "0x1208",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0xbd8",
+          "end": "0x1208",
+          "evidence": "Initialized data after the reviewed code interval (ends at code_end 0xBD8) up to the last nonzero byte rounded to a word; the remaining 544 zero bytes (BSS or zero padding, not distinguishable) are excluded."
+        }
+      ]
+    },
+    "BNR/OBJ_SNKF.BNR": {
+      "sha256": "d63741de3879021ee3dfb005836af59eb18c85d3ff8d1e74b493a3d2d6798988",
+      "input": "analysis/bnr_modules/OBJ_SNKF.BNR",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal: position-independent DLF.RFF module, linked at offset 0",
+      "bss_start": "0x4dc",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x48c",
+          "end": "0x4dc",
+          "evidence": "Initialized data after the reviewed code interval (ends at code_end 0x48C) up to the last nonzero byte rounded to a word; the remaining 4 zero bytes (BSS or zero padding, not distinguishable) are excluded."
+        }
+      ]
+    },
+    "BNR/OBJ_SNOW.BNR": {
+      "sha256": "f76ec69e18b42988e8592976484acad31a86cdf3dce3ef766e14f98a29ee54e4",
+      "input": "analysis/bnr_modules/OBJ_SNOW.BNR",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal: position-independent DLF.RFF module, linked at offset 0",
+      "bss_start": "0xe44",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0xe04",
+          "end": "0xe44",
+          "evidence": "Initialized data after the reviewed code interval (ends at code_end 0xE04) up to the last nonzero byte rounded to a word; the remaining 20 zero bytes (BSS or zero padding, not distinguishable) are excluded."
+        }
+      ]
+    },
+    "BNR/OBJ_VEH.BNR": {
+      "sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "input": "analysis/bnr_modules/OBJ_VEH.BNR",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal: position-independent DLF.RFF module, linked at offset 0",
+      "bss_start": "0x2988",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x2924",
+          "end": "0x2988",
+          "evidence": "Initialized data after the reviewed code interval (ends at code_end 0x2924) up to the last nonzero byte rounded to a word; the remaining 0 zero bytes (BSS or zero padding, not distinguishable) are excluded."
+        }
+      ]
     }
   },
   "objects": [
@@ -959,6 +1049,145 @@
       "symbols": {
         "D_80157114": "0x80157114",
         "D_80157118": "0x80157118"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Obj_ParaData_02A58",
+      "file": "BNR/OBJ_PARA.BNR",
+      "section": "data",
+      "file_offset": "0x2A58",
+      "address": "0x00002A58",
+      "size": 72,
+      "target_sha256": "505f915b1d615eef3cb169c45a495dccd7abc74ecf8dd8a9010ea8a84b95ed8b",
+      "source_path": "src/data/overlay/obj_para_data_02A58.c",
+      "symbols": {
+        "D_00002A58": "0x00002A58"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Obj_RainData_00F10",
+      "file": "BNR/OBJ_RAIN.BNR",
+      "section": "data",
+      "file_offset": "0xF10",
+      "address": "0x00000F10",
+      "size": 92,
+      "target_sha256": "0d48de9a01ddfdb4cfd66d0c0a98ac4ec7fb3da085752f208cbf3a2bfc960a8f",
+      "source_path": "src/data/overlay/obj_rain_data_00F10.c",
+      "symbols": {
+        "D_00000F10": "0x00000F10"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Obj_ScenData_00BD8",
+      "file": "BNR/OBJ_SCEN.BNR",
+      "section": "data",
+      "file_offset": "0xBD8",
+      "address": "0x00000BD8",
+      "size": 1584,
+      "target_sha256": "0729938fffbdb714b334616dc0a7875a5bb79214f5debfb93768f90cd74771c5",
+      "source_path": "src/data/overlay/obj_scen_data_00BD8.c",
+      "symbols": {
+        "D_00000BD8": "0x00000BD8",
+        "D_00000BDC": "0x00000BDC",
+        "D_00000BE4": "0x00000BE4",
+        "D_00000C04": "0x00000C04",
+        "D_00000C10": "0x00000C10",
+        "D_00000C1C": "0x00000C1C",
+        "D_00000C38": "0x00000C38",
+        "D_00000C54": "0x00000C54",
+        "D_00000C6C": "0x00000C6C",
+        "D_00000C98": "0x00000C98",
+        "D_00000CB0": "0x00000CB0",
+        "D_00000CC8": "0x00000CC8",
+        "D_00000CD4": "0x00000CD4",
+        "D_00000CF4": "0x00000CF4",
+        "D_00000D14": "0x00000D14",
+        "D_00000D24": "0x00000D24",
+        "D_00000D30": "0x00000D30",
+        "D_00000D3C": "0x00000D3C",
+        "D_00000D58": "0x00000D58",
+        "D_00000D7C": "0x00000D7C",
+        "D_00000D88": "0x00000D88",
+        "D_00000DA4": "0x00000DA4",
+        "D_00000DB0": "0x00000DB0",
+        "D_00000DD0": "0x00000DD0",
+        "D_00000DDC": "0x00000DDC",
+        "D_00000DF8": "0x00000DF8",
+        "D_00000E08": "0x00000E08",
+        "D_00000E3C": "0x00000E3C",
+        "D_00000E58": "0x00000E58",
+        "D_00000E8C": "0x00000E8C",
+        "D_00000EB0": "0x00000EB0",
+        "D_00000ED4": "0x00000ED4",
+        "D_00000EF8": "0x00000EF8",
+        "D_00000F14": "0x00000F14",
+        "D_00000F34": "0x00000F34",
+        "D_00000F58": "0x00000F58",
+        "D_00000F94": "0x00000F94",
+        "D_00000FF8": "0x00000FF8",
+        "D_00001014": "0x00001014",
+        "D_00001020": "0x00001020",
+        "D_00001038": "0x00001038",
+        "D_00001048": "0x00001048",
+        "D_00001058": "0x00001058",
+        "D_0000107C": "0x0000107C",
+        "D_00001088": "0x00001088",
+        "D_000010AC": "0x000010AC",
+        "D_000010E4": "0x000010E4",
+        "D_00001138": "0x00001138",
+        "D_00001148": "0x00001148",
+        "D_0000117C": "0x0000117C",
+        "D_0000118C": "0x0000118C",
+        "D_0000119C": "0x0000119C",
+        "D_000011A0": "0x000011A0",
+        "D_000011B8": "0x000011B8",
+        "D_000011CC": "0x000011CC"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Obj_SnkfData_0048C",
+      "file": "BNR/OBJ_SNKF.BNR",
+      "section": "data",
+      "file_offset": "0x48C",
+      "address": "0x0000048C",
+      "size": 80,
+      "target_sha256": "7bebc68d8695f6dcbf0e0e894f3ed3657d289b5cd652f868e0bf9445899e9a56",
+      "source_path": "src/data/overlay/obj_snkf_data_0048C.c",
+      "symbols": {
+        "D_0000048C": "0x0000048C",
+        "D_000004B0": "0x000004B0"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Obj_SnowData_00E04",
+      "file": "BNR/OBJ_SNOW.BNR",
+      "section": "data",
+      "file_offset": "0xE04",
+      "address": "0x00000E04",
+      "size": 64,
+      "target_sha256": "928c27285ee2f79eed315c9de3310ae60e24698106ba3ea0720ef2c22a187c78",
+      "source_path": "src/data/overlay/obj_snow_data_00E04.c",
+      "symbols": {
+        "D_00000E04": "0x00000E04"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Obj_VehData_02924",
+      "file": "BNR/OBJ_VEH.BNR",
+      "section": "data",
+      "file_offset": "0x2924",
+      "address": "0x00002924",
+      "size": 100,
+      "target_sha256": "947b4c54b2b7114c56a2af033ed3bcf3ce0353d47f149ae16e1de59b29e16824",
+      "source_path": "src/data/overlay/obj_veh_data_02924.c",
+      "symbols": {
+        "D_00002924": "0x00002924"
       },
       "external_symbols": {}
     }
