@@ -33299,6 +33299,31 @@
       "sf2_prototype_address": "0x80073db0",
       "sf2_prototype_size": 460,
       "evidence": "January SYPHON.MAP names ParticleShatter at 0x80073db0 (460 B); no masked byte hit (SF2 retail adds the level-9 emitter-height clamp and a shard-size byte, 520 B); placed positionally between its resolved MAP neighbours ParticleUpdateExplosion and ParticleUpdateMovement at retail 0x80074B98. Callees: ParticleInitEmitterPoint/ParticleInitDirection/ParticleTransformWorldToScreen/rand are known retail addresses; 0x8006D4C0 (ParticleInitAngle), 0x8006D4EC (ParticleInitLifeColor) and 0x8006D758 (ParticleStart) are named by MAP order and the prototype's call sequence. numActiveParticles, particleInitFlag, particleInitRadius, glassBreakSoundPos and cosTable are the MAP globals at the matching gp/data slots. Authored names: sf_particle_shatter_size_8011f838 (retail-only gp byte after groupUpdateListIndex; no MAP symbol identified). Authored C rebuilds all 520 retail bytes."
+    },
+    {
+      "name": "NPCPutFireOnNPCShow",
+      "scope": "main_core",
+      "address": "0x800794D4",
+      "size": 516,
+      "target_sha256": "eef40ac4d0189da5431c26bd4985d580db9b719178aab85305c2ac7594b35727",
+      "source_path": "src/recovered/sf2_npcput_fire_on_npcshow.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "bone": "0x8011F184",
+        "ParticleNPCFireShow": "0x800710F4",
+        "NPCShortScream": "0x80077948",
+        "gTaserGobjID": "0x8011F71C",
+        "rand": "0x800F41F0",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x80078564",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names NPCPutFireOnNPCShow at 0x80078564 (480 B); no masked byte hit (SF2 retail adds a target reset and the burn-death CASRequestAction(80), 516 B); placed positionally at retail 0x800794D4, right after its resolved MAP neighbour NPCSetSurrenderFlag and before NPCPutFireOnNPCHide. ParticleNPCFireShow, NPCShortScream and CASRequestAction are existing retail rows; 'bone' (0x8011F184) and gTaserGobjID (0x8011F71C) are the MAP globals at the slots matching the prototype's references. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 516 retail bytes."
     }
   ]
 }
