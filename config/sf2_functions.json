@@ -28587,6 +28587,59 @@
       "sf2_prototype_size": 276,
       "map_name": "VramSwap",
       "source_provenance": "main-b SF2 port of SF3 main-b vram_swap.c; SYPHON.MAP names; mVramSwapRect authored."
+    },
+    {
+      "name": "iDamageDestroyedGobjChecks",
+      "scope": "main_core",
+      "address": "0x80089324",
+      "size": 288,
+      "target_sha256": "4b7f46f1f28b816fc623d9df17e637f768bd083d983fdfe86d2834f5a2e65a4d",
+      "source_path": "src/recovered/damage_destroyed_gobj_checks.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gSneakFailObjID": "0x8011F62C",
+        "SysPostMessage": "0x8002AC88",
+        "mDamageDestroyedCallback": "0x8011F190",
+        "LevelCheckObjectives": "0x8002E0D4",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "LevelCheckParametersForDeath": "0x8002E464"
+      },
+      "sf2_prototype_address": "0x80087C90",
+      "sf2_prototype_size": 288,
+      "map_name": "iDamageDestroyedGobjChecks",
+      "source_provenance": "main-b SF2 port of SF3 main-b damage_destroyed_gobj_checks.c; SYPHON.MAP names."
+    },
+    {
+      "name": "iDamageGasCloudCB",
+      "scope": "main_core",
+      "address": "0x8008C798",
+      "size": 336,
+      "target_sha256": "2a53712c01df6f7aa3cb5bd4da326762e37e455b6d073b71033bbd35b428a8b2",
+      "source_path": "src/recovered/damage_gas_cloud_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=npcGrenadeLandedCheck"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "DamageRadius": "0x8008BC60",
+        "rand": "0x800F41F0",
+        "SysExeTickQueueTimer": "0x8002C5EC",
+        "gPlayerInfo": "0x8012A574",
+        "npcGrenadeLandedCheck": "0x8011F8B0",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x8008AEFC",
+      "sf2_prototype_size": 336,
+      "map_name": "iDamageGasCloudCB",
+      "source_provenance": "main-b SF2 port of SF3 main-b damage_gas_cloud_cb.c; SYPHON.MAP names."
     }
   ]
 }
