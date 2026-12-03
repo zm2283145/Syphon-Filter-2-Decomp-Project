@@ -33324,6 +33324,27 @@
       "sf2_prototype_address": "0x80078564",
       "sf2_prototype_size": 480,
       "evidence": "January SYPHON.MAP names NPCPutFireOnNPCShow at 0x80078564 (480 B); no masked byte hit (SF2 retail adds a target reset and the burn-death CASRequestAction(80), 516 B); placed positionally at retail 0x800794D4, right after its resolved MAP neighbour NPCSetSurrenderFlag and before NPCPutFireOnNPCHide. ParticleNPCFireShow, NPCShortScream and CASRequestAction are existing retail rows; 'bone' (0x8011F184) and gTaserGobjID (0x8011F71C) are the MAP globals at the slots matching the prototype's references. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 516 retail bytes."
+    },
+    {
+      "name": "iJoystickDoWeaponSel",
+      "scope": "main_core",
+      "address": "0x80055C4C",
+      "size": 620,
+      "target_sha256": "75eb315ebdbd829261f8c2d0dff0b7783dad3818eefeb4604e596e972c33416c",
+      "source_path": "src/recovered/sf2_i_joystick_do_weapon_sel.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDeviceControllerRead": "0x800222BC",
+        "gPlayerInfo": "0x8012A574",
+        "gJoyMap": "0x801140E4",
+        "InterfaceWeaponSelect": "0x8005D244",
+        "sf_joystick_prev_weapon_buttons_8011f120": "0x8011F120",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8005551c",
+      "sf2_prototype_size": 608,
+      "evidence": "January SYPHON.MAP names iJoystickDoWeaponSel at 0x8005551c (608 B); no masked byte hit (SF2 retail indexes the previous-button word and gJoyMap per player, 620 B); placed positionally between its resolved MAP neighbours JoystickGobjTurn and JoystickCameraRequestGetBehind at retail 0x80055C4C. EGSDeviceControllerRead is an existing retail row; InterfaceWeaponSelect (0x8005D244) and gJoyMap (0x801140E4) are the addresses other rows already use for those MAP names. Authored names: sf_gPlayer2Info (gPlayerInfo[1] view) and sf_joystick_prev_weapon_buttons_8011f120 (per-player previous button state; the prototype keeps a single gp halfword at 0x8011CFD2 with no MAP symbol). Authored C rebuilds all 620 retail bytes."
     }
   ]
 }
