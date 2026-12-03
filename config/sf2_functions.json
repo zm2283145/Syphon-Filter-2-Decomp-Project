@@ -22295,6 +22295,126 @@
       "sf2_prototype_size": 144,
       "map_name": "iTextDeleteString",
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iUseObjectReactivateMessage",
+      "scope": "main_core",
+      "address": "0x800AB3A8",
+      "size": 136,
+      "target_sha256": "f282b385d29ace2c96663be0645e8974528692d978ca70ab17aff84423db6437",
+      "source_path": "src/recovered/use_object_reactivate.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A962C",
+      "sf2_prototype_size": 136,
+      "map_name": "iUseObjectReactivateMessage",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundSetStereoFlag",
+      "scope": "main_core",
+      "address": "0x8008CC3C",
+      "size": 40,
+      "target_sha256": "580cfc31a5cd87ae8655dcef27a769b0194f4d1029ab5e29aaf9fd25f4591850",
+      "source_path": "src/recovered/sound_master_stereo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mStereoModeFlag": "0x8011F90C",
+        "snd_SetPlaybackMode": "0x800FBBDC"
+      },
+      "sf2_prototype_address": "0x8008B380",
+      "sf2_prototype_size": 48,
+      "map_name": "SysSoundSetStereoFlag",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundGetMasterVolume",
+      "scope": "main_core",
+      "address": "0x8008CCB8",
+      "size": 20,
+      "target_sha256": "627738ec8a80cbaeb0646ad50f28a42f103da208bfb9e0fc3231783c954945e6",
+      "source_path": "src/recovered/sound_master_stereo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mMstrVol": "0x8011F1A4"
+      },
+      "sf2_prototype_address": "0x8008B3E8",
+      "sf2_prototype_size": 20,
+      "map_name": "SysSoundGetMasterVolume",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysFlushXA",
+      "scope": "main_core",
+      "address": "0x8008CCCC",
+      "size": 40,
+      "target_sha256": "f342aa43586ca2ed3bea8a98371af97cbd6b51a438ea138d80ce07317418c2c9",
+      "source_path": "src/recovered/sound_master_stereo.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_UnprepareXA": "0x800F93E8",
+        "UnpauseTerrainStream": "0x800A4A70"
+      },
+      "sf2_prototype_address": "0x8008B3FC",
+      "sf2_prototype_size": 40,
+      "map_name": "SysFlushXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysStopAllSongs",
+      "scope": "main_core",
+      "address": "0x8008D59C",
+      "size": 220,
+      "target_sha256": "1df5901977f958debcdd90acf59e63a94e18287c48d139133c5a119f2463d5bd",
+      "source_path": "src/recovered/sound_song_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSoundSystemInitFlag": "0x8011F1A8",
+        "mSndBankList": "0x80134CF4",
+        "snd_StopAllSoundsInBank": "0x800FA7DC",
+        "mLoopSongUpdateList": "0x80134D4C",
+        "mLoopSongUpdateCounter": "0x8011F1B0",
+        "mExciteShootFlag": "0x8011F1A7",
+        "sf_sound_periodic_reset": "0x8008EA90",
+        "snd_SetGlobalExcite": "0x800F9210"
+      },
+      "sf2_prototype_address": "0x8008BC78",
+      "sf2_prototype_size": 208,
+      "map_name": "SysStopAllSongs",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSetSongVolPan",
+      "scope": "main_core",
+      "address": "0x8008D678",
+      "size": 192,
+      "target_sha256": "eb07720039049fede68f6b32437d0fda3538b01ed468eb8a33a048162b690e06",
+      "source_path": "src/recovered/sound_song_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iSndCalcVolPan": "0x8008CDD0",
+        "mSndBankList": "0x80134CF4",
+        "snd_SetSoundNoteFine": "0x800FAF08",
+        "snd_SetSoundVolPan": "0x800FA8D8"
+      },
+      "sf2_prototype_address": "0x8008BD48",
+      "sf2_prototype_size": 180,
+      "map_name": "SysSetSongVolPan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     }
   ]
 }
