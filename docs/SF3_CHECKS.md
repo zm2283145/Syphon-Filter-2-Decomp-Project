@@ -1980,3 +1980,16 @@ No peer C/API/profile/vector is imported, so SF3-source reuse stays84/5,504.
 No new global/native4record/table/object allocation, original formal ABI
 or data credit is inferred; all independent holds remain. See the
 [core qualification](SF2_CORE.md#resumed-round-172-script-object-activation-distance).
+
+Round175 follows only SF3 `a3bc200` source-free `SysXASetFrameCB`44
+metadata. Own full48 MAX/native/6,144-case qualification independently
+binds the already-admitted raw3word/void receiver20 on both retail images
+and January before own ordinary CDK wrapper reconstruction. A peer's
+missing actual75 receiver admission supplies no waiver; SF2's own old
+canonical row and entire ELF/native20 independently provide that scope.
+First private/public match all3, retaining every entire48-byte emission
+while crediting only44. Native next4 and the reference callback72 stay
+unread/uncompiled/uncredited. No peer C/API/profile/vector is imported, so
+SF3-source reuse stays84/5,504; no original callback ABI/data/owner credit
+or private/fullspan hold changes. See the
+[core qualification](SF2_CORE.md#resumed-round-175-xa-frame-callback-wrapper).

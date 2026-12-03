@@ -11291,6 +11291,42 @@
       "compiler_control": "Own positive npcSetupHooks canonical tableword CDK/defaultG0/[] profile locked before C. FIRST private actual THEN January ALL3 exact32/STT32/full.text32 in6.501s. No source/type/profile/flag/linker variants.",
       "bounded_effects": "Read canonical pointerWORD4, then indexed addressWORD4 using signed low16(rawA0)*4 with wrapped32 address arithmetic. Store ONLY low8(rawA1) at object+37 in JR delay. Both true LW delays, nativeV0/A0 clobbers only, minimum1/natural1 destination and minimum4/natural4 input words. No bounds/null validation, calls, stack, GP, original formal/numeric-return ABI, owner/capacity/type, neighbors or data credit.",
       "emission_footprint": "ALL real actual.text32[800B1C0C,800B1C2C)/January[800B0140,800B0160), STT_FUNC32 offset0; no emitted tail or hidden runtime allocation. Only32 new C bytes."
+    },
+    {
+      "name": "SysXASetFrameCB",
+      "scope": "main_core",
+      "address": "0x8008D87C",
+      "size": 44,
+      "target_sha256": "cced9cee88f020da85b4ce20c85aa8fd02c8e638dfdaf2eea2d6210c770b1735",
+      "source_path": "src/recovered/xa_set_frame_callback.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_SetXACallbackFunction": "0x800F9354",
+        "sf_xa_frame_callback_code": "0x8008D834"
+      },
+      "sf2_prototype_address": "0x8008BF40",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "a49aabfb86b6d053cd1331b885ae36667d2d7a38554284b5c104932b7baa9f9d",
+      "sf2_prototype_symbols": {
+        "snd_SetXACallbackFunction": "0x800F72B4",
+        "sf_xa_frame_callback_code": "0x8008BEF8"
+      },
+      "prototype_c_verified": true,
+      "native_identity_context": {
+        "map_sha256": "fa80b550767d7b37f3dca98f8ea54b22292a57a498e5984cb4559dcdac801dc6",
+        "original_MAP": "Both occurrences name SysXASetFrameCB at8008BF40/next+44 and iSndXAFrameCB at8008BEF8. Callback72 is code-address reference ONLY; its body is unread/uninvoked/uncompiled.",
+        "strict_complete44_normalized_sha256": "423fd18f9cdf738a33f18657850a2e03e0b8737902d4a4826c0835c31a9cafa5",
+        "normalization_ONLY": "Genuine code-reference LUI4/ADDIU4 lower16@12/16 plus genuine JAL26@20 only; every other instruction bit fixed on all3 inputs.",
+        "canonical_provider_binding": "Own already-published snd_SetXACallbackFunction20 admits actual800F9354/January800F72B4, unlike a peer's missing actual75 provider scope. Whole canonical ELF6da7ec5a457c0ee0b8c5ab72a69a4e8cb4f82083295ae0fce56d05600271d49a and actual/original native20 independently pinned before C; no new provider credit or formal callback ABI inference.",
+        "pre_native_census": "2583 JSONs/1153 entire historical-current ELF headers,20170 exactly resolved roles/1ENTRYscalar/3target-only names; zero allocated overlap/root-interior symbol/Cpath. Only exact unchanged source/node/field-role NONPHYSICAL facts reused; no distinct-root physical-clearance reuse.",
+        "original_native_cases_ALL3": 6144,
+        "incoming_limits": "Field-only direct control/address-word query over each image with all explicit unsearched exclusions and every prior full private-C hold retained; no global incoming absence or dynamic-indirect-call guarantee."
+      },
+      "source_provenance": "OWN SF2 native44 reconstruction after SF3 a3bc200 SOURCE-FREE lead only; no peer C/API/profile/vector read/import. Reuses own existing raw3word/void receiver. Local incomplete external byte-array symbol is an opaque code-address alias, not data/array ownership, a callback definition/signature or original ABI.",
+      "compiler_control": "Own positive SysSoundIsXAPlaying CDK/defaultG0/[] ordinary wrapper recipe locked before C. FIRST private actual THEN January ALL3 exact44/STT44/full.text48 in8.650s; no source/type/profile/flag/linker variants.",
+      "bounded_effects": "24-byte SP frame and one RA stackword store/load at frame+16; exactly one canonical call with fixed opaque code address, full rawA0, zeroA2 in JAL delay. Real LW/JR delays restore SP/RA even with opaque provider stub clobbering all caller-saved GPRs. No callback invocation/body read, numeric-return/original formal callback ABI, validation, owner or new data credit.",
+      "emission_footprint": "ALL real actual.text48[8008D87C,8008D8AC)/January[8008BF40,8008BF70), STT_FUNC44 offset0; final4 emitted zero bytes nonfunctional/NONexclusive, native next4 unread/no credit. Only44 new C bytes, not provider20/callback72 or exclusive48 allocation."
     }
   ]
 }

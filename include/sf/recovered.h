@@ -922,5 +922,6 @@ void PlayerClearNoFallFlag(void);
 extern uint32_t sf_script_this_identity_word;
 int32_t ssTHISIsEqual(uint32_t identity);
 void ssGobjSetActivationDist(uint32_t index, uint32_t distance);
+void SysXASetFrameCB(uint32_t argument);
 
 #endif

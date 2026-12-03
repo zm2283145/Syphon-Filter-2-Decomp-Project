@@ -3324,3 +3324,36 @@ matched units/scopes/data2,032 and every private/fullspan hold remain.
 The preceding own cheat predicate's first actual native28/C32 nonmatch
 remains private/frozen; its whole32 reservation is retained with no retry,
 January/public C or credit.
+
+### Resumed round 175: XA frame-callback wrapper
+
+`SysXASetFrameCB`44 is independently reconstructed at actual75 `8008D87C` /
+January `8008BF40`, after SF3 `a3bc200` source-free metadata. Fresh full48
+MAX checks2,583 JSONs/1,153 entire historical-current ELFs,20,170 exact
+source/node/field-role resolutions, one entry scalar and three target-only
+names, with zero allocated overlap, symbol or C path. No peer C/API/profile/
+vector is read. Own canonical `snd_SetXACallbackFunction`20 already admits
+actual800F9354/January800F72B4; its entire ELF and both native bodies remain
+independently pinned, not inferred from a peer's narrower provider scope.
+
+All6,144 own cases execute real JAL/LW/JR delays, a24-byte stack frame and
+RA word at frame+16. The wrapper calls the canonical receiver once with
+fixed opaque code address, rawA0 and zero; an opaque provider stub clobbers
+all caller-saved GPRs without preventing SP/RA restoration. The referenced
+callback address, actual8008D834/January8008BEF8, is not dereferenced,
+invoked or assigned an original callback ABI. Its72-byte MAP interval is
+reference-only, unread and uncompiled; the incomplete byte-array extern
+is only an address alias, not data/array ownership or a callback definition.
+
+Own ordinary CDK/defaultG0/[] wrapper controls are fixed before C. First
+private and unchanged first public match all3 inputs. Each entire `.text48`
+is retained, actual `[8008D87C,8008D8AC)` / January `[8008BF40,8008BF70)`,
+STT_FUNC44. The final4 source-emitted zero bytes are nonfunctional/
+NONexclusive; native next4 remain unread. Only44 new bytes count, not the
+provider20, callback72, an exclusive48 allocation, data or original ABI.
+
+Own230/23,040 plus shared109/6,920 gives339/29,960 main, physical533/50,056
+and raw534 with the old INIT52 alias. All533 previous entire positive ELFs,
+matched units/scopes/data2,032 and every private/fullspan hold remain.
+The Show/Hide48 candidates remain native-reference-only at their unresolved
+raw incoming-field gates, with no C/profile/API or emitted48 claim.
