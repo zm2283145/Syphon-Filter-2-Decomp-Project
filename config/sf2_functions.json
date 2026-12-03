@@ -33376,6 +33376,42 @@
       "sf2_prototype_address": "0x8003f924",
       "sf2_prototype_size": 612,
       "evidence": "January SYPHON.MAP names iWeaponGrenadeCB at 0x8003f924 (612 B); no masked byte hit (SF2 retail consumes the player's round via WeaponSubRound and adds the bounce SysPlaySong, 760 B); placed positionally at retail 0x8003FDA0, the slot after its resolved MAP neighbour PlayerGrenadeReleaseCASAnimCB (and the address WeaponThrowGrenade queues). Callees: MovementRemoveGobj, NPCGrenadeLanded, ParticleFuse are existing rows; EGSDisplayDeleteAnim, SysPlaySong, EGSDisplayQueueInterrupt, SysPostMessage use the addresses other rows already bind to those names; DamageExplosion (0x8008C478) and DamageGasCloud (0x8008C8E8) by MAP order and the prototype calls; WeaponSubRound (0x800644AC) is the single MAP function of its retail gap. gPlayerInfo[6] is the player-1 record's grenade field (+24); npcGrenadeThrowerID as in npcReserveGrenade. Function and global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 760 retail bytes."
+    },
+    {
+      "name": "ParticleGlassPoint",
+      "scope": "main_core",
+      "address": "0x80072478",
+      "size": 832,
+      "target_sha256": "3d9e91e53fb51a79ecc20c9545f1b2e67271a230b3eb9d349f06bc8c4c3fe858",
+      "source_path": "src/recovered/sf2_particle_glass_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gLevData2,gameObjectsInfo,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitLifeColor": "0x8006D4EC",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleInitDirection": "0x8006D6B4",
+        "particleInitRadius": "0x8011F7CC",
+        "ParticleStart": "0x8006D758",
+        "ParticleFindFloor": "0x80071E58",
+        "ParticleInitLifeColorFade": "0x8006D59C",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "gSysInfo": "0x8012B02C",
+        "gLevData2": "0x8011F6C4"
+      },
+      "rdata_address": "0x8010A840",
+      "rdata_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+      "sf2_prototype_address": "0x800717a4",
+      "sf2_prototype_size": 644,
+      "evidence": "January SYPHON.MAP names ParticleGlassPoint at 0x800717a4 (644 B); no masked byte hit (SF2 retail adds the LevelGetPathInfo / level-specific floor logic, 832 B); placed positionally between its resolved MAP neighbours ParticleWood and particleGlassVRamSetup at retail 0x80072478. The local direction initializer {0, 4096, 0, 0} is .rdata 0x8010A840 (16 bytes). Callees: LevelGetPathInfo is an existing row; ParticleFindFloor, ParticleInitEmitterPoint, ParticleInitDirection, ParticleInitLifeColorFade, rand use the addresses other rows bind; ParticleInitAngle (0x8006D4C0), ParticleInitLifeColor (0x8006D4EC) and ParticleStart (0x8006D758) by MAP order and the prototype calls. Globals are existing symbols (particleInitFlag, particleInitRadius, gSysInfo, gLevData2, gameObjectsInfo, gGobjArray). Authored C rebuilds all 832 retail bytes."
     }
   ]
 }
