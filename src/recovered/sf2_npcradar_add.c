@@ -1,7 +1,7 @@
 #include "sf/recovered.h"
 
 /* NPCRadarAdd: SYPHON.MAP name (port of SF3's match; SF2 has no health or kind checks). Puts an NPC on the radar once
- * (AI flag 0x20000): tells the night-vision-strings object about it when that is on, adds its special-string marker (marker id at gPlayerInfo +216)
+ * (AI flag 0x20000): tells the night-vision-strings object about it when that is on, adds its special-string marker on the player interface (gPlayerInfo +216)
  * (or turns its string on), adds the radar blip and posts message 0x29xxxx with the NPC's object id. */
 void NPCRadarAdd(int id)
 {
@@ -9,7 +9,7 @@ void NPCRadarAdd(int id)
     extern uint8_t gNPCNightVisionStringsOn;
     extern uint8_t gPlayerInfo_b[] __asm__("gPlayerInfo");
     extern int NPCGetSpecialString(int id, int which);
-    extern void InterfaceAddMarker(uint32_t marker, uint8_t *gobj, int string, int time);
+    extern void InterfaceAddMarker(uint32_t iface, uint8_t *gobj, int string, int time);
     extern void ObjectTurnOnString(uint8_t *gobj);
     extern void ObjectRadarAdd(int id);
     extern uint8_t **gGobjArray_l[] __asm__("gGobjArray");
