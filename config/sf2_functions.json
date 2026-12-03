@@ -24805,7 +24805,8 @@
       "compiler": "gcc-2.8.1-psx",
       "assembler_flags": [
         "--dont-force-G0",
-        "-G4"
+        "-G8",
+        "--absolute-externs=gLockMasterTick,g_sndproc_AMEFunction"
       ],
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -25129,7 +25130,8 @@
       "compiler": "gcc-2.8.1-psx",
       "assembler_flags": [
         "--dont-force-G0",
-        "-G4"
+        "-G8",
+        "--absolute-externs=gCurrentXAVolGroup"
       ],
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -25260,6 +25262,264 @@
       "sf2_prototype_address": "0x80102CB4",
       "sf2_prototype_size": 128,
       "map_name": "snd_RemoveAllEventsForSound",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_KeyOffVoice",
+      "scope": "main_core",
+      "address": "0x800FD430",
+      "size": 144,
+      "target_sha256": "40fcbdb3f031f7abd0b9c9cd8bd2ea95a444c705ec41e8a85eccbcba812567e9",
+      "source_path": "src/recovered/snd_voice.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gChannelStatus": "0x801412C0",
+        "gAwaitingKeyOn": "0x8011F42C",
+        "gAwaitingKeyOff": "0x8011F430"
+      },
+      "sf2_prototype_address": "0x800FADA4",
+      "sf2_prototype_size": 144,
+      "map_name": "snd_KeyOffVoice",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_PauseAllMIDIVoices",
+      "scope": "main_core",
+      "address": "0x800FD774",
+      "size": 144,
+      "target_sha256": "3d28952c1c8fb3686ebfe1524e8c369b8e5f356e471096ee293020e525c98a97",
+      "source_path": "src/recovered/snd_voice.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "gChannelStatus": "0x801412C0",
+        "SpuSetVoiceVolume": "0x8010515C",
+        "snd_UnlockVoiceAllocator": "0x800FCE58"
+      },
+      "sf2_prototype_address": "0x800FB0E8",
+      "sf2_prototype_size": 144,
+      "map_name": "snd_PauseAllMIDIVoices",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_StartPendingVoices",
+      "scope": "main_core",
+      "address": "0x800FD1CC",
+      "size": 140,
+      "target_sha256": "f18f91ca55f3a389f2af49f75051b536291643aef8453d74182b8f24194b78b5",
+      "source_path": "src/recovered/snd_voice.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gAwaitingReverbChange,gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gAwaitingKeyOn": "0x8011F42C",
+        "gReverbVoices": "0x8011F43C",
+        "SpuSetReverbVoice": "0x80105C5C",
+        "SpuSetKey": "0x80105A9C",
+        "gKeyedOffVoices": "0x8011F438",
+        "gKeyedOnVoices": "0x8011F434",
+        "gAwaitingReverbChange": "0x8011F460",
+        "gReverbDepthL": "0x8011F45C",
+        "gReverbDepthR": "0x8011F45E",
+        "SpuSetReverbModeDepth": "0x80104D3C"
+      },
+      "sf2_prototype_address": "0x800FAB40",
+      "sf2_prototype_size": 140,
+      "map_name": "snd_StartPendingVoices",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_IsSoundALooper",
+      "scope": "main_core",
+      "address": "0x800FA680",
+      "size": 160,
+      "target_sha256": "ff49619f87a0471acbcf3cca9632e8802a7fde149fd52439cf76aca038503ebe",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F85C4",
+      "sf2_prototype_size": 160,
+      "map_name": "snd_IsSoundALooper",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_RemoveBank",
+      "scope": "main_core",
+      "address": "0x800FC350",
+      "size": 160,
+      "target_sha256": "4dd02e10393dbd89b6b32c2b4edd3f86e05ace9b8e50881865e1d73aaad6a281",
+      "source_path": "src/recovered/snd_bank.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gBankListHead": "0x8011F408",
+        "snd_StopAllSoundsInBank": "0x800FA7DC",
+        "snd_SRAMFree": "0x80105434"
+      },
+      "sf2_prototype_address": "0x800F9CC4",
+      "sf2_prototype_size": 160,
+      "map_name": "snd_RemoveBank",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_MIDIStreamGone",
+      "scope": "main_core",
+      "address": "0x800FC9C4",
+      "size": 168,
+      "target_sha256": "868e7f59d644a10bb77b0ead266c0124331d52c3c72ba1ee950cb05d2d6c8694",
+      "source_path": "src/recovered/snd_bank.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gBankListHead": "0x8011F408",
+        "snd_StopSound": "0x800FA404"
+      },
+      "sf2_prototype_address": "0x800FA338",
+      "sf2_prototype_size": 168,
+      "map_name": "snd_MIDIStreamGone",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_MIDIFunctionsNeeded",
+      "scope": "main_core",
+      "address": "0x800FD9AC",
+      "size": 160,
+      "target_sha256": "c1238fe639aa9cec1282ed254f160d13123b5fb6099d85bfd2b94e90a6e1f546",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gLockMasterTick,g_sndproc_MIDITickProc,g_sndproc_PlayMIDISoundProc,g_sndproc_GetRealMIDIStream,g_sndproc_StopMIDISound,g_sndproc_StopMIDI,g_sndproc_PauseAllMIDIStreams,g_sndproc_UnpauseAllMIDIStreams,g_sndproc_SetMIDIStreamVolumePan"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gLockMasterTick": "0x8011F470",
+        "snd_ProcessMIDITick": "0x800FDD98",
+        "g_sndproc_MIDITickProc": "0x8011F468",
+        "snd_PlayMIDISound": "0x800FDA4C",
+        "g_sndproc_PlayMIDISoundProc": "0x8011F3CC",
+        "snd_GetRealMIDIStream": "0x800FDB48",
+        "g_sndproc_GetRealMIDIStream": "0x8011F3D0",
+        "snd_StopMIDISound": "0x800FDBA0",
+        "g_sndproc_StopMIDISound": "0x8011F3D4",
+        "snd_StopMIDI": "0x800FDC54",
+        "g_sndproc_StopMIDI": "0x8011F3D8",
+        "snd_PauseAllMIDIStreams": "0x800FDD7C",
+        "g_sndproc_PauseAllMIDIStreams": "0x8011F414",
+        "snd_UnpauseAllMIDIStreams": "0x800FDD8C",
+        "g_sndproc_UnpauseAllMIDIStreams": "0x8011F418",
+        "snd_SetMIDIStreamVolumePan": "0x800FECC0",
+        "gMIDIPlayList": "0x8011F440",
+        "g_sndproc_SetMIDIStreamVolumePan": "0x8011F3DC"
+      },
+      "sf2_prototype_address": "0x800FB320",
+      "sf2_prototype_size": 160,
+      "map_name": "snd_MIDIFunctionsNeeded",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_CheckStop",
+      "scope": "main_core",
+      "address": "0x800FD38C",
+      "size": 164,
+      "target_sha256": "7b445ca6b948502964765a4b8e8562f9322eeed76707c65d3be9def6e15e1024",
+      "source_path": "src/recovered/snd_voice_done.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gChannelStatus": "0x801412C0",
+        "gAwaitingKeyOff": "0x8011F430"
+      },
+      "sf2_prototype_address": "0x800FAD00",
+      "sf2_prototype_size": 164,
+      "map_name": "snd_CheckStop",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_SRAMRemoveNode",
+      "scope": "main_core",
+      "address": "0x80105700",
+      "size": 184,
+      "target_sha256": "9b303bba3fb5fa456e6f6fc2c4d6de92eb9fa4ea52ccc1535d8792df38333887",
+      "source_path": "src/recovered/snd_sram.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSRAMFreeListHead": "0x8011F484",
+        "snd_SRAMAddNode": "0x801057B8",
+        "gSRAMFreeNodesInUse": "0x8011F488"
+      },
+      "sf2_prototype_address": "0x80103300",
+      "sf2_prototype_size": 184,
+      "map_name": "snd_SRAMRemoveNode",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_KeyOffVoices",
+      "scope": "main_core",
+      "address": "0x800FD4C0",
+      "size": 196,
+      "target_sha256": "b0830343423b09ff29ad76eaa77276dc345061fe862426f33b950a7ef616ee52",
+      "source_path": "src/recovered/snd_voice_done.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gChannelStatus": "0x801412C0",
+        "gAwaitingKeyOn": "0x8011F42C",
+        "gAwaitingKeyOff": "0x8011F430"
+      },
+      "sf2_prototype_address": "0x800FAE34",
+      "sf2_prototype_size": 196,
+      "map_name": "snd_KeyOffVoices",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_AdjustAllChannelsMasterVolume",
+      "scope": "main_core",
+      "address": "0x800FBFF0",
+      "size": 184,
+      "target_sha256": "15d3d1055746143630dc9232f5eb571f5901bd16114acc46dee20e4eeac67f88",
+      "source_path": "src/recovered/snd_voice_done.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "gChannelStatus": "0x801412C0",
+        "snd_AdjustVolToGroup": "0x800FBF64",
+        "SpuSetVoiceVolume": "0x8010515C",
+        "snd_UnlockVoiceAllocator": "0x800FCE58"
+      },
+      "sf2_prototype_address": "0x800F9964",
+      "sf2_prototype_size": 184,
+      "map_name": "snd_AdjustAllChannelsMasterVolume",
       "source_provenance": "main-b 2026-12-03"
     }
   ]

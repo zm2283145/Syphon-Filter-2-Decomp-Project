@@ -16,9 +16,17 @@ import maspsx
 
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
+ABSOLUTE_EXTERNS=()
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def preprocess_lines(self):
+        if ABSOLUTE_EXTERNS:
+            # Symbols that the original module reached with absolute (lui)
+            # addressing although the compiler saw a small extern: drop their
+            # size directive so neither GP selection nor GNU as treats them as small.
+            self.lines=[line for line in self.lines if not re.fullmatch(
+                r'\s*\.extern\s+('+'|'.join(map(re.escape,ABSOLUTE_EXTERNS))+r')\s*,.*',
+                line.split('#',1)[0].rstrip())]
         if PIC_LOCAL_JUMPS:
             self.lines=[re.sub(r'^(\s*)j(\s+)(\$L[0-9]+)\s*$',r'\1bgez\2$0,\3',line)
                         for line in self.lines]
@@ -73,7 +81,7 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS
+    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
@@ -84,6 +92,12 @@ def main():
             if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
                 raise ValueError('Invalid --pic-local-calls name list: '+arg)
             PIC_LOCAL_CALLS=names
+        if arg.startswith('--absolute-externs='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --absolute-externs name list: '+arg)
+            ABSOLUTE_EXTERNS=names
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 

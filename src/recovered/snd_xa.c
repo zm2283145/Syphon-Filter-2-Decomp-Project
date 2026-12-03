@@ -32,7 +32,7 @@ void snd_UnprepareXA(void)
     extern uint32_t sf_xa_prepared_word;
     extern uint32_t sf_xa_playing_word;
     extern SfAddress oldreadycallback;
-    extern int32_t gCurrentXAVolGroup[2]; /* reached absolutely in retail */
+    extern int32_t gCurrentXAVolGroup;
     void snd_StopXA(void);
     void SpuSetCommonCDMix(int32_t mix);
     SfAddress CdReadyCallback(SfAddress callback);
@@ -45,7 +45,7 @@ void snd_UnprepareXA(void)
         mode[0] = 0x80;
         CdControlF(0x0e, mode);
         sf_xa_prepared_word = 0;
-        gCurrentXAVolGroup[0] = -1;
+        gCurrentXAVolGroup = -1;
     }
 }
 
