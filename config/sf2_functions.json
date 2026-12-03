@@ -28825,6 +28825,25 @@
       "sf2_prototype_address": "0x8007a150",
       "sf2_prototype_size": 180,
       "evidence": "January SYPHON.MAP names NPCGetVisibilityDistance at 0x8007a150; relocation-masked prototype body maps uniquely to retail 0x8007B164. Function and referenced global names are the MAP's original names. Authored C rebuilds all 180 retail bytes."
+    },
+    {
+      "name": "CameraSetMode",
+      "scope": "main_core",
+      "address": "0x8002E988",
+      "size": 1640,
+      "target_sha256": "1a05c7065e252155f66d876eb1abd8ad6c53aea2a1eb653ddceb6869cd326223",
+      "source_path": "src/recovered/sf2_camera_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "CameraGetMoveValue": "0x8002F08C"
+      },
+      "rdata_address": "0x8010937C",
+      "rdata_sha256": "8e66d182a9b5d77d0663c6586463ceab289e5b517f014b1e960b9883be52c9b4",
+      "sf2_prototype_address": "0x8002ec18",
+      "sf2_prototype_size": 1640,
+      "evidence": "January SYPHON.MAP names CameraSetMode at 0x8002ec18; relocation-masked prototype body maps uniquely to retail 0x8002E988. Function and referenced global names are the MAP's original names. Authored C rebuilds all 1640 retail bytes."
     }
   ]
 }
