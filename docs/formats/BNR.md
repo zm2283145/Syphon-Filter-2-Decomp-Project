@@ -31,5 +31,5 @@ to the end of the enclosing data; its real length is bounded by DLF header +0x70
 
 ## Matching note
 These modules are game code (object behaviours); they are outside the main-EXE/overlay
-ByteMatch scopes today. Extract with `tools/assets/rff.py DLF.RFF -x OUT` (no BNR split
-yet) or `tools/assets/hog.py` on the region at header +0x6C.
+ByteMatch scopes today. Extract with `docs/formats/tools/rff.py DLF.RFF -x OUT` (no BNR split
+yet) or `docs/formats/tools/hog.py` on the region at header +0x6C.

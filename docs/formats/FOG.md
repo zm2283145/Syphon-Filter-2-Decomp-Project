@@ -15,4 +15,4 @@ MENU.HOG, INIT.OVL, <LEVEL>.SS, NPC.HOG, MUSIC.HOG` (absent members have count 0
 `MUSIC.HOG` is always absent on disc 1). Level overlays may be shared
 (`MOVIE1.FOG` uses `GULAG.OVL`).
 
-`tools/assets/fog.py` detects the name length automatically (`--name-len 20` forces it).
+`docs/formats/tools/fog.py` detects the name length automatically (`--name-len 20` forces it).

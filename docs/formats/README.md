@@ -4,14 +4,14 @@ SF2 reuses the SF1 engine formats almost unchanged. This directory documents **w
 different from SF1**; unchanged formats link to the SF1 documents
 (https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats). All statements were checked against the US retail discs (SCUS-94451 / SCUS-94492)
 and the December 21 1999 prototype `SYPHON.MAP` (`analysis\disc4`).
-Assets are not part of ByteMatch tracking. `tools/assets/` is the same stdlib-only tool
+Assets are not part of ByteMatch tracking. `docs/formats/tools/` is the same stdlib-only tool
 set as in the SF1 repo (identical code; all tools accept SF2 files).
 
 ```
-python tools/assets/psxdisc.py "Syphon Filter 2 (USA) (Disc 1).bin" extract local/assets/sf2-d1
-python tools/assets/fog.py local/assets/sf2-d1/FOG/AIRBASE.FOG -x local/assets/sf2-d1/fogx   # 20-char names auto-detected
-python tools/assets/rff.py local/assets/sf2-d1/fogx/AIRBASE/DLF.RFF -x local/assets/sf2-d1/rffx
-python tools/assets/models.py obj --hog local/assets/sf2-d1/fogx/AIRBASE/WLDEMD.HOG -o airbase.obj
+python docs/formats/tools/psxdisc.py "Syphon Filter 2 (USA) (Disc 1).bin" extract local/assets/sf2-d1
+python docs/formats/tools/fog.py local/assets/sf2-d1/FOG/AIRBASE.FOG -x local/assets/sf2-d1/fogx   # 20-char names auto-detected
+python docs/formats/tools/rff.py local/assets/sf2-d1/fogx/AIRBASE/DLF.RFF -x local/assets/sf2-d1/rffx
+python docs/formats/tools/models.py obj --hog local/assets/sf2-d1/fogx/AIRBASE/WLDEMD.HOG -o airbase.obj
 ```
 
 ## Disc inventory (US retail)
