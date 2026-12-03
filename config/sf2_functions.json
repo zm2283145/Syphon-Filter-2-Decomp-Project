@@ -29596,6 +29596,51 @@
       "sf2_prototype_address": "0x80014d60",
       "sf2_prototype_size": 176,
       "evidence": "January SYPHON.MAP names EGSDisplayFlush at 0x80014d60; relocation-masked prototype body maps uniquely to retail 0x80014E40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 184 retail bytes."
+    },
+    {
+      "name": "EGSDisplayQueueInterrupt",
+      "scope": "main_core",
+      "address": "0x80013610",
+      "size": 260,
+      "target_sha256": "07b5ce9fc533bef4218ade4f58282234861da9809bda5f60b29cbcfe54456821",
+      "source_path": "src/recovered/sf2_egsdisplay_queue_interrupt.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gDisplayInterruptList": "0x8011ECFC",
+        "gDisplayInterruptArray": "0x80121260",
+        "_gp": "0x8011EC64",
+        "sf_egs_display_queue_interrupt_reset_8011ed1c": "0x8011ED1C",
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_address": "0x8001359c",
+      "sf2_prototype_size": 268,
+      "evidence": "January SYPHON.MAP names EGSDisplayQueueInterrupt at 0x8001359c; relocation-masked prototype body maps uniquely to retail 0x80013610. Function and referenced global names are the MAP's original names, except sf_egs_display_queue_interrupt_reset_8011ed1c (no MAP symbol at that address; authored name). Authored C rebuilds all 260 retail bytes."
+    },
+    {
+      "name": "EGSDisplayCheckInterruptQueue",
+      "scope": "main_core",
+      "address": "0x80013714",
+      "size": 280,
+      "target_sha256": "b195e7c6b9ecd35a2f6b49404e9843c0072c2da2ff39748f0ac4c32842e2efd9",
+      "source_path": "src/recovered/sf2_egsdisplay_check_interrupt_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gDisplayInterruptList": "0x8011ECFC",
+        "gSystemState": "0x8011EE90",
+        "gGameTick": "0x8011EC6C",
+        "EGSListRemove": "0x80025D3C",
+        "_gp": "0x8011EC64",
+        "sf_level_serial_8012099c": "0x8012099C"
+      },
+      "sf2_prototype_address": "0x800136a8",
+      "sf2_prototype_size": 252,
+      "evidence": "January SYPHON.MAP names EGSDisplayCheckInterruptQueue at 0x800136a8; relocation-masked prototype body maps uniquely to retail 0x80013714. Function and referenced global names are the MAP's original names, except sf_level_serial_8012099c (no MAP symbol at that address; authored name). Authored C rebuilds all 280 retail bytes."
     }
   ]
 }
