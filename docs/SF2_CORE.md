@@ -3105,3 +3105,33 @@ Only36 SF3-attributed main bytes are added: shared main107/6,848, combined
 main331/29,680, own main224/22,832 unchanged. Physical code is525 functions/
 49,776 bytes; raw526 retains the legacy INIT52 alias. Overlay code20,096,
 initialized data2,032 and all denominators remain unchanged.
+
+## Resumed round 162: clearing the player no-fall byte
+
+`PlayerClearNoFallFlag` adds16 exact bytes on both retail discs at `0x8004140C`
+and January at `0x80040ECC`. Public SF3 source `56af94a6402153813f3e35805c39bdf52f88fe87`,
+blob `8913ac7edd3b228d78d7f88b9783d8bebc8ab516`, changes only its include.
+Original MAP `ParachuteCAS96` plus selected16 gives the strict complete112
+identity in the ledger; the original flag maps to `gPlayerNoFallFlag`.
+The parent's separate word is `gParachuteSystemGobjID`, not a joystick actor.
+Parent96 is reference-only, never executed/C, and the known `SysPostMessage796`
+call target gains no new credit. All metadata roles are resolved before
+new words; only exact unchanged nonphysical semantic certificates are reused.
+
+The selected16 performs one minimum byte1/natural1 zero store, clobbers AT
+only, preserves V0/SP/A0/RA and returns through JRRA/NOP. There are960 own
+original register/memory/delay cases before public C/API. Void/no-prepared-slot
+is an authored view, not original formal/return ABI, bool, owner, layout or
+runtime proof. Own existing absolute-byte-store and leaf-return precedents
+preselect ordinary PSX/defaultG0 before peer source; first private and unchanged
+first public match all three inputs without variants. Each actual entire
+allocation is exactly `.text16`, symbol16, no padding/hidden allocation/data:
+retail `[8004140C,8004141C)`, January `[80040ECC,80040EDC)`. Logs and exit status
+are kept at distinct preflighted private/public paths.
+
+Only16 unique main bytes are added: shared main108/6,864, combined main332/
+29,696, physical526/49,792 and raw527 including legacy INIT52. Own main224/
+22,832, overlay194/20,096, initialized data2,032 and denominators are unchanged.
+All R161 full48 observations, neighboring unproved212 and R154/R158/R112/Path
+and other historical reservations remain unchanged; no complete incoming
+absence is asserted across held exclusions.

@@ -912,5 +912,7 @@ SfAddress NPCSetDeactivateCallback(SfAddress callback);
 extern uint8_t sf3_enemy_npc_iteration_cursor;
 int32_t npcReturnNextEnemyNPCID(SfAddress object);
 int32_t npcReturnFirstEnemyNPCID(SfAddress object);
+extern uint8_t sf3_player_no_fall_flag;
+void PlayerClearNoFallFlag(void);
 
 #endif

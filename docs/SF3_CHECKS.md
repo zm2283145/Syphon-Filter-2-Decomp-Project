@@ -1913,3 +1913,12 @@ console loss and metadata-only placement correction are disclosed in the
 [core qualification](SF2_CORE.md#resumed-round-161-first-enemy-query-reset);
 the actual first public compiler is not replayed. SF3-attributed main reuse
 is now82 routines/5,432 bytes. All R154/R158/R112 and other reservations remain.
+
+Round162 independently confirms `PlayerClearNoFallFlag`16 from SF3
+`56af94a6`/blob `8913ac7e`, include-only, on both retail inputs and own January.
+Mapped parent96+clear16/strict112, original data labels and960 original native
+cases precede peer C/API; an existing **own** PSX/defaultG0 recipe is fixed first.
+All first private/public real `.text16` extents are retained without variants
+or padding credit. SF3 reuse is83 routines/5,448 bytes. Reference96, provider796,
+data, old R161 full48 tails and every independent hold gain no credit or waiver.
+See the [core qualification](SF2_CORE.md#resumed-round-162-clearing-the-player-no-fall-byte).
