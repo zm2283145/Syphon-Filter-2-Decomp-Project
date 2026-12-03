@@ -22,7 +22,11 @@ and `TITLE.TXT`.
 ## MPLAYER
 `MPLAYER\<NAME>1.HOG` (29 characters, ~47 KB each): `AMODEL.TIM` (the character's own
 texture page as a TIM), `MODEL.HMD` (full detail) and `MODELX.HMD` (low detail, flag bit 0)
-- the same HMD format as SF1 ([MODELS.md](MODELS.md)). `MPTITLE.HOG` holds the
+- the same HMD format as SF1 ([MODELS.md](MODELS.md)). `AMODEL.TIM` is one full 8-bit page stored
+with position (512, 0) / CLUT (768, 480), but every MP model's polygons address page 15 with
+CLUT row 30 (`tpage 0x8F`, CLUT (768, 510)): the loader uploads the page where the model
+points, not at the TIM's own position (export: `gltf.py char MODEL.HMD --model-tim <NAME>1.HOG`;
+checked on `BAGLAD1`, every UV sample lands on opaque texels). `MPTITLE.HOG` holds the
 arena preview TIMs. Disc 2 carries only `MPTITLE.HOG`.
 
 ## NPC.HOG (in some FOGs, e.g. AIRBASEX)

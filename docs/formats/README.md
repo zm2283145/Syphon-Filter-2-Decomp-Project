@@ -45,13 +45,13 @@ is known well enough to convert the data offline and a tool in `docs/formats/too
 | Format | Doc | SF2 confidence | Extractor-ready | Tool |
 |---|---|---|---|---|
 | FOG container | [FOG.md](FOG.md) | high | yes | `fog.py` |
-| HOG archive | [HOG.md](HOG.md) | high | yes | `hog.py` |
+| HOG archive (also embedded in the EXE: `hog.py --scan`) | [HOG.md](HOG.md) | high | yes | `hog.py` |
 | SLF / VLF / DLF images (+ BNR HOG) | [RFF.md](RFF.md) | high | yes | `rff.py` |
 | BNR object-code modules | [BNR.md](BNR.md) | high (container); payload is MIPS code | yes (split) | `rff.py -x` |
 | VRAM pages / TIM | [VRAM.md](VRAM.md), [TIM.md](TIM.md) | high | yes | `vram.py`, `tim.py` |
-| EMD world sectors / object EMDs | [EMD.md](EMD.md) | high | yes | `models.py` |
-| GMD / HMD models (levels, MPLAYER, NPC.HOG) | [MODELS.md](MODELS.md) | high | yes (rest pose) | `models.py` |
-| HAN / UPR / LWR animations (incl. EXE-embedded HOG) | [ANIM.md](ANIM.md) | high | yes | `anim.py` |
+| EMD world sectors / object EMDs | [EMD.md](EMD.md) | high | yes: textured glTF / OBJ+MTL (per-sector VRAM pages, vertex colours) | `gltf.py`, `models.py` |
+| GMD / HMD models (levels, MPLAYER, NPC.HOG) | [MODELS.md](MODELS.md) | high (skeleton resolved) | yes: skinned glTF + skeleton + textures; GMD / object EMD glTF | `gltf.py`, `models.py` |
+| HAN / UPR / LWR animations (incl. EXE-embedded HOG) | [ANIM.md](ANIM.md) | high | yes: glTF animations on the HMD skeleton | `gltf.py`, `anim.py` |
 | Level BIN / DAT (+ DAT section stream: briefing, objectives, use/lock/object/NPC strings, sounds, movies) | [LEVEL.md](LEVEL.md) | high (object parameter words medium) | yes (JSON) | `level.py` |
 | SBNK / MMID sound banks, VB | [SOUND.md](SOUND.md) | high (a few header words open) | yes: WAV per sample (loops, unity note) + JSON sounds/programs/tones, MIDI per stream | `rff.py` (split), `sound.py` |
 | MOVIE*.HOG (STR) | [MISC.md](MISC.md) | high | yes (sector offsets) | `psxdisc.py` |
