@@ -25873,6 +25873,83 @@
       "sf2_prototype_size": 312,
       "map_name": "snd_SetReverbType",
       "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_StopXA",
+      "scope": "main_core",
+      "address": "0x800F9A10",
+      "size": 64,
+      "target_sha256": "20af92b7438a3f6c55a54a438f610b21feb71140e321117d4980d61fac780b66",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "SpuSetCommonCDVolume": "0x80104DEC",
+        "CdControlF": "0x800F5EEC",
+        "snd_ClearXACue": "0x800F9BEC",
+        "sf_xa_playing_word": "0x8011F3A0",
+        "sf_xa_word_8011F3A4": "0x8011F3A4"
+      },
+      "sf2_prototype_address": "0x800F7970",
+      "sf2_prototype_size": 64,
+      "map_name": "snd_StopXA",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_AdjustVolToGroup",
+      "scope": "main_core",
+      "address": "0x800FBF64",
+      "size": 140,
+      "target_sha256": "c52daf9d58832e75f23942d24e129fc61dd6b131882ab1c3d56f2ca2f0e779e2",
+      "source_path": "src/recovered/snd_system.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMasterVol": "0x8011CFDC"
+      },
+      "sf2_prototype_address": "0x800F98EC",
+      "sf2_prototype_size": 120,
+      "map_name": "snd_AdjustVolToGroup",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_StartSoundSystem",
+      "scope": "main_core",
+      "address": "0x800FAC6C",
+      "size": 324,
+      "target_sha256": "f2cc81283f5c79dd3b5bf2d0930fa93dc2dcd5bbcf2c017628465174c9c33acb",
+      "source_path": "src/recovered/snd_system.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--expand-div",
+        "--absolute-externs=gLockMasterTick"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTickMode": "0x8011F3E4",
+        "StoreMyGP": "0x801052F0",
+        "snd_SRAMInitMalloc": "0x80105338",
+        "snd_InitLoader": "0x800FC124",
+        "snd_InitVoiceAllocator": "0x800FCDE0",
+        "snd_InitEventEngine": "0x80104E0C",
+        "SpuInit": "0x8010587C",
+        "snd_GetTickRate": "0x800FAEB0",
+        "gTickRate": "0x8011F3EC",
+        "gMicsPerTick": "0x8011F3E8",
+        "snd_InstallSoundTick": "0x800FADB0",
+        "snd_SetPlaybackMode": "0x800FBBDC",
+        "snd_SetMasterVolume": "0x800FBAE4",
+        "gLockMasterTick": "0x8011F470"
+      },
+      "sf2_prototype_address": "0x800F8BB0",
+      "sf2_prototype_size": 324,
+      "map_name": "snd_StartSoundSystem",
+      "source_provenance": "main-b 2026-12-03"
     }
   ]
 }
