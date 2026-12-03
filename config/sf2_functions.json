@@ -32957,6 +32957,34 @@
       "sf2_prototype_address": "0x8002d994",
       "sf2_prototype_size": 368,
       "evidence": "January SYPHON.MAP names LevelDoEOL at 0x8002d994; no masked byte hit (retail also removes weapon 17 on level 14); placed by position: retail 0x8002D6D8 (404 bytes) is exactly the gap between the resolved MAP neighbours LevelMissionCenterMsg and LevelSetMidiFlag, and the body follows the prototype's. Global names are the MAP's for the prototype's referenced data at the same use (gMissionFailed, mGameOverMsgFlag, mMissionFailedMsgFlag, gPlayerInfo, gPlayerHitpoints, gPlayerArmor; gSysInfo for the level number); LevelDoRestart is the MAP name of the done callback the prototype passes at the same point (retail 0x8002D8D0 from this routine's own reference). Authored C rebuilds all 404 retail bytes."
+    },
+    {
+      "name": "NPCDamagedByPC",
+      "scope": "main_core",
+      "address": "0x800875BC",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/sf2_npcdamaged_by_pc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80085fcc",
+      "sf2_prototype_size": 8,
+      "evidence": "January SYPHON.MAP names NPCDamagedByPC; its 8-byte empty body occurs many times in retail, so this copy is placed by position: in the gap between the resolved MAP neighbours NPCDeactivateImmediate and NPCCombatModeCallback the MAP order is NPCActivateImmediate then NPCDamagedByPC, and retail 0x800875BC is the 8-byte empty routine that ends the gap. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
+    },
+    {
+      "name": "NPCFlashlightToggle",
+      "scope": "main_core",
+      "address": "0x800877E4",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/sf2_npcflashlight_toggle.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800861f4",
+      "sf2_prototype_size": 8,
+      "evidence": "January SYPHON.MAP names NPCFlashlightToggle; its 8-byte empty body occurs many times in retail, so this copy is placed by position: in the gap between the resolved MAP neighbours npcCrouchRelease and NPCRadio the MAP order is NPCFlashlightToggle then NPCKillParachuter, and retail 0x800877E4 is the 8-byte empty routine that starts the gap. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
     }
   ]
 }
