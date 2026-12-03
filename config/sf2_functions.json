@@ -31780,6 +31780,28 @@
       "sf2_prototype_size": 656,
       "map_name": "iCollisionGobjHandleLowCeiling",
       "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
+    },
+    {
+      "name": "iCollisionPhysicsApplySquish",
+      "scope": "main_core",
+      "address": "0x80096A24",
+      "size": 692,
+      "target_sha256": "b743009ebefaac488ea253eb28c14d4380a0a171520543b83333e798af83c3a9",
+      "source_path": "src/recovered/collision_physics_apply_squish.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x80022A18",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "rdata_address": "0x8010AAA0",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "sf2_prototype_address": "0x80094D10",
+      "sf2_prototype_size": 692,
+      "map_name": "iCollisionPhysicsApplySquish",
+      "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
     }
   ]
 }
