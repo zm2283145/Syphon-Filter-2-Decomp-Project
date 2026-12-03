@@ -33431,6 +33431,30 @@
       "sf2_prototype_address": "0x800415b0",
       "sf2_prototype_size": 288,
       "evidence": "January SYPHON.MAP names MultiPlayerIRLensFlare at 0x800415b0; relocation-masked prototype body maps uniquely to retail 0x80041AF0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
+    },
+    {
+      "name": "iGameCameraScriptedCamSetupPath",
+      "scope": "main_core",
+      "address": "0x8003850C",
+      "size": 480,
+      "target_sha256": "74d08a1efedbe7c23f98e9e1fe8846aab39847f84b7594d16c730c29f60dc571",
+      "source_path": "src/recovered/sf2_i_game_camera_scripted_cam_setup_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800B9958",
+        "gPlayerInfo": "0x8012A574",
+        "iGameCameraFixUpLastPathPointOfScriptedCamera": "0x80037954",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800B99F4",
+        "iGameCameraScriptedCamGetPathFromGobj": "0x80037D8C",
+        "iGameCameraScriptedCamCreateSplineFromPath": "0x80038110",
+        "iGameCameraScriptedCamRecordTimeAtSplinePoints": "0x80038320",
+        "iGameCameraScriptedCamCollapsePathToSinglePoint": "0x800384C0"
+      },
+      "sf2_prototype_address": "0x800386a8",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names iGameCameraScriptedCamSetupPath at 0x800386a8; relocation-masked prototype body maps uniquely to retail 0x8003850C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 480 retail bytes."
     }
   ]
 }
