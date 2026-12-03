@@ -32860,6 +32860,23 @@
       "sf2_prototype_address": "0x8007c850",
       "sf2_prototype_size": 312,
       "evidence": "January SYPHON.MAP names NPCPeekStop at 0x8007c850; no masked byte hit (retail clears only 0x20000000 of the AI flags where the prototype also clears 0x00100000); placed by position: retail 0x8007DADC follows NPCPeekStart and ends exactly at the resolved MAP neighbour doPointAction, and its body follows the prototype's instruction for instruction (npcForceReload, rand). Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
+    },
+    {
+      "name": "EGSDisplayHMDCache",
+      "scope": "main_core",
+      "address": "0x80016090",
+      "size": 372,
+      "target_sha256": "b695a4cb740b386b84dda053eb6866a668140d5f55e0cbf6f2f27c0f9259ed82",
+      "source_path": "src/recovered/sf2_egsdisplay_hmdcache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ValidateHMD": "0x8002C73C",
+        "EGSFrameAddNode": "0x800241D8"
+      },
+      "sf2_prototype_address": "0x80015ffc",
+      "sf2_prototype_size": 396,
+      "evidence": "January SYPHON.MAP names EGSDisplayHMDCache at 0x80015ffc; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80016090. Function and referenced global names are the MAP's original names. Authored C rebuilds all 372 retail bytes."
     }
   ]
 }
