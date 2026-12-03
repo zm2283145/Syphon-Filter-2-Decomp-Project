@@ -1,0 +1,21 @@
+/* MAIN .rdata 0x80108970-0x80108AA0 (304 bytes), 4 object(s).
+ * SF3 counterpart span 0x8010B6A4-0x8010B7D4 (same size and pointer layout); object extents follow the SF3 split.
+ * Names come from the prototype SYPHON.MAP where it has the object; D_/jtbl_<address> are placeholders.
+ * Element types are storage widths; the original declarations are not reconstructed. */
+
+const unsigned int D_80108970[24] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+const char D_801089D0[44] = "Assertion Failed in file %s on line %d:\n";
+const char D_801089FC[20] = "Program Halted!\n";
+const unsigned int D_80108A10[36] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00001000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
