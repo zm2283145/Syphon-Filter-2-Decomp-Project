@@ -33078,6 +33078,26 @@
       "sf2_prototype_address": "0x800657f8",
       "sf2_prototype_size": 364,
       "evidence": "January SYPHON.MAP names MovementCalculateApproachSpeed at 0x800657f8 (364 B); no masked byte hit (SF2 retail adds the optional player camera-tracker target, 568 B); placed positionally between its resolved MAP neighbours MovementGobjGetPivotPointHeightAboveLowestPoint and movementGobjIsStopMoving at retail 0x80066038. EGSMathFIXMul is that name's unique masked hit 0x80010654; 0x80010B14 is named GTEMath_VectorNormal by call-site correspondence with the prototype (same address in both builds, the slot after EGSDisplaySetupGTE). Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 568 retail bytes."
+    },
+    {
+      "name": "iInterfaceSetScopeDoodads",
+      "scope": "main_core",
+      "address": "0x80060AAC",
+      "size": 588,
+      "target_sha256": "3816670c7464e37abe8fc6c5d4d57808b1d2c48087357d65afeb3eadb78af109",
+      "source_path": "src/recovered/sf2_i_interface_set_scope_doodads.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CameraGetMoveValue": "0x8002F08C",
+        "rsin": "0x800F6574",
+        "rcos": "0x800F64D4"
+      },
+      "sf2_prototype_address": "0x80060328",
+      "sf2_prototype_size": 588,
+      "evidence": "January SYPHON.MAP names iInterfaceSetScopeDoodads at 0x80060328 (588 B); no masked byte hit (same size, only the interface-struct offsets differ in SF2 retail); placed positionally at retail 0x80060AAC, the first function after the 8-byte empty stub that follows its MAP neighbour InterfaceSetMode and before iInterfaceSetBinocularsDoodads. CameraGetMoveValue, rsin and rcos are those names' unique masked hits. Function names are the MAP's original names. Authored C rebuilds all 588 retail bytes."
     }
   ]
 }
