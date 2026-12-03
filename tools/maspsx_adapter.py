@@ -4,6 +4,8 @@ The pinned checkout is imported unchanged. This adds symbol metadata before
 its normal processing. Only the opt-in --pic-local-jumps flag rewrites text:
 position-independent DLF.RFF modules (OBJ_*.BNR) encode unconditional local
 jumps as PC-relative BGEZ $0 branches, so `j $Lnn` becomes `bgez $0,$Lnn`.
+The opt-in --pic-local-calls=NAME[,NAME...] flag likewise turns `jal NAME`
+into the PC-relative `bal NAME` for calls to routines inside the same module.
 """
 from pathlib import Path
 import re,runpy,sys
@@ -13,11 +15,16 @@ sys.path.insert(0,str(TOOL))
 import maspsx
 
 PIC_LOCAL_JUMPS=False
+PIC_LOCAL_CALLS=()
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def preprocess_lines(self):
         if PIC_LOCAL_JUMPS:
             self.lines=[re.sub(r'^(\s*)j(\s+)(\$L[0-9]+)\s*$',r'\1bgez\2$0,\3',line)
+                        for line in self.lines]
+        if PIC_LOCAL_CALLS:
+            names='|'.join(re.escape(name) for name in PIC_LOCAL_CALLS)
+            self.lines=[re.sub(r'^(\s*)jal(\s+)('+names+r')\s*$',r'\1bal\2\3',line)
                         for line in self.lines]
         super().preprocess_lines()
         # The CLI otherwise appends a trailing-G0 for GNU as. Do not enable
@@ -66,10 +73,17 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global PIC_LOCAL_JUMPS
+    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
+    for arg in list(sys.argv):
+        if arg.startswith('--pic-local-calls='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --pic-local-calls name list: '+arg)
+            PIC_LOCAL_CALLS=names
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 
