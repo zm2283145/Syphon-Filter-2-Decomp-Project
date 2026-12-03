@@ -32985,6 +32985,31 @@
       "sf2_prototype_address": "0x800861f4",
       "sf2_prototype_size": 8,
       "evidence": "January SYPHON.MAP names NPCFlashlightToggle; its 8-byte empty body occurs many times in retail, so this copy is placed by position: in the gap between the resolved MAP neighbours npcCrouchRelease and NPCRadio the MAP order is NPCFlashlightToggle then NPCKillParachuter, and retail 0x800877E4 is the 8-byte empty routine that starts the gap. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
+    },
+    {
+      "name": "NPCProcessShortScream",
+      "scope": "main_core",
+      "address": "0x80077A58",
+      "size": 424,
+      "target_sha256": "05508656b61c3aa0a942c72ee141f025305e8fbcf9382629185e1dc8714d5d98",
+      "source_path": "src/recovered/sf2_npcprocess_short_scream.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "rand": "0x800F41F0",
+        "gGobjArray": "0x8011EEFC",
+        "mXAFemaleFireScream": "0x80115078",
+        "mXAMaleFireScream": "0x80115064",
+        "mXAMaleDeathFallScream": "0x8011508C",
+        "gCurrentDisc": "0x8011F608",
+        "SysPlayXA": "0x8008DBE4",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x80076b98",
+      "sf2_prototype_size": 436,
+      "evidence": "January SYPHON.MAP names NPCProcessShortScream at 0x80076b98; no masked byte hit (the retail body differs from the prototype: SF2 retail uses the shared bit-array test and a scream-state field); placed positionally between its resolved MAP neighbours NPCShortScream and npcIsPosInThisDirection at retail 0x80077A58. The three XA tables mXAMaleFireScream/mXAFemaleFireScream/mXAMaleDeathFallScream keep the prototype's data order (retail 0x80115064/0x80115078/0x8011508C); rand and SysPlayXA are the existing retail rows for those MAP names. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view, no MAP symbol at that address). Authored C rebuilds all 424 retail bytes."
     }
   ]
 }
