@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
+from bootstrap_matching import unit_dir  # noqa: E402
 from mips_align import (Index, derive_symbols, exe_payload, sha,  # noqa: E402
                         startup_gp, words)
 
@@ -503,7 +504,7 @@ def cmd_report(args):
         overlays[name] = data
     # Every credited unit's last linked base.elf is re-compared with the
     # build's own bytes below; --rebuild relinks everything first.
-    linked = all((ROOT / "local/build" / build["version"] / r["name"] / "base.elf").exists()
+    linked = all((ROOT / "local/build" / build["version"] / unit_dir(r["name"]) / "base.elf").exists()
                  for r in manifest["functions"])
     if args.rebuild or not linked:
         run = run_match(path, directory, build["version"])
@@ -524,7 +525,7 @@ def cmd_report(args):
         metadata = {"progress_categories": membership(unit)}
         row = {"name": unit["name"]}
         if unit["recovered"]:
-            folder = ROOT / "local/build" / (path.stem + ("_sdk" if unit.get("sdk") else "")) / unit["name"]
+            folder = ROOT / "local/build" / (path.stem + ("_sdk" if unit.get("sdk") else "")) / unit_dir(unit["name"])
             if (function_bytes(folder / "target.elf", unit["name"]) != target
                     or function_bytes(folder / "base.elf", unit["name"]) != target):
                 raise SystemExit(f"Stale or nonmatching build: {unit['name']}")
@@ -610,7 +611,7 @@ def cmd_sdk(args):
                      "module": row["module"], "address": f"0x{address:08X}",
                      "size": row["size"], "target_sha256": hashlib.sha256(linked).hexdigest(),
                      "us_address": row["address"]})
-        folder = ROOT / "local/build" / f"{build['version']}_sdk" / row["name"]
+        folder = ROOT / "local/build" / f"{build['version']}_sdk" / unit_dir(row["name"])
         folder.mkdir(parents=True, exist_ok=True)
         write_text_elf(folder / "target.elf", linked, address, row["name"])
         write_text_elf(folder / "base.elf", linked, address, row["name"])

@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import sys
 
-from bootstrap_matching import ROOT, bootstrap, linux_run
+from bootstrap_matching import ROOT, bootstrap, linux_run, unit_dir
 from elf32 import function_bytes, read_elf, write_text_elf
 
 
@@ -114,7 +114,7 @@ def validate_external_alignment(symbol, address, assembly):
         raise ValueError(f"Invalid external PS1 address: {symbol}")
 
 
-def linker_script(address, name, symbols, assembly=""):
+def linker_script(address, name, symbols, assembly="", rdata_address=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
             or address % 4):
         raise ValueError("Invalid PS1 code address")
@@ -132,10 +132,36 @@ def linker_script(address, name, symbols, assembly=""):
             raise ValueError(f"Invalid external PS1 address: {symbol}")
         validate_external_alignment(symbol, int(value, 16), assembly)
         assignments.append(f"{symbol} = {value};\n")
+    rdata = ""
+    if rdata_address is not None:
+        # Switch jump tables (and other read-only data the routine emits) are placed at
+        # their retail .rdata address so the lui/lw table references match exactly.
+        if (type(rdata_address) is not int or not 0x80010000 <= rdata_address < 0x80200000
+                or rdata_address % 4):
+            raise ValueError("Invalid PS1 .rdata address")
+        rdata = f".rdata 0x{rdata_address:08X} : SUBALIGN(4) {{ *(.rdata) *(.rodata) }} "
     return ("".join(assignments)
-            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
-            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
+            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} " + rdata
+            + "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
             "*(.comment) *(.gnu.attributes) } }\n")
+
+
+def rdata_address(function):
+    """Optional retail address of the routine's own .rdata (switch jump tables)."""
+    value = function.get("rdata_address")
+    if value is None:
+        return None
+    if not isinstance(value, str) or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value):
+        raise ValueError(f"Invalid rdata_address: {function['name']}")
+    if not re.fullmatch(r"[0-9a-f]{64}", function.get("rdata_sha256", "")):
+        raise ValueError(f"rdata_address needs rdata_sha256: {function['name']}")
+    return int(value, 16)
+
+
+def rdata_bytes(elf_path):
+    sections = [section for section in read_elf(elf_path)["sections"]
+                if section["name"] == ".rdata" and section["type"] == 1]
+    return sections[0]["data"] if sections else b""
 
 
 def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, address, name):
@@ -153,7 +179,7 @@ def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, a
     )
     ld_path.write_text(
         linker_script(address, name, function.get("linker_symbols", {}),
-                      asm_path.read_text(encoding="utf-8")),
+                      asm_path.read_text(encoding="utf-8"), rdata_address(function)),
         encoding="utf-8"
     )
     with asm_path.open("rb") as assembly:
@@ -225,7 +251,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         if target is not None and sha(target) != function["target_sha256"]:
             raise ValueError(f"Retail target fingerprint changed: {name}")
         source_path = ROOT / function["source_path"]
-        directory = build_root / name
+        directory = build_root / unit_dir(name)
         directory.mkdir(parents=True, exist_ok=True)
         c_path, pp_path, asm_path, obj_path, elf_path, ld_path = (
             directory / ("function." + suffix)
@@ -244,7 +270,8 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             cache = ROOT / "local/build/compile_cache" / sha(json.dumps([
                 pp_path.read_text(encoding="utf-8"), function.get("compiler", "gcc-2.7.2-cdk"),
                 function.get("assembler_flags", []), function.get("linker_symbols", {}),
-                address, name, TOOL_FINGERPRINT]).encode())
+                address, name, TOOL_FINGERPRINT]
+                + ([function["rdata_address"]] if "rdata_address" in function else [])).encode())
         if cache is not None and (cache / "function.elf").exists():
             for suffix in ("s", "o", "ld", "elf"):
                 shutil.copyfile(cache / ("function." + suffix), directory / ("function." + suffix))
@@ -266,6 +293,15 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         write_text_elf(directory / "base.elf", compiled, address, name)
         exact = (len(compiled) == size and sha(compiled) == function["target_sha256"]
                  and (target is None or compiled == target))
+        if rdata_address(function) is not None:
+            # The jump tables must also come out byte-exact at their retail address.
+            # (Their bytes are credited to the data category, not to this routine.)
+            tables = rdata_bytes(elf_path)
+            retail_tables = (None if image is None or scope_name != "main_core"
+                             else target_code(image, rdata_address(function), len(tables))
+                             if tables else b"")
+            exact = exact and bool(tables) and sha(tables) == function["rdata_sha256"] and (
+                retail_tables is None or tables == retail_tables)
         row = {
             "name": name, "scope": scope_name, "address": function["address"],
             "target_size": size, "compiled_size": len(compiled),
