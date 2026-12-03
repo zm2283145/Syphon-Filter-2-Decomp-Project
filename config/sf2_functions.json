@@ -28802,6 +28802,29 @@
       "sf2_prototype_address": "0x80075cd8",
       "sf2_prototype_size": 476,
       "evidence": "January SYPHON.MAP names ParticleUpdateFireLight at 0x80075cd8; relocation-masked prototype body maps uniquely to retail 0x80076B20. Function and referenced global names are the MAP's original names, except sf_particle_update_fire_light_fader_8011f750, sf_particle_update_fire_light_blast_mark_flag_8011f751 (no MAP symbol at that address; authored name). Authored C rebuilds all 476 retail bytes."
+    },
+    {
+      "name": "NPCGetVisibilityDistance",
+      "scope": "main_core",
+      "address": "0x8007B164",
+      "size": 180,
+      "target_sha256": "5ddce8498a038ada05614e5cada83ca00bc09f97ac911681834981a7016cdaa8",
+      "source_path": "src/recovered/sf2_npcget_visibility_distance.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ObjectNightVisionGetState": "0x80046434",
+        "gSysInfo": "0x8012B02C",
+        "npcCluelessVisibilityOverride": "0x8011F888",
+        "npcVisibilityDistance": "0x8011F86C",
+        "npcCombatVisibilityOverride": "0x8011F88C",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007a150",
+      "sf2_prototype_size": 180,
+      "evidence": "January SYPHON.MAP names NPCGetVisibilityDistance at 0x8007a150; relocation-masked prototype body maps uniquely to retail 0x8007B164. Function and referenced global names are the MAP's original names. Authored C rebuilds all 180 retail bytes."
     }
   ]
 }
