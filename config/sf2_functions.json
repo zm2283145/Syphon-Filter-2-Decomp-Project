@@ -27740,6 +27740,68 @@
       "sf2_prototype_address": "0x8002fc4c",
       "sf2_prototype_size": 196,
       "evidence": "January SYPHON.MAP names cameraUpdate at 0x8002fc4c; relocation-masked prototype body maps uniquely to retail 0x8002F94C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 196 retail bytes."
+    },
+    {
+      "name": "iJoystickUpdateStrafeDir",
+      "scope": "main_core",
+      "address": "0x80050D48",
+      "size": 380,
+      "target_sha256": "8891ab981afdbebb045c7e0a2bcd99ead7e4af15be6eebf346d15a4b69daff2c",
+      "source_path": "src/recovered/sf2_i_joystick_update_strafe_dir.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80050590",
+      "sf2_prototype_size": 380,
+      "evidence": "January SYPHON.MAP names iJoystickUpdateStrafeDir at 0x80050590; relocation-masked prototype body maps uniquely to retail 0x80050D48. Function and referenced global names are the MAP's original names. Authored C rebuilds all 380 retail bytes."
+    },
+    {
+      "name": "iGameCameraUpdateTargetLookAtPoint",
+      "scope": "main_core",
+      "address": "0x80034330",
+      "size": 380,
+      "target_sha256": "536108538539136ae8609abc4f92a8202a8ac2f01bf4d46579ce5c0875099e1e",
+      "source_path": "src/recovered/sf2_i_game_camera_update_target_look_at_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_VectorRotateYXZ": "0x80027618",
+        "CameraSetTarget": "0x8002F208",
+        "sf_game_camera_look_at_up_8010941c": "0x8010941C"
+      },
+      "sf2_prototype_address": "0x800345e0",
+      "sf2_prototype_size": 380,
+      "evidence": "January SYPHON.MAP names iGameCameraUpdateTargetLookAtPoint at 0x800345e0; relocation-masked prototype body maps uniquely to retail 0x80034330. Function and referenced global names are the MAP's original names, except sf_game_camera_look_at_up_8010941c (no MAP symbol at that address; authored name). Authored C rebuilds all 380 retail bytes."
+    },
+    {
+      "name": "ParticleUpdateGrenadeLauncher",
+      "scope": "main_core",
+      "address": "0x800716B8",
+      "size": 380,
+      "target_sha256": "dfac5d876c0f50fda8a0d0f2a82b1c7cd393c1e3e4bc518d7340cf0609133a0f",
+      "source_path": "src/recovered/sf2_particle_update_grenade_launcher.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "rsin": "0x800F6574",
+        "rand": "0x800F41F0",
+        "ParticleHitWall": "0x80071AA4",
+        "mPointSrcLights": "0x8013334C",
+        "EGSDisplayPointSourceOn": "0x80017584",
+        "EGSDisplayPointSourceParams": "0x80017578",
+        "EGSFrameSetPosition": "0x80025130",
+        "ParticleInitDirectionZero": "0x8006D68C",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleInitLifeColorNoInfrared": "0x8006D4D4",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitEffectTexture": "0x8006FF6C",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80070a54",
+      "sf2_prototype_size": 380,
+      "evidence": "January SYPHON.MAP names ParticleUpdateGrenadeLauncher at 0x80070a54; relocation-masked prototype body maps uniquely to retail 0x800716B8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 380 retail bytes."
     }
   ]
 }
