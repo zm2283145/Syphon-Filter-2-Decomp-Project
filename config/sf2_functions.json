@@ -29641,6 +29641,29 @@
       "sf2_prototype_address": "0x800136a8",
       "sf2_prototype_size": 252,
       "evidence": "January SYPHON.MAP names EGSDisplayCheckInterruptQueue at 0x800136a8; relocation-masked prototype body maps uniquely to retail 0x80013714. Function and referenced global names are the MAP's original names, except sf_level_serial_8012099c (no MAP symbol at that address; authored name). Authored C rebuilds all 280 retail bytes."
+    },
+    {
+      "name": "iMakeWeaponMenuSprites",
+      "scope": "main_core",
+      "address": "0x8005CFC8",
+      "size": 352,
+      "target_sha256": "39abdf171c01662ba21d94106f43b539136455337bc0f3fd40b5073a0528f07d",
+      "source_path": "src/recovered/sf2_i_make_weapon_menu_sprites.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponGetPreviousID": "0x80063770",
+        "SpriteGetTemporary": "0x80056D8C",
+        "SpriteGetMulti": "0x80056C30",
+        "SpriteCreateMulti": "0x80056770",
+        "SpriteShowMulti": "0x8005691C",
+        "gWeaponSpriteInfo": "0x8012F62C",
+        "SpriteSetMultiXY": "0x800568A4",
+        "WeaponGetNextID": "0x80063818"
+      },
+      "sf2_prototype_address": "0x8005c840",
+      "sf2_prototype_size": 380,
+      "evidence": "January SYPHON.MAP names iMakeWeaponMenuSprites at 0x8005c840; relocation-masked prototype body maps uniquely to retail 0x8005CFC8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 352 retail bytes."
     }
   ]
 }
