@@ -16,6 +16,7 @@ from level_script_progress import level_script_categories, level_script_membersh
 
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+DATA_OBJECTS = ROOT / "config/overlay_data_objects.json"
 MISSION_SCOPE = ROOT / "config/mission_overlay_scope.json"
 MISSION_FUNCTIONS = ROOT / "config/mission_overlay_functions.json"
 BNR_SCOPE = ROOT / "config/bnr_module_scope.json"
@@ -249,28 +250,7 @@ def expected_overlay_units():
         "mFilenameLettersPointers": ("src/recovered/title_filename_letter_pointers.c", "title_filename_letter_pointers_data"),
         "titleQueryNamerState": ("src/recovered/title_query_namer_state.c", "title_query_namer_state_data"),
     }
-    for section in data["confirmed_data"]:
-        filename, start, end = (section["file"], section["start"], section["end"])
-        if (filename not in {Path(row["file"]).name for row in code["overlays"]}
-                or section["section"] != "data" or end <= start):
-            raise ValueError("Invalid confirmed overlay data scope")
-        if any(row["file"] == f"BIN/{filename}" and
-               max(start, int(row["code_start"], 16)) < min(end, int(row["code_end"], 16))
-               for row in code["overlays"]):
-            raise ValueError("Overlay code and data scopes overlap")
-        recovered = section.get("name") in data_rebuilders
-        result.append({"name": section["name"] if recovered else
-                       f"{Path(filename).stem}_Data_{start:05X}_{end:05X}",
-                       "file": f"BIN/{filename}", "file_offset": start,
-                       "size": end - start, "target_sha256": section["sha256"],
-                       "category": "overlay_data", "kind": "data",
-                       "recovered": recovered,
-                       "source_path": data_rebuilders[section["name"]][0] if recovered else None,
-                       "manifest": data_rebuilders[section["name"]][1] if recovered else None,
-                       "symbols": []})
-    if data["matched_data_bytes"] != sum(
-            unit["size"] for unit in result if unit["kind"] == "data" and unit["recovered"]):
-        raise ValueError("Overlay matched data differs from source-backed ranges")
+    result.extend(overlay_data_units(code, data, data_rebuilders))
     mission_c = mission_functions()
     for overlay in mission_scopes():
         for kind in ("code", "data"):
@@ -294,6 +274,77 @@ def expected_overlay_units():
                            "kind": kind, "recovered": False,
                            "symbols": [{"name": unit_name, "offset": 0,
                                         "size": end - start}] if kind == "code" else []})
+    return result
+
+
+def overlay_data_units(code, data, data_rebuilders):
+    """Partition every retail overlay .rdata/.data range (config/overlay_data_objects.json)
+    into source-built objects and unrecovered gaps."""
+    objects = json.loads(DATA_OBJECTS.read_text(encoding="utf-8"))
+    overlay_files = {row["file"]: row for row in code["overlays"]}
+    if not set(overlay_files) <= set(objects["files"]):
+        raise ValueError("Overlay data manifest must list every retail overlay")
+    # OBJ_*.BNR modules may add data ranges after their reviewed code interval.
+    for row in mission_scopes():
+        if row["file"].startswith("BNR/") and row["file"] in objects["files"]:
+            overlay_files[row["file"]] = {"sha256": row["file_sha256"],
+                                          "code_start": row["code"]["start"],
+                                          "code_end": row["code"]["end"]}
+    if set(objects["files"]) != set(overlay_files):
+        raise ValueError("Overlay data manifest lists an unknown file")
+    built = []
+    for section in data["confirmed_data"]:
+        filename, start, end = (f"BIN/{section['file']}", section["start"], section["end"])
+        if filename not in overlay_files or section["section"] != "data" or end <= start:
+            raise ValueError("Invalid confirmed overlay data scope")
+        if section.get("name") in data_rebuilders:
+            built.append({"name": section["name"], "file": filename, "file_offset": start,
+                          "size": end - start, "target_sha256": section["sha256"],
+                          "source_path": data_rebuilders[section["name"]][0],
+                          "manifest": data_rebuilders[section["name"]][1]})
+    if data["matched_data_bytes"] != sum(row["size"] for row in built):
+        raise ValueError("Overlay matched data differs from source-backed ranges")
+    for row in objects["objects"]:
+        built.append({"name": row["name"], "file": row["file"],
+                      "file_offset": int(row["file_offset"], 16), "size": row["size"],
+                      "target_sha256": row["target_sha256"], "source_path": row["source_path"],
+                      "manifest": "overlay_data"})
+    result, seen = [], set()
+    for filename in sorted(overlay_files, key=lambda name: list(overlay_files).index(name)):
+        info = objects["files"][filename]
+        if info["sha256"] != overlay_files[filename]["sha256"]:
+            raise ValueError(f"Overlay data manifest targets another {filename}")
+        code_start = int(overlay_files[filename]["code_start"], 16)
+        code_end = int(overlay_files[filename]["code_end"], 16)
+        stem = Path(filename).stem
+        inside = sorted((row for row in built if row["file"] == filename),
+                        key=lambda row: row["file_offset"])
+        for section in info["sections"]:
+            start, end = int(section["start"], 16), int(section["end"], 16)
+            if end <= start or max(start, code_start) < min(end, code_end):
+                raise ValueError(f"Invalid {stem} data section range")
+            cursor = start
+            for row in [row for row in inside if start <= row["file_offset"] < end] + [None]:
+                next_offset = row["file_offset"] if row else end
+                if next_offset < cursor or (row and next_offset + row["size"] > end):
+                    raise ValueError(f"Overlapping or out-of-section overlay data: {row and row['name']}")
+                if next_offset > cursor:
+                    result.append({"name": f"{stem}_{section['section'].title()}_{cursor:05X}_{next_offset:05X}",
+                                   "file": filename, "file_offset": cursor,
+                                   "size": next_offset - cursor, "category": "overlay_data",
+                                   "kind": "data", "recovered": False, "symbols": []})
+                    cursor = next_offset
+                if row:
+                    if row["name"] in seen:
+                        raise ValueError(f"Duplicate overlay data object: {row['name']}")
+                    seen.add(row["name"])
+                    result.append({**row, "category": "overlay_data", "kind": "data",
+                                   "recovered": True, "symbols": []})
+                    cursor = next_offset + row["size"]
+            if cursor != end:
+                raise ValueError(f"{stem} data section partition is incomplete")
+    if len(seen) != len(built):
+        raise ValueError("A source-built overlay data object lies outside the scoped sections")
     return result
 
 

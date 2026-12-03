@@ -53,3 +53,173 @@ void snd_StopAllSoundsInBank(uint8_t *bank)
         }
     }
 }
+
+int32_t snd_GetSoundVol(uint8_t *bank, int32_t sound, int32_t which)
+{
+    typedef struct SfSoundTone36 {
+        uint32_t type_00;
+        uint8_t opaque_04[0x0e];
+        uint8_t volume_12;
+        uint8_t volume_13;
+        uint8_t opaque_14[0x10];
+    } SfSoundTone36;
+    SfSoundTone36 *first, *tone;
+    uint8_t *base;
+
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return -1;
+    base = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20);
+    first = (SfSoundTone36 *)((uintptr_t)(sound * 36) + (uintptr_t)base);
+    if (first->type_00 == 14) {
+        tone = &((SfSoundTone36 *)base)[sound + 1];
+        which = -1;
+    } else tone = first;
+    if (which == -1)
+        return tone->volume_13;
+    return tone->volume_12;
+}
+
+int32_t snd_GetSoundPitch(uint8_t *bank, int32_t sound, int32_t which)
+{
+    typedef struct SfSoundTone36 {
+        int32_t type_00;
+        uint8_t opaque_04[0x0a];
+        uint8_t note_0e;
+        uint8_t note_0f;
+        uint8_t fine_10;
+        uint8_t fine_11;
+        uint8_t opaque_12[0x12];
+    } SfSoundTone36;
+    SfSoundTone36 *first, *tone;
+    uint8_t *base;
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return -1;
+    base = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20);
+    first = (SfSoundTone36 *)((uintptr_t)(sound * 36) + (uintptr_t)base);
+    if (first->type_00 == 4 || first->type_00 == 5)
+        return -1;
+    if (first->type_00 == 14) {
+        tone = &((SfSoundTone36 *)base)[sound + 1];
+        which = -1;
+    } else tone = first;
+    if (which == -1)
+        return tone->note_0f * 127 + tone->fine_11;
+    return tone->note_0e * 127 + tone->fine_10;
+}
+
+void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event)
+{
+    if (event < 5) {
+        if (event > 0)
+            *(uint32_t *)(owner + 0x1c) &= ~(1 << tone);
+    }
+}
+
+int32_t snd_CollectTones(uint8_t *bank, int32_t sound, int32_t note, SfAddress *out)
+{
+    typedef struct SfTone24 {
+        uint8_t opaque_00[6];
+        uint8_t low_06;
+        uint8_t high_07;
+        uint8_t opaque_08[16];
+    } SfTone24;
+    typedef struct SfProgram8 {
+        uint8_t count_00;
+        uint8_t opaque_01[3];
+        SfTone24 *tones_04;
+    } SfProgram8;
+    SfProgram8 *program;
+    SfTone24 *tone;
+    int32_t i, count, found = 0;
+    if (sound >= *(int16_t *)(bank + 0x1a))
+        return found;
+    program = (SfProgram8 *)(uintptr_t)(sound * 8 + *(uint32_t *)(bank + 0x24));
+    count = program->count_00;
+    tone = program->tones_04;
+    for (i = 0; i < count; i++) {
+        if (note >= tone[i].low_06 && note <= tone[i].high_07) {
+            *out++ = (SfAddress)(uintptr_t)&tone[i];
+            found++;
+        }
+    }
+    return found;
+}
+
+int32_t snd_GetSoundNote(uint8_t *bank, int32_t sound, int32_t which)
+{
+    typedef struct SfSoundTone36 {
+        int32_t type_00;
+        uint8_t opaque_04[0x0a];
+        uint8_t note_0e;
+        uint8_t note_0f;
+        uint8_t fine_10;
+        uint8_t fine_11;
+        uint8_t opaque_12[0x12];
+    } SfSoundTone36;
+    SfSoundTone36 *first, *tone;
+    uint8_t *base;
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return -1;
+    base = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20);
+    first = (SfSoundTone36 *)((uintptr_t)(sound * 36) + (uintptr_t)base);
+    if (first->type_00 == 4 || first->type_00 == 5)
+        return -1;
+    if (first->type_00 == 14) {
+        tone = &((SfSoundTone36 *)base)[sound + 1];
+        which = -1;
+    } else tone = first;
+    if (which == -1)
+        return tone->note_0f;
+    return tone->note_0e;
+}
+
+void snd_StopSound(uint8_t *bank, int32_t sound)
+{
+    typedef struct SfMultiMIDIBlock {
+        uint32_t id_00;
+        uint8_t opaque_04[3];
+        uint8_t count_07;
+        uint32_t word_08;
+        SfAddress next_0c;
+        SfAddress blocks_10[1];
+    } SfMultiMIDIBlock;
+    extern SfAddress g_sndproc_StopMIDISound;
+    extern SfAddress g_sndproc_StopMIDI;
+    void snd_RemoveAllEventsForSound(uint32_t handle, uint32_t sound);
+    int32_t snd_LockVoiceAllocator(int32_t needs);
+    void snd_UnlockVoiceAllocator(void);
+    void snd_KeyOffVoices(uint32_t voices);
+    SfMultiMIDIBlock *multi;
+    uint8_t *tone;
+    int32_t i;
+    if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
+        return;
+    tone = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20) + sound * 36;
+    if (*(uint32_t *)(tone + 4) == 0)
+        return;
+    snd_RemoveAllEventsForSound((uint32_t)(uintptr_t)bank, sound);
+    switch (*(int32_t *)tone) {
+    case 1:
+    case 2:
+    case 3:
+        if (*(SfAddress *)(tone + 0x1c)) {
+            snd_LockVoiceAllocator(0);
+            snd_KeyOffVoices(*(SfAddress *)(tone + 0x1c));
+            snd_UnlockVoiceAllocator();
+        }
+        break;
+    case 4:
+        if (g_sndproc_StopMIDISound)
+            ((void (*)(uint8_t *))(uintptr_t)g_sndproc_StopMIDISound)((uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20) + sound * 36);
+        break;
+    case 5:
+        if (g_sndproc_StopMIDI) {
+            multi = (SfMultiMIDIBlock *)(uintptr_t)*(SfAddress *)(tone + 0x1c);
+            if (multi) {
+                for (i = 0; i < multi->count_07; i++)
+                    ((void (*)(uint8_t *))(uintptr_t)g_sndproc_StopMIDI)((uint8_t *)(uintptr_t)multi->blocks_10[i]);
+            }
+        }
+        break;
+    }
+}

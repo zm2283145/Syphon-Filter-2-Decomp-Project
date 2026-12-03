@@ -15,6 +15,17 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def unit_dir(name):
+    """Per-routine build folder name, unique even on case-insensitive file systems.
+
+    Windows/WSL checkouts cannot hold both local/build/x/cameraUpdate and .../CameraUpdate,
+    so any name with an upper-case letter gets a short hash of its exact spelling.
+    """
+    if name == name.lower():
+        return name
+    return name + "." + hashlib.sha256(name.encode("utf-8")).hexdigest()[:8]
+
+
 def linux_run(arguments, **kwargs):
     if os.name == 'nt':
         arguments = ['wsl', '-d', os.environ.get('SF_WSL_DISTRO', 'Ubuntu-24.04'), '--cd', str(ROOT), '--', *arguments]

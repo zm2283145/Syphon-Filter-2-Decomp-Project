@@ -88,7 +88,8 @@ def link(version, row, obj, files):
     from elf32 import function_bytes, read_elf, write_text_elf
     from match_shared import linker_script
     name, address = row["name"], int(row["address"], 16)
-    directory = ROOT / "local/build" / version / name
+    from bootstrap_matching import unit_dir
+    directory = ROOT / "local/build" / version / unit_dir(name)
     directory.mkdir(parents=True, exist_ok=True)
     asm = (obj.parent / "function.s").read_text(encoding="utf-8")
     ld_path, elf_path = directory / "function.ld", directory / "function.elf"

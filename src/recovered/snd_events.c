@@ -118,3 +118,18 @@ void snd_RemoveAllEventsForSound(uint32_t handle, uint32_t sound)
         gLockoutEventProcessing = 0;
     }
 }
+
+void snd_UnlockEventProcessing(void)
+{
+    gLockoutEventProcessing = 0;
+}
+
+void snd_PauseAllSoundEvents(void)
+{
+    gSEventsPaused = 1;
+}
+
+void snd_UnpauseAllSoundEvents(void)
+{
+    gSEventsPaused = 0;
+}
