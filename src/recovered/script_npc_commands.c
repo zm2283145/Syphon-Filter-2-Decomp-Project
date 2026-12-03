@@ -309,12 +309,12 @@ int32_t ssGabeIsWalking(void)
 
 void ssGabeForceWalk(uint32_t on)
 {
-    extern uint8_t *gPlayerInfo;
-    extern void CASRequestAction(int32_t index, uint32_t action);
+    extern uint8_t *sf_gPlayerInfo_alias __asm__("gPlayerInfo");
+    extern void sf_cASRequestAction_alias(int32_t index, uint32_t action) __asm__("CASRequestAction");
     if ((uint16_t)on) {
-        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x81);
+        sf_cASRequestAction_alias(*(int16_t *)(sf_gPlayerInfo_alias + 2), 0x81);
     } else {
-        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x82);
+        sf_cASRequestAction_alias(*(int16_t *)(sf_gPlayerInfo_alias + 2), 0x82);
     }
 }
 
@@ -358,14 +358,14 @@ void ssNpcFakeMakeCop(uint32_t npc, uint32_t cop)
 
 void ssNpcCrouch(uint32_t npc, uint32_t crouch)
 {
-    extern void CASRequestAction(int32_t index, uint32_t action);
+    extern void sf_CASRequestAction_361(int32_t index, uint32_t action) __asm__("CASRequestAction");
     uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
     uint8_t *data;
     if (crouch) {
         data = *(uint8_t **)(object + 0x1C);
         if (*(uint32_t *)data & 0x80) {
             if (!(*(uint32_t *)(data + 4) & 0x100)) {
-                CASRequestAction(*(int16_t *)(object + 2), 11);
+                sf_CASRequestAction_361(*(int16_t *)(object + 2), 11);
             }
         } else {
             *(uint32_t *)(data + 4) |= 0x100;

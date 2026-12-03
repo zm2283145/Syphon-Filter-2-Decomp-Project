@@ -164,6 +164,23 @@ def rdata_bytes(elf_path):
     return sections[0]["data"] if sections else b""
 
 
+def rdata_matches(table, fingerprint):
+    """Return the routine's tables when they equal the fingerprint, else None.
+
+    GNU as pads a MIPS section to a 16-byte multiple while the retail table may be
+    followed directly by the next unit's data, so the compiled .rdata is also
+    accepted after dropping up to 12 trailing zero bytes of that padding (word steps).
+    """
+    for cut in range(0, 13, 4):
+        if cut > len(table) - 4:
+            break
+        if cut and any(table[len(table) - cut:]):
+            break
+        if sha(table[:len(table) - cut]) == fingerprint:
+            return table[:len(table) - cut]
+    return None
+
+
 def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, address, name):
     compiler = function.get("compiler", "gcc-2.7.2-cdk")
     pinned = json.loads((Path(__file__).resolve().parent.parent / "config/matching_toolchain.json")
@@ -296,11 +313,10 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         if rdata_address(function) is not None:
             # The jump tables must also come out byte-exact at their retail address.
             # (Their bytes are credited to the data category, not to this routine.)
-            tables = rdata_bytes(elf_path)
-            retail_tables = (None if image is None or scope_name != "main_core"
-                             else target_code(image, rdata_address(function), len(tables))
-                             if tables else b"")
-            exact = exact and bool(tables) and sha(tables) == function["rdata_sha256"] and (
+            tables = rdata_matches(rdata_bytes(elf_path), function["rdata_sha256"])
+            retail_tables = (None if image is None or scope_name != "main_core" or not tables
+                             else target_code(image, rdata_address(function), len(tables)))
+            exact = exact and bool(tables) and (
                 retail_tables is None or tables == retail_tables)
         row = {
             "name": name, "scope": scope_name, "address": function["address"],

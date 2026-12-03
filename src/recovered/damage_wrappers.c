@@ -22,15 +22,15 @@ void DamageShowTerrainBulletHole(uint32_t a, uint32_t b, uint32_t c, uint32_t bu
 
 void DamageShowObjectBulletHole(uint32_t index, uint32_t a, uint32_t b)
 {
-    extern SfAddress BulletTextureGet(int32_t bullet);
+    extern SfAddress sf_bulletTextureGet_alias(int32_t bullet) __asm__("BulletTextureGet");
     extern uint8_t xDir[];
-    extern void EGSDisplayRegisterDamage(uint32_t a, uint32_t b, void *direction, SfAddress texture, uint8_t *gobj);
+    extern void sf_eGSDisplayRegisterDamage_alias(uint32_t a, uint32_t b, void *direction, SfAddress texture, uint8_t *gobj) __asm__("EGSDisplayRegisterDamage");
     uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)index];
     SfAddress texture;
     if (object[0x24] & 0x80) {
-        texture = BulletTextureGet(*(int16_t *)(*(uint8_t **)(object + 0x18) + 2));
+        texture = sf_bulletTextureGet_alias(*(int16_t *)(*(uint8_t **)(object + 0x18) + 2));
         if (texture && object[0x26] != 2) {
-            EGSDisplayRegisterDamage(a, b, xDir, texture, object);
+            sf_eGSDisplayRegisterDamage_alias(a, b, xDir, texture, object);
         }
     }
 }
@@ -58,7 +58,7 @@ void iDamageShowParticleGlassSpark(SfAddress gobj, uint32_t a, uint32_t b, uint3
 
 void DamageDeathCAS(uint32_t index)
 {
-    extern SfAddress gPlayerInfo[];
+    extern SfAddress sf_gPlayerInfo_alias[] __asm__("gPlayerInfo");
     extern void SniperSetMode(uint8_t *gobj, uint32_t mode);
     extern void EGSAnimShowDetailDef(uint8_t *anim);
     uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)index];
@@ -66,7 +66,7 @@ void DamageDeathCAS(uint32_t index)
     if (*(int16_t *)(*(uint8_t **)(object + 0x18) + 8) != -2) {
         *(int16_t *)(*(uint8_t **)(object + 0x18) + 8) = -1;
     }
-    if (object == (uint8_t *)(uintptr_t)gPlayerInfo[0] || object == (uint8_t *)(uintptr_t)gPlayerInfo[0x157]) {
+    if (object == (uint8_t *)(uintptr_t)sf_gPlayerInfo_alias[0] || object == (uint8_t *)(uintptr_t)sf_gPlayerInfo_alias[0x157]) {
         *(int16_t *)(*(uint8_t **)(object + 0x18) + 6) = 0;
         if (*(int32_t *)(*(uint8_t **)(object + 0x20) + 0x204)) {
             SniperSetMode(object, 0);
