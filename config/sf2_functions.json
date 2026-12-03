@@ -30507,6 +30507,53 @@
       "sf2_prototype_address": "0x80039a84",
       "sf2_prototype_size": 464,
       "evidence": "January SYPHON.MAP names PhysicsGobjTriggerRotation at 0x80039a84; relocation-masked prototype body maps uniquely to retail 0x80039954. Function and referenced global names are the MAP's original names. Authored C rebuilds all 464 retail bytes."
+    },
+    {
+      "name": "snd_XAReadyCallback",
+      "scope": "main_core",
+      "address": "0x800F9C24",
+      "size": 748,
+      "target_sha256": "76469b0e24bbb2096ca35444bdbf97d2288845a1ac7d749858aee052c0dc3984",
+      "source_path": "src/recovered/snd_xa_ready_callback.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentXAVolGroup,gCurrentXAVol,gCurrentXAPan"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_playing_word": "0x8011F3A0",
+        "sf_xa_position_word": "0x8011F398",
+        "sf_xa_word_8011F3A8": "0x8011F3A8",
+        "sf_xa_word_8011F3B0": "0x8011F3B0",
+        "sf_xa_word_8011F3BC": "0x8011F3BC",
+        "sf_xa_half_8011F3AC": "0x8011F3AC",
+        "sf_xa_reverb_word": "0x8011F3B4",
+        "done_lag": "0x8011F3C8",
+        "gXAStreamPlayCallback": "0x8011F3B8",
+        "gEndPos": "0x8011FA3C",
+        "gStartPos": "0x8011FA38",
+        "gIndex": "0x8011FA40",
+        "gCurrentXAVolGroup": "0x8011F3F4",
+        "gCurrentXAVol": "0x8011F3F8",
+        "gCurrentXAPan": "0x8011F3FC",
+        "CueNextRead": "0x8011FA30",
+        "TheCue": "0x80141180",
+        "sf_xa_sector_header": "0x80141280",
+        "CdControlF": "0x800F5EEC",
+        "snd_ClearXACue": "0x800F9BEC",
+        "SpuSetCommonCDVolume": "0x80104DEC",
+        "SpuSetCommonCDReverb": "0x80104DAC",
+        "snd_PlayXA_LL": "0x800F9F10",
+        "snd_GetTick": "0x80104D30",
+        "CdGetSector": "0x800F618C",
+        "snd_MakeVolumes": "0x800FBC30",
+        "snd_AdjustVolToGroup": "0x800FBF64"
+      },
+      "sf2_prototype_address": "0x800F7B84",
+      "sf2_prototype_size": 732,
+      "map_name": "snd_XAReadyCallback",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names; sf_xa_* statics authored."
     }
   ]
 }
