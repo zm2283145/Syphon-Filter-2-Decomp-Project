@@ -24525,6 +24525,216 @@
       "sf2_prototype_address": "0x800650a0",
       "sf2_prototype_size": 316,
       "evidence": "January SYPHON.MAP names WeaponGetSaveInfo at 0x800650a0; relocation-masked prototype body maps uniquely to retail 0x800658E0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 316 retail bytes."
+    },
+    {
+      "name": "updateBasicMoveInfo",
+      "scope": "main_core",
+      "address": "0x8002FA10",
+      "size": 344,
+      "target_sha256": "f773890f2b3c2ba087decd37616039247a3c0182a6bb0ecb32363e27c6c3d8c7",
+      "source_path": "src/recovered/sf2_update_basic_move_info.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_VectorINTtoFIX": "0x80022940"
+      },
+      "sf2_prototype_address": "0x8002fd10",
+      "sf2_prototype_size": 344,
+      "evidence": "January SYPHON.MAP names updateBasicMoveInfo at 0x8002fd10; relocation-masked prototype body maps uniquely to retail 0x8002FA10. Function and referenced global names are the MAP's original names. Authored C rebuilds all 344 retail bytes."
+    },
+    {
+      "name": "iCameraSetTargetVector",
+      "scope": "main_core",
+      "address": "0x8002F374",
+      "size": 452,
+      "target_sha256": "6e8009b4aa9cec987e9f008ae799fa3fbcb7d31c5c3f4cc6a53e3c66119034a0",
+      "source_path": "src/recovered/sf2_i_camera_set_target_vector.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameGetMatrix": "0x80024684",
+        "EGSGeometry_ReverseTransformVector": "0x8002883C",
+        "cameraCopyTargetToDefaultValue": "0x8002F8C8"
+      },
+      "sf2_prototype_address": "0x8002f674",
+      "sf2_prototype_size": 452,
+      "evidence": "January SYPHON.MAP names iCameraSetTargetVector at 0x8002f674; relocation-masked prototype body maps uniquely to retail 0x8002F374. Function and referenced global names are the MAP's original names. Authored C rebuilds all 452 retail bytes."
+    },
+    {
+      "name": "iCameraSetTargetAngle",
+      "scope": "main_core",
+      "address": "0x8002F538",
+      "size": 508,
+      "target_sha256": "8ac5477040573fc8d552cbd4170396afb77762d52cd06d017dd57d765ab4e882",
+      "source_path": "src/recovered/sf2_i_camera_set_target_angle.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "limitAngleToPlusOrMinus180": "0x8002F814",
+        "getClosestEquivalentAngle": "0x8002F890",
+        "cameraCopyTargetToDefaultValue": "0x8002F8C8"
+      },
+      "sf2_prototype_address": "0x8002f838",
+      "sf2_prototype_size": 508,
+      "evidence": "January SYPHON.MAP names iCameraSetTargetAngle at 0x8002f838; relocation-masked prototype body maps uniquely to retail 0x8002F538. Function and referenced global names are the MAP's original names. Authored C rebuilds all 508 retail bytes."
+    },
+    {
+      "name": "EGSFrameGetRotationMatrix",
+      "scope": "main_core",
+      "address": "0x80024490",
+      "size": 500,
+      "target_sha256": "18f6fdfbabf782b17fc579c85fcf4bdb3c55eec39b8dee0abfd9c5f0c25c491a",
+      "source_path": "src/recovered/sf2_egsframe_get_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gEGSIdentityMatrix": "0x8010C3B4",
+        "TransposeMatrix": "0x800F6364",
+        "MulMatrix0": "0x800F6DF8"
+      },
+      "sf2_prototype_address": "0x800241d8",
+      "sf2_prototype_size": 500,
+      "evidence": "January SYPHON.MAP names EGSFrameGetRotationMatrix at 0x800241d8; relocation-masked prototype body maps uniquely to retail 0x80024490. Function and referenced global names are the MAP's original names. Authored C rebuilds all 500 retail bytes."
+    },
+    {
+      "name": "iCameraTransformPointByUprightFrame",
+      "scope": "main_core",
+      "address": "0x8002FB68",
+      "size": 460,
+      "target_sha256": "880cdb2593c55179e809f4a78eb5ade483aa53272c36d818a74f911ddbe0457d",
+      "source_path": "src/recovered/sf2_i_camera_transform_point_by_upright_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ApplyMatrixLV": "0x800F0F4C",
+        "sf_iCameraTransformPointByUprightFrame_up_8010936c": "0x8010936C"
+      },
+      "sf2_prototype_address": "0x8002fe68",
+      "sf2_prototype_size": 460,
+      "evidence": "January SYPHON.MAP names iCameraTransformPointByUprightFrame at 0x8002fe68; relocation-masked prototype body maps uniquely to retail 0x8002FB68. Function and referenced global names are the MAP's original names, except sf_iCameraTransformPointByUprightFrame_up_8010936c (no MAP symbol at that address; authored name). Authored C rebuilds all 460 retail bytes."
+    },
+    {
+      "name": "iCameraSetTargetScalar",
+      "scope": "main_core",
+      "address": "0x8002F300",
+      "size": 116,
+      "target_sha256": "61b2b9b23ae65e5aa1ce3d9a39a476f17400332c2b6c81b8d53adc2f22aa5bad",
+      "source_path": "src/recovered/sf2_i_camera_set_target_scalar.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "cameraCopyTargetToDefaultValue": "0x8002F8C8"
+      },
+      "sf2_prototype_address": "0x8002f600",
+      "sf2_prototype_size": 116,
+      "evidence": "January SYPHON.MAP names iCameraSetTargetScalar at 0x8002f600; relocation-masked prototype body maps uniquely to retail 0x8002F300. Function and referenced global names are the MAP's original names. Authored C rebuilds all 116 retail bytes."
+    },
+    {
+      "name": "CameraSetMoveValue",
+      "scope": "main_core",
+      "address": "0x8002F0F8",
+      "size": 272,
+      "target_sha256": "f0d308aca9ec8bfdcd569746b52a47da67f6ce02419e0a183de51289796fd62e",
+      "source_path": "src/recovered/sf2_camera_set_move_value.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8002f3f8",
+      "sf2_prototype_size": 272,
+      "evidence": "January SYPHON.MAP names CameraSetMoveValue at 0x8002f3f8; relocation-masked prototype body maps uniquely to retail 0x8002F0F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 272 retail bytes."
+    },
+    {
+      "name": "limitAngleToPlusOrMinus180",
+      "scope": "main_core",
+      "address": "0x8002F814",
+      "size": 124,
+      "target_sha256": "36b881a0067aba17a3b5ef1a1cd30abb1d70b94fba1f841b9aa399dcd8d12b42",
+      "source_path": "src/recovered/sf2_limit_angle_to_plus_or_minus180.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_ValueModulus": "0x80022858"
+      },
+      "sf2_prototype_address": "0x8002fb14",
+      "sf2_prototype_size": 124,
+      "evidence": "January SYPHON.MAP names limitAngleToPlusOrMinus180 at 0x8002fb14; relocation-masked prototype body maps uniquely to retail 0x8002F814. Function and referenced global names are the MAP's original names. Authored C rebuilds all 124 retail bytes."
+    },
+    {
+      "name": "BFClear",
+      "scope": "main_core",
+      "address": "0x80041CB8",
+      "size": 76,
+      "target_sha256": "8cecbe91e1f5e3fba45c1430d814d04f7bac71112aaaae054fb95f3a7a8388cd",
+      "source_path": "src/recovered/sf2_bfclear.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80041744",
+      "sf2_prototype_size": 76,
+      "evidence": "January SYPHON.MAP names BFClear at 0x80041744; relocation-masked prototype body maps uniquely to retail 0x80041CB8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 76 retail bytes."
+    },
+    {
+      "name": "objIDGetInitPosition",
+      "scope": "main_core",
+      "address": "0x80043ED8",
+      "size": 76,
+      "target_sha256": "98b83b98d42d3502a8b3e8c26379ab361cd04b3c4655e2ab9dd0f0bee15bd96f",
+      "source_path": "src/recovered/sf2_obj_idget_init_position.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x80043958",
+      "sf2_prototype_size": 76,
+      "evidence": "January SYPHON.MAP names objIDGetInitPosition at 0x80043958; relocation-masked prototype body maps uniquely to retail 0x80043ED8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 76 retail bytes."
+    },
+    {
+      "name": "objIDGetInitOrientation",
+      "scope": "main_core",
+      "address": "0x80044044",
+      "size": 76,
+      "target_sha256": "7959d471655a02e5315f6803df46e6ccae9f31cc9e517418f929567607bd4845",
+      "source_path": "src/recovered/sf2_obj_idget_init_orientation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x80043ac4",
+      "sf2_prototype_size": 76,
+      "evidence": "January SYPHON.MAP names objIDGetInitOrientation at 0x80043ac4; relocation-masked prototype body maps uniquely to retail 0x80044044. Function and referenced global names are the MAP's original names. Authored C rebuilds all 76 retail bytes."
+    },
+    {
+      "name": "npcAreYouACop",
+      "scope": "main_core",
+      "address": "0x80077C94",
+      "size": 88,
+      "target_sha256": "308be13c0593b2e073e54d1d6a3fd08eb3e2d7ed957db9d85fe284249897dee6",
+      "source_path": "src/recovered/sf2_npc_are_you_acop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x80076de0",
+      "sf2_prototype_size": 88,
+      "evidence": "January SYPHON.MAP names npcAreYouACop at 0x80076de0; relocation-masked prototype body maps uniquely to retail 0x80077C94. Function and referenced global names are the MAP's original names. Authored C rebuilds all 88 retail bytes."
+    },
+    {
+      "name": "iFadeColor",
+      "scope": "main_core",
+      "address": "0x80057638",
+      "size": 112,
+      "target_sha256": "f5f356a8f35eed41703becdfd756e225109fb9db1cf78dfa71cc9176f2e004e3",
+      "source_path": "src/recovered/sf2_i_fade_color.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80056ecc",
+      "sf2_prototype_size": 112,
+      "evidence": "January SYPHON.MAP names iFadeColor at 0x80056ecc; relocation-masked prototype body maps uniquely to retail 0x80057638. Function and referenced global names are the MAP's original names. Authored C rebuilds all 112 retail bytes."
     }
   ]
 }
