@@ -29946,6 +29946,24 @@
       "sf2_prototype_address": "0x8005c2fc",
       "sf2_prototype_size": 220,
       "evidence": "January SYPHON.MAP names iInterfaceCountdownGenerateString at 0x8005c2fc; relocation-masked prototype body maps uniquely to retail 0x8005CA54. Function and referenced global names are the MAP's original names. Authored C rebuilds all 268 retail bytes."
+    },
+    {
+      "name": "iInterfaceWeaponPlace",
+      "scope": "main_core",
+      "address": "0x8005CD94",
+      "size": 304,
+      "target_sha256": "ec9b03da10bfe4c01dfc0917e45de410018a38d6dd898126b14297e13f6aeaa9",
+      "source_path": "src/recovered/sf2_i_interface_weapon_place.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624",
+        "SpriteSetMultiXY": "0x800568A4",
+        "TextMoveString": "0x800A73E8"
+      },
+      "sf2_prototype_address": "0x8005c60c",
+      "sf2_prototype_size": 304,
+      "evidence": "January SYPHON.MAP names iInterfaceWeaponPlace at 0x8005c60c; relocation-masked prototype body maps uniquely to retail 0x8005CD94. Function and referenced global names are the MAP's original names. Authored C rebuilds all 304 retail bytes."
     }
   ]
 }
