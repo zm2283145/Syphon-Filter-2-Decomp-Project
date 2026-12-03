@@ -7,17 +7,3 @@ void SysSoundSetStereoFlag(int32_t flag)
     mStereoModeFlag = flag == 0;
     snd_SetPlaybackMode(mStereoModeFlag);
 }
-
-int32_t SysSoundGetMasterVolume(uint32_t index)
-{
-    extern int8_t mMstrVol[];
-    return mMstrVol[index];
-}
-
-void SysFlushXA(void)
-{
-    extern void snd_UnprepareXA(void);
-    extern void UnpauseTerrainStream(void);
-    snd_UnprepareXA();
-    UnpauseTerrainStream();
-}

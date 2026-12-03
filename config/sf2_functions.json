@@ -22335,41 +22335,6 @@
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     },
     {
-      "name": "SysSoundGetMasterVolume",
-      "scope": "main_core",
-      "address": "0x8008CCB8",
-      "size": 20,
-      "target_sha256": "627738ec8a80cbaeb0646ad50f28a42f103da208bfb9e0fc3231783c954945e6",
-      "source_path": "src/recovered/sound_master_stereo.c",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [],
-      "linker_symbols": {
-        "mMstrVol": "0x8011F1A4"
-      },
-      "sf2_prototype_address": "0x8008B3E8",
-      "sf2_prototype_size": 20,
-      "map_name": "SysSoundGetMasterVolume",
-      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
-    },
-    {
-      "name": "SysFlushXA",
-      "scope": "main_core",
-      "address": "0x8008CCCC",
-      "size": 40,
-      "target_sha256": "f342aa43586ca2ed3bea8a98371af97cbd6b51a438ea138d80ce07317418c2c9",
-      "source_path": "src/recovered/sound_master_stereo.c",
-      "compiler": "gcc-2.7.2-cdk",
-      "assembler_flags": [],
-      "linker_symbols": {
-        "snd_UnprepareXA": "0x800F93E8",
-        "UnpauseTerrainStream": "0x800A4A70"
-      },
-      "sf2_prototype_address": "0x8008B3FC",
-      "sf2_prototype_size": 40,
-      "map_name": "SysFlushXA",
-      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
-    },
-    {
       "name": "SysStopAllSongs",
       "scope": "main_core",
       "address": "0x8008D59C",
