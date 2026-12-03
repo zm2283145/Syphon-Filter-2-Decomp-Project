@@ -22981,6 +22981,28 @@
       "sf2_prototype_size": 168,
       "map_name": "CollisionAnimFaceGetTextureClass",
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TerrainSectorIsCached",
+      "scope": "main_core",
+      "address": "0x800A1DC8",
+      "size": 124,
+      "target_sha256": "e53c91076448b5e5537a649be393139e38da1b887c414ae5ad1e4f059d15aac6",
+      "source_path": "src/recovered/terrain_sector_cached.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTerrSector": "0x8011F680",
+        "gTerrainCache": "0x8011F968",
+        "gNumTerrainDataBlocks": "0x8011F96C"
+      },
+      "sf2_prototype_address": "0x8009FFFC",
+      "sf2_prototype_size": 124,
+      "map_name": "TerrainSectorIsCached",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     }
   ]
 }
