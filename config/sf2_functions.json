@@ -27802,6 +27802,54 @@
       "sf2_prototype_address": "0x80070a54",
       "sf2_prototype_size": 380,
       "evidence": "January SYPHON.MAP names ParticleUpdateGrenadeLauncher at 0x80070a54; relocation-masked prototype body maps uniquely to retail 0x800716B8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 380 retail bytes."
+    },
+    {
+      "name": "iGameCameraScriptedCamSubdividePathCurve",
+      "scope": "main_core",
+      "address": "0x80037F90",
+      "size": 384,
+      "target_sha256": "adaca558bb79360b1566a67f61e7fc3ea79ca75ff7df20d937c497aa3ae704ce",
+      "source_path": "src/recovered/sf2_i_game_camera_scripted_cam_subdivide_path_curve.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGameCameraScriptedCamGetMidPoint": "0x80037F00"
+      },
+      "sf2_prototype_address": "0x8003812c",
+      "sf2_prototype_size": 384,
+      "evidence": "January SYPHON.MAP names iGameCameraScriptedCamSubdividePathCurve at 0x8003812c; relocation-masked prototype body maps uniquely to retail 0x80037F90. Function and referenced global names are the MAP's original names. Authored C rebuilds all 384 retail bytes."
+    },
+    {
+      "name": "EGSQuatToMatrixRot",
+      "scope": "main_core",
+      "address": "0x8002900C",
+      "size": 392,
+      "target_sha256": "8adf964d0fe5f319347ccc1f7184f50ee13695f031bc5af8025101fef1374c3f",
+      "source_path": "src/recovered/sf2_egsquat_to_matrix_rot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80029000",
+      "sf2_prototype_size": 392,
+      "evidence": "January SYPHON.MAP names EGSQuatToMatrixRot at 0x80029000; relocation-masked prototype body maps uniquely to retail 0x8002900C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 392 retail bytes."
+    },
+    {
+      "name": "GameCameraShakeStart",
+      "scope": "main_core",
+      "address": "0x80036AAC",
+      "size": 396,
+      "target_sha256": "8164fdb317eacd9a8178226037a5f29faaa965ff9ca9f28b767246eecd235303",
+      "source_path": "src/recovered/sf2_game_camera_shake_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x80025130",
+        "EGSListFind": "0x80025BFC",
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_address": "0x80036c48",
+      "sf2_prototype_size": 396,
+      "evidence": "January SYPHON.MAP names GameCameraShakeStart at 0x80036c48; relocation-masked prototype body maps uniquely to retail 0x80036AAC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 396 retail bytes."
     }
   ]
 }
