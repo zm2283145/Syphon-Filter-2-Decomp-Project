@@ -30618,6 +30618,106 @@
       "sf2_prototype_address": "0x8002f584",
       "sf2_prototype_size": 124,
       "evidence": "January SYPHON.MAP names CameraShiftTarget at 0x8002f584; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x8002F284) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 124 retail bytes."
+    },
+    {
+      "name": "ObjectRadarAdd",
+      "scope": "main_core",
+      "address": "0x80044308",
+      "size": 56,
+      "target_sha256": "914ade0c742e4ec9cdd07846125d35b77a7ea51ca7cc7aa4cdcc06fb54c20c20",
+      "source_path": "src/recovered/sf2_object_radar_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceRadarAddGobj": "0x80059220"
+      },
+      "sf2_prototype_address": "0x80043d88",
+      "sf2_prototype_size": 56,
+      "evidence": "January SYPHON.MAP names ObjectRadarAdd at 0x80043d88; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80044308) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
+    },
+    {
+      "name": "ObjectRadarRemove",
+      "scope": "main_core",
+      "address": "0x80044340",
+      "size": 56,
+      "target_sha256": "3075c9d12077e04aae714d7d821b06687f8aafd1de96879917daedc91c03ee6a",
+      "source_path": "src/recovered/sf2_object_radar_remove.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceRadarRemoveGobj": "0x800592B0"
+      },
+      "sf2_prototype_address": "0x80043dc0",
+      "sf2_prototype_size": 56,
+      "evidence": "January SYPHON.MAP names ObjectRadarRemove at 0x80043dc0; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80044340) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
+    },
+    {
+      "name": "EGSFrameSetRotationParentYXZ",
+      "scope": "main_core",
+      "address": "0x800248CC",
+      "size": 60,
+      "target_sha256": "b9d7a355b0b7dd47bedb0e6c8c84244ca58e06732a768d874e76cff3c4c4f9fe",
+      "source_path": "src/recovered/sf2_egsframe_set_rotation_parent_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationYXZ": "0x80024908"
+      },
+      "sf2_prototype_address": "0x80024614",
+      "sf2_prototype_size": 60,
+      "evidence": "January SYPHON.MAP names EGSFrameSetRotationParentYXZ at 0x80024614; relocation-masked prototype body matches 4 identical retail copies; this copy (retail 0x800248CC) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 60 retail bytes."
+    },
+    {
+      "name": "EGSFrameSetRotationMatrixParent",
+      "scope": "main_core",
+      "address": "0x800249B8",
+      "size": 60,
+      "target_sha256": "7934541910d5a6ec57a0c9af3339449b2d85c03a11570443d3f516a95167e920",
+      "source_path": "src/recovered/sf2_egsframe_set_rotation_matrix_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationMatrix": "0x800249F4"
+      },
+      "sf2_prototype_address": "0x80024700",
+      "sf2_prototype_size": 60,
+      "evidence": "January SYPHON.MAP names EGSFrameSetRotationMatrixParent at 0x80024700; relocation-masked prototype body matches 4 identical retail copies; this copy (retail 0x800249B8) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 60 retail bytes."
+    },
+    {
+      "name": "EGSFrameSetPositionParent",
+      "scope": "main_core",
+      "address": "0x800251FC",
+      "size": 60,
+      "target_sha256": "5350949e12bb78610054a021ec9509065c0be052b40c35e0414ce88d59ea866b",
+      "source_path": "src/recovered/sf2_egsframe_set_position_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x80025130"
+      },
+      "sf2_prototype_address": "0x80024f44",
+      "sf2_prototype_size": 60,
+      "evidence": "January SYPHON.MAP names EGSFrameSetPositionParent at 0x80024f44; relocation-masked prototype body matches 4 identical retail copies; this copy (retail 0x800251FC) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 60 retail bytes."
+    },
+    {
+      "name": "iJoystickSetHangMode",
+      "scope": "main_core",
+      "address": "0x8004F114",
+      "size": 112,
+      "target_sha256": "9c251b0ee8eea95cb8868970d0eab0ce44e7e71b50c5f08d53465795e8ea9a61",
+      "source_path": "src/recovered/sf2_i_joystick_set_hang_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mJoyBtnInfo": "0x8012C98C"
+      },
+      "sf2_prototype_address": "0x8004ea4c",
+      "sf2_prototype_size": 112,
+      "evidence": "January SYPHON.MAP names iJoystickSetHangMode at 0x8004ea4c; relocation-masked prototype body matches 3 identical retail copies; this copy (retail 0x8004F114) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 112 retail bytes."
     }
   ]
 }
