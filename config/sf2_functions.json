@@ -28245,6 +28245,27 @@
       "sf2_prototype_address": "0x800800c0",
       "sf2_prototype_size": 448,
       "evidence": "January SYPHON.MAP names NPCActivationOK at 0x800800c0; relocation-masked prototype body maps uniquely to retail 0x80081404. Function and referenced global names are the MAP's original names. Authored C rebuilds all 448 retail bytes."
+    },
+    {
+      "name": "NPCFaceDirection",
+      "scope": "main_core",
+      "address": "0x8007EBA8",
+      "size": 440,
+      "target_sha256": "411e73d737024203eeb0bb5e5b192fd354f634015574cc07d2a2a0208b783ff6",
+      "source_path": "src/recovered/sf2_npcface_direction.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ratan2": "0x800F02AC",
+        "MovementGobjSetOrientationXZ": "0x80065F5C",
+        "MovementGobjRegisterCharacterMovement": "0x800695CC",
+        "rcos": "0x800F64D4",
+        "rsin": "0x800F6574",
+        "sf_npc_face_direction_delta_801333b4": "0x801333B4"
+      },
+      "sf2_prototype_address": "0x8007d88c",
+      "sf2_prototype_size": 440,
+      "evidence": "January SYPHON.MAP names NPCFaceDirection at 0x8007d88c; relocation-masked prototype body maps uniquely to retail 0x8007EBA8. Function and referenced global names are the MAP's original names, except sf_npc_face_direction_delta_801333b4 (no MAP symbol at that address; authored name). Authored C rebuilds all 440 retail bytes."
     }
   ]
 }
