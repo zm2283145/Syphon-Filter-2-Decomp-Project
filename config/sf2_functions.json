@@ -28184,6 +28184,38 @@
       "sf2_prototype_address": "0x8002cef8",
       "sf2_prototype_size": 440,
       "evidence": "January SYPHON.MAP names GameSysProcessMoveRequests at 0x8002cef8; relocation-masked prototype body maps uniquely to retail 0x8002CCB4. Function and referenced global names are the MAP's original names, except sf_game_sys_zero_vector_8010910c (no MAP symbol at that address; authored name). Authored C rebuilds all 440 retail bytes."
+    },
+    {
+      "name": "MovementGobjReset",
+      "scope": "main_core",
+      "address": "0x80066610",
+      "size": 752,
+      "target_sha256": "2230094b7d864f11de8b5c7271016ee7b2eecc090fc683ef305e97aa883c89ff",
+      "source_path": "src/recovered/sf2_movement_gobj_reset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetMatrix": "0x80024D48",
+        "EGSFrameSetPosition": "0x80025130",
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "EGSFrameSetRotationYXZ": "0x80024908",
+        "EGSFrameSetOrientation": "0x800253C0",
+        "EGSFrameUpdateNode": "0x80024470",
+        "EGSFrameLookAtPoint": "0x8002557C",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "MovementGobjDetachFromParent": "0x80067344",
+        "MovementGobjDetachChildren": "0x80067364",
+        "EGSFrameGetPosition": "0x80025004",
+        "MovementBasicInfoReset": "0x80066420",
+        "EGSFrameGetRotationMatrix": "0x80024490",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x80027930",
+        "iMovementGobjUpdateExtendedBodyInfo": "0x80066F38"
+      },
+      "rdata_address": "0x8010A7DC",
+      "rdata_sha256": "364df52af7601dc68a88844cebcb948f169ff2f8894e0178581f98945f143b53",
+      "sf2_prototype_address": "0x80065d04",
+      "sf2_prototype_size": 752,
+      "evidence": "January SYPHON.MAP names MovementGobjReset at 0x80065d04; relocation-masked prototype body maps uniquely to retail 0x80066610. Function and referenced global names are the MAP's original names. Authored C rebuilds all 752 retail bytes."
     }
   ]
 }
