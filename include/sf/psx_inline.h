@@ -86,4 +86,22 @@
 #define gte_ldbkdir(r0, r1, r2) ((void)(r0), (void)(r1), (void)(r2))
 #endif
 
+/* GTE leading-zero count: LZCS (data register 30) in, LZCR (data register 31) out.
+ * 'out' is an in/out operand: callers that clear it first keep that store. */
+#ifdef SF_PS1_MATCHING
+#define gte_lzc(out, in)                                                     \
+    __asm__ volatile ("mtc2 %1, $30\n\tnop\n\tnop\n\tmfc2 %0, $31"            \
+                      : "=r" (out) : "r" (in), "0" (out))
+#else
+#define gte_lzc(out, in)                                                     \
+    do {                                                                     \
+        unsigned long lzc_v_ = (unsigned long)(in);                          \
+        int lzc_n_ = 0;                                                      \
+        while (lzc_n_ < 32 && !(lzc_v_ & 0x80000000UL)) {                    \
+            lzc_v_ <<= 1;                                                    \
+            lzc_n_++;                                                        \
+        }                                                                    \
+        (out) = lzc_n_;                                                      \
+    } while (0)
+#endif
 #endif

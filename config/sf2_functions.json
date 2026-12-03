@@ -29097,6 +29097,24 @@
       "sf2_prototype_address": "0x800477a4",
       "sf2_prototype_size": 132,
       "evidence": "January SYPHON.MAP names ObjectBlinkingLightUpdateForShow at 0x800477a4; relocation-masked prototype body maps uniquely to retail 0x80047B50. Function and referenced global names are the MAP's original names. Authored C rebuilds all 156 retail bytes."
+    },
+    {
+      "name": "LoopThroughBitField",
+      "scope": "main_core",
+      "address": "0x80017C90",
+      "size": 312,
+      "target_sha256": "fd63869e28daba8043ac7a81ac51f41ddf3d127d641cbedfcb2aec070bc349f8",
+      "source_path": "src/recovered/sf2_loop_through_bit_field.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gTerrSector": "0x8011F680",
+        "gameObjectsInfo": "0x8011EEF8",
+        "EGSListAdd": "0x80025C3C"
+      },
+      "sf2_prototype_address": "0x80017c3c",
+      "sf2_prototype_size": 312,
+      "evidence": "January SYPHON.MAP names LoopThroughBitField at 0x80017c3c; relocation-masked prototype body maps uniquely to retail 0x80017C90. Function and referenced global names are the MAP's original names. Authored C rebuilds all 312 retail bytes."
     }
   ]
 }
