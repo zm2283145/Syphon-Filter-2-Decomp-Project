@@ -61,3 +61,147 @@ int16_t snd_MIDITo360Pan(uint8_t pan)
         return pan * 90 / 64 + 270;
     return (pan - 64) * 90 / 63;
 }
+
+void snd_MIDIFunctionsNeeded(void)
+{
+    extern uint32_t gLockMasterTick;
+    extern SfAddress g_sndproc_MIDITickProc;
+    extern SfAddress g_sndproc_PlayMIDISoundProc;
+    extern SfAddress g_sndproc_GetRealMIDIStream;
+    extern SfAddress g_sndproc_StopMIDISound;
+    extern SfAddress g_sndproc_StopMIDI;
+    extern SfAddress g_sndproc_PauseAllMIDIStreams;
+    extern SfAddress g_sndproc_UnpauseAllMIDIStreams;
+    extern SfAddress g_sndproc_SetMIDIStreamVolumePan;
+    extern SfAddress gMIDIPlayList;
+    void snd_ProcessMIDITick(void);
+    uint8_t *snd_GetRealMIDIStream(uint8_t *handle);
+    void snd_StopMIDISound(uint8_t *handle);
+    int32_t snd_PlayMIDISound(uint8_t *sound, int32_t volume, int32_t pan);
+    void snd_StopMIDI(uint8_t *stream);
+    void snd_SetMIDIStreamVolumePan(void);
+    gLockMasterTick = 1;
+    g_sndproc_MIDITickProc = (SfAddress)(uintptr_t)snd_ProcessMIDITick;
+    g_sndproc_PlayMIDISoundProc = (SfAddress)(uintptr_t)snd_PlayMIDISound;
+    g_sndproc_GetRealMIDIStream = (SfAddress)(uintptr_t)snd_GetRealMIDIStream;
+    g_sndproc_StopMIDISound = (SfAddress)(uintptr_t)snd_StopMIDISound;
+    g_sndproc_StopMIDI = (SfAddress)(uintptr_t)snd_StopMIDI;
+    g_sndproc_PauseAllMIDIStreams = (SfAddress)(uintptr_t)snd_PauseAllMIDIStreams;
+    g_sndproc_UnpauseAllMIDIStreams = (SfAddress)(uintptr_t)snd_UnpauseAllMIDIStreams;
+    gMIDIPlayList = 0;
+    g_sndproc_SetMIDIStreamVolumePan = (SfAddress)(uintptr_t)snd_SetMIDIStreamVolumePan;
+    gLockMasterTick = 0;
+}
+
+void snd_ReleaseDamper(uint8_t *stream)
+{
+    int32_t snd_LockVoiceAllocator(int32_t needs);
+    void snd_UnlockVoiceAllocator(void);
+    void snd_KeyOffVoice(int32_t voice);
+    uint8_t *status;
+    int32_t voice, channel;
+    channel = stream[7] & 0x0f;
+    *(uint16_t *)(stream + 0x42) &= ~(1 << channel);
+    snd_LockVoiceAllocator(0);
+    for (voice = 0; voice < 24; voice++) {
+        status = (uint8_t *)(uintptr_t)snd_GetVoiceStatusPtr(voice);
+        if (*(int32_t *)status == 1 && *(uint8_t **)(status + 0x40) == stream &&
+            *(int16_t *)(status + 0x10) == channel && *(int32_t *)(status + 0x14) == 1)
+            snd_KeyOffVoice(voice);
+    }
+    snd_UnlockVoiceAllocator();
+}
+
+int32_t snd_PlayMIDISound(uint8_t *sound, int32_t volume, int32_t pan)
+{
+    uint8_t *stream = snd_GetRealMIDIStream(sound);
+    uint16_t controller;
+    if (stream == 0 || *(SfAddress *)(stream + 0x14) == 0)
+        return -1;
+    if (volume == -1)
+        sound[0x12] = sound[0x13];
+    else if (volume != -2)
+        sound[0x12] = volume;
+    if (pan == -1)
+        *(uint16_t *)(sound + 0x14) = *(uint16_t *)(sound + 0x16);
+    else if (pan != -2)
+        *(uint16_t *)(sound + 0x14) = pan;
+    stream[0x3c] = sound[0x12];
+    *(uint16_t *)(stream + 0x3e) = *(uint16_t *)(sound + 0x14);
+    stream[0x3d] = sound[0x18];
+    controller = *(uint16_t *)(sound + 0x10);
+    *(uint32_t *)(stream + 0x28) = 0;
+    *(uint32_t *)(stream + 0x24) = 0;
+    *(SfAddress *)(stream + 0x1c) = *(SfAddress *)(stream + 0x18);
+    stream[6] |= 5;
+    *(uint16_t *)(stream + 0x3a) = controller;
+    snd_ResetControllers(stream);
+    snd_InsertMIDI(stream);
+    return 1;
+}
+
+void snd_MIDINoteOff(uint8_t *stream)
+{
+    int32_t snd_LockVoiceAllocator(int32_t needs);
+    void snd_UnlockVoiceAllocator(void);
+    void snd_KeyOffVoice(int32_t voice);
+    uint8_t *status;
+    int32_t voice, channel;
+    uint8_t note;
+    note = *(uint8_t *)(uintptr_t)*(SfAddress *)(stream + 0x1c);
+    channel = stream[7] & 0x0f;
+    if (snd_LockVoiceAllocator(0)) {
+        for (voice = 0; voice < 24; voice++) {
+            status = (uint8_t *)(uintptr_t)snd_GetVoiceStatusPtr(voice);
+            if (*(int32_t *)status == 1 && *(uint8_t **)(status + 0x40) == stream &&
+                *(int16_t *)(status + 0x10) == channel && *(int16_t *)(status + 0x12) == note) {
+                if (!((*(int16_t *)(stream + 0x42) >> channel) & 1))
+                    snd_KeyOffVoice(voice);
+                else
+                    *(int32_t *)(status + 0x14) = 1;
+            }
+        }
+        snd_UnlockVoiceAllocator();
+    }
+}
+
+void snd_StopMIDI(uint8_t *stream)
+{
+    extern SfAddress gMIDIPlayList;
+    extern uint32_t gMIDITickSuspended;
+    int32_t snd_LockVoiceAllocator(int32_t needs);
+    void snd_UnlockVoiceAllocator(void);
+    void snd_KeyOffVoice(int32_t voice);
+    void snd_ProcessMIDITick(void);
+    uint8_t *walk = (uint8_t *)(uintptr_t)gMIDIPlayList;
+    uint8_t *status;
+    SfAddress next;
+    int32_t voice;
+    if (stream == 0 || !(stream[6] & 4))
+        return;
+    stream[6] &= ~4;
+    gPauseMIDIPlayback = 1;
+    if (stream == walk) {
+        next = *(SfAddress *)(stream + 0xa4);
+        *(SfAddress *)(stream + 0xa4) = 0;
+        gPauseMIDIPlayback = 0;
+        gMIDIPlayList = next;
+    } else {
+        while (walk && *(SfAddress *)(walk + 0xa4) != (SfAddress)(uintptr_t)stream)
+            walk = (uint8_t *)(uintptr_t)*(SfAddress *)(walk + 0xa4);
+        if (walk) {
+            *(SfAddress *)(walk + 0xa4) = *(SfAddress *)(stream + 0xa4);
+            *(SfAddress *)(stream + 0xa4) = 0;
+        }
+    }
+    snd_LockVoiceAllocator(0);
+    for (voice = 0; voice < 24; voice++) {
+        status = (uint8_t *)(uintptr_t)snd_GetVoiceStatusPtr(voice);
+        if (*(int32_t *)status == 1 && *(uint8_t **)(status + 0x40) == stream)
+            snd_KeyOffVoice(voice);
+    }
+    snd_UnlockVoiceAllocator();
+    gPauseMIDIPlayback = 0;
+    if (gMIDITickSuspended)
+        snd_ProcessMIDITick();
+}
