@@ -32801,6 +32801,22 @@
       "sf2_prototype_address": "0x80040a78",
       "sf2_prototype_size": 8,
       "evidence": "January SYPHON.MAP names PlayerFailMission; its 8-byte empty body occurs many times in retail, so this copy is placed by position: retail 0x80040FA4 is exactly the gap between the resolved MAP neighbours PlayerConfirmOrders and PlayerRollSndCASAnimCB. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
+    },
+    {
+      "name": "MovementGobjDetachChildren",
+      "scope": "main_core",
+      "address": "0x80067364",
+      "size": 56,
+      "target_sha256": "911faa5da3a3d06a1b6f76c3f91c8f42c2e389f529a5fddc575d168287b3f0b8",
+      "source_path": "src/recovered/sf2_movement_gobj_detach_children.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovementGobjDetachFromParent": "0x80067344"
+      },
+      "sf2_prototype_address": "0x80066aa0",
+      "sf2_prototype_size": 132,
+      "evidence": "January SYPHON.MAP names MovementGobjDetachChildren at 0x80066aa0; no masked byte hit (retail drops the prototype's two EGSDebugAssert checks); placed by position: retail 0x80067364 is exactly the gap between the resolved MAP neighbours MovementGobjDetachFromParent and iMovementGobjUpdateParentChildTranslation, and the body is the prototype's remaining logic (load child at +392, call MovementGobjDetachFromParent). Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
     }
   ]
 }
