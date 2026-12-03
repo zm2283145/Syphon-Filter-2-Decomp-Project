@@ -18,6 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def linux_run(arguments, **kwargs):
     if os.name == 'nt':
         arguments = ['wsl', '-d', os.environ.get('SF_WSL_DISTRO', 'Ubuntu-24.04'), '--cd', str(ROOT), '--', *arguments]
+        # Forward the opt-in fast-rebuild switches into WSL.
+        names = [name for name in ('SF_MATCH_JOBS', 'SF_MATCH_CACHE') if os.environ.get(name)]
+        if names:
+            env = kwargs.setdefault('env', dict(os.environ))
+            env['WSLENV'] = ':'.join([item for item in env.get('WSLENV', '').split(':') if item] + names)
     return subprocess.run(arguments, cwd=ROOT, check=True, **kwargs)
 
 

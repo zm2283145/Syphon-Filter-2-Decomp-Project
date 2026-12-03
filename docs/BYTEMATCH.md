@@ -83,6 +83,15 @@ boundaries remain to be resolved. Overlay target-only regions are each one
 provisional function entry until their actual functions are identified. Code
 byte percentages are the reliable progress measures at this stage.
 
+### Fast local rebuilds (opt-in)
+
+Set `SF_MATCH_JOBS=3` to rebuild each manifest with three parallel compiles, and
+`SF_MATCH_CACHE=1` to reuse compiled objects from `local/build/compile_cache/` when the
+preprocessed source, compiler, assembler flags, linker symbols, address and the matcher
+tool bytes are unchanged. Both are forwarded into WSL automatically. Every function is
+still linked, extracted and compared with the retail bytes, so results are identical;
+CI leaves both unset.
+
 The scope and progress JSON files are pinned to LF by `.gitattributes`.
 Provenance hashes their exact bytes; Windows checkout newline conversion must
 not change them. This preserves the hash checks rather than normalizing or

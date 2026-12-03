@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -19,6 +20,9 @@ from elf32 import function_bytes, read_elf, write_text_elf
 
 
 DEFAULT_MANIFEST = Path("config/shared_functions.json")
+
+
+TOOL_FINGERPRINT = None
 
 
 def sha(data):
@@ -133,7 +137,39 @@ def linker_script(address, name, symbols, assembly=""):
             "*(.comment) *(.gnu.attributes) } }\n")
 
 
+def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, address, name):
+    compiler = function.get("compiler", "gcc-2.7.2-cdk")
+    if compiler not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"}:
+        raise ValueError(f"Unsupported compiler: {compiler}")
+    subprocess.run(
+        [f"local/toolchain/{compiler}/cc1", "-quiet", "-O2", "-G8",
+         "-mips1", "-mcpu=3000", "-msoft-float", relative(pp_path),
+         "-o", relative(asm_path)], cwd=ROOT, check=True
+    )
+    ld_path.write_text(
+        linker_script(address, name, function.get("linker_symbols", {}),
+                      asm_path.read_text(encoding="utf-8")),
+        encoding="utf-8"
+    )
+    with asm_path.open("rb") as assembly:
+        subprocess.run(
+            ["python3", "tools/maspsx_adapter.py", "--aspsx-version=2.77",
+             "--run-assembler", *function.get("assembler_flags", []),
+             "-o", relative(obj_path)], stdin=assembly, cwd=ROOT, check=True
+        )
+    subprocess.run(
+        ["mipsel-linux-gnu-ld", "-T", relative(ld_path), "-e", name,
+         "-o", relative(elf_path), relative(obj_path)], cwd=ROOT, check=True
+    )
+
+
 def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
+    global TOOL_FINGERPRINT
+    if os.environ.get("SF_MATCH_CACHE"):
+        tools = Path(__file__).resolve().parent
+        TOOL_FINGERPRINT = sha(b"".join(path.read_bytes() for path in (
+            tools / "match_shared.py", tools / "maspsx_adapter.py",
+            tools.parent / "config/matching_toolchain.json")))
     config = json.loads(manifest.read_text(encoding="utf-8"))
     build_root = ROOT / "local/build" / manifest.stem
     image = None if verify_only else executable.read_bytes()
@@ -147,10 +183,12 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         from overlay_progress import mission_function_scope, validate_mission_functions
         validate_mission_functions(mission)
     for function in config["functions"]:
+        if function["name"] in names:
+            raise ValueError(f"Duplicate function: {function['name']}")
+        names.add(function["name"])
+
+    def build_one(function):
         name = function["name"]
-        if name in names:
-            raise ValueError(f"Duplicate function: {name}")
-        names.add(name)
         address = int(function["address"], 16)
         size = function["size"]
         scope_name = function.get("scope", "main_core")
@@ -194,29 +232,24 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             ["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
              "-Iinclude", relative(c_path), "-o", relative(pp_path)], cwd=ROOT, check=True
         )
-        compiler = function.get("compiler", "gcc-2.7.2-cdk")
-        if compiler not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"}:
-            raise ValueError(f"Unsupported compiler: {compiler}")
-        subprocess.run(
-            [f"local/toolchain/{compiler}/cc1", "-quiet", "-O2", "-G8",
-             "-mips1", "-mcpu=3000", "-msoft-float", relative(pp_path),
-             "-o", relative(asm_path)], cwd=ROOT, check=True
-        )
-        ld_path.write_text(
-            linker_script(address, name, function.get("linker_symbols", {}),
-                          asm_path.read_text(encoding="utf-8")),
-            encoding="utf-8"
-        )
-        with asm_path.open("rb") as assembly:
-            subprocess.run(
-                ["python3", "tools/maspsx_adapter.py", "--aspsx-version=2.77",
-                 "--run-assembler", *function.get("assembler_flags", []),
-                 "-o", relative(obj_path)], stdin=assembly, cwd=ROOT, check=True
-            )
-        subprocess.run(
-            ["mipsel-linux-gnu-ld", "-T", relative(ld_path), "-e", name,
-             "-o", relative(elf_path), relative(obj_path)], cwd=ROOT, check=True
-        )
+        cache = None
+        if os.environ.get("SF_MATCH_CACHE") and pp_path.is_file():
+            # Opt-in compile cache: keyed by the preprocessed source, every flag that
+            # reaches the compiler/assembler/linker, and the bytes of this tool chain.
+            cache = ROOT / "local/build/compile_cache" / sha(json.dumps([
+                pp_path.read_text(encoding="utf-8"), function.get("compiler", "gcc-2.7.2-cdk"),
+                function.get("assembler_flags", []), function.get("linker_symbols", {}),
+                address, name, TOOL_FINGERPRINT]).encode())
+        if cache is not None and (cache / "function.elf").exists():
+            for suffix in ("s", "o", "ld", "elf"):
+                shutil.copyfile(cache / ("function." + suffix), directory / ("function." + suffix))
+        else:
+            compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path,
+                             address, name)
+            if cache is not None:
+                cache.mkdir(parents=True, exist_ok=True)
+                for suffix in ("s", "o", "ld", "elf"):
+                    shutil.copyfile(directory / ("function." + suffix), cache / ("function." + suffix))
         elf = read_elf(elf_path)
         symbols = [symbol for symbol in elf["symbols"]
                    if symbol["name"] == name and symbol["type"] == 2]
@@ -228,17 +261,27 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         write_text_elf(directory / "base.elf", compiled, address, name)
         exact = (len(compiled) == size and sha(compiled) == function["target_sha256"]
                  and (target is None or compiled == target))
-        rows.append({
+        row = {
             "name": name, "scope": scope_name, "address": function["address"],
             "target_size": size, "compiled_size": len(compiled),
             "target_sha256": function["target_sha256"], "compiled_sha256": sha(compiled),
             "exact": exact,
-        })
+        }
         if scope_name == "mission_overlay":
-            rows[-1].update({key: function[key] for key in (
+            row.update({key: function[key] for key in (
                 "target_file", "target_file_offset", "target_file_sha256")})
         print(f"{name}: {len(compiled)}/{size} bytes, " +
               ("EXACT" if exact else "nonmatching"), flush=True)
+        return row
+
+    # Optional parallel rebuild (SF_MATCH_JOBS, default 1); row order is unchanged.
+    jobs = max(1, int(os.environ.get("SF_MATCH_JOBS", "1")))
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            rows = list(pool.map(build_one, config["functions"]))
+    else:
+        rows = [build_one(function) for function in config["functions"]]
     result = {"version": config["version"],
               "target_executable_sha256": config["target_executable_sha256"],
               "verification_mode": "tracked_fingerprints" if verify_only else "retail_bytes",
