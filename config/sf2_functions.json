@@ -26000,6 +26000,229 @@
       "sf2_prototype_size": 164,
       "map_name": "snd_GetSoundPitch",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_XAFunctionsNeeded",
+      "scope": "main_core",
+      "address": "0x800F9274",
+      "size": 24,
+      "target_sha256": "a36419fb5a5146c6907a41f7d6ed99067aa7a396f0f1e33764284066d5649ff8",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_ProcessXATick": "0x800F928C",
+        "g_sndproc_XATickProc": "0x8011F46C"
+      },
+      "sf2_prototype_address": "0x800F71D4",
+      "sf2_prototype_size": 24,
+      "map_name": "snd_XAFunctionsNeeded",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_SetXACallbackFunction",
+      "scope": "main_core",
+      "address": "0x800F9354",
+      "size": 20,
+      "target_sha256": "47ef67d3feb5b05275e88116f2166262b7e9bc78a7a91b55bfa8748b56721822",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gUserXACallback": "0x8011F3C4",
+        "gUserXACallbackFrame": "0x8011FA48",
+        "gUserXACallbackData": "0x8011FA44"
+      },
+      "sf2_prototype_address": "0x800F72B4",
+      "sf2_prototype_size": 20,
+      "map_name": "snd_SetXACallbackFunction",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_RegisterXABlockWithLoc",
+      "scope": "main_core",
+      "address": "0x800FA8C0",
+      "size": 24,
+      "target_sha256": "a3416aabeb2be4f367c2e1b8af4c43045d3879b4f486d26b23a68bed74fef68d",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F8804",
+      "sf2_prototype_size": 24,
+      "map_name": "snd_RegisterXABlockWithLoc",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_ToneOwnerProc",
+      "scope": "main_core",
+      "address": "0x800FA7AC",
+      "size": 48,
+      "target_sha256": "4fd4068c33165164c38d8032d0081d1474648aa200d827d63b17328cd1a98b2a",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F86F0",
+      "sf2_prototype_size": 48,
+      "map_name": "snd_ToneOwnerProc",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_MuteMIDIChannel",
+      "scope": "main_core",
+      "address": "0x800FDBD0",
+      "size": 24,
+      "target_sha256": "fb94102693a4dbe13924a60b4a007e12b93307dcb2932a8e695621b54125d85b",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800FB544",
+      "sf2_prototype_size": 24,
+      "map_name": "snd_MuteMIDIChannel",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_UnmuteMIDIChannel",
+      "scope": "main_core",
+      "address": "0x800FDBE8",
+      "size": 28,
+      "target_sha256": "7e720301902052b049bacc0fb6c07e35a93fa47907e528a6b68cf1b6a57dd443",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800FB55C",
+      "sf2_prototype_size": 28,
+      "map_name": "snd_UnmuteMIDIChannel",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_PauseAllMIDIStreams",
+      "scope": "main_core",
+      "address": "0x800FDD7C",
+      "size": 16,
+      "target_sha256": "c09e76d43501676fecfe25e5687a3a5f930d1a4db1e7304579ff7ff000ede7dd",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPauseMIDIPlayback": "0x8011F444"
+      },
+      "sf2_prototype_address": "0x800FB6F0",
+      "sf2_prototype_size": 16,
+      "map_name": "snd_PauseAllMIDIStreams",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_UnpauseAllMIDIStreams",
+      "scope": "main_core",
+      "address": "0x800FDD8C",
+      "size": 12,
+      "target_sha256": "97cac1035491947b27d761a32dcd1e968115618e41db5313bbfeb578681e5060",
+      "source_path": "src/recovered/snd_midi.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPauseMIDIPlayback": "0x8011F444"
+      },
+      "sf2_prototype_address": "0x800FB700",
+      "sf2_prototype_size": 12,
+      "map_name": "snd_UnpauseAllMIDIStreams",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_UnlockEventProcessing",
+      "scope": "main_core",
+      "address": "0x80105134",
+      "size": 12,
+      "target_sha256": "01d18b4d1d6e5eaa27981ecad9bc47bd4e0073eea79a69ff8ec4cd2fae4cd2fa",
+      "source_path": "src/recovered/snd_events.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gLockoutEventProcessing": "0x8011F47C"
+      },
+      "sf2_prototype_address": "0x80102D34",
+      "sf2_prototype_size": 12,
+      "map_name": "snd_UnlockEventProcessing",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_PauseAllSoundEvents",
+      "scope": "main_core",
+      "address": "0x80105140",
+      "size": 16,
+      "target_sha256": "ba8936ce8837ac87072e7579b95ba3a4b3b7c6c06af2f56fc9c56a3183d14871",
+      "source_path": "src/recovered/snd_events.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSEventsPaused": "0x8011F480"
+      },
+      "sf2_prototype_address": "0x80102D40",
+      "sf2_prototype_size": 16,
+      "map_name": "snd_PauseAllSoundEvents",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_UnpauseAllSoundEvents",
+      "scope": "main_core",
+      "address": "0x80105150",
+      "size": 12,
+      "target_sha256": "1529744fd2a8fd99b18f521c4b760983985ebb157c706d812a71a797fb9eef00",
+      "source_path": "src/recovered/snd_events.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSEventsPaused": "0x8011F480"
+      },
+      "sf2_prototype_address": "0x80102D50",
+      "sf2_prototype_size": 12,
+      "map_name": "snd_UnpauseAllSoundEvents",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_SRAMMalloc",
+      "scope": "main_core",
+      "address": "0x80105384",
+      "size": 176,
+      "target_sha256": "8f1f732bc99a6e90e193aabdb1c14ad2562ab89c39dc55e408762f66d8dca78a",
+      "source_path": "src/recovered/snd_sram.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSRAMFreeListHead": "0x8011F484",
+        "snd_SRAMSearch": "0x80105844",
+        "snd_SRAMRemoveNode": "0x80105700",
+        "snd_SRAMAddNode": "0x801057B8"
+      },
+      "sf2_prototype_address": "0x80102F84",
+      "sf2_prototype_size": 176,
+      "map_name": "snd_SRAMMalloc",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }

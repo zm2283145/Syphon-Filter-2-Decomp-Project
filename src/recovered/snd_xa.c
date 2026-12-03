@@ -169,3 +169,30 @@ void snd_StopXA(void)
     CdControlF(9, 0);
     snd_ClearXACue();
 }
+
+void snd_XAFunctionsNeeded(void)
+{
+    extern SfAddress g_sndproc_XATickProc;
+    void snd_ProcessXATick(void);
+    g_sndproc_XATickProc = (SfAddress)(uintptr_t)snd_ProcessXATick;
+}
+
+void snd_SetXACallbackFunction(uint32_t callback, uint32_t argument, uint32_t context)
+{
+    extern SfAddress gUserXACallback;
+    extern int32_t gUserXACallbackFrame;
+    extern uint32_t gUserXACallbackData;
+    gUserXACallback = callback;
+    gUserXACallbackFrame = argument;
+    gUserXACallbackData = context;
+}
+
+int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block)
+{
+    int32_t result;
+    *(SfAddress *)(state + 0x84) = block;
+    result = -7;
+    if (block)
+        result = 0;
+    return result;
+}

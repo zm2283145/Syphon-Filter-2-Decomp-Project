@@ -65,7 +65,7 @@ int32_t snd_GetSoundVol(uint8_t *bank, int32_t sound, int32_t which)
     } SfSoundTone36;
     SfSoundTone36 *first, *tone;
     uint8_t *base;
-    int32_t offset;
+
     if (bank == 0 || sound >= *(int16_t *)(bank + 0x18) || sound < 0)
         return -1;
     base = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20);
@@ -105,4 +105,12 @@ int32_t snd_GetSoundPitch(uint8_t *bank, int32_t sound, int32_t which)
     if (which == -1)
         return tone->note_0f * 127 + tone->fine_11;
     return tone->note_0e * 127 + tone->fine_10;
+}
+
+void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event)
+{
+    if (event < 5) {
+        if (event > 0)
+            *(uint32_t *)(owner + 0x1c) &= ~(1 << tone);
+    }
 }

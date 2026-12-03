@@ -205,3 +205,23 @@ void snd_StopMIDI(uint8_t *stream)
     if (gMIDITickSuspended)
         snd_ProcessMIDITick();
 }
+
+void snd_MuteMIDIChannel(uint8_t *state, uint32_t channel)
+{
+    *(uint16_t *)(state + 0x40) |= 1 << channel;
+}
+
+void snd_UnmuteMIDIChannel(uint8_t *state, uint32_t channel)
+{
+    *(uint16_t *)(state + 0x40) &= ~(1 << channel);
+}
+
+void snd_PauseAllMIDIStreams(void)
+{
+    gPauseMIDIPlayback = 1;
+}
+
+void snd_UnpauseAllMIDIStreams(void)
+{
+    gPauseMIDIPlayback = 0;
+}
