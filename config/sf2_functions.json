@@ -29028,6 +29028,25 @@
       "sf2_prototype_address": "0x80058afc",
       "sf2_prototype_size": 92,
       "evidence": "January SYPHON.MAP names InterfaceRadarAddGobj at 0x80058afc; relocation-masked prototype body maps uniquely to retail 0x80059220. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
+    },
+    {
+      "name": "ObjectPlaySong",
+      "scope": "main_core",
+      "address": "0x80044E38",
+      "size": 208,
+      "target_sha256": "e42d8b2c36b0374ae0b9d419b14128290cae0fad8acfdb570da4caf28647eaa8",
+      "source_path": "src/recovered/sf2_object_play_song.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectGetSong": "0x80044D70",
+        "SysPlaySong": "0x8008D21C",
+        "SysSoundPlayPeriodicSong": "0x8008EAB8",
+        "gSysInfo": "0x8012B02C"
+      },
+      "sf2_prototype_address": "0x80044900",
+      "sf2_prototype_size": 156,
+      "evidence": "January SYPHON.MAP names ObjectPlaySong at 0x80044900; relocation-masked prototype body maps uniquely to retail 0x80044E38. Function and referenced global names are the MAP's original names. Authored C rebuilds all 208 retail bytes."
     }
   ]
 }
