@@ -536,7 +536,7 @@ extern char gStallName[];
 /* Address-only format binding; its original extent and payload are unknown. */
 extern const char sf2_stall_name_format;
 void InterfaceSetMode(uint32_t first, uint32_t second);
-void InterfaceSetDoneCallback(uint32_t first, SfAddress callback);
+SfAddress InterfaceSetDoneCallback(uint32_t first, SfAddress callback);
 void SysPauseXA(uint32_t value);
 int32_t sprintf(char *destination, const char *format, ...);
 void SysStreamTextureCacheOverlay(const char *name, SfAddress callback);

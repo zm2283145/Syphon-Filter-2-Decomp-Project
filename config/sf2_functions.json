@@ -28938,6 +28938,64 @@
       "sf2_prototype_address": "0x800277a8",
       "sf2_prototype_size": 264,
       "evidence": "January SYPHON.MAP names EGSGeometry_VectorReverseRotateYXZ at 0x800277a8; relocation-masked prototype body maps uniquely to retail 0x80027720. Function and referenced global names are the MAP's original names. Authored C rebuilds all 264 retail bytes."
+    },
+    {
+      "name": "EGSDisplayMovieMalloc",
+      "scope": "main_core",
+      "address": "0x80015510",
+      "size": 220,
+      "target_sha256": "748480c06e5f023d4a203ff3cf9f2998cdd937a1ab3ab13e7b350048a01c0162",
+      "source_path": "src/recovered/sf2_egsdisplay_movie_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gOutPacket": "0x8011F4A0",
+        "gPacketAreaSize": "0x8011ECD0",
+        "printf": "0x800F41A0",
+        "_gp": "0x8011EC64",
+        "sf_egs_display_movie_malloc_saved_base_8011ed34": "0x8011ED34",
+        "sf_egs_display_movie_malloc_saved_current_8011ed38": "0x8011ED38",
+        "sf_egs_display_movie_malloc_saved_size_8011ed3c": "0x8011ED3C",
+        "sf_egs_display_movie_malloc_message_8010882c": "0x8010882C"
+      },
+      "sf2_prototype_address": "0x80015428",
+      "sf2_prototype_size": 220,
+      "evidence": "January SYPHON.MAP names EGSDisplayMovieMalloc at 0x80015428; relocation-masked prototype body maps uniquely to retail 0x80015510. Function and referenced global names are the MAP's original names, except sf_egs_display_movie_malloc_saved_base_8011ed34, sf_egs_display_movie_malloc_saved_current_8011ed38, sf_egs_display_movie_malloc_saved_size_8011ed3c, sf_egs_display_movie_malloc_message_8010882c (no MAP symbol at that address; authored name). Authored C rebuilds all 220 retail bytes."
+    },
+    {
+      "name": "InterfaceSetDoneCallback",
+      "scope": "main_core",
+      "address": "0x80057D50",
+      "size": 168,
+      "target_sha256": "985617e501934d60ee76aa50aa5afb0fd7b42ef8e9dee339babdcfbfb0203850",
+      "source_path": "src/recovered/sf2_interface_set_done_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x80114704"
+      },
+      "sf2_prototype_address": "0x800575e4",
+      "sf2_prototype_size": 168,
+      "evidence": "January SYPHON.MAP names InterfaceSetDoneCallback at 0x800575e4; relocation-masked prototype body maps uniquely to retail 0x80057D50. Function and referenced global names are the MAP's original names. Authored C rebuilds all 168 retail bytes."
+    },
+    {
+      "name": "InterfaceRadarRemoveGobj",
+      "scope": "main_core",
+      "address": "0x800592B0",
+      "size": 204,
+      "target_sha256": "aa9d26dd0dd3121353722d98e7109b6bc5fe88fdfd5e4fd386d6619153e2e592",
+      "source_path": "src/recovered/sf2_interface_radar_remove_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gInterface": "0x80114704"
+      },
+      "sf2_prototype_address": "0x80058b58",
+      "sf2_prototype_size": 204,
+      "evidence": "January SYPHON.MAP names InterfaceRadarRemoveGobj at 0x80058b58; relocation-masked prototype body maps uniquely to retail 0x800592B0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 204 retail bytes."
     }
   ]
 }
