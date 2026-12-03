@@ -22853,6 +22853,29 @@
       "sf2_prototype_size": 48,
       "map_name": "SysSoundPlayPeriodicSong",
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "scope": "main_core",
+      "address": "0x800B99F4",
+      "size": 100,
+      "target_sha256": "cea8fa7cd2e9f57fe1997b57e3136eebbea585195fd168d98edfdda1c95aa3e8",
+      "source_path": "src/recovered/friendly_face_list_revert.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gFaceListPreparedCount": "0x8011F354",
+        "iFaceListRevert": "0x800B986C",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800B7A60",
+      "sf2_prototype_size": 100,
+      "map_name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     }
   ]
 }
