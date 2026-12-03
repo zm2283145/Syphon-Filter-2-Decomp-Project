@@ -1718,4 +1718,13 @@ typedef struct SfEdgeVector {
     int32_t vx, vy, vz, pad;
 } SfEdgeVector;
 
+/* Types/helpers for SysStopSound (sound_stop_sound.c; authored names). */
+typedef struct SfLoopSongView {
+    int32_t bank_00;
+    int32_t sound_04;
+    int32_t word_08;
+    int32_t word_0c[3];
+    int32_t word_18;
+} SfLoopSongView;
+
 #endif

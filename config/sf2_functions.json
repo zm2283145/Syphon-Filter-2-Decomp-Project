@@ -33472,6 +33472,34 @@
       "sf2_prototype_size": 672,
       "map_name": "CollisionGobjSetModeEdgeGrab",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "SysStopSound",
+      "scope": "main_core",
+      "address": "0x8008CCF4",
+      "size": 220,
+      "target_sha256": "aca57d732663a392b3545de709f508e826db57e6bedd56bfca29a8be64815a60",
+      "source_path": "src/recovered/sound_stop_sound.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSoundSystemInitFlag": "0x8011F1A8",
+        "mSndBankList": "0x80134CF4",
+        "mSndMMD": "0x8011F8FC",
+        "mMMD": "0x8011F8F0",
+        "mLoopSongUpdateList": "0x80134D4C",
+        "mLoopSongUpdateCounter": "0x8011F1B0",
+        "snd_RemoveBank": "0x800FC350",
+        "snd_UnregisterMIDI": "0x800FC814",
+        "mXATrash": "0x8011F918"
+      },
+      "sf2_prototype_address": "0x8008B424",
+      "sf2_prototype_size": 216,
+      "map_name": "SysStopSound",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }
