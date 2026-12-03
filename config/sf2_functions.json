@@ -32773,6 +32773,34 @@
       "sf2_prototype_address": "0x8003c76c",
       "sf2_prototype_size": 112,
       "evidence": "January SYPHON.MAP names PlayerClimbDownCAS at 0x8003c76c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8003C5A8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 112 retail bytes."
+    },
+    {
+      "name": "iGameCameraModeInit",
+      "scope": "main_core",
+      "address": "0x80032C30",
+      "size": 8,
+      "target_sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d",
+      "source_path": "src/recovered/sf2_i_game_camera_mode_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80032f30",
+      "sf2_prototype_size": 8,
+      "evidence": "January SYPHON.MAP names iGameCameraModeInit; its 8-byte body occurs several times in retail, so this copy is placed by position: retail 0x80032C30 is exactly the gap between the resolved MAP neighbours GameCameraResetModeToDefault and GameCameraUpdateLeadAndWatchOffsets. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
+    },
+    {
+      "name": "PlayerFailMission",
+      "scope": "main_core",
+      "address": "0x80040FA4",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/sf2_player_fail_mission.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80040a78",
+      "sf2_prototype_size": 8,
+      "evidence": "January SYPHON.MAP names PlayerFailMission; its 8-byte empty body occurs many times in retail, so this copy is placed by position: retail 0x80040FA4 is exactly the gap between the resolved MAP neighbours PlayerConfirmOrders and PlayerRollSndCASAnimCB. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
     }
   ]
 }
