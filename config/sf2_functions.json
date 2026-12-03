@@ -11103,11 +11103,18 @@
         "genuine_external_module_reference": {
           "module": "GARAGE",
           "full_module_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
-          "caller_file_interval": ["0x5B4", "0xB8C"],
+          "caller_file_interval": [
+            "0x5B4",
+            "0xB8C"
+          ],
           "caller_sha256": "82fd4bc209b2d8537524adb7bf678e2ba37ab0286bcba68a68d23b163de01f96",
           "genuine_JAL_file_offset": "0x744",
           "raw_A0": "Signed LH inputviewS1+2 atfile738",
-          "raw_A1_A2_A3": ["0x8014B990", "0x8014BEDC", "0x8014C6F0"],
+          "raw_A1_A2_A3": [
+            "0x8014B990",
+            "0x8014BEDC",
+            "0x8014C6F0"
+          ],
           "limits": "Complete native1496 caller closed-CFG/all words reachable; raw four-argument call view only, not original callback signatures or runtime registration/invocation. Caller, GARAGE140 and address operands receive no new C."
         },
         "canonical_global_binding": "Existing gGobjArray pointer-word owner is also bound by canonical SysPostMessage; its previous whole ELF and BOTH actual bytes rechecked before C. No new complete array/type/data credit.",
@@ -19231,6 +19238,4923 @@
       "sf2_prototype_address": "0x80056034",
       "sf2_prototype_size": 300,
       "evidence": "January SYPHON.MAP names SpriteCreateMulti at 0x80056034; relocation-masked prototype body maps uniquely to retail 0x80056770. Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
+    },
+    {
+      "name": "ssNpcSetAggression",
+      "scope": "main_core",
+      "address": "0x800B0DF8",
+      "size": 40,
+      "target_sha256": "44cfd2dcb24df5f1e757f2cf3eae51f4695b084b544103faa274e02f9a7f2241",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF2E8",
+      "sf2_prototype_size": 40,
+      "map_name": "ssNpcSetAggression",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetHitpoints",
+      "scope": "main_core",
+      "address": "0x800B0FAC",
+      "size": 40,
+      "target_sha256": "4a33d5ebeeb56f2b23a6796d9de265fb38e98889647765f8407dcda5cf35a34c",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF49C",
+      "sf2_prototype_size": 40,
+      "map_name": "ssNpcSetHitpoints",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcIsAlive",
+      "scope": "main_core",
+      "address": "0x800B038C",
+      "size": 48,
+      "target_sha256": "4caf31c7fb37d41f5d5ff712e5af183c12960c7da89d5eb797cb4f795022f890",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AE8A4",
+      "sf2_prototype_size": 48,
+      "map_name": "ssNpcIsAlive",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcIsDead",
+      "scope": "main_core",
+      "address": "0x800B0774",
+      "size": 48,
+      "target_sha256": "36d20d49427c4d2fcd5eb4f1c3e50e6b5bdde05b39523043a6a7cdb097f2c237",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AEC8C",
+      "sf2_prototype_size": 48,
+      "map_name": "ssNpcIsDead",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcIsActive",
+      "scope": "main_core",
+      "address": "0x800B0844",
+      "size": 48,
+      "target_sha256": "42c2face1f87e0ff83dc34d17f37aeb13894fe8d41d25ddf5f32bd439f3a3b40",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AED5C",
+      "sf2_prototype_size": 48,
+      "map_name": "ssNpcIsActive",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcIsEnabled",
+      "scope": "main_core",
+      "address": "0x800B0358",
+      "size": 52,
+      "target_sha256": "e98e9e5d8a886b376309e3e90db782201dd1a04cc8161d9ec05f01d51539146f",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AE870",
+      "sf2_prototype_size": 52,
+      "map_name": "ssNpcIsEnabled",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcIsIncapacitated",
+      "scope": "main_core",
+      "address": "0x800B06A0",
+      "size": 56,
+      "target_sha256": "8da5b0ea5f5f9866b08d1fc19661b68d63149806674ae51ec672e417937d4502",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AEBB8",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcIsIncapacitated",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcTargetIsLOS",
+      "scope": "main_core",
+      "address": "0x800B07A4",
+      "size": 56,
+      "target_sha256": "6092affd56ff18ded88cc3c8c8669af5cf5cb8d49a6438b28f1f7b1b532510db",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AECBC",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcTargetIsLOS",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetAwareness",
+      "scope": "main_core",
+      "address": "0x800B0E20",
+      "size": 56,
+      "target_sha256": "19878d785f5483b4acae61b24c9029f96548787e16c6e782a64e483631ebe10f",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "npcForceAwarenessLevel": "0x800876C4"
+      },
+      "sf2_prototype_address": "0x800AF310",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcSetAwareness",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcForcePath",
+      "scope": "main_core",
+      "address": "0x800B1588",
+      "size": 56,
+      "target_sha256": "13ac21ad0ce4510da656a36a051d16994177f636be38951f9ac0270db040eb50",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "npcForcePath": "0x80087684"
+      },
+      "sf2_prototype_address": "0x800AFA78",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcForcePath",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcTeleportToPoint",
+      "scope": "main_core",
+      "address": "0x800B1644",
+      "size": 56,
+      "target_sha256": "17b04af5a93cb64571b68eb2a234e5e3cb05edae5295df60ee24e3acdbf2fdc7",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "npcTeleportToPoint": "0x800875E4"
+      },
+      "sf2_prototype_address": "0x800AFB34",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcTeleportToPoint",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcRadio",
+      "scope": "main_core",
+      "address": "0x800B167C",
+      "size": 56,
+      "target_sha256": "22729c1bdef129222cd4d3cd3dd1e702acb479472970308bf63b191c65720b2b",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "NPCRadio": "0x80087910"
+      },
+      "sf2_prototype_address": "0x800AFB6C",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcRadio",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFlashlight",
+      "scope": "main_core",
+      "address": "0x800B2A2C",
+      "size": 56,
+      "target_sha256": "d793c393759f6f71d55e1e7acdf898c98c5b414e19968e5c5b00406466708da4",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "NPCFlashlightToggle": "0x800877E4"
+      },
+      "sf2_prototype_address": "0x800B0F00",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcFlashlight",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetCoverFire",
+      "scope": "main_core",
+      "address": "0x800B0E58",
+      "size": 60,
+      "target_sha256": "f04495e0182dd7910342de7e5c70af29fc314d0ced988b5ac48d689fe6855263",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF348",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcSetCoverFire",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetHeadShot",
+      "scope": "main_core",
+      "address": "0x800B0F70",
+      "size": 60,
+      "target_sha256": "6c72d1a5bc77cadd8fd8000cacae3c0c39865efb230b07826a847e22c946076b",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF460",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcSetHeadShot",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetMissFire",
+      "scope": "main_core",
+      "address": "0x800B0FD4",
+      "size": 60,
+      "target_sha256": "d82e7736c3b25b69262d9a8daf3345e78c538314f735466220e64193f6cfe9c9",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF4C4",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcSetMissFire",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetTargetHitProbability",
+      "scope": "main_core",
+      "address": "0x800B10C4",
+      "size": 60,
+      "target_sha256": "78d078b4859e1d9420a5114b55ccb4d6c809d33084ff922cda73bfa964a64c5d",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF5B4",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcSetTargetHitProbability",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcStop",
+      "scope": "main_core",
+      "address": "0x800B1320",
+      "size": 60,
+      "target_sha256": "46b95c16d4cb0203f81a77ddd43c598e8a47457f834f58a8940efc4529ce40ff",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF810",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcStop",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcDeath",
+      "scope": "main_core",
+      "address": "0x800B0D54",
+      "size": 60,
+      "target_sha256": "81ef8ed1804c9f0623fcb376ab57b40f22ddd3e8881925b0bcf46b578e778491",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "DamageGOBJ": "0x8008B484"
+      },
+      "sf2_prototype_address": "0x800AF244",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcDeath",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeTeleport",
+      "scope": "main_core",
+      "address": "0x800B0C00",
+      "size": 48,
+      "target_sha256": "7ce026f9c2f1fd5337065ec54ce621af1382c05a192db2dc442a3c8743237efa",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "ObjectTeleportPlayer": "0x80047E3C"
+      },
+      "sf2_prototype_address": "0x800AF0F0",
+      "sf2_prototype_size": 48,
+      "map_name": "ssGabeTeleport",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssHumanSetDirection",
+      "scope": "main_core",
+      "address": "0x800B1E64",
+      "size": 56,
+      "target_sha256": "bf191ae06488437868df94d9919c2cf91c05f16a9fa5ec62af115a38e65e6e6a",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "ObjectOrientHuman": "0x80047DEC"
+      },
+      "sf2_prototype_address": "0x800B0318",
+      "sf2_prototype_size": 56,
+      "map_name": "ssHumanSetDirection",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcInvulnerable",
+      "scope": "main_core",
+      "address": "0x800B0DB0",
+      "size": 64,
+      "target_sha256": "40d6c2e468ffe6d98ffb8febcc2d02cdbbbe8936dcb32088099e0dbf3dbdddd5",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF2A0",
+      "sf2_prototype_size": 64,
+      "map_name": "ssNpcInvulnerable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetHeadAimingTarget",
+      "scope": "main_core",
+      "address": "0x800B0F30",
+      "size": 64,
+      "target_sha256": "e1e6b38a3697637163a07e59377f4f23afdd4553d2c60d2504be8c6200faac7e",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF420",
+      "sf2_prototype_size": 64,
+      "map_name": "ssNpcSetHeadAimingTarget",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcDisable",
+      "scope": "main_core",
+      "address": "0x800B0C84",
+      "size": 72,
+      "target_sha256": "e743554e8a06d33429c1fa68bef5f37c473426570b8696bdd4bde48a6a7ad6ff",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "NPCDeactivateImmediate": "0x800874C0"
+      },
+      "sf2_prototype_address": "0x800AF174",
+      "sf2_prototype_size": 72,
+      "map_name": "ssNpcDisable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetCluelessAiming",
+      "scope": "main_core",
+      "address": "0x800B1210",
+      "size": 64,
+      "target_sha256": "4b94f5444da0908e2420563c9b77372c649f1ebc2b4801905240b60a85410050",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF700",
+      "sf2_prototype_size": 64,
+      "map_name": "ssNpcSetCluelessAiming",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcBlind",
+      "scope": "main_core",
+      "address": "0x800B16F0",
+      "size": 64,
+      "target_sha256": "179dc92bb1102f101ad2d55a96b664ba993fee7d1a0fc2e78bf0790f4f407669",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AFBE0",
+      "sf2_prototype_size": 64,
+      "map_name": "ssNpcBlind",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcReport",
+      "scope": "main_core",
+      "address": "0x800B19D0",
+      "size": 64,
+      "target_sha256": "8a27c7a66c4e63ffc62153c8ae451c4fe2d6c4c06367c5b448c1a9ffa3a7e0bb",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AFEC0",
+      "sf2_prototype_size": 64,
+      "map_name": "ssNpcReport",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcMakeCop",
+      "scope": "main_core",
+      "address": "0x800B0CCC",
+      "size": 68,
+      "target_sha256": "fa93fd46706cf272bbc703a396640a78b32d75949fc292be3ea2d14d94c7209d",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF1BC",
+      "sf2_prototype_size": 68,
+      "map_name": "ssNpcMakeCop",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcMakeRobber",
+      "scope": "main_core",
+      "address": "0x800B0D10",
+      "size": 68,
+      "target_sha256": "5cfab9da99432c3b66ad438831a2f6508962ad37d127fa316e152bfb99fff469",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF200",
+      "sf2_prototype_size": 68,
+      "map_name": "ssNpcMakeRobber",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcMoveNormal",
+      "scope": "main_core",
+      "address": "0x800B1544",
+      "size": 68,
+      "target_sha256": "d7c3d3e1b6ba84c9653033642aceecf43ecab7388ab1e14806fe41ecfb41d8a6",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AFA34",
+      "sf2_prototype_size": 68,
+      "map_name": "ssNpcMoveNormal",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcIsDown",
+      "scope": "main_core",
+      "address": "0x800B0A24",
+      "size": 76,
+      "target_sha256": "0046e9bb468dc090dd824e2dc57e41345c33975f48bba5ec36a0ba9b52eda882",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AEF3C",
+      "sf2_prototype_size": 76,
+      "map_name": "ssNpcIsDown",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFakeSetTarget",
+      "scope": "main_core",
+      "address": "0x800B17E0",
+      "size": 76,
+      "target_sha256": "4231a6137bacdd72eaaab4cb27b4cfc3b7ef81829b54be1bedb61ca34e40911b",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800AFCD0",
+      "sf2_prototype_size": 76,
+      "map_name": "ssNpcFakeSetTarget",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFakeSetTargetNormal",
+      "scope": "main_core",
+      "address": "0x800B1790",
+      "size": 80,
+      "target_sha256": "a4de1f2043889b02e4ba35ba3a62ef169476934b6539b7a369217115199bc747",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800AFC80",
+      "sf2_prototype_size": 80,
+      "map_name": "ssNpcFakeSetTargetNormal",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcEnable",
+      "scope": "main_core",
+      "address": "0x800B0C30",
+      "size": 84,
+      "target_sha256": "2aeeef360abd6964ff0d9bbb1812385011d3599d9de2c8d6b0ae5e868bcd6719",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF120",
+      "sf2_prototype_size": 84,
+      "map_name": "ssNpcEnable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeIsWalking",
+      "scope": "main_core",
+      "address": "0x800B0924",
+      "size": 80,
+      "target_sha256": "f8651fbc07f3834b214ffe94ebf5fd0f2d91224e7c204dd4dc62dc00e50494d3",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ssGabeIsRunning": "0x800B0874",
+        "ssGabeIsCrouching": "0x800B08CC"
+      },
+      "sf2_prototype_address": "0x800AEE3C",
+      "sf2_prototype_size": 80,
+      "map_name": "ssGabeIsWalking",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeForceWalk",
+      "scope": "main_core",
+      "address": "0x800B0BAC",
+      "size": 84,
+      "target_sha256": "2188b7db68256d609af46756054453acb83bff235de611aa0f4c42b29b478fa3",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x800AF09C",
+      "sf2_prototype_size": 84,
+      "map_name": "ssGabeForceWalk",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcThrowGrenade",
+      "scope": "main_core",
+      "address": "0x800B1250",
+      "size": 92,
+      "target_sha256": "c1a70b469b78793222f6848b07f405ea0e752a3689cc2dd07e8a61a73f515c43",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF740",
+      "sf2_prototype_size": 92,
+      "map_name": "ssNpcThrowGrenade",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjChangeData",
+      "scope": "main_core",
+      "address": "0x800B1DB8",
+      "size": 44,
+      "target_sha256": "54500182da5706964d2db4bcff1affd328a006861484ff5096c944cd51e0742b",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800B02EC",
+      "sf2_prototype_size": 44,
+      "map_name": "ssGobjChangeData",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjShow",
+      "scope": "main_core",
+      "address": "0x800B1C2C",
+      "size": 48,
+      "target_sha256": "ba922ed941109a6ad0af9fcbdbcd918462dfe4c79885add13216053b41a29999",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B0160",
+      "sf2_prototype_size": 48,
+      "map_name": "ssGobjShow",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjHide",
+      "scope": "main_core",
+      "address": "0x800B1C5C",
+      "size": 48,
+      "target_sha256": "373d6127eccaf74de7243e63bd36b1434334c0fcffddc4bf62f0dbf8edcb0dd2",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B0190",
+      "sf2_prototype_size": 48,
+      "map_name": "ssGobjHide",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjSetState",
+      "scope": "main_core",
+      "address": "0x800B1C8C",
+      "size": 48,
+      "target_sha256": "9b94f8ce14bd2c76d0f68da0beee0abd75adbaaaae37d64b6fe4ed4db2474717",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B01C0",
+      "sf2_prototype_size": 48,
+      "map_name": "ssGobjSetState",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjClearState",
+      "scope": "main_core",
+      "address": "0x800B1CBC",
+      "size": 52,
+      "target_sha256": "3113147e7c7451c7252eeec9c341c011d45848fa465147960bc5bf1361fad412",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B01F0",
+      "sf2_prototype_size": 52,
+      "map_name": "ssGobjClearState",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjRadarBlink",
+      "scope": "main_core",
+      "address": "0x800B1BD8",
+      "size": 52,
+      "target_sha256": "b5313039b66da805dac74d0770a637a523214c2b49c415491ed3139269a08bbf",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectSetBlinkingRadar": "0x80044378",
+        "ObjectClearBlinkingRadar": "0x800443F0"
+      },
+      "sf2_prototype_address": "0x800B010C",
+      "sf2_prototype_size": 52,
+      "map_name": "ssGobjRadarBlink",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjDistanceFcn",
+      "scope": "main_core",
+      "address": "0x800B1D30",
+      "size": 52,
+      "target_sha256": "72b8d505e18c4b8659db59d523eaf89fca3e4c57a993c79b2f459d30706f2a38",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssDistGobjToGobj": "0x800AF9F0",
+        "ssData": "0x8011FA0C"
+      },
+      "sf2_prototype_address": "0x800B0264",
+      "sf2_prototype_size": 52,
+      "map_name": "ssGobjDistanceFcn",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjSetDisableNever",
+      "scope": "main_core",
+      "address": "0x800B1CF0",
+      "size": 64,
+      "target_sha256": "22efb4b009600fe75892541251491717def26975bb93ad504d238d74da6ca080",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B0224",
+      "sf2_prototype_size": 64,
+      "map_name": "ssGobjSetDisableNever",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssModelIsLoaded",
+      "scope": "main_core",
+      "address": "0x800B0A70",
+      "size": 68,
+      "target_sha256": "c7db294b385634cedd7b36ef87ece103c0ac54d45183b015cf758b1f5be27952",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AEF88",
+      "sf2_prototype_size": 68,
+      "map_name": "ssModelIsLoaded",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssSectorOp",
+      "scope": "main_core",
+      "address": "0x800AFF0C",
+      "size": 64,
+      "target_sha256": "445b2d530e7513581acb20f4c9554430a2c3feb96ee85670091d6eaf2105df6a",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gTerrSector": "0x8011F680"
+      },
+      "sf2_prototype_address": "0x800AE424",
+      "sf2_prototype_size": 64,
+      "map_name": "ssSectorOp",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssDistGobjToGobj",
+      "scope": "main_core",
+      "address": "0x800AF9F0",
+      "size": 92,
+      "target_sha256": "2cc534e42b6832e067bc0367b0ced67f0481eddc1db0a7935b57c7508d72d422",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectIDGetPosition": "0x80043F24",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC"
+      },
+      "sf2_prototype_address": "0x800ADEB0",
+      "sf2_prototype_size": 92,
+      "map_name": "ssDistGobjToGobj",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGeneratorBegone",
+      "scope": "main_core",
+      "address": "0x800B1A70",
+      "size": 52,
+      "target_sha256": "39db1c3733d0f5706ae74fb7b28c16ffed12bfb10beb3628e10cface83fcf75b",
+      "source_path": "src/recovered/script_generator_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCDisableGenerator": "0x80080F14",
+        "NPCGeneratorDeactivateNPCsImmediate": "0x80080288"
+      },
+      "sf2_prototype_address": "0x800AFF60",
+      "sf2_prototype_size": 52,
+      "map_name": "ssGeneratorBegone",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssLevelDisableGenerators",
+      "scope": "main_core",
+      "address": "0x800AFC68",
+      "size": 80,
+      "target_sha256": "03fef5bf3e61784f27780176f7ef257d4e9d105ea8fca9b5613eba19f560a726",
+      "source_path": "src/recovered/script_generator_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gNPCGeneratorCount": "0x8011F664",
+        "NPCDisableGenerator": "0x80080F14"
+      },
+      "sf2_prototype_address": "0x800AE128",
+      "sf2_prototype_size": 80,
+      "map_name": "ssLevelDisableGenerators",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGeneratorIsDead",
+      "scope": "main_core",
+      "address": "0x800B0520",
+      "size": 80,
+      "target_sha256": "898bb3132256b6fc010a3ca743a45cb34f89a8e1a4f5d15e3ed9e7852a2e94f8",
+      "source_path": "src/recovered/script_generator_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCGetGeneratorNumRemaining": "0x800801C8",
+        "NPCGetGeneratorNumAlive": "0x800801E4"
+      },
+      "sf2_prototype_address": "0x800AEA38",
+      "sf2_prototype_size": 80,
+      "map_name": "ssGeneratorIsDead",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssTimerIsEqual",
+      "scope": "main_core",
+      "address": "0x800B0400",
+      "size": 40,
+      "target_sha256": "51a07f42a93653e0f784b63738e2d231d91a7f0301980010b8626068fcdd78a5",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AE918",
+      "sf2_prototype_size": 40,
+      "map_name": "ssTimerIsEqual",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssOnScreenTimerStop",
+      "scope": "main_core",
+      "address": "0x800B29B0",
+      "size": 40,
+      "target_sha256": "3fb4143a10758dc9237f3d5e1b4bbda34f8bd41089e17b6ac58bafdcab009f77",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceCountdownAbort": "0x8005CC3C"
+      },
+      "sf2_prototype_address": "0x800B0E84",
+      "sf2_prototype_size": 40,
+      "map_name": "ssOnScreenTimerStop",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssOnScreenTimerStart",
+      "scope": "main_core",
+      "address": "0x800B29D8",
+      "size": 52,
+      "target_sha256": "fcf64e9a8689bb7f40f31df5c40a8a8f187b12c43411ccbab9557fa827afa3be",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelTimerEndCallback": "0x8002DCF4",
+        "InterfaceStartCountdown": "0x8005CB60"
+      },
+      "sf2_prototype_address": "0x800B0EAC",
+      "sf2_prototype_size": 52,
+      "map_name": "ssOnScreenTimerStart",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssObjectiveFailed",
+      "scope": "main_core",
+      "address": "0x800B1EC0",
+      "size": 44,
+      "target_sha256": "18deed035a886eabba2cca391ae3f6e05837f87ead62811f3bd742436bfc7df9",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelMissionFailed": "0x8002DA38"
+      },
+      "sf2_prototype_address": "0x800B0374",
+      "sf2_prototype_size": 44,
+      "map_name": "ssObjectiveFailed",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssParameterFailed",
+      "scope": "main_core",
+      "address": "0x800B2000",
+      "size": 44,
+      "target_sha256": "93f16976ab52ed02b78c6fd9a68aa73d3f5460fb56db0277f96f67894924d50c",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelMissionFailed": "0x8002DA38"
+      },
+      "sf2_prototype_address": "0x800B04D4",
+      "sf2_prototype_size": 44,
+      "map_name": "ssParameterFailed",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssObjectiveFailedFlag",
+      "scope": "main_core",
+      "address": "0x800B1F64",
+      "size": 44,
+      "target_sha256": "cb1768a8e8e1d2db86d375afd6f5ba41926bb273169c610dfbda6705546ef666",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800B0418",
+      "sf2_prototype_size": 44,
+      "map_name": "ssObjectiveFailedFlag",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssParameterAdd",
+      "scope": "main_core",
+      "address": "0x800B202C",
+      "size": 44,
+      "target_sha256": "713cb0673761710215b3f572920a1b32af4fdf94ea0fc5cab69f4fdcde18833e",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800B0500",
+      "sf2_prototype_size": 44,
+      "map_name": "ssParameterAdd",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssParameterRemove",
+      "scope": "main_core",
+      "address": "0x800B2058",
+      "size": 48,
+      "target_sha256": "65e8572cd02e501b34f3327151d9fdd1a3caa0779313bd9ac034bf3e6f0326e3",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800B052C",
+      "sf2_prototype_size": 48,
+      "map_name": "ssParameterRemove",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssXAIsPlaying",
+      "scope": "main_core",
+      "address": "0x800B0324",
+      "size": 52,
+      "target_sha256": "c46e59e22f6f3f9380c0805d370f631fc0b88b8fda9ca7323efd5a78498e2c3a",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysXAGetQuipID": "0x8008D824"
+      },
+      "sf2_prototype_address": "0x800AE83C",
+      "sf2_prototype_size": 52,
+      "map_name": "ssXAIsPlaying",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssScriptEnable",
+      "scope": "main_core",
+      "address": "0x800B2088",
+      "size": 52,
+      "target_sha256": "0f1e93fba593d08e941948a76f1cff5b8dddc188ad877dbba02e2571352f132a",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ssScriptArray": "0x8013C030",
+        "ScriptEnable": "0x800B39E4"
+      },
+      "sf2_prototype_address": "0x800B055C",
+      "sf2_prototype_size": 52,
+      "map_name": "ssScriptEnable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssScriptDisable",
+      "scope": "main_core",
+      "address": "0x800B20BC",
+      "size": 52,
+      "target_sha256": "47ca99bf2cccae8a152e26c117e045a6de2192d7ab99dcd7a7bf39c24d83a137",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ssScriptArray": "0x8013C030",
+        "ScriptDisable": "0x800B3A30"
+      },
+      "sf2_prototype_address": "0x800B0590",
+      "sf2_prototype_size": 52,
+      "map_name": "ssScriptDisable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FindScriptEntry",
+      "scope": "main_core",
+      "address": "0x800B39AC",
+      "size": 56,
+      "target_sha256": "7a38c03f39ae835525377d8acbc510575a2d0007d11093a3ca1b8825c2affd60",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssScriptList": "0x8011F304"
+      },
+      "sf2_prototype_address": "0x800B1DC8",
+      "sf2_prototype_size": 56,
+      "map_name": "FindScriptEntry",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SubtitleStart",
+      "scope": "main_core",
+      "address": "0x800B2D6C",
+      "size": 52,
+      "target_sha256": "f653bf09d78cfdc7ba363fa16ff60e344ad8a56f7523cd7c1c0e709dd8421325",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSubtitleXAPlaying": "0x8011F344",
+        "iSubtitle": "0x800B2E74"
+      },
+      "sf2_prototype_address": "0x800B122C",
+      "sf2_prototype_size": 52,
+      "map_name": "SubtitleStart",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SubtitleContinue",
+      "scope": "main_core",
+      "address": "0x800B2DA0",
+      "size": 68,
+      "target_sha256": "1902cc93ec7d61b51e5631bd1553f1484fb9cd076478bc4bf1ed168130262e0f",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSubtitleXAPlaying": "0x8011F344",
+        "iSubtitle": "0x800B2E74"
+      },
+      "sf2_prototype_address": "0x800B1260",
+      "sf2_prototype_size": 68,
+      "map_name": "SubtitleContinue",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeIsNear",
+      "scope": "main_core",
+      "address": "0x800B05E8",
+      "size": 72,
+      "target_sha256": "2ca8dd9caa6d328214774d828bc8f318fa7ebaba5e260f526942b9f66c04f655",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "ssDistGobjToGobj": "0x800AF9F0"
+      },
+      "sf2_prototype_address": "0x800AEB00",
+      "sf2_prototype_size": 72,
+      "map_name": "ssGabeIsNear",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssSceneryOp",
+      "scope": "main_core",
+      "address": "0x800B28E8",
+      "size": 76,
+      "target_sha256": "d1cfb84abeabb4f961b3b6505cd6e8250fc2191246a56d8439e313e1b9fb59db",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSceneryId": "0x8011F310",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0DBC",
+      "sf2_prototype_size": 76,
+      "map_name": "ssSceneryOp",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ScriptEnable",
+      "scope": "main_core",
+      "address": "0x800B39E4",
+      "size": 76,
+      "target_sha256": "f135ef49fcf472ef4c82e4af20d25b945594312a0cb86bbe54928c4c201ec3aa",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "FindScriptEntry": "0x800B39AC",
+        "EGSListAdd": "0x80025C3C",
+        "iScriptEvent": "0x800B36A0",
+        "ssScriptList": "0x8011F304"
+      },
+      "sf2_prototype_address": "0x800B1E00",
+      "sf2_prototype_size": 76,
+      "map_name": "ScriptEnable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNightVision",
+      "scope": "main_core",
+      "address": "0x800B285C",
+      "size": 84,
+      "target_sha256": "9df17592548b4d0c79c1bae6a35d3c9c42d631361b5863d94eab8f375cb263fd",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x800B0D30",
+      "sf2_prototype_size": 84,
+      "map_name": "ssNightVision",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ScriptDisable",
+      "scope": "main_core",
+      "address": "0x800B3A30",
+      "size": 84,
+      "target_sha256": "b0f07b169021005b597bbe6c97643688d29a1e51f82df6cdfb1d63bdd61c3e04",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "FindScriptEntry": "0x800B39AC",
+        "EGSListRemove": "0x80025D3C",
+        "ssScriptListChanged": "0x8011F30A",
+        "iScriptEvent": "0x800B36A0",
+        "ssScriptList": "0x8011F304"
+      },
+      "sf2_prototype_address": "0x800B1E4C",
+      "sf2_prototype_size": 84,
+      "map_name": "ScriptDisable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundGetSongVolPan",
+      "scope": "main_core",
+      "address": "0x8008D738",
+      "size": 44,
+      "target_sha256": "d985b7b517f0bbb269d4f25aed7232bd1b6d7291ff6f7364b0794facb133a7c4",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iSndCalcVolPan": "0x8008CDD0"
+      },
+      "sf2_prototype_address": "0x8008BDFC",
+      "sf2_prototype_size": 44,
+      "map_name": "SysSoundGetSongVolPan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundClearQueuedInterrupt",
+      "scope": "main_core",
+      "address": "0x8008E200",
+      "size": 44,
+      "target_sha256": "5f5b58c3933552d60566ddce33de30891b62cd503fad6b52dea376612c6cc486",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iSndQueueXACB": "0x8008DB48",
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x8008C730",
+      "sf2_prototype_size": 44,
+      "map_name": "SysSoundClearQueuedInterrupt",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundPlaySongVolPan",
+      "scope": "main_core",
+      "address": "0x8008D764",
+      "size": 60,
+      "target_sha256": "4f208084ccbeb3c5dbf5bb8f466b8c1a37dfa60ec32d0387547939280bdb6425",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndBankList": "0x80134CF4",
+        "snd_PlaySoundVolPan": "0x800F9F68"
+      },
+      "sf2_prototype_address": "0x8008BE28",
+      "sf2_prototype_size": 60,
+      "map_name": "SysSoundPlaySongVolPan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iSndXAFrameCB",
+      "scope": "main_core",
+      "address": "0x8008D834",
+      "size": 72,
+      "target_sha256": "842534ac2954b42b5a846bd28177c45166ac809cfa24a93645dc575fbc072c83",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x8008BEF8",
+      "sf2_prototype_size": 72,
+      "map_name": "iSndXAFrameCB",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysStopGobjXA",
+      "scope": "main_core",
+      "address": "0x8008E050",
+      "size": 80,
+      "target_sha256": "bd5af45e2bb228990257d500b632a01ef9b03ffaf370dea6fb578c0af6a56300",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysSoundIsXAPlaying": "0x8008D804",
+        "mSndCallbackInfo": "0x80134D1C",
+        "SysStopXA": "0x8008DF60"
+      },
+      "sf2_prototype_address": "0x8008C5A8",
+      "sf2_prototype_size": 80,
+      "map_name": "SysStopGobjXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysPauseSound",
+      "scope": "main_core",
+      "address": "0x8008D7A0",
+      "size": 100,
+      "target_sha256": "6ed05f129c1903d35ba584f11f84446a695a175e6de263706b735fabd68dd0e3",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mPeriodicDelay": "0x8011F1C0",
+        "mPeriodicSndBankIndex": "0x8011F910",
+        "mPeriodicSongIndex": "0x8011F920",
+        "SysStopSong": "0x8008D4B8",
+        "snd_PauseAllSound": "0x800FD5A0",
+        "snd_UnpauseAllSound": "0x800FD5D8"
+      },
+      "sf2_prototype_address": "0x8008BE64",
+      "sf2_prototype_size": 100,
+      "map_name": "SysPauseSound",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "GSAddAnim",
+      "scope": "main_core",
+      "address": "0x800A3790",
+      "size": 44,
+      "target_sha256": "bfe8a6424f131234b81a90aa2656d53b53c217c77d7506cff38da11d1ca5d8b4",
+      "source_path": "src/recovered/game_object_activate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCameraArray": "0x80120900",
+        "EGSDisplayAddAnim": "0x80012CD4"
+      },
+      "sf2_prototype_address": "0x800A1A28",
+      "sf2_prototype_size": 44,
+      "map_name": "GSAddAnim",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "GSDeleteAnim",
+      "scope": "main_core",
+      "address": "0x800A37BC",
+      "size": 44,
+      "target_sha256": "8d8e962e098a9c6898818f5e483a40f5cf0b389795aae5c114cb80dffd507cfe",
+      "source_path": "src/recovered/game_object_activate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCameraArray": "0x80120900",
+        "EGSDisplayDeleteAnim": "0x80012D70"
+      },
+      "sf2_prototype_address": "0x800A1A54",
+      "sf2_prototype_size": 44,
+      "map_name": "GSDeleteAnim",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextRemoveString",
+      "scope": "main_core",
+      "address": "0x800A716C",
+      "size": 56,
+      "target_sha256": "8c404bbe8ad2451beb5077ab31cc0f63d4b2d01e56664288e7f99fce00bca7d2",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718",
+        "iTextRemoveString": "0x800A71A4",
+        "iMaybeTextUpdate": "0x800A566C"
+      },
+      "sf2_prototype_address": "0x800A5438",
+      "sf2_prototype_size": 56,
+      "map_name": "TextRemoveString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextMoveString",
+      "scope": "main_core",
+      "address": "0x800A73E8",
+      "size": 72,
+      "target_sha256": "35ad8f0372a89b71c088bd3eb8ddf7529d792aadd2f6d9d48b0244d233f9efe3",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718",
+        "iMoveString": "0x800A5930"
+      },
+      "sf2_prototype_address": "0x800A569C",
+      "sf2_prototype_size": 72,
+      "map_name": "TextMoveString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextStringRect",
+      "scope": "main_core",
+      "address": "0x800A76C8",
+      "size": 68,
+      "target_sha256": "5b5032bc9aa7943739e2db543e4ecd676ae2a3fefea56208eb3774ed1b6642f7",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718",
+        "iTextStringRect": "0x800A7520"
+      },
+      "sf2_prototype_address": "0x800A597C",
+      "sf2_prototype_size": 68,
+      "map_name": "TextStringRect",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextStringMakeNoise",
+      "scope": "main_core",
+      "address": "0x800A7390",
+      "size": 88,
+      "target_sha256": "8f14ab0362bacfb04421ed5dd48903d306a20dc07e9cbf3c125630fdfea8d24d",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718"
+      },
+      "sf2_prototype_address": "0x800A5644",
+      "sf2_prototype_size": 88,
+      "map_name": "TextStringMakeNoise",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextSetStringIntensity",
+      "scope": "main_core",
+      "address": "0x800A8010",
+      "size": 88,
+      "target_sha256": "03ff727d818c07debee51a48348392376229dc7ba799f636dc5854c5e9d171f4",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718",
+        "iMaybeTextUpdate": "0x800A566C"
+      },
+      "sf2_prototype_address": "0x800A6300",
+      "sf2_prototype_size": 88,
+      "map_name": "TextSetStringIntensity",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringMissionFailedMsg",
+      "scope": "main_core",
+      "address": "0x800A9CEC",
+      "size": 40,
+      "target_sha256": "61ab30f11435e7854667a2ee4b3227a882d86ef813bef2bfdb1d505c5fc1b85d",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gStringTable": "0x80138554",
+        "LevelMissionStatusMsg": "0x8002DD80"
+      },
+      "sf2_prototype_address": "0x800A7F08",
+      "sf2_prototype_size": 40,
+      "map_name": "StringMissionFailedMsg",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringInitMessages",
+      "scope": "main_core",
+      "address": "0x800A9E68",
+      "size": 56,
+      "target_sha256": "a87c3b7abea61b2558e75775f34cf47db2575b98e3bf99e7d00fe8961e035753",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mStringSubObjectiveInfo": "0x80138544"
+      },
+      "sf2_prototype_address": "0x800A8084",
+      "sf2_prototype_size": 56,
+      "map_name": "StringInitMessages",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringObjectiveMsg",
+      "scope": "main_core",
+      "address": "0x800A9CA8",
+      "size": 68,
+      "target_sha256": "cb8f49ccd8eec261c10ef41051795ae6235ccc5cfcb96ae82ad4b777055c65a7",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gStringTable": "0x80138554"
+      },
+      "sf2_prototype_address": "0x800A7EC4",
+      "sf2_prototype_size": 68,
+      "map_name": "StringObjectiveMsg",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iPickupEquipSound",
+      "scope": "main_core",
+      "address": "0x800AB9F0",
+      "size": 44,
+      "target_sha256": "22eb0042cd86a32f66dec60638395e52801c4229e37ebb107144ecc0245a571d",
+      "source_path": "src/recovered/pickup_equip_sound.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPlaySong": "0x8008D21C"
+      },
+      "sf2_prototype_address": "0x800A9C8C",
+      "sf2_prototype_size": 44,
+      "map_name": "iPickupEquipSound",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "PickupObjectOpenCrate",
+      "scope": "main_core",
+      "address": "0x800ABB14",
+      "size": 84,
+      "target_sha256": "95e942c1677be2b0519c79faf8f57bc5f5f8033ec8ae2f4e3a2fe8d14e2db03f",
+      "source_path": "src/recovered/pickup_equip_sound.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "iPickupFromCrate": "0x800ABA1C",
+        "SysExeTickQueueTimer": "0x8002C5EC"
+      },
+      "sf2_prototype_address": "0x800A9DB0",
+      "sf2_prototype_size": 84,
+      "map_name": "PickupObjectOpenCrate",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SaveIsPlayerVirginal",
+      "scope": "main_core",
+      "address": "0x800AE2D4",
+      "size": 52,
+      "target_sha256": "486675bbbe89ca1e27f3e939ed0ca7dc7f7eb5e838db8b464430dd3aae8e2787",
+      "source_path": "src/recovered/save_player_virginal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSysInfo": "0x8012B02C",
+        "mSolData": "0x80138808"
+      },
+      "sf2_prototype_address": "0x800AC8C0",
+      "sf2_prototype_size": 52,
+      "map_name": "SaveIsPlayerVirginal",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SaveGetHighestLevel",
+      "scope": "main_core",
+      "address": "0x800AE288",
+      "size": 76,
+      "target_sha256": "2ef1cc092d4e6713e818198da1664cce9946d4314cbf85cd036e90049adca9de",
+      "source_path": "src/recovered/save_player_virginal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSysInfo": "0x8012B02C",
+        "mLevelData": "0x8013A238"
+      },
+      "sf2_prototype_address": "0x800AC874",
+      "sf2_prototype_size": 76,
+      "map_name": "SaveGetHighestLevel",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SaveReturnToSOL",
+      "scope": "main_core",
+      "address": "0x800ACF74",
+      "size": 80,
+      "target_sha256": "1e79b05367194e462991fb1bfb1c5900c360198cc0930a0186c289e9e830d116",
+      "source_path": "src/recovered/save_player_virginal.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mPlayerData": "0x8013A198",
+        "gSysInfo": "0x8012B02C",
+        "mSolData": "0x80138808",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "sf2_prototype_address": "0x800AB410",
+      "sf2_prototype_size": 80,
+      "map_name": "SaveReturnToSOL",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SaveSOLState",
+      "scope": "main_core",
+      "address": "0x800ACFC4",
+      "size": 80,
+      "target_sha256": "c79a1644a28e75b525961c495de4fdfa5a889a0909dfba95dbcb1e93b6d8859f",
+      "source_path": "src/recovered/save_player_virginal.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mPlayerData": "0x8013A198",
+        "gSysInfo": "0x8012B02C",
+        "mSolData": "0x80138808",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "sf2_prototype_address": "0x800AB460",
+      "sf2_prototype_size": 80,
+      "map_name": "SaveSOLState",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TerrainFuckWithMyHead",
+      "scope": "main_core",
+      "address": "0x800A39C4",
+      "size": 60,
+      "target_sha256": "f2252731c9a3a900115582a456c4924b497489c0a27cd4bf9cb2068ba433ba3b",
+      "source_path": "src/recovered/terrain_teleport.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovementGobjTeleport": "0x8006AB40",
+        "movementExecuteResetFunction_ByDirection": "0x8006AE8C"
+      },
+      "sf2_prototype_address": "0x800A1C98",
+      "sf2_prototype_size": 60,
+      "map_name": "TerrainFuckWithMyHead",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssCameraSector",
+      "scope": "main_core",
+      "address": "0x800B2748",
+      "size": 60,
+      "target_sha256": "f4929bf03783f008901a49243694035fb99100b10fb52e30b4e8ea1a5177173d",
+      "source_path": "src/recovered/script_camera_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0C1C",
+      "sf2_prototype_size": 60,
+      "map_name": "ssCameraSector",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssCameraObjectOn",
+      "scope": "main_core",
+      "address": "0x800B2784",
+      "size": 60,
+      "target_sha256": "ed22296e90954490ff5e36a13dfaf140c8800798043e8ddfcd4bf17a38250877",
+      "source_path": "src/recovered/script_camera_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0C58",
+      "sf2_prototype_size": 60,
+      "map_name": "ssCameraObjectOn",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssCameraObjectOff",
+      "scope": "main_core",
+      "address": "0x800B27C0",
+      "size": 60,
+      "target_sha256": "8c90419b0571eb3cb582ff2c2a3e9a68de0972a2bc7f44285a355c6696ee5ea0",
+      "source_path": "src/recovered/script_camera_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0C94",
+      "sf2_prototype_size": 60,
+      "map_name": "ssCameraObjectOff",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssCameraLens",
+      "scope": "main_core",
+      "address": "0x800B27FC",
+      "size": 60,
+      "target_sha256": "6cfca5031b3cd5488153f940148baf7220777bcd6a26a097804850c64f8412d9",
+      "source_path": "src/recovered/script_camera_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0CD0",
+      "sf2_prototype_size": 60,
+      "map_name": "ssCameraLens",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssHelicopterAttachNpc",
+      "scope": "main_core",
+      "address": "0x800B2974",
+      "size": 60,
+      "target_sha256": "fb97c9bd606fd0b6d220c57288f3a5b2808de68b7e86bc6b7f89aa374e88d617",
+      "source_path": "src/recovered/script_camera_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0E48",
+      "sf2_prototype_size": 60,
+      "map_name": "ssHelicopterAttachNpc",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssMonitorOn",
+      "scope": "main_core",
+      "address": "0x800B2700",
+      "size": 72,
+      "target_sha256": "ab32ef72f4f96abc91659ae9391d8ecc184c94477c3c27dafedd0583a49f114e",
+      "source_path": "src/recovered/script_camera_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0BD4",
+      "sf2_prototype_size": 72,
+      "map_name": "ssMonitorOn",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_Floor",
+      "scope": "main_core",
+      "address": "0x80093AE0",
+      "size": 64,
+      "target_sha256": "e364fa252ba1272ce4592927969244ae41808f8021941408af14bea3bb10b2c7",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CollisionGobjBasicUpdate_LOS": "0x80093CB4",
+        "iCollisionGobjBasicUpdate_Floor": "0x80093530"
+      },
+      "sf2_prototype_address": "0x80091DF4",
+      "sf2_prototype_size": 64,
+      "map_name": "CollisionGobjBasicUpdate_Floor",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjReleaseModeGrabCAS",
+      "scope": "main_core",
+      "address": "0x800911C4",
+      "size": 92,
+      "target_sha256": "d0fa19af3eb00f519ab6123bc3037811e4a0a04014f1c269d769151edae6fb40",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "MovementGobjDetachFromParent": "0x80067344",
+        "CollisionGobjSetModeGrab": "0x80090204"
+      },
+      "sf2_prototype_address": "0x8008F4D8",
+      "sf2_prototype_size": 92,
+      "map_name": "CollisionGobjReleaseModeGrabCAS",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCobjInfoAdd",
+      "scope": "main_core",
+      "address": "0x8009734C",
+      "size": 80,
+      "target_sha256": "18442d222c31c60c77eb3a6cc5d974f71292636b9b78f06b40fc57572029ee05",
+      "source_path": "src/recovered/cobj_remove_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80095640",
+      "sf2_prototype_size": 80,
+      "map_name": "iCobjInfoAdd",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageShowFlakJacketMsg",
+      "scope": "main_core",
+      "address": "0x800892D4",
+      "size": 80,
+      "target_sha256": "30ba35d33a06bc72503acfcc5ee18827087f28a975b49997b4f21bf47021c25c",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gUseMsgs": "0x80138304",
+        "InterfaceAddMarker": "0x80061464"
+      },
+      "sf2_prototype_address": "0x80087C40",
+      "sf2_prototype_size": 80,
+      "map_name": "DamageShowFlakJacketMsg",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageShowTerrainBulletHole",
+      "scope": "main_core",
+      "address": "0x8008B248",
+      "size": 96,
+      "target_sha256": "26fdd80f186ca647f52549348fcc76dc2b695f453ff8bcf9c13645fbc8c54c72",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "BulletTextureGet": "0x80056CD0",
+        "EGSDisplayRegisterDamage": "0x80016DA4"
+      },
+      "sf2_prototype_address": "0x80089AD4",
+      "sf2_prototype_size": 96,
+      "map_name": "DamageShowTerrainBulletHole",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iFriendlySolveForYOn2dLine",
+      "scope": "main_core",
+      "address": "0x800BBA5C",
+      "size": 96,
+      "target_sha256": "012d078419334461f0b69684715ccd5da01ea59da39f78e2639faff3d2e4a5aa",
+      "source_path": "src/recovered/friendly_edge_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B9AFC",
+      "sf2_prototype_size": 96,
+      "map_name": "iFriendlySolveForYOn2dLine",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "EGSLensFlareUpdateCamera",
+      "scope": "main_core",
+      "address": "0x800BEF24",
+      "size": 84,
+      "target_sha256": "ce80d9e4a9326ba3ad093efa546be9c488dfd25a99c27720091ebba967d7dea8",
+      "source_path": "src/recovered/lens_flare_update.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses": "0x800BE58C",
+        "iEGSLensFlareCalculatePositionsAndRegisterInDisplay": "0x800BEB28",
+        "EGSListFlush": "0x80025DE8"
+      },
+      "sf2_prototype_address": "0x800BCF58",
+      "sf2_prototype_size": 84,
+      "map_name": "EGSLensFlareUpdateCamera",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjEnable",
+      "scope": "main_core",
+      "address": "0x800B1AC4",
+      "size": 100,
+      "target_sha256": "756b0f19ccd8ff047fee3771b08af74fef4b648aa80d1a4819ba065d579a1b9d",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800AFFB4",
+      "sf2_prototype_size": 100,
+      "map_name": "ssGobjEnable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjDisable",
+      "scope": "main_core",
+      "address": "0x800B1B28",
+      "size": 100,
+      "target_sha256": "6b390fb32943ab1e81deacd9f0337c4daa6b40216b7d1a87ecad79e93ed98efe",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B0018",
+      "sf2_prototype_size": 100,
+      "map_name": "ssGobjDisable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjDamage",
+      "scope": "main_core",
+      "address": "0x800B1B8C",
+      "size": 76,
+      "target_sha256": "24e8415bbd9d1b117be9010ca2edeee9de1db86b333ae5f7bcee3bbe7ed24bf0",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "DamageGOBJ": "0x8008B484"
+      },
+      "sf2_prototype_address": "0x800B007C",
+      "sf2_prototype_size": 76,
+      "map_name": "ssGobjDamage",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGobjLookAt",
+      "scope": "main_core",
+      "address": "0x800B1D64",
+      "size": 84,
+      "target_sha256": "9b2ae1137e4e633cbb9f434d3f11fcc17899a9d9f84d4d6f4dc6a3b4a3ac83ef",
+      "source_path": "src/recovered/script_gobj_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "MovementGobjTeleport": "0x8006AB40",
+        "movementExecuteResetFunction_ByXZLookAtGobj": "0x8006B000"
+      },
+      "sf2_prototype_address": "0x800B0298",
+      "sf2_prototype_size": 84,
+      "map_name": "ssGobjLookAt",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SubtitleXAStart",
+      "scope": "main_core",
+      "address": "0x800B30F0",
+      "size": 104,
+      "target_sha256": "17f19b6d429c8f113621d5a85d568b03fd26ca1ee5f7830e4537e947f12deb78",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssQueuedSubtitleText": "0x8011F348",
+        "ssSubtitleXAPlaying": "0x8011F344",
+        "ssThisXA": "0x8011F312",
+        "ssSubtitleText": "0x8013BF30",
+        "strcpy": "0x800F8258",
+        "ssSubtitleFrames": "0x8011F9D8",
+        "iSubtitle": "0x800B2E74"
+      },
+      "sf2_prototype_address": "0x800B1540",
+      "sf2_prototype_size": 104,
+      "map_name": "SubtitleXAStart",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ScriptEvent",
+      "scope": "main_core",
+      "address": "0x800B38B0",
+      "size": 112,
+      "target_sha256": "b39f0e8d41f2d006816b656abdddf1e35f1c6c8c33ed21b5d6348bcbd9c5fccd",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssScriptList": "0x8011F304",
+        "ssScriptListChanged": "0x8011F30A",
+        "iScriptEvent": "0x800B36A0"
+      },
+      "sf2_prototype_address": "0x800B1CCC",
+      "sf2_prototype_size": 112,
+      "map_name": "ScriptEvent",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FindScriptByName",
+      "scope": "main_core",
+      "address": "0x800B3920",
+      "size": 140,
+      "target_sha256": "20b1c70c16814997538d5af34fd395f91d0c3473c6b38366a62a473282b6a4a5",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssScriptCount": "0x8011FA14",
+        "ssScriptArray": "0x8013C030",
+        "strcmp": "0x800F8248"
+      },
+      "sf2_prototype_address": "0x800B1D3C",
+      "sf2_prototype_size": 140,
+      "map_name": "FindScriptByName",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssProbIsPct",
+      "scope": "main_core",
+      "address": "0x800B07DC",
+      "size": 104,
+      "target_sha256": "236c3479cc12db4cbb75c06cc3ea24211b20921a780a6c1da544180faa1d209b",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "rand": "0x800F41F0"
+      },
+      "sf2_prototype_address": "0x800AECF4",
+      "sf2_prototype_size": 104,
+      "map_name": "ssProbIsPct",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssObjectiveIsCompleted",
+      "scope": "main_core",
+      "address": "0x800B0428",
+      "size": 56,
+      "target_sha256": "732cd82bdfb3ed083e12f85dce4a117c7abce03b056ed23c86994598b91626d7",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800AE940",
+      "sf2_prototype_size": 56,
+      "map_name": "ssObjectiveIsCompleted",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssObjectiveIsFailed",
+      "scope": "main_core",
+      "address": "0x800B0630",
+      "size": 56,
+      "target_sha256": "6e837874edffa76ac8000a1c1a0844e5bf974eae3f35714c9dd77f7ba1eb8e65",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800AEB48",
+      "sf2_prototype_size": 56,
+      "map_name": "ssObjectiveIsFailed",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssParameterIsFailed",
+      "scope": "main_core",
+      "address": "0x800B0668",
+      "size": 56,
+      "target_sha256": "9443972d74940c2cd033c18eca05ad78c0c39cdd4a491a5d27ad422dc91cd148",
+      "source_path": "src/recovered/script_misc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800AEB80",
+      "sf2_prototype_size": 56,
+      "map_name": "ssParameterIsFailed",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringReplaceContactMeiXingMsg",
+      "scope": "main_core",
+      "address": "0x800A9F58",
+      "size": 108,
+      "target_sha256": "33e82508d1b4771ec444dca9d1928b5081918f4480e065b6a686ce4dc316a327",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gContactLianXingMsgH": "0x8011F2E0",
+        "TextIsStringShowing": "0x800A7258",
+        "TextRemoveString": "0x800A716C",
+        "InterfaceMessage": "0x800613D4",
+        "TextStringMakeNoise": "0x800A7390"
+      },
+      "sf2_prototype_address": "0x800A8174",
+      "sf2_prototype_size": 108,
+      "map_name": "StringReplaceContactMeiXingMsg",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringTakeObjectMsg",
+      "scope": "main_core",
+      "address": "0x800A9C30",
+      "size": 120,
+      "target_sha256": "984415276dd51ea9351a17973246e99c03cfdaf923b58f60c434a009a4b7fcef",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gUseMsgs": "0x80138304"
+      },
+      "sf2_prototype_address": "0x800A7E4C",
+      "sf2_prototype_size": 120,
+      "map_name": "StringTakeObjectMsg",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringObjectiveObjectsRemaining",
+      "scope": "main_core",
+      "address": "0x800A9E1C",
+      "size": 76,
+      "target_sha256": "dc43487e2cd818d7cfa4181ece0de49bc960f5cba3059632dd9c05bac2836801",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sprintf": "0x800F045C"
+      },
+      "sf2_prototype_address": "0x800A8038",
+      "sf2_prototype_size": 76,
+      "map_name": "StringObjectiveObjectsRemaining",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssLevelDisableNPCs",
+      "scope": "main_core",
+      "address": "0x800AFBF0",
+      "size": 120,
+      "target_sha256": "0f4c85044a135ada02be030152efb35a4e843c92d2b9117f7da0725cc0aae88f",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x8011F564",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AE0B0",
+      "sf2_prototype_size": 120,
+      "map_name": "ssLevelDisableNPCs",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFakeMakeCop",
+      "scope": "main_core",
+      "address": "0x800B1888",
+      "size": 168,
+      "target_sha256": "bd097c5dbd535385cd832d8ad7d52650a1df767f6ab06d7ec9dfbe658f99463e",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800AFD78",
+      "sf2_prototype_size": 168,
+      "map_name": "ssNpcFakeMakeCop",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcCrouch",
+      "scope": "main_core",
+      "address": "0x800B13B4",
+      "size": 196,
+      "target_sha256": "3f6b841c8437a5f67ff07689c72389e1f7d26df8d408aab7948ec389fe5dacc4",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "CASRequestAction": "0x80042CF4",
+        "npcCrouchRelease": "0x80087758"
+      },
+      "sf2_prototype_address": "0x800AF8A4",
+      "sf2_prototype_size": 196,
+      "map_name": "ssNpcCrouch",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFollowGabe",
+      "scope": "main_core",
+      "address": "0x800B1478",
+      "size": 204,
+      "target_sha256": "0aeeeb40643349d3942af694d93634e8e3bd0b5a60a1ec0ba557188d5d8ab3c6",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "npcCrouchRelease": "0x80087758"
+      },
+      "sf2_prototype_address": "0x800AF968",
+      "sf2_prototype_size": 204,
+      "map_name": "ssNpcFollowGabe",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcRun",
+      "scope": "main_core",
+      "address": "0x800B12CC",
+      "size": 84,
+      "target_sha256": "dfb0bd431f1a07bbfd4dfe27b458a3767ad49fc8e27e07d96fa732e006d78952",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF7BC",
+      "sf2_prototype_size": 84,
+      "map_name": "ssNpcRun",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcWalk",
+      "scope": "main_core",
+      "address": "0x800B135C",
+      "size": 88,
+      "target_sha256": "2b90fd5a2fb671d97aec5169b3c5621bff111f4c2c4eb19f5322a29e2093294b",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF84C",
+      "sf2_prototype_size": 88,
+      "map_name": "ssNpcWalk",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcDestinationPoint",
+      "scope": "main_core",
+      "address": "0x800B15C0",
+      "size": 132,
+      "target_sha256": "6f0398681f973cf14aba63281168adb0884f81cfd4dfbe8674c9d68758baf101",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AFAB0",
+      "sf2_prototype_size": 132,
+      "map_name": "ssNpcDestinationPoint",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetTargetNormal",
+      "scope": "main_core",
+      "address": "0x800B1100",
+      "size": 152,
+      "target_sha256": "c9f4e1314a91724d8a4042ca82c9dff18ac75e077ebf3335804d6e36c21d59d7",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF5F0",
+      "sf2_prototype_size": 152,
+      "map_name": "ssNpcSetTargetNormal",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcGetAmmoCountFcn",
+      "scope": "main_core",
+      "address": "0x800B16B4",
+      "size": 60,
+      "target_sha256": "55aae55c54a984aaf71ce20a70ef913b922bf891d7e4534f8da4a4bb874955b4",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray_far": "0x8011EEFC",
+        "WeaponGetTotalAmmoCount": "0x80064A48",
+        "ssData": "0x8011FA0C"
+      },
+      "sf2_prototype_address": "0x800AFBA4",
+      "sf2_prototype_size": 60,
+      "map_name": "ssNpcGetAmmoCountFcn",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "EGSCollideGetTransformedBox",
+      "scope": "main_core",
+      "address": "0x8008EE30",
+      "size": 104,
+      "target_sha256": "ca6193b18e7a51251f43676e87a7936c3bd4fd2a615f2c395a40c91ac0075404",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSCollideGetUntransformedBox": "0x8008EC4C",
+        "EGSFrameGetMatrix": "0x80024684",
+        "collideTransformBox": "0x8008ECA0"
+      },
+      "sf2_prototype_address": "0x8008D310",
+      "sf2_prototype_size": 104,
+      "map_name": "EGSCollideGetTransformedBox",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCollisionGetIntersectSphere2Face",
+      "scope": "main_core",
+      "address": "0x800B5BB4",
+      "size": 124,
+      "target_sha256": "877d0bd248561fc434aa7ecfb5566642cf4d77ca95c05a19845b3e5d401ae253",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGetIntersectSphere2FacePlane": "0x800B5728",
+        "iCollisionIsIntersectPoint2CoplanarFace": "0x800B42F4",
+        "iCollisionCalculateRelocation": "0x800B4034"
+      },
+      "sf2_prototype_address": "0x800B401C",
+      "sf2_prototype_size": 124,
+      "map_name": "iCollisionGetIntersectSphere2Face",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCollisionPhysicsGetKineticFrictionForce",
+      "scope": "main_core",
+      "address": "0x80096930",
+      "size": 244,
+      "target_sha256": "72a6f730d0ef8aa77d615062d4d602b98e420dac246393b47b2c39d5874c2f6a",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x80022A18",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "sf2_prototype_address": "0x80094C1C",
+      "sf2_prototype_size": 244,
+      "map_name": "iCollisionPhysicsGetKineticFrictionForce",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "EGSCollideGetUntransformedBox",
+      "scope": "main_core",
+      "address": "0x8008EC4C",
+      "size": 84,
+      "target_sha256": "324335d4d58c4c84289ef0104a1c6778a0fee72304e465a911a213b5098afc59",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSAnimGetBox": "0x80017E3C"
+      },
+      "sf2_prototype_address": "0x8008D12C",
+      "sf2_prototype_size": 84,
+      "map_name": "EGSCollideGetUntransformedBox",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjGetInfo",
+      "scope": "main_core",
+      "address": "0x8008F844",
+      "size": 52,
+      "target_sha256": "666a8596dc6fd7625e44c7809be64bf235a34e4bbcba027d5b6a8b9ff6875f74",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008DD24",
+      "sf2_prototype_size": 52,
+      "map_name": "CollisionGobjGetInfo",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjBasicInit",
+      "scope": "main_core",
+      "address": "0x8008FBA4",
+      "size": 120,
+      "target_sha256": "7b887616d5c838c9e0ea9b733a45c01ef5b1d75ed0762079ff6f203d5402fab9",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008DEB8",
+      "sf2_prototype_size": 120,
+      "map_name": "CollisionGobjBasicInit",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCollisionINTVectorModulus",
+      "scope": "main_core",
+      "address": "0x800B42A0",
+      "size": 84,
+      "target_sha256": "03a636c4380f2a0d4caf552ecb22e6985eb550b8726989bb167658b6b5a8f060",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F63A4"
+      },
+      "sf2_prototype_address": "0x800B271C",
+      "sf2_prototype_size": 84,
+      "map_name": "iCollisionINTVectorModulus",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCollisionPhysicsFaceGetFrictionForceValue",
+      "scope": "main_core",
+      "address": "0x800968DC",
+      "size": 84,
+      "target_sha256": "b0b38ccf89a8b104b4e02dfea37250f7104ec262ee0b8b19ab1c84fdb432adec",
+      "source_path": "src/recovered/collision_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x80022A18",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x80094BC8",
+      "sf2_prototype_size": 84,
+      "map_name": "iCollisionPhysicsFaceGetFrictionForceValue",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SoundStopAmbientsBeforeEOLM",
+      "scope": "main_core",
+      "address": "0x8008EBD8",
+      "size": 116,
+      "target_sha256": "8fa188aebe9e0ce48e7be1106b90e07da226894d1a0ec1eb9a5c00021f57ecb9",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelEOLMSounds": "0x80134E68",
+        "SysStopSong": "0x8008D4B8"
+      },
+      "sf2_prototype_address": "0x8008D0B8",
+      "sf2_prototype_size": 116,
+      "map_name": "SoundStopAmbientsBeforeEOLM",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SoundStartAmbientsAfterSOLM",
+      "scope": "main_core",
+      "address": "0x8008EB2C",
+      "size": 172,
+      "target_sha256": "4bbfa05475986505079b5df862fe47ea42a45f360d928769b1172d819ede6bd7",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelSOLMSounds": "0x80134E84",
+        "SysPlaySong": "0x8008D21C",
+        "SysSoundPlayPeriodicSong": "0x8008EAB8"
+      },
+      "sf2_prototype_address": "0x8008D00C",
+      "sf2_prototype_size": 172,
+      "map_name": "SoundStartAmbientsAfterSOLM",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextChangeStringDuration",
+      "scope": "main_core",
+      "address": "0x800A78C0",
+      "size": 120,
+      "target_sha256": "17d33c587b5fb5392c5e207bc57dfba587198c6fdd4c485d96d128d8b2253845",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718",
+        "gSystemTick": "0x8011F668",
+        "iMaybeTextUpdate": "0x800A566C"
+      },
+      "sf2_prototype_address": "0x800A5B74",
+      "sf2_prototype_size": 120,
+      "map_name": "TextChangeStringDuration",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextSetStringJustification",
+      "scope": "main_core",
+      "address": "0x800A7430",
+      "size": 132,
+      "target_sha256": "7da3096ae8bbff603a9bb5c40f7ff2056a5177a3258dd8aae28e235737272209",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718",
+        "iPlaceString": "0x800A5758"
+      },
+      "sf2_prototype_address": "0x800A56E4",
+      "sf2_prototype_size": 132,
+      "map_name": "TextSetStringJustification",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextAddMovableString",
+      "scope": "main_core",
+      "address": "0x800A70D8",
+      "size": 148,
+      "target_sha256": "1ac3d5f5faf3c8f12caf6d5e5e05e7f50e08c5a2d0ff6f9ada292931e3fbc43f",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "iTextAddStringCommon": "0x800A6350",
+        "iGetString": "0x800A5718",
+        "EGSListAdd": "0x80025C3C",
+        "mPersistentText": "0x8011F260"
+      },
+      "sf2_prototype_address": "0x800A53A4",
+      "sf2_prototype_size": 148,
+      "map_name": "TextAddMovableString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextShowStringNow",
+      "scope": "main_core",
+      "address": "0x800A730C",
+      "size": 132,
+      "target_sha256": "e3480b9379ed58effdcd7e8d49e7d3b6ebb41042a0007150fd7d34f823e06615",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718"
+      },
+      "sf2_prototype_address": "0x800A55C0",
+      "sf2_prototype_size": 132,
+      "map_name": "TextShowStringNow",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextAddPersistentString",
+      "scope": "main_core",
+      "address": "0x800A7038",
+      "size": 160,
+      "target_sha256": "96662e64364373227f8ce1039d8549ddbea145427cf29019097ebbccaa48c153",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "iTextAddStringCommon": "0x800A6350",
+        "iGetString": "0x800A5718",
+        "EGSListAdd": "0x80025C3C",
+        "mPersistentText": "0x8011F260"
+      },
+      "sf2_prototype_address": "0x800A5304",
+      "sf2_prototype_size": 160,
+      "map_name": "TextAddPersistentString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iGetString",
+      "scope": "main_core",
+      "address": "0x800A5718",
+      "size": 64,
+      "target_sha256": "f046c2d83f4639938fe319233c9177dd0609765bdaddf7683aec13deef886c81",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mStringCache": "0x80137B04"
+      },
+      "sf2_prototype_address": "0x800A39FC",
+      "sf2_prototype_size": 64,
+      "map_name": "iGetString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextStringLength",
+      "scope": "main_core",
+      "address": "0x800A74B4",
+      "size": 108,
+      "target_sha256": "206ec2ad9fb9400c17b49f6de02d1540fea5c4b2df35b015998735a0c3df1058",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718"
+      },
+      "sf2_prototype_address": "0x800A5768",
+      "sf2_prototype_size": 108,
+      "map_name": "TextStringLength",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCobjRemove",
+      "scope": "main_core",
+      "address": "0x80097468",
+      "size": 148,
+      "target_sha256": "b75eb6f4347070e281cc0e72aba10835f391733e804832f92af9fb350823a58d",
+      "source_path": "src/recovered/cobj_remove_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mCobjInfoUnusedList": "0x8011F1CC"
+      },
+      "sf2_prototype_address": "0x8009575C",
+      "sf2_prototype_size": 148,
+      "map_name": "iCobjRemove",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "InitBxv",
+      "scope": "main_core",
+      "address": "0x80098C44",
+      "size": 60,
+      "target_sha256": "cdf7d41164c24ea341c94224f577de45ef6b905ef04e762618356e7a88c137b3",
+      "source_path": "src/recovered/cobj_remove_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InitBxv2": "0x80098854"
+      },
+      "sf2_prototype_address": "0x80096F5C",
+      "sf2_prototype_size": 60,
+      "map_name": "InitBxv",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageShowObjectBulletHole",
+      "scope": "main_core",
+      "address": "0x8008B3E0",
+      "size": 164,
+      "target_sha256": "54c92595750fdbce6443fa82b5519046d5fd16bafc8d9760457ee873e8cdf6ea",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "BulletTextureGet": "0x80056CD0",
+        "xDir": "0x801150B8",
+        "EGSDisplayRegisterDamage": "0x80016DA4"
+      },
+      "sf2_prototype_address": "0x80089C60",
+      "sf2_prototype_size": 164,
+      "map_name": "DamageShowObjectBulletHole",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageDestroyImmediately",
+      "scope": "main_core",
+      "address": "0x8008BA18",
+      "size": 188,
+      "target_sha256": "55c91109fc9491256ccd4584e9d44e41c4b135a106c09dd71e0866274a16f9dd",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "iDamageDestroyedGobjChecks": "0x80089324",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x8008A1E4",
+      "sf2_prototype_size": 188,
+      "map_name": "DamageDestroyImmediately",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iDamageShowParticleGlassSpark",
+      "scope": "main_core",
+      "address": "0x800880C8",
+      "size": 104,
+      "target_sha256": "89e482469202aad001bc83c49618b03bad668a5504a23d25f1163f76e68daffd",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCSoundGobj": "0x80078AC8",
+        "ParticleHitWall": "0x80071AA4"
+      },
+      "sf2_prototype_address": "0x80086A58",
+      "sf2_prototype_size": 104,
+      "map_name": "iDamageShowParticleGlassSpark",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageDeathCAS",
+      "scope": "main_core",
+      "address": "0x8008AEEC",
+      "size": 232,
+      "target_sha256": "ff66ddcb21997544c918ba168b135a51f88a58aa7968ebfa47d4bdb101a26f90",
+      "source_path": "src/recovered/damage_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "SniperSetMode": "0x80048E54",
+        "EGSAnimShowDetailDef": "0x80017F3C"
+      },
+      "sf2_prototype_address": "0x80089778",
+      "sf2_prototype_size": 232,
+      "map_name": "DamageDeathCAS",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TerrainZoomAndOrient",
+      "scope": "main_core",
+      "address": "0x800A3914",
+      "size": 176,
+      "target_sha256": "8965b84c592ae91cafe95e2ba4762abcb78e4dd13d458617fa27836fc89aa23d",
+      "source_path": "src/recovered/terrain_teleport.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "MovementGobjTeleport": "0x8006AB40",
+        "MovementGobjRequestTeleport": "0x8006AC48",
+        "movementExecuteResetFunction_ByDirection": "0x8006AE8C",
+        "iTerrainZoom": "0x800A37E8"
+      },
+      "sf2_prototype_address": "0x800A1BE8",
+      "sf2_prototype_size": 176,
+      "map_name": "TerrainZoomAndOrient",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TerrainZoom",
+      "scope": "main_core",
+      "address": "0x800A3860",
+      "size": 180,
+      "target_sha256": "a715df56cda848209d426c523ba5e9fdb0cd1ddb00164aa3a34b8e44dff91d9f",
+      "source_path": "src/recovered/terrain_teleport.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "SysStopXA": "0x8008DF60",
+        "MovementGobjTeleport": "0x8006AB40",
+        "MovementGobjRequestTeleport": "0x8006AC48",
+        "movementExecuteResetFunction_ByRotation": "0x8006ADE0",
+        "iTerrainZoom": "0x800A37E8"
+      },
+      "sf2_prototype_address": "0x800A1B34",
+      "sf2_prototype_size": 180,
+      "map_name": "TerrainZoom",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "AnimateGobj",
+      "scope": "main_core",
+      "address": "0x800A0B7C",
+      "size": 88,
+      "target_sha256": "ed46ca9b6f68f2b2b4083bbca94a108b79a88771af2ef696248e762239f02bc7",
+      "source_path": "src/recovered/animate_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iAnimateGobjAddToAimList": "0x800A05D8",
+        "mAnimateAimListInfo": "0x8013627C"
+      },
+      "sf2_prototype_address": "0x8009EDB0",
+      "sf2_prototype_size": 88,
+      "map_name": "AnimateGobj",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ShadowRequestDraw",
+      "scope": "main_core",
+      "address": "0x800AF9C8",
+      "size": 40,
+      "target_sha256": "390d56827a414c91202f3e8b00a305153d5cd20ac1cb3bad6102eb12b74af854",
+      "source_path": "src/recovered/shadow_request_draw.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "EGSListAdd": "0x80025C3C",
+        "mShadowRequestList": "0x8011F9D0"
+      },
+      "sf2_prototype_address": "0x800ADE88",
+      "sf2_prototype_size": 40,
+      "map_name": "ShadowRequestDraw",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarSet",
+      "scope": "main_core",
+      "address": "0x800B22A4",
+      "size": 56,
+      "target_sha256": "aa0e7c8ac1bdcb07c5c591dee3cc1a3ce37efa26f7f03e886bad698dd2a67852",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800B0778",
+      "sf2_prototype_size": 56,
+      "map_name": "ssVarSet",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarIsZero",
+      "scope": "main_core",
+      "address": "0x800B04A4",
+      "size": 60,
+      "target_sha256": "8c07939444353cec9a922e136b2d8d1a1595e0bac35e81b6d9103e67ff423558",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AE9BC",
+      "sf2_prototype_size": 60,
+      "map_name": "ssVarIsZero",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarIsNonZero",
+      "scope": "main_core",
+      "address": "0x800B06D8",
+      "size": 60,
+      "target_sha256": "0be45b56f1616f7a50c525053cdcd2b35b1c39945ae7d2979392b03853277f5c",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AEBF0",
+      "sf2_prototype_size": 60,
+      "map_name": "ssVarIsNonZero",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarIsGreaterThan",
+      "scope": "main_core",
+      "address": "0x800B0570",
+      "size": 60,
+      "target_sha256": "3450ace8e7103d56f0ef827dd00140b7114d51c1f0b767175e78fefb5db5a51e",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AEA88",
+      "sf2_prototype_size": 60,
+      "map_name": "ssVarIsGreaterThan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarIsLessThan",
+      "scope": "main_core",
+      "address": "0x800B05AC",
+      "size": 60,
+      "target_sha256": "055c4e141d2a601a59c19a890c4b6f9995ed56eeccfe0ddd7bc4e392a4c975a4",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AEAC4",
+      "sf2_prototype_size": 60,
+      "map_name": "ssVarIsLessThan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarIsEqual",
+      "scope": "main_core",
+      "address": "0x800B03BC",
+      "size": 68,
+      "target_sha256": "91cd7cedf866a958d0c578f7683fd4a73a7a09e8be1670e7fe9add8c977eebd1",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AE8D4",
+      "sf2_prototype_size": 68,
+      "map_name": "ssVarIsEqual",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssWeaponIsEqual",
+      "scope": "main_core",
+      "address": "0x800B0AB4",
+      "size": 68,
+      "target_sha256": "3a5fcd95f7c54e23561729a5d86769502c15a53454b2dc56c0491151b16528ce",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800AEFCC",
+      "sf2_prototype_size": 68,
+      "map_name": "ssWeaponIsEqual",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarInc",
+      "scope": "main_core",
+      "address": "0x800B2194",
+      "size": 68,
+      "target_sha256": "2c5c9f18c441118773c4f8d3d4d9f76828475aebb1a305e6fcbda415cf4599a4",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800B0668",
+      "sf2_prototype_size": 68,
+      "map_name": "ssVarInc",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarDec",
+      "scope": "main_core",
+      "address": "0x800B21D8",
+      "size": 68,
+      "target_sha256": "677e10732928e561fa56f715d469534f3cabb195a4805de8a5c44821321099f9",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800B06AC",
+      "sf2_prototype_size": 68,
+      "map_name": "ssVarDec",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarAdd",
+      "scope": "main_core",
+      "address": "0x800B221C",
+      "size": 68,
+      "target_sha256": "83bcab44f607f7f1bd1cbf5e5bf1612887dcb10ffd1ac40fcef147e36fb9bd21",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800B06F0",
+      "sf2_prototype_size": 68,
+      "map_name": "ssVarAdd",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarSub",
+      "scope": "main_core",
+      "address": "0x800B2260",
+      "size": 68,
+      "target_sha256": "128be19d392afb66c7461754764db98f50f37dead48e860192cfd2125c38d85a",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C"
+      },
+      "sf2_prototype_address": "0x800B0734",
+      "sf2_prototype_size": 68,
+      "map_name": "ssVarSub",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssVarSetPoint",
+      "scope": "main_core",
+      "address": "0x800B22DC",
+      "size": 60,
+      "target_sha256": "bebe09309ff684c89a537f107f0b2a66059ce18a626aa3cf3f45680ba6f3d597",
+      "source_path": "src/recovered/script_var_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssData": "0x8011FA0C"
+      },
+      "sf2_prototype_address": "0x800B07B0",
+      "sf2_prototype_size": 60,
+      "map_name": "ssVarSetPoint",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssXAPlay",
+      "scope": "main_core",
+      "address": "0x800B246C",
+      "size": 136,
+      "target_sha256": "c32b6a11b2764b1f45c9685e17dd6ac3d1c8efc29628f71c221930c6509b18e0",
+      "source_path": "src/recovered/script_xa_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssExecuteTime": "0x8011F318",
+        "ssThisXA": "0x8011F312",
+        "ssThisXATime": "0x8011F314",
+        "ssXAAttenuation": "0x8011F31C",
+        "SysPlayXA": "0x8008DBE4"
+      },
+      "sf2_prototype_address": "0x800B0940",
+      "sf2_prototype_size": 136,
+      "map_name": "ssXAPlay",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssXAPlayLow",
+      "scope": "main_core",
+      "address": "0x800B260C",
+      "size": 136,
+      "target_sha256": "b06be4d190c74adf035d31f65a23ebffcc5039e33cab2d0f67b75927f8e63710",
+      "source_path": "src/recovered/script_xa_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssExecuteTime": "0x8011F318",
+        "ssThisXA": "0x8011F312",
+        "ssThisXATime": "0x8011F314",
+        "ssXAAttenuation": "0x8011F31C",
+        "SysPlayXA": "0x8008DBE4"
+      },
+      "sf2_prototype_address": "0x800B0AE0",
+      "sf2_prototype_size": 136,
+      "map_name": "ssXAPlayLow",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssXARadio",
+      "scope": "main_core",
+      "address": "0x800B24F4",
+      "size": 124,
+      "target_sha256": "f81d3a099e56ad1ca5847e883383c149102b7434f08cf0e7b19e462ecb45aa0c",
+      "source_path": "src/recovered/script_xa_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssLevelScript": "0x8011FA04",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssExecuteTime": "0x8011F318",
+        "ssThisXA": "0x8011F312",
+        "ssThisXATime": "0x8011F314",
+        "PlayerRequestRadio": "0x80041054",
+        "ssXAAttenuation": "0x8011F31C"
+      },
+      "sf2_prototype_address": "0x800B09C8",
+      "sf2_prototype_size": 124,
+      "map_name": "ssXARadio",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "snd_ClearXACue",
+      "scope": "main_core",
+      "address": "0x800F9BEC",
+      "size": 56,
+      "target_sha256": "f9974361d8535339fa6e6443f4385db874f45ea20f863ed1c555c7260e5db065",
+      "source_path": "src/recovered/sound_clear_xa_cue.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "TheCue": "0x80141180",
+        "CueNextRead": "0x8011FA30",
+        "CueNextWrite": "0x8011FA34"
+      },
+      "sf2_prototype_address": "0x800F7B4C",
+      "sf2_prototype_size": 56,
+      "map_name": "snd_ClearXACue",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysStopSong",
+      "scope": "main_core",
+      "address": "0x8008D4B8",
+      "size": 228,
+      "target_sha256": "da19116eff3c0985d0e299d9a908d805e880ed31387154b02a8336430be22bea",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSndBankList": "0x80134CF4",
+        "snd_StopSound": "0x800FA404",
+        "snd_IsSoundALooper": "0x800FA680",
+        "mLoopSongUpdateList": "0x80134D4C",
+        "mLoopSongUpdateCounter": "0x8011F1B0"
+      },
+      "sf2_prototype_address": "0x8008BB94",
+      "sf2_prototype_size": 228,
+      "map_name": "SysStopSong",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundUpdate",
+      "scope": "main_core",
+      "address": "0x8008E990",
+      "size": 256,
+      "target_sha256": "991b48626d8c9240bbcd4c3ab389dfe7bbe1d2315b67ccbf391bc797166c8c73",
+      "source_path": "src/recovered/sound_wrappers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "SoundProcessThreat": "0x8008E4BC",
+        "mLoopSongUpdateCounter": "0x8011F1B0",
+        "mLoopSongUpdateList": "0x80134D4C",
+        "SysSetSongVolPan": "0x8008D678",
+        "mPeriodicDelay": "0x8011F1C0",
+        "gSystemTick": "0x8011F668",
+        "mPeriodicTick": "0x8011F1BC",
+        "iSoundPlayPeriodicSongCB": "0x8008E878"
+      },
+      "sf2_prototype_address": "0x8008CEA0",
+      "sf2_prototype_size": 256,
+      "map_name": "SysSoundUpdate",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "AnimFaceCalculateUnitNormal",
+      "scope": "main_core",
+      "address": "0x8009AE80",
+      "size": 264,
+      "target_sha256": "80702009fb91e2918966e6da5909ca3968e0d7cb297c912ddc0f02a3f569c9c5",
+      "source_path": "src/recovered/anim_face_normal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "OuterProduct0": "0x800F1104",
+        "LOSVectorNormal": "0x80099D84"
+      },
+      "sf2_prototype_address": "0x80099150",
+      "sf2_prototype_size": 264,
+      "map_name": "AnimFaceCalculateUnitNormal",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iRunWindowBackground",
+      "scope": "main_core",
+      "address": "0x800A7968",
+      "size": 272,
+      "target_sha256": "9ca1433474e2db822277725c2b09a88164d78edbe8cce89e5064a114f3caabec",
+      "source_path": "src/recovered/text_window_background.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "iTextWindowRect": "0x800A770C",
+        "gTextCamera": "0x8011F9C4",
+        "EGSDisplayAddPoly": "0x800128A4"
+      },
+      "sf2_prototype_address": "0x800A5C1C",
+      "sf2_prototype_size": 272,
+      "map_name": "iRunWindowBackground",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "MATRIX_180_AROUND_Y",
+      "scope": "main_core",
+      "address": "0x800C0020",
+      "size": 248,
+      "target_sha256": "bc23d911c3665b88862410d0695a630b225e1793dec3de00306c9b60753ab421",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BDFF8",
+      "sf2_prototype_size": 248,
+      "map_name": "MATRIX_180_AROUND_Y",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "LEGS_MATRIX_TRANSFORM_AFTER_GET",
+      "scope": "main_core",
+      "address": "0x800C0118",
+      "size": 260,
+      "target_sha256": "194af6a165a9b361b7d777d1f46cb8ad88502ac33c8c61f6b3217c498f2a543e",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE0F0",
+      "sf2_prototype_size": 260,
+      "map_name": "LEGS_MATRIX_TRANSFORM_AFTER_GET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "LEGS_MATRIX_TRANSFORM_BEFORE_SET",
+      "scope": "main_core",
+      "address": "0x800C021C",
+      "size": 260,
+      "target_sha256": "194af6a165a9b361b7d777d1f46cb8ad88502ac33c8c61f6b3217c498f2a543e",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE1F4",
+      "sf2_prototype_size": 260,
+      "map_name": "LEGS_MATRIX_TRANSFORM_BEFORE_SET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "RUARM_MATRIX_TRANSFORM_AFTER_GET",
+      "scope": "main_core",
+      "address": "0x800C0320",
+      "size": 244,
+      "target_sha256": "da105875958cd1bec92b22246af487e99ef561e11b0b7cad87e0842ee73d9238",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE2F8",
+      "sf2_prototype_size": 244,
+      "map_name": "RUARM_MATRIX_TRANSFORM_AFTER_GET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "RUARM_MATRIX_TRANSFORM_BEFORE_SET",
+      "scope": "main_core",
+      "address": "0x800C0414",
+      "size": 248,
+      "target_sha256": "edb61d145302b78f0309405d0bbae11f91e0b941d1c78ee6cf5949064d4c56fe",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE3EC",
+      "sf2_prototype_size": 248,
+      "map_name": "RUARM_MATRIX_TRANSFORM_BEFORE_SET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "LUARM_MATRIX_TRANSFORM_AFTER_GET",
+      "scope": "main_core",
+      "address": "0x800C050C",
+      "size": 248,
+      "target_sha256": "9b3e91f51775552da85d2645f68d140b22195f393d23ff9901d9ffcadc6449ab",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE4E4",
+      "sf2_prototype_size": 248,
+      "map_name": "LUARM_MATRIX_TRANSFORM_AFTER_GET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "LUARM_MATRIX_TRANSFORM_BEFORE_SET",
+      "scope": "main_core",
+      "address": "0x800C0604",
+      "size": 248,
+      "target_sha256": "31851a5b44bb1a9b93974b28e33db09f3bc5512a9b1229045103af22db9915e2",
+      "source_path": "src/recovered/bones_matrix_transforms.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE5DC",
+      "sf2_prototype_size": 248,
+      "map_name": "LUARM_MATRIX_TRANSFORM_BEFORE_SET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FindBadCacheEntries",
+      "scope": "main_core",
+      "address": "0x800A1CE4",
+      "size": 228,
+      "target_sha256": "9cbb183651ef2b28109988012838447f7f3ac3fce6e4cfb7cf5965dff31a3a2f",
+      "source_path": "src/recovered/terrain_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "gLevData_far": "0x8011F6E0",
+        "gNumTerrainDataBlocks": "0x8011F96C",
+        "gTerrainCache": "0x8011F968",
+        "FindSectorInNewMap": "0x800A2564",
+        "DeactivateSector": "0x800A3690"
+      },
+      "sf2_prototype_address": "0x8009FF18",
+      "sf2_prototype_size": 228,
+      "map_name": "FindBadCacheEntries",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StreamVramPage",
+      "scope": "main_core",
+      "address": "0x800A212C",
+      "size": 136,
+      "target_sha256": "cf80e38c9f23d47728c2aae926c177e2edfaf2bb6739d8987cc3ba0dd2af504e",
+      "source_path": "src/recovered/terrain_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gVRAMMap": "0x8013672C",
+        "CdPosToInt": "0x800F836C",
+        "VramSwap": "0x800A1B44",
+        "gTextureCache_near": "0x8011F984",
+        "StreamRequest": "0x800A3BE8",
+        "SysLoadTextureCacheOverlay": "0x8002B354"
+      },
+      "sf2_prototype_address": "0x800A0390",
+      "sf2_prototype_size": 136,
+      "map_name": "StreamVramPage",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "AnimateGobjRequestShotRecoil",
+      "scope": "main_core",
+      "address": "0x800A09EC",
+      "size": 168,
+      "target_sha256": "1c775a4e69193754326c56b38da77e24b622f4a58cf7dce6b73c20657d349d64",
+      "source_path": "src/recovered/animate_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iAnimateGobjAddToAimList": "0x800A05D8",
+        "mAnimateAimListInfo": "0x8013627C"
+      },
+      "sf2_prototype_address": "0x8009EC20",
+      "sf2_prototype_size": 168,
+      "map_name": "AnimateGobjRequestShotRecoil",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "AnimateGobjRequestHit",
+      "scope": "main_core",
+      "address": "0x800A0A94",
+      "size": 232,
+      "target_sha256": "88d77687158131068fc00d596044fd4407f74746e9e63c05883c16b3705bb5be",
+      "source_path": "src/recovered/animate_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iAnimateGobjAddToAimList": "0x800A05D8",
+        "mAnimateAimListInfo": "0x8013627C",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "sf2_prototype_address": "0x8009ECC8",
+      "sf2_prototype_size": 232,
+      "map_name": "AnimateGobjRequestHit",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextAddString",
+      "scope": "main_core",
+      "address": "0x800A6B7C",
+      "size": 356,
+      "target_sha256": "8f7859527759a9fe459335a9e2a6bbe92032f360597921701e3436c1977baec7",
+      "source_path": "src/recovered/text_add_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "iTextGetWindowOffsets": "0x800A6AE0",
+        "iTextAddStringCommon": "0x800A6350",
+        "iGetString": "0x800A5718",
+        "EGSListAddToEnd": "0x80025CA0",
+        "iPlaceString": "0x800A5758"
+      },
+      "sf2_prototype_address": "0x800A4E48",
+      "sf2_prototype_size": 356,
+      "map_name": "TextAddString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TextActivateAllWindows",
+      "scope": "main_core",
+      "address": "0x800A606C",
+      "size": 460,
+      "target_sha256": "ccfca61f01606e82ff31484fcef13150f9b37867bcfb789311b857c7232c1858",
+      "source_path": "src/recovered/text_add_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mWindowList": "0x80138204",
+        "mPersistentText": "0x8011F260",
+        "gTextCamera": "0x8011F9C4",
+        "EGSDisplayAddChar": "0x800127AC",
+        "EGSDisplayDeleteChar": "0x800127E0",
+        "iMaybeTextUpdate": "0x800A566C"
+      },
+      "sf2_prototype_address": "0x800A4350",
+      "sf2_prototype_size": 460,
+      "map_name": "TextActivateAllWindows",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iTextWindowRect",
+      "scope": "main_core",
+      "address": "0x800A770C",
+      "size": 436,
+      "target_sha256": "573f572f3b50ee807202cdb872b076c11eded29394d375395f53df7101e0b33e",
+      "source_path": "src/recovered/text_add_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "iTextStringRect": "0x800A7520",
+        "sf_text_window_rect": "0x8011F9B8"
+      },
+      "sf2_prototype_address": "0x800A59C0",
+      "sf2_prototype_size": 436,
+      "map_name": "iTextWindowRect",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcGetHitpointsFcn",
+      "scope": "main_core",
+      "address": "0x800B2398",
+      "size": 56,
+      "target_sha256": "6129eaea761f248cdbfff39ce51fcda8946bf2bc53c9bfd5fe5d9dd273aecde2",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray_far": "0x8011EEFC",
+        "ssData": "0x8011FA0C"
+      },
+      "sf2_prototype_address": "0x800B086C",
+      "sf2_prototype_size": 56,
+      "map_name": "ssNpcGetHitpointsFcn",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCollisionWall",
+      "scope": "main_core",
+      "address": "0x800B8844",
+      "size": 204,
+      "target_sha256": "a3f2bbc540282eddec7509ab34b2462b21e73f0934cc03a2b25884356793421d",
+      "source_path": "src/recovered/collision_wall.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetCurrentMoveDir": "0x800B800C",
+        "iCollisionWall_SeparatedOutToFitOnStack": "0x800B80F4",
+        "iCollisionRemoveFaceFromListAndDecrementIndex": "0x800B8958"
+      },
+      "sf2_prototype_address": "0x800B6BE8",
+      "sf2_prototype_size": 204,
+      "map_name": "iCollisionWall",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjAllowSlidingFlag",
+      "scope": "main_core",
+      "address": "0x8008F898",
+      "size": 40,
+      "target_sha256": "4a959e231b03969e98633a003e675a6dba6e48d4a8370bf58c2485eed005e8d1",
+      "source_path": "src/recovered/collision_gobj_accessors.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008DD78",
+      "sf2_prototype_size": 44,
+      "map_name": "CollisionGobjAllowSlidingFlag",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjGetFaceBelow",
+      "scope": "main_core",
+      "address": "0x8008F8C0",
+      "size": 44,
+      "target_sha256": "5b7d1b4a01c9d2adc9362f7b23362cb0f8dce7d6d1bf4b2e5aefb6cdff3421e0",
+      "source_path": "src/recovered/collision_gobj_accessors.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008DDA4",
+      "sf2_prototype_size": 44,
+      "map_name": "CollisionGobjGetFaceBelow",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjSetLowCeilingBox",
+      "scope": "main_core",
+      "address": "0x80091B2C",
+      "size": 84,
+      "target_sha256": "f9a16f1816e1552ce8fd96d90ff3d2fd23b03f4f87c485832896fd9cf6edc786",
+      "source_path": "src/recovered/collision_gobj_accessors.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008FE40",
+      "sf2_prototype_size": 84,
+      "map_name": "CollisionGobjSetLowCeilingBox",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundSetMasterVolume",
+      "scope": "main_core",
+      "address": "0x8008CC70",
+      "size": 72,
+      "target_sha256": "3d8385f23975876c4638077254ec1ea5f7e342ecbfe6df46308d9c1b44b1c9a9",
+      "source_path": "src/recovered/sound_xa_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_SetMasterVolume": "0x800FBAE4",
+        "mMstrVol": "0x8011F1A4"
+      },
+      "sf2_prototype_address": "0x8008B3BC",
+      "sf2_prototype_size": 44,
+      "map_name": "SysSoundSetMasterVolume",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysPauseXA",
+      "scope": "main_core",
+      "address": "0x8008E0A0",
+      "size": 172,
+      "target_sha256": "37c769f9c570cc9481451c0e2ce339a5418faf83b901349a074130e375d57c53",
+      "source_path": "src/recovered/sound_xa_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysSoundIsXAPlaying": "0x8008D804",
+        "snd_PauseXA": "0x800F97B0",
+        "SysStopXA": "0x8008DF60",
+        "mSndCallbackInfo": "0x80134D1C",
+        "iSndXACB": "0x8008D8A8",
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x8008C5F8",
+      "sf2_prototype_size": 136,
+      "map_name": "SysPauseXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundClearCBINFO",
+      "scope": "main_core",
+      "address": "0x8008E14C",
+      "size": 72,
+      "target_sha256": "e63968ee7b73e95179298d40976a0a4aa80c5a82d9ced20beb574796e0877795",
+      "source_path": "src/recovered/sound_xa_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndCallbackInfo": "0x80134D1C"
+      },
+      "sf2_prototype_address": "0x8008C680",
+      "sf2_prototype_size": 68,
+      "map_name": "SysSoundClearCBINFO",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundQueueXA",
+      "scope": "main_core",
+      "address": "0x8008E194",
+      "size": 108,
+      "target_sha256": "7e0f72a6067d39790bbb236ab3f5dfda0ca239ff296fbe874d801b194cae9ef4",
+      "source_path": "src/recovered/sound_xa_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndCallbackInfo": "0x80134D1C",
+        "iSndQueueXACB": "0x8008DB48",
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x8008C6C4",
+      "sf2_prototype_size": 108,
+      "map_name": "SysSoundQueueXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundPlayQueuedXA",
+      "scope": "main_core",
+      "address": "0x8008E22C",
+      "size": 244,
+      "target_sha256": "9e1331b4ec96ed77cf74528736c1a5e25e88e79e158686ca8729b552cd9bbb65",
+      "source_path": "src/recovered/sound_xa_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndCallbackInfo": "0x80134D1C",
+        "SysPlayXA": "0x8008DBE4",
+        "gGobjArray_far": "0x8011EEFC",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x8008C75C",
+      "sf2_prototype_size": 244,
+      "map_name": "SysSoundPlayQueuedXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "sf_sound_periodic_reset",
+      "scope": "main_core",
+      "address": "0x8008EA90",
+      "size": 40,
+      "target_sha256": "b04a39c2706f7679805a9ddfc3a36782a5684579656bbcdb76f449b5e5a32325",
+      "source_path": "src/recovered/sound_periodic_song.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mPeriodicDelay": "0x8011F1C0",
+        "mPeriodicSndBankIndex": "0x8011F910",
+        "mPeriodicSongIndex": "0x8011F920",
+        "mPeriodicSongFlag": "0x8011F924",
+        "mPeriodicPos": "0x8011F1B4",
+        "mPeriodicGobj": "0x8011F1B8",
+        "mPeriodicTick": "0x8011F1BC"
+      },
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundStopPeriodicSong",
+      "scope": "main_core",
+      "address": "0x8008EAE8",
+      "size": 68,
+      "target_sha256": "805f20f6b4a70ed1ac06b97476b2bad429391602157d358e3209bd0a561960e6",
+      "source_path": "src/recovered/sound_periodic_song.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "SysStopSong": "0x8008D4B8",
+        "sf_sound_periodic_reset": "0x8008EA90",
+        "mPeriodicDelay": "0x8011F1C0",
+        "mPeriodicSndBankIndex": "0x8011F910",
+        "mPeriodicSongIndex": "0x8011F920",
+        "mPeriodicSongFlag": "0x8011F924"
+      },
+      "sf2_prototype_address": "0x8008CFD0",
+      "sf2_prototype_size": 60,
+      "map_name": "SysSoundStopPeriodicSong",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iDamageHandleCrossbowEffect",
+      "scope": "main_core",
+      "address": "0x80089444",
+      "size": 96,
+      "target_sha256": "7ad5109009dd71d4d3be630e8d27c5dcca5636dc8ed58f397a4a49ff759f999d",
+      "source_path": "src/recovered/damage_crossbow_effect.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80087DB0",
+      "sf2_prototype_size": 64,
+      "map_name": "iDamageHandleCrossbowEffect",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iTextDeleteString",
+      "scope": "main_core",
+      "address": "0x800A88D0",
+      "size": 148,
+      "target_sha256": "7812639dfb1d9aeffd9c7791d2e054baa8aecee2ebfe087b50d7294fa3b77943",
+      "source_path": "src/recovered/text_delete_string.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "EGSDisplayDeleteChar": "0x800127E0",
+        "gTextCamera": "0x8011F9C4"
+      },
+      "sf2_prototype_address": "0x800A6BC0",
+      "sf2_prototype_size": 144,
+      "map_name": "iTextDeleteString",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iUseObjectReactivateMessage",
+      "scope": "main_core",
+      "address": "0x800AB3A8",
+      "size": 136,
+      "target_sha256": "f282b385d29ace2c96663be0645e8974528692d978ca70ab17aff84423db6437",
+      "source_path": "src/recovered/use_object_reactivate.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A962C",
+      "sf2_prototype_size": 136,
+      "map_name": "iUseObjectReactivateMessage",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundSetStereoFlag",
+      "scope": "main_core",
+      "address": "0x8008CC3C",
+      "size": 40,
+      "target_sha256": "580cfc31a5cd87ae8655dcef27a769b0194f4d1029ab5e29aaf9fd25f4591850",
+      "source_path": "src/recovered/sound_master_stereo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mStereoModeFlag": "0x8011F90C",
+        "snd_SetPlaybackMode": "0x800FBBDC"
+      },
+      "sf2_prototype_address": "0x8008B380",
+      "sf2_prototype_size": 48,
+      "map_name": "SysSoundSetStereoFlag",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysStopAllSongs",
+      "scope": "main_core",
+      "address": "0x8008D59C",
+      "size": 220,
+      "target_sha256": "1df5901977f958debcdd90acf59e63a94e18287c48d139133c5a119f2463d5bd",
+      "source_path": "src/recovered/sound_song_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSoundSystemInitFlag": "0x8011F1A8",
+        "mSndBankList": "0x80134CF4",
+        "snd_StopAllSoundsInBank": "0x800FA7DC",
+        "mLoopSongUpdateList": "0x80134D4C",
+        "mLoopSongUpdateCounter": "0x8011F1B0",
+        "mExciteShootFlag": "0x8011F1A7",
+        "sf_sound_periodic_reset": "0x8008EA90",
+        "snd_SetGlobalExcite": "0x800F9210"
+      },
+      "sf2_prototype_address": "0x8008BC78",
+      "sf2_prototype_size": 208,
+      "map_name": "SysStopAllSongs",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSetSongVolPan",
+      "scope": "main_core",
+      "address": "0x8008D678",
+      "size": 192,
+      "target_sha256": "eb07720039049fede68f6b32437d0fda3538b01ed468eb8a33a048162b690e06",
+      "source_path": "src/recovered/sound_song_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iSndCalcVolPan": "0x8008CDD0",
+        "mSndBankList": "0x80134CF4",
+        "snd_SetSoundNoteFine": "0x800FAF08",
+        "snd_SetSoundVolPan": "0x800FA8D8"
+      },
+      "sf2_prototype_address": "0x8008BD48",
+      "sf2_prototype_size": 180,
+      "map_name": "SysSetSongVolPan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "PlayerCollisionWithWall",
+      "scope": "main_core",
+      "address": "0x800B8910",
+      "size": 72,
+      "target_sha256": "33deec5c8d3bc829148ce9f13825bcdb441b63c81d8685e62e114b2a354c6223",
+      "source_path": "src/recovered/collision_wall.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionWall": "0x800B8844"
+      },
+      "sf2_prototype_address": "0x800B6CB4",
+      "sf2_prototype_size": 72,
+      "map_name": "PlayerCollisionWithWall",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionGobjSetPushDetector",
+      "scope": "main_core",
+      "address": "0x8008F178",
+      "size": 192,
+      "target_sha256": "b5546cdb8208940eb8b37c0800af2453464926fd5166a5c1c669f2975e09a0f7",
+      "source_path": "src/recovered/collision_push_detector.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008D658",
+      "sf2_prototype_size": 192,
+      "map_name": "CollisionGobjSetPushDetector",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageTerrain",
+      "scope": "main_core",
+      "address": "0x8008B140",
+      "size": 264,
+      "target_sha256": "4673de82266b5e10d722e9834692be37bee86729feb214dfe95839d300b664fc",
+      "source_path": "src/recovered/damage_terrain.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iDamageTerrain": "0x8008AFD4",
+        "iDamageHandleCrossbowEffect": "0x80089444",
+        "gGobjArray_far": "0x8011EEFC",
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800899CC",
+      "sf2_prototype_size": 264,
+      "map_name": "DamageTerrain",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "DamageTerrainWithBulletHole",
+      "scope": "main_core",
+      "address": "0x8008B2A8",
+      "size": 312,
+      "target_sha256": "7f3fe77517a413614a028ea19e1c8a5bb64ef74a4975966a95fc1be5c2a5a551",
+      "source_path": "src/recovered/damage_terrain.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iDamageTerrain": "0x8008AFD4",
+        "iDamageHandleCrossbowEffect": "0x80089444",
+        "DamageShowTerrainBulletHole": "0x8008B248",
+        "gGobjArray_far": "0x8011EEFC",
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x80089B34",
+      "sf2_prototype_size": 300,
+      "map_name": "DamageTerrainWithBulletHole",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "PickupObjectAddUseStrings",
+      "scope": "main_core",
+      "address": "0x800AB6F8",
+      "size": 240,
+      "target_sha256": "a223b4b0e5897b4e5d4ccb653769e5f4f61b4ac72119d575d56aa5864257b43b",
+      "source_path": "src/recovered/pickup_complete.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PickupSetDataIDs": "0x800AB584",
+        "iPickupObjectDetermineAmmo": "0x800AB59C",
+        "PickupObjectSet": "0x800AB7E8",
+        "UseAddUseString": "0x800AAB28",
+        "gWeaponInfo": "0x8012F624",
+        "mPickupTable": "0x8011F2E4"
+      },
+      "sf2_prototype_address": "0x800A997C",
+      "sf2_prototype_size": 284,
+      "map_name": "PickupObjectAddUseStrings",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "sf_pickup_complete_notify",
+      "scope": "main_core",
+      "address": "0x800AB8E8",
+      "size": 132,
+      "target_sha256": "99548ce83209acb8de2313bb6ee69ad367b9135a3060d0fa0fd139006f4bb20a",
+      "source_path": "src/recovered/pickup_complete.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "SysPostMessage": "0x8002AC88",
+        "LevelCheckObjectives": "0x8002E0D4",
+        "gObjectInteractionCallback": "0x8011F2E8"
+      },
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iPickupComplete",
+      "scope": "main_core",
+      "address": "0x800AB96C",
+      "size": 132,
+      "target_sha256": "fa9e4b00ac68f8863f1f005e2555aa209cbf21f0cf16b3909f206f6429129651",
+      "source_path": "src/recovered/pickup_complete.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_pickup_complete_notify": "0x800AB8E8",
+        "PickupSetDataIDs": "0x800AB584",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "gSysInfo": "0x8012B02C",
+        "UseObjReactivate": "0x800AB430",
+        "SysExeTickQueueTimer": "0x8002C5EC"
+      },
+      "sf2_prototype_address": "0x800A9B98",
+      "sf2_prototype_size": 244,
+      "map_name": "iPickupComplete",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "PickupItemFromCrateComplete",
+      "scope": "main_core",
+      "address": "0x800ABB68",
+      "size": 224,
+      "target_sha256": "b57551c83764e289cd4e9b4dd4ae3a05a197643b5bd0a00c2021fb6432574a3e",
+      "source_path": "src/recovered/pickup_complete.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray_far": "0x8011EEFC",
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "iPickupEquipSound": "0x800AB9F0",
+        "iPickupComplete": "0x800AB96C",
+        "UseObject": "0x800AB278"
+      },
+      "sf2_prototype_address": "0x800A9E04",
+      "sf2_prototype_size": 224,
+      "map_name": "PickupItemFromCrateComplete",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SectorActivated",
+      "scope": "main_core",
+      "address": "0x800A21B4",
+      "size": 312,
+      "target_sha256": "47eb8748a1c256e89fba352c5c4b8a6f9586f6650af7916bee0f0be5a2e121ab",
+      "source_path": "src/recovered/terrain_zoom.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTerrSector": "0x8011F680",
+        "gTexturePageMap": "0x80136B4C",
+        "StreamVramPage": "0x800A212C",
+        "SysPostMessage": "0x8002AC88",
+        "GSAddAnim": "0x800A3790",
+        "HotboxInit": "0x800A4B80"
+      },
+      "sf2_prototype_address": "0x800A0418",
+      "sf2_prototype_size": 324,
+      "map_name": "SectorActivated",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iTerrainZoom",
+      "scope": "main_core",
+      "address": "0x800A37E8",
+      "size": 120,
+      "target_sha256": "462f9d44950953500f08a016f676212293104d795c18c479ad5b83286e192299",
+      "source_path": "src/recovered/terrain_zoom.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SniperSetMode": "0x80048E54",
+        "GabeSector": "0x800A248C",
+        "StreamSynchronous": "0x800A3ED0",
+        "DeactivateCurrentTerrain": "0x800A3278",
+        "TerrainUpdateActivation": "0x800A27C4",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800A1A80",
+      "sf2_prototype_size": 180,
+      "map_name": "iTerrainZoom",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FixupEMDGameObject",
+      "scope": "main_core",
+      "address": "0x800A3A00",
+      "size": 172,
+      "target_sha256": "b504178d35dceccb2648bc6bbc69a15341ed2074b41823a30411d2abc54cfa50",
+      "source_path": "src/recovered/terrain_zoom.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetSectorBox": "0x8001BA68"
+      },
+      "sf2_prototype_address": "0x800A1CD4",
+      "sf2_prototype_size": 288,
+      "map_name": "FixupEMDGameObject",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SavePlayerRestore",
+      "scope": "main_core",
+      "address": "0x800AD35C",
+      "size": 260,
+      "target_sha256": "1d26293e6b961ab2e8c073047121f186796e4c946e06980de03ddbbab1291f6b",
+      "source_path": "src/recovered/save_player_restore.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "mPlayerData": "0x8013A198",
+        "WeaponSelect": "0x80063C50",
+        "WeaponReplace": "0x800639F4",
+        "gWeaponInfo": "0x8012F624",
+        "PlayerCASInit": "0x8003A2D4",
+        "gSysInfo": "0x8012B02C",
+        "mLevelData": "0x8013A238"
+      },
+      "sf2_prototype_address": "0x800AB7E4",
+      "sf2_prototype_size": 244,
+      "map_name": "SavePlayerRestore",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "sf_shadow_set_color",
+      "scope": "main_core",
+      "address": "0x800AF980",
+      "size": 72,
+      "target_sha256": "535a3e626a6784f67c1235f846483ae281b9b39010c6241346a5c655068db7a9",
+      "source_path": "src/recovered/shadow_set_color.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "Subtitle",
+      "scope": "main_core",
+      "address": "0x800B2DE4",
+      "size": 144,
+      "target_sha256": "24796f17e192c70b31a0facad5348f8d0479cfb958db3d5dc7667d793709072a",
+      "source_path": "src/recovered/script_subtitle.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssExecuteTime": "0x8011F318",
+        "ssThisXATime": "0x8011F314",
+        "ssThisXA": "0x8011F312",
+        "ssSubtitleXAPlaying": "0x8011F344",
+        "ssSubtitleText": "0x8013BF30",
+        "strcpy": "0x800F8258",
+        "iSubtitle": "0x800B2E74",
+        "ssQueuedSubtitleText": "0x8011F348",
+        "ssSubtitleFrames": "0x8011F9D8"
+      },
+      "sf2_prototype_address": "0x800B12A4",
+      "sf2_prototype_size": 144,
+      "map_name": "Subtitle",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iScriptEvent",
+      "scope": "main_core",
+      "address": "0x800B3644",
+      "size": 92,
+      "target_sha256": "cd469b4cc26e74ba651001d87767d6e8b44350eb964ef4ec084105662dbcebe6",
+      "source_path": "src/recovered/script_subtitle.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSubtitleXAPlaying": "0x8011F344",
+        "SubtitleContinue": "0x800B2DA0",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "TextAddWindow": "0x800A5B48",
+        "TextRemoveWindowNow": "0x800A5DCC"
+      },
+      "sf2_prototype_address": "0x800B1A80",
+      "sf2_prototype_size": 588,
+      "map_name": "iScriptEvent",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ScriptFlush",
+      "scope": "main_core",
+      "address": "0x800B3A84",
+      "size": 76,
+      "target_sha256": "bf23ba27bf2142f4fe01f9d5f39a2b47a27154ddc0a471fd00701fc3666e32ea",
+      "source_path": "src/recovered/script_subtitle.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssScriptList": "0x8011F304",
+        "ssCurrentScript": "0x8011FA1C",
+        "EGSListRemove": "0x80025D3C"
+      },
+      "sf2_prototype_address": "0x800B1EA0",
+      "sf2_prototype_size": 112,
+      "map_name": "ScriptFlush",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FriendlyGobjEdgeProcess",
+      "scope": "main_core",
+      "address": "0x800BDCCC",
+      "size": 140,
+      "target_sha256": "3806d675c575986a125575e161e446544852150ea8ac1eb17a0b2d3ac5e7d927",
+      "source_path": "src/recovered/friendly_edge_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x80022A18"
+      },
+      "sf2_prototype_address": "0x800BBD30",
+      "sf2_prototype_size": 1052,
+      "map_name": "FriendlyGobjEdgeProcess",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "MATRIX_180_AROUND_Y_cobj_copy",
+      "scope": "main_core",
+      "address": "0x8009CB58",
+      "size": 248,
+      "target_sha256": "bc23d911c3665b88862410d0695a630b225e1793dec3de00306c9b60753ab421",
+      "source_path": "src/recovered/cobj_matrix_copies.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BDFF8",
+      "sf2_prototype_size": 248,
+      "map_name": "MATRIX_180_AROUND_Y",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "RUARM_MATRIX_TRANSFORM_AFTER_GET_cobj_copy",
+      "scope": "main_core",
+      "address": "0x8009CC50",
+      "size": 244,
+      "target_sha256": "da105875958cd1bec92b22246af487e99ef561e11b0b7cad87e0842ee73d9238",
+      "source_path": "src/recovered/cobj_matrix_copies.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE2F8",
+      "sf2_prototype_size": 244,
+      "map_name": "RUARM_MATRIX_TRANSFORM_AFTER_GET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "RUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy",
+      "scope": "main_core",
+      "address": "0x8009CD44",
+      "size": 248,
+      "target_sha256": "edb61d145302b78f0309405d0bbae11f91e0b941d1c78ee6cf5949064d4c56fe",
+      "source_path": "src/recovered/cobj_matrix_copies.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE3EC",
+      "sf2_prototype_size": 248,
+      "map_name": "RUARM_MATRIX_TRANSFORM_BEFORE_SET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "LUARM_MATRIX_TRANSFORM_AFTER_GET_cobj_copy",
+      "scope": "main_core",
+      "address": "0x8009CE3C",
+      "size": 248,
+      "target_sha256": "9b3e91f51775552da85d2645f68d140b22195f393d23ff9901d9ffcadc6449ab",
+      "source_path": "src/recovered/cobj_matrix_copies.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE4E4",
+      "sf2_prototype_size": 248,
+      "map_name": "LUARM_MATRIX_TRANSFORM_AFTER_GET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "LUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy",
+      "scope": "main_core",
+      "address": "0x8009CF34",
+      "size": 248,
+      "target_sha256": "31851a5b44bb1a9b93974b28e33db09f3bc5512a9b1229045103af22db9915e2",
+      "source_path": "src/recovered/cobj_matrix_copies.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800BE5DC",
+      "sf2_prototype_size": 248,
+      "map_name": "LUARM_MATRIX_TRANSFORM_BEFORE_SET",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iCollisionGobj2HotBoxes",
+      "scope": "main_core",
+      "address": "0x800A8DF4",
+      "size": 352,
+      "target_sha256": "84d68070fe411d000417034bb1656c0f9c53a06ad775cdc99dafb81fe927ede4",
+      "source_path": "src/recovered/collision_gobj_hotboxes.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "FriendlyGobjGetReferenceY": "0x800A9760",
+        "CobjHandleHotBoxXZ": "0x80097838",
+        "CobjHandleHotBox": "0x800978B8",
+        "CobjLoop": "0x80097C94"
+      },
+      "sf2_prototype_address": "0x800A70E0",
+      "sf2_prototype_size": 352,
+      "map_name": "iCollisionGobj2HotBoxes",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "SysSoundPlayPeriodicSong",
+      "scope": "main_core",
+      "address": "0x8008EAB8",
+      "size": 48,
+      "target_sha256": "f2fa1005e6249299258f1f54d23d30afc34c92818eb3f189c0955343c1d4879f",
+      "source_path": "src/recovered/sound_periodic_song.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSystemTick_far": "0x8011F668",
+        "mPeriodicDelay": "0x8011F1C0",
+        "mPeriodicSndBankIndex": "0x8011F910",
+        "mPeriodicSongIndex": "0x8011F920",
+        "mPeriodicSongFlag": "0x8011F924",
+        "mPeriodicPos": "0x8011F1B4",
+        "mPeriodicGobj": "0x8011F1B8",
+        "mPeriodicTick": "0x8011F1BC"
+      },
+      "sf2_prototype_address": "0x8008CFA0",
+      "sf2_prototype_size": 48,
+      "map_name": "SysSoundPlayPeriodicSong",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "scope": "main_core",
+      "address": "0x800B99F4",
+      "size": 100,
+      "target_sha256": "cea8fa7cd2e9f57fe1997b57e3136eebbea585195fd168d98edfdda1c95aa3e8",
+      "source_path": "src/recovered/friendly_face_list_revert.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gFaceListPreparedCount": "0x8011F354",
+        "iFaceListRevert": "0x800B986C",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800B7A60",
+      "sf2_prototype_size": 100,
+      "map_name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "FriendlyPreparePlayerAndCameraFaceListsBeforeUse",
+      "scope": "main_core",
+      "address": "0x800B9958",
+      "size": 156,
+      "target_sha256": "fabc54c3e041e9cda59ebe5e3d8d66ea6e79b5b0ef0d591f971618499729128a",
+      "source_path": "src/recovered/friendly_face_list_revert.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gFaceListPreparedCount": "0x8011F354",
+        "iFaceListCollectGameObjectPolys": "0x800B96EC",
+        "iFaceListPrepare": "0x800B9780",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800B79C4",
+      "sf2_prototype_size": 156,
+      "map_name": "FriendlyPreparePlayerAndCameraFaceListsBeforeUse",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ElevatorDoorSetInfo",
+      "scope": "main_core",
+      "address": "0x800AC708",
+      "size": 188,
+      "target_sha256": "bf86d9caa7dce3f5c2a33269fddeca956364032d6ea9ab40f5a31cc29dabb987",
+      "source_path": "src/recovered/elevator_door_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_elevator_door_info_npc": "0x8012A540",
+        "ObjectRefMultiSYSPOSTMSG4Ex": "0x80045EB4"
+      },
+      "sf2_prototype_address": "0x800AAAB0",
+      "sf2_prototype_size": 188,
+      "map_name": "ElevatorDoorSetInfo",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ElevatorDoorStopCheck",
+      "scope": "main_core",
+      "address": "0x800AC7C4",
+      "size": 204,
+      "target_sha256": "1b68dc20e9a2211a0636ba35f0b8e583f6c7a35c5361dc904df11b3e39dda90a",
+      "source_path": "src/recovered/elevator_door_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_elevator_door_info_npc": "0x8012A540",
+        "SysPostMessage": "0x8002AC88",
+        "ElevatorDoorSetInfo": "0x800AC708"
+      },
+      "sf2_prototype_address": "0x800AAB6C",
+      "sf2_prototype_size": 204,
+      "map_name": "ElevatorDoorStopCheck",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "PickupInitData",
+      "scope": "main_core",
+      "address": "0x800A9FC4",
+      "size": 204,
+      "target_sha256": "e6bc0d1bfbad1f6f9c7529929f62b49dce29d60f5135a6b73086930fbd628d58",
+      "source_path": "src/recovered/pickup_init_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gUseStringTable": "0x801386A4",
+        "gLockedStringTable": "0x80138680",
+        "gNextTickAllowMsgLongText": "0x8011F57C",
+        "gExeTick_far": "0x8011F604",
+        "gDeviceDetonated": "0x8011F9C8",
+        "UseSetLevSpecObjCallback": "0x800AC6A4"
+      },
+      "sf2_prototype_address": "0x800A81E0",
+      "sf2_prototype_size": 204,
+      "map_name": "PickupInitData",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "CollisionAnimFaceGetTextureClass",
+      "scope": "main_core",
+      "address": "0x8008FAFC",
+      "size": 168,
+      "target_sha256": "1b9c9d27700d0e285203b47a2273cac81cb4cfb225bb59cb7c924387d5834bef",
+      "source_path": "src/recovered/collision_gobj_accessors.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008DE10",
+      "sf2_prototype_size": 168,
+      "map_name": "CollisionAnimFaceGetTextureClass",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "TerrainSectorIsCached",
+      "scope": "main_core",
+      "address": "0x800A1DC8",
+      "size": 124,
+      "target_sha256": "e53c91076448b5e5537a649be393139e38da1b887c414ae5ad1e4f059d15aac6",
+      "source_path": "src/recovered/terrain_sector_cached.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTerrSector": "0x8011F680",
+        "gTerrainCache": "0x8011F968",
+        "gNumTerrainDataBlocks": "0x8011F96C"
+      },
+      "sf2_prototype_address": "0x8009FFFC",
+      "sf2_prototype_size": 124,
+      "map_name": "TerrainSectorIsCached",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseItemAlreadyInList",
+      "scope": "main_core",
+      "address": "0x800AA0B0",
+      "size": 184,
+      "target_sha256": "0b4775b858c686e715c94e97d57507d8e4cd43e294a943412ddf41be6cb2b35b",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_item_list_npc": "0x8012A3B4"
+      },
+      "sf2_prototype_address": "0x800A82CC",
+      "sf2_prototype_size": 184,
+      "map_name": "UseItemAlreadyInList",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseItemAdd",
+      "scope": "main_core",
+      "address": "0x800AA168",
+      "size": 212,
+      "target_sha256": "3ad3995025162dc0576d1abf3c9cfb690a139002805137e6dda030c7cd4399d2",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_item_list_npc": "0x8012A3B4"
+      },
+      "sf2_prototype_address": "0x800A8384",
+      "sf2_prototype_size": 212,
+      "map_name": "UseItemAdd",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseItemRelease",
+      "scope": "main_core",
+      "address": "0x800AA23C",
+      "size": 296,
+      "target_sha256": "a4e3617d52fadc68305307b1f280419b234aa832c8025a877716fbdbdfdae6d9",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_item_list_npc": "0x8012A3B4"
+      },
+      "sf2_prototype_address": "0x800A8458",
+      "sf2_prototype_size": 296,
+      "map_name": "UseItemRelease",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseGetObjIDFromMsgID",
+      "scope": "main_core",
+      "address": "0x800AA364",
+      "size": 212,
+      "target_sha256": "56d072c0483e05280d1ac868c15e6aec981cd6e88e5aaa092b0fb11c0b45c468",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_item_list_npc": "0x8012A3B4"
+      },
+      "sf2_prototype_address": "0x800A8580",
+      "sf2_prototype_size": 212,
+      "map_name": "UseGetObjIDFromMsgID",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseGetFirstObjIDMsgID",
+      "scope": "main_core",
+      "address": "0x800AA438",
+      "size": 192,
+      "target_sha256": "bac41ae0383493915e363fc60270a821826f66ad707ce66a10f33c235f973261",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_item_list_npc": "0x8012A3B4"
+      },
+      "sf2_prototype_address": "0x800A8654",
+      "sf2_prototype_size": 192,
+      "map_name": "UseGetFirstObjIDMsgID",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseStringAlreadyInList",
+      "scope": "main_core",
+      "address": "0x800AA594",
+      "size": 196,
+      "target_sha256": "e97f8f66559ca4ef23b62ba6b433e4907f12b37b38679334d0be6055e1208bd6",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_string_list_npc": "0x8012A3D8"
+      },
+      "sf2_prototype_address": "0x800A87B0",
+      "sf2_prototype_size": 196,
+      "map_name": "UseStringAlreadyInList",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iUseCheckLockedStringTable",
+      "scope": "main_core",
+      "address": "0x800AA658",
+      "size": 144,
+      "target_sha256": "e874c49c9198199da12210b27aa3d830adcb3ffc503bf453fefe2c75769f99ab",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLockedStringTable": "0x80138680"
+      },
+      "sf2_prototype_address": "0x800A8874",
+      "sf2_prototype_size": 144,
+      "map_name": "iUseCheckLockedStringTable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iUseCheckUseStringTable",
+      "scope": "main_core",
+      "address": "0x800AA864",
+      "size": 176,
+      "target_sha256": "80b1afa999bcab139b2e0ec4afbbd84251742844fc8e7445dcad2a5e31132e6d",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gUseStringTable": "0x801386A4"
+      },
+      "sf2_prototype_address": "0x800A8A80",
+      "sf2_prototype_size": 176,
+      "map_name": "iUseCheckUseStringTable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iUseCheckActionStringTable",
+      "scope": "main_core",
+      "address": "0x800AAE38",
+      "size": 216,
+      "target_sha256": "9dd026e0740918d12f96dfbffeaa471bd157a760abd61aa1479cbc1b25344b3c",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gUseStringTable": "0x801386A4"
+      },
+      "sf2_prototype_address": "0x800A90BC",
+      "sf2_prototype_size": 216,
+      "map_name": "iUseCheckActionStringTable",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseRemoveUseStringsForScriptCamBegin",
+      "scope": "main_core",
+      "address": "0x800AAFC0",
+      "size": 324,
+      "target_sha256": "d3b95c0b43fd8fff66b25f3965d1c98c46399a1ab1a6272c861cbe2d97e26745",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_string_list_npc": "0x8012A3D8",
+        "HotboxIDMatchToObjectID": "0x800A541C",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A9244",
+      "sf2_prototype_size": 324,
+      "map_name": "UseRemoveUseStringsForScriptCamBegin",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseReAddUseStringsAfterScriptCamEnd",
+      "scope": "main_core",
+      "address": "0x800AB104",
+      "size": 372,
+      "target_sha256": "4df5d7307b6442c3a980f8ee4e1000297fb41144f2a48ac4a25f36cb1d3ec6ae",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray_far": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_string_list_npc": "0x8012A3D8",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A9388",
+      "sf2_prototype_size": 372,
+      "map_name": "UseReAddUseStringsAfterScriptCamEnd",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseObject",
+      "scope": "main_core",
+      "address": "0x800AB278",
+      "size": 304,
+      "target_sha256": "5e499bf1ae8fa7b6028fac01e90618a1362a82a4d7bac3a1dfaa5ab3f3e1ad1d",
+      "source_path": "src/recovered/use_lists.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_string_list_npc": "0x8012A3D8",
+        "UseRemoveUseString": "0x800AAC78",
+        "SysPostMessage": "0x8002AC88",
+        "ObjectRadarRemove": "0x80044340"
+      },
+      "sf2_prototype_address": "0x800A94FC",
+      "sf2_prototype_size": 304,
+      "map_name": "UseObject",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "UseObjReactivate",
+      "scope": "main_core",
+      "address": "0x800AB430",
+      "size": 340,
+      "target_sha256": "764d925ead184262112ad0d6acb2ad7cc3bf4980a5d1fcf0b485cdab6b63b2b5",
+      "source_path": "src/recovered/use_object_reactivate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gameObjectsModelInfo_far": "0x8011F59C",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "EGSAnimHideDetailDef": "0x80017F70",
+        "HotboxIDMatchToObjectID": "0x800A541C",
+        "iUseObjectReactivateMessage": "0x800AB3A8",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800A96B4",
+      "sf2_prototype_size": 340,
+      "map_name": "UseObjReactivate",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "StringSetUseMsg",
+      "scope": "main_core",
+      "address": "0x800A9B24",
+      "size": 268,
+      "target_sha256": "bb84fd01c158f9f475b39d9765ec04d873f61ce1c3c4c7fba4e8740f812f26bf",
+      "source_path": "src/recovered/string_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gUseMsgs": "0x80138304",
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gGobjArray_far": "0x8011EEFC",
+        "gStringTable": "0x80138554",
+        "gWeaponInfo": "0x8012F624"
+      },
+      "sf2_prototype_address": "0x800A7D40",
+      "sf2_prototype_size": 268,
+      "map_name": "StringSetUseMsg",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iPickupAutomaticActionMsgHandler",
+      "scope": "main_core",
+      "address": "0x800AC890",
+      "size": 336,
+      "target_sha256": "73e9d97f1ea0d3ed305af9eb034f52a3959ce7d843fffec60bfa800b36ccdd04",
+      "source_path": "src/recovered/pickup_complete.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PickupSetDataIDs": "0x800AB584",
+        "iPickupObjectDetermineAmmo": "0x800AB59C",
+        "PickupObjectSet": "0x800AB7E8",
+        "PickupObjectTake": "0x800AC0F0",
+        "iPickupComplete": "0x800AB96C",
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gameObjectsModelInfo_far": "0x8011F59C",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800AAC38",
+      "sf2_prototype_size": 336,
+      "map_name": "iPickupAutomaticActionMsgHandler",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "EdgeGobjGetUpdatedGrabEdge",
+      "scope": "main_core",
+      "address": "0x800BE118",
+      "size": 196,
+      "target_sha256": "94f5bca7ad7ebccb587911b71706ecd7cda9b948296da240d42ef7ad25d00a5d",
+      "source_path": "src/recovered/edge_grab.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025620",
+        "EGSFrameTransformVector": "0x800256B0",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "sf2_prototype_address": "0x800BC14C",
+      "sf2_prototype_size": 196,
+      "map_name": "EdgeGobjGetUpdatedGrabEdge",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "EdgeGobjGetUpdatedJumpUpGrabEdge",
+      "scope": "main_core",
+      "address": "0x800BE1DC",
+      "size": 120,
+      "target_sha256": "543b338bb0b44bcb5bcaf0937f9dafda17e775d8821e1b52df8b7fd6946f6835",
+      "source_path": "src/recovered/edge_grab.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EdgeGobjGetUpdatedGrabEdge": "0x800BE118"
+      },
+      "sf2_prototype_address": "0x800BC210",
+      "sf2_prototype_size": 120,
+      "map_name": "EdgeGobjGetUpdatedJumpUpGrabEdge",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssObjectiveIsEnabled",
+      "scope": "main_core",
+      "address": "0x800B0460",
+      "size": 68,
+      "target_sha256": "8bed1a15d318e08e7c4c21419cd9061c3b1afbb26a6f5dade5dc3c80d32157ed",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570"
+      },
+      "sf2_prototype_address": "0x800AE978",
+      "sf2_prototype_size": 68,
+      "map_name": "ssObjectiveIsEnabled",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssBoxIsInUse",
+      "scope": "main_core",
+      "address": "0x800B0714",
+      "size": 96,
+      "target_sha256": "989845a9cce979b6a99fac67758c785a824bb76e78287fd83f0a895e29cbd267",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800AEC2C",
+      "sf2_prototype_size": 96,
+      "map_name": "ssBoxIsInUse",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeIsRunning",
+      "scope": "main_core",
+      "address": "0x800B0874",
+      "size": 88,
+      "target_sha256": "153f22388d312bae9d16840b9db073361bd5ff357603ce91104bd0f7f9b3d774",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800AED8C",
+      "sf2_prototype_size": 88,
+      "map_name": "ssGabeIsRunning",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeIsCrouching",
+      "scope": "main_core",
+      "address": "0x800B08CC",
+      "size": 88,
+      "target_sha256": "312c4b40e18e7682db2788a500b6729d02023452aee0951ec0356b89cecf4262",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800AEDE4",
+      "sf2_prototype_size": 88,
+      "map_name": "ssGabeIsCrouching",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     }
   ]
 }
