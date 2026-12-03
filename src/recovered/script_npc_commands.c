@@ -64,3 +64,266 @@ void ssMonitorLink(uint32_t npc, uint32_t link)
     uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
     *(uint32_t *)(object + 4) = link;
 }
+
+void ssNpcSetAggression(uint32_t npc, uint32_t aggression)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    (*(uint8_t **)(object + 0x1C))[0x13] = aggression;
+}
+
+void ssNpcSetHitpoints(uint32_t npc, uint32_t hitpoints)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    *(int16_t *)(*(uint8_t **)(object + 0x18) + 8) = hitpoints;
+}
+
+int32_t ssNpcIsAlive(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    return *(int16_t *)(*(uint8_t **)(object + 0x18) + 8) > 0;
+}
+
+int32_t ssNpcIsDead(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    return *(int16_t *)(*(uint8_t **)(object + 0x18) + 8) <= 0;
+}
+
+int32_t ssNpcIsActive(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    return *(*(uint32_t **)(object + 8)) != 0;
+}
+
+int32_t ssNpcIsEnabled(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    return !(object[0x27] & 2);
+}
+
+int32_t ssNpcIsIncapacitated(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    return *(int16_t *)(*(uint8_t **)(object + 0x18) + 8) == -2;
+}
+
+int32_t ssNpcTargetIsLOS(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    return (**(uint32_t **)(object + 0x14) >> 17) & 1;
+}
+
+void ssNpcSetAwareness(uint32_t npc, uint32_t level)
+{
+    extern void npcForceAwarenessLevel(SfAddress gobj, uint32_t level);
+    npcForceAwarenessLevel(gGobjArray[(int16_t)npc], level);
+}
+
+void ssNpcForcePath(uint32_t npc, uint32_t path)
+{
+    ((void (*)(SfAddress, uint32_t))npcForcePath)(gGobjArray[(int16_t)npc], path);
+}
+
+void ssNpcTeleportToPoint(uint32_t npc, uint32_t point)
+{
+    extern void npcTeleportToPoint(SfAddress gobj, uint32_t point);
+    npcTeleportToPoint(gGobjArray[(int16_t)npc], point);
+}
+
+void ssNpcRadio(uint32_t npc, uint32_t message)
+{
+    extern void NPCRadio(SfAddress gobj, uint32_t message);
+    NPCRadio(gGobjArray[(int16_t)npc], message);
+}
+
+void ssNpcFlashlight(uint32_t npc, uint32_t on)
+{
+    extern void NPCFlashlightToggle(SfAddress gobj, uint32_t on);
+    NPCFlashlightToggle(gGobjArray[(int16_t)npc], (uint8_t)on);
+}
+
+void ssNpcSetCoverFire(uint32_t npc, uint32_t on)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 4);
+    *flags = (*flags & ~8) | ((on & 1) << 3);
+}
+
+void ssNpcSetHeadShot(uint32_t npc, uint32_t on)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 4);
+    *flags = (*flags & ~1) | (on & 1);
+}
+
+void ssNpcSetMissFire(uint32_t npc, uint32_t on)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 4);
+    *flags = (*flags & ~0x10) | ((on & 1) << 4);
+}
+
+void ssNpcSetTargetHitProbability(uint32_t npc, uint32_t probability)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 12);
+    *flags = (*flags & ~0xC0) | ((probability & 3) << 6);
+}
+
+void ssNpcStop(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = *(uint32_t **)(object + 0x1C);
+    *flags = (*flags | 0x20000) & ~0x800000;
+}
+
+void ssNpcDeath(uint32_t npc, uint32_t type)
+{
+    extern void DamageGOBJ(int32_t a, int32_t b, int32_t npc, int32_t damage, int32_t type);
+    DamageGOBJ(-1, -1, (int16_t)npc, 0x7D00, (int16_t)type);
+}
+
+void ssGabeTeleport(uint32_t destination, uint32_t facing)
+{
+    extern SfAddress gPlayerInfo;
+    extern void ObjectTeleportPlayer(SfAddress player, uint32_t destination, uint32_t facing, uint32_t flag);
+    ObjectTeleportPlayer(gPlayerInfo, (uint16_t)destination, facing, 1);
+}
+
+void ssHumanSetDirection(uint32_t npc, uint32_t direction)
+{
+    extern void ObjectOrientHuman(SfAddress gobj, uint32_t direction);
+    ObjectOrientHuman(gGobjArray[(int16_t)npc], direction);
+}
+
+void ssNpcInvulnerable(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint8_t *human = *(uint8_t **)(object + 0x18);
+    if (*(int16_t *)(human + 8) > 0) {
+        *(int16_t *)(human + 8) = 0x7FFF;
+    }
+}
+
+void ssNpcSetHeadAimingTarget(uint32_t npc, uint32_t target)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    *(uint32_t *)(*(uint8_t **)(object + 0x1C) + 4) |= 0x80000;
+    *(int16_t *)(*(uint8_t **)(object + 0x1C) + 0x10) = target;
+}
+
+void ssNpcDisable(uint32_t npc)
+{
+    extern void NPCDeactivateImmediate(uint32_t npc);
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    object[0x27] |= 2;
+    NPCDeactivateImmediate((uint16_t)npc);
+}
+
+void ssNpcSetCluelessAiming(uint32_t npc, uint32_t on)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 4);
+    *flags = (*flags & ~0x10000000) | ((on & 1) << 28);
+}
+
+void ssNpcBlind(uint32_t npc, uint32_t on)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 4);
+    *flags = (*flags & ~0x1000000) | ((on & 1) << 24);
+}
+
+void ssNpcReport(uint32_t npc, uint32_t on)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint32_t *flags = (uint32_t *)(*(uint8_t **)(object + 0x1C) + 4);
+    *flags = (*flags & ~0x4000000) | ((on & 1) << 26);
+}
+
+void ssNpcMakeCop(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    *(uint32_t *)(*(uint8_t **)(object + 0x1C) + 4) |= 0x10000;
+    **(int16_t **)(object + 0x14) = -1;
+}
+
+void ssNpcMakeRobber(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    *(uint32_t *)(*(uint8_t **)(object + 0x1C) + 4) &= ~0x10000;
+    **(int16_t **)(object + 0x14) = -1;
+}
+
+void ssNpcMoveNormal(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    (*(uint8_t **)(object + 0x1C))[0x16] = 20;
+    **(uint32_t **)(object + 0x1C) &= 0xC77CFFFF;
+}
+
+int32_t ssNpcIsDown(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    int16_t hitpoints = *(int16_t *)(*(uint8_t **)(object + 0x18) + 8);
+    int32_t down = 0;
+    if (hitpoints <= 0 || hitpoints == -2) {
+        down = 1;
+    }
+    return down;
+}
+
+void ssNpcFakeSetTarget(uint32_t npc, uint32_t target)
+{
+    extern uint8_t *gameObjectsInfo;
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    *(int16_t *)(gameObjectsInfo + *(int16_t *)(object + 2) * 0x4C + 0x4A) = target;
+}
+
+void ssNpcFakeSetTargetNormal(uint32_t npc)
+{
+    extern uint8_t *gameObjectsInfo;
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    *(int16_t *)(gameObjectsInfo + *(int16_t *)(object + 2) * 0x4C + 0x4A) = -1;
+}
+
+void ssNpcEnable(uint32_t npc)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    int16_t hitpoints = *(int16_t *)(*(uint8_t **)(object + 0x18) + 8);
+    if (hitpoints > 0 || hitpoints == -2) {
+        object[0x27] &= ~2;
+    }
+}
+
+int32_t ssGabeIsWalking(void)
+{
+    extern uint32_t ssGabeIsRunning(uint32_t a, uint32_t b);
+    extern uint32_t ssGabeIsCrouching(uint32_t a, uint32_t b);
+    int32_t walking = 0;
+    if ((uint8_t)ssGabeIsRunning(0, 0)) {
+        walking = (uint8_t)ssGabeIsCrouching(0, 0) != 0;
+    }
+    return walking;
+}
+
+void ssGabeForceWalk(uint32_t on)
+{
+    extern uint8_t *gPlayerInfo;
+    extern void CASRequestAction(int32_t index, uint32_t action);
+    if ((uint16_t)on) {
+        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x81);
+    } else {
+        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x82);
+    }
+}
+
+void ssNpcThrowGrenade(uint32_t npc, uint32_t target)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint8_t *npcData = *(uint8_t **)(object + 0x1C);
+    if (!(*(uint32_t *)npcData & 0x100)) {
+        *(uint32_t *)(npcData + 4) |= 0x800;
+        (*(uint8_t **)(object + 0x1C))[0x14] = target;
+    }
+}

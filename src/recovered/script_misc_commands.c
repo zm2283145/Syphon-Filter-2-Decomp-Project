@@ -83,3 +83,160 @@ void ssOnScreenTimerSetParameterAndDeath(uint32_t parameter, uint32_t death)
 void BuildOpcodeDictionaries(void)
 {
 }
+
+int32_t ssTimerIsEqual(uint32_t timer, uint32_t value)
+{
+    extern uint8_t *ssCurrentScript;
+    return (*(int16_t **)(ssCurrentScript + 16))[(uint16_t)timer] == value;
+}
+
+void ssOnScreenTimerStop(void)
+{
+    extern uint8_t gPlayerInfo[];
+    extern void InterfaceCountdownAbort(SfAddress countdown);
+    InterfaceCountdownAbort(*(SfAddress *)(gPlayerInfo + 0xD8));
+}
+
+void ssOnScreenTimerStart(uint32_t seconds)
+{
+    extern void LevelTimerEndCallback(void);
+    extern void InterfaceStartCountdown(uint32_t a, int32_t seconds, uint32_t c, void (*callback)(void));
+    InterfaceStartCountdown(0, (int16_t)seconds, 0, LevelTimerEndCallback);
+}
+
+void ssObjectiveFailed(uint32_t objective)
+{
+    extern void LevelMissionFailed(int32_t objective, int32_t parameter, int32_t flag);
+    LevelMissionFailed((int16_t)objective, -1, 1);
+}
+
+void ssParameterFailed(uint32_t objective)
+{
+    extern void LevelMissionFailed(int32_t objective, int32_t parameter, int32_t flag);
+    LevelMissionFailed((int16_t)objective, -1, 0);
+}
+
+void ssObjectiveFailedFlag(uint32_t bit)
+{
+    extern uint8_t *gObjectives;
+    if (gObjectives) {
+        *(uint32_t *)(gObjectives + 8) |= 1 << bit;
+    }
+}
+
+void ssParameterAdd(uint32_t bit)
+{
+    extern uint8_t *gObjectives;
+    if (gObjectives) {
+        *(uint32_t *)(gObjectives + 0x20) |= 1 << bit;
+    }
+}
+
+void ssParameterRemove(uint32_t bit)
+{
+    extern uint8_t *gObjectives;
+    if (gObjectives) {
+        *(uint32_t *)(gObjectives + 0x20) &= ~(1 << bit);
+    }
+}
+
+int32_t ssXAIsPlaying(uint32_t quip)
+{
+    return SysXAGetQuipID() == (uint16_t)quip;
+}
+
+void ssScriptEnable(uint32_t index)
+{
+    extern SfAddress ssScriptArray[];
+    extern void ScriptEnable(SfAddress script);
+    ScriptEnable(ssScriptArray[(uint16_t)index]);
+}
+
+void ssScriptDisable(uint32_t index)
+{
+    extern SfAddress ssScriptArray[];
+    extern void ScriptDisable(SfAddress script);
+    ScriptDisable(ssScriptArray[(uint16_t)index]);
+}
+
+uint8_t *FindScriptEntry(int32_t id)
+{
+    extern uint8_t *ssScriptList;
+    uint8_t *entry = ssScriptList;
+    while (entry) {
+        if (*(int32_t *)entry == id) {
+            return entry;
+        }
+        entry = *(uint8_t **)(entry + 8);
+    }
+    return 0;
+}
+
+void SubtitleStart(int32_t subtitle)
+{
+    extern int32_t ssSubtitleXAPlaying;
+    extern void iSubtitle(int32_t subtitle, int32_t duration);
+    if (ssSubtitleXAPlaying != -1 && subtitle != 0) {
+        iSubtitle(subtitle + 1, 0x50);
+    }
+}
+
+void SubtitleContinue(uint8_t *subtitle)
+{
+    extern int32_t ssSubtitleXAPlaying;
+    extern void iSubtitle(uint8_t *subtitle, int32_t duration);
+    if (ssSubtitleXAPlaying != -1 && subtitle && subtitle[1]) {
+        iSubtitle(subtitle + 1, 0);
+    }
+}
+
+int32_t ssGabeIsNear(uint32_t index, uint32_t distance)
+{
+    extern uint8_t *gPlayerInfo;
+    extern uint32_t ssDistGobjToGobj(int32_t first, int32_t second);
+    return ssDistGobjToGobj(*(int16_t *)(gPlayerInfo + 2), (int16_t)index) <= (distance << 5);
+}
+
+void ssSceneryOp(uint32_t op, uint32_t value)
+{
+    extern int16_t ssSceneryId;
+    if (ssSceneryId >= 0) {
+        SysPostMessage(15, 2, ((uint16_t)op << 12) | value, ssSceneryId, 0, 0, 0, 0);
+    }
+}
+
+void ScriptEnable(SfAddress script)
+{
+    extern SfAddress ssScriptList;
+    extern uint8_t *FindScriptEntry(SfAddress script);
+    extern void iScriptEvent(SfAddress script, uint32_t event, uint32_t argument);
+    if (!FindScriptEntry(script)) {
+        EGSListAdd(&ssScriptList, script);
+        iScriptEvent(script, 1, 0);
+    }
+}
+
+void ssNightVision(uint32_t on)
+{
+    extern uint8_t *gPlayerInfo;
+    extern void CASRequestAction(int32_t index, uint32_t action);
+    if ((uint16_t)on) {
+        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x7F);
+    } else {
+        CASRequestAction(*(int16_t *)(gPlayerInfo + 2), 0x80);
+    }
+}
+
+void ScriptDisable(SfAddress script)
+{
+    extern SfAddress ssScriptList;
+    extern uint8_t ssScriptListChanged;
+    extern uint8_t *FindScriptEntry(SfAddress script);
+    extern void iScriptEvent(SfAddress script, uint32_t event, uint32_t argument);
+    uint8_t *entry = FindScriptEntry(script);
+    if (entry) {
+        EGSListRemove(&ssScriptList, (SfListNode *)entry);
+        ssScriptListChanged = 1;
+        iScriptEvent(script, 2, 0);
+    }
+}

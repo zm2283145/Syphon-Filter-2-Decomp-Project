@@ -21,3 +21,17 @@ void CobjForceExitFromHotboxesInActiveSectors(uint8_t *gobj)
     extern void iCobjForceExitFromHotboxesInActiveSectors(uint8_t *gobj, int32_t all);
     iCobjForceExitFromHotboxesInActiveSectors(gobj, 0);
 }
+
+int32_t iCobjInfoAdd(uint8_t *info, uint8_t **list)
+{
+    uint8_t *entry = *list;
+    while (entry && entry != info) {
+        entry = *(uint8_t **)(entry + 0x10);
+    }
+    if (entry == info) {
+        return 0;
+    }
+    *(uint8_t **)(info + 0x10) = *list;
+    *list = info;
+    return 1;
+}
