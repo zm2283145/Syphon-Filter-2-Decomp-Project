@@ -1796,4 +1796,7 @@ static inline uint32_t iSaveBitArrayGet(uint32_t *bits, int32_t index)
 /* Types/helpers for iCollisionGobjUpdateDetectorsInfo (collision_gobj_update_detectors_info.c; authored names). */
 typedef struct SfDetVec { int32_t x, y, z, pad; } SfDetVec;
 
+/* Types/helpers for iCollisionGobjUpdateStiffDetectorInfo (collision_gobj_update_stiff_detector_info.c; authored names). */
+typedef struct SfStiffVec { int32_t x, y, z, pad; } SfStiffVec;
+
 #endif

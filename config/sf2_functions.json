@@ -33680,6 +33680,27 @@
       "sf2_prototype_size": 780,
       "map_name": "iCollisionGobjUpdateDetectorsInfo",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; mCollisionDetectorOffset (rdata 0x8010AA60) authored"
+    },
+    {
+      "name": "iCollisionGobjUpdateStiffDetectorInfo",
+      "scope": "main_core",
+      "address": "0x8008F544",
+      "size": 736,
+      "target_sha256": "e2f985a66434b5118f83798c6ab76f81b78cc63cc7d8c798e6ddbceffab70016",
+      "source_path": "src/recovered/collision_gobj_update_stiff_detector_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetHipMotion": "0x80042AB0",
+        "EGSFrameTransformVector": "0x800256B0",
+        "MovementBasicInfoUpdateCurrent": "0x80066588",
+        "MovementBasicInfoUpdate": "0x800664BC",
+        "JoystickGobjAlterHipMotion": "0x800506EC"
+      },
+      "sf2_prototype_address": "0x8008DA24",
+      "sf2_prototype_size": 736,
+      "map_name": "iCollisionGobjUpdateStiffDetectorInfo",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
     }
   ]
 }
