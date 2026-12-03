@@ -27976,6 +27976,69 @@
       "sf2_prototype_address": "0x80025588",
       "sf2_prototype_size": 412,
       "evidence": "January SYPHON.MAP names EGSTextureCreateSprite at 0x80025588; relocation-masked prototype body maps uniquely to retail 0x80025840. Function and referenced global names are the MAP's original names. Authored C rebuilds all 412 retail bytes."
+    },
+    {
+      "name": "iGameCameraScriptedCamRecordTimeAtSplinePoints",
+      "scope": "main_core",
+      "address": "0x80038320",
+      "size": 416,
+      "target_sha256": "425eda191a61bdd1622fe2a4cf9fe2efc4e8a0fe008faf3a0ff35d45b1aae266",
+      "source_path": "src/recovered/sf2_i_game_camera_scripted_cam_record_time_at_spline_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x80022A18"
+      },
+      "sf2_prototype_address": "0x800384bc",
+      "sf2_prototype_size": 416,
+      "evidence": "January SYPHON.MAP names iGameCameraScriptedCamRecordTimeAtSplinePoints at 0x800384bc; relocation-masked prototype body maps uniquely to retail 0x80038320. Function and referenced global names are the MAP's original names. Authored C rebuilds all 416 retail bytes."
+    },
+    {
+      "name": "EGSDisplayHAStart3",
+      "scope": "main_core",
+      "address": "0x80015E58",
+      "size": 408,
+      "target_sha256": "0a3d97c6a3508bf0b799ddb59d7794b83b4943e848ac83d53eabc7075d0539fa",
+      "source_path": "src/recovered/sf2_egsdisplay_hastart3.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHAStop": "0x80015FF0",
+        "FindFreeHAnimation": "0x80015D3C",
+        "EGSListAdd": "0x80025C3C",
+        "EGSDisplayHASetCurrentFrame": "0x80017204"
+      },
+      "sf2_prototype_address": "0x80015dc4",
+      "sf2_prototype_size": 408,
+      "evidence": "January SYPHON.MAP names EGSDisplayHAStart3 at 0x80015dc4; relocation-masked prototype body maps uniquely to retail 0x80015E58. Function and referenced global names are the MAP's original names. Authored C rebuilds all 408 retail bytes."
+    },
+    {
+      "name": "DoSortHMD",
+      "scope": "main_core",
+      "address": "0x8001960C",
+      "size": 412,
+      "target_sha256": "7b0d2e00b08ae7db855e1ef48ba4552909455b21e10e321d1fd0e6b22232d776",
+      "source_path": "src/recovered/sf2_do_sort_hmd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "gDLA_npc_gun_flash": "0x8010C2D8",
+        "gHMDDLA": "0x8011ED74",
+        "GsLIGHTWSMATRIX": "0x8013CC90",
+        "egsDisplaySetupDamage": "0x8001952C",
+        "EGSDisplaySortSmallHMD": "0x8001B63C",
+        "EGSDisplaySortHMD": "0x8001ADA4",
+        "gDLA_none": "0x8010C224",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x800190e8",
+      "sf2_prototype_size": 412,
+      "evidence": "January SYPHON.MAP names DoSortHMD at 0x800190e8; relocation-masked prototype body maps uniquely to retail 0x8001960C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 412 retail bytes."
     }
   ]
 }
