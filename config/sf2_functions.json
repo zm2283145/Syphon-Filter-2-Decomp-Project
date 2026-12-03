@@ -31696,6 +31696,27 @@
       "sf2_prototype_size": 588,
       "map_name": "iShrinkPlayerWhenCrawling",
       "source_provenance": "main-b SF2 round 7; SYPHON.MAP name"
+    },
+    {
+      "name": "AnimateGobjRequestAim",
+      "scope": "main_core",
+      "address": "0x800A0768",
+      "size": 644,
+      "target_sha256": "5c4e70cfb8cbe988f41e871a719da91d7d94b765a93137194a020afdbc316957",
+      "source_path": "src/recovered/animate_gobj_request_aim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iAnimateGobjAddToAimList": "0x800A05D8",
+        "mAnimateAimListInfo": "0x8013627C",
+        "gGobjArray": "0x8011EEFC",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x8009E99C",
+      "sf2_prototype_size": 644,
+      "map_name": "AnimateGobjRequestAim",
+      "source_provenance": "main-b SF2 round 7; SYPHON.MAP names"
     }
   ]
 }
