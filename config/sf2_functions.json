@@ -32877,6 +32877,32 @@
       "sf2_prototype_address": "0x80015ffc",
       "sf2_prototype_size": 396,
       "evidence": "January SYPHON.MAP names EGSDisplayHMDCache at 0x80015ffc; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80016090. Function and referenced global names are the MAP's original names. Authored C rebuilds all 372 retail bytes."
+    },
+    {
+      "name": "EGSDisplayInfraredOn",
+      "scope": "main_core",
+      "address": "0x80019410",
+      "size": 232,
+      "target_sha256": "803164b6c26880a7da27ff3b12a801226403ccfc31ec27ab1b2d616d63e64e59",
+      "source_path": "src/recovered/sf2_egsdisplay_infrared_on.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gInfraredMode": "0x8011ED98",
+        "gInfraredColors": "0x8010C3A4",
+        "gImageSize": "0x8011F500",
+        "gInfraredColor": "0x8011F4F4",
+        "gSysInfo": "0x8012B02C",
+        "EGSDisplayPacketAreaMalloc": "0x80015880",
+        "_gp": "0x8011EC64",
+        "gImagePtr": "0x8011ED94",
+        "gImages": "0x80122E98"
+      },
+      "sf2_prototype_address": "0x80018ea4",
+      "sf2_prototype_size": 304,
+      "evidence": "January SYPHON.MAP names EGSDisplayInfraredOn at 0x80018ea4; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80019410. Function and referenced global names are the MAP's original names. Authored C rebuilds all 232 retail bytes."
     }
   ]
 }
