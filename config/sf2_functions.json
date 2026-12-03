@@ -30133,6 +30133,24 @@
       "sf2_prototype_size": 348,
       "map_name": "iPickupObjectDetermineAmmo",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "iLOSGeometry_GetIntersectXYPoint2Face",
+      "scope": "main_core",
+      "address": "0x8009A670",
+      "size": 368,
+      "target_sha256": "bb8e4f1ac8aff6829d4ac787971ea59cd5419175aed0d9723bee25e2c22660f3",
+      "source_path": "src/recovered/los_intersect_xy_point_face.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LOSVectorNormal": "0x80099D84",
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongZ": "0x8002842C"
+      },
+      "sf2_prototype_address": "0x8009894C",
+      "sf2_prototype_size": 368,
+      "map_name": "iLOSGeometry_GetIntersectXYPoint2Face",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }
