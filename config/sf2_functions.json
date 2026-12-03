@@ -32456,6 +32456,23 @@
       "sf2_prototype_address": "0x800224c4",
       "sf2_prototype_size": 152,
       "evidence": "January SYPHON.MAP names EGSDeviceCounterUnsetPeriodicCallback at 0x800224c4; relocation-masked prototype body maps uniquely to retail 0x8002277C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 152 retail bytes."
+    },
+    {
+      "name": "iAnimateLoading",
+      "scope": "main_core",
+      "address": "0x80060318",
+      "size": 96,
+      "target_sha256": "0656fc7535c66ada92b45eb25da154501103ee7bed45f6fac352aa1a82739a79",
+      "source_path": "src/recovered/sf2_i_animate_loading.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "AnimateLoadingScreen": "0x8015E274"
+      },
+      "sf2_prototype_address": "0x8005fba4",
+      "sf2_prototype_size": 96,
+      "evidence": "January SYPHON.MAP names iAnimateLoading at 0x8005fba4; relocation-masked prototype body maps uniquely to retail 0x80060318. Function and referenced global names are the MAP's original names. Authored C rebuilds all 96 retail bytes."
     }
   ]
 }
