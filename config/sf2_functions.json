@@ -33796,6 +33796,35 @@
       "sf2_prototype_size": 132,
       "map_name": "EdgeGobjInit",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "SysSoundStartSystem",
+      "scope": "main_core",
+      "address": "0x8008CAA4",
+      "size": 88,
+      "target_sha256": "37d21ea32408cba311bb05365381a8f8bd0e48f0384da9b23a07ec880bcaf9cc",
+      "source_path": "src/recovered/sound_start_system.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mXAScenesCDLoc": "0x8011F900",
+        "mXADisc": "0x8011F8F8",
+        "mXAScenes": "0x8011F8F4",
+        "mXATrash": "0x8011F918",
+        "snd_StartSoundSystem": "0x800FAC6C",
+        "snd_MIDIFunctionsNeeded": "0x800FD9AC",
+        "snd_AMEFunctionsNeeded": "0x800F87E4",
+        "snd_XAFunctionsNeeded": "0x800F9274",
+        "mStereoModeFlag": "0x8011F90C",
+        "snd_SetXAStreamMode": "0x800F9F5C"
+      },
+      "sf2_prototype_address": "0x8008B208",
+      "sf2_prototype_size": 76,
+      "map_name": "SysSoundStartSystem",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names, snd_SetXAStreamMode/mStereoModeFlag SF3 names"
     }
   ]
 }
