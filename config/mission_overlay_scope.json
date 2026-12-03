@@ -407,9 +407,9 @@
       "file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
       "code": {
         "start": "0x58",
-        "end": "0x168",
-        "sha256": "84a7863ac0f619fff05a4dd42508b102ef969c4a4638c058c0d68fa1aebcaa55",
-        "evidence": "Three adjacent complete native routines [0x58,0xCC), [0xCC,0x10C) and [0x10C,0x168); each closed-CFG with JR RA and real delay slot; DiscoInit registers the damage callback at its exact entry; no CD padding."
+        "end": "0x404",
+        "sha256": "97c7394ec9deec2ef9c2a6a228b32f2f291e687410fe3e522729cd8a4b22558a",
+        "evidence": "Five adjacent complete native routines [0x58,0xCC), [0xCC,0x10C), [0x10C,0x168), [0x168,0x220) and [0x220,0x404); each closed-CFG with JR RA and real delay slot; DiscoInit registers the damage callback at its exact entry; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -553,9 +553,9 @@
       "file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
       "code": {
         "start": "0x30",
-        "end": "0x384",
-        "sha256": "f8839d590ef433e8fc2dab7e01ec4cf4293cc23c7609c0799fe061f7c8752982",
-        "evidence": "Three adjacent complete native routines [0x30,0x250), [0x250,0x344) and [0x344,0x384); HwayInit registers both callbacks by exact entry address; each closed-CFG with JR RA and real delay slot; no CD padding."
+        "end": "0x678",
+        "sha256": "a52658265f9629fc344512bf109f1121b33609b26b7e7f0964a3fc6f5ec5d7c9",
+        "evidence": "Five adjacent complete native routines [0x30,0x250), [0x250,0x344), [0x344,0x384), [0x384,0x560) and [0x560,0x678); HwayInit registers both callbacks and calls [0x384,0x560) by exact entry address; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -777,9 +777,9 @@
       "file_sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
       "code": {
         "start": "0x28",
-        "end": "0x220",
-        "sha256": "9f3a2755675691cea8ea1d1079336fde8b2826d6447ee322c6b07bddbf771ad1",
-        "evidence": "Three adjacent complete native routines [0x28,0x1AC), [0x1AC,0x208) and [0x208,0x220); Slums2Init installs [0x1AC,0x208) as the finish-init callback by exact entry; no CD padding."
+        "end": "0x4F8",
+        "sha256": "8f6a6ee28affc8bb7b58e6aee32d583b1d6afa41af68c98fa737e5e6729a28c1",
+        "evidence": "Five adjacent complete native routines [0x28,0x1AC), [0x1AC,0x208), [0x208,0x220), [0x220,0x228) and [0x228,0x4F8); each closed-CFG with JR RA and real delay slot; no CD padding."
       },
       "data": {
         "start": "0x0",
@@ -809,9 +809,9 @@
       "file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
       "code": {
         "start": "0x58",
-        "end": "0x15C",
-        "sha256": "7f5f0d42f55812c646c21988a772bb39f4857c82df287c79736f46e19e8d326c",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x300",
+        "sha256": "f03d27bd7f7834ce806e45a5cb415e9d826bafe48d3448473795a6c0a5689a87",
+        "evidence": "Three adjacent complete native routines [0x58,0x15C), [0x15C,0x258) and [0x258,0x300); TrainInit registers [0x58,0x15C) and installs [0x258,0x300) by exact entry address; no CD padding."
       },
       "data": {
         "start": "0x0",
