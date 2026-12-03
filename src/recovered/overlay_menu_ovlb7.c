@@ -3,7 +3,8 @@
 /* MENU overlay routines (agent ovl-b), round 7. Names are SYPHON.MAP names;
  * struct tags/fields are authored. */
 
-void iChangeQuery(int32_t item)
+/* SYPHON.MAP name: iChangeQuery (MENU.OVL); suffixed because TITLE.OVL has its own iChangeQuery. */
+void iChangeQuery_menu(int32_t item)
 {
     extern int32_t mQueryType;
     extern int32_t mCurItem;

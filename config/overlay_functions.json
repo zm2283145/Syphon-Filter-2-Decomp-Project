@@ -2529,8 +2529,8 @@
         "gCheatAvailableFlag": "0x8011F654",
         "gCheatModeFlags": "0x8011F6A4",
         "EGSMenuSetItem": "0x8008D21C",
-        "iPrepareCheat": "0x8014FD44",
-        "iTitleSetMode": "0x8014D580"
+        "TitleScreenDone": "0x8014FD44",
+        "iTitlePushMode": "0x8014D580"
       },
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -2829,7 +2829,7 @@
         "mSettingsExist": "0x80157374",
         "mSettingsFile": "0x80158864",
         "iQuery": "0x8014DEA4",
-        "iLoadSettings": "0x8014E7BC"
+        "iSaveSettings": "0x8014E7BC"
       },
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -3997,7 +3997,7 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "iChangeQuery",
+      "name": "iChangeQuery_menu",
       "scope": "menu_overlay",
       "address": "0x801449F8",
       "size": 260,
@@ -4911,6 +4911,28 @@
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iChangeQuery",
+      "scope": "title_overlay",
+      "address": "0x80150948",
+      "size": 236,
+      "target_sha256": "3fbf854321b2310fbb5d7026a6287acf834a03485a7960ed185cd11a4058e078",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4FF8",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "linker_symbols": {
+        "mTitleMode": "0x80156BDC",
+        "mQueryType": "0x80156B34",
+        "mModes": "0x80156BF4",
+        "mCurItem": "0x80156BE4",
+        "TextSetStringIntensity": "0x800A8010",
+        "iSetTextRect": "0x8014FDE0"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
     }
   ]
 }
