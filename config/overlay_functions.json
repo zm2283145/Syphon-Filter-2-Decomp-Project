@@ -4382,6 +4382,42 @@
       },
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MoviePlayNextFrame",
+      "scope": "movie_overlay",
+      "address": "0x80143160",
+      "size": 652,
+      "target_sha256": "52c8b9376e81a28b1f204945800bad058a07cd072142320ede00e1ef78606e35",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1010",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_overlay_ovlb5.c",
+      "linker_symbols": {
+        "gMovieOpenFlag": "0x80146710",
+        "gMustStartStreamingFlag": "0x8014671E",
+        "gPauseFlag": "0x8014671C",
+        "gStartOfMovieFlag": "0x80146719",
+        "gEndOfMovieFlag": "0x8014671B",
+        "gMovieJustOpenedFlag": "0x80146718",
+        "gLoopFlag": "0x8014671D",
+        "gEndOfMovieCallbackFunction": "0x801466E0",
+        "gMovieFile": "0x801466D0",
+        "cdError": "0x801150D4",
+        "movieCdErrorText": "0x80142178",
+        "movieStartStreaming": "0x80142500",
+        "movieResetStreaming": "0x80142490",
+        "movieStepA_GetFrame": "0x80142C00",
+        "movieStepB_DrawFrame": "0x80142D38",
+        "MovieWaitTillFinishDrawFrame": "0x801433EC",
+        "MovieRewind": "0x801430C8",
+        "MoviePause": "0x8014346C",
+        "MovieClose": "0x801434E0",
+        "SysStopMovie": "0x8002BE68"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
