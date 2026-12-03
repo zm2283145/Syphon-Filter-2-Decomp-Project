@@ -1135,4 +1135,6 @@ typedef struct SfPositionState {
     SfOffset4 acceleration_20;
 } SfPositionState;
 
+#include "sf/psx_inline.h"
+
 #endif
