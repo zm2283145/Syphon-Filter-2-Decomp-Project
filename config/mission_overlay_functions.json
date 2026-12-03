@@ -442,7 +442,7 @@
       }
     },
     {
-      "name": "iWreckFinishInit",
+      "name": "wreckBossAction",
       "scope": "mission_overlay",
       "address": "0x8014B978",
       "size": 136,
@@ -453,6 +453,24 @@
       "target_file_offset": "0x28",
       "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
       "linker_symbols": {}
+    },
+    {
+      "name": "iWreckFinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BA00",
+      "size": 132,
+      "target_sha256": "079742a6b8e76f6d54adb5c4b4213bbe1a4c7f20b64993394977c0a53c95188e",
+      "source_path": "src/recovered/mission_ovlb_round6.c",
+      "target_file": "MISSION/WRECK.OVL",
+      "target_file_sha256": "5183fa72d5b5fc02e1e7f85eb79b83a8e7fd9f4e89be073dae3c277b6efb22b9",
+      "target_file_offset": "0xB0",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcSetupHooks": "0x80077658",
+        "wreckBossAction": "0x8014B978"
+      },
+      "compiler": "gcc-2.7.2-psx"
     },
     {
       "name": "AirBaseLeafObjDispatch",
@@ -929,6 +947,57 @@
         "ParticleFireFade": "0x8007103C",
         "SysStopSong": "0x8008D4B8",
         "SysPlaySong": "0x8008D21C"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iDiscoSparks_404",
+      "scope": "mission_overlay",
+      "address": "0x8014BD54",
+      "size": 648,
+      "target_sha256": "7b222230a2fd3bf77ccc32b184550720b542eba891f82878d9df9f96fa2e5529",
+      "source_path": "src/recovered/mission_ovlb_round8.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0x404",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "mDiscoState_1008": "0x8014C958",
+        "mDiscoParticleMask_28": "0x8014B978",
+        "mDiscoParticleDirection_38": "0x8014B988",
+        "particleInitFlag": "0x8011F7D8",
+        "particleInitRadius": "0x8011F7CC",
+        "ParticleInitLifeColor": "0x8006D4EC",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitEmitterMask": "0x8006D284",
+        "ParticleInitDirection": "0x8006D6B4",
+        "ParticleStart": "0x8006D758",
+        "rand": "0x800F41F0",
+        "gExeTick": "0x8011F604"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iTrainHelicopterDrop_300",
+      "scope": "mission_overlay",
+      "address": "0x8014BC50",
+      "size": 552,
+      "target_sha256": "d6643ed744da30bcc9782f899a2fb64e81138b313749b7d0f59dda59a931eee4",
+      "source_path": "src/recovered/mission_ovlb_round8.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x300",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "mTrainDropRetries_1C04": "0x8014D554",
+        "NPCEnableGenerator": "0x80080F3C",
+        "NPCSetGeneratorForceFlag": "0x80080364",
+        "NPCGenerate": "0x8008073C",
+        "NPCDisableGenerator": "0x80080F14",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "npcForcePath": "0x80087684"
       },
       "compiler": "gcc-2.7.2-psx"
     }

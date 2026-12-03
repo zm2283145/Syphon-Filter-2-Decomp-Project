@@ -904,7 +904,6 @@ int EGSGeometry_ReverseTransformVector(void *source, void *dest);
 void GameCameraDisplay(void *camera, unsigned int flags);
 int32_t iSniperGetHighestSetMode(const uint8_t *state);
 void SF2Mission_GarageSetFlagIfZero(const uint8_t *input);
-<<<<<<< HEAD
 void DarkmuseInit(void);
 void Gulag2Init(void);
 void Labs2Init(void);
@@ -942,7 +941,6 @@ void iFinishWeaponCrateInit(uint8_t *object, int32_t kind);
 void FixupTerrain(void);
 void DOORObjInit(uint8_t *gobj, int32_t kind);
 void OBJ_GEN_Dispatch(uint8_t *message);
-=======
 /* Mission overlay views (ovl-b): authored type/field names, observed layouts only. */
 typedef struct SF2MissionEntry76 {
     uint32_t unknown_00[10];
@@ -1011,7 +1009,6 @@ void iDiscoDamageDestroyedCallback(int16_t index, int16_t target);
 void wreckBossAction(SF2MissionActor *actor);
 void iTrainDamageDestroyedCallback(int16_t index);
 void iColoTimerEndCallback(void);
->>>>>>> 93280d9 (Match seven SF2 mission overlay routines)
 void npcSetupHooks(uint32_t index, SfAddress first, SfAddress second, SfAddress third);
 void npcCrouchRelease(const uint8_t *input);
 void sf3_npc_crouch_request_action(int32_t index, uint32_t action);
