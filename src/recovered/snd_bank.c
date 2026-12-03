@@ -81,3 +81,77 @@ void snd_MIDIStreamGone(uint8_t *stream)
         }
     }
 }
+
+int32_t snd_RegisterMIDI(uint8_t *block)
+{
+    typedef struct SfMultiMIDIBlock {
+        uint32_t id_00;
+        uint8_t opaque_04[3];
+        uint8_t count_07;
+        uint32_t word_08;
+        SfAddress next_0c;
+        SfAddress blocks_10[1];
+    } SfMultiMIDIBlock;
+    void snd_InsertMIDIBlockInList(uint8_t *block);
+    SfMultiMIDIBlock *multi;
+    uint8_t *child;
+    int32_t i;
+    switch (*(uint32_t *)block) {
+    case 0x2044494D: /* "MID " */
+        *(SfAddress *)(block + 0x14) = (SfAddress)(uintptr_t)snd_FindBankByID(*(uint32_t *)(block + 0x10));
+        *(uint32_t *)(block + 0x0c) = 0;
+        *(SfAddress *)(block + 0x20) = 0;
+        *(SfAddress *)(block + 0x18) += (SfAddress)(uintptr_t)block;
+        *(SfAddress *)(block + 0x1c) = *(SfAddress *)(block + 0x18);
+        snd_InsertMIDIBlockInList(block);
+        break;
+    case 0x44494D4D: /* "MMID" */
+        multi = (SfMultiMIDIBlock *)block;
+        multi->next_0c = 0;
+        snd_InsertMIDIBlockInList((uint8_t *)multi);
+        for (i = 0; i < multi->count_07; i++) {
+            child = (uint8_t *)(uintptr_t)(multi->blocks_10[i] + (SfAddress)(uintptr_t)multi);
+            multi->blocks_10[i] = (SfAddress)(uintptr_t)child;
+            snd_RegisterMIDI(child);
+            *(SfAddress *)(child + 0x20) = (SfAddress)(uintptr_t)multi;
+        }
+        break;
+    }
+    return 0;
+}
+
+void snd_UnregisterMIDI(uint8_t *block)
+{
+    typedef struct SfMultiMIDIBlock {
+        uint32_t id_00;
+        uint8_t opaque_04[3];
+        uint8_t count_07;
+        uint32_t word_08;
+        SfAddress next_0c;
+        SfAddress blocks_10[1];
+    } SfMultiMIDIBlock;
+    extern uint32_t sf_midi_unregistering_word;
+    void snd_MIDIStreamGone(uint8_t *stream);
+    SfMultiMIDIBlock *multi;
+    uint8_t *head, *walk;
+    int32_t i;
+    if (sf_midi_unregistering_word == 0)
+        snd_MIDIStreamGone(block);
+    if (*(uint32_t *)block == 0x44494D4D) {
+        sf_midi_unregistering_word = 1;
+        multi = (SfMultiMIDIBlock *)block;
+        for (i = 0; i < multi->count_07; i++)
+            snd_UnregisterMIDI((uint8_t *)(uintptr_t)multi->blocks_10[i]);
+        sf_midi_unregistering_word = 0;
+    }
+    head = (uint8_t *)(uintptr_t)gMIDIListHead;
+    if (head) {
+        if (head == block) {
+            gMIDIListHead = *(SfAddress *)(block + 0x0c);
+        } else {
+            for (walk = head; *(SfAddress *)(walk + 0x0c) != (SfAddress)(uintptr_t)block; walk = (uint8_t *)(uintptr_t)*(SfAddress *)(walk + 0x0c))
+                ;
+            *(SfAddress *)(walk + 0x0c) = *(SfAddress *)(block + 0x0c);
+        }
+    }
+}

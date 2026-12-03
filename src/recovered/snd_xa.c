@@ -104,3 +104,55 @@ void snd_PauseXA(int32_t release)
         }
     }
 }
+
+void snd_ProcessXATick(void)
+{
+    extern SfAddress gUserXACallback;
+    extern int32_t gUserXACallbackFrame;
+    extern uint32_t gUserXACallbackData;
+    extern uint32_t sf_xa_word_8011F3A4;
+    SfAddress callback;
+    int32_t position;
+    if (gUserXACallback) {
+        callback = gUserXACallback;
+        if (gUserXACallbackFrame == -1 && !(snd_PlayingXA() || sf_xa_word_8011F3A4)) {
+            gUserXACallback = 0;
+            ((void (*)(int32_t, int32_t, uint32_t))(uintptr_t)callback)(gUserXACallbackFrame, -1, gUserXACallbackData);
+        } else if (gUserXACallbackFrame != -1) {
+            if (snd_PlayingXA() || sf_xa_word_8011F3A4) {
+                position = snd_GetXAPos();
+                if (position >= gUserXACallbackFrame) {
+                    gUserXACallback = 0;
+                    ((void (*)(int32_t, int32_t, uint32_t))(uintptr_t)callback)(gUserXACallbackFrame, position, gUserXACallbackData);
+                }
+            } else {
+                gUserXACallback = 0;
+                ((void (*)(int32_t, int32_t, uint32_t))(uintptr_t)callback)(gUserXACallbackFrame, -1, gUserXACallbackData);
+            }
+        }
+    }
+}
+
+void snd_SetXAVolPan(int32_t volume, int32_t pan)
+{
+    extern int32_t gCurrentXAVolGroup;
+    extern int32_t gCurrentXAVol;
+    extern int32_t gCurrentXAPan;
+    void snd_MakeVolumes(int32_t a, int32_t volume, int32_t pan, int32_t b, int32_t c,
+                         int32_t d, int32_t e, int16_t *out);
+    int16_t snd_AdjustVolToGroup(int16_t volume, int32_t group);
+    void SpuSetCommonCDVolume(int16_t left, int16_t right);
+    int16_t level[2];
+    if (pan == -2)
+        pan = gCurrentXAPan;
+    if (volume == -2)
+        volume = gCurrentXAVol;
+    level[1] = 0;
+    level[0] = 0;
+    snd_MakeVolumes(127, volume, pan, 127, 0, 127, 0, level);
+    level[0] = snd_AdjustVolToGroup(level[0], gCurrentXAVolGroup) * 2;
+    level[1] = snd_AdjustVolToGroup(level[1], gCurrentXAVolGroup) * 2;
+    SpuSetCommonCDVolume(level[0], level[1]);
+    gCurrentXAVol = volume;
+    gCurrentXAPan = pan;
+}
