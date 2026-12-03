@@ -29400,6 +29400,50 @@
       "sf2_prototype_address": "0x80021c10",
       "sf2_prototype_size": 96,
       "evidence": "January SYPHON.MAP names EGSDeviceControllerRead at 0x80021c10; relocation-masked prototype body maps uniquely to retail 0x800222BC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
+    },
+    {
+      "name": "PlayerGogglesCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8003DB68",
+      "size": 108,
+      "target_sha256": "d6d015ee29b06779ae77ecd723e42ce38a74adafaa508630ae7423612756c24f",
+      "source_path": "src/recovered/sf2_player_goggles_casanim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "IRModeCB": "0x8003DAD8",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "gInfraredMode": "0x8011ED98"
+      },
+      "sf2_prototype_address": "0x8003dbe0",
+      "sf2_prototype_size": 76,
+      "evidence": "January SYPHON.MAP names PlayerGogglesCASAnimCB at 0x8003dbe0; relocation-masked prototype body maps uniquely to retail 0x8003DB68. Function and referenced global names are the MAP's original names. Authored C rebuilds all 108 retail bytes."
+    },
+    {
+      "name": "EGSFileOpenFog",
+      "scope": "main_core",
+      "address": "0x8002608C",
+      "size": 136,
+      "target_sha256": "43f4774f28e7542d0d50cbe4eec76d415e4470e4df7bfd90db6232db9efe0d13",
+      "source_path": "src/recovered/sf2_egsfile_open_fog.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "FileCloseFog": "0x8002605C",
+        "gFogFilePtr": "0x8011EE64",
+        "EGSFileOpen": "0x80026234",
+        "EGSFileRead": "0x80026414",
+        "fogHeader": "0x80126058",
+        "EGSMiscMemcpy": "0x80010750",
+        "gFogHeader": "0x8011EE68",
+        "_gp": "0x8011EC64",
+        "CdPosToInt": "0x800F836C"
+      },
+      "sf2_prototype_address": "0x80026038",
+      "sf2_prototype_size": 172,
+      "evidence": "January SYPHON.MAP names EGSFileOpenFog at 0x80026038; relocation-masked prototype body maps uniquely to retail 0x8002608C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 136 retail bytes."
     }
   ]
 }

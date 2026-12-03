@@ -564,7 +564,7 @@ extern const char sf2_change_fog_format[], sf2_change_sound_format[];
 extern char sf2_change_overlay_name[];
 extern uint8_t sf2_change_overlay_destination[];
 extern SfAddress gLevelStartHeap[], gLevelPostSoundHeap[];
-void EGSFileOpenFog(char *name);
+int32_t EGSFileOpenFog(char *name);
 void sf2_change_init_sound(char *name, uint32_t second, void *third,
                            uint32_t fourth);
 void sf2_change_clear_heap(SfAddress heap);
