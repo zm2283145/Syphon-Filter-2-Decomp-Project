@@ -33345,6 +33345,37 @@
       "sf2_prototype_address": "0x8005551c",
       "sf2_prototype_size": 608,
       "evidence": "January SYPHON.MAP names iJoystickDoWeaponSel at 0x8005551c (608 B); no masked byte hit (SF2 retail indexes the previous-button word and gJoyMap per player, 620 B); placed positionally between its resolved MAP neighbours JoystickGobjTurn and JoystickCameraRequestGetBehind at retail 0x80055C4C. EGSDeviceControllerRead is an existing retail row; InterfaceWeaponSelect (0x8005D244) and gJoyMap (0x801140E4) are the addresses other rows already use for those MAP names. Authored names: sf_gPlayer2Info (gPlayerInfo[1] view) and sf_joystick_prev_weapon_buttons_8011f120 (per-player previous button state; the prototype keeps a single gp halfword at 0x8011CFD2 with no MAP symbol). Authored C rebuilds all 620 retail bytes."
+    },
+    {
+      "name": "iWeaponGrenadeCB",
+      "scope": "main_core",
+      "address": "0x8003FDA0",
+      "size": 760,
+      "target_sha256": "e5f7082a790e7c4bb40f8d4de6ba46edea431910b0c34f381ae9e10fac3ec924",
+      "source_path": "src/recovered/sf2_i_weapon_grenade_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "npcGrenadeThrowerID": "0x8011F8C8",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayDeleteAnim": "0x80012D70",
+        "DamageGasCloud": "0x8008C8E8",
+        "DamageExplosion": "0x8008C478",
+        "MovementRemoveGobj": "0x80066BE0",
+        "SysPostMessage": "0x8002AC88",
+        "NPCGrenadeLanded": "0x80079F98",
+        "ParticleFuse": "0x80071B88",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "WeaponSubRound": "0x800644AC",
+        "SysPlaySong": "0x8008D21C",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x8003f924",
+      "sf2_prototype_size": 612,
+      "evidence": "January SYPHON.MAP names iWeaponGrenadeCB at 0x8003f924 (612 B); no masked byte hit (SF2 retail consumes the player's round via WeaponSubRound and adds the bounce SysPlaySong, 760 B); placed positionally at retail 0x8003FDA0, the slot after its resolved MAP neighbour PlayerGrenadeReleaseCASAnimCB (and the address WeaponThrowGrenade queues). Callees: MovementRemoveGobj, NPCGrenadeLanded, ParticleFuse are existing rows; EGSDisplayDeleteAnim, SysPlaySong, EGSDisplayQueueInterrupt, SysPostMessage use the addresses other rows already bind to those names; DamageExplosion (0x8008C478) and DamageGasCloud (0x8008C8E8) by MAP order and the prototype calls; WeaponSubRound (0x800644AC) is the single MAP function of its retail gap. gPlayerInfo[6] is the player-1 record's grenade field (+24); npcGrenadeThrowerID as in npcReserveGrenade. Function and global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 760 retail bytes."
     }
   ]
 }
