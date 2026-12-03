@@ -1,7 +1,8 @@
 """Level-script (.SS) containers from the retail FOG archives, for ByteMatch.
 
-Each distinct <LEVEL>.SS container is one data unit with zero credit until a
-script source and assembler reproduce it. Extraction reads only the FOG
+Each distinct <LEVEL>.SS container is one data unit. It is credited when its
+decompiled source src/scripts/<LEVEL>.ss assembles (tools/level_script_asm.py)
+to the pinned retail bytes. Extraction reads only the FOG
 directory and the .SS sectors; outputs stay under the ignored analysis/ tree.
 """
 
@@ -17,6 +18,13 @@ from bytematch import CONFIG_PATH, ROOT, sha256
 
 
 LEVEL_SCRIPT_SCOPE = ROOT / "config/level_script_scope.json"
+LEVEL_SCRIPT_SOURCES = ROOT / "src/scripts"
+
+
+def level_script_source(row):
+    """Decompiled source of a container (src/scripts/<LEVEL>.ss), or None."""
+    source = LEVEL_SCRIPT_SOURCES / f"{row['id']}.ss"
+    return source if source.exists() else None
 
 
 def level_scripts():
@@ -39,9 +47,16 @@ def level_scripts():
 
 
 def expected_level_script_units():
-    return [{"name": f"LevelScript_{row['id']}", "file": row["file"], "file_offset": 0,
-             "size": row["size"], "target_sha256": row["sha256"], "category": "level_script",
-             "kind": "data", "recovered": False, "symbols": []} for row in level_scripts()]
+    units = []
+    for row in level_scripts():
+        source = level_script_source(row)
+        unit = {"name": f"LevelScript_{row['id']}", "file": row["file"], "file_offset": 0,
+                "size": row["size"], "target_sha256": row["sha256"], "category": "level_script",
+                "kind": "data", "recovered": source is not None, "symbols": []}
+        if source is not None:
+            unit["source_path"] = source.relative_to(ROOT).as_posix()
+        units.append(unit)
+    return units
 
 
 def level_script_categories():

@@ -15,7 +15,7 @@ extern void ssVarSetInfo();
 extern void ssLevelDisableNPCs();
 extern void ssLevelDisableGenerators();
 extern void ssGobjForceSorting();
-extern void func_800AFE50();
+extern void ssGobjUseTerrainModel();
 extern void ssSectorOp();
 extern void ssModelOp();
 extern void ssCheatEnable();
@@ -29,7 +29,7 @@ extern void ssNpcMakeRobber();
 extern void ssNpcDeath();
 extern void ssNpcSurrender();
 extern void ssNpcInvulnerable();
-extern void func_800B0DF0();
+extern void ssNpcRadarBlink();
 extern void ssNpcSetAggression();
 extern void ssNpcSetAwareness();
 extern void ssNpcSetCoverFire();
@@ -88,13 +88,13 @@ extern void ssGobjSetDisableNever();
 extern void ssGobjDistanceFcn();
 extern void ssGobjLookAt();
 extern void ssGobjChangeData();
-extern void func_800B1DE4();
+extern void ssGobjMessage();
 extern void ssHumanSetDirection();
 extern void ssObjectiveCompleted();
 extern void ssObjectiveFailed();
 extern void ssObjectiveAdd();
 extern void ssObjectiveFailedFlag();
-extern void func_800B1F90();
+extern void ssCheckpoint();
 extern void ssParameterFailed();
 extern void ssParameterAdd();
 extern void ssParameterRemove();
@@ -163,7 +163,7 @@ ScriptCommand ssCmdArray[128] = {
     { ssNpcSetTargetNormal, 0, 255 },
     { ssXAPlayGobj, 11, 0 },
     { ssXAPlay, 11, 255 },
-    { func_800AFE50, 0, 23 },
+    { ssGobjUseTerrainModel, 0, 23 },
     { ssNpcForcePath, 0, 26 },
     { ssNpcDestinationPoint, 0, 26 },
     { ssNpcCrouch, 0, 254 },
@@ -178,7 +178,7 @@ ScriptCommand ssCmdArray[128] = {
     { ssGobjEnable, 0, 255 },
     { ssGobjDisable, 0, 255 },
     { ssGobjDamage, 0, 254 },
-    { func_800B1DE4, 0, 15 },
+    { ssGobjMessage, 0, 15 },
     { ssDo, 17, 255 },
     { ssXARadio, 11, 254 },
     { ssNpcThrowGrenade, 0, 26 },
@@ -187,14 +187,14 @@ ScriptCommand ssCmdArray[128] = {
     { ssGobjSetDisableNever, 0, 254 },
     { ssNpcFollowGabe, 0, 26 },
     { ssNpcDeath, 0, 18 },
-    { func_800B1F90, 255, 255 },
+    { ssCheckpoint, 255, 255 },
     { ssNightVision, 254, 255 },
     { ssGabeAddAmmo, 16, 254 },
     { ssNpcSurrender, 0, 254 },
     { ssNpcInvulnerable, 0, 255 },
     { ssGeneratorBegone, 1, 255 },
     { ssGobjRadarBlink, 0, 254 },
-    { func_800B0DF0, 254, 255 },
+    { ssNpcRadarBlink, 254, 255 },
     { ssGobjSetActivationDist, 0, 255 },
     { ssNpcMakeCop, 0, 255 },
     { ssNpcMakeRobber, 0, 255 },
