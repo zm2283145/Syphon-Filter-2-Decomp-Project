@@ -90,6 +90,7 @@ def build(executable, disc1_archive=None, disc2_archive=None):
                     executable.relative_to(ROOT).as_posix()], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "tools/match_main_data.py", "--exe",
                     executable.relative_to(ROOT).as_posix()], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "tools/match_overlay_data.py", "--verify"], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
         address, length = unit["address"], unit["size"]
@@ -123,7 +124,16 @@ def build(executable, disc1_archive=None, disc2_archive=None):
         payload = overlays[unit["file"]][unit["file_offset"]:
                                           unit["file_offset"] + unit["size"]]
         if unit["recovered"]:
-            if unit["kind"] == "data":
+            if unit["kind"] == "data" and unit["manifest"] == "overlay_data":
+                compiled = (ROOT / "local/build/overlay_data" / f"{unit['name']}.bin").read_bytes()
+                if compiled != payload or sha256(compiled) != unit["target_sha256"]:
+                    raise ValueError(f"Source-built {unit['name']} differs from retail data")
+                directory = output / unit["name"]
+                directory.mkdir(parents=True, exist_ok=True)
+                target_path, base_path = directory / "target.elf", directory / "base.elf"
+                write_data_elf(target_path, payload)
+                write_data_elf(base_path, compiled)
+            elif unit["kind"] == "data":
                 binary = {"mModes": "mModes.bin",
                           "mTitleModeMovies": "movies.bin",
                           "mFilenameArray": "movies.bin",
