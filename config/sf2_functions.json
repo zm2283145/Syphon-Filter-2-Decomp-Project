@@ -30060,6 +30060,27 @@
       "sf2_prototype_address": "0x8006022c",
       "sf2_prototype_size": 252,
       "evidence": "January SYPHON.MAP names InterfaceSetMode at 0x8006022c; relocation-masked prototype body maps uniquely to retail 0x800609A8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 260 retail bytes."
+    },
+    {
+      "name": "NPCSetSurrenderFlag",
+      "scope": "main_core",
+      "address": "0x800793B4",
+      "size": 288,
+      "target_sha256": "231fee1618dba7ff0519d32b30e4bd26248f9ed49c48543b5eeef300318bfa01",
+      "source_path": "src/recovered/sf2_npcset_surrender_flag.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "NPCSurrender": "0x800792C8",
+        "CASRequestAction": "0x80042CF4",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gWeaponInfo": "0x8012F624",
+        "PlayerCASInit": "0x8003A2D4"
+      },
+      "sf2_prototype_address": "0x800784ac",
+      "sf2_prototype_size": 184,
+      "evidence": "January SYPHON.MAP names NPCSetSurrenderFlag at 0x800784ac; relocation-masked prototype body maps uniquely to retail 0x800793B4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
     }
   ]
 }
