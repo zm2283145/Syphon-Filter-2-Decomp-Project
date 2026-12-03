@@ -28755,6 +28755,50 @@
       "sf2_prototype_size": 108,
       "map_name": "FindSectorInNewMap",
       "source_provenance": "main-b SF2 port of SF1 main-a FindSectorInNewMap; SYPHON.MAP name."
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_Path",
+      "scope": "main_core",
+      "address": "0x800934B4",
+      "size": 124,
+      "target_sha256": "a86d5007528ae980915aadb63dd0966fd7cd88042f8ddadb84aea7726b622730",
+      "source_path": "src/recovered/collision_gobj_basic_update_path_human.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionPathZeroVector": "0x8010AA60",
+        "iCollisionGobjBasicUpdate_Path": "0x80092FDC"
+      },
+      "sf2_prototype_address": "0x800917C8",
+      "sf2_prototype_size": 124,
+      "map_name": "CollisionGobjBasicUpdate_Path",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (modelled on the PathHuman port); SYPHON.MAP names."
+    },
+    {
+      "name": "ScriptReset",
+      "scope": "main_core",
+      "address": "0x800B3D34",
+      "size": 232,
+      "target_sha256": "078b1ee598deaa297f009a61fce9b7f6c1eba6fc602ff7671f8c6f0939c82d67",
+      "source_path": "src/recovered/script_restore.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ScriptFlush": "0x800B3A84",
+        "ssScriptCount": "0x8011FA14",
+        "ssScriptArray": "0x8013C030",
+        "FindScriptByName": "0x800B3920",
+        "ssLevelScript": "0x8011FA04",
+        "ScriptEnable": "0x800B39E4",
+        "ssLevelScriptName": "0x8011F34C"
+      },
+      "sf2_prototype_address": "0x800B21B0",
+      "sf2_prototype_size": 232,
+      "map_name": "ScriptReset",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names; ssLevelScriptName authored."
     }
   ]
 }

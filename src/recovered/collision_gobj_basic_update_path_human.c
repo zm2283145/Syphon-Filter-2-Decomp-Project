@@ -40,3 +40,22 @@ void CollisionGobjBasicUpdate_PathHuman(uint8_t *gobj)
     }
     iCollisionGobjBasicUpdate_Path(gobj, frame, &position, &motion, 1);
 }
+
+/* CollisionGobjBasicUpdate_Path: SYPHON.MAP name; the non-human path update (no hip motion). gcc-2.7.2-psx. */
+void CollisionGobjBasicUpdate_Path(uint8_t *gobj)
+{
+    typedef struct SfPathVector {
+        int32_t vx, vy, vz, pad;
+    } SfPathVector;
+    extern const SfPathVector path_zero_vector __asm__("iCollisionPathZeroVector");
+    extern void path_update(uint8_t *gobj, uint8_t *frame, SfPathVector *position, SfPathVector *motion,
+                            int32_t human) __asm__("iCollisionGobjBasicUpdate_Path");
+    SfPathVector position;
+    SfPathVector motion;
+    uint8_t *frame;
+
+    motion = path_zero_vector;
+    frame = *(uint8_t **)(gobj + 0x0c);
+    position = *(SfPathVector *)frame;
+    path_update(gobj, frame, &position, &motion, 0);
+}
