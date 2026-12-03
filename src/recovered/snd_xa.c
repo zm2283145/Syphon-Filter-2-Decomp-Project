@@ -1,0 +1,106 @@
+#include "sf/recovered.h"
+
+/* 989 Studios sound driver (989snd), XA playback. Names from SYPHON.MAP;
+   sf_xa_playing_word (retail 0x8011F3A0) has no map name (authored). */
+
+int32_t snd_PlayingXA(void)
+{
+    extern uint32_t sf_xa_playing_word;
+    extern uint32_t done_lag;
+    if (sf_xa_playing_word)
+        return 1;
+    return snd_GetTick() < done_lag;
+}
+
+void snd_PlayXA_LL(uint8_t mode, uint32_t sector)
+{
+    extern int16_t sf_xa_half_8011F3AC;
+    extern uint32_t sf_xa_word_8011F3A4;
+    extern uint32_t sf_xa_playing_word;
+    extern uint32_t done_lag;
+    uint8_t position[4];
+    snd_CDLongToPos(sector, position);
+    sf_xa_half_8011F3AC = 0;
+    CdControlF(mode, position);
+    sf_xa_word_8011F3A4 = 0;
+    sf_xa_playing_word = 1;
+    done_lag = 0;
+}
+
+void snd_UnprepareXA(void)
+{
+    extern uint32_t sf_xa_prepared_word;
+    extern uint32_t sf_xa_playing_word;
+    extern SfAddress oldreadycallback;
+    extern int32_t gCurrentXAVolGroup[2]; /* reached absolutely in retail */
+    void snd_StopXA(void);
+    void SpuSetCommonCDMix(int32_t mix);
+    SfAddress CdReadyCallback(SfAddress callback);
+    uint8_t mode[4];
+    if (sf_xa_prepared_word) {
+        if (sf_xa_playing_word)
+            snd_StopXA();
+        SpuSetCommonCDMix(0);
+        CdReadyCallback(oldreadycallback);
+        mode[0] = 0x80;
+        CdControlF(0x0e, mode);
+        sf_xa_prepared_word = 0;
+        gCurrentXAVolGroup[0] = -1;
+    }
+}
+
+void snd_PrepareXA(void)
+{
+    extern uint32_t sf_xa_prepared_word;
+    extern uint32_t sf_xa_playing_word;
+    extern uint32_t sf_xa_word_8011F3A4;
+    extern int16_t sf_xa_half_8011F3AC;
+    extern uint32_t done_lag;
+    extern SfAddress oldreadycallback;
+    extern uint8_t snd_XAReadyCallback[];
+    void snd_ClearXACue(void);
+    void SpuSetCommonCDMix(int32_t mix);
+    SfAddress CdReadyCallback(SfAddress callback);
+    int32_t CdControlB(uint8_t command, const uint8_t *parameters, uint8_t *result);
+    uint8_t mode[4];
+    SfAddress previous;
+    if (sf_xa_prepared_word == 0) {
+        done_lag = 0;
+        sf_xa_half_8011F3AC = 0;
+        previous = CdReadyCallback((SfAddress)(uintptr_t)snd_XAReadyCallback);
+        if (previous != (SfAddress)(uintptr_t)snd_XAReadyCallback)
+            oldreadycallback = previous;
+        mode[0] = 0xc8;
+        CdControlB(0x0e, mode, 0);
+        snd_ClearXACue();
+        sf_xa_playing_word = 0;
+        sf_xa_word_8011F3A4 = 0;
+        sf_xa_prepared_word = 1;
+        SpuSetCommonCDMix(1);
+    }
+}
+
+void snd_PauseXA(int32_t release)
+{
+    extern uint32_t sf_xa_prepared_word;
+    extern uint32_t sf_xa_playing_word;
+    extern uint32_t sf_xa_word_8011F3A4;
+    extern SfAddress oldreadycallback;
+    void SpuSetCommonCDMix(int32_t mix);
+    void SpuSetCommonCDVolume(int16_t left, int16_t right);
+    SfAddress CdReadyCallback(SfAddress callback);
+    uint8_t mode[4];
+    if (sf_xa_playing_word) {
+        CdControlF(9, 0);
+        SpuSetCommonCDVolume(0, 0);
+        sf_xa_word_8011F3A4 = 1;
+        sf_xa_playing_word = 0;
+        if (release) {
+            CdReadyCallback(oldreadycallback);
+            mode[0] = 0x80;
+            CdControlF(0x0e, mode);
+            sf_xa_prepared_word = 0;
+            SpuSetCommonCDMix(0);
+        }
+    }
+}

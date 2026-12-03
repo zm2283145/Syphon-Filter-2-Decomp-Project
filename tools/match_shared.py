@@ -139,7 +139,11 @@ def linker_script(address, name, symbols, assembly=""):
 
 def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, address, name):
     compiler = function.get("compiler", "gcc-2.7.2-cdk")
-    if compiler not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"}:
+    pinned = json.loads((Path(__file__).resolve().parent.parent / "config/matching_toolchain.json")
+                        .read_text(encoding="utf-8"))
+    allowed = {pinned["gcc"]["version"],
+               *(entry["version"] for entry in pinned.get("additional_compilers", []))}
+    if compiler not in allowed:
         raise ValueError(f"Unsupported compiler: {compiler}")
     subprocess.run(
         [f"local/toolchain/{compiler}/cc1", "-quiet", "-O2", "-G8",
