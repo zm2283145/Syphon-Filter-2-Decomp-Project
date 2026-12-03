@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import linker_script, rdata_address, source_body, worker
+from match_shared import linker_script, rdata_address, rdata_matches, source_body, worker
 from overlay_progress import (CONFIG_PATH, expected_overlay_units, mission_function_scope,
                               mission_functions, validate_mission_functions)
 
@@ -41,6 +41,17 @@ class JumpTableTests(unittest.TestCase):
         for bad in (0x80109166, 0x7FFFFFFC, 0x80200000):
             with self.assertRaises(ValueError):
                 linker_script(0x8002D4FC, "f", {}, rdata_address=bad)
+
+    def test_rdata_accepts_only_trailing_zero_section_padding(self):
+        table = bytes(range(1, 61))
+        digest = hashlib.sha256(table).hexdigest()
+        self.assertEqual(rdata_matches(table, digest), table)
+        self.assertEqual(rdata_matches(table + bytes(4), digest), table)
+        self.assertEqual(rdata_matches(table + bytes(12), digest), table)
+        self.assertIsNone(rdata_matches(table + bytes(16), digest))
+        self.assertIsNone(rdata_matches(table + b"\0\0\0\1", digest))
+        self.assertIsNone(rdata_matches(table[:-4], digest))
+        self.assertIsNone(rdata_matches(b"", digest))
 
     def test_rdata_address_requires_a_table_fingerprint(self):
         row = {"name": "f", "rdata_address": "0x80109164"}

@@ -29513,6 +29513,37 @@
       "sf2_prototype_size": 264,
       "map_name": "StringInteractObjectsRemaining",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_PlaySoundVolPan",
+      "scope": "main_core",
+      "address": "0x800F9F68",
+      "size": 1180,
+      "target_sha256": "f66ce4f9fb79f6d6dd67a7602440b23967cf815492bcbc92d01fa7b482777d1d",
+      "source_path": "src/recovered/snd_play_sound_vol_pan.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "snd_StopSound": "0x800FA404",
+        "g_sndproc_PlayMIDISoundProc": "0x8011F3CC",
+        "snd_IsSoundPlaying": "0x800FA560",
+        "snd_CollectTones": "0x800FA720",
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_ToneOwnerProc": "0x800FA7AC",
+        "snd_StartVoiceAllocation": "0x800FCEA8",
+        "snd_MakeVolumes": "0x800FBC30",
+        "snd_FinishVoiceAllocation": "0x800FD020",
+        "snd_UnlockVoiceAllocator": "0x800FCE58"
+      },
+      "rdata_address": "0x8010BDD8",
+      "rdata_sha256": "849ccceb4d4de96887dab4f6ca5c80977917b9a322f20684cb8c928f4778e444",
+      "sf2_prototype_address": "0x800F7EAC",
+      "sf2_prototype_size": 1180,
+      "map_name": "snd_PlaySoundVolPan",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. Jump table 0x8010BDD8 (60 bytes, 15 entries; GNU as pads the compiled .rdata to 64 - accepted by match_shared rdata_matches)."
     }
   ]
 }
