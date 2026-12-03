@@ -1541,4 +1541,38 @@ typedef struct SfFepState {
     uint8_t *grab;
 } SfFepState;
 
+/* Types/helpers for ssModelOp (script_model_op.c; authored names). */
+typedef struct SfMoModel {
+    uint8_t pad_00[40];
+    uint32_t flags_28;
+} SfMoModel;
+
+typedef struct SfMoInfo {
+    int32_t active_00;
+    int32_t pad_04;
+    uint8_t flags_08;
+    uint8_t pad_09[7];
+    SfMoModel *model_10;
+} SfMoInfo;
+
+typedef struct SfMoGobj {
+    int16_t pad_00;
+    int16_t id_02;
+    int32_t pad_04;
+    SfMoInfo *info_08;
+    uint8_t pad_0c[27];
+    uint8_t flags_27;
+} SfMoGobj;
+
+typedef struct SfMoObjInfo {
+    int32_t model_00;
+    uint8_t pad_04[72];
+} SfMoObjInfo;
+
+typedef struct SfMoModelInfo {
+    int32_t pad_00;
+    char *name_04;
+    uint8_t pad_08[12];
+} SfMoModelInfo;
+
 #endif

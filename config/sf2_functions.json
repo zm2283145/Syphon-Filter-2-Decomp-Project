@@ -29879,6 +29879,56 @@
       "sf2_prototype_size": 960,
       "map_name": "FriendlyGobjEdgeProcess",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types in sf/recovered.h, authored). Jump table 0x8010B57C:80."
+    },
+    {
+      "name": "ssModelOp",
+      "scope": "main_core",
+      "address": "0x800AFF4C",
+      "size": 940,
+      "target_sha256": "3ed0ac994747140ee0b24dd0cb6790e7b576c1a4bf4641ec63662c796713232a",
+      "source_path": "src/recovered/script_model_op.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gLevelGameObjCount,gPlayerInfo,gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gLevelGameObjCount": "0x8011F564",
+        "gSysInfo": "0x8012B02C",
+        "gLevelNames": "0x8010C874",
+        "gModelHogs": "0x8011F9F8",
+        "gModelLoaded": "0x8011F330",
+        "gModelStreamHeader": "0x8011F32C",
+        "gStreamingModelGobjID": "0x8011FA18",
+        "gStreamingModelName": "0x8011F9F4",
+        "gStreamingModelSlot": "0x8011F9F0",
+        "gStreamingHog": "0x8011F9E0",
+        "WeaponGetAnim": "0x80063514",
+        "NPCDeactivateImmediate": "0x800874C0",
+        "sprintf": "0x800F045C",
+        "OpenHogForStreaming": "0x800A3F38",
+        "strlen": "0x800F9244",
+        "strcat": "0x800F8228",
+        "StreamHogBlock": "0x800A3F90",
+        "StreamSynchronous": "0x800A3ED0",
+        "ssModelOpCallback": "0x800AFD6C",
+        "gModelLoadedGobj": "0x8011F334",
+        "gModelHogExt": "0x8011F338",
+        "ModelStreamInit": "0x80166E54",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gameObjectsModelInfo": "0x8011F59C",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayDeleteAnim": "0x80012D70"
+      },
+      "rdata_address": "0x8010B470",
+      "rdata_sha256": "6b8043e34d7e4d978feecf36e38c17142ab52c7ff08443a6a0b8e4860f752cd7",
+      "sf2_prototype_address": "0x800AE464",
+      "sf2_prototype_size": 940,
+      "map_name": "ssModelOp",
+      "source_provenance": "main-b SF2 port of SF3 main-b source (op 3 adapted to SF2: EGSDisplayDeleteAnim); SYPHON.MAP names; gModelLoadedGobj/gModelHogExt authored names for gModelLoaded+4/+8. rdata 0x8010B470 = NPC.HOG path format + 7-entry jump table (44 bytes)."
     }
   ]
 }
