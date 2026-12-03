@@ -29079,6 +29079,24 @@
       "sf2_prototype_address": "0x8002c2a0",
       "sf2_prototype_size": 204,
       "evidence": "January SYPHON.MAP names SysPlayMovieCB at 0x8002c2a0; relocation-masked prototype body maps uniquely to retail 0x8002C0BC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 204 retail bytes."
+    },
+    {
+      "name": "ObjectBlinkingLightUpdateForShow",
+      "scope": "main_core",
+      "address": "0x80047B50",
+      "size": 156,
+      "target_sha256": "9ac9a4c909cb00cb43aaf513d8be5f800163ea87272b00fd9b55464d31dbf59f",
+      "source_path": "src/recovered/sf2_object_blinking_light_update_for_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectSetLightState": "0x80047650",
+        "gPlayerInfo": "0x8012A574",
+        "DamageDestroyImmediately": "0x8008BA18"
+      },
+      "sf2_prototype_address": "0x800477a4",
+      "sf2_prototype_size": 132,
+      "evidence": "January SYPHON.MAP names ObjectBlinkingLightUpdateForShow at 0x800477a4; relocation-masked prototype body maps uniquely to retail 0x80047B50. Function and referenced global names are the MAP's original names. Authored C rebuilds all 156 retail bytes."
     }
   ]
 }
