@@ -32656,6 +32656,25 @@
       "sf2_prototype_address": "0x80040bb0",
       "sf2_prototype_size": 248,
       "evidence": "January SYPHON.MAP names WeaponFlameThrower at 0x80040bb0; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800410D8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 272 retail bytes."
+    },
+    {
+      "name": "HMDInitOT",
+      "scope": "main_core",
+      "address": "0x80019340",
+      "size": 208,
+      "target_sha256": "fd2ef92ac529e8495ff455c53ce4830743f015cd51e4cd255fa8cd8b6ac7680d",
+      "source_path": "src/recovered/sf2_hmdinit_ot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCameraArray": "0x80120918",
+        "hmdOtbl": "0x80122CA0",
+        "EGSMemMalloc": "0x80025AD0",
+        "GsClearOt": "0x800F3948"
+      },
+      "sf2_prototype_address": "0x80018dd4",
+      "sf2_prototype_size": 208,
+      "evidence": "January SYPHON.MAP names HMDInitOT at 0x80018dd4; relocation-masked prototype body maps uniquely to retail 0x80019340. Function and referenced global names are the MAP's original names. Authored C rebuilds all 208 retail bytes."
     }
   ]
 }
