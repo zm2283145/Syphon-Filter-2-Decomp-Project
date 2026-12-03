@@ -33521,6 +33521,32 @@
       "sf2_prototype_size": 408,
       "map_name": "DeactivateCurrentTerrain",
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names"
+    },
+    {
+      "name": "PickupObjectIsNotMaxed",
+      "scope": "main_core",
+      "address": "0x800ABE88",
+      "size": 448,
+      "target_sha256": "db14c588b14888f1bbcc928dc35f9c7215864dce6b5fc47990bafd1b8fe55bba",
+      "source_path": "src/recovered/pickup_object_is_not_maxed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "mScriptedCamInUse": "0x8011F5E0",
+        "PickupSetDataIDs": "0x800AB584",
+        "iPickupHandleMatchedWeaponID": "0x800ABD98",
+        "WeaponHasMaxAmmo": "0x800632E4",
+        "StringTakeObjectMsg": "0x800A9C30",
+        "iPickupObjectTakenMsg": "0x800ABC48",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gWeaponPickupAmmo": "0x8012F630",
+        "sf_pickup_complete_notify": "0x800AB8E8"
+      },
+      "sf2_prototype_address": "0x800AA124",
+      "sf2_prototype_size": 444,
+      "map_name": "PickupObjectIsNotMaxed",
+      "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names; gWeaponPickupAmmo authored (SF3 name)"
     }
   ]
 }

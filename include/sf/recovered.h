@@ -1733,4 +1733,14 @@ typedef struct SfActivationList {
     uint8_t **objects_04;
 } SfActivationList;
 
+/* Types/helpers for PickupObjectIsNotMaxed (pickup_object_is_not_maxed.c; authored names). */
+typedef struct SfWeaponPickupView {
+    uint8_t ammo_00;
+    uint8_t pad_01[2];
+    uint8_t clips_03;
+    uint8_t pad_04[12];
+    uint8_t message_10;
+    uint8_t pad_11[19];
+} SfWeaponPickupView;
+
 #endif
