@@ -1952,3 +1952,13 @@ prior fullword before replacing it with raw input; no callback is invoked.
 SF3-source reuse remains83/5,448. Only16 own bytes receive credit; neighbor84,
 data and all independent holds remain unchanged. See the
 [core qualification](SF2_CORE.md#resumed-round-166-level-specific-object-callback-word).
+
+Round169 independently admits `getClosestEquivalentAngle`56 from immutable
+SF3 `35051590`/blob `ceba7360`, after own complete-input/native/full64 MAX/
+6,144-case qualification and own fixed CDK profile. Only the include changes;
+first private/public source matches both SF2 retail images and January.
+SF3 reuse becomes84 routines/5,504 bytes. Each entire64-byte emission remains
+protected with its8-byte nonfunctional source tail, but only56 bytes count:
+no native next8, exclusive allocation, original formal/numeric-return ABI,
+data or private-source permission. See the
+[core qualification](SF2_CORE.md#resumed-rounds-167-169-closest-equivalent-angle).

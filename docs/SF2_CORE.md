@@ -3194,6 +3194,36 @@ initial STOP remains. Five named source STATs are the existing positive
 R16448 emissions, not force-flag C. Unproved target-only native remainder
 and every independent reservation remain intact.
 
+### Resumed rounds 167-169: closest equivalent angle
+
+The camera lookup80 remains native-only: its January/retail stride constants
+differ, without an existing shared-source target selector. The first actual
+`SYSCasInit`36 C attempt did not match; its entire private48 allocation
+`[80041C94,80041CC4)` stays frozen, with January/public C unattempted.
+
+`getClosestEquivalentAngle`56 independently qualifies at retail `8002F890` /
+January `8002FB90`. A fresh2,446-JSON/1,137-entire-ELF full64 MAX query and
+18,325 resolved roles precede native bytes. Both CFGs close; only internal
+J26 fields20/36 change, each targeting entry+48. All6,144 own true-delay/
+wrapped32/output-word cases pass before public C/API. One minimum4 natural4
+output receives the first angle or a single wrapped +/-4096 correction when
+the signed wrapped difference lies outside[-2048,2048], not iterative modulo.
+
+Own ordinary CDK/defaultG0/[] controls are fixed before reading immutable
+public SF3 `35051590`/blob `ceba7360`. Only its include changes. First private
+and unchanged first public match both retail inputs and January. An actual
+post-build hex-base/ELF-field bookkeeping error is repaired from the retained
+exact ELF/object/stdout/exit; that compiler is never rerun. Complete actual
+`.text64[8002F890,8002F8D0)` and January `[8002FB90,8002FBD0)` are retained:
+STT_FUNC56, final8 emitted zeros outside the symbol, no hidden allocations.
+No native next8 is read; no exclusive64, neighboring body, original formal/
+numeric-return ABI or data credit is claimed.
+
+Only56 shared bytes are added: own227/22,944 plus shared109/6,920 gives
+336/29,864 main, physical530/49,960 and raw531 including the legacy INIT52
+alias. All530 prior entire positive ELFs, old matched units, overlays,
+initialized data2,032 and every independent native/emitted hold remain.
+
 All4,896 own original native wrap/alias/real-delay cases pass before C.
 The existing own generator-family CDK/defaultG0/[] profile is locked first;
 first private6.028472s and unchanged first public11.241s match all three
