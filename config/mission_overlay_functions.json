@@ -1000,6 +1000,74 @@
         "npcForcePath": "0x80087684"
       },
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "OBJ_BEAM_Dispatch",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 316,
+      "target_sha256": "8a8e547799272241b053739b401bdd85a893e17ce5a298fe4004ef204cd0dd5f",
+      "source_path": "src/recovered/bnr_obj_beam.c",
+      "target_file": "BNR/OBJ_BEAM.BNR",
+      "target_file_sha256": "4471033077e9a02cb13491636ba5c1c565bece16ca63e2ae8e267750ab57db67",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_BEAM_AddLensFlare"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "ObjectBeamLightShow": "0x80046DAC",
+        "ObjectBeamLightHide": "0x80046F18",
+        "ObjectBeamRemoveLensFlare": "0x800471D8",
+        "OBJ_BEAM_AddLensFlare": "0x8018013C",
+        "BEAMObjInit": "0x8015F284"
+      }
+    },
+    {
+      "name": "OBJ_BEAM_AddLensFlare",
+      "scope": "mission_overlay",
+      "address": "0x8018013C",
+      "size": 136,
+      "target_sha256": "4a9bc11664bc1183e0f02d692ecfd061fc8b9db4fb38975dad8bef3d095a2928",
+      "source_path": "src/recovered/bnr_obj_beam.c",
+      "target_file": "BNR/OBJ_BEAM.BNR",
+      "target_file_sha256": "4471033077e9a02cb13491636ba5c1c565bece16ca63e2ae8e267750ab57db67",
+      "target_file_offset": "0x13C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "ObjectBeamGetLensFlareSourceObject": "0x8004714C",
+        "MultiPlayerLensFlare": "0x800419C0"
+      }
+    },
+    {
+      "name": "OBJ_EFX3_Dispatch",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 208,
+      "target_sha256": "e9b890375eb6fdcaf1a6cc62017846ff1ec4510d485f309863790d00c41e9d1e",
+      "source_path": "src/recovered/bnr_obj_efx3.c",
+      "target_file": "BNR/OBJ_EFX3.BNR",
+      "target_file_sha256": "39529ccaa588bcaa75441b1ba84ace00d68ab63f8fd691e654934cc14ce0f909",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectIDGetPosition": "0x80043F24",
+        "ParticleFire": "0x80070804",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
     }
   ]
 }

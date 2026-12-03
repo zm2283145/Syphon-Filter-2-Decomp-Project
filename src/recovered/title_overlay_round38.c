@@ -10,7 +10,7 @@ void iExecuteMpOptions(int player)
     extern uint8_t mSettingsExist;
     extern void *mSettingsFile;
     extern void iQuery(void *, int, int, void (*)(int));
-    extern void iLoadSettings(int);
+    extern void iSaveSettings(int);
 
     if (mCurItem[player] == 6) {
         int32_t state;
@@ -34,10 +34,10 @@ two:
 zero:
         if (mSettingsExist)
             goto settings;
-        iQuery(mSettingsFile, 2, 0, iLoadSettings);
+        iQuery(mSettingsFile, 2, 0, iSaveSettings);
         goto done;
 settings:
-        iLoadSettings(1);
+        iSaveSettings(1);
 done:
         ;
     }
