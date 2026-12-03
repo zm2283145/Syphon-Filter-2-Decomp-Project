@@ -29,8 +29,11 @@ def s12(v):
 
 
 # ---------------------------------------------------------------- EMD
-def parse_emd(d):
-    """Returns list of subsectors: dict(index, bbox, verts[(x,y,z,rgb555)], faces[(idx tuple, uv tuple, tpage, clut_row, flags)])."""
+def parse_emd(d, game=1):
+    """Returns list of subsectors: dict(index, bbox, verts[(x,y,z,rgb555)], faces[(idx tuple, uv tuple, tpage, clut_row, flags)]).
+    Vertex references are index*3 (12-byte transformed vertices) in SF1/SF2 and index*2 (8-byte
+    entries) in SF3 (game=3)."""
+    mul = 2 if game == 3 else 3
     subs = []
     o = 4
     offs = []
@@ -52,9 +55,9 @@ def parse_emd(d):
             tpage = (w1 >> 16) & 0xFF
             clut_row = (w0 >> 22) & 0x1F
             u0, v0 = w0 & 0xFF, (w0 >> 8) & 0xFF
-            i0, i1, i2 = (w1 >> 24) // 3, ((w2 >> 16) & 0xFF) // 3, (w2 >> 24) // 3
+            i0, i1, i2 = (w1 >> 24) // mul, ((w2 >> 16) & 0xFF) // mul, (w2 >> 24) // mul
             if quad:
-                i3 = (w2 & 0xFF) // 3
+                i3 = (w2 & 0xFF) // mul
                 fl = (w2 >> 8) & 0xFF
                 du = 0x0F if fl & 0x08 else 0x1F
                 dv = 0x1F if fl & 0x01 else 0x3F
@@ -95,11 +98,12 @@ def parse_gmd(d):
 
 
 # ---------------------------------------------------------------- HMD
-def parse_hmd(d):
+def parse_hmd(d, game=1):
     flags, nparts, polywords = struct.unpack_from('<3I', d, 0)
     bbox_off = struct.unpack_from('<I', d, 0x14)[0]
     name = d[0x1C:0x24].split(b'\0')[0].decode('latin1')
-    stride = 8 if flags & 1 else 12
+    # SF3: 8-byte vertex entries for every model; SF1/SF2: 8 when flags bit 0, else 12
+    stride = 8 if (game == 3 or flags & 1) else 12
     o = 0x24 + polywords * 4
     parts = []
     for i in range(nparts):
@@ -191,6 +195,7 @@ def main(argv=None):
     ap.add_argument('cmd', choices=['info', 'obj'])
     ap.add_argument('files', nargs='*')
     ap.add_argument('--hog')
+    ap.add_argument('--game', type=int, default=1, help='1 = SF1, 2 = SF2, 3 = SF3 (EMD / HMD vertex reference rules)')
     ap.add_argument('-o', '--out')
     a = ap.parse_args(argv)
     items = [(os.path.basename(f), load(f)) for f in a.files]
@@ -202,7 +207,7 @@ def main(argv=None):
         ext = os.path.splitext(nm)[1].upper()
         obj = whole or Obj()
         if ext == '.EMD':
-            subs = parse_emd(d)
+            subs = parse_emd(d, a.game)
             if a.cmd == 'info':
                 print(f'{nm}: {len(subs)} subsectors, {sum(len(s["verts"]) for s in subs)} verts, {sum(len(s["faces"]) for s in subs)} faces')
             for s in subs:
@@ -213,7 +218,7 @@ def main(argv=None):
                 print(f'{nm}: {len(g["verts"])} verts ({"packed" if g["packed"] else "svector"}), {len(g["faces"])} tris, bbox {g["bbox"]}')
             obj.add(g['verts'], g['faces'], nm[:-4], lambda tp, cr, fl: 'tp%02d_clut%02d' % (tp & 0x1F, cr))
         elif ext == '.HMD':
-            h = parse_hmd(d)
+            h = parse_hmd(d, a.game)
             if a.cmd == 'info':
                 print(f'{nm}: "{h["name"]}" flags {h["flags"]:#x} {len(h["parts"])} parts, {len(h["faces"])} tris')
                 for i, p in enumerate(h['parts']):
