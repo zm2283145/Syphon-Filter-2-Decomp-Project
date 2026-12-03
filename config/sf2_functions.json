@@ -28378,6 +28378,42 @@
       "sf2_prototype_size": 472,
       "map_name": "snd_SetMIDIStreamVolumePan",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. Assembler flag --mfhi-load-hazard (new adapter option): ASPSX keeps a nop between mflo/mfhi, a register-based load and the next mult/div."
+    },
+    {
+      "name": "NPCNavigateActionPath",
+      "scope": "main_core",
+      "address": "0x8007D1C8",
+      "size": 416,
+      "target_sha256": "768f83ec6a6be0b2b64fc189779e99b89007fee560348d89deff4e8f65fc6b41",
+      "source_path": "src/recovered/sf2_npcnavigate_action_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x8011F848",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007bf34",
+      "sf2_prototype_size": 416,
+      "evidence": "January SYPHON.MAP names NPCNavigateActionPath at 0x8007bf34; relocation-masked prototype body maps uniquely to retail 0x8007D1C8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 416 retail bytes."
+    },
+    {
+      "name": "JoystickGobjGetIntendedClimbDir",
+      "scope": "main_core",
+      "address": "0x800509F0",
+      "size": 416,
+      "target_sha256": "79ab97cb616eb96f2b261156dce0a8c592e0f418ae7e67e6e0edc387c6ff8f5e",
+      "source_path": "src/recovered/sf2_joystick_gobj_get_intended_climb_dir.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_joystick_climb_dir_default_8010a3d0": "0x8010A3D0"
+      },
+      "sf2_prototype_address": "0x80050238",
+      "sf2_prototype_size": 416,
+      "evidence": "January SYPHON.MAP names JoystickGobjGetIntendedClimbDir at 0x80050238; relocation-masked prototype body maps uniquely to retail 0x800509F0. Function and referenced global names are the MAP's original names, except sf_joystick_climb_dir_default_8010a3d0 (no MAP symbol at that address; authored name). Authored C rebuilds all 416 retail bytes."
     }
   ]
 }
