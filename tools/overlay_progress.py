@@ -18,6 +18,7 @@ CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
 MISSION_SCOPE = ROOT / "config/mission_overlay_scope.json"
 MISSION_FUNCTIONS = ROOT / "config/mission_overlay_functions.json"
+BNR_SCOPE = ROOT / "config/bnr_module_scope.json"
 OVERLAY_NAMES = ("INIT", "MENU", "MOVIE", "TITLE")
 
 
@@ -27,10 +28,20 @@ def mission_scopes():
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported mission overlay scope")
     overlays = data["overlays"]
+    if any(row["file"] != f"MISSION/{row['id']}.OVL" for row in overlays):
+        raise ValueError("Invalid mission overlay identity")
+    # DLF.RFF object-behaviour modules (OBJ_*.BNR) follow the mission module rules:
+    # one reviewed code interval per unique module and no data credit.
+    if BNR_SCOPE.exists():
+        bnr = json.loads(BNR_SCOPE.read_text(encoding="utf-8"))
+        if bnr.get("schema_version") != 1:
+            raise ValueError("Unsupported BNR module scope")
+        if any(row["file"] != f"BNR/{row['id']}.BNR" for row in bnr["modules"]):
+            raise ValueError("Invalid BNR module identity")
+        overlays = overlays + [dict(row, data=None) for row in bnr["modules"]]
     ids = {row["id"] for row in overlays}
     if (len(ids) != len(overlays)
-            or any(row["file"] != f"MISSION/{row['id']}.OVL"
-                   or row["category_id"] != f"overlay_{row['id'].lower()}"
+            or any(row["category_id"] != f"overlay_{row['id'].lower()}"
                    or row["id"] in OVERLAY_NAMES for row in overlays)):
         raise ValueError("Invalid mission overlay identity")
     return tuple(overlays)
@@ -264,6 +275,8 @@ def expected_overlay_units():
     for overlay in mission_scopes():
         for kind in ("code", "data"):
             interval = overlay[kind]
+            if interval is None and kind == "data":
+                continue
             start, end = int(interval["start"], 16), int(interval["end"], 16)
             if (start < 0 or end <= start or end > overlay["file_size"]
                     or (kind == "code" and (start | end) & 3)
@@ -309,6 +322,8 @@ def verify_overlay_inputs(executable):
             raise ValueError(f"Mission overlay fingerprint changed: {path}")
         for kind in ("code", "data"):
             interval = overlay[kind]
+            if interval is None and kind == "data":
+                continue
             start, end = (int(interval[key], 16) for key in ("start", "end"))
             if sha256(raw[start:end]) != interval["sha256"]:
                 raise ValueError(f"Mission {kind} scope fingerprint changed: {path}")

@@ -304,6 +304,7 @@ def validate_report(report, expected_total, config):
 
 
 def prepare(config):
+    from overlay_progress import BNR_SCOPE
     from overlay_progress import CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE
     from main_data_progress import MAIN_DATA_OBJECTS, MAIN_DATA_SCOPE
     from level_script_progress import LEVEL_SCRIPT_SCOPE
@@ -328,6 +329,7 @@ def prepare(config):
         "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
         "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
         "mission_overlay_scope_sha256": sha256(MISSION_SCOPE.read_bytes()),
+        "bnr_module_scope_sha256": sha256(BNR_SCOPE.read_bytes()),
         "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
         "main_data_objects_sha256": sha256(MAIN_DATA_OBJECTS.read_bytes()),
         "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
@@ -363,6 +365,7 @@ def main():
         print(f"Recorded {len(addresses)} unique in-scope retail JAL destinations")
         return
     if args.stage_report:
+        from overlay_progress import BNR_SCOPE
         from overlay_progress import (CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE,
                                       verify_overlay_inputs)
         from main_data_progress import (MAIN_DATA_OBJECTS, MAIN_DATA_SCOPE,
@@ -393,6 +396,7 @@ def main():
             "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
             "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
             "mission_overlay_scope_sha256": sha256(MISSION_SCOPE.read_bytes()),
+            "bnr_module_scope_sha256": sha256(BNR_SCOPE.read_bytes()),
             "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
             "main_data_objects_sha256": sha256(MAIN_DATA_OBJECTS.read_bytes()),
             "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),

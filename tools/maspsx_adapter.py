@@ -1,7 +1,9 @@
 """Generic maspsx adapter: declared extern sizes inform GP decisions.
 
 The pinned checkout is imported unchanged. This adds symbol metadata before
-its normal processing; no instruction text or target addresses are rewritten.
+its normal processing. Only the opt-in --pic-local-jumps flag rewrites text:
+position-independent DLF.RFF modules (OBJ_*.BNR) encode unconditional local
+jumps as PC-relative BGEZ $0 branches, so `j $Lnn` becomes `bgez $0,$Lnn`.
 """
 from pathlib import Path
 import re,runpy,sys
@@ -10,8 +12,13 @@ TOOL=ROOT/'local/toolchain/maspsx'
 sys.path.insert(0,str(TOOL))
 import maspsx
 
+PIC_LOCAL_JUMPS=False
+
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def preprocess_lines(self):
+        if PIC_LOCAL_JUMPS:
+            self.lines=[re.sub(r'^(\s*)j(\s+)(\$L[0-9]+)\s*$',r'\1bgez\2$0,\3',line)
+                        for line in self.lines]
         super().preprocess_lines()
         # The CLI otherwise appends a trailing-G0 for GNU as. Do not enable
         # extern GP selection when the effective backend threshold is zero.
@@ -59,6 +66,10 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
+    global PIC_LOCAL_JUMPS
+    if '--pic-local-jumps' in sys.argv:
+        sys.argv.remove('--pic-local-jumps')
+        PIC_LOCAL_JUMPS=True
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 

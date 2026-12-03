@@ -287,6 +287,35 @@
         "DamageSetDestroyedCallback": "0x800892A8"
       },
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "OBJ_GEN_Dispatch",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 468,
+      "target_sha256": "46f1ea555a0980f362a024174237fc2d15c9e27cf065f0ae0d9541ff7899883d",
+      "source_path": "src/recovered/bnr_obj_gen.c",
+      "target_file": "BNR/OBJ_GEN.BNR",
+      "target_file_sha256": "8c0ddb8b774a55f9599228de96418be67a1c1d3bc8ef7eae2d3947fc663048fb",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "mGenSndData": "0x80113E40",
+        "ObjectSoundBlockLoopStart": "0x800451B4",
+        "ObjectSoundBlockLoopStop": "0x80045244",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "SysPostMessage": "0x8002AC88",
+        "GENObjInit": "0x8015FB98"
+      }
     }
   ]
 }

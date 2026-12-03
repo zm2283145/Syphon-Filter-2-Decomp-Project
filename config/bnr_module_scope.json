@@ -1,0 +1,918 @@
+{
+  "schema_version": 1,
+  "scope": "SF2 retail DLF.RFF object-behaviour modules (OBJ_*.BNR); each unique module counted once",
+  "modules": [
+    {
+      "id": "OBJ_BEAM",
+      "category_id": "overlay_obj_beam",
+      "name": "OBJ_BEAM.BNR",
+      "file": "BNR/OBJ_BEAM.BNR",
+      "input": "analysis/bnr_modules/OBJ_BEAM.BNR",
+      "file_size": 488,
+      "file_sha256": "4471033077e9a02cb13491636ba5c1c565bece16ca63e2ae8e267750ab57db67",
+      "code": {
+        "start": "0x0",
+        "end": "0x1C4",
+        "sha256": "685308b7df2367595ac9f0864b8320564ceaec4d656bc61d5d17429b21fe1693",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf4ccc"
+      },
+      "identical_instances": 10
+    },
+    {
+      "id": "OBJ_CAT",
+      "category_id": "overlay_obj_cat",
+      "name": "OBJ_CAT.BNR",
+      "file": "BNR/OBJ_CAT.BNR",
+      "input": "analysis/bnr_modules/OBJ_CAT.BNR",
+      "file_size": 2664,
+      "file_sha256": "91c6490403671ac1890af4b7131d265ee828efbdd60a138fdad47613c5fe1c66",
+      "code": {
+        "start": "0x0",
+        "end": "0xA48",
+        "sha256": "238c3cce6498f8c94efc5a1bdb3bb345e8f5274e3ed1a420ed25ba90b1a37357",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/SLUMS.FOG",
+        "fog_lba": 54759,
+        "fog_size": 4297554,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x11b0d4"
+      },
+      "identical_instances": 1
+    },
+    {
+      "id": "OBJ_DOOR",
+      "category_id": "overlay_obj_door",
+      "name": "OBJ_DOOR.BNR",
+      "file": "BNR/OBJ_DOOR.BNR",
+      "input": "analysis/bnr_modules/OBJ_DOOR.BNR",
+      "file_size": 3032,
+      "file_sha256": "c168d166a37c0569f5e8ef607c152158e1346e796b610d9bf8b6992c416e2d1d",
+      "code": {
+        "start": "0x0",
+        "end": "0xBB4",
+        "sha256": "398050dbb89b848bb4538400f16b1be827de9093a7c39e71ed894f5c84a621e7",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x105b48"
+      },
+      "identical_instances": 7
+    },
+    {
+      "id": "OBJ_DORP",
+      "category_id": "overlay_obj_dorp",
+      "name": "OBJ_DORP.BNR",
+      "file": "BNR/OBJ_DORP.BNR",
+      "input": "analysis/bnr_modules/OBJ_DORP.BNR",
+      "file_size": 3488,
+      "file_sha256": "0388a1db562ebd5a10fe802748dd0a5889a176e03e0847615b5cf168e79f4124",
+      "code": {
+        "start": "0x0",
+        "end": "0xD7C",
+        "sha256": "e6c6e946d5cc53d4f60b109cec320af87d7bdd75f138dfd36598e4a301e3a440",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x106720"
+      },
+      "identical_instances": 7
+    },
+    {
+      "id": "OBJ_EFX",
+      "category_id": "overlay_obj_efx",
+      "name": "OBJ_EFX.BNR",
+      "file": "BNR/OBJ_EFX.BNR",
+      "input": "analysis/bnr_modules/OBJ_EFX.BNR",
+      "file_size": 632,
+      "file_sha256": "4d65fae255d2fc9496cdfa59250291744bfebf11ef51f1f0957c6cbb78c4d1bc",
+      "code": {
+        "start": "0x0",
+        "end": "0x254",
+        "sha256": "d3bb6b8f9879013a0c2b0993ac1ba8e8a8a80e472d1ff37497a0410cdd332440",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf5c54"
+      },
+      "identical_instances": 12
+    },
+    {
+      "id": "OBJ_EFX2",
+      "category_id": "overlay_obj_efx2",
+      "name": "OBJ_EFX2.BNR",
+      "file": "BNR/OBJ_EFX2.BNR",
+      "input": "analysis/bnr_modules/OBJ_EFX2.BNR",
+      "file_size": 1792,
+      "file_sha256": "39ca5e45cf5360827cb1140ccd00a25a77b127d7c388814571ec37b40b390655",
+      "code": {
+        "start": "0x0",
+        "end": "0x6E0",
+        "sha256": "47644d89f92260bf8b07857d25e338882acb15280b72d4263bea9268b0efe74b",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/SLUMS.FOG",
+        "fog_lba": 54759,
+        "fog_size": 4297554,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x11c98c"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_EFX3",
+      "category_id": "overlay_obj_efx3",
+      "name": "OBJ_EFX3.BNR",
+      "file": "BNR/OBJ_EFX3.BNR",
+      "input": "analysis/bnr_modules/OBJ_EFX3.BNR",
+      "file_size": 240,
+      "file_sha256": "39529ccaa588bcaa75441b1ba84ace00d68ab63f8fd691e654934cc14ce0f909",
+      "code": {
+        "start": "0x0",
+        "end": "0xD0",
+        "sha256": "e9b890375eb6fdcaf1a6cc62017846ff1ec4510d485f309863790d00c41e9d1e",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/GULAG2.FOG",
+        "fog_lba": 42175,
+        "fog_size": 4284736,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf8564"
+      },
+      "identical_instances": 3
+    },
+    {
+      "id": "OBJ_EFX4",
+      "category_id": "overlay_obj_efx4",
+      "name": "OBJ_EFX4.BNR",
+      "file": "BNR/OBJ_EFX4.BNR",
+      "input": "analysis/bnr_modules/OBJ_EFX4.BNR",
+      "file_size": 392,
+      "file_sha256": "5216c55909567aa1a72b9bed0d02e1386485dd4cdcbbfeb196611c851b7627a0",
+      "code": {
+        "start": "0x0",
+        "end": "0x164",
+        "sha256": "1d41b7fa5026914f576f04308b6b4fbb2252a4771ce564176bcbf3e3a6d01294",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/BRIDGE.FOG",
+        "fog_lba": 64208,
+        "fog_size": 4060943,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x11a1e8"
+      },
+      "identical_instances": 4
+    },
+    {
+      "id": "OBJ_ELEF",
+      "category_id": "overlay_obj_elef",
+      "name": "OBJ_ELEF.BNR",
+      "file": "BNR/OBJ_ELEF.BNR",
+      "input": "analysis/bnr_modules/OBJ_ELEF.BNR",
+      "file_size": 1720,
+      "file_sha256": "8d6c74fa9a4865b28183c1cbebec46936c70cc9c003ae24491779ad08937a9a0",
+      "code": {
+        "start": "0x0",
+        "end": "0x694",
+        "sha256": "31d51df7aebc1851bbcd5de0ffb03f7179dc18504f353b8d289aa8f32532ab0a",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf5ecc"
+      },
+      "identical_instances": 1
+    },
+    {
+      "id": "OBJ_ELEV",
+      "category_id": "overlay_obj_elev",
+      "name": "OBJ_ELEV.BNR",
+      "file": "BNR/OBJ_ELEV.BNR",
+      "input": "analysis/bnr_modules/OBJ_ELEV.BNR",
+      "file_size": 2608,
+      "file_sha256": "d72453543ec8a22f1149383e9cd680e4403d160cfdd5f8c2adc51dee6a5e329c",
+      "code": {
+        "start": "0x0",
+        "end": "0xA0C",
+        "sha256": "df4942435a2646d41812d448c97a5652700f484807530a41d98ec52502573964",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/GULAG.FOG",
+        "fog_lba": 40122,
+        "fog_size": 4203826,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x100db8"
+      },
+      "identical_instances": 1
+    },
+    {
+      "id": "OBJ_FIRE",
+      "category_id": "overlay_obj_fire",
+      "name": "OBJ_FIRE.BNR",
+      "file": "BNR/OBJ_FIRE.BNR",
+      "input": "analysis/bnr_modules/OBJ_FIRE.BNR",
+      "file_size": 608,
+      "file_sha256": "30bc16fc2e8bb6fd5ffd770ca00402c72af4838f687cc591fdb3d93e08becf02",
+      "code": {
+        "start": "0x0",
+        "end": "0x240",
+        "sha256": "2ab2e70dc9c609324afa0ba48311a4e87625f21b2f7d7f8d09786604bca48ecf",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf6584"
+      },
+      "identical_instances": 14
+    },
+    {
+      "id": "OBJ_FNPC",
+      "category_id": "overlay_obj_fnpc",
+      "name": "OBJ_FNPC.BNR",
+      "file": "BNR/OBJ_FNPC.BNR",
+      "input": "analysis/bnr_modules/OBJ_FNPC.BNR",
+      "file_size": 8840,
+      "file_sha256": "684e64a6a4a4b522f1334d0cfe62e6ba54a35abe81bb79440fd85599c577f9c4",
+      "code": {
+        "start": "0x0",
+        "end": "0x1BB4",
+        "sha256": "221b497195f782a674a0c72b6398283a8a81654128e71300f7b70b1aa2c5e24a",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/HWAY.FOG",
+        "fog_lba": 68238,
+        "fog_size": 4290276,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x114928"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_GEN",
+      "category_id": "overlay_obj_gen",
+      "name": "OBJ_GEN.BNR",
+      "file": "BNR/OBJ_GEN.BNR",
+      "input": "analysis/bnr_modules/OBJ_GEN.BNR",
+      "file_size": 504,
+      "file_sha256": "8c0ddb8b774a55f9599228de96418be67a1c1d3bc8ef7eae2d3947fc663048fb",
+      "code": {
+        "start": "0x0",
+        "end": "0x1D4",
+        "sha256": "46f1ea555a0980f362a024174237fc2d15c9e27cf065f0ae0d9541ff7899883d",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x1074c0"
+      },
+      "identical_instances": 11
+    },
+    {
+      "id": "OBJ_GLSS",
+      "category_id": "overlay_obj_glss",
+      "name": "OBJ_GLSS.BNR",
+      "file": "BNR/OBJ_GLSS.BNR",
+      "input": "analysis/bnr_modules/OBJ_GLSS.BNR",
+      "file_size": 2288,
+      "file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "code": {
+        "start": "0x0",
+        "end": "0x8D0",
+        "sha256": "75b131fab50889d7bdb2ee88cd13c5333356baafdd26f67b2c18a960aa293774",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x1076b8"
+      },
+      "identical_instances": 9
+    },
+    {
+      "id": "OBJ_HELI",
+      "category_id": "overlay_obj_heli",
+      "name": "OBJ_HELI.BNR",
+      "file": "BNR/OBJ_HELI.BNR",
+      "input": "analysis/bnr_modules/OBJ_HELI.BNR",
+      "file_size": 8240,
+      "file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "code": {
+        "start": "0x0",
+        "end": "0x200C",
+        "sha256": "74eff08767e469d25bc9dff6631012cb1cf1a78e4eacde992004f26cc2613900",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf72cc"
+      },
+      "identical_instances": 3
+    },
+    {
+      "id": "OBJ_IMAG",
+      "category_id": "overlay_obj_imag",
+      "name": "OBJ_IMAG.BNR",
+      "file": "BNR/OBJ_IMAG.BNR",
+      "input": "analysis/bnr_modules/OBJ_IMAG.BNR",
+      "file_size": 1408,
+      "file_sha256": "4a0e15a7c16cca779883313596fdd7172092192fc4905755f86dd68a452ab891",
+      "code": {
+        "start": "0x0",
+        "end": "0x550",
+        "sha256": "781b954c754ada5317673afb8b983828e78eb619b68e1148bcce28f1333c97bf",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/GULAG.FOG",
+        "fog_lba": 40122,
+        "fog_size": 4203826,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x1017e8"
+      },
+      "identical_instances": 1
+    },
+    {
+      "id": "OBJ_INTR",
+      "category_id": "overlay_obj_intr",
+      "name": "OBJ_INTR.BNR",
+      "file": "BNR/OBJ_INTR.BNR",
+      "input": "analysis/bnr_modules/OBJ_INTR.BNR",
+      "file_size": 3608,
+      "file_sha256": "c9dbeb339fc2e7ea82365d25ae8c847fc60c6ae062d71cd9b9489a30a2dca784",
+      "code": {
+        "start": "0x0",
+        "end": "0xDF4",
+        "sha256": "3c7cbbd64a99744a9b7d5ad0db388e52d1903bb3e85e7aa6fc27d154d2bce5bd",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x107fa8"
+      },
+      "identical_instances": 10
+    },
+    {
+      "id": "OBJ_LDET",
+      "category_id": "overlay_obj_ldet",
+      "name": "OBJ_LDET.BNR",
+      "file": "BNR/OBJ_LDET.BNR",
+      "input": "analysis/bnr_modules/OBJ_LDET.BNR",
+      "file_size": 800,
+      "file_sha256": "816fd7949fb99048e446d1ceef311efffce33a912e5b3b3acac3b02948548dac",
+      "code": {
+        "start": "0x0",
+        "end": "0x300",
+        "sha256": "18ccd8ce52f7c1ec8078c4d6f93adb34f898d2c950f07155c46bcd19a3e2278e",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xfa114"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_LIR",
+      "category_id": "overlay_obj_lir",
+      "name": "OBJ_LIR.BNR",
+      "file": "BNR/OBJ_LIR.BNR",
+      "input": "analysis/bnr_modules/OBJ_LIR.BNR",
+      "file_size": 592,
+      "file_sha256": "c62b41f62df6512111d4045fdb7e5d4b0d3808391e6754049653986cf5e40b92",
+      "code": {
+        "start": "0x0",
+        "end": "0x230",
+        "sha256": "1f1e85a9bc8997856ebf20894147258b01b096d8f2dc6997d759bbd429c44b1c",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/HWAY.FOG",
+        "fog_lba": 68238,
+        "fog_size": 4290276,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x117bc0"
+      },
+      "identical_instances": 4
+    },
+    {
+      "id": "OBJ_LIT",
+      "category_id": "overlay_obj_lit",
+      "name": "OBJ_LIT.BNR",
+      "file": "BNR/OBJ_LIT.BNR",
+      "input": "analysis/bnr_modules/OBJ_LIT.BNR",
+      "file_size": 2712,
+      "file_sha256": "252646089f007c5ef6b2428f19f22ca9077136a95f072151ca0966e7b553df5d",
+      "code": {
+        "start": "0x0",
+        "end": "0xA78",
+        "sha256": "897c8884a3b8cf0e1854e3c34e5c7bb9dfb15ec4a739b336e7d4a73077601149",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x108dc0"
+      },
+      "identical_instances": 19
+    },
+    {
+      "id": "OBJ_LROT",
+      "category_id": "overlay_obj_lrot",
+      "name": "OBJ_LROT.BNR",
+      "file": "BNR/OBJ_LROT.BNR",
+      "input": "analysis/bnr_modules/OBJ_LROT.BNR",
+      "file_size": 1400,
+      "file_sha256": "9df0a45821e21c4adb13474157fdc154ad5694b0d3d2dcedd3495ea3f11e9956",
+      "code": {
+        "start": "0x0",
+        "end": "0x558",
+        "sha256": "2e00a8afdfc8c3be48cdfc88cb87a997ec6d7126c548611a39e5fbaacf8f5012",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/DISCO.FOG",
+        "fog_lba": 36265,
+        "fog_size": 4108923,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x10b3ac"
+      },
+      "identical_instances": 4
+    },
+    {
+      "id": "OBJ_LSPT",
+      "category_id": "overlay_obj_lspt",
+      "name": "OBJ_LSPT.BNR",
+      "file": "BNR/OBJ_LSPT.BNR",
+      "input": "analysis/bnr_modules/OBJ_LSPT.BNR",
+      "file_size": 1320,
+      "file_sha256": "63100f1fbaaf3f561c95717c85b34c8fb28bc00f2233f83f9f16980fc31c9d1f",
+      "code": {
+        "start": "0x0",
+        "end": "0x504",
+        "sha256": "06c24c3188d5080ad6de01249e3aa509bf9fde85bfaf80c5bb93a5469520cf37",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xfaecc"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_NVIS",
+      "category_id": "overlay_obj_nvis",
+      "name": "OBJ_NVIS.BNR",
+      "file": "BNR/OBJ_NVIS.BNR",
+      "input": "analysis/bnr_modules/OBJ_NVIS.BNR",
+      "file_size": 352,
+      "file_sha256": "9e7f73b603770b67d311ca5f9bb7537e40fd4c3514beeb0ad06fa2c68dd4a1db",
+      "code": {
+        "start": "0x0",
+        "end": "0x140",
+        "sha256": "b02d524b99a6550011ad50901d409c161a27fde7b29d85446f91a7975474a3bc",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xfb3f4"
+      },
+      "identical_instances": 6
+    },
+    {
+      "id": "OBJ_NVNS",
+      "category_id": "overlay_obj_nvns",
+      "name": "OBJ_NVNS.BNR",
+      "file": "BNR/OBJ_NVNS.BNR",
+      "input": "analysis/bnr_modules/OBJ_NVNS.BNR",
+      "file_size": 728,
+      "file_sha256": "68d505468c76eee9ca6cb16496082000cbe9733a83d154d18f61c80d377a93c2",
+      "code": {
+        "start": "0x0",
+        "end": "0x2B8",
+        "sha256": "1ba01b8d6e41baf87989435835cd34654222259d377646177c9697102987f2f3",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/DARKMUSE.FOG",
+        "fog_lba": 34071,
+        "fog_size": 4491413,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xee1a8"
+      },
+      "identical_instances": 1
+    },
+    {
+      "id": "OBJ_PARA",
+      "category_id": "overlay_obj_para",
+      "name": "OBJ_PARA.BNR",
+      "file": "BNR/OBJ_PARA.BNR",
+      "input": "analysis/bnr_modules/OBJ_PARA.BNR",
+      "file_size": 10928,
+      "file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "code": {
+        "start": "0x0",
+        "end": "0x2A58",
+        "sha256": "8f760fe28886210f2c61886b6c84caab230552d95d7f1bc642326074e406f616",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/COLO.FOG",
+        "fog_lba": 66191,
+        "fog_size": 4190264,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x1068dc"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_PART",
+      "category_id": "overlay_obj_part",
+      "name": "OBJ_PART.BNR",
+      "file": "BNR/OBJ_PART.BNR",
+      "input": "analysis/bnr_modules/OBJ_PART.BNR",
+      "file_size": 400,
+      "file_sha256": "e7c964c306b5bda0aff39e0bf01d62bb1db1320f063f9a395e09b09ac275cf9f",
+      "code": {
+        "start": "0x0",
+        "end": "0x16C",
+        "sha256": "45870d9b39f7e53d8aa44d0651602713c4fd52ff1e1e8deadbf37c085db8d02b",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/COLO.FOG",
+        "fog_lba": 66191,
+        "fog_size": 4190264,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x10938c"
+      },
+      "identical_instances": 5
+    },
+    {
+      "id": "OBJ_PATH",
+      "category_id": "overlay_obj_path",
+      "name": "OBJ_PATH.BNR",
+      "file": "BNR/OBJ_PATH.BNR",
+      "input": "analysis/bnr_modules/OBJ_PATH.BNR",
+      "file_size": 928,
+      "file_sha256": "ac14a13a46d8d5b984dea34360189ab3b854bf1fc9cafbe2a022711dbfd296c7",
+      "code": {
+        "start": "0x0",
+        "end": "0x380",
+        "sha256": "dfc6af4d5436092703a41406723727498517cb1ed04ced2e1b5c7e24a4e1d736",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/LABS2.FOG",
+        "fog_lba": 46539,
+        "fog_size": 4637568,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xf8d90"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_PROP",
+      "category_id": "overlay_obj_prop",
+      "name": "OBJ_PROP.BNR",
+      "file": "BNR/OBJ_PROP.BNR",
+      "input": "analysis/bnr_modules/OBJ_PROP.BNR",
+      "file_size": 648,
+      "file_sha256": "a65907e9c1ec0f72eb0b49a5f3f23ea4435f3084a04c003f4af9d50eb049f2f5",
+      "code": {
+        "start": "0x0",
+        "end": "0x264",
+        "sha256": "e448eabaa90376486c18c678949a2462b2bf5402c3079a4c452ce1c2571fec9b",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/TRAIN.FOG",
+        "fog_lba": 70333,
+        "fog_size": 2951730,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x12a4ac"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_RAIN",
+      "category_id": "overlay_obj_rain",
+      "name": "OBJ_RAIN.BNR",
+      "file": "BNR/OBJ_RAIN.BNR",
+      "input": "analysis/bnr_modules/OBJ_RAIN.BNR",
+      "file_size": 4008,
+      "file_sha256": "2a3586b157116ae16fbabcf72b8289fe7de396751bfca670f5a1573906cc5a5c",
+      "code": {
+        "start": "0x0",
+        "end": "0xF10",
+        "sha256": "701cf5260eee3198b00de7f1652285d5cde4df69e23e31935bed61d58ac6c45b",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/SLUMS.FOG",
+        "fog_lba": 54759,
+        "fog_size": 4297554,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x11f0fc"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_ROT",
+      "category_id": "overlay_obj_rot",
+      "name": "OBJ_ROT.BNR",
+      "file": "BNR/OBJ_ROT.BNR",
+      "input": "analysis/bnr_modules/OBJ_ROT.BNR",
+      "file_size": 1632,
+      "file_sha256": "84e7c2a284cdb5cc3bcfdea642cb4d064496a8e335f5037171b865afc877e739",
+      "code": {
+        "start": "0x0",
+        "end": "0x640",
+        "sha256": "658e3bbc0c673435ede42caa81a2f7940d70830fa41bf8c44a3b832206b1eb72",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xfb554"
+      },
+      "identical_instances": 7
+    },
+    {
+      "id": "OBJ_SCAM",
+      "category_id": "overlay_obj_scam",
+      "name": "OBJ_SCAM.BNR",
+      "file": "BNR/OBJ_SCAM.BNR",
+      "input": "analysis/bnr_modules/OBJ_SCAM.BNR",
+      "file_size": 3432,
+      "file_sha256": "bcf8a2d8b0332f5638ef129ffa288226eaf7465773ce32c9c4f1a676bce8596a",
+      "code": {
+        "start": "0x0",
+        "end": "0xD34",
+        "sha256": "6f0c4d10a595b81a4b81bb704d8e72893add93d3bb04e65e43afba46e3f3ebc4",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 3,
+        "fog": "FOG/LABS1.FOG",
+        "fog_lba": 44268,
+        "fog_size": 4650276,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x10d96c"
+      },
+      "identical_instances": 1
+    },
+    {
+      "id": "OBJ_SCEN",
+      "category_id": "overlay_obj_scen",
+      "name": "OBJ_SCEN.BNR",
+      "file": "BNR/OBJ_SCEN.BNR",
+      "input": "analysis/bnr_modules/OBJ_SCEN.BNR",
+      "file_size": 5160,
+      "file_sha256": "b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d",
+      "code": {
+        "start": "0x0",
+        "end": "0xBD8",
+        "sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/TRAIN.FOG",
+        "fog_lba": 70333,
+        "fog_size": 2951730,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x12ad94"
+      },
+      "identical_instances": 2
+    },
+    {
+      "id": "OBJ_SND",
+      "category_id": "overlay_obj_snd",
+      "name": "OBJ_SND.BNR",
+      "file": "BNR/OBJ_SND.BNR",
+      "input": "analysis/bnr_modules/OBJ_SND.BNR",
+      "file_size": 584,
+      "file_sha256": "f731a94d346c20f29affd42d6f60569302d29af9430707b57c7208663efdb142",
+      "code": {
+        "start": "0x0",
+        "end": "0x224",
+        "sha256": "990fd06a280b4e5541fa9edcb205dc1165a0f27a835749784c85c79782851264",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xfbbb4"
+      },
+      "identical_instances": 14
+    },
+    {
+      "id": "OBJ_SNKF",
+      "category_id": "overlay_obj_snkf",
+      "name": "OBJ_SNKF.BNR",
+      "file": "BNR/OBJ_SNKF.BNR",
+      "input": "analysis/bnr_modules/OBJ_SNKF.BNR",
+      "file_size": 1248,
+      "file_sha256": "d63741de3879021ee3dfb005836af59eb18c85d3ff8d1e74b493a3d2d6798988",
+      "code": {
+        "start": "0x0",
+        "end": "0x48C",
+        "sha256": "549d55cdfb62ad67221b08588b8c23d122a2a31fbf3803c6ded9e7d73ed65108",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x109858"
+      },
+      "identical_instances": 6
+    },
+    {
+      "id": "OBJ_SNOW",
+      "category_id": "overlay_obj_snow",
+      "name": "OBJ_SNOW.BNR",
+      "file": "BNR/OBJ_SNOW.BNR",
+      "input": "analysis/bnr_modules/OBJ_SNOW.BNR",
+      "file_size": 3672,
+      "file_sha256": "f76ec69e18b42988e8592976484acad31a86cdf3dce3ef766e14f98a29ee54e4",
+      "code": {
+        "start": "0x0",
+        "end": "0xE04",
+        "sha256": "33ba9f5d72ca349d2efc1e3f4f3d8804ca46af62e37929e1ba010cfb19b844e7",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/COLO.FOG",
+        "fog_lba": 66191,
+        "fog_size": 4190264,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x109764"
+      },
+      "identical_instances": 7
+    },
+    {
+      "id": "OBJ_SWIT",
+      "category_id": "overlay_obj_swit",
+      "name": "OBJ_SWIT.BNR",
+      "file": "BNR/OBJ_SWIT.BNR",
+      "input": "analysis/bnr_modules/OBJ_SWIT.BNR",
+      "file_size": 2536,
+      "file_sha256": "96866a8ac4212161453cc2579d4a0da5fb42173f49844489d12696eeb0630ab4",
+      "code": {
+        "start": "0x0",
+        "end": "0x9C8",
+        "sha256": "4c8b1f9531d3b4d93c8bf71a30632ada9dba28739cd5f72e57d496f1fcc0be6a",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x109d38"
+      },
+      "identical_instances": 11
+    },
+    {
+      "id": "OBJ_TGT",
+      "category_id": "overlay_obj_tgt",
+      "name": "OBJ_TGT.BNR",
+      "file": "BNR/OBJ_TGT.BNR",
+      "input": "analysis/bnr_modules/OBJ_TGT.BNR",
+      "file_size": 3584,
+      "file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "code": {
+        "start": "0x0",
+        "end": "0xDDC",
+        "sha256": "a4d0a1eb6a6effb6875c47ea2cd4f747372191244af16657ad2c174262297875",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASE.FOG",
+        "fog_lba": 35594,
+        "fog_size": 4091566,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0x10a720"
+      },
+      "identical_instances": 13
+    },
+    {
+      "id": "OBJ_VEH",
+      "category_id": "overlay_obj_veh",
+      "name": "OBJ_VEH.BNR",
+      "file": "BNR/OBJ_VEH.BNR",
+      "input": "analysis/bnr_modules/OBJ_VEH.BNR",
+      "file_size": 10632,
+      "file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "code": {
+        "start": "0x0",
+        "end": "0x2924",
+        "sha256": "4b84c453f076a283ae0fe9e8ad277b93b8956ce2986680ef00a30270aa5a2555",
+        "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
+      },
+      "instance": {
+        "disc": 1,
+        "fog": "FOG/AIRBASEX.FOG",
+        "fog_lba": 37592,
+        "fog_size": 3334560,
+        "archive_entry": "DLF.RFF",
+        "fog_offset": "0xfdac4"
+      },
+      "identical_instances": 9
+    }
+  ]
+}

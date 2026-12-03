@@ -33,6 +33,9 @@ def extract_verified(disc1_archive=None, disc2_archive=None):
     scope = json.loads(SCOPE.read_text(encoding="utf-8"))
     if scope.get("schema_version") != 1:
         raise ValueError("Unsupported mission overlay scope")
+    bnr_path = SCOPE.parent / "bnr_module_scope.json"
+    modules = (json.loads(bnr_path.read_text(encoding="utf-8"))["modules"]
+               if bnr_path.exists() else [])
     count = 0
     for disc, archive in archives.items():
         with ZipFile(archive) as zip_file:
@@ -43,6 +46,8 @@ def extract_verified(disc1_archive=None, disc2_archive=None):
                 instances = [(overlay, row)
                              for overlay in scope["overlays"]
                              for row in overlay["instances"] if row["disc"] == disc]
+                instances += [(module, module["instance"]) for module in modules
+                              if module["instance"]["disc"] == disc]
                 for overlay, row in sorted(instances, key=lambda pair: pair[1]["fog_lba"]):
                     image.seek(row["fog_lba"] * 2352)
                     sectors = image.read(math.ceil(row["fog_size"] / 2048) * 2352)
@@ -53,28 +58,38 @@ def extract_verified(disc1_archive=None, disc2_archive=None):
                         raise ValueError(f"Unexpected Mode 2 sectors for {row['fog']}")
                     fog = b"".join(sectors[pos + 24:pos + 2072]
                                    for pos in range(0, len(sectors), 2352))[:row["fog_size"]]
-                    entry = None
-                    for pos in range(16, min(2048, len(fog)) - 28, 28):
-                        name = fog[pos:pos + 20].split(b"\0", 1)[0]
-                        if name == overlay["id"].encode() + b".OVL":
-                            entry = struct.unpack_from("<II", fog, pos + 20)
-                            break
-                    if entry != (row["start_sector"], row["sector_count"]):
-                        raise ValueError(f"FOG directory moved: {row['fog']} {overlay['id']}")
-                    start = row["start_sector"] * 2048
-                    end = start + row["sector_count"] * 2048
-                    payload = fog[start:end]
+                    if "fog_offset" in row:
+                        # OBJ_*.BNR module stored inside the FOG's DLF.RFF sub-archive.
+                        start = int(row["fog_offset"], 16)
+                        payload = fog[start:start + overlay["file_size"]]
+                        relative = Path(overlay["input"])
+                        allowed = ROOT / "analysis/bnr_modules"
+                    else:
+                        entry = None
+                        for pos in range(16, min(2048, len(fog)) - 28, 28):
+                            name = fog[pos:pos + 20].split(b"\0", 1)[0]
+                            if name == overlay["id"].encode() + b".OVL":
+                                entry = struct.unpack_from("<II", fog, pos + 20)
+                                break
+                        if entry != (row["start_sector"], row["sector_count"]):
+                            raise ValueError(f"FOG directory moved: {row['fog']} {overlay['id']}")
+                        start = row["start_sector"] * 2048
+                        end = start + row["sector_count"] * 2048
+                        payload = fog[start:end]
+                        relative = Path(row["input"])
+                        allowed = ROOT / "analysis/mission_overlays"
                     if (len(payload) != overlay["file_size"]
                             or digest(payload) != overlay["file_sha256"]):
-                        raise ValueError(f"Mission overlay changed: {row['fog']} {overlay['id']}")
-                    relative = Path(row["input"])
+                        kind = "BNR module" if "fog_offset" in row else "Mission overlay"
+                        raise ValueError(f"{kind} changed: {row['fog']} {overlay['id']}")
                     output = (ROOT / relative).resolve()
-                    if not output.is_relative_to((ROOT / "analysis/mission_overlays").resolve()):
+                    if not output.is_relative_to(allowed.resolve()):
                         raise ValueError("Mission extraction path escaped analysis/")
                     output.parent.mkdir(parents=True, exist_ok=True)
                     output.write_bytes(payload)
                     count += 1
-    print(f"Verified {count} embedded instances of {len(scope['overlays'])} mission OVLs")
+    print(f"Verified {count} embedded instances of {len(scope['overlays'])} mission OVLs "
+          f"and {len(modules)} BNR modules")
 
 
 if __name__ == "__main__":
