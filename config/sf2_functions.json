@@ -33264,6 +33264,41 @@
       "sf2_prototype_address": "0x80043778",
       "sf2_prototype_size": 480,
       "evidence": "January SYPHON.MAP names ObjectInitData at 0x80043778 (480 B); no masked byte hit (SF2 retail adds the level 18/20 fan and level 4/11 vehicle sound-mode overrides, 560 B); placed positionally between its resolved MAP neighbours PostEventCAS and objIDGetInitPosition at retail 0x80043CA8. Callees are existing retail rows. The object data symbols keep the prototype MAP's data order and relative layout: mObjectTargetableList, mHStringObjectInfo, gObjectStringTable, gObjectSoundTable (0x8012C724..; same 0x58 spacing as the prototype), mFlashlightData, the ten m*SndData blocks (0x80113D80.., 64 bytes apart, in MAP order) and gNotKilledByMovingObject at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 560 retail bytes."
+    },
+    {
+      "name": "ParticleShatter",
+      "scope": "main_core",
+      "address": "0x80074B98",
+      "size": 520,
+      "target_sha256": "b59b1208ff45509d9a50c33fb5f5704ceae4ad14754b5f0b6fc0baf027803c2d",
+      "source_path": "src/recovered/sf2_particle_shatter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "numActiveParticles": "0x8011F808",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitLifeColor": "0x8006D4EC",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleInitDirection": "0x8006D6B4",
+        "particleInitRadius": "0x8011F7CC",
+        "ParticleStart": "0x8006D758",
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "glassBreakSoundPos": "0x8011F76C",
+        "cosTable": "0x8013330C",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64",
+        "sf_particle_shatter_size_8011f838": "0x8011F838",
+        "gSysInfo": "0x8012B02C",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x80073db0",
+      "sf2_prototype_size": 460,
+      "evidence": "January SYPHON.MAP names ParticleShatter at 0x80073db0 (460 B); no masked byte hit (SF2 retail adds the level-9 emitter-height clamp and a shard-size byte, 520 B); placed positionally between its resolved MAP neighbours ParticleUpdateExplosion and ParticleUpdateMovement at retail 0x80074B98. Callees: ParticleInitEmitterPoint/ParticleInitDirection/ParticleTransformWorldToScreen/rand are known retail addresses; 0x8006D4C0 (ParticleInitAngle), 0x8006D4EC (ParticleInitLifeColor) and 0x8006D758 (ParticleStart) are named by MAP order and the prototype's call sequence. numActiveParticles, particleInitFlag, particleInitRadius, glassBreakSoundPos and cosTable are the MAP globals at the matching gp/data slots. Authored names: sf_particle_shatter_size_8011f838 (retail-only gp byte after groupUpdateListIndex; no MAP symbol identified). Authored C rebuilds all 520 retail bytes."
     }
   ]
 }
