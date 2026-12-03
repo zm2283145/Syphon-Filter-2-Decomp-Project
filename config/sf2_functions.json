@@ -30048,6 +30048,34 @@
       "sf2_prototype_size": 564,
       "map_name": "snd_PlayXA",
       "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names; sf_xa_word_* statics authored."
+    },
+    {
+      "name": "snd_AutoReverb",
+      "scope": "main_core",
+      "address": "0x800FCA6C",
+      "size": 652,
+      "target_sha256": "3627a61b1a3d102fdacbbac7ef5ecd2c58aad91b9930462ff174820fb2ef9906",
+      "source_path": "src/recovered/snd_auto_reverb.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--expand-div",
+        "--absolute-externs=gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "gReverbDepthL": "0x8011F45C",
+        "gReverbDepthR": "0x8011F45E",
+        "snd_FindMatchingEvent": "0x80105048",
+        "snd_RemoveEvent": "0x80104F28",
+        "snd_UnlockEventProcessing": "0x80105134",
+        "snd_SetReverbDepth": "0x801001C4",
+        "snd_GetFreeEvent": "0x80104F98",
+        "snd_AutoVerbHandler": "0x800FCCF8",
+        "snd_StartEvent": "0x80104FE4"
+      },
+      "sf2_prototype_address": "0x800FA3E0",
+      "sf2_prototype_size": 652,
+      "map_name": "snd_AutoReverb",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (989snd, gcc-2.8.1-psx); SYPHON.MAP names."
     }
   ]
 }
