@@ -3509,6 +3509,137 @@
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SpriteCreateMap",
+      "scope": "init_overlay",
+      "address": "0x80165E48",
+      "size": 184,
+      "target_sha256": "c0a4e436c312b11b32e9297bb9907f83b8eddd51918af1a5840210125621cccb",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xD5D0",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "linker_symbols": {
+        "gMapList": "0x8012EC3C"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLevelTextureAnimationInit",
+      "scope": "init_overlay",
+      "address": "0x8015DB7C",
+      "size": 192,
+      "target_sha256": "218fb9f3ec268c48ef144d88dc88ec2b047b22c5a15a78dbff92d76f3c901240",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x5304",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "linker_symbols": {
+        "gTextureAnimations": "0x80127FEC",
+        "EGSDisplayInitTextureAnimation": "0x80016A0C"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iFinishElevatorSwitchInit",
+      "scope": "init_overlay",
+      "address": "0x801619A0",
+      "size": 224,
+      "target_sha256": "5e0a77ccd3fb6d17268320a007d2ee535aed44040be89425310dc627e771d097",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9128",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsModelInfo": "0x8011F59C",
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002CED4"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SetupMultiplayer",
+      "scope": "init_overlay",
+      "address": "0x8015CFEC",
+      "size": 224,
+      "target_sha256": "00d942d55d895ec093c0434a188c6d4c88052a916fa2152585aa402738a983ab",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x4774",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "EGSDisplaySplitScreen": "0x80017810",
+        "InterfaceSetClientRegion": "0x80057E7C"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLeaveMpMain",
+      "scope": "title_overlay",
+      "address": "0x80155E68",
+      "size": 116,
+      "target_sha256": "85d46a7eeeaf9a8f495ecf924c86378075c40d680450aff1b53e7ca850ba16a0",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0xA518",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "linker_symbols": {
+        "mData": "0x80158568",
+        "gTextCamera": "0x8011F9C4",
+        "EGSDisplayDeleteSprite": "0x8001285C"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLeaveMpPlayer",
+      "scope": "title_overlay",
+      "address": "0x80155EE4",
+      "size": 148,
+      "target_sha256": "6cc113a55966c2c6d60ce6e0476fde78901cc1cb1ca0b7c0f221be14031af81e",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0xA594",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "linker_symbols": {
+        "mData": "0x80158568",
+        "gTextCamera": "0x8011F9C4",
+        "EGSDisplayDeleteSprite": "0x8001285C"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "Title_iCreateMultiString",
+      "scope": "title_overlay",
+      "address": "0x80152A90",
+      "size": 152,
+      "target_sha256": "166c403ee694bff80582304e2e6056ca932c8e4ae800b02be1b5aa36cc645e61",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x7140",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "linker_symbols": {
+        "titleIndentedStringFormat": "0x8014C068",
+        "sprintf": "0x800F045C"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
     }
   ]
 }
