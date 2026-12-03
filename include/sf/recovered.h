@@ -855,7 +855,7 @@ int32_t SysSoundIsXAQueued(void);
 void sf_unprepare_xa_call_view(void);
 int32_t SysSoundGetMasterVolume(uint32_t index);
 int32_t SysSoundGetStereoFlag(void);
-int32_t MainFunction_8007B740(void);
+int32_t NPCDebugGetNoDamageFlag(void);
 uint32_t MainFunction_8008357C(void);
 uint32_t CheckCallback(void);
 void GameCameraSetScrimFlag(void *camera, uint8_t flag);
