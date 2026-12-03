@@ -29964,6 +29964,22 @@
       "sf2_prototype_address": "0x8005c60c",
       "sf2_prototype_size": 304,
       "evidence": "January SYPHON.MAP names iInterfaceWeaponPlace at 0x8005c60c; relocation-masked prototype body maps uniquely to retail 0x8005CD94. Function and referenced global names are the MAP's original names. Authored C rebuilds all 304 retail bytes."
+    },
+    {
+      "name": "iDeleteTargetCursor",
+      "scope": "main_core",
+      "address": "0x8005A850",
+      "size": 256,
+      "target_sha256": "c6f731e2093c63ee0e9913ca76abf5350b788647f0b430075ef1142b6f7bcf59",
+      "source_path": "src/recovered/sf2_i_delete_target_cursor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800128D8"
+      },
+      "sf2_prototype_address": "0x8005a0f8",
+      "sf2_prototype_size": 256,
+      "evidence": "January SYPHON.MAP names iDeleteTargetCursor at 0x8005a0f8; relocation-masked prototype body maps uniquely to retail 0x8005A850. Function and referenced global names are the MAP's original names. Authored C rebuilds all 256 retail bytes."
     }
   ]
 }
