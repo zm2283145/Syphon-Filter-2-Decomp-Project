@@ -30009,6 +30009,41 @@
       "sf2_prototype_address": "0x8002c4b0",
       "sf2_prototype_size": 392,
       "evidence": "January SYPHON.MAP names SysMovieInit at 0x8002c4b0; relocation-masked prototype body maps uniquely to retail 0x8002C2CC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 328 retail bytes."
+    },
+    {
+      "name": "SysPlayMovie",
+      "scope": "main_core",
+      "address": "0x8002C414",
+      "size": 324,
+      "target_sha256": "dd05a801928d064d7a5c230fa4ffa7b5038c715efecc9fb31d947e084c6fb04d",
+      "source_path": "src/recovered/sf2_sys_play_movie.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMovieCount": "0x8011EE9C",
+        "SysMovieInit": "0x8002C2CC",
+        "gTextCamera": "0x8011F9C4",
+        "EGSDisplayTextOverMovies": "0x800178C0",
+        "gPlayerInfo": "0x8012A574",
+        "PlayerCleanupBeforeNastiness": "0x8003A44C",
+        "StreamLock": "0x800A3E6C",
+        "SysSoundIsXAPlaying": "0x8008D804",
+        "SysStopXA": "0x8008DF60",
+        "PauseTerrainStream": "0x800A4A10",
+        "UnpauseTerrainStream": "0x800A4A70",
+        "gMovieInfo": "0x801279A8",
+        "gSystemState": "0x8011EE90",
+        "iSysStartMovie": "0x8002C188",
+        "SysStall": "0x8002B7F0",
+        "_gp": "0x8011EC64",
+        "sf2_movie_stall_token_8011eee4": "0x8011EEE4",
+        "SysStopMovie": "0x8002BE68"
+      },
+      "sf2_prototype_address": "0x8002c638",
+      "sf2_prototype_size": 360,
+      "evidence": "January SYPHON.MAP names SysPlayMovie at 0x8002c638; relocation-masked prototype body maps uniquely to retail 0x8002C414. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
     }
   ]
 }
