@@ -25950,6 +25950,56 @@
       "sf2_prototype_size": 324,
       "map_name": "snd_StartSoundSystem",
       "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "snd_EndBankTransfer",
+      "scope": "main_core",
+      "address": "0x800FC274",
+      "size": 220,
+      "target_sha256": "9ea22343d573a3a38e5cc61571558ca01430d654d88a1c3048a46d9d98f17bc1",
+      "source_path": "src/recovered/snd_bank.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gBankListHead": "0x8011F408"
+      },
+      "sf2_prototype_address": "0x800F9BE8",
+      "sf2_prototype_size": 220,
+      "map_name": "snd_EndBankTransfer",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_GetSoundVol",
+      "scope": "main_core",
+      "address": "0x800FABF0",
+      "size": 124,
+      "target_sha256": "971c95f6fc8e97e4d9cfdb1183d0827791f6c9530fb173de42b17ebd4474fa99",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F8B34",
+      "sf2_prototype_size": 124,
+      "map_name": "snd_GetSoundVol",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_GetSoundPitch",
+      "scope": "main_core",
+      "address": "0x800FB824",
+      "size": 164,
+      "target_sha256": "66c3f64d3c28f01f810a7ab60e314e927ee735ffff347752f3e76129ae0c01ff",
+      "source_path": "src/recovered/snd_sound.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800F91AC",
+      "sf2_prototype_size": 164,
+      "map_name": "snd_GetSoundPitch",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }
