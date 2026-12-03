@@ -79,3 +79,35 @@ void DamageDeathCAS(uint32_t index)
         }
     }
 }
+
+void DamageGOBJDestroy(gobj, attacker, cause) uint8_t *gobj; uint8_t *attacker; int16_t cause;
+{
+    typedef struct SfDamageHealthView {
+        uint8_t pad_00[4];
+        int16_t killer_04;
+        uint16_t value_06;
+        uint16_t value_08;
+        int16_t attacker_0a;
+        uint16_t total_0c;
+        int16_t cause_0e;
+    } SfDamageHealthView;
+    typedef struct SfDamageGobjView {
+        uint8_t pad_00[2];
+        int16_t index_02;
+        uint8_t pad_04[0x14];
+        SfDamageHealthView *health_18;
+    } SfDamageGobjView;
+    void DamageGobjCAS();
+    SfDamageGobjView *g = (SfDamageGobjView *)gobj;
+    SfDamageHealthView *h;
+    g->health_18->cause_0e = cause;
+    g->health_18->killer_04 = -1;
+    h = g->health_18;
+    if (attacker) {
+        h->attacker_0a = ((SfDamageGobjView *)attacker)->index_02;
+    } else {
+        h->attacker_0a = -1;
+    }
+    g->health_18->total_0c = g->health_18->value_06 + g->health_18->value_08;
+    DamageGobjCAS(g->index_02, 15);
+}

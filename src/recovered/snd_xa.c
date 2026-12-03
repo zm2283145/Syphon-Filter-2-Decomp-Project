@@ -170,33 +170,6 @@ void snd_StopXA(void)
     snd_ClearXACue();
 }
 
-void snd_XAFunctionsNeeded(void)
-{
-    extern SfAddress g_sndproc_XATickProc;
-    void snd_ProcessXATick(void);
-    g_sndproc_XATickProc = (SfAddress)(uintptr_t)snd_ProcessXATick;
-}
-
-void snd_SetXACallbackFunction(uint32_t callback, uint32_t argument, uint32_t context)
-{
-    extern SfAddress gUserXACallback;
-    extern int32_t gUserXACallbackFrame;
-    extern uint32_t gUserXACallbackData;
-    gUserXACallback = callback;
-    gUserXACallbackFrame = argument;
-    gUserXACallbackData = context;
-}
-
-int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block)
-{
-    int32_t result;
-    *(SfAddress *)(state + 0x84) = block;
-    result = -7;
-    if (block)
-        result = 0;
-    return result;
-}
-
 int32_t snd_PlayXAStream(uint8_t *stream, int32_t sector, int32_t vol, int32_t pan, int32_t a4, int32_t a5, int32_t a6, int32_t a7)
 {
     extern SfAddress gXAStreamPlayCallback;

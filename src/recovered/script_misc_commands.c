@@ -315,3 +315,18 @@ uint8_t ssParameterIsFailed(uint32_t parameter)
     extern uint8_t *gObjectives;
     return gObjectives != 0 ? *(uint32_t *)(gObjectives + 0x1C) & (1 << parameter) : 0;
 }
+
+void PopScriptState(void)
+{
+    typedef struct SfScriptView SfScriptView;
+    extern int32_t ssScriptStackDepth;
+    extern uint16_t ssCurrentEvent;
+    extern uint16_t ssEventStack[];
+    extern SfScriptView *ssScriptStack[];
+    extern SfScriptView *pop_current_script __asm__("ssCurrentScript");
+    int32_t d = ssScriptStackDepth - 1;
+    *(volatile int32_t *)&ssScriptStackDepth = d;
+    *(volatile int32_t *)&ssScriptStackDepth = d;
+    pop_current_script = ssScriptStack[d];
+    ssCurrentEvent = ssEventStack[d];
+}

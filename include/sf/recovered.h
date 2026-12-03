@@ -1057,6 +1057,17 @@ static inline uint32_t iBitArrayTest(int32_t index, uint32_t bits)
     return (((uint32_t *)(uintptr_t)bits)[word] & mask) != 0;
 }
 
+/* BonesMod* gate: the gobj is player 1 or 2, or its state bits have bit 30 set (authored helper name).
+ * The uint8_t return reproduces retail's copy of the result into v0 before the test (SF3 main-b). */
+static inline uint8_t iBonesModApplies(uint8_t *gobj)
+{
+    extern SfAddress bones_mod_players[] __asm__("gPlayerInfo");
+    uint32_t result = 0;
+    if (gobj == (uint8_t *)(uintptr_t)bones_mod_players[0] || gobj == (uint8_t *)(uintptr_t)bones_mod_players[0x157]
+        || iBitArrayTest(30, *(uint32_t *)(gobj + 0x10)))
+        result = 1;
+    return result;
+}
 /* Objective completion test (authored helper name). */
 static inline uint32_t iObjectiveIsIncomplete(uint8_t *state, uint32_t mask)
 {
@@ -1137,4 +1148,59 @@ typedef struct SfPositionState {
 
 #include "sf/psx_inline.h"
 
+/* Button-name lookup inlined into StringContactMeiXingMsg (authored helper name, from SF3 main-b):
+ * the inline parameter copy is what puts 'li a1,1' before 'i = 0'. */
+static inline char *iStringGetButtonForAction(int32_t action)
+{
+    extern char *string_button_names[] __asm__("gButtonStrings");
+    extern int32_t string_joy_map[] __asm__("gJoyMap");
+    uint32_t i;
+    for (i = 0; i < 9; i++) {
+        if (string_joy_map[i] == action)
+            return string_button_names[i];
+    }
+    return 0;
+}
+/* Generic element swap inlined into iCollisionRemoveFaceFromListAndDecrementIndex (authored helper name, from
+ * SF3 main-b; signed unit and 4/2/1 case order differ from sf_swap). */
+static inline void iCollisionSwap(void *first, void *second, uint32_t size)
+{
+    uint8_t *a = first;
+    uint8_t *b = second;
+    uint32_t align = (uint32_t)a | (uint32_t)b | size;
+    int32_t unit;
+    uint32_t count;
+
+    if (align & 1)
+        unit = 1;
+    else if (align & 2)
+        unit = 2;
+    else
+        unit = 4;
+    count = size / unit;
+    while (count--) {
+        switch (unit) {
+        case 4: {
+            uint32_t t = *(uint32_t *)a;
+            *(uint32_t *)a = *(uint32_t *)b;
+            *(uint32_t *)b = t;
+            break;
+        }
+        case 2: {
+            uint16_t t = *(uint16_t *)a;
+            *(uint16_t *)a = *(uint16_t *)b;
+            *(uint16_t *)b = t;
+            break;
+        }
+        case 1: {
+            uint8_t t = *a;
+            *a = *b;
+            *b = t;
+            break;
+        }
+        }
+        a += unit;
+        b += unit;
+    }
+}
 #endif
