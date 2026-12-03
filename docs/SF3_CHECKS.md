@@ -1970,3 +1970,13 @@ ONLY THIS20 matches all3 inputs with each complete32-byte emission retained.
 The native next12 remain unread; ssDATA20 and paired40/module48 are not
 compiled or credited. This is own SF2 source, so SF3 C reuse stays84/5,504.
 See the [core qualification](SF2_CORE.md#resumed-round-170-script-this-identity-predicate).
+
+Round172 follows only SF3 `4a3f529` source-free activation-distance32
+metadata. Own full32 MAX/native/12,288-case qualification independently
+binds existing `gGobjArray`, signed-low16 indexing and a single byte store
+at+37 before own CDK/defaultG0 C reconstruction. First private/public match
+both retail images and January with every entire32-byte emission retained.
+No peer C/API/profile/vector is imported, so SF3-source reuse stays84/5,504.
+No new global/native4record/table/object allocation, original formal ABI
+or data credit is inferred; all independent holds remain. See the
+[core qualification](SF2_CORE.md#resumed-round-172-script-object-activation-distance).

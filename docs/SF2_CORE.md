@@ -3293,3 +3293,34 @@ formal/global-name/type/layout/owner or data claim.
 Own228/22,964 plus shared109/6,920 gives337/29,884 main, physical531/49,980
 and raw532 with the old INIT52 alias. All531 old entire positive ELFs,
 matched units/scopes/data2,032 and every private/fullspan hold remain.
+
+### Resumed round 172: script object activation distance
+
+`ssGobjSetActivationDist`32 is independently reconstructed at actual75
+`800B1C0C` / January `800B0140`, after SF3 `4a3f529` source-free metadata.
+Fresh full32 MAX checks2,536 JSONs/1,148 entire historical-current ELF
+headers;12,592 roles resolve with exact unchanged source/node/field-role
+facts and no allocated overlap, symbol or C path. No peer C/API/profile/
+vector is read. The pointer word independently equals existing own
+`npcSetupHooks` bindings for `gGobjArray`, actual8011EEFC/January8011CDBC.
+
+All12,288 own original cases preserve both LW load delays and the JR-delay
+byte store, including negative low16 indices, wrapped addresses and byte
+aliases of either input word. The routine reads the pointer word and one
+selected address word, then changes only low8(rawA1) at object+37. These
+are minimum4/natural4 input-word and minimum1/natural1 output-byte views,
+not new global ownership, a native4record, table/object allocation, bounds,
+original formal/numeric-return ABI, source layout or data credit.
+
+Own canonical CDK/defaultG0/[] is fixed before C. First private and unchanged
+first public match all3 inputs without variants. Each entire `.text32`/
+STT_FUNC32 is retained, actual `[800B1C0C,800B1C2C)` / January
+`[800B0140,800B0160)`, with no emitted tail or hidden runtime allocation.
+Only32 own bytes count; SF3-source reuse stays84/5,504.
+
+Own229/22,996 plus shared109/6,920 gives338/29,916 main, physical532/50,012
+and raw533 with the old INIT52 alias. All532 previous entire positive ELFs,
+matched units/scopes/data2,032 and every private/fullspan hold remain.
+The preceding own cheat predicate's first actual native28/C32 nonmatch
+remains private/frozen; its whole32 reservation is retained with no retry,
+January/public C or credit.
