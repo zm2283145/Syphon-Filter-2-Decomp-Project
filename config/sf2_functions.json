@@ -29866,6 +29866,25 @@
       "sf2_prototype_address": "0x8003f87c",
       "sf2_prototype_size": 168,
       "evidence": "January SYPHON.MAP names PlayerGrenadeReleaseCASAnimCB at 0x8003f87c; relocation-masked prototype body maps uniquely to retail 0x8003FCF8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 168 retail bytes."
+    },
+    {
+      "name": "NPCIncapacitate",
+      "scope": "main_core",
+      "address": "0x800815C4",
+      "size": 204,
+      "target_sha256": "3894a876b7e04711d4e2332ae2b170198a53b6b9e50fe100be029909831ab748",
+      "source_path": "src/recovered/sf2_npcincapacitate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "CASRequestAction": "0x80042CF4",
+        "NPCSetLOSFirstSeen": "0x8007BBE8",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC"
+      },
+      "sf2_prototype_address": "0x80080280",
+      "sf2_prototype_size": 188,
+      "evidence": "January SYPHON.MAP names NPCIncapacitate at 0x80080280; relocation-masked prototype body maps uniquely to retail 0x800815C4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 204 retail bytes."
     }
   ]
 }
