@@ -25356,6 +25356,59 @@
       "sf2_prototype_address": "0x80043c30",
       "sf2_prototype_size": 344,
       "evidence": "January SYPHON.MAP names ObjectGetTransformedBoundingBox at 0x80043c30; relocation-masked prototype body maps uniquely to retail 0x800441B0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 344 retail bytes."
+    },
+    {
+      "name": "WeaponAddAmmo",
+      "scope": "main_core",
+      "address": "0x80063378",
+      "size": 360,
+      "target_sha256": "416e6f68294b2f49c4849b440f1f0177a8308c2d3aa38767631f135bf36516f7",
+      "source_path": "src/recovered/sf2_weapon_add_ammo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624",
+        "WeaponReload": "0x800642F4",
+        "InterfaceWeaponDisplayUpdate": "0x8005CEC4"
+      },
+      "sf2_prototype_address": "0x80062b84",
+      "sf2_prototype_size": 360,
+      "evidence": "January SYPHON.MAP names WeaponAddAmmo at 0x80062b84; relocation-masked prototype body maps uniquely to retail 0x80063378. Function and referenced global names are the MAP's original names. Authored C rebuilds all 360 retail bytes."
+    },
+    {
+      "name": "NPCRecordPlayerSighting",
+      "scope": "main_core",
+      "address": "0x8007AD34",
+      "size": 360,
+      "target_sha256": "17f89b045d4417065afb33c6f9f04e06ae3492b989265bcb8f58cfa4fc53d35a",
+      "source_path": "src/recovered/sf2_npcrecord_player_sighting.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "pcPos": "0x801340B4",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x80079d80",
+      "sf2_prototype_size": 360,
+      "evidence": "January SYPHON.MAP names NPCRecordPlayerSighting at 0x80079d80; relocation-masked prototype body maps uniquely to retail 0x8007AD34. Function and referenced global names are the MAP's original names. Authored C rebuilds all 360 retail bytes."
+    },
+    {
+      "name": "GameCameraGetDirectionToTarget",
+      "scope": "main_core",
+      "address": "0x800332A8",
+      "size": 360,
+      "target_sha256": "53d0cbb6fac2db2eb98779b9ef1698663cab5cf016559b9aa7542eab1f54c8d4",
+      "source_path": "src/recovered/sf2_game_camera_get_direction_to_target.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GameCameraGetTargetPosition": "0x800314B0"
+      },
+      "sf2_prototype_address": "0x800335a8",
+      "sf2_prototype_size": 360,
+      "evidence": "January SYPHON.MAP names GameCameraGetDirectionToTarget at 0x800335a8; relocation-masked prototype body maps uniquely to retail 0x800332A8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 360 retail bytes."
     }
   ]
 }
