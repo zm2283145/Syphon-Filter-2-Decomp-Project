@@ -29552,6 +29552,50 @@
       "sf2_prototype_address": "0x80040b28",
       "sf2_prototype_size": 136,
       "evidence": "January SYPHON.MAP names PlayerRequestRadio at 0x80040b28; relocation-masked prototype body maps uniquely to retail 0x80041054. Function and referenced global names are the MAP's original names. Authored C rebuilds all 132 retail bytes."
+    },
+    {
+      "name": "EGSDisplayPacketAreaMalloc",
+      "scope": "main_core",
+      "address": "0x80015880",
+      "size": 144,
+      "target_sha256": "8399241b8d0da7eb3366d6f459363bc679a1457ede37446aedb098b656a55b43",
+      "source_path": "src/recovered/sf2_egsdisplay_packet_area_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "DrawSync": "0x800F1384",
+        "gPacketAreaSize": "0x8011ECD0",
+        "gPacketAreaMallocSize": "0x8011ECD8",
+        "_gp": "0x8011EC64",
+        "gPacketAreaSafeSize": "0x8011ECD4",
+        "gOutPacket": "0x8011F4A0"
+      },
+      "sf2_prototype_address": "0x80015794",
+      "sf2_prototype_size": 224,
+      "evidence": "January SYPHON.MAP names EGSDisplayPacketAreaMalloc at 0x80015794; relocation-masked prototype body maps uniquely to retail 0x80015880. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
+    },
+    {
+      "name": "EGSDisplayFlush",
+      "scope": "main_core",
+      "address": "0x80014E40",
+      "size": 184,
+      "target_sha256": "9bee65fcdab0c5db88af10c930c9069aba7f5704d69e8038d2fb6d7c60c247c3",
+      "source_path": "src/recovered/sf2_egsdisplay_flush.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "DrawSync": "0x800F1384",
+        "ResetGraph": "0x800F1178",
+        "EGSDisplayClear": "0x80012E10",
+        "GsSwapDispBuff": "0x800F3B28",
+        "gOtbl": "0x80120510",
+        "GsClearOt": "0x800F3948"
+      },
+      "sf2_prototype_address": "0x80014d60",
+      "sf2_prototype_size": 176,
+      "evidence": "January SYPHON.MAP names EGSDisplayFlush at 0x80014d60; relocation-masked prototype body maps uniquely to retail 0x80014E40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 184 retail bytes."
     }
   ]
 }
