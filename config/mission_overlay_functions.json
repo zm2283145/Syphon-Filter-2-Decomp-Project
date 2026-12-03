@@ -17,18 +17,276 @@
         "SF2Mission_GarageFlag": "0x8014C948"
       },
       "native_reference": {
-        "caller_file_interval": ["0x5B4", "0xB8C"],
+        "caller_file_interval": [
+          "0x5B4",
+          "0xB8C"
+        ],
         "caller_sha256": "82fd4bc209b2d8537524adb7bf678e2ba37ab0286bcba68a68d23b163de01f96",
-        "entry_high_low_offsets": ["0x730", "0x734"],
+        "entry_high_low_offsets": [
+          "0x730",
+          "0x734"
+        ],
         "genuine_call_offset": "0x744",
         "genuine_call_target": "0x80077658",
-        "same_tail_zero_offsets": ["0x74C", "0x750"],
+        "same_tail_zero_offsets": [
+          "0x74C",
+          "0x750"
+        ],
         "actual_level_dispatch_entry_file_offset": "0xF64",
         "limits": "A2 entry-address reference only. Actual GARAGE level entry F64 differs; no original registration, callback ABI or runtime invocation inference. Caller/tail/copy/data receive zero new credit."
       },
       "authorship": "Independently authored from complete actual SF2 GARAGE native40. SF3 published JUNGLE3 native metadata at 9bbbfc49619c7feec57b9ef816cd46a3f2a5a374 supplied an operation lead only; peer C body not read or imported.",
       "proof": "Complete40 and preceding1356/reference1496 each closed-CFG/all words reachable and unique across all22 complete modules/43 placements. Pre-C owned metadata audit1971JSON resolved initial11 plus expanded84 conservative numeric observations by exact module/image/field/extent role; no prior same-module C/hold. Full GARAGE/main/INIT raw transfer/address-word census found only the real internal BNE; nearby hi/lo scan found only the exact A2 entry reference. No outside-root interior source observed. First ordinary private40 exact after authentic paired archives/43placements; unchanged public40 separately checked. Fixed CDK O2/G8/default adapterG0/noGP/no variants or instruction forcing.",
       "bounded_effects": "Input address word at28 requires minimum32 bytes/natural4. Pointee unsigned byte18 requires minimum19 bytes/natural1. Only zero stores byte1 at8014C948/fileFF8, minimum1 byte. No calls, GP, data reconstruction or new null guards. Names describe observed behavior, not original names/types/layout/capacity/owner/return/callback ABI/runtime safety. Native incoming census is finite static evidence, not proof about dynamic indirect control."
+    },
+    {
+      "name": "DarkmuseInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/mission_empty_stubs.c",
+      "target_file": "MISSION/DARKMUSE.OVL",
+      "target_file_sha256": "e44ab384ee2ef550262d8bbdfdb0302ba9d957e44ddebd60a8f31c8775b780e8",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "Gulag2Init",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/mission_empty_stubs.c",
+      "target_file": "MISSION/GULAG2.OVL",
+      "target_file_sha256": "320b856ae7734910ff352b2e755bdf9840c993ae9d16ea51d3d97ec3454d4252",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "Labs2Init",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/mission_empty_stubs.c",
+      "target_file": "MISSION/LABS2.OVL",
+      "target_file_sha256": "438e7f90d0f09c81a8e6a622edacbea08500094581745ff90fcf3855784ac9ba",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SlumsInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source_path": "src/recovered/mission_empty_stubs.c",
+      "target_file": "MISSION/SLUMS.OVL",
+      "target_file_sha256": "9a0074fb67fb558adee05b198fe51fe3de360c83ae0e5e19a06da92aaba33e99",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iAirbaseLevSpecObjCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 128,
+      "target_sha256": "2833f90c6fea4467a20ea7b66424a076c523d9b7bdcf1939e375ca5d402399b1",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/AIRBASE.OVL",
+      "target_file_sha256": "d7759a4fa941149678be12c4918520fab375156793b3cb64dbec87f26f357cc6",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceCountdownAbort": "0x8005CC3C",
+        "WeaponSelect": "0x80063C50"
+      }
+    },
+    {
+      "name": "iChinbossFinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 124,
+      "target_sha256": "b9ba2d94c6de95c30fd3019b59a36eb5ea5bb8a40b8254eb2edad1ef4bfcfa3a",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/CHINBOSS.OVL",
+      "target_file_sha256": "262d83b4178180307643ab1633307e6861e22a13389d75143b786b27ace8af71",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "iMoscowDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 124,
+      "target_sha256": "846ca792f12663eeb14bc0739d90e30448d3b0d8bbb19e83a5ffaa82909b5719",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/MOSCOW.OVL",
+      "target_file_sha256": "df5ec0b23fa26c55d21b3e4fd304f7d0ef2090abb8c48076437b5c72057a0e61",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "ObjectIDGetPosition": "0x80043F24",
+        "ParticleFireShow": "0x80070A1C",
+        "ParticleFireFade": "0x8007103C"
+      }
+    },
+    {
+      "name": "Arena1Init",
+      "scope": "mission_overlay",
+      "address": "0x8014B9E0",
+      "size": 60,
+      "target_sha256": "afe0ead33e11c122bfb11938a25c0f5fc2d783206d7a1b071ef5778080067ace",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0x90",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "arena1Word_8014C9A8": "0x8014C9A8",
+        "mRandXAFlags": "0x8014C9AC",
+        "mDeadGobj": "0x8014C9B0",
+        "SysSoundSetExciteConstant": "0x8008E86C"
+      }
+    },
+    {
+      "name": "SF2Mission_Train2ActorHook",
+      "scope": "mission_overlay",
+      "address": "0x8014B988",
+      "size": 68,
+      "target_sha256": "bcf97cefcbf7823420a564dc8a696667bb9fdea173afadbe4686f43d1652ee75",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/TRAIN2.OVL",
+      "target_file_sha256": "23f90b0da7ed384fce03980cac5ef0988b7164f87db772af3c7d63301d17705e",
+      "target_file_offset": "0x38",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "NPCShortScream": "0x80077948"
+      }
+    },
+    {
+      "name": "AirbaseInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B9F8",
+      "size": 40,
+      "target_sha256": "3714c4c14cf2a498666f7221321b7aaaf6ca74e3b9118b29dc36e170ab1ccb6b",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/AIRBASE.OVL",
+      "target_file_sha256": "d7759a4fa941149678be12c4918520fab375156793b3cb64dbec87f26f357cc6",
+      "target_file_offset": "0xA8",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "UseSetLevSpecObjCallback": "0x800AC6A4",
+        "iAirbaseLevSpecObjCallback": "0x8014B978"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "ChinbossInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B9F4",
+      "size": 24,
+      "target_sha256": "cade65e22c1779b3c336c1893bbc15f468674c5f39d35af1078be19791cea3f6",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/CHINBOSS.OVL",
+      "target_file_sha256": "262d83b4178180307643ab1633307e6861e22a13389d75143b786b27ace8af71",
+      "target_file_offset": "0xA4",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iChinbossFinishInit": "0x8014B978"
+      }
+    },
+    {
+      "name": "MoscowInit",
+      "scope": "mission_overlay",
+      "address": "0x8014B9F4",
+      "size": 40,
+      "target_sha256": "3e6c4099a105078ee824dc307f248e2dd192b81189b6c2a1f3b530ec0a349ea9",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/MOSCOW.OVL",
+      "target_file_sha256": "df5ec0b23fa26c55d21b3e4fd304f7d0ef2090abb8c48076437b5c72057a0e61",
+      "target_file_offset": "0xA4",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "iMoscowDamageDestroyedCallback": "0x8014B978"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Train2Init",
+      "scope": "mission_overlay",
+      "address": "0x8014BB24",
+      "size": 224,
+      "target_sha256": "8629a82407f3463e17cecdd80883eafda6bb010a366710c6ffc3e61978371066",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/TRAIN2.OVL",
+      "target_file_sha256": "23f90b0da7ed384fce03980cac5ef0988b7164f87db772af3c7d63301d17705e",
+      "target_file_offset": "0x1D4",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "train2ShakeInit": "0x8014B978",
+        "mShakeInfo": "0x8014BC18",
+        "gPlayerInfo": "0x8012A574",
+        "windForParticles": "0x8014BC08",
+        "particleWind": "0x801332FC",
+        "externalWindFlag": "0x8011F7E8",
+        "gSndChopperFlag": "0x8011F6D8",
+        "GameCameraShakeStart": "0x80036AAC",
+        "snd_SetMIDIRegister": "0x800F91D4",
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "iTrain2DamageDestroyedCallback": "0x8014B9CC"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Moscow3Init",
+      "scope": "mission_overlay",
+      "address": "0x8014C03C",
+      "size": 64,
+      "target_sha256": "8a21f19286d7976566f8462bac1c9aa97b16357e2c611cb49ad7a4ffeaa01e3a",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/MOSCOW3.OVL",
+      "target_file_sha256": "52aa913cdb7ad7704439039133e0f81256b7dc660aa0fc3962a540b96777eaf4",
+      "target_file_offset": "0x6EC",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iMoscow3FinishInit": "0x8014BF50",
+        "fogScrim": "0x8014CA30",
+        "numRemainingLights": "0x8014CAA0",
+        "EGSDisplayRegisterFogScrim": "0x80017974"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GarageInit",
+      "scope": "mission_overlay",
+      "address": "0x8014C8B4",
+      "size": 76,
+      "target_sha256": "2e03a151841636ac4c4acfb9ec11f5ce8f15cedb421a90f477c1a8888a1a8855",
+      "source_path": "src/recovered/mission_object_hooks.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0xF64",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gLevelSpecificFinishGobjInitCallback": "0x8011F558",
+        "iGarageFinishInit": "0x8014C77C",
+        "iGarageDamageDestroyedCallback": "0x8014C4DC",
+        "garageByte_8014C920": "0x8014C920",
+        "gSndChopperFlag": "0x8011F6D8",
+        "DamageSetDestroyedCallback": "0x800892A8"
+      },
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }

@@ -3437,6 +3437,78 @@
         "TextSetWindowJustification": "0x800A5E88"
       },
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "scope": "init_overlay",
+      "address": "0x801C9E18",
+      "size": 88,
+      "target_sha256": "e1d83dc10112eb02f79dd73a40ac8ee1f9fcd28b054907f5732790a21417ebec",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xD888",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla.c",
+      "linker_symbols": {
+        "gFootFxTextureFnames": "0x80168A88",
+        "gFootFxTextureList": "0x8012EBE4",
+        "SpriteInitTextureRam": "0x80165DE8"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "InterfaceHealthMeterTexture",
+      "scope": "init_overlay",
+      "address": "0x801C9A60",
+      "size": 160,
+      "target_sha256": "1ad2bdbdb16fcd89e68e40c84485ee75aedc5b374657f17a5ecffbc22499afe2",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xD4D0",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla.c",
+      "linker_symbols": {
+        "gInterface": "0x80114704",
+        "memcpy": "0x80100260"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iReinitMpInfo",
+      "scope": "title_overlay",
+      "address": "0x8014D480",
+      "size": 64,
+      "target_sha256": "e752db0b54a6efa0656f01d281407088b1c4341112e49d67518083f5548caeac",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x7A0",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/title_overlay_ovla.c",
+      "linker_symbols": {
+        "gMpGameInfo": "0x8012A4B8"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "iLevelSoundStartAmbients",
+      "scope": "init_overlay",
+      "address": "0x8015DC3C",
+      "size": 172,
+      "target_sha256": "9d9472732cf4ceb7d10d2725a58356f7e14bd2818d18fec1a1bfee458e438d03",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x53C4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_ovla.c",
+      "linker_symbols": {
+        "mLevelInitSounds": "0x80169B98",
+        "SysPlaySong": "0x8008D21C",
+        "SysSoundPlayPeriodicSong": "0x8008EAB8"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x80158878 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256"
     }
   ]
 }

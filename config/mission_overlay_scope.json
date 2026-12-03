@@ -12,9 +12,9 @@
       "file_sha256": "d7759a4fa941149678be12c4918520fab375156793b3cb64dbec87f26f357cc6",
       "code": {
         "start": "0x28",
-        "end": "0xA8",
-        "sha256": "2833f90c6fea4467a20ea7b66424a076c523d9b7bdcf1939e375ca5d402399b1",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0xD0",
+        "sha256": "f3c9384cdb4816f1b5f94403df3fd6d704e2240c26cc40b1d5314bbf8d9f4e34",
+        "evidence": "Two complete routines: level-specific object callback (0x28-0xA8) and AirbaseInit (0xA8-0xD0), each ending JR RA plus delay NOP; 0xCD filler follows."
       },
       "data": {
         "start": "0x0",
@@ -311,9 +311,9 @@
       "file_sha256": "262d83b4178180307643ab1633307e6861e22a13389d75143b786b27ace8af71",
       "code": {
         "start": "0x28",
-        "end": "0xA4",
-        "sha256": "b9ba2d94c6de95c30fd3019b59a36eb5ea5bb8a40b8254eb2edad1ef4bfcfa3a",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0xBC",
+        "sha256": "56851ce4cc91bc10d001cbf7ce9adfc913cd1e1f8cb63aa41fb3b5e2bc6c38c1",
+        "evidence": "Two complete routines: finish-init callback (0x28-0xA4) and ChinbossInit (0xA4-0xBC); one alignment NOP at 0xBC and 0xCD filler excluded."
       },
       "data": {
         "start": "0x0",
@@ -439,9 +439,9 @@
       "file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
       "code": {
         "start": "0x40",
-        "end": "0x5B4",
-        "sha256": "e79cd6290827cc6b12bbd4ad2a72656efbf87d06e5c0c9bfbe3fa1c85ec6cd3c",
-        "evidence": "Two adjacent complete native routines [0x40,0x58C) and [0x58C,0x5B4); each independently closed-CFG/all words reachable with JR RA and real delay slot. New40 is unique across all22 complete modules; actual GARAGE caller materializes its exact entry in A2. No callback ABI, runtime invocation or data claim; no CD padding."
+        "end": "0xFB0",
+        "sha256": "e43a8b3c4a06685e041bcc4a62569fa01c8122828090803e023dd77f0b830e51",
+        "evidence": "Complete contiguous routines 0x40-0xFB0 ending with GarageInit (0xF64-0xFB0), JR RA plus delay NOP; module data follows."
       },
       "data": {
         "start": "0x0",
@@ -649,9 +649,9 @@
       "file_sha256": "df5ec0b23fa26c55d21b3e4fd304f7d0ef2090abb8c48076437b5c72057a0e61",
       "code": {
         "start": "0x28",
-        "end": "0xA4",
-        "sha256": "846ca792f12663eeb14bc0739d90e30448d3b0d8bbb19e83a5ffaa82909b5719",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0xCC",
+        "sha256": "a5ac811ecba5f3a1642fe7033ecb482b23fdf7680559984d10b43ee979d91568",
+        "evidence": "Two complete routines: damage-destroyed callback (0x28-0xA4) and MoscowInit (0xA4-0xCC); one alignment NOP at 0xCC and 0xCD filler excluded."
       },
       "data": {
         "start": "0x0",
@@ -713,9 +713,9 @@
       "file_sha256": "52aa913cdb7ad7704439039133e0f81256b7dc660aa0fc3962a540b96777eaf4",
       "code": {
         "start": "0x28",
-        "end": "0x118",
-        "sha256": "9eee8735d30c44c13a8e37a8b96fee09f374da64e9e7b1494eee057bdd0c0496",
-        "evidence": "Reviewed complete native MIPS routine; control-flow targets contained and JR RA plus delay slot included; no CD padding."
+        "end": "0x72C",
+        "sha256": "e26ce3d34c95d2f3542830ececc76ae56f4e541d7dac98939095514dbc54b2c3",
+        "evidence": "Complete contiguous routines 0x28-0x72C ending with Moscow3Init (0x6EC-0x72C), JR RA plus delay NOP; module data follows."
       },
       "data": {
         "start": "0x0",
@@ -841,9 +841,9 @@
       "file_sha256": "23f90b0da7ed384fce03980cac5ef0988b7164f87db772af3c7d63301d17705e",
       "code": {
         "start": "0x38",
-        "end": "0x7C",
-        "sha256": "bcf97cefcbf7823420a564dc8a696667bb9fdea173afadbe4686f43d1652ee75",
-        "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
+        "end": "0x2B4",
+        "sha256": "ab14e482ef3eee18e8db3a4aedcbacb786d266a0a8fdd0fbcbcb0845ca37d792",
+        "evidence": "Three complete routines: actor hook (0x38-0x7C), iTrain2DamageDestroyedCallback (0x7C-0x1D4) and Train2Init (0x1D4-0x2B4); module data follows."
       },
       "data": {
         "start": "0x0",
