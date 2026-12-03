@@ -1893,6 +1893,15 @@
       "0x80107F0C",
       "0x801083DC",
       "0x801084BC"
+    ],
+    "exclusions": [
+      {
+        "start": "0x800C30A8",
+        "end": "0x800EF924",
+        "size": 182396,
+        "sha256": "fe40e0ba36b5e57b522271821a28b8d2c05cef3b1fa200622c33359502531a46",
+        "content": "Embedded player-animation HOG (stamp 0x3888AF5B, 166 blocks) plus alignment; same layout and size as US 0x800C33F0-0x800EFC6C (config/main_code_exclusions.json), bounded by the preceding jr ra and the first PsyQ routine."
+      }
     ]
   },
   "overlays": {

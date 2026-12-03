@@ -326,16 +326,25 @@ def jal_targets(payload, start, end):
     return sorted(out)
 
 
-def partition(functions, start, end, entries, prefix):
+def partition(functions, start, end, entries, prefix, excluded=()):
     units, cursor = [], start
 
     def gap(lo, hi):
+        for low, high in excluded:
+            if low < hi and lo < high:
+                if lo < low:
+                    gap(lo, low)
+                if high < hi:
+                    gap(high, hi)
+                return
         points = [lo] + [a for a in entries if lo < a < hi]
         units.append({"name": f"{prefix}Unrecovered_{lo:08X}_{hi:08X}", "start": lo,
                       "size": hi - lo, "recovered": False,
                       "symbols": [{"name": f"Unknown_{a:08X}", "offset": a - lo, "size": b - a}
                                   for a, b in zip(points, points[1:] + [hi])]})
     for f in sorted(functions, key=lambda r: r["start"]):
+        if any(max(low, f["start"]) < min(high, f["start"] + f["size"]) for low, high in excluded):
+            raise ValueError(f"Function {f['name']} lies in an excluded non-code range")
         if f["start"] < cursor or f["start"] + f["size"] > end:
             raise ValueError(f"Overlapping or out-of-scope function {f['name']}")
         if cursor < f["start"]:
@@ -348,6 +357,11 @@ def partition(functions, start, end, entries, prefix):
     return units
 
 
+def main_exclusions(scope):
+    """Non-code ranges inside main .text left out of main_code (see docs/BYTEMATCH.md)."""
+    return [(int(r["start"], 16), int(r["end"], 16)) for r in scope["main"].get("exclusions", [])]
+
+
 def planned_units(build, manifest):
     """Deterministic unit plan from tracked metadata only."""
     scope = build["scope"]
@@ -356,7 +370,8 @@ def planned_units(build, manifest):
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
     units = [{**u, "category": "main_code"} for u in partition(
         main, int(scope["main"]["start"], 16), int(scope["main"]["end"], 16),
-        [int(a, 16) for a in scope["main"]["call_targets"]], "")]
+        [int(a, 16) for a in scope["main"]["call_targets"]], "",
+        main_exclusions(scope))]
     for name in OVERLAYS:
         ov = scope["overlays"][name]
         funcs = [{"name": r["name"], "start": int(r["target_file_offset"], 16),
@@ -441,6 +456,10 @@ def cmd_report(args):
         raise SystemExit("Regional main-code scope hash differs")
     if jal_targets(payload, start, end) != [int(a, 16) for a in scope["main"]["call_targets"]]:
         raise SystemExit("Regional call-target inventory differs")
+    for row in scope["main"].get("exclusions", []):
+        low, high = int(row["start"], 16), int(row["end"], 16)
+        if high - low != row["size"] or sha(payload[low - LOAD:high - LOAD]) != row["sha256"]:
+            raise SystemExit(f"Regional excluded range {row['start']} differs")
     overlays = {}
     for name in OVERLAYS:
         data = (directory / f"BIN/{name}.OVL").read_bytes()

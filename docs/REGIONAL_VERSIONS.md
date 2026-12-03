@@ -66,6 +66,24 @@ F/G/I/S additionally change immediates in about 64 menu/interface/text layout
 routines. Region-only code is a handful of small routines. Names come from the
 January prototype SYPHON.MAP via the same alignment and are leads only.
 
+## Main-code exclusions
+
+Each build's `regional/scopes/<version>.json` lists `main.exclusions`: the embedded
+player-animation HOG (stamp `0x3888AF5B`, 166 blocks, 182,396 bytes with alignment), the
+same archive the US build excludes (`config/main_code_exclusions.json`, see
+[ByteMatch](BYTEMATCH.md)). `regional.py report` checks its size and SHA-256 against the
+build and emits no unit for it.
+
+| Build | Range | Main code before -> after |
+| --- | --- | --- |
+| `SCES_022.85_MAIN` | `0x800C347C`-`0x800EFCF8` | 1,175,592 -> 993,196 |
+| `SCES_022.85_REV1_MAIN` | `0x800C347C`-`0x800EFCF8` | 1,175,664 -> 993,268 |
+| `SCES_022.86_MAIN`, `SCES_022.88_MAIN`, `SCES_022.89_MAIN` | `0x800C3248`-`0x800EFAC4` | 1,175,028 -> 992,632 |
+| `SCES_022.86_REV1_MAIN`, `SCES_022.88_REV1_MAIN`, `SCES_022.89_REV1_MAIN` | `0x800C3248`-`0x800EFAC4` | 1,175,100 -> 992,704 |
+| `SCES_022.87_MAIN` | `0x800C30A8`-`0x800EF924` | 1,174,684 -> 992,288 |
+
+(Main-code totals include the four executable overlays.)
+
 ## Files
 
 - `regional/versions.json` - registry: build id, version id, executable name and
