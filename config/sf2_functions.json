@@ -28160,6 +28160,30 @@
       "sf2_prototype_address": "0x8003c51c",
       "sf2_prototype_size": 348,
       "evidence": "January SYPHON.MAP names PlayerEdgeGrabCASAnimCB at 0x8003c51c; relocation-masked prototype body maps uniquely to retail 0x8003C44C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 348 retail bytes."
+    },
+    {
+      "name": "GameSysProcessMoveRequests",
+      "scope": "main_core",
+      "address": "0x8002CCB4",
+      "size": 440,
+      "target_sha256": "780e58ac60f45009df288057348664e4488f835e660893f2b6a2b25cac29260a",
+      "source_path": "src/recovered/sf2_game_sys_process_move_requests.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPrevMoveRequestCount": "0x8011EEEE",
+        "gPrevMoveRequests": "0x80127B28",
+        "gMoveRequests": "0x80127AA8",
+        "gMoveRequestCount": "0x8011EEEC",
+        "GameSysMoveOther": "0x8002CAB8",
+        "_gp": "0x8011EC64",
+        "sf_game_sys_zero_vector_8010910c": "0x8010910C"
+      },
+      "sf2_prototype_address": "0x8002cef8",
+      "sf2_prototype_size": 440,
+      "evidence": "January SYPHON.MAP names GameSysProcessMoveRequests at 0x8002cef8; relocation-masked prototype body maps uniquely to retail 0x8002CCB4. Function and referenced global names are the MAP's original names, except sf_game_sys_zero_vector_8010910c (no MAP symbol at that address; authored name). Authored C rebuilds all 440 retail bytes."
     }
   ]
 }
