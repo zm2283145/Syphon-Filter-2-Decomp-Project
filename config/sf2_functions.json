@@ -33058,7 +33058,26 @@
       },
       "sf2_prototype_address": "0x800756c8",
       "sf2_prototype_size": 468,
-      "evidence": "January SYPHON.MAP names ParticleUpdateTracer at 0x800756c8 (468 B); no masked byte hit (SF2 retail calls ParticleTransformWorldToScreen instead of EGSDisplayTransformWorldToScreen, 472 B); placed positionally between its resolved MAP neighbours ParticleDisplayPolyWorld and ParticleUpdateShell at retail 0x8007650C. ParticleFree and ParticleTransformWorldToScreen are the existing retail rows at 0x8006CB4C / 0x80076044; tracerGroup is the MAP global at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 472 retail bytes."
+      "evidence": "January SYPHON.MAP names ParticleUpdateTracer at 0x800756c8 (468 B); no masked byte hit (SF2 retail calls ParticleTransformWorldToScreen instead of EGSDisplayTransformWorldToScreen, 472 B); placed positionally between its resolved MAP neighbours ParticleDisplayPolyWorld and ParticleUpdateShell at retail 0x8007650C. ParticleFree and ParticleTransformWorldToScreen are those names' unique masked prototype hits (0x8006CB4C / 0x80076044); tracerGroup is the MAP global at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 472 retail bytes."
+    },
+    {
+      "name": "MovementCalculateApproachSpeed",
+      "scope": "main_core",
+      "address": "0x80066038",
+      "size": 568,
+      "target_sha256": "9f6f6081c5e4e43928d203ba06c38ec1a1916c081b32991c2bea4aaad7e503fb",
+      "source_path": "src/recovered/sf2_movement_calculate_approach_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800657f8",
+      "sf2_prototype_size": 364,
+      "evidence": "January SYPHON.MAP names MovementCalculateApproachSpeed at 0x800657f8 (364 B); no masked byte hit (SF2 retail adds the optional player camera-tracker target, 568 B); placed positionally between its resolved MAP neighbours MovementGobjGetPivotPointHeightAboveLowestPoint and movementGobjIsStopMoving at retail 0x80066038. EGSMathFIXMul is that name's unique masked hit 0x80010654; 0x80010B14 is named GTEMath_VectorNormal by call-site correspondence with the prototype (same address in both builds, the slot after EGSDisplaySetupGTE). Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 568 retail bytes."
     }
   ]
 }
