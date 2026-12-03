@@ -116,7 +116,8 @@ def link(version, row, obj, files):
     # regional.py) so the lui/addiu and the table's code addresses come out right.
     tables_at = rdata_address(row)
     ld_path.write_text(linker_script(address, name, row.get("linker_symbols", {}), asm,
-                                     tables_at), encoding="utf-8")
+                                     tables_at, row.get("absolute_symbols")),
+                       encoding="utf-8")
     subprocess.run(["mipsel-linux-gnu-ld", "-T", rel(ld_path), "-e", name, "-o",
                     rel(elf_path), rel(obj)], cwd=ROOT, check=True)
     symbols = [s for s in read_elf(elf_path)["symbols"] if s["name"] == name and s["type"] == 2]
