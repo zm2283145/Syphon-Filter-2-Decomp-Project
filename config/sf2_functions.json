@@ -30115,6 +30115,24 @@
       "sf2_prototype_size": 256,
       "map_name": "PickupObjectSet",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "iPickupObjectDetermineAmmo",
+      "scope": "main_core",
+      "address": "0x800AB59C",
+      "size": 348,
+      "target_sha256": "e618b1cb4bc43deebb0cdf77f7948ade65eb1f56bde60146ddc93c91be409d1b",
+      "source_path": "src/recovered/pickup_determine_ammo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800A9820",
+      "sf2_prototype_size": 348,
+      "map_name": "iPickupObjectDetermineAmmo",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
     }
   ]
 }
