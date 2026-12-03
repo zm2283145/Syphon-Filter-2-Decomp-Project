@@ -70,3 +70,36 @@ void StringObjectiveObjectsRemaining(char *buffer, const char *format, const cha
     }
     sprintf(buffer, format, remaining);
 }
+
+SfAddress StringSetUseMsg(int32_t id, int32_t info_index, int32_t type)
+{
+    typedef struct { uint8_t pad[0x2A]; uint8_t kind; uint8_t pad2[5]; int32_t link; uint8_t pad3[0x18]; } SfInfo;
+    extern SfAddress gUseMsgs[];
+    extern uint8_t *gameObjectsInfo_far[];
+    extern SfAddress *gGobjArray_far[];
+    extern SfAddress gStringTable[];
+    extern uint8_t gWeaponInfo[];
+    SfAddress msg = gUseMsgs[type * 4];
+    uint8_t *target;
+    int32_t link;
+    int32_t n;
+    if (type == 35) {
+        link = ((SfInfo *)gameObjectsInfo_far[0])[info_index].link;
+        if (link != -1) {
+            if (((SfInfo *)gameObjectsInfo_far[0])[info_index].kind == 0x55)
+                msg = gUseMsgs[33 * 4];
+            else {
+                target = (uint8_t *)gGobjArray_far[0][link];
+                if (target != 0 && target[0x26] == 0xC)
+                    msg = gStringTable[14];
+            }
+        }
+    } else if (type == 16) {
+        if ((n = gWeaponInfo[0x325]) >= 2)
+            msg = gUseMsgs[17 * 4];
+    } else if (type == 18) {
+        if ((n = gWeaponInfo[0x349]) >= 2)
+            msg = gUseMsgs[19 * 4];
+    }
+    return msg;
+}
