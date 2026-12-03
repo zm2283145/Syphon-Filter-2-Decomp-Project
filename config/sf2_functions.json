@@ -30044,6 +30044,22 @@
       "sf2_prototype_address": "0x8002c638",
       "sf2_prototype_size": 360,
       "evidence": "January SYPHON.MAP names SysPlayMovie at 0x8002c638; relocation-masked prototype body maps uniquely to retail 0x8002C414. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+    },
+    {
+      "name": "InterfaceSetMode",
+      "scope": "main_core",
+      "address": "0x800609A8",
+      "size": 260,
+      "target_sha256": "55dce5afafa76c7f05b5e6551c8044a7004996d768dcbc7f3a46c627b6860e65",
+      "source_path": "src/recovered/sf2_interface_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x80114704"
+      },
+      "sf2_prototype_address": "0x8006022c",
+      "sf2_prototype_size": 252,
+      "evidence": "January SYPHON.MAP names InterfaceSetMode at 0x8006022c; relocation-masked prototype body maps uniquely to retail 0x800609A8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 260 retail bytes."
     }
   ]
 }
