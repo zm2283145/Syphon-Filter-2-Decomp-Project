@@ -26393,6 +26393,73 @@
       "sf2_prototype_size": 292,
       "map_name": "snd_PlayXAStream",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. gXAStreamPlayCallback (0x8011F3B8, proto 0x801186B8) is an authored name: the 989snd static has no SYPHON.MAP symbol."
+    },
+    {
+      "name": "snd_FinishVoiceAllocation",
+      "scope": "main_core",
+      "address": "0x800FD020",
+      "size": 428,
+      "target_sha256": "36f4db98c0434839ff0341618a34bc2d7b2c6c2755315bdb5288c894dd2f151e",
+      "source_path": "src/recovered/snd_voice.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gChannelStatus": "0x801412C0",
+        "snd_GetTick": "0x80104D30",
+        "snd_AdjustVolToGroup": "0x800FBF64",
+        "SpuSetVoiceAttr": "0x80105C8C",
+        "gReverbVoices": "0x8011F43C",
+        "gAwaitingKeyOn": "0x8011F42C"
+      },
+      "sf2_prototype_address": "0x800FA994",
+      "sf2_prototype_size": 428,
+      "map_name": "snd_FinishVoiceAllocation",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names."
+    },
+    {
+      "name": "snd_ContinueXA",
+      "scope": "main_core",
+      "address": "0x800F9830",
+      "size": 480,
+      "target_sha256": "ee42ccde9464001f85e163a58e18ad01ca7c32c83d296aaba13c6780a514b2bb",
+      "source_path": "src/recovered/snd_xa.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentXAVol,gCurrentXAPan,gCurrentXAVolGroup"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_word_8011F3A4": "0x8011F3A4",
+        "sf_xa_prepared_word": "0x8011F39C",
+        "snd_XAReadyCallback": "0x800F9C24",
+        "done_lag": "0x8011F3C8",
+        "sf_xa_half_8011F3AC": "0x8011F3AC",
+        "CdReadyCallback": "0x800F5D9C",
+        "oldreadycallback": "0x8011F3C0",
+        "CdControlB": "0x800F6020",
+        "gIndex": "0x8011FA40",
+        "CdControlF": "0x800F5EEC",
+        "SpuSetCommonCDMix": "0x80104D6C",
+        "gCurrentXAVol": "0x8011F3F8",
+        "gCurrentXAPan": "0x8011F3FC",
+        "snd_MakeVolumes": "0x800FBC30",
+        "gCurrentXAVolGroup": "0x8011F3F4",
+        "snd_AdjustVolToGroup": "0x800FBF64",
+        "SpuSetCommonCDVolume": "0x80104DEC",
+        "sf_xa_reverb_word": "0x8011F3B4",
+        "SpuSetCommonCDReverb": "0x80104DAC",
+        "sf_xa_position_word": "0x8011F398",
+        "gStartPos": "0x8011FA38",
+        "snd_PlayXA_LL": "0x800F9F10"
+      },
+      "sf2_prototype_address": "0x800F7790",
+      "sf2_prototype_size": 480,
+      "map_name": "snd_ContinueXA",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. sf_xa_reverb_word (0x8011F3B4, proto 0x801186B4) is an authored name for a 989snd static with no map symbol."
     }
   ]
 }
