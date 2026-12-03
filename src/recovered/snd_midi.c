@@ -1,0 +1,56 @@
+#include "sf/recovered.h"
+
+/* 989 Studios sound driver (989snd), MIDI streams. Names from SYPHON.MAP. */
+
+void snd_StopMIDISound(uint8_t *handle)
+{
+    uint8_t *snd_GetRealMIDIStream(uint8_t *handle);
+    void snd_StopMIDI(uint8_t *stream);
+    uint8_t *stream = snd_GetRealMIDIStream(handle);
+    if (stream)
+        snd_StopMIDI(stream);
+}
+
+void snd_SetMIDIRegister(int32_t reg, int16_t value)
+{
+    extern int8_t gMIDIRegister[];
+    if (value > 127)
+        value = 127;
+    if (value < 0)
+        value = 0;
+    gMIDIRegister[reg] = value;
+}
+
+uint8_t *snd_GetRealMIDIStream(uint8_t *handle)
+{
+    typedef struct SfMIDIBlockHeader {
+        uint32_t id_00;
+        uint8_t pad_04[3];
+        uint8_t count_07;
+        uint32_t word_08[2];
+        SfAddress stream_10[1];
+    } SfMIDIBlockHeader;
+    SfMIDIBlockHeader *block = (SfMIDIBlockHeader *)(uintptr_t)*(SfAddress *)(handle + 0x1c);
+    if (block == 0)
+        return 0;
+    if (block->id_00 == 0x2044494D) /* "MID " */
+        return (uint8_t *)block;
+    if (block->count_07 - 1 < handle[0x19])
+        return 0;
+    return (uint8_t *)(uintptr_t)block->stream_10[handle[0x19]];
+}
+
+void snd_InsertMIDI(uint8_t *stream)
+{
+    extern SfAddress gMIDIPlayList;
+    uint8_t *head = (uint8_t *)(uintptr_t)gMIDIPlayList;
+    uint8_t *walk;
+    *(SfAddress *)(stream + 0xa4) = 0;
+    if (head == 0) {
+        gMIDIPlayList = (SfAddress)(uintptr_t)stream;
+    } else {
+        for (walk = head; *(SfAddress *)(walk + 0xa4); walk = (uint8_t *)(uintptr_t)*(SfAddress *)(walk + 0xa4))
+            ;
+        *(SfAddress *)(walk + 0xa4) = (SfAddress)(uintptr_t)stream;
+    }
+}
