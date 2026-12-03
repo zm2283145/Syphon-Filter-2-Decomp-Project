@@ -30182,6 +30182,29 @@
       "sf2_prototype_address": "0x8005788c",
       "sf2_prototype_size": 556,
       "evidence": "January SYPHON.MAP names iInterfaceHUDColor at 0x8005788c; relocation-masked prototype body maps uniquely to retail 0x80057FB0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 556 retail bytes."
+    },
+    {
+      "name": "WeaponSelect",
+      "scope": "main_core",
+      "address": "0x80063C50",
+      "size": 372,
+      "target_sha256": "2f899f8b1d01cd524415c740494962436158b46407a61a2e91c24baa552b1cd6",
+      "source_path": "src/recovered/sf2_weapon_select.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponGetPreviousID": "0x80063770",
+        "WeaponGetNextID": "0x80063818",
+        "WeaponNumAvailable": "0x80062FF4",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "InterfaceWeaponChange": "0x8005CF1C",
+        "WeaponReload": "0x800642F4",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x80063440",
+      "sf2_prototype_size": 424,
+      "evidence": "January SYPHON.MAP names WeaponSelect at 0x80063440; relocation-masked prototype body maps uniquely to retail 0x80063C50. Function and referenced global names are the MAP's original names. Authored C rebuilds all 372 retail bytes."
     }
   ]
 }
