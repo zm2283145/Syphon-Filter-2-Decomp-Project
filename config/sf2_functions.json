@@ -29885,6 +29885,25 @@
       "sf2_prototype_address": "0x80080280",
       "sf2_prototype_size": 188,
       "evidence": "January SYPHON.MAP names NPCIncapacitate at 0x80080280; relocation-masked prototype body maps uniquely to retail 0x800815C4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 204 retail bytes."
+    },
+    {
+      "name": "iInterfaceCountdownUpdate",
+      "scope": "main_core",
+      "address": "0x8005C95C",
+      "size": 248,
+      "target_sha256": "1b0bbb772c47703539c41d6867f8c9bb47e7a4d7367e2c5a0317d6b0322ce996",
+      "source_path": "src/recovered/sf2_i_interface_countdown_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "SysPostMessage": "0x8002AC88",
+        "iInterfaceCountdownDisplay": "0x8005C7C8",
+        "iInterfaceCountdownPlace": "0x8005C8E4"
+      },
+      "sf2_prototype_address": "0x8005c204",
+      "sf2_prototype_size": 248,
+      "evidence": "January SYPHON.MAP names iInterfaceCountdownUpdate at 0x8005c204; relocation-masked prototype body maps uniquely to retail 0x8005C95C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 248 retail bytes."
     }
   ]
 }
