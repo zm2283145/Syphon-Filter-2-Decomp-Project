@@ -1575,4 +1575,38 @@ typedef struct SfMoModelInfo {
     uint8_t pad_08[12];
 } SfMoModelInfo;
 
+/* Script variable store view and the inlined random-set helper of ssVarSetRandom (authored names,
+   as in SF3 main-b; the retail code is consistent with an inline). */
+typedef struct SfScriptVarView {
+    uint8_t pad_00[12];
+    uint16_t *vars_0c;
+    int16_t *timers_10;
+} SfScriptVarView;
+
+static inline void iSsVarSetRandom(uint16_t var, uint32_t range)
+{
+    extern SfScriptVarView *iSsLevelScriptView __asm__("ssLevelScript");
+    extern SfScriptVarView *iSsCurrentScriptView __asm__("ssCurrentScript");
+    int rand(void);
+    SfScriptVarView *script;
+
+    if (var & 0x8000) {
+        script = iSsLevelScriptView;
+    } else {
+        script = iSsCurrentScriptView;
+    }
+    script->vars_0c[(uint8_t)var] = (uint32_t)rand() % range;
+}
+
+/* Types/helpers for iCollisionTallyUpPositionAdjustments (collision_tally_position_adjustments.c; authored names). */
+typedef struct SfTallyVector { int32_t x, y, z, pad; } SfTallyVector;
+
+/* Types for LosTransformFaceToWorld (los_transform_face_to_world.c; authored names). */
+typedef struct SfLosMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLosMatrix;
+typedef struct SfLosVector { int32_t vx, vy, vz, pad; } SfLosVector;
+typedef struct SfLosAnimFace {
+    uint8_t pad_00[0x18];
+    int16_t *vertex_18[3];
+} SfLosAnimFace;
+
 #endif
