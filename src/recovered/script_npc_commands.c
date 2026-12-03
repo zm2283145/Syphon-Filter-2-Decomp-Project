@@ -451,3 +451,76 @@ void ssNpcGetHitpointsFcn(int16_t index)
     uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray_far[0][index];
     ssData = *(int16_t *)(*(uint8_t **)(object + 0x18) + 8);
 }
+
+void ssNpcSetFireMode(uint32_t npc, uint32_t mode)
+{
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    uint8_t *aim;
+    *(uint32_t *)(*(uint8_t **)(object + 0x1C) + 0xC) = (*(uint32_t *)(*(uint8_t **)(object + 0x1C) + 0xC) & ~0xF) | (mode & 0xF);
+    if (mode) {
+        *(uint32_t *)(*(uint8_t **)(object + 0x1C) + 4) |= 0x40;
+        if (**(uint32_t **)(object + 0x1C) & 0x80) {
+            aim = *(uint8_t **)(*(uint8_t **)(object + 0x1C) + 8);
+            if ((*(uint32_t *)(aim + 0x24) & 0x1F0000) == 0) {
+                aim[0x38] = 0;
+            }
+        }
+    }
+}
+
+void ssNpcSetTarget(uint32_t npc, uint32_t target)
+{
+    void NPCChangingTarget(int32_t id, uint32_t target, int32_t current);
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    if (**(uint32_t **)(object + 0x1C) & 0x80) {
+        NPCChangingTarget(*(int16_t *)(object + 2), target, **(int16_t **)(object + 0x14));
+        (*(uint8_t **)(*(uint8_t **)(object + 0x1C) + 8))[0x38] = 0;
+    }
+    *(int16_t *)(*(uint8_t **)(object + 0x1C) + 0x10) = target;
+}
+
+void ssNpcSetTargetModifier(uint32_t npc, int32_t modifier)
+{
+    typedef struct SfObjectInfoMod {
+        uint8_t pad_00[0x24];
+        uint16_t low_24 : 8;
+        uint16_t target_modifier_24 : 4;
+        uint16_t high_24 : 4;
+        uint8_t pad_26[76 - 0x26];
+    } SfObjectInfoMod;
+    extern SfObjectInfoMod *gObjectInfoMod __asm__("gameObjectsInfo");
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    gObjectInfoMod[*(int16_t *)(object + 2)].target_modifier_24 = modifier - 7;
+}
+
+void ssNpcFakeSetFireMode(uint32_t npc, uint32_t value)
+{
+    typedef struct SfObjectInfoFlags28 {
+        uint8_t pad_00[0x28];
+        uint32_t low_28 : 4;
+        uint32_t fire_mode_28 : 4;
+        uint32_t mid_28 : 5;
+        uint32_t miss_fire_28 : 1;
+        uint32_t high_28 : 18;
+        uint8_t pad_2c[76 - 0x2C];
+    } SfObjectInfoFlags28;
+    extern SfObjectInfoFlags28 *gObjectInfoFlags28 __asm__("gameObjectsInfo");
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    gObjectInfoFlags28[*(int16_t *)(object + 2)].fire_mode_28 = value;
+}
+
+void ssNpcFakeSetMissFire(uint32_t npc, uint32_t value)
+{
+    typedef struct SfObjectInfoFlags28 {
+        uint8_t pad_00[0x28];
+        uint32_t low_28 : 4;
+        uint32_t fire_mode_28 : 4;
+        uint32_t mid_28 : 5;
+        uint32_t miss_fire_28 : 1;
+        uint32_t high_28 : 18;
+        uint8_t pad_2c[76 - 0x2C];
+    } SfObjectInfoFlags28;
+    extern SfObjectInfoFlags28 *gObjectInfoMissFire28 __asm__("gameObjectsInfo");
+    uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[(int16_t)npc];
+    gObjectInfoMissFire28[*(int16_t *)(object + 2)].miss_fire_28 = value;
+}

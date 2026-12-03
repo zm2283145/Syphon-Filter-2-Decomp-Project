@@ -26489,6 +26489,165 @@
       "sf2_prototype_size": 472,
       "map_name": "snd_SetMIDIStreamVolumePan",
       "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP names. Assembler flag --mfhi-load-hazard (new adapter option): ASPSX keeps a nop between mflo/mfhi, a register-based load and the next mult/div."
+    },
+    {
+      "name": "ssBoxEnable",
+      "scope": "main_core",
+      "address": "0x800B20F0",
+      "size": 80,
+      "target_sha256": "972ac9bb1e723de6cfba7175b2c7cd157bf68cce7d9934da9a086b852b20a11f",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gbfHotboxOn": "0x8011F254"
+      },
+      "sf2_prototype_address": "0x800B05C4",
+      "sf2_prototype_size": 80,
+      "map_name": "ssBoxEnable",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssBoxDisable",
+      "scope": "main_core",
+      "address": "0x800B2140",
+      "size": 84,
+      "target_sha256": "080fb0e081ab2754c9d8538fdf4791e2cdad3b6ddfba6bf8f12795deba11b0a9",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gbfHotboxOn": "0x8011F254"
+      },
+      "sf2_prototype_address": "0x800B0614",
+      "sf2_prototype_size": 84,
+      "map_name": "ssBoxDisable",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetFireMode",
+      "scope": "main_core",
+      "address": "0x800B0E94",
+      "size": 156,
+      "target_sha256": "eaa97434567ed9efd437464c8c83ffdbaf9b920c16a4bb7c3dee1b1ff476bbbd",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800AF384",
+      "sf2_prototype_size": 156,
+      "map_name": "ssNpcSetFireMode",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetTarget",
+      "scope": "main_core",
+      "address": "0x800B1030",
+      "size": 148,
+      "target_sha256": "d42919e870183aaeeb3a3795688093399a50e11d2d4d73011647e2e4ae891b5c",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "NPCChangingTarget": "0x80077F20"
+      },
+      "sf2_prototype_address": "0x800AF520",
+      "sf2_prototype_size": 148,
+      "map_name": "ssNpcSetTarget",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcSetTargetModifier",
+      "scope": "main_core",
+      "address": "0x800B11B4",
+      "size": 92,
+      "target_sha256": "ed12733804ee70b5d0eda28cd10d229f087bbd41581321aa822c81f5d0674db6",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800AF6A4",
+      "sf2_prototype_size": 92,
+      "map_name": "ssNpcSetTargetModifier",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFakeSetFireMode",
+      "scope": "main_core",
+      "address": "0x800B182C",
+      "size": 92,
+      "target_sha256": "9a417cfd7fa1ae51d894fa909711fe0b00532e2e182c7bb929a95b48f5de17c6",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800AFD1C",
+      "sf2_prototype_size": 92,
+      "map_name": "ssNpcFakeSetFireMode",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssNpcFakeSetMissFire",
+      "scope": "main_core",
+      "address": "0x800B1930",
+      "size": 92,
+      "target_sha256": "cc959712e259994183d3d14dce3fc37c2178cf5eb5154df8791043e32af92a36",
+      "source_path": "src/recovered/script_npc_commands.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "sf2_prototype_address": "0x800AFE20",
+      "sf2_prototype_size": 92,
+      "map_name": "ssNpcFakeSetMissFire",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeIsClimbing",
+      "scope": "main_core",
+      "address": "0x800B0974",
+      "size": 120,
+      "target_sha256": "d940e0eada1376d4cc030f9b1a418fe3c311c243b7123fc9af8823612023ab67",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800AEE8C",
+      "sf2_prototype_size": 120,
+      "map_name": "ssGabeIsClimbing",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
+    },
+    {
+      "name": "ssGabeAddAmmo",
+      "scope": "main_core",
+      "address": "0x800B0B3C",
+      "size": 112,
+      "target_sha256": "5b7d003e93d2d2452e208e70f3966571766203462209d2ec34f337bc9f66fc78",
+      "source_path": "src/recovered/script_gabe_queries.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624",
+        "gPlayerInfo": "0x8012A574",
+        "WeaponAdd": "0x80063044"
+      },
+      "sf2_prototype_address": "0x800AF02C",
+      "sf2_prototype_size": 112,
+      "map_name": "ssGabeAddAmmo",
+      "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
     }
   ]
 }

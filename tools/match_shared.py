@@ -43,7 +43,8 @@ def source_body(path, name):
             cursor += 1
         if depth:
             continue
-        body = re.match(r"\s*\{", source[cursor:])
+        # Old-style (K&R) definitions: parameter declarations sit between ")" and "{".
+        body = re.match(r"(?:\s*[A-Za-z_][\w \t\*]*\w\s*;)*\s*\{", source[cursor:])
         if body is not None:
             definitions.append((match.start(), cursor + body.end() - 1))
     if len(definitions) != 1:
