@@ -971,4 +971,70 @@ uint32_t TextSetStringSpeed(uint32_t ticket, uint32_t speed);
 int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right);
 int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 
+
+/* Inline helpers recovered from inlined code (names authored). */
+/* Tagged bit-array test: low two pointer bits select a byte bias (authored name). */
+static inline uint32_t iBitArrayTest(int32_t index, uint32_t bits)
+{
+    uint32_t tag = bits & 3;
+    int32_t word;
+    uint32_t mask;
+
+    if (tag) {
+        index += tag * 8;
+        bits &= ~3u;
+    }
+    word = index >> 5;
+    mask = 1u << (index & 0x1f);
+    return (((uint32_t *)(uintptr_t)bits)[word] & mask) != 0;
+}
+
+/* Objective completion test (authored helper name). */
+static inline uint32_t iObjectiveIsIncomplete(uint8_t *state, uint32_t mask)
+{
+    return (*(uint32_t *)(state + 4) & mask) == 0;
+}
+
+/* Generic byte/halfword/word swap used by several engine routines (authored helper name). */
+static inline void sf_swap(void *a, void *b, uint32_t size)
+{
+    uint8_t *pa = (uint8_t *)a;
+    uint8_t *pb = (uint8_t *)b;
+    uint32_t bits = (uint32_t)(uintptr_t)pa | (uint32_t)(uintptr_t)pb | size;
+    uint32_t step;
+    uint32_t n;
+
+    if (bits & 1) {
+        step = 1;
+    } else if (bits & 2) {
+        step = 2;
+    } else {
+        step = 4;
+    }
+    for (n = size / step; n-- != 0;) {
+        switch (step) {
+        case 1: {
+            uint8_t t = *pa;
+            *pa = *pb;
+            *pb = t;
+            break;
+        }
+        case 2: {
+            uint16_t t = *(uint16_t *)pa;
+            *(uint16_t *)pa = *(uint16_t *)pb;
+            *(uint16_t *)pb = t;
+            break;
+        }
+        case 4: {
+            uint32_t t = *(uint32_t *)pa;
+            *(uint32_t *)pa = *(uint32_t *)pb;
+            *(uint32_t *)pb = t;
+            break;
+        }
+        }
+        pa += step;
+        pb += step;
+    }
+}
+
 #endif
