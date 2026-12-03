@@ -1,7 +1,7 @@
 #include "sf/recovered.h"
 
-/* StringInteractObjectsRemaining / StringObjectiveObjectsRemaining: SYPHON.MAP names; "objects remaining"
-   sub-objective messages (two message slots in mStringSubObjectiveInfo). gcc-2.7.2-psx. */
+/* StringInteractObjectsRemaining: SYPHON.MAP name; "objects remaining" sub-objective message (two message slots in
+   mStringSubObjectiveInfo). gcc-2.7.2-psx. */
 
 void StringInteractObjectsRemaining(char *buffer, char *plural, char *singular, int32_t count)
 {
