@@ -1962,3 +1962,11 @@ protected with its8-byte nonfunctional source tail, but only56 bytes count:
 no native next8, exclusive allocation, original formal/numeric-return ABI,
 data or private-source permission. See the
 [core qualification](SF2_CORE.md#resumed-rounds-167-169-closest-equivalent-angle).
+
+Round170 follows only SF3 `d385be9` source-free `ssTHISIsEqual`20 metadata.
+Own full32 MAX/native/12,288-case qualification and own CDK/G8 profile precede
+an independent C reconstruction; no peer C/API/profile/vector is imported.
+ONLY THIS20 matches all3 inputs with each complete32-byte emission retained.
+The native next12 remain unread; ssDATA20 and paired40/module48 are not
+compiled or credited. This is own SF2 source, so SF3 C reuse stays84/5,504.
+See the [core qualification](SF2_CORE.md#resumed-round-170-script-this-identity-predicate).

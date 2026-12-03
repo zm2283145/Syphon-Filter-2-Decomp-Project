@@ -3270,3 +3270,26 @@ shared108/6,864 gives335/29,808; physical529/49,904 and raw530 preserve the
 INIT52 alias. Overlay194/20,096, initialized data2,032 and all denominators
 remain unchanged. All529 previous entire positive ELFs, old matched units
 and every independent reservation remain intact.
+
+### Resumed round 170: script THIS identity predicate
+
+`ssTHISIsEqual`20 is independently reconstructed at actual75 `800B0A00` /
+January `800AEF18`, following only SF3 `d385be9` source-free metadata.
+Fresh full32 MAX checks2,486 JSONs/1,142 entire historical-current ELFs,
+with zero allocated overlap, symbol or C path. Exact pinned R166 independent
+driver-coordinate facts resolve only20 aliases after STOP;11,914 completed
+roles are not repeated. All12,288 own cases execute real LW/JR delays:
+one minimum4 natural4 full32 word is compared with low16 of raw A0.
+Only nativeV0/A0 change; no stores, calls or stack work occur.
+
+Own accepted CDK/G8/no-forceG0 controls are fixed before C. No peer
+C/API/profile/vector is read. First private and unchanged first public
+match all3 inputs. Each entire `.text32` is retained, actual
+`[800B0A00,800B0A20)` / January `[800AEF18,800AEF38)`, STT_FUNC20.
+The12 emitted zero tail bytes are nonfunctional/NONexclusive; native next12
+remain unread. ONLY THIS20 counts: no paired40/module48, ssDATA C, original
+formal/global-name/type/layout/owner or data claim.
+
+Own228/22,964 plus shared109/6,920 gives337/29,884 main, physical531/49,980
+and raw532 with the old INIT52 alias. All531 old entire positive ELFs,
+matched units/scopes/data2,032 and every private/fullspan hold remain.
