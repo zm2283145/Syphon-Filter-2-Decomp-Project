@@ -33150,6 +33150,30 @@
       "sf2_prototype_address": "0x8002bb14",
       "sf2_prototype_size": 696,
       "evidence": "January SYPHON.MAP names iSysStartState at 0x8002bb14; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8002B9A8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info, sf_sys_title_overlay_name_801090a0, sf_sys_movie_overlay_name_8010904c, sf_sys_menu_stall_name_8011eedc (no MAP symbol at that address; authored name). Authored C rebuilds all 668 retail bytes."
+    },
+    {
+      "name": "NPCActivateImmediate",
+      "scope": "main_core",
+      "address": "0x80087518",
+      "size": 164,
+      "target_sha256": "dbbcf174ff3571fffcdba20939c6326064e541486331788174d0101dcca3f690",
+      "source_path": "src/recovered/sf2_npcactivate_immediate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayAddAnim": "0x80012CD4",
+        "_gp": "0x8011EC64",
+        "NPCActivate": "0x80086D4C",
+        "NPCNumActive": "0x8011F8C4"
+      },
+      "sf2_prototype_address": "0x80085f44",
+      "sf2_prototype_size": 136,
+      "evidence": "January SYPHON.MAP names NPCActivateImmediate at 0x80085f44 (136 B); no masked byte hit (SF2 retail calls NPCActivate first and only shows/counts the NPC when it succeeds, 164 B); placed positionally between its resolved MAP neighbours NPCDeactivateImmediate and NPCDamagedByPC at retail 0x80087518. The callee 0x80086D4C is NPCActivate by MAP order (the slot after NPCListDelete) and by the prototype call; NPCNumActive is the MAP global at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
     }
   ]
 }
