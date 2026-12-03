@@ -33009,7 +33009,7 @@
       },
       "sf2_prototype_address": "0x80076b98",
       "sf2_prototype_size": 436,
-      "evidence": "January SYPHON.MAP names NPCProcessShortScream at 0x80076b98; no masked byte hit (the retail body differs from the prototype: SF2 retail uses the shared bit-array test and a scream-state field); placed positionally between its resolved MAP neighbours NPCShortScream and npcIsPosInThisDirection at retail 0x80077A58. The three XA tables mXAMaleFireScream/mXAFemaleFireScream/mXAMaleDeathFallScream keep the prototype's data order (retail 0x80115064/0x80115078/0x8011508C); rand and SysPlayXA are the existing retail rows for those MAP names. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view, no MAP symbol at that address). Authored C rebuilds all 424 retail bytes."
+      "evidence": "January SYPHON.MAP names NPCProcessShortScream at 0x80076b98; no masked byte hit (the retail body differs from the prototype: SF2 retail uses the shared bit-array test and a scream-state field); placed positionally between its resolved MAP neighbours NPCShortScream and npcIsPosInThisDirection at retail 0x80077A58. The three XA tables mXAMaleFireScream/mXAFemaleFireScream/mXAMaleDeathFallScream keep the prototype's data order (retail 0x80115064/0x80115078/0x8011508C). rand is its unique masked hit 0x800F41F0; the callee at 0x8008DBE4 is named SysPlayXA by call-site correspondence with the prototype call (SysPlayXA itself has no masked hit). Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view, no MAP symbol at that address). Authored C rebuilds all 424 retail bytes."
     }
   ]
 }
