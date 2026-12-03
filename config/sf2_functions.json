@@ -30780,6 +30780,27 @@
       "sf2_prototype_address": "0x80036dd4",
       "sf2_prototype_size": 8,
       "evidence": "January SYPHON.MAP names GameCameraShakeStop at 0x80036dd4; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80036C38) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 8 retail bytes."
+    },
+    {
+      "name": "iDamagePacketFree",
+      "scope": "main_core",
+      "address": "0x80087B08",
+      "size": 56,
+      "target_sha256": "a671c537ba7f27e218f635f55127d1e8b66deebc697943fef2bb665873ca08f7",
+      "source_path": "src/recovered/sf2_i_damage_packet_free.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "damagePacketList": "0x80134AD0",
+        "damagePacketListStart": "0x8011F8ED",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80086498",
+      "sf2_prototype_size": 56,
+      "evidence": "January SYPHON.MAP names iDamagePacketFree at 0x80086498; relocation-masked prototype body maps uniquely to retail 0x80087B08. Function and referenced global names are the MAP's original names. Authored C rebuilds all 56 retail bytes."
     }
   ]
 }
