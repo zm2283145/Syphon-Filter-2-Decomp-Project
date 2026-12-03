@@ -1841,3 +1841,21 @@ and public C each match whole12 on all three inputs with the existing
 native-GP-selected SDA recipe. Only 12 main bytes are added; the aligned
 word and old52 earn no data or duplicate credit. See the
 [core qualification](SF2_CORE.md#resumed-round-152-sf3-sound-excite-word-store).
+
+Resumed round 153 independently qualifies and reuses public
+`iSndExciteShootCB`12 from SF3
+`ea2191e27d38c40ca93efd285b6c1112d78ff6eb`, blob
+`65e42792f7da9fd9c3a8ff226baa69f939128995`.
+Own retail `0x8008E82C` / January `0x8008CD3C` require unique whole12/
+canonical52/context64, the genuine code-entry back12 and same-byte SB1/SB0
+co-binding, not a generic three-word shape. All 2,100 JSONs, 1,097 linked-ELF
+header/section/symbol inventories and every scalar/text/extra-range/C-path role
+are resolved before new words. Full own inputs/GP/MAP/CFG/incoming checks and
+9,216 native cases precede the new public source/API read. Only include and
+the existing byte-alias spelling change; one exact void prototype is present
+before first C. First private and public controls each reproduce whole12 on
+all three inputs with the preselected existing parent SDA recipe. The old
+unaligned minimum-byte view is unchanged; no types/tools/flags/variants or
+held retry are introduced. Only 12 main bytes gain SF3-attributed credit;
+the old52, aliases, Queue reference and byte data gain none. See the
+[core qualification](SF2_CORE.md#resumed-round-153-sf3-shooting-excite-byte-clear).

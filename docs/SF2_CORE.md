@@ -2851,3 +2851,62 @@ Overlay code stays 20,096, initialized data 2,032 and all scope denominators
 unchanged. No old52/callback/word-data/GP credit, original signedness,
 formal return ABI, allocation, ownership, initialization or runtime
 guarantee is inferred.
+
+## Resumed round 153: SF3 shooting-excite byte clear
+
+`iSndExciteShootCB` matches all 12 bytes at retail `0x8008E82C` and January
+`0x8008CD3C`, hashes
+`1f14ce9be8e56bd8132262c8018f0e8d61cff69d6e50da5487f072ebd4758e00` /
+`e47610bee2f570edbbbbb16e64a4a3f642a4f8ff8a2db1c0ee3019d7c3c7f1ab`.
+The 2,100-JSON pre-word census finds zero ordinary overlapping MAX intervals.
+All 48 scalar roles, four text references and 23 named C paths are individually
+resolved as old successful52/raw code aliases, native-only context, public
+positive sources or disjoint compiled caches, not a prior callback C trial.
+A deliberately broader camel-case/end/list-pair scan produces 1,984 possibilities:
+1,348 symbol addresses mistaken for lengths/ends by their names, 363 native
+BSS endpoints paired with explicit data starts beyond the candidate, 222 caller
+site enumerations, 19 native hit enumerations, 30 image code scopes and two
+call-target index entries. Each exact node and image/field role is resolved,
+not waived. Seeking only headers/string/symbol/section tables in all 1,097
+historical/current linked ELFs finds zero executable-section MAX overlaps;
+five size-zero absolute code aliases are not emitted callback definitions.
+No held C or executable section is opened by that metadata audit.
+
+Fresh full-image/startup-GP/MAP checks then independently pin the whole unique
+callback12 and canonical shooting52/context64 on all three inputs. The canonical
+52 starts +12, materializes this exact raw code entry, and writes byte1 to the
+same byte that the callback clears. Its next canonical wordstore12 is also
+unchanged. Both original MAP occurrences, closed/reachable separate CFGs, all
+loaded-word incoming transfers including COP branches, all 327 old main ranges,
+all 522 prior complete current ELFs and source/API/tools/scopes are checked.
+Neither generic12 shape nor the old code-address alias alone supplies identity.
+
+The only varying field is genuine SB-zero GP-low16 at byte0. Signed offsets
+1347/1428 independently select retail `0x8011F1A7` / January `0x8011D060`.
+This is the existing minimum-one-byte, naturally one-aligned view, not a forced
+word alignment or inferred boolean/global owner. Before public C/API selection,
+9,216 original three-instruction cases cover all 256 initial byte values,
+three A0 values, two V0 values and two six-neighbor canary patterns. Each observes
+only one zero-byte store, real JR/NOP delay and all 32 registers preserved.
+There are no loads, calls or V0 writes; this is not a host-C or runtime test.
+
+Only then is public SF3
+[`ea2191e`](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/ea2191e27d38c40ca93efd285b6c1112d78ff6eb),
+blob `65e42792f7da9fd9c3a8ff226baa69f939128995`, reused with only include and
+existing byte-alias spelling changes. The existing uint8 extern is unchanged;
+the exact void prototype is added before first private C and the header stays
+identical through first public. Both first ordinary controls match whole12 on
+all three inputs with the exact existing parent52 CDK-G8/dont-force-G0 recipe
+selected before public source/API read. No source/type/qualifier/profile/PSX/
+compiler/flag/binder variant or retry is used. New-file LF formatting precedes
+the first markers. Local pre-body proof-script schema/lookup stops precede all
+candidate words and C; they do not erase the old R115 pre-compiler validator
+history preserved by R117.
+
+Only 12 SF3-attributed main bytes are added. Own main stays 224 / 22,832;
+shared main becomes 104 / 6,784 and combined main 328 / 29,616. Physical code
+is 522 functions / 49,712 bytes; raw 523 retains the legacy INIT52 alias.
+Overlay code remains 20,096, initialized data 2,032 and all denominators
+unchanged. Old52, raw code-entry alias, Queue reference, wordstore12 and byte
+data gain no duplicate credit. No original callback/return ABI, bool type,
+ownership, initialization, service registration or runtime behavior is inferred.
