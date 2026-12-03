@@ -30646,6 +30646,37 @@
       "sf2_prototype_size": 600,
       "map_name": "PlasmaInitPalette",
       "source_provenance": "main-b port of SF3 main-b plasma_init_palette.c (gcc-2.7.2-psx); SYPHON.MAP names; mPlasmaPaletteRect authored."
+    },
+    {
+      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
+      "scope": "main_core",
+      "address": "0x8009A7E0",
+      "size": 636,
+      "target_sha256": "00f5e25529f9e8980d6cc5e9c18efef101f45c52184afb1354dfb75d7234cf94",
+      "source_path": "src/recovered/los_geometry_intersect_line2animfaceplane.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AnimFaceCalculateUnitNormal": "0x8009AE80",
+        "PushMatrix": "0x800F0DFC",
+        "PopMatrix": "0x800F0EA0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSGeometry_UnitVectorToRotationMatrix": "0x80027B40",
+        "EGSMath_MatrixInvert": "0x80023450",
+        "SetRotMatrix": "0x800FEF18",
+        "SetTransMatrix": "0x800FEEC8",
+        "RotTrans": "0x800FEE98",
+        "ApplyRotMatrix": "0x800FEEE8",
+        "ApplyMatrixLV": "0x800F0F4C",
+        "iLOSGeometry_GetIntersectXYPoint2Face": "0x8009A670",
+        "losZeroVector": "0x8010AAF0",
+        "losMatrix": "0x8013615C",
+        "inverseLosMatrix": "0x8013617C"
+      },
+      "sf2_prototype_address": "0x80098ABC",
+      "sf2_prototype_size": 636,
+      "map_name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
+      "source_provenance": "main-b port of SF3 main-b los_geometry_intersect_line2animfaceplane.c (gcc-2.7.2-psx); SYPHON.MAP names (statics losMatrix.310/inverseLosMatrix.311); losZeroVector authored."
     }
   ]
 }

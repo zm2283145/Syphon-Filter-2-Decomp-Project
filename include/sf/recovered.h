@@ -1609,4 +1609,28 @@ typedef struct SfLosAnimFace {
     int16_t *vertex_18[3];
 } SfLosAnimFace;
 
+/* Types/helpers for LOSGeometry_GetIntersectLine2AnimFacePlane (los_geometry_intersect_line2animfaceplane.c; authored names). */
+typedef struct SfLgSVec { int16_t x, y, z, pad; } SfLgSVec;
+
+typedef struct SfLgVec { int32_t x, y, z, pad; } SfLgVec;
+
+typedef struct SfLgAnimFace {
+    uint8_t pad_00[8];
+    SfLgSVec *normal;
+    uint8_t pad_0c[8];
+    int32_t count;
+    SfLgSVec *verts[4];
+} SfLgAnimFace;
+
+typedef struct SfLgLine {
+    SfLgVec pos;
+    SfLgVec dir;
+} SfLgLine;
+
+typedef struct SfLgPoly {
+    int32_t count;
+    SfLgVec pts[4];
+    SfLgVec normal;
+} SfLgPoly;
+
 #endif
