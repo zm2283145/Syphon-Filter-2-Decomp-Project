@@ -909,5 +909,8 @@ extern uint32_t sf3_friendly_word;
 void FriendlyInit(void);
 extern SfAddress mNPCDeactivateCallback;
 SfAddress NPCSetDeactivateCallback(SfAddress callback);
+extern uint8_t sf3_enemy_npc_iteration_cursor;
+int32_t npcReturnNextEnemyNPCID(SfAddress object);
+int32_t npcReturnFirstEnemyNPCID(SfAddress object);
 
 #endif

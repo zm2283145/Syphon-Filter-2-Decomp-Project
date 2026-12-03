@@ -1895,3 +1895,21 @@ MAP-interval dismissal, original C target, held8/context148 or gap372 expansion
 is permitted. Xref probes exclude held8 and make no global absence claim
 across it. Siblings, data and scopes gain no credit. See the
 [core qualification](SF2_CORE.md#resumed-round-157-sf3-npc-deactivation-word-exchange).
+
+Round161 imports only `npcReturnFirstEnemyNPCID`36 from immutable SF3
+`7fd9fa7215171c341ba9fb80ff4da25e8102a6a0`/blob
+`537cf07961d1d2e1af561f4154abfeae1cef90d2`. Independent original MAP224+36,
+unique strict full260, both real startup GPs and3,840 original caller-only
+cases precede peer source/API; a native-grounded **own** CDK recipe is fixed
+first. Only the include changes. Raw A0 is explicitly passed to the opaque
+provider that actually reads the object; this is not a no-argument thunk.
+First private/public selected36 match both retail inputs at77EFC and January
+at77048. All real full48 allocations are retained with separately checked
+nonfunctional zero12 tails outside STT_FUNC36: **nonexclusive isolated
+symbol matching**, not an in-place48-byte patch or neighboring212
+certification. No native next12 reconstruction, reference224 execution/C,
+data credit or independent hold waiver occurs. The first-public actual
+console loss and metadata-only placement correction are disclosed in the
+[core qualification](SF2_CORE.md#resumed-round-161-first-enemy-query-reset);
+the actual first public compiler is not replayed. SF3-attributed main reuse
+is now82 routines/5,432 bytes. All R154/R158/R112 and other reservations remain.

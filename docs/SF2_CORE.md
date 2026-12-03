@@ -3028,3 +3028,80 @@ Overlay code remains 20,096, initialized data 2,032 and all denominators
 unchanged. Sibling8/16, context40, canonical140, original16, gaps and word data
 earn no extra credit. No original ABI, owner, allocation, initialization or
 runtime behavior is inferred; all previous native/emitted MAX holds remain.
+
+## Resumed round 161: first enemy query reset
+
+`npcReturnFirstEnemyNPCID` now matches **36 selected bytes** at retail
+`0x80077EFC` on both discs and January `0x80077048`. The immutable public
+source is SF3 `7fd9fa7215171c341ba9fb80ff4da25e8102a6a0`,
+`src/recovered/npc_return_first_enemy_id.c`, Git blob
+`537cf07961d1d2e1af561f4154abfeae1cef90d2`; only its include changes.
+
+Identity comes from the original MAP's complete224-byte
+`npcReturnNextEnemyNPCID` immediately followed by this36-byte caller,
+not the generic short wrapper alone. Complete260 is unique on all three
+authenticated inputs, with closed/reachable native CFGs and strict normalized
+SHA-256 `d77a28055d9b88ad86cbc2a9c649a05da660ccb7e5c3514cf956c64c34f81837`.
+Normalization clears only the six genuine GP low16 fields, two adjacent
+signed HI16/LO16 pairs, four genuine JAL26 fields and the separately verified
+internal J26 field recorded in the ledger. All other bits remain fixed.
+The224-byte predecessor is **reference-only**, never executed or compiled.
+
+Before public C/API, 3,840 original caller-only cases cover real load and
+JAL/JR delays, rawA0 forwarding, opaque provider clobbers/return, outgoing16,
+SP/RA/callee-saved preservation, neighboring byte canaries and object+28/cursor
+aliases. The caller clears exactly one byte **before** the provider observes
+the raw object address and returns its rawV0 unchanged. The native reference
+actually consumes A0 through object+28/nested+4: a no-argument thunk is not a
+supported view. Existing `SfAddress`/`int32_t` and a minimum extern byte1 are
+observational views, not original formal types, arity, structure, ownership,
+capacity, return signedness or runtime proof. Data allocation/credit is zero.
+
+The fresh pre-native census resolves 9,928 range observations from2,228 JSONs
+and1,110 ELF metadata inventories. A separate finite metadata extension
+screens January's prospective full48, resolving9,958 range roles,37 scalars,
+21 texts and one authenticated public-source STAT from2,238 JSONs, with no
+owned ELF MAX/symbol collision. Only exact unchanged **NONPHYSICAL** role
+certificates are reused; no different-root physical clearance is inherited.
+Incoming probes retain explicit held/next12 exclusions and do not establish
+complete global incoming absence.
+
+The ordinary own `SysScriptEvent` CDK call-frame/RA16 scheduling and
+`EGSDebugInit` GP-byte-store recipe fixes gcc2.7.2cdk/defaultG8 with
+`--dont-force-G0` **before** public C/API. First private and unchanged first
+public builds match all three inputs, without source/type/profile/flag/linker
+variants. The exact primitive declarations precede the first private lift;
+the header and body remain identical through both first public emissions.
+
+**This is symbol-exact isolated emission with a nonexclusive tail, not an
+in-place48-byte patch or exclusive forward-allocation admission.** Each real
+linked module has only `.text48`: retail `[80077EFC,80077F2C)` or January
+`[80077048,80077078)`, with STT_FUNC36 at offset0 ending77F20/7706C.
+The entire allocated sections, symbols and object relocations are inspected:
+the final12 are zero alignment **outside** the symbol, with no fallthrough,
+branch/relocation, storage or bound API dependency into them. Standard
+object-only reginfo/ABI metadata is separately retained, not a runtime
+allocation; the unchanged linker discards it.
+
+All first/later full48 extents remain conservative observations for **future
+distinct-candidate** guards, never clipped to36. The existing77F20 entry and
+unproved target-only212 row remain uncredited, as does January's next MAP
+entry7706C. No next12 native bytes are decoded to make padding match.
+Reference224, context260, section48, neighboring routines, GP and data gain
+no additional credit. R154/R158/R112/Path and every independent hold remain.
+
+An outer first-public driver protected the old private log but failed to
+specialize its hyphenated logfile name **after** the actual compiler
+completed. That actual raw console/returncode is unrecoverable; it is not
+recreated or claimed retained. All first actual ELF/object/generated source,
+manifest and build JSON remain, and independently reproduce the exact36 and
+full48 zero-tail conditions. The actual first public compiler is **not**
+rerun; January's first public compiler runs once with its own retained log.
+A temporary metadata-row nesting error is corrected separately; all107 old
+root ledger rows and top-level metadata remain value-identical. No C/API,
+profile or native-guard change is hidden by these administrative repairs.
+
+Only36 SF3-attributed main bytes are added: shared main107/6,848, combined
+main331/29,680, own main224/22,832 unchanged. Physical code is525 functions/
+49,776 bytes; raw526 retains the legacy INIT52 alias. Overlay code20,096,
+initialized data2,032 and all denominators remain unchanged.
