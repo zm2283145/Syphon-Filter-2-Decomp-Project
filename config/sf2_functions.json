@@ -28216,6 +28216,35 @@
       "sf2_prototype_address": "0x80065d04",
       "sf2_prototype_size": 752,
       "evidence": "January SYPHON.MAP names MovementGobjReset at 0x80065d04; relocation-masked prototype body maps uniquely to retail 0x80066610. Function and referenced global names are the MAP's original names. Authored C rebuilds all 752 retail bytes."
+    },
+    {
+      "name": "NPCActivationOK",
+      "scope": "main_core",
+      "address": "0x80081404",
+      "size": 448,
+      "target_sha256": "ee7a5190529b0ffa6d6b107be765ea664ab8860c0e0aed479efcda41dacd9890",
+      "source_path": "src/recovered/sf2_npcactivation_ok.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "NPCPopRemoveID": "0x8011F858",
+        "NPCPopAddID": "0x8011F894",
+        "gExeTick": "0x8011F604",
+        "deactivatedIDTick": "0x8011F84C",
+        "gGobjArray": "0x8011EEFC",
+        "NPCNumActive": "0x8011F8C4",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "NPCEndActivationFlag": "0x8011F87C",
+        "generatedID": "0x8011F8A8",
+        "gLevData": "0x8011F6E0",
+        "NPCTryToDeactivate": "0x80080F6C",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x800800c0",
+      "sf2_prototype_size": 448,
+      "evidence": "January SYPHON.MAP names NPCActivationOK at 0x800800c0; relocation-masked prototype body maps uniquely to retail 0x80081404. Function and referenced global names are the MAP's original names. Authored C rebuilds all 448 retail bytes."
     }
   ]
 }
