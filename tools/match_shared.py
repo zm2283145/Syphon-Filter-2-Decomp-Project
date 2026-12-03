@@ -248,7 +248,8 @@ def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, a
                         relative(asm_path)], cwd=ROOT, check=True)
         ld_path.write_text(
             linker_script(address, name, function.get("linker_symbols", {}),
-                          asm_path.read_text(encoding="utf-8"), rdata_address(function)),
+                          asm_path.read_text(encoding="utf-8"), rdata_address(function),
+                          function.get("absolute_symbols")),
             encoding="utf-8")
         subprocess.run(["mipsel-linux-gnu-ld", "-T", relative(ld_path), "-e", name,
                         "-o", relative(elf_path), relative(obj_path)], cwd=ROOT, check=True)
