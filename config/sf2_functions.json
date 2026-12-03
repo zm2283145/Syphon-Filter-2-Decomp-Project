@@ -11234,14 +11234,14 @@
       ],
       "linker_symbols": {
         "_gp": "0x8011EC64",
-        "sf_script_this_identity_word": "0x8011FA10"
+        "ssThis": "0x8011FA10"
       },
       "sf2_prototype_address": "0x800AEF18",
       "sf2_prototype_size": 20,
       "sf2_prototype_sha256": "94364246b1030e16c1a4651907f9b4012240d8cd42655d4d888c561a7151cb65",
       "sf2_prototype_symbols": {
         "_gp": "0x8011CACC",
-        "sf_script_this_identity_word": "0x8011D898"
+        "ssThis": "0x8011D898"
       },
       "prototype_c_verified": true,
       "native_identity_context": {
@@ -11327,6 +11327,124 @@
       "compiler_control": "Own positive SysSoundIsXAPlaying CDK/defaultG0/[] ordinary wrapper recipe locked before C. FIRST private actual THEN January ALL3 exact44/STT44/full.text48 in8.650s; no source/type/profile/flag/linker variants.",
       "bounded_effects": "24-byte SP frame and one RA stackword store/load at frame+16; exactly one canonical call with fixed opaque code address, full rawA0, zeroA2 in JAL delay. Real LW/JR delays restore SP/RA even with opaque provider stub clobbering all caller-saved GPRs. No callback invocation/body read, numeric-return/original formal callback ABI, validation, owner or new data credit.",
       "emission_footprint": "ALL real actual.text48[8008D87C,8008D8AC)/January[8008BF40,8008BF70), STT_FUNC44 offset0; final4 emitted zero bytes nonfunctional/NONexclusive, native next4 unread/no credit. Only44 new C bytes, not provider20/callback72 or exclusive48 allocation."
+    },
+    {
+      "name": "ssSndSetReverb",
+      "scope": "main_core",
+      "address": "0x800B2954",
+      "size": 32,
+      "target_sha256": "2e47d682c243ffc69b7e95ee9fbd4ea0ca9805ab0c0aa74c501457b361834109",
+      "source_path": "src/recovered/script_sound_reverb.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysSoundSetReverbDepth": "0x8008E338"
+      },
+      "sf2_prototype_address": "0x800B0E28",
+      "sf2_prototype_size": 32,
+      "map_name": "ssSndSetReverb",
+      "source_provenance": "Ported from SF3 matched C; MAP name."
+    },
+    {
+      "name": "ssDATAIsEqual",
+      "scope": "main_core",
+      "address": "0x800B09EC",
+      "size": 20,
+      "target_sha256": "8104c7fcb94be755952add3872cc6f32cddea6783a5836be5825592e36ff8194",
+      "source_path": "src/recovered/script_this_is_equal.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssData": "0x8011FA0C"
+      },
+      "sf2_prototype_address": "0x800AEF04",
+      "sf2_prototype_size": 20,
+      "map_name": "ssDATAIsEqual",
+      "source_provenance": "Ported from SF3 matched C; MAP names (ssData global)."
+    },
+    {
+      "name": "GSActivateGameObject",
+      "scope": "main_core",
+      "address": "0x800A321C",
+      "size": 36,
+      "target_sha256": "3ebc4f604d6dddfe82328ecd4412d8d61c5b2cad38ba5eda32312b9b4b309eba",
+      "source_path": "src/recovered/game_object_activate.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SHReq": "0x800A3170"
+      },
+      "sf2_prototype_address": "0x800A14B4",
+      "sf2_prototype_size": 36,
+      "map_name": "GSActivateGameObject",
+      "source_provenance": "Ported from SF3 matched C; MAP name."
+    },
+    {
+      "name": "GSDeactivateGameObject",
+      "scope": "main_core",
+      "address": "0x800A3240",
+      "size": 56,
+      "target_sha256": "4c70ee277c25e28cf8c211b2c4c97812b6611ed3c09203603c208d52795a805b",
+      "source_path": "src/recovered/game_object_activate.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SHReq": "0x800A3170"
+      },
+      "sf2_prototype_address": "0x800A14D8",
+      "sf2_prototype_size": 56,
+      "map_name": "GSDeactivateGameObject",
+      "source_provenance": "Ported from SF3 matched C; MAP name."
+    },
+    {
+      "name": "TextSetStringSpeed",
+      "scope": "main_core",
+      "address": "0x800A72D0",
+      "size": 60,
+      "target_sha256": "0f057b09c14a7e56fb3f2921437d39d22cd9e0fea21da9606bca7622efd24863",
+      "source_path": "src/recovered/text_string_speed.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A5718"
+      },
+      "sf2_prototype_address": "0x800A5584",
+      "sf2_prototype_size": 60,
+      "map_name": "TextSetStringSpeed",
+      "source_provenance": "Ported from SF3 matched C; MAP name."
+    },
+    {
+      "name": "GetFuzzyDistancePoint2Point",
+      "scope": "main_core",
+      "address": "0x8009BFB8",
+      "size": 140,
+      "target_sha256": "55e0adedae0692350b8d7d74776cedf6793d6e95d89b28276c41d0907f7b6d6d",
+      "source_path": "src/recovered/fuzzy_distance.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8009A220",
+      "sf2_prototype_size": 140,
+      "map_name": "GetFuzzyDistancePoint2Point",
+      "source_provenance": "Ported from SF3 matched C; MAP name."
+    },
+    {
+      "name": "GameSysFuzzyDistPt2Pt",
+      "scope": "main_core",
+      "address": "0x800A1C58",
+      "size": 140,
+      "target_sha256": "55e0adedae0692350b8d7d74776cedf6793d6e95d89b28276c41d0907f7b6d6d",
+      "source_path": "src/recovered/fuzzy_distance.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8009FE8C",
+      "sf2_prototype_size": 140,
+      "map_name": "GameSysFuzzyDistPt2Pt",
+      "source_provenance": "Ported from SF3 matched C; MAP name."
     }
   ]
 }

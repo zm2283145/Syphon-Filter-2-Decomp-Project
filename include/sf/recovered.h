@@ -919,9 +919,19 @@ int32_t npcReturnNextEnemyNPCID(SfAddress object);
 int32_t npcReturnFirstEnemyNPCID(SfAddress object);
 extern uint8_t sf3_player_no_fall_flag;
 void PlayerClearNoFallFlag(void);
-extern uint32_t sf_script_this_identity_word;
+extern uint32_t ssThis;
 int32_t ssTHISIsEqual(uint32_t identity);
 void ssGobjSetActivationDist(uint32_t index, uint32_t distance);
 void SysXASetFrameCB(uint32_t argument);
+void ssSndSetReverb(uint32_t depth, uint32_t value);
+extern uint32_t ssData;
+int32_t ssDATAIsEqual(uint32_t identity);
+void SHReq(int32_t object_id, uint32_t active);
+void GSActivateGameObject(const uint8_t *object);
+void GSDeactivateGameObject(const uint8_t *object);
+uint8_t *iGetString(uint32_t ticket);
+uint32_t TextSetStringSpeed(uint32_t ticket, uint32_t speed);
+int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right);
+int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 
 #endif

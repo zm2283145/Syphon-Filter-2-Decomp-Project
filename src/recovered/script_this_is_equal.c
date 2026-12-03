@@ -2,5 +2,10 @@
 
 int32_t ssTHISIsEqual(uint32_t identity)
 {
-    return sf_script_this_identity_word == (identity & 0xFFFFU);
+    return ssThis == (identity & 0xFFFFU);
+}
+
+int32_t ssDATAIsEqual(uint32_t identity)
+{
+    return ssData == (identity & 0xFFFFU);
 }
