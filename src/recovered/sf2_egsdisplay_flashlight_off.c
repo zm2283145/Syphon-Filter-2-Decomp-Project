@@ -1,7 +1,8 @@
 #include "sf/recovered.h"
 
-/* EGSDisplayFlashlightOff: SYPHON.MAP name (ported from the SF3 main-a match). Switches a flashlight off: removes its
- * node (first word) from the gp-relative flashlight list gFlashlightList and clears it; returns 1, or 0 when already off. */
+/* EGSDisplayFlashlightOff: SYPHON.MAP name (prototype 0x80017664; second of two identical masked retail copies, the first is
+ * EGSDisplayPointSourceOff). Switches a flashlight off: removes its node (first word) from the gp-relative flashlight list
+ * gFlashlightList and clears it; returns 1, or 0 when already off. Same body as the SF3 main-a match of this name. */
 uint32_t EGSDisplayFlashlightOff(uint32_t *light)
 {
     extern SfAddress gFlashlightList;
