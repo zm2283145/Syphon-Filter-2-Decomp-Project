@@ -38527,6 +38527,79 @@
       "sf2_prototype_address": "0x80041f10",
       "sf2_prototype_size": 632,
       "evidence": "January SYPHON.MAP names iCASUpdateActionData at 0x80041f10; relocation-masked prototype body maps uniquely to retail 0x80042484. Function and referenced global names are the MAP's original names. Authored C rebuilds all 632 retail bytes."
+    },
+    {
+      "name": "InterfaceAnimate",
+      "scope": "main_core",
+      "address": "0x80057B84",
+      "size": 460,
+      "target_sha256": "d39511cd6c4bb1c9098b3fade2048a950995e89257748ffaabb0888419a1b3d9",
+      "source_path": "src/recovered/sf2_interface_animate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x80114704",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iInterfaceAnimateMP": "0x8006288C",
+        "iInterfaceUpdateBars": "0x800597F0",
+        "sf_interface_animate_table_8010a4a0": "0x8010A4A0"
+      },
+      "sf2_prototype_address": "0x80057418",
+      "sf2_prototype_size": 460,
+      "evidence": "January SYPHON.MAP names InterfaceAnimate at 0x80057418; relocation-masked prototype body maps uniquely to retail 0x80057B84. Function and referenced global names are the MAP's original names, except sf_interface_animate_table_8010a4a0 (no MAP symbol at that address; authored name). Authored C rebuilds all 460 retail bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateVelocity",
+      "scope": "main_core",
+      "address": "0x80068290",
+      "size": 668,
+      "target_sha256": "83b2ee1ecace8384aab3f3051a88ac5a4cf015de341638166ca7c7922d2e6dd8",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_velocity.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_rodata_zero_vec_8010a7bc": "0x8010A7BC"
+      },
+      "sf2_prototype_address": "0x80067a18",
+      "sf2_prototype_size": 668,
+      "evidence": "January SYPHON.MAP names iMovementGobjUpdateVelocity at 0x80067a18; relocation-masked prototype body maps uniquely to retail 0x80068290. Function and referenced global names are the MAP's original names, except sf_rodata_zero_vec_8010a7bc (no MAP symbol at that address; authored name). Authored C rebuilds all 668 retail bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateParentChildTranslation",
+      "scope": "main_core",
+      "address": "0x8006739C",
+      "size": 532,
+      "target_sha256": "7ec5240e3af1a07c94934e8469e53707ffea0ebd1ed20e8a8ec9554fdfffabc5",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_parent_child_translation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "imovementGobjIsFrozen": "0x800685B0",
+        "EGSFrameUpdateNode": "0x80024470",
+        "sf_rodata_zero_vec_8010a7bc": "0x8010A7BC"
+      },
+      "sf2_prototype_address": "0x80066b24",
+      "sf2_prototype_size": 532,
+      "evidence": "January SYPHON.MAP names iMovementGobjUpdateParentChildTranslation at 0x80066b24; relocation-masked prototype body maps uniquely to retail 0x8006739C. Function and referenced global names are the MAP's original names, except sf_rodata_zero_vec_8010a7bc (no MAP symbol at that address; authored name). Authored C rebuilds all 532 retail bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateParentChildRotation",
+      "scope": "main_core",
+      "address": "0x800675B0",
+      "size": 640,
+      "target_sha256": "274b161dff2717513d1e9e9d45dbf25c6c3c2829dd4dee2bf955f4a625d15a47",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_parent_child_rotation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "imovementGobjIsFrozen": "0x800685B0",
+        "EGSFrameUpdateNode": "0x80024470",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x80027930"
+      },
+      "sf2_prototype_address": "0x80066d38",
+      "sf2_prototype_size": 640,
+      "evidence": "January SYPHON.MAP names iMovementGobjUpdateParentChildRotation at 0x80066d38; relocation-masked prototype body maps uniquely to retail 0x800675B0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 640 retail bytes."
     }
   ]
 }
