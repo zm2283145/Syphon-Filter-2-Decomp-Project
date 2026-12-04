@@ -38025,6 +38025,71 @@
       "sf2_prototype_address": "0x80029188",
       "sf2_prototype_size": 572,
       "evidence": "January SYPHON.MAP names EGSQuatSlerpInfoResetStartAndEnd at 0x80029188; relocation-masked prototype body maps uniquely to retail 0x80029194. Function and referenced global names are the MAP's original names. Authored C rebuilds all 572 retail bytes."
+    },
+    {
+      "name": "EGSFrameRotateYXZ",
+      "scope": "main_core",
+      "address": "0x800247C8",
+      "size": 224,
+      "target_sha256": "d152fe422b9e77e55fc81024871acd947d32d84e19fdf8f7b6d1d4ce54260578",
+      "source_path": "src/recovered/sf2_egsframe_rotate_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024490",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8",
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "EGSFrameRotationMatrixOrthonormalize": "0x80024F4C"
+      },
+      "sf2_prototype_address": "0x80024510",
+      "sf2_prototype_size": 224,
+      "evidence": "January SYPHON.MAP names EGSFrameRotateYXZ at 0x80024510; relocation-masked prototype body maps uniquely to retail 0x800247C8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 224 retail bytes."
+    },
+    {
+      "name": "EGSFrameSetOrientation",
+      "scope": "main_core",
+      "address": "0x800253C0",
+      "size": 444,
+      "target_sha256": "61891bc18b87090e13ec9a8bce2bbf9ea7456223a3f25e77d4553b77a22a6fe8",
+      "source_path": "src/recovered/sf2_egsframe_set_orientation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F10AC",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8",
+        "EGSFrameSetRotationMatrix": "0x800249F4"
+      },
+      "sf2_prototype_address": "0x80025108",
+      "sf2_prototype_size": 444,
+      "evidence": "January SYPHON.MAP names EGSFrameSetOrientation at 0x80025108; relocation-masked prototype body maps uniquely to retail 0x800253C0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 444 retail bytes."
+    },
+    {
+      "name": "EGSGeometry_UnitVectorToRotationMatrix",
+      "scope": "main_core",
+      "address": "0x80027B40",
+      "size": 600,
+      "target_sha256": "41db16c942f0efd4879f5ab84433222d8b8360f4d0c69ba92bd1bc7fe65ceb1b",
+      "source_path": "src/recovered/sf2_egsgeometry_unit_vector_to_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F10AC",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8",
+        "gEGSIdentityMatrix": "0x8010C3B4"
+      },
+      "sf2_prototype_address": "0x80027bc8",
+      "sf2_prototype_size": 452,
+      "evidence": "January SYPHON.MAP names EGSGeometry_UnitVectorToRotationMatrix at 0x80027bc8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80027B40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 600 retail bytes."
     }
   ]
 }
