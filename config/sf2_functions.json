@@ -35728,6 +35728,24 @@
       "sf2_prototype_address": "0x800440f0",
       "sf2_prototype_size": 512,
       "evidence": "January SYPHON.MAP names iObjectSpecialLightCallback at 0x800440f0; relocation-masked prototype body maps uniquely to retail 0x80044670. Function and referenced global names are the MAP's original names. Authored C rebuilds all 512 retail bytes."
+    },
+    {
+      "name": "ObjectRotatingFlashlightSectorsShow",
+      "scope": "main_core",
+      "address": "0x800449F0",
+      "size": 164,
+      "target_sha256": "d5d6d2bad71779cd48fed9264fd83c13ec333332ed1dff185db78b489a5d3e21",
+      "source_path": "src/recovered/sf2_object_rotating_flashlight_sectors_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x8011F6E0",
+        "EGSDisplayFlashlightSector": "0x8001773C",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800444b8",
+      "sf2_prototype_size": 164,
+      "evidence": "January SYPHON.MAP names ObjectRotatingFlashlightSectorsShow at 0x800444b8; relocation-masked prototype body maps uniquely to retail 0x800449F0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
     }
   ]
 }
