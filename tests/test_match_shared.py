@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 import tempfile
@@ -7,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import linker_script, rdata_address, rdata_matches, source_body, worker
+from match_shared import compile_function, linker_script, rdata_address, rdata_matches, source_body, worker
 from overlay_progress import (CONFIG_PATH, expected_overlay_units, mission_function_scope,
                               mission_functions, validate_mission_functions)
 
@@ -159,6 +160,65 @@ class SourceBodyTests(unittest.TestCase):
         with patch.object(Path, "read_text", return_value=source):
             with self.assertRaisesRegex(ValueError, "Expected one source definition"):
                 source_body(Path("fixture.c"), "walk")
+
+
+class CompilerExtraFlagsTests(unittest.TestCase):
+    def test_extra_flags_reach_the_selected_compiler_without_changing_defaults(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch("match_shared.ROOT", Path(directory)), \
+                patch("match_shared.subprocess.run") as run:
+            root = Path(directory)
+            paths = {suffix: root / ("function." + suffix) for suffix in ("i", "s", "ld", "o", "elf")}
+            paths["s"].write_text("jr $31\nnop\n")
+            row = {"name": "caller", "source_path": "fixture.c", "compiler": "gcc-2.8.1-psx"}
+            compile_function(row, paths["i"], paths["s"], paths["ld"], paths["o"],
+                             paths["elf"], 0x80010000, "caller")
+            default = run.call_args_list[0].args[0]
+            run.reset_mock()
+            row["compiler_extra_flags"] = ["-fno-schedule-insns2"]
+            compile_function(row, paths["i"], paths["s"], paths["ld"], paths["o"],
+                             paths["elf"], 0x80010000, "caller")
+            configured = run.call_args_list[0].args[0]
+            self.assertIn("-fno-schedule-insns2", configured)
+            self.assertEqual([arg for arg in configured if arg != "-fno-schedule-insns2"], default)
+
+    def test_changing_compiler_flags_misses_cache_but_restoring_them_reuses_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in ("tools/match_shared.py", "tools/maspsx_adapter.py",
+                             "config/matching_toolchain.json"):
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture")
+            (root / "fixture.c").write_text("int caller(void) { return 0; }\n")
+            manifest = root / "config" / "fixture.json"
+            row = {"name": "caller", "source_path": "fixture.c", "address": "0x80010000",
+                   "size": 4, "target_sha256": hashlib.sha256(bytes(4)).hexdigest()}
+
+            def preprocess(command, **kwargs):
+                (root / command[-1]).write_text("int caller(void) { return 0; }\n")
+
+            def compile_stub(function, pp, assembly, linker, obj, elf, address, name):
+                for path in (assembly, linker, obj, elf):
+                    path.write_bytes(b"fixture")
+
+            with patch("match_shared.ROOT", root), \
+                    patch.dict(os.environ, {"SF_MATCH_CACHE": "1", "SF_MATCH_JOBS": "1"}), \
+                    patch("match_shared.subprocess.run", side_effect=preprocess), \
+                    patch("match_shared.compile_function", side_effect=compile_stub) as compile_mock, \
+                    patch("match_shared.read_elf", return_value={"symbols": [
+                        {"name": "caller", "type": 2, "value": 0x80010000}]}), \
+                    patch("match_shared.function_bytes", return_value=bytes(4)), \
+                    patch("match_shared.write_text_elf"), patch("builtins.print"):
+                for flags in (None, ["-fno-schedule-insns2"], None):
+                    configured = dict(row)
+                    if flags is not None:
+                        configured["compiler_extra_flags"] = flags
+                    manifest.write_text(json.dumps({
+                        "version": "fixture", "target_executable_sha256": "unused",
+                        "functions": [configured]}))
+                    worker(root / "unused.exe", verify_only=True, manifest=manifest)
+                self.assertEqual(compile_mock.call_count, 2)
 
 
 class LinkerSymbolsTests(unittest.TestCase):

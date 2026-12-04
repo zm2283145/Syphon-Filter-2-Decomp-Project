@@ -23389,30 +23389,6 @@
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     },
     {
-      "name": "iScriptEvent",
-      "scope": "main_core",
-      "address": "0x800B3644",
-      "size": 92,
-      "target_sha256": "cd469b4cc26e74ba651001d87767d6e8b44350eb964ef4ec084105662dbcebe6",
-      "source_path": "src/recovered/script_subtitle.c",
-      "compiler": "gcc-2.7.2-cdk",
-      "assembler_flags": [
-        "--dont-force-G0"
-      ],
-      "linker_symbols": {
-        "_gp": "0x8011EC64",
-        "ssSubtitleXAPlaying": "0x8011F344",
-        "SubtitleContinue": "0x800B2DA0",
-        "EGSDisplayQueueInterrupt": "0x80013610",
-        "TextAddWindow": "0x800A5B48",
-        "TextRemoveWindowNow": "0x800A5DCC"
-      },
-      "sf2_prototype_address": "0x800B1A80",
-      "sf2_prototype_size": 588,
-      "map_name": "iScriptEvent",
-      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
-    },
-    {
       "name": "ScriptFlush",
       "scope": "main_core",
       "address": "0x800B3A84",
@@ -36659,7 +36635,7 @@
       "sf2_prototype_address": "0x800110fc",
       "sf2_prototype_size": 212,
       "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x800110E0 (212 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data and is credited neither as C nor as assembly (not excluded from the denominator).",
+      "hand_written_evidence": "SF2 retail 0x800110E0 (212 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data, credited neither as C nor as assembly and excluded from the main_code denominator (config/main_code_exclusions.json).",
       "source_provenance": "Ported from SF3 main-a src/asm/egs_device_protected_call.s (split per routine); SYPHON.MAP name (prototype 0x800110fc)."
     },
     {
@@ -36674,7 +36650,7 @@
       "sf2_prototype_address": "0x800111d0",
       "sf2_prototype_size": 120,
       "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x800111B4 (120 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data and is credited neither as C nor as assembly (not excluded from the denominator).",
+      "hand_written_evidence": "SF2 retail 0x800111B4 (120 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data, credited neither as C nor as assembly and excluded from the main_code denominator (config/main_code_exclusions.json).",
       "source_provenance": "Ported from SF3 main-a src/asm/egs_device_protected_call.s (split per routine); SYPHON.MAP name (prototype 0x800111d0)."
     },
     {
@@ -36691,7 +36667,7 @@
       "sf2_prototype_address": "0x80011278",
       "sf2_prototype_size": 88,
       "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x8001125C (88 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (_patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses)); SF3 judgement: non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data and is credited neither as C nor as assembly (not excluded from the denominator).",
+      "hand_written_evidence": "SF2 retail 0x8001125C (88 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (_patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses)); SF3 judgement: non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data, credited neither as C nor as assembly and excluded from the main_code denominator (config/main_code_exclusions.json).",
       "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80011278)."
     },
     {
@@ -37757,6 +37733,345 @@
       "sf2_prototype_size": 1088,
       "map_name": "ShadowCalculateProjectionMatrix",
       "source_provenance": "Ported unchanged from SF3 main-b shadow_calculate_projection_matrix.c; static inline helper iShadowProjectAxis + types in sf/recovered.h"
+    },
+    {
+      "name": "snd_SoundTickHandler",
+      "scope": "main_core",
+      "address": "0x80104B40",
+      "size": 496,
+      "target_sha256": "8b845075cbda97f09bcf9c34b2d2c6cd0ba072cfdc8050fd4e17b9b5d6dd351f",
+      "source_path": "src/recovered/snd_sound_tick_handler.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gVoiceAllocatorInUse,gTickAttentionNeeded,gAwaitingKeyOn,gKeyedOffVoices,gKeyedOnVoices"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "snd_ProcessEventList": "0x80104E50",
+        "snd_StartPendingVoices": "0x800FD1CC",
+        "SpuGetVoiceEnvelope": "0x80107C0C",
+        "MyGP": "0x80105300",
+        "snd_CheckStop": "0x800FD38C",
+        "snd_VoiceIsDone": "0x800FD30C",
+        "gLockMasterTick": "0x8011F470",
+        "snd_StopPendingVoices": "0x800FD258",
+        "snd_KeyOffVoice": "0x800FD430",
+        "gAwaitingKeyOn": "0x8011F42C",
+        "gChannelStatus": "0x801412C0",
+        "sf_sound_tick_word": "0x8011F464",
+        "sf_sound_tick_busy": "0x8011F474",
+        "gEnvelopeStatus": "0x80141A70",
+        "g_sndproc_XATickProc": "0x8011F46C",
+        "gKeyedOffVoices": "0x8011F438",
+        "gKeyedOnVoices": "0x8011F434",
+        "gVoiceAllocatorInUse": "0x8011F424",
+        "g_sndproc_MIDITickProc": "0x8011F468",
+        "gAutoFreeState": "0x80141A58",
+        "gTickAttentionNeeded": "0x8011F41C",
+        "TheirGP": "0x80105318"
+      },
+      "compiler_extra_flags": [
+        "-fno-schedule-insns2"
+      ],
+      "sf2_prototype_address": "0x80102740",
+      "sf2_prototype_size": 496,
+      "map_name": "snd_SoundTickHandler",
+      "source_provenance": "main-b SF2 reconstruction (989snd); -fno-schedule-insns2 per SF3 main-b snd_sound_tick_handler.c"
+    },
+    {
+      "name": "StoreMyGP",
+      "scope": "main_core",
+      "address": "0x801052F0",
+      "size": 16,
+      "target_sha256": "9c98d87a107df0b707ce1b39fd450b5beb67615e2339fbeb40c957e54f4153f6",
+      "source_path": "src/asm/snd_store_my_gp.s",
+      "linker_symbols": {
+        "gTheirGP": "0x8011E040",
+        "gMyGP": "0x8011E03C"
+      },
+      "map_name": "StoreMyGP",
+      "sf2_prototype_address": "0x800FE88C",
+      "sf2_prototype_size": 16,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; the routine moves the $gp register itself to/from a global (sw $gp / lw $gp through $at), which compiled C cannot produce; no frame or compiler register discipline; one of the three 989snd gp-switch routines StoreMyGP/MyGP/TheirGP.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction (989snd); SYPHON.MAP names StoreMyGP/gMyGP/gTheirGP."
+    },
+    {
+      "name": "MyGP",
+      "scope": "main_core",
+      "address": "0x80105300",
+      "size": 24,
+      "target_sha256": "cd5a0fecf23079739e9138a29fc3be76fe6a1304fe65fabfdbb0aa3ddee9b259",
+      "source_path": "src/asm/snd_my_gp.s",
+      "linker_symbols": {
+        "gTheirGP": "0x8011E040",
+        "gMyGP": "0x8011E03C"
+      },
+      "map_name": "MyGP",
+      "sf2_prototype_address": "0x800FE89C",
+      "sf2_prototype_size": 24,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; the routine moves the $gp register itself to/from a global (sw $gp / lw $gp through $at), which compiled C cannot produce; no frame or compiler register discipline; one of the three 989snd gp-switch routines StoreMyGP/MyGP/TheirGP.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction (989snd); SYPHON.MAP names MyGP/gMyGP/gTheirGP."
+    },
+    {
+      "name": "TheirGP",
+      "scope": "main_core",
+      "address": "0x80105318",
+      "size": 16,
+      "target_sha256": "0e5caf0110d4962bb9b49df4af0bfd4e8d30ef84ffa934491109acd6e9f80836",
+      "source_path": "src/asm/snd_their_gp.s",
+      "linker_symbols": {
+        "gTheirGP": "0x8011E040",
+        "gMyGP": "0x8011E03C"
+      },
+      "map_name": "TheirGP",
+      "sf2_prototype_address": "0x800FE8B4",
+      "sf2_prototype_size": 16,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; the routine moves the $gp register itself to/from a global (sw $gp / lw $gp through $at), which compiled C cannot produce; no frame or compiler register discipline; one of the three 989snd gp-switch routines StoreMyGP/MyGP/TheirGP.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction (989snd); SYPHON.MAP names TheirGP/gTheirGP."
+    },
+    {
+      "name": "GetSp",
+      "scope": "main_core",
+      "address": "0x800F9264",
+      "size": 16,
+      "target_sha256": "1c40fad5d713f11511e38a7462a37f5687315bfe2b3bf109de07f017606d7f19",
+      "source_path": "src/asm/get_sp.s",
+      "linker_symbols": {},
+      "map_name": "GetSp",
+      "sf2_prototype_address": "0x800F2E10",
+      "sf2_prototype_size": 16,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; returns the $sp register itself (jr ra / addu v0,sp,zero) with no prologue, which compiled C cannot produce; two nop words of padding complete the 16-byte map extent.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction; SYPHON.MAP name GetSp."
+    },
+    {
+      "name": "UseAddUseString",
+      "scope": "main_core",
+      "address": "0x800AAB28",
+      "size": 336,
+      "target_sha256": "4d90c0995d6f4030eba6ddc562f772614d305523f3f68ff07213c478badffd7a",
+      "source_path": "src/recovered/use_add_use_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "HotboxIDMatchToObjectID": "0x800A541C",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_string_list_npc": "0x8012A3D8",
+        "mScriptedCamInUse_far": "0x8011F5E0",
+        "iUseSetUseString": "0x800AA914"
+      },
+      "sf2_prototype_address": "0x800A8D44",
+      "sf2_prototype_size": 440,
+      "map_name": "UseAddUseString",
+      "source_provenance": "Ported from SF3 integrator use_add_use_string.c; SF2 player struct 0x55C (player 2 index 0x157), use-string list +0x3C0, player-2 list = npc list + 0xAB8"
+    },
+    {
+      "name": "UseRemoveUseString",
+      "scope": "main_core",
+      "address": "0x800AAC78",
+      "size": 448,
+      "target_sha256": "1d01686adfdc880361d9ce5cbc782d79df8209b8dae44ca09f8fde77158690b6",
+      "source_path": "src/recovered/use_remove_use_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "TextRemoveString": "0x800A716C",
+        "iUseUpdateStringData": "0x800AA4F8",
+        "iPickupUpdateData": "0x800AC048",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800A8EFC",
+      "sf2_prototype_size": 448,
+      "map_name": "UseRemoveUseString",
+      "source_provenance": "Ported from SF3 integrator use_remove_use_string.c; SF2 player struct 0x55C, lists at +0x3C0/+0x424"
+    },
+    {
+      "name": "iScriptEvent",
+      "scope": "main_core",
+      "address": "0x800B3644",
+      "size": 92,
+      "target_sha256": "cd469b4cc26e74ba651001d87767d6e8b44350eb964ef4ec084105662dbcebe6",
+      "source_path": "src/recovered/script_subtitle.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSubtitleXAPlaying": "0x8011F344",
+        "SubtitleContinue": "0x800B2DA0",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "TextAddWindow": "0x800A5B48",
+        "TextRemoveWindowNow": "0x800A5DCC"
+      },
+      "sf2_prototype_address": "0x800B1A80",
+      "sf2_prototype_size": 588,
+      "map_name": "iScriptEvent",
+      "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
+    },
+    {
+      "name": "iGameCameraGetAdditionalYOffsetDuringHang",
+      "scope": "main_core",
+      "address": "0x800319E8",
+      "size": 144,
+      "target_sha256": "1935365ee9aca695fc7b86839d363a433856cc720a4e475f3aab653488350dc0",
+      "source_path": "src/recovered/sf2_i_game_camera_get_additional_yoffset_during_hang.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80031ce8",
+      "sf2_prototype_size": 144,
+      "evidence": "January SYPHON.MAP names iGameCameraGetAdditionalYOffsetDuringHang at 0x80031ce8; relocation-masked prototype body maps uniquely to retail 0x800319E8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
+    },
+    {
+      "name": "EGSDisplayRegisterHMD",
+      "scope": "main_core",
+      "address": "0x80016204",
+      "size": 164,
+      "target_sha256": "f79af79552c66fbb174a075d463cd663696228119a82ac9f21c2c312ad72f273",
+      "source_path": "src/recovered/sf2_egsdisplay_register_hmd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gHMDVertTriplets": "0x8011F4E8",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80016188",
+      "sf2_prototype_size": 164,
+      "evidence": "January SYPHON.MAP names EGSDisplayRegisterHMD at 0x80016188; relocation-masked prototype body maps uniquely to retail 0x80016204. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
+    },
+    {
+      "name": "EGSDisplayTransformWorldPointToScreen",
+      "scope": "main_core",
+      "address": "0x80015B6C",
+      "size": 288,
+      "target_sha256": "ee5669d6f0cc062dcf6f862868e1ae000e36f2b093295ec2f97706c53902ed0c",
+      "source_path": "src/recovered/sf2_egsdisplay_transform_world_point_to_screen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDeviceGraphicsGetResolution": "0x800217E4",
+        "EGSFrameGetMatrix": "0x80024684",
+        "EGSGeometry_ReverseTransformPoint": "0x8002881C",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x80015ad8",
+      "sf2_prototype_size": 288,
+      "evidence": "January SYPHON.MAP names EGSDisplayTransformWorldPointToScreen at 0x80015ad8; relocation-masked prototype body maps uniquely to retail 0x80015B6C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
+    },
+    {
+      "name": "iTargetProbMotion",
+      "scope": "main_core",
+      "address": "0x8004B1F8",
+      "size": 976,
+      "target_sha256": "f3add3128bfa6e58c861cf73a35e3f14c75ebc9dfa26200998b6b3e55d61905b",
+      "source_path": "src/recovered/sf2_i_target_prob_motion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gExeTick,gMultiPlayerFlag,gLevData,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gExeTick": "0x8011F604",
+        "gLevData": "0x8011F6E0",
+        "_gp": "0x8011EC64",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "sf_mTargetLastMoving": "0x8011F718"
+      },
+      "sf2_prototype_address": "0x8004ac7c",
+      "sf2_prototype_size": 976,
+      "evidence": "January SYPHON.MAP names iTargetProbMotion at 0x8004ac7c; relocation-masked prototype body maps uniquely to retail 0x8004B1F8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info, sf_mTargetLastMoving (no MAP symbol at that address; authored name). Authored C rebuilds all 976 retail bytes."
+    },
+    {
+      "name": "EGSDisplaySetupGTE_SP",
+      "scope": "main_core",
+      "address": "0x8001AAE8",
+      "size": 700,
+      "target_sha256": "7b37f9440be0f787ed987f11ca7b3e38d4026a56f3e7e307af82fe7e0a49e877",
+      "source_path": "src/asm/egs_display_setup_gte_sp.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplaySetupGTE_SP",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Raw GTE commands, explicit pipeline nops and a 36-byte s-register frame incompatible with the pinned C compiler's output. Full 700 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF1 src/asm/egs_display_setup_gte_sp.s, a labeled hand-written assembly reconstruction derived from SF3; SF1 scratchpad offsets match SF2 retail. Assembly credit only."
+    },
+    {
+      "name": "iegsSetupGTE_800D2168",
+      "scope": "main_core",
+      "address": "0x8001B380",
+      "size": 700,
+      "target_sha256": "b9a28387065628e7b47b8f47cc90dbc3e5af26b3cf6c6db48d84f60b095b7d01",
+      "source_path": "src/asm/iegs_setup_gte_800d2168.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Raw GTE commands, explicit pipeline nops and a 36-byte s-register frame incompatible with the pinned C compiler's output. Full 700 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF1 src/asm/iegs_setup_gte_800d2168.s, a labeled hand-written assembly reconstruction derived from SF3. Address suffix is retained from SF1. Assembly credit only."
+    },
+    {
+      "name": "EGSDisplaySetupGTENoLight",
+      "scope": "main_core",
+      "address": "0x8001D17C",
+      "size": 476,
+      "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+      "source_path": "src/asm/egs_display_setup_gte_no_light.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplaySetupGTENoLight",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Non-ABI t-register inputs, raw GTE commands, trapping arithmetic, and a 56-byte s-register frame. Full 476 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF1 src/asm/egs_display_setup_gte_no_light.s, a labeled hand-written assembly reconstruction derived from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_800D5824",
+      "scope": "main_core",
+      "address": "0x8001F498",
+      "size": 424,
+      "target_sha256": "4bd630d000982a38715309bffdc7ccd8b93449ca841bb3846010671e135e8468",
+      "source_path": "src/asm/iegs_display_800d5824.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Non-ABI t-register inputs, raw GTE commands, trapping arithmetic and explicit pipeline nops. Full 424 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF1 src/asm/iegs_display_800d5824.s, a labeled hand-written assembly reconstruction derived from SF3. Address suffix is retained from SF1. Assembly credit only."
+    },
+    {
+      "name": "iegsAddColorSaturate",
+      "scope": "main_core",
+      "address": "0x8001D634",
+      "size": 156,
+      "target_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18",
+      "source_path": "src/asm/iegs_add_color_saturate.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Non-ABI t-register and HI interface, free use of $at and a GTE MAC register as scratch. Full 156 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF1 src/asm/iegs_add_color_saturate.s, a labeled hand-written assembly reconstruction derived from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsLoadGTEMatrix",
+      "scope": "main_core",
+      "address": "0x8001D5EC",
+      "size": 72,
+      "target_sha256": "f2a4dcb1f85cdd8d32975b70bef8b3806afc288dbd528edd9ba7fe56ce7b506d",
+      "source_path": "src/asm/iegs_load_gte_matrix.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Non-ABI t5 input and raw GTE control-register writes without a compiler-style prologue. Full 72 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF1 src/asm/iegs_load_gte_matrix.s, a labeled hand-written assembly reconstruction derived from SF3. Assembly credit only."
     }
   ]
 }

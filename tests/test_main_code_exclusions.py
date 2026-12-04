@@ -12,12 +12,13 @@ class MainCodeExclusionTests(unittest.TestCase):
     def setUp(self):
         self.config = json.loads((ROOT / "config/bytematch.json").read_text(encoding="utf-8"))
 
-    def test_animation_hog_is_excluded(self):
+    def test_known_non_code_ranges_are_excluded(self):
         ranges = main_code_exclusions(self.config)
-        self.assertEqual([(low, high) for low, high, _ in ranges], [(0x800C33F0, 0x800EFC6C)])
+        self.assertEqual([(low, high) for low, high, _ in ranges], [
+            (0x8001122C, 0x8001125C), (0x80076044, 0x800760A4), (0x800C33F0, 0x800EFC6C)])
         start, end, _ = scope(self.config)
         self.assertEqual(end - start, 1017820)
-        self.assertEqual(main_code_total(self.config), 835424)
+        self.assertEqual(main_code_total(self.config), 835280)
 
     def test_units_skip_excluded_ranges(self):
         units = expected_units(self.config)

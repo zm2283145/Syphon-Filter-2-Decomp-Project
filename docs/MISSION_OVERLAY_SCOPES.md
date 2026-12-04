@@ -3,38 +3,40 @@
 SF2 retail stores mission-specific `.OVL` files inside `.FOG` archives.
 The tracker has one category per distinct overlay, with reviewed complete native
 MIPS routines and its four-byte mission ID. These are **partial**
-scopes: only GARAGE's 40-byte zero-gated flag setter has a source match; all unreviewed code/data, zero-filled
+scopes: only explicitly registered, independently rebuilt routines get credit;
+all unreviewed code/data, zero-filled
 header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 `ARENA1.OVL`; three FOG archives share `GULAG.OVL`. Each is counted once.
 
-| Overlay category | Canonical retail FOG | Code interval | Code bytes | ID bytes | Instances |
+| Overlay category | Canonical retail FOG | Code interval | Code bytes | Matched code | Instances |
 | --- | --- | --- | ---: | ---: | ---: |
-| `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xA8)` | 128 | 4 | 1 |
-| `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2D4)` | 652 | 4 | 1 |
-| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 4 | 20 |
-| `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0x98)` | 112 | 4 | 1 |
-| `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xA4)` | 124 | 4 | 1 |
-| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x174)` | 316 | 4 | 1 |
-| `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0xCC)` | 116 | 4 | 1 |
-| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0x5B4)` | 1396 | 4 | 1 |
-| `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 4 | 3 |
-| `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x250)` | 544 | 4 | 1 |
-| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x1FC)` | 468 | 4 | 1 |
-| `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xA4)` | 124 | 4 | 1 |
-| `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 4 | 1 |
-| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x118)` | 240 | 4 | 1 |
-| `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x1AC)` | 388 | 4 | 1 |
-| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x15C)` | 260 | 4 | 1 |
-| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x7C)` | 68 | 4 | 1 |
-| `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0xB0)` | 136 | 4 | 1 |
+| `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xD0)` | 168 | 168 | 1 |
+| `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2E8)` | 672 | 672 | 1 |
+| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 60 | 20 |
+| `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0xC0)` | 152 | 152 | 1 |
+| `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xBC)` | 148 | 148 | 1 |
+| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x304)` | 716 | 716 | 1 |
+| `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
+| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x68C)` | 1588 | 1588 | 1 |
+| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 116 | 1 |
+| `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 3 |
+| `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
+| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x678)` | 1608 | 1608 | 1 |
+| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 92 | 1 |
+| `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
+| `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xCC)` | 164 | 164 | 1 |
+| `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 40 | 1 |
+| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 304 | 1 |
+| `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
+| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 844 | 1 |
+| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x528)` | 1232 | 1232 | 1 |
+| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 292 | 1 |
+| `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 5,212 reviewed code bytes and 88 ID bytes across 22 categories;
-40 source-matched code bytes and zero matched ID bytes. Each file has one reviewed
-routine except GARAGE, whose two adjacent complete routines are partitioned separately.
+**Total:** 15,128 reviewed code bytes and 88 ID bytes across 22 categories;
+8,600 source-matched code bytes and zero matched ID bytes. Each category has
+one four-byte identity word. Reviewed routines are partitioned separately;
+the remaining portions of these files are not included in the denominator.
 
 The full file and interval SHA-256 hashes, sector positions, and all repeated
 instances are pinned in [`config/mission_overlay_scope.json`](../config/mission_overlay_scope.json).
@@ -57,10 +59,11 @@ boundaries need separate review before their bytes enter the denominator.
 ## Module-separated C matching
 
 `config/mission_overlay_functions.json` is the C ledger for these modules. The
-first source match is independently authored `SF2Mission_GarageSetFlagIfZero`,
+first source match was independently authored `SF2Mission_GarageSetFlagIfZero`,
 the complete 40-byte routine at GARAGE `[0x58C, 0x5B4)`. It extends that module's
-reviewed code scope by exactly 40 bytes. The preceding 1,356 bytes remain
-target-only, as do the other mission modules and every mission ID.
+reviewed code scope by exactly 40 bytes. Its preceding 1,356 bytes still remain
+target-only. Other modules now have their own registered source matches;
+every mission ID remains uncredited.
 
 A future row uses `scope: "mission_overlay"`, the canonical `MISSION/<ID>.OVL`
 `target_file`, complete `target_file_sha256`, file offset, size, target hash,
@@ -120,3 +123,22 @@ no GP, variants, new flags or instruction forcing. Original ZIP extraction,
 Mode2/directory/full-file/interval checks and all existing report/compiler
 guards remain mandatory. No bytes from SF2's distinct native 140-byte
 gated-vector routine or its callee enter this scope or matched credit.
+
+## December 4 handoff integration
+
+Only `iMoscow3DamageDestroyedCallback`, MOSCOW3 `[0x28,0x118)`, adds mission
+credit in this integration: 240 native bytes and a complete 240-byte text
+emission, linked at the nominal `0x8014B978` anchor. The full module and
+routine hashes are pinned in the function ledger and checked against the
+authenticated archive extraction. The routine's minimum pointer views are
+matching interfaces, not an original type, ownership, or callback-ABI claim.
+
+The other eight proposed mission routines remain private and unregistered
+because complete emissions intersect retained allocations. For example,
+GARAGE FirstAction emits 1,360 bytes for a 1,356-byte function, reaching four
+bytes into the existing flag setter. GARAGE ReferenceAction emits 1,504 bytes
+for 1,496 native bytes, overlapping the proposed destroyed callback; TRAIN2's
+344-byte callback emits 352 bytes into its existing initializer. These are
+not compiler nonmatches: their selected native bytes matched unchanged.
+Nevertheless no padding crop, source/profile retry, paired-function waiver,
+extra data credit, or whole-module completion is accepted.

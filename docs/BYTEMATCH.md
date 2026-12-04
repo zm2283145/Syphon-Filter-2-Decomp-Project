@@ -14,14 +14,16 @@ Disc 1 and Disc 2.
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
 (`0x80010000`-`0x801087DC`, 1,017,820 bytes) minus the non-code ranges of
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
-`0x800C33F0`-`0x800EFC6C` (182,396 bytes; see below). The main-code denominator is
-therefore **835,424 bytes** (it was 1,017,820 before 2026-12-03). Pinned PS1 builds reproduce **29,960 main-code bytes**
-from authored C, or about **2.944%**. The remaining code bytes are present as
-unrecovered target-only objdiff units. The overlay-code category covers
-**157,384 bytes** in `INIT`, `MENU`, `MOVIE`, and `TITLE`; **20,056 bytes** are
-exactly rebuilt from C (7,980 `INIT`, 5,412 `MENU`, 1,248 `MOVIE`, 5,416 `TITLE`).
-The 22 mission categories add **5,212 reviewed code bytes**, including **40 matched
-GARAGE bytes**. The overlay-data category covers the whole initialized `.rdata` and `.data`
+`0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
+and the 96-byte runtime-written particle code slot. The main-code denominator is
+therefore **835,280 bytes**. Pinned builds reproduce **384,888 main-code bytes**
+(about **46.079%**), with authored C, original hand-written assembly, and
+SDK-library matches identified separately. The remaining code bytes are present
+as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
+with **44,432 matched** across the shared overlays, partial mission scopes, and
+BNR modules. The 22 mission categories contain **15,128 reviewed code bytes**
+and **8,600 matched bytes**, including the new 240-byte MOSCOW3 callback.
+The overlay-data category covers the whole initialized `.rdata` and `.data`
 of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in
 `config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
 rebuilders and 12,508 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
@@ -54,25 +56,32 @@ matched as assembly sources under `src/asm/` (one routine per file, with labels,
 SYPHON.MAP names). Their ledger rows carry `hand_written_assembly: true` and a per-routine
 `hand_written_evidence`, take no compiler or assembler settings, and are assembled with GNU as
 (`-march=r3000 -mabi=32 -EL -no-pad-sections`), then linked and verified exactly like C. They
-count in `main_code` and also form the `main_asm` view, so the C-matched share of main code is
-`main_code` minus `main_asm`. Anything that looks compiled must be matched in C instead.
+count in `main_code` and also form the `main_asm` view (**16,688 bytes**).
+Subtracting this view from `main_code` leaves non-assembly matches, including
+the separately identified SDK-library credit; it is not an authored-C-only
+total. Anything that looks compiled must be matched in C instead.
 
 ## Main-code exclusions
 
 `config/main_code_exclusions.json` lists ranges inside the main-code range that are not
 code (user decision 2026-12-03: embedded archives that are not code leave the code and
 data denominators). `tools/bytematch.py` checks each range's size and SHA-256 against
-the retail executable and emits no objdiff unit for it; no recovered function or tracked
-JAL target may lie inside one.
+the retail executable and emits no objdiff unit for it; no recovered function
+may lie inside one. The direct-call inventory is retained independently: its
+`0x80076044` target refers to the runtime-populated particle slot, not to
+authored retail-zero instructions.
 
 | Range | Bytes | SHA-256 | Content |
 | --- | ---: | --- | --- |
+| `0x8001122C`-`0x8001125C` | 48 | `17b0761f...10dcbcd1` | `_patch1Array`: zero data buffer addressed and indexed-written by `_Patch1` |
+| `0x80076044`-`0x800760A4` | 96 | `2ea9ab91...ac6452d4` | Zero slot populated at runtime from the existing 24-word particle/GTE template; its separate 16-byte epilogue remains code |
 | `0x800C33F0`-`0x800EFC6C` | 182,396 | `b3aa5c58...e9dd248f` | Player-animation HOG: header stamp `0x3888AF5B`, 166 blocks `CLIMBA.HAN` ... `WKRHL2.UPR` (`.HAN`/`.UPR`/`.LWR`), names at +0x2B0, data at +0x9B4, data ends `0x800EFC50`, then 28 zero bytes |
 
 Evidence: the function before the header ends with `jr ra` + delay slot at `0x800C33E8`;
 the first PsyQ routine (`Gssub_make_matrix`) starts at `0x800EFC6C`. The header layout and
 stamp equal SF3's animation HOG (`0x800C6168`-`0x800F2980`, excluded the same way).
-Main-code denominator: **1,017,820 -> 835,424 bytes**.
+Main-code denominator: **1,017,820 -> 835,424 -> 835,280 bytes**. None
+of these exclusions adds matched code or data credit.
 
 The other embedded HOG archives in the executable (`AMGA.TIM` ... at `0x8016A408`,
 `90SIDE.TIM` ... at `0x80190418`, `BEEPSX.VB` ... at `0x801B92A8`, `LOAD.TIM` ... at
@@ -123,10 +132,16 @@ byte percentages are the reliable progress measures at this stage.
 
 Set `SF_MATCH_JOBS=3` to rebuild each manifest with three parallel compiles, and
 `SF_MATCH_CACHE=1` to reuse compiled objects from `local/build/compile_cache/` when the
-preprocessed source, compiler, assembler flags, linker symbols, address and the matcher
-tool bytes are unchanged. Both are forwarded into WSL automatically. Every function is
-still linked, extracted and compared with the retail bytes, so results are identical;
-CI leaves both unset.
+preprocessed source, compiler, compiler-extra flags, assembler flags, linker symbols, address and the matcher
+tool bytes are unchanged. Both are forwarded into WSL automatically. On a
+cache hit the already linked whole ELF is reused, not compiled or linked again;
+its function bytes are still extracted and compared with the retail bytes.
+This is cached verification, not a cold rebuild. CI leaves both switches unset.
+
+Per-row `compiler_extra_flags` reach the compiler and participate in the cache
+key. The sound-tick handler uses its preserved `gcc-2.8.1-psx` recipe with
+`-fno-schedule-insns2`; changing those flags cannot reuse another recipe's
+compiled ELF. Forwarding and cache invalidation have focused mocked tests.
 
 The scope and progress JSON files are pinned to LF by `.gitattributes`.
 Provenance hashes their exact bytes; Windows checkout newline conversion must

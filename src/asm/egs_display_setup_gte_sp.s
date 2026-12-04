@@ -1,9 +1,13 @@
-# EGSDisplaySetupGTE_SP - SF3 retail SCUS_946.40 0x8001AE50, 700 bytes (name by position from the SF2 SYPHON.MAP (same 700-byte size))
+# SF2 MAIN SCUS_944.51 0x8001AAE8, 700 bytes: assembled and linked byte-exact from the SF1 source.
+# Provenance: SF1 src/asm/egs_display_setup_gte_sp.s, a labeled hand-written-assembly reconstruction ported from SF3.
+# Credit as main_asm, not C; this SF1 scratchpad-offset variant supersedes the unregistered SF3-offset SF2 draft.
+# EGSDisplaySetupGTE_SP - retail SCUS_942.40 0x800D1924, 700 bytes (SIPHON.MAP name EGSDisplaySetupGTE_SP)
 #
+# Ported from the Syphon Filter 3 match (egs_display_setup_gte_sp.s); SF1 keeps the scratchpad light/colour block 192 bytes higher (0x1F800100.. instead of 0x1F800040..), so the 13 scratchpad loads differ.
 # Judged hand-written assembly: same template as EGSDisplaySetupGTE (s-registers saved from 0($sp), raw cop2 commands); gcc 2.7.2 cannot emit cop2 code and never lays frames out this way.
+# SF1 evidence (agents/_wip/integrator/asm/evid_sf1.py, calibrated over the C-matched SF1 functions): trap=3@0x800D1B84,0x800D1B88,0x800D1B8C|at_arith=0|bgez0=0|t-no-v1=True|addi_sp=0|gte=66|calls=0|frame=True|nonABI_inputs=[]|first=addiu $29,$29,-36
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
-# Converted from the retail disassembly with agents\_wip\main-a\asm\dis2s.py (labels, ABI register names, GTE command
-# names, named call targets); per-instruction commentary still to be added.
+# Register copies are written as addu rd, rs, $zero: the original assembler encoded move that way.
 
 	.set	noreorder
 	.set	noat
@@ -22,11 +26,11 @@ EGSDisplaySetupGTE_SP:
 	sw	$s7, 28($sp)
 	sw	$fp, 32($sp)
 	lui	$fp, 0x1f80
-	lw	$t0, 64($fp)
-	lw	$t1, 68($fp)
-	lw	$t2, 72($fp)
-	lw	$t3, 76($fp)
-	lw	$t4, 80($fp)
+	lw	$t0, 256($fp)
+	lw	$t1, 260($fp)
+	lw	$t2, 264($fp)
+	lw	$t3, 268($fp)
+	lw	$t4, 272($fp)
 	ctc2	$t0, $0
 	ctc2	$t1, $1
 	ctc2	$t2, $2
@@ -89,11 +93,11 @@ EGSDisplaySetupGTE_SP:
 	ctc2	$s2, $10
 	ctc2	$s3, $11
 	ctc2	$s4, $12
-	lw	$t0, 96($fp)
-	lw	$t1, 100($fp)
-	lw	$t2, 104($fp)
-	lw	$t3, 108($fp)
-	lw	$t4, 112($fp)
+	lw	$t0, 288($fp)
+	lw	$t1, 292($fp)
+	lw	$t2, 296($fp)
+	lw	$t3, 300($fp)
+	lw	$t4, 304($fp)
 	ctc2	$t0, $0
 	ctc2	$t1, $1
 	ctc2	$t2, $2
@@ -160,9 +164,9 @@ EGSDisplaySetupGTE_SP:
 	sll	$t1, $t1, 0x10
 	or	$s2, $t1, $t7
 	mfc2	$s4, $11
-	lw	$t0, 116($fp)
-	lw	$t1, 120($fp)
-	lw	$t2, 124($fp)
+	lw	$t0, 308($fp)
+	lw	$t1, 312($fp)
+	lw	$t2, 316($fp)
 	add	$s5, $s5, $t0
 	add	$s6, $s6, $t1
 	add	$s7, $s7, $t2

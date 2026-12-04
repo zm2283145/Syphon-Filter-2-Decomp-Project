@@ -18,12 +18,22 @@ header load address is `0x80010000`, and instructions begin there. These
 checks use the locally supplied retail and prototype files; no game bytes or
 linker map are committed.
 
-`tools/build_progress.py` partitions every byte in that interval into exact
-recovered C functions and unrecovered gaps. It rebuilds each C function with
-the pinned PS1 toolchain against the retail bytes, wraps the actual retail
+After the independently pinned non-code exclusions in
+`config/main_code_exclusions.json`, the code denominator is **835,280 bytes**.
+The exclusions are the embedded player-animation archive, `_patch1Array`,
+and the retail-zero particle slot populated at runtime; they add no matching
+credit. The particle slot's existing direct-call target is retained as
+runtime-entry evidence, not as a recovered retail-zero function.
+
+`tools/build_progress.py` partitions the remaining bytes into exact
+recovered C/assembly/library functions and unrecovered gaps. It rebuilds the
+registered sources with the pinned PS1 toolchain against the retail bytes,
+links the independently qualified SDK routines, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
-The current report matches **28,616 bytes**, about **2.811%** of the scope.
+The current report matches **384,888 bytes**, about **46.079%** of the
+code denominator. Assembly and SDK categories are views of these same bytes,
+not additive totals or authored-C claims.
 
 The first report treated each entire unrecovered gap as a single function,
 which displayed a misleading total of 38, then 49 as more exact functions
@@ -31,8 +41,8 @@ were added. The revised report scans all four-byte-aligned words in retail
 `.text` for MIPS `jal` instructions (opcode 3), calculates each destination,
 and keeps unique destinations inside the code range. This yields **1,887
 direct-call targets**. Unknown gaps are subdivided at these targets; known
-exact functions retain their own entries. The resulting objdiff report has
-**1,964 candidate entries**; the count can change when a recovered function
+exact functions retain their own entries. The early revised objdiff report had
+**1,964 candidate entries**; the count changes when a recovered function
 splits a gap or resolves a candidate boundary. The address inventory is tracked
 as metadata in `config/retail_call_targets.json` and rechecked against the
 local retail executable when the report is regenerated.
@@ -45,5 +55,6 @@ boundaries likewise do not prove original function ends. ByteMatch's
 percentage is approximate until retail boundaries are established.
 
 The map names and prototype byte comparisons are research leads. Only retail
-bytes reproduced by authored C count as matched code. The overlays have
+bytes independently reproduced by registered source or qualified library
+inputs count as matched code. The overlays have
 separate `overlay_code` and `overlay_data` categories in the same report.

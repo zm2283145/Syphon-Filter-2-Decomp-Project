@@ -3357,3 +3357,62 @@ and raw534 with the old INIT52 alias. All533 previous entire positive ELFs,
 matched units/scopes/data2,032 and every private/fullspan hold remain.
 The Show/Hide48 candidates remain native-reference-only at their unresolved
 raw incoming-field gates, with no C/profile/API or emitted48 claim.
+
+### December 4: independently gated handoff integration
+
+The unpublished ChatGPT and Claude handoff exports were reviewed against
+published base `23f26fe4f8a9d6edb7d43828496afc991c4abd60`, not accepted on
+their publication claims. The accepted unchanged-source subset adds 17 MAIN
+entries: seven C routines (2,852 bytes) and ten original hand-written assembly
+reconstructions (2,600 bytes). A separate MOSCOW3 C callback adds 240 mission
+bytes. These 18 entries add **5,692 code bytes and zero data bytes**.
+
+| MAIN entry | Retail address | Native bytes | Category |
+| --- | --- | ---: | --- |
+| `snd_SoundTickHandler` | `80104B40` | 496 | C |
+| `UseAddUseString` | `800AAB28` | 336 | C |
+| `UseRemoveUseString` | `800AAC78` | 448 | C |
+| `iGameCameraGetAdditionalYOffsetDuringHang` | `800319E8` | 144 | C |
+| `EGSDisplayRegisterHMD` | `80016204` | 164 | C |
+| `EGSDisplayTransformWorldPointToScreen` | `80015B6C` | 288 | C |
+| `iTargetProbMotion` | `8004B1F8` | 976 | C |
+| `StoreMyGP` | `801052F0` | 16 | Assembly |
+| `MyGP` | `80105300` | 24 | Assembly |
+| `TheirGP` | `80105318` | 16 | Assembly |
+| `GetSp` | `800F9264` | 16 | Assembly |
+| `EGSDisplaySetupGTE_SP` | `8001AAE8` | 700 | Assembly |
+| `iegsSetupGTE_800D2168` | `8001B380` | 700 | Assembly |
+| `EGSDisplaySetupGTENoLight` | `8001D17C` | 476 | Assembly |
+| `iegsDisplay_800D5824` | `8001F498` | 424 | Assembly |
+| `iegsAddColorSaturate` | `8001D634` | 156 | Assembly |
+| `iegsLoadGTEMatrix` | `8001D5EC` | 72 | Assembly |
+
+Every proposed entry first matched its complete native target with unchanged
+source and recipe. Exactness alone was insufficient: the complete emitted
+allocations were independently compared with historical holds, current native
+roots, and each other in their actual image or module namespace. Intersecting
+proposals remain private and unregistered; none was cropped, retuned, or given
+credit because only its function symbol matched. January-only allocations
+remain separate from actual-retail allocations.
+
+In particular, the proposed 528-byte script-event handler starts inside the
+existing 92-byte helper's full 96-byte emission. The existing helper's row and
+source are preserved; neither the proposed handler nor its companion rename
+gets new credit. GARAGE, TRAIN2 and SLUMS2 proposals similarly remain pending
+where full emissions intersect other retained roots. All historical
+Cheat/CAS/parachute first nonmatches and native-only holds remain independent.
+
+The accepted sources are verified by the repository's actual retail,
+SDK-library, data, host-guard and report workflow with one matching worker.
+Complete first and integration emissions are retained locally. For example,
+`EGSDisplayRegisterHMD` has a 164-byte function and a retained 176-byte text
+allocation; its 12 trailing bytes are not additional code credit or native
+ownership. No original C ABI, object layout, return contract, or behavior beyond
+the independently reproduced retail instructions is inferred.
+
+The 48-byte `_patch1Array` is addressed and written as data by `_Patch1`;
+the 96-byte particle slot is zero in retail and populated at runtime by the
+existing copy wrapper. These two ranges reduce the code denominator by 144
+bytes, receive no C/assembly/data credit, and do not remove the particle
+routine's separate 16-byte epilogue. The main report's matched-byte increase
+is 5,452; denominator corrections are not presented as recovered bytes.

@@ -1,8 +1,24 @@
 {
   "schema_version": 1,
   "version": "SCUS_944.51_MAIN",
-  "scope": "Ranges inside the configured MAIN code range (code_start..code_end_exclusive) that are not code and are left out of the main_code denominator. User decision 2026-12-03: exclude embedded archives that are not code (the player-animation HOG). Compiled data tables inside .text (gCASDat, gXAScenes1/2, gXATrash, gCASAnimDat) are NOT archives and stay counted.",
+  "scope": "Ranges inside the configured MAIN code range (code_start..code_end_exclusive) that are not code and are left out of the main_code denominator. User decisions 2026-12-03: exclude embedded archives that are not code (the player-animation HOG); data buffers inside .text that belong to hand-written modules (_patch1Array, and the runtime-filled ParticleTransformWorldToScreen slot) are credited neither as C nor as assembly and are excluded here. Compiled data tables inside .text (gCASDat, gXAScenes1/2, gXATrash, gCASAnimDat) are NOT archives and stay counted.",
   "ranges": [
+    {
+      "start": "0x8001122C",
+      "end": "0x8001125C",
+      "size": 48,
+      "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+      "content": "_patch1Array: 12 zero words (SYPHON.MAP symbol _patch1Array, same size) between EGSDeviceProtectReturn and _Patch1.",
+      "evidence": "_Patch1 (0x8001125C) addresses it as data (lui t1,0x8001 / addiu t1,t1,0x122C, then indexed stores); all 48 retail bytes are zero; EGSDeviceProtectReturn ends with jr ra and its delay slot at 0x80011224/0x80011228; no J/JAL target lies inside. Same buffer SF3 excludes at 0x800112FC."
+    },
+    {
+      "start": "0x80076044",
+      "end": "0x800760A4",
+      "size": 96,
+      "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+      "content": "ParticleTransformWorldToScreen body slot: 24 zero words that the game fills at run time; the 16-byte epilogue at 0x800760A4 after it stays counted as code.",
+      "evidence": "All 96 retail bytes are zero. ParticleUpdateGlass (0x80075FF4, hand-written, src/asm) calls 0x80010750 with a0=0x80076044, a1=0x800107B4, a2=24 to copy the 24-word GTE template routine at 0x800107B4 (ends jr ra at 0x80010808) into this slot, then tail-jumps to the epilogue at 0x800760A4. The 11 J/JAL words that target 0x80076044 run the copied code; the retail bytes themselves are not code, so they are credited neither as C nor as assembly."
+    },
     {
       "start": "0x800C33F0",
       "end": "0x800EFC6C",
