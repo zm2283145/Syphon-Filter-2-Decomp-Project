@@ -37683,6 +37683,82 @@
       "evidence": "January SYPHON.MAP names EGSDisplayFogSprite at 0x80017960; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800179F0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
     },
     {
+      "name": "iSndCalcVolPan",
+      "scope": "main_core",
+      "address": "0x8008CDD0",
+      "size": 1100,
+      "target_sha256": "cfb629befa77a5bf22734d10e6b5c6ff17a1d5cbb33d0e3307cb7a500f20ec7f",
+      "source_path": "src/recovered/snd_calc_vol_pan.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gMultiPlayerFlag,gPlayerInfo,gPlayer2Info,mSndListenAtCamera,mSndFarSoundsEnabled,mScriptedCamInUse,mSndBankList,mSndCallbackInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "mSndBankList": "0x80134CF4",
+        "mSndCallbackInfo": "0x80134D1C",
+        "mMstrVol": "0x8011F1A4",
+        "ObjectIDGetPosition": "0x80043F24",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027298",
+        "snd_GetSoundVol": "0x800FABF0",
+        "ratan2": "0x800F02AC",
+        "gPlayer2Info": "0x8012AAD0",
+        "mSndListenAtCamera": "0x8011F650",
+        "mSndFarSoundsEnabled": "0x8011F6D8",
+        "mScriptedCamInUse": "0x8011F5E0"
+      },
+      "sf2_prototype_address": "0x8008B4FC",
+      "sf2_prototype_size": 1048,
+      "map_name": "iSndCalcVolPan",
+      "source_provenance": "Ported from SF3 main-b snd_calc_vol_pan.c (same 1100-byte body): SF2 camera field +224, far sound 0/42, bank-1 sound 19; gobj as a #define parameter view"
+    },
+    {
+      "name": "iCollisionIsIntersectPoint2CoplanarFace",
+      "scope": "main_core",
+      "address": "0x800B42F4",
+      "size": 968,
+      "target_sha256": "22172bf56a4effde2dbd4e6a98114aa43a359f2955b0d5881b1cd55a095deb6b",
+      "source_path": "src/recovered/collision_is_intersect_point_coplanar_face.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionINTVectorModulus": "0x800B42A0",
+        "Lzc": "0x800F115C",
+        "OuterProduct0": "0x800F1104"
+      },
+      "sf2_prototype_address": "0x800B2770",
+      "sf2_prototype_size": 968,
+      "map_name": "iCollisionIsIntersectPoint2CoplanarFace",
+      "source_provenance": "Ported unchanged from SF3 main-b collision_is_intersect_point_coplanar_face.c"
+    },
+    {
+      "name": "ShadowCalculateProjectionMatrix",
+      "scope": "main_core",
+      "address": "0x800AF4DC",
+      "size": 1088,
+      "target_sha256": "06d2d967887d8f8d2d2fcfcadb1a91b7882a47ee465c789b770513fa0f611dcc",
+      "source_path": "src/recovered/shadow_calculate_projection_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnPlaneAlongY": "0x80028520",
+        "EGSMathFIX_VectorScaleToLength": "0x80022F54",
+        "mShadowZeroPlane": "0x8010B310",
+        "mShadowAxisY": "0x8010B410",
+        "mShadowAxisX": "0x8010B420",
+        "mShadowAxisZ": "0x8010B430",
+        "mShadowZero": "0x8010B440"
+      },
+      "sf2_prototype_address": "0x800AD9E4",
+      "sf2_prototype_size": 1088,
+      "map_name": "ShadowCalculateProjectionMatrix",
+      "source_provenance": "Ported unchanged from SF3 main-b shadow_calculate_projection_matrix.c; static inline helper iShadowProjectAxis + types in sf/recovered.h"
+    },
+    {
       "name": "sf_anim_face_unit_normal_80018010",
       "scope": "main_core",
       "address": "0x80018010",
