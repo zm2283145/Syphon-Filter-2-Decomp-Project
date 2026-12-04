@@ -35775,6 +35775,26 @@
       "sf2_prototype_address": "0x800864d0",
       "sf2_prototype_size": 560,
       "evidence": "January SYPHON.MAP names DamagePacketUpdate at 0x800864d0; relocation-masked prototype body maps uniquely to retail 0x80087B40. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 560 retail bytes."
+    },
+    {
+      "name": "PlayerReloadCAS",
+      "scope": "main_core",
+      "address": "0x80040BA4",
+      "size": 280,
+      "target_sha256": "ac78751783f5ad53982c03c63014d01a9c8d53081ee03a6a95a47951914bf005",
+      "source_path": "src/recovered/sf2_player_reload_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "WeaponPlayReloadSndCASAnimCB": "0x80064398",
+        "SniperModeHasScope": "0x8004ABC4",
+        "WeaponReload": "0x800642F4",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x80040680",
+      "sf2_prototype_size": 280,
+      "evidence": "January SYPHON.MAP names PlayerReloadCAS at 0x80040680; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80040BA4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 280 retail bytes."
     }
   ]
 }
