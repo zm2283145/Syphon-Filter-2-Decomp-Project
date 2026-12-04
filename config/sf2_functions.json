@@ -38466,6 +38466,67 @@
       "sf2_prototype_address": "0x8002c04c",
       "sf2_prototype_size": 596,
       "evidence": "January SYPHON.MAP names SysStopMovie at 0x8002c04c; relocation-masked prototype body maps uniquely to retail 0x8002BE68. Function and referenced global names are the MAP's original names. Authored C rebuilds all 596 retail bytes."
+    },
+    {
+      "name": "WeaponMakeRoundsString",
+      "scope": "main_core",
+      "address": "0x80065C24",
+      "size": 300,
+      "target_sha256": "3543ee21b18fad6a52ed55b7fd85c8982bb3a820ed3fccaabb22631b99d1471e",
+      "source_path": "src/recovered/sf2_weapon_make_rounds_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624"
+      },
+      "sf2_prototype_address": "0x800653e4",
+      "sf2_prototype_size": 300,
+      "evidence": "January SYPHON.MAP names WeaponMakeRoundsString at 0x800653e4; relocation-masked prototype body maps uniquely to retail 0x80065C24. Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateCollisionAndTranslation",
+      "scope": "main_core",
+      "address": "0x8006870C",
+      "size": 480,
+      "target_sha256": "5929b8cb60df1dee815424647d9757a4b097f02e380caae0eae616579b641bf2",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_collision_and_translation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iMovementGobjUpdateParentChildTranslation": "0x8006739C",
+        "imovementGobjIsFrozen": "0x800685B0",
+        "CollisionGobjBasicUpdate_LOS": "0x80093CB4",
+        "CollisionGobjBasicUpdate_PathHuman": "0x8009336C",
+        "CollisionGobjBasicUpdate_Path": "0x800934B4",
+        "CollisionGobjBasicUpdate_Floor": "0x80093AE0",
+        "CollisionGobjUpdate": "0x80093B20",
+        "MovementGobjUpdateVelocity": "0x800681F4",
+        "MovementGobjUpdatePosition": "0x80067830",
+        "MovementBasicInfoReset": "0x80066420",
+        "EGSFrameSetPosition": "0x80025130"
+      },
+      "sf2_prototype_address": "0x80067e94",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names iMovementGobjUpdateCollisionAndTranslation at 0x80067e94; relocation-masked prototype body maps uniquely to retail 0x8006870C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 480 retail bytes."
+    },
+    {
+      "name": "iCASUpdateActionData",
+      "scope": "main_core",
+      "address": "0x80042484",
+      "size": 632,
+      "target_sha256": "2d68b2c2f16e9101941f0cb8904c47f69814b96208c402155ec3606e6e480e18",
+      "source_path": "src/recovered/sf2_i_casupdate_action_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetAnimSequence": "0x8004224C",
+        "gCASAnimDataList": "0x8012C440",
+        "BFSet": "0x80041D04",
+        "BFClear": "0x80041CB8"
+      },
+      "sf2_prototype_address": "0x80041f10",
+      "sf2_prototype_size": 632,
+      "evidence": "January SYPHON.MAP names iCASUpdateActionData at 0x80041f10; relocation-masked prototype body maps uniquely to retail 0x80042484. Function and referenced global names are the MAP's original names. Authored C rebuilds all 632 retail bytes."
     }
   ]
 }
