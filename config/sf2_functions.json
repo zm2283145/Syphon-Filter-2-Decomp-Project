@@ -36144,6 +36144,23 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x8001C4F4 (612 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (EGSRotMatYXZ 0x8001C8AC -> 0x8001C264); SF3 judgement: trapping add/addi/sub/neg x20 at 0x8001CB3C,0x8001CB6C,0x8001CBA4...; addi on sp (trapping frame adjust) x2 at 0x8001CB3C,0x8001CD98; addi sp,sp,-44 / addi sp,sp,44 frame (0x8001CB3C, 0x8001CD98) and 19 trapping adds: cannot be gcc output. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
       "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001c038)."
+    },
+    {
+      "name": "iDrawGrenadeArc",
+      "scope": "main_core",
+      "address": "0x8005BBBC",
+      "size": 788,
+      "target_sha256": "ba1957cadfbb22bb0995ba7944f56477ae98c1b370bcfdaadeffc3cee238b1d3",
+      "source_path": "src/recovered/sf2_i_draw_grenade_arc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSystemTick": "0x8011F668",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4"
+      },
+      "sf2_prototype_address": "0x8005b464",
+      "sf2_prototype_size": 788,
+      "evidence": "January SYPHON.MAP names iDrawGrenadeArc at 0x8005b464; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005BBBC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 788 retail bytes."
     }
   ]
 }
