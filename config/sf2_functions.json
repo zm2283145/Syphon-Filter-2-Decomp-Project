@@ -35633,6 +35633,41 @@
       "sf2_prototype_size": 848,
       "map_name": "SoundProcessThreat",
       "source_provenance": "Port of SF3 main-b sound_process_threat.c; SF3 guessed mExciteFrozen is SYPHON.MAP gMultiPlayerFlag (0x8011F624)"
+    },
+    {
+      "name": "CollisionGobj2ConstrainingEdge",
+      "scope": "main_core",
+      "address": "0x8008FC1C",
+      "size": 1080,
+      "target_sha256": "81ee93b2b7462e17514990db019c50da1738199261fce9555760d0b8e36021e8",
+      "source_path": "src/recovered/collision_gobj_2_constraining_edge.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x8008DF30",
+      "sf2_prototype_size": 1080,
+      "map_name": "CollisionGobj2ConstrainingEdge",
+      "source_provenance": "Port of SF3 main-b collision_gobj_2_constraining_edge.c (same 1080-byte size)"
+    },
+    {
+      "name": "snd_SetXAStreamMode",
+      "scope": "main_core",
+      "address": "0x800F9F5C",
+      "size": 12,
+      "target_sha256": "c6c3341fcf7362b57901e34d5403c4ec29a1b5f60b68422370912aa80073b34f",
+      "source_path": "src/recovered/snd_set_xa_stream_mode.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_word_8011F3BC": "0x8011F3BC"
+      },
+      "source_provenance": "Port of SF3 main-b snd_set_xa_stream_mode.c; authored name (no SYPHON.MAP counterpart)"
     }
   ]
 }
