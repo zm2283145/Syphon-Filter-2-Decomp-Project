@@ -34635,7 +34635,7 @@
         "losGobjFace": "0x80136114",
         "losLine": "0x8013613C",
         "iLOSSetupAnimFace": "0x80098D4C",
-        "LOSProcessHits": "0x8009AC94"
+        "LOSVerifyHits": "0x8009AC94"
       },
       "sf2_prototype_address": "0x80097064",
       "sf2_prototype_size": 672,
@@ -35723,6 +35723,31 @@
       "sf2_prototype_size": 524,
       "map_name": "iSubtitle",
       "source_provenance": "Adapted from SF3 main-b subtitle_internal.c (SF2 adds the TextReplaceString path)"
+    },
+    {
+      "name": "LOSVerifyHits",
+      "scope": "main_core",
+      "address": "0x8009AC94",
+      "size": 492,
+      "target_sha256": "5ec629a8d649d951c6cab742cf78ebba0dce0c94c031cdca87078bb9e8a6b9d6",
+      "source_path": "src/recovered/los_verify_hits.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losWindowCount": "0x8011F938",
+        "losSortedCount": "0x8011F940",
+        "losEndPointZ": "0x8011F960",
+        "losHitsSorted": "0x801357FC",
+        "losBlocker": "0x8011F930",
+        "losWindowHits": "0x80135FCC",
+        "losWindowArray": "0x801360C0",
+        "LOSSortHits": "0x8009AA5C",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x80098F6C",
+      "sf2_prototype_size": 484,
+      "map_name": "LOSVerifyHits",
+      "source_provenance": "main-b round 10: SF2 version of SF3 LOSProcessHits + LOSVerifyHits (assets agent los_process_hits.c), SYPHON.MAP name by position; GTELOSFinish callee renamed LOSProcessHits -> LOSVerifyHits"
     }
   ]
 }
