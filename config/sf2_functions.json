@@ -37471,6 +37471,29 @@
       "sf2_prototype_size": 440,
       "map_name": "UseAddUseString",
       "source_provenance": "Ported from SF3 integrator use_add_use_string.c; SF2 player struct 0x55C (player 2 index 0x157), use-string list +0x3C0, player-2 list = npc list + 0xAB8"
+    },
+    {
+      "name": "UseRemoveUseString",
+      "scope": "main_core",
+      "address": "0x800AAC78",
+      "size": 448,
+      "target_sha256": "1d01686adfdc880361d9ce5cbc782d79df8209b8dae44ca09f8fde77158690b6",
+      "source_path": "src/recovered/use_remove_use_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "TextRemoveString": "0x800A716C",
+        "iUseUpdateStringData": "0x800AA4F8",
+        "iPickupUpdateData": "0x800AC048",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800A8EFC",
+      "sf2_prototype_size": 448,
+      "map_name": "UseRemoveUseString",
+      "source_provenance": "Ported from SF3 integrator use_remove_use_string.c; SF2 player struct 0x55C, lists at +0x3C0/+0x424"
     }
   ]
 }
