@@ -35746,6 +35746,35 @@
       "sf2_prototype_address": "0x800444b8",
       "sf2_prototype_size": 164,
       "evidence": "January SYPHON.MAP names ObjectRotatingFlashlightSectorsShow at 0x800444b8; relocation-masked prototype body maps uniquely to retail 0x800449F0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
+    },
+    {
+      "name": "DamagePacketUpdate",
+      "scope": "main_core",
+      "address": "0x80087B40",
+      "size": 560,
+      "target_sha256": "fc42a00311f26e0f0d275605e3223d7f34d159977f84b29df4c1cb5bbc33c314",
+      "source_path": "src/recovered/sf2_damage_packet_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,gPlayerInfo,sf_gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "damagePacketListStart": "0x8011F8ED",
+        "damagePacketList": "0x80134AD0",
+        "iDamageShowParticle": "0x80088130",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "DamageGobjCAS2": "0x800894A4",
+        "iDamagePacketFree": "0x80087B08",
+        "_gp": "0x8011EC64",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x800864d0",
+      "sf2_prototype_size": 560,
+      "evidence": "January SYPHON.MAP names DamagePacketUpdate at 0x800864d0; relocation-masked prototype body maps uniquely to retail 0x80087B40. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 560 retail bytes."
     }
   ]
 }
