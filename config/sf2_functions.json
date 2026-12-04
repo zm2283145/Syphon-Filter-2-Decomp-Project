@@ -37747,6 +37747,23 @@
       "sf2_prototype_size": 156,
       "map_name": "iSndQueueXACB",
       "source_provenance": "main-b SF2 port of SF3 main-b snd_queue_xa_callback.c; SYPHON.MAP names (mSndCallbackInfo1 = mSndCallbackInfo[1] view)."
+    },
+    {
+      "name": "iFriendlyGetFuzzyDistancePoint2Point",
+      "scope": "main_core",
+      "address": "0x800B9C50",
+      "size": 612,
+      "target_sha256": "cad1a848a0fa136684037f2be1002125284f8e4d16882ac54cfc75dff280df4d",
+      "source_path": "src/recovered/friendly_fuzzy_distance.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B7CF0",
+      "sf2_prototype_size": 612,
+      "map_name": "iFriendlyGetFuzzyDistancePoint2Point",
+      "source_provenance": "main-b SF2 reconstruction from retail asm; SYPHON.MAP name."
     }
   ]
 }
