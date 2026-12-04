@@ -37442,6 +37442,84 @@
       "sf2_prototype_address": "0x8002a094",
       "sf2_prototype_size": 1232,
       "evidence": "January SYPHON.MAP names iSysDisplayWindows at 0x8002a094; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8002A154. Function and referenced global names are the MAP's original names, except sf_sys_demo_flag_8011F684, sf_sys_demo_text_8011EEB0, sf_sys_empty_text_8011EEB8, sf_sys_demo_string_8011F52C, sf_sys_demo_blink_8011F530, sf_sys_demo_sprites_80127958 (no MAP symbol at that address; authored name). Authored C rebuilds all 428 retail bytes."
+    },
+    {
+      "name": "TargetSetThreatLevel",
+      "scope": "main_core",
+      "address": "0x8004C0BC",
+      "size": 508,
+      "target_sha256": "69bfbb800425d5a32d587141f8b76d631c6223f9fff13ce3f2caf18114b4a5e9",
+      "source_path": "src/recovered/sf2_target_set_threat_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8004ba74",
+      "sf2_prototype_size": 508,
+      "evidence": "January SYPHON.MAP names TargetSetThreatLevel at 0x8004ba74; relocation-masked prototype body maps uniquely to retail 0x8004C0BC. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 508 retail bytes."
+    },
+    {
+      "name": "EGSDisplayMonitorInit",
+      "scope": "main_core",
+      "address": "0x80017B34",
+      "size": 272,
+      "target_sha256": "423155fa9cea095c88b800f0428944432b854bd4b3dde0814234504a18f9ba65",
+      "source_path": "src/recovered/sf2_egsdisplay_monitor_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80025AD0",
+        "gMonitorCam": "0x8011EC74",
+        "EGSCameraCreate": "0x80015960",
+        "_gp": "0x8011EC64",
+        "sf_monitor_camera_position_8010883C": "0x8010883C",
+        "sf_monitor_camera_angles_8011ED64": "0x8011ED64"
+      },
+      "sf2_prototype_address": "0x80017a9c",
+      "sf2_prototype_size": 272,
+      "evidence": "January SYPHON.MAP names EGSDisplayMonitorInit at 0x80017a9c; relocation-masked prototype body maps uniquely to retail 0x80017B34. Function and referenced global names are the MAP's original names, except sf_monitor_camera_position_8010883C, sf_monitor_camera_angles_8011ED64 (no MAP symbol at that address; authored name). Authored C rebuilds all 272 retail bytes."
+    },
+    {
+      "name": "InterfaceSetClientRegion",
+      "scope": "main_core",
+      "address": "0x80057E7C",
+      "size": 308,
+      "target_sha256": "757e58d0d4bd7b7474b32e31a1f0e3858b6af3ffa9a5161176c62acbe47c43a1",
+      "source_path": "src/recovered/sf2_interface_set_client_region.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80057710",
+      "sf2_prototype_size": 380,
+      "evidence": "January SYPHON.MAP names InterfaceSetClientRegion at 0x80057710; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80057E7C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 308 retail bytes."
+    },
+    {
+      "name": "EGSDisplayFogSprite",
+      "scope": "main_core",
+      "address": "0x800179F0",
+      "size": 324,
+      "target_sha256": "22fd149a75ac5c523770a9ce265e7aa63e47d8dd9e366c412f506010d41544d5",
+      "source_path": "src/recovered/sf2_egsdisplay_fog_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "gTerrainFog": "0x8011EC84",
+        "gFogFlag": "0x8011EC78",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80017960",
+      "sf2_prototype_size": 316,
+      "evidence": "January SYPHON.MAP names EGSDisplayFogSprite at 0x80017960; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800179F0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
     }
   ]
 }
