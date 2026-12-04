@@ -33580,7 +33580,52 @@
       },
       "sf2_prototype_address": "0x8004640c",
       "sf2_prototype_size": 308,
-      "evidence": "January SYPHON.MAP names ObjectBeamSetFlashlightParams at 0x8004640c (308 B); no masked byte hit (SF2 retail drops the prototype's EGSDebugAssert class checks, 144 B); placed positionally as the first of the four functions in the retail gap after ObjectMultiStateSetModel (MAP order ObjectBeamSetFlashlightParams, ObjectBeamLightConsider, ObjectBeamLightShow, ObjectBeamLightHide). 0x8001768C is EGSDisplayFlashlightParams by MAP order (after EGSDisplayFlashlightFrame) and by the prototype call. Function names are the MAP's original names. Authored C rebuilds all 144 retail bytes. (This commit also adds explicit gGobjArray casts in ObjectBeamLightShow/Hide to silence pointer warnings; their bytes are unchanged.)"
+      "evidence": "January SYPHON.MAP names ObjectBeamSetFlashlightParams at 0x8004640c (308 B); no masked byte hit (SF2 retail drops the prototype's EGSDebugAssert class checks, 144 B); placed positionally as the first of the four functions in the retail gap after ObjectMultiStateSetModel (MAP order ObjectBeamSetFlashlightParams, ObjectBeamLightConsider, ObjectBeamLightShow, ObjectBeamLightHide). 0x8001768C is EGSDisplayFlashlightParams by MAP order (after EGSDisplayFlashlightFrame) and by the prototype call. Function names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
+    },
+    {
+      "name": "iConstrainTargetPos",
+      "scope": "main_core",
+      "address": "0x8005C02C",
+      "size": 384,
+      "target_sha256": "fc1c13928c6287743593dd063e75c49565130fa428b25157b59557d357601907",
+      "source_path": "src/recovered/sf2_i_constrain_target_pos.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F63A4"
+      },
+      "sf2_prototype_address": "0x8005b8d4",
+      "sf2_prototype_size": 384,
+      "evidence": "January SYPHON.MAP names iConstrainTargetPos at 0x8005b8d4 (384 B, same size); no masked byte hit (only the player aim-origin offsets differ); placed positionally: the retail gap after iGetTargetCursorPosition holds exactly three functions (0x8005C02C 384 B, 0x8005C1AC 1216 B, 0x8005C66C 348 B) with the MAP order and sizes of iConstrainTargetPos, iPlaceTargetCursor, InterfaceUpdate. SquareRoot0 is that name's unique masked hit 0x800F63A4. Function names are the MAP's original names. Authored C (port of SF3 main-a's match) rebuilds all 384 retail bytes."
+    },
+    {
+      "name": "InterfaceUpdate",
+      "scope": "main_core",
+      "address": "0x8005C66C",
+      "size": 348,
+      "target_sha256": "622cbf7adf69473165c6cecc4115d6a022b0d7d7c9ba18ba6c3d7ca5d49e93e4",
+      "source_path": "src/recovered/sf2_interface_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x80114704",
+        "iPlaceTargetCursor": "0x8005C1AC",
+        "iInterfaceUpdateRadar": "0x8005937C",
+        "WeaponUpdate": "0x80062E00",
+        "iInterfaceCountdownUpdate": "0x8005C95C",
+        "iInterfaceUpdateMarkers": "0x80061D90",
+        "InterfaceAnimate": "0x80057B84",
+        "iInterfaceDoScope": "0x80060EBC",
+        "InterfaceSetSniperDoodads": "0x80060D88",
+        "iInterfaceUpdateBars": "0x800597F0"
+      },
+      "rdata_address": "0x8010A638",
+      "rdata_sha256": "9ec4126f90dba5e018ec4b5e83d2e52389889aedabb9aa81cd4575a486d67e11",
+      "sf2_prototype_address": "0x8005bf14",
+      "sf2_prototype_size": 348,
+      "evidence": "January SYPHON.MAP names InterfaceUpdate at 0x8005bf14 (348 B, same size); no masked byte hit (interface offsets differ); placed positionally as the third of the three functions in the retail gap after iGetTargetCursorPosition (iConstrainTargetPos, iPlaceTargetCursor, InterfaceUpdate; equal sizes). Jump table: .rdata 0x8010A638 (14 words). Callees follow the prototype's call sequence: iPlaceTargetCursor (0x8005C1AC, same gap), iInterfaceUpdateRadar / WeaponUpdate / InterfaceAnimate (unique masked hits), iInterfaceCountdownUpdate and InterfaceSetSniperDoodads (existing addresses), iInterfaceUpdateMarkers (0x80061D90), iInterfaceDoScope (0x80060EBC) and iInterfaceUpdateBars (0x800597F0) at their MAP-order positions; gInterface is the existing symbol. Function and global names are the MAP's original names. Authored C (port of SF3 main-a's match, SF2 offsets, mode-5 case is empty) rebuilds all 348 retail bytes and the 56-byte table."
     }
   ]
 }
