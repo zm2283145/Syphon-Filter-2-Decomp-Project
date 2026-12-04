@@ -34490,6 +34490,41 @@
         "RotTrans": "0x800FEE98"
       },
       "source_provenance": "main-b 2026-12-03 port of SF3 main-b; name from SF3 SIPHON.MAP (SF2 SYPHON.MAP position suggests iShadowIsInFrontOfAndFacingCamera)"
+    },
+    {
+      "name": "ssNpcTrackElevator",
+      "scope": "main_core",
+      "address": "0x800AFA4C",
+      "size": 284,
+      "target_sha256": "1fb10852bc99cdf94ef6b4c2a27bca65dc40a64b9c494c69c3fc029a5d244e83",
+      "source_path": "src/recovered/ss_npc_track_elevator.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800ADF0C",
+      "sf2_prototype_size": 284,
+      "map_name": "ssNpcTrackElevator",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssGobjUseTerrainModel",
+      "scope": "main_core",
+      "address": "0x800AFE50",
+      "size": 188,
+      "target_sha256": "171b4939a0d7e2bde4774dc4b422fe28091520dacd2ae88dcb0d92bfa204026f",
+      "source_path": "src/recovered/script_gobj_use_terrain_model.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gTerrSector": "0x8011F680"
+      },
+      "sf2_prototype_address": "0x800AE310",
+      "sf2_prototype_size": 276,
+      "map_name": "ssGobjUseTerrainModel",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
     }
   ]
 }
