@@ -35623,6 +35623,57 @@
       "sf2_prototype_address": "0x80042248",
       "sf2_prototype_size": 332,
       "evidence": "January SYPHON.MAP names iCASGetAnimSeqState at 0x80042248; relocation-masked prototype body maps uniquely to retail 0x800427BC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 332 retail bytes."
+    },
+    {
+      "name": "gameCameraSetFollowSpringiness",
+      "scope": "main_core",
+      "address": "0x800360C8",
+      "size": 656,
+      "target_sha256": "6b697b35d6d296f03e752429e78d2fb3dc1d3da414762d4b91c0c0b9664fa0c3",
+      "source_path": "src/recovered/sf2_game_camera_set_follow_springiness.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002F0F8",
+        "sf_camera_xyz_mask_8010941C": "0x8010941C"
+      },
+      "sf2_prototype_address": "0x80036264",
+      "sf2_prototype_size": 656,
+      "evidence": "January SYPHON.MAP names gameCameraSetFollowSpringiness at 0x80036264; relocation-masked prototype body maps uniquely to retail 0x800360C8. Function and referenced global names are the MAP's original names, except sf_camera_xyz_mask_8010941C (no MAP symbol at that address; authored name). Authored C rebuilds all 656 retail bytes."
+    },
+    {
+      "name": "gameCameraSetFollowMaxAcceleration",
+      "scope": "main_core",
+      "address": "0x80036358",
+      "size": 460,
+      "target_sha256": "44e09179ad8b5bf0e01d45c981e810421ae9b61c3fd7cfa1e29cc0a6b531ced9",
+      "source_path": "src/recovered/sf2_game_camera_set_follow_max_acceleration.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002F0F8",
+        "sf_camera_xyz_mask_8010941C": "0x8010941C"
+      },
+      "sf2_prototype_address": "0x800364f4",
+      "sf2_prototype_size": 460,
+      "evidence": "January SYPHON.MAP names gameCameraSetFollowMaxAcceleration at 0x800364f4; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80036358) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names, except sf_camera_xyz_mask_8010941C (no MAP symbol at that address; authored name). Authored C rebuilds all 460 retail bytes."
+    },
+    {
+      "name": "gameCameraSetFollowMaxVelocity",
+      "scope": "main_core",
+      "address": "0x80036524",
+      "size": 460,
+      "target_sha256": "71239cb97b26ebb0ac2ed7531dfe65aa3d09c4b065dab667abfd8f2eeccae00b",
+      "source_path": "src/recovered/sf2_game_camera_set_follow_max_velocity.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002F0F8",
+        "sf_camera_xyz_mask_8010941C": "0x8010941C"
+      },
+      "sf2_prototype_address": "0x800366c0",
+      "sf2_prototype_size": 460,
+      "evidence": "January SYPHON.MAP names gameCameraSetFollowMaxVelocity at 0x800366c0; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80036524) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names, except sf_camera_xyz_mask_8010941C (no MAP symbol at that address; authored name). Authored C rebuilds all 460 retail bytes."
     }
   ]
 }
