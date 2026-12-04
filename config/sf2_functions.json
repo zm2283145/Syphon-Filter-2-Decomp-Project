@@ -35674,6 +35674,38 @@
       "sf2_prototype_address": "0x800366c0",
       "sf2_prototype_size": 460,
       "evidence": "January SYPHON.MAP names gameCameraSetFollowMaxVelocity at 0x800366c0; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80036524) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names, except sf_camera_xyz_mask_8010941C (no MAP symbol at that address; authored name). Authored C rebuilds all 460 retail bytes."
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
+      "scope": "main_core",
+      "address": "0x80028520",
+      "size": 320,
+      "target_sha256": "887f290e9cd6dcd6cfe91801dbe22b2986283591c805df22ccce00dd53c3e590",
+      "source_path": "src/recovered/sf2_egsgeometry_int_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSGeometryINT_PointProjectOnPlaneAlongY": "0x80028100"
+      },
+      "sf2_prototype_address": "0x80028514",
+      "sf2_prototype_size": 320,
+      "evidence": "January SYPHON.MAP names EGSGeometryINT_PointProjectOnPlaneAlongY at 0x80028514; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80028520) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 320 retail bytes."
+    },
+    {
+      "name": "EGSGeometryFIX_PointProjectOnPlaneAlongY",
+      "scope": "main_core",
+      "address": "0x80028660",
+      "size": 320,
+      "target_sha256": "4823ff4ce52a33ed89f015afdfd41f6a54a3dfaf80336e3ce888050fb3bd8826",
+      "source_path": "src/recovered/sf2_egsgeometry_fix_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSGeometryFIX_PointProjectOnPlaneAlongY": "0x80028220"
+      },
+      "sf2_prototype_address": "0x80028654",
+      "sf2_prototype_size": 320,
+      "evidence": "January SYPHON.MAP names EGSGeometryFIX_PointProjectOnPlaneAlongY at 0x80028654; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80028660) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 320 retail bytes."
     }
   ]
 }
