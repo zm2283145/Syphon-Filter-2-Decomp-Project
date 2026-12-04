@@ -38265,6 +38265,27 @@
       "sf2_prototype_address": "0x800852d0",
       "sf2_prototype_size": 1008,
       "evidence": "January SYPHON.MAP names NPCInitSlot at 0x800852d0 (1008 B); no masked byte hit (SF2 retail is 1004 B); it is the second function of the retail gap between GetSortOrder and NPCUninitSlot (MAP order NPCLosCheck, NPCInitSlot), at 0x80086840, with the same callee sequence. Function and global names (target, moveInfo, moveCASInfo, pathInfo, pcPos) are the MAP's original names. Authored C (port of SF3 main-b's match; SF2 target records are 236 bytes) rebuilds all 1004 retail bytes."
+    },
+    {
+      "name": "iWeaponAllocateAnim",
+      "scope": "main_core",
+      "address": "0x80063900",
+      "size": 244,
+      "target_sha256": "fe702b2fb4a764984b813085a23b0f87862fac3e8622e021a382695a2c1e0669",
+      "source_path": "src/recovered/sf2_i_weapon_allocate_anim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mCurWeaponAnimIdx": "0x8011F154",
+        "mWeaponUsed": "0x8012F5AC",
+        "mWeaponAnimPool": "0x8012F534",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x800630f0",
+      "sf2_prototype_size": 244,
+      "evidence": "January SYPHON.MAP names iWeaponAllocateAnim at 0x800630f0; relocation-masked prototype body maps uniquely to retail 0x80063900. Function and referenced global names are the MAP's original names. Authored C rebuilds all 244 retail bytes."
     }
   ]
 }
