@@ -35580,6 +35580,30 @@
       "sf2_prototype_size": 216,
       "map_name": "snd_ProcessEventList",
       "source_provenance": "main-b round 10 (SF3 WIP finished: delta read into the result variable)"
+    },
+    {
+      "name": "iShadowAddIfSlotAvailable",
+      "scope": "main_core",
+      "address": "0x800AF314",
+      "size": 276,
+      "target_sha256": "60f7f7ee43038cef057ffaf6eb2f6152773520128ce8b216dc67d15f83fdc853",
+      "source_path": "src/recovered/shadow_add_if_slot_available.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mShadowPool": "0x8013BB0C",
+        "mShadowRequestList": "0x8011F9D0",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "iShadowAdd": "0x800AF264",
+        "iShadowBuildSlot": "0x800AEEF8"
+      },
+      "sf2_prototype_address": "0x800AD88C",
+      "sf2_prototype_size": 124,
+      "map_name": "iShadowAddIfSlotAvailable",
+      "source_provenance": "main-b round 10 fresh; MAP name by position (proto 0x800AD88C, 124 bytes; retail body larger); callee 0x800AEEF8 authored name iShadowBuildSlot"
     }
   ]
 }
