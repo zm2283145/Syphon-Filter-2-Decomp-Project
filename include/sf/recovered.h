@@ -1879,4 +1879,38 @@ static inline uint8_t iFriendlyEdgeListHasRoom(uint8_t *friendly)
     return 0;
 }
 
+/* ShadowCalculateProjectionMatrix (shadow_calculate_projection_matrix.c): types, rdata constants (names guessed) and
+ * the axis projection helper that the original inlined twice (SF3 main-b port). */
+typedef struct SfSpVec { int32_t x, y, z, pad; } SfSpVec;
+typedef struct SfSpPlane { SfSpVec point; SfSpVec normal; } SfSpPlane;
+typedef struct SfSpMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfSpMatrix;
+/* unprototyped: the definition (sf2_egsgeometry_int_point_project_on_plane_along_y.c) takes void pointers */
+extern uint8_t EGSGeometryINT_PointProjectOnPlaneAlongY();
+extern const SfSpPlane mShadowZeroPlane;
+extern const SfSpVec mShadowAxisY;
+extern const SfSpVec mShadowAxisX;
+extern const SfSpVec mShadowAxisZ;
+extern const SfSpVec mShadowZero;
+
+static inline uint8_t iShadowProjectAxis(SfSpVec *axis, SfSpVec *normal)
+{
+    SfSpPlane plane;
+    int32_t y;
+    uint8_t ok;
+
+    axis->x /= 32;
+    axis->y /= 32;
+    axis->z /= 32;
+    plane = mShadowZeroPlane;
+    plane.normal = *normal;
+    ok = EGSGeometryINT_PointProjectOnPlaneAlongY(axis, &plane, &y);
+    axis->x = axis->x;
+    axis->y = y;
+    axis->z = axis->z;
+    axis->x <<= 5;
+    axis->y <<= 5;
+    axis->z <<= 5;
+    return ok;
+}
+
 #endif
