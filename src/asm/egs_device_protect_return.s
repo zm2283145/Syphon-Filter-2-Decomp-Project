@@ -3,8 +3,8 @@
 # 6880/6896/6900/6904/6908/6914/6915/6916). The SF3 file holds both routines; SF2 splits them so each row links
 # on its own (the partner is EGSDeviceProtectedCall (src/asm/egs_device_protected_call.s)).
 # EGSDeviceProtectedCall / EGSDeviceProtectReturn - SF3 retail SCUS_946.40 0x800111B0..0x800112FB (212 + 120 bytes).
-# The module continues with _patch1Array (0x800112FC, 48 zero bytes, a data buffer inside .text that is left out of the
-# code count - config/main_code_exclusions.json) and _Patch1 (src/asm/patch1.s). All four names and sizes are from the
+# The module continues with _patch1Array (0x800112FC, 48 zero bytes, a data buffer inside .text; SF2 credits it as
+# neither C nor assembly and does not exclude it from the code denominator) and _Patch1 (src/asm/patch1.s). All four names and sizes are from the
 # SF2 prototype SYPHON.MAP, same order and sizes in SF2.
 #
 # Judged hand-written assembly: EGSDeviceProtectedCall saves every s-register plus fp AND its argument registers a0-a3,
