@@ -37978,6 +37978,53 @@
       "sf2_prototype_address": "0x8004b04c",
       "sf2_prototype_size": 1044,
       "evidence": "January SYPHON.MAP names iTargetProbAiming at 0x8004b04c; relocation-masked prototype body maps uniquely to retail 0x8004B5C8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1044 retail bytes."
+    },
+    {
+      "name": "checkStreamReadyCallback",
+      "scope": "main_core",
+      "address": "0x800266D4",
+      "size": 288,
+      "target_sha256": "b69de71555ad8969099d8074202e4059850de394e74afe930baecd9084a528c9",
+      "source_path": "src/recovered/sf2_check_stream_ready_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CdSync": "0x800F5D48",
+        "gCheckStreamReadyCallbackID": "0x8011EE5C",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x8002277C",
+        "gStreamFilePointer": "0x8011EE4C",
+        "CdControl": "0x800F5DB0",
+        "gPlaySoundOnlyFlag": "0x8011EE51",
+        "CdRead2": "0x800F7808",
+        "fileCallErrorCallback": "0x800266AC",
+        "EGSFileStreamPause": "0x80026910",
+        "gCheckEndOfStreamCallbackID": "0x8011EE58",
+        "checkEndOfStreamCallback": "0x800267F4",
+        "EGSDeviceCounterSetPeriodicCallback": "0x800226D4",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x800266a4",
+      "sf2_prototype_size": 288,
+      "evidence": "January SYPHON.MAP names checkStreamReadyCallback at 0x800266a4; relocation-masked prototype body maps uniquely to retail 0x800266D4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
+    },
+    {
+      "name": "EGSQuatSlerpInfoResetStartAndEnd",
+      "scope": "main_core",
+      "address": "0x80029194",
+      "size": 572,
+      "target_sha256": "6f0a66a3632ecf790ec98933b9886bb211bdcee71cd884624bb67a7449126563",
+      "source_path": "src/recovered/sf2_egsquat_slerp_info_reset_start_and_end.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathArccos": "0x800295D4",
+        "rsin": "0x800F6574"
+      },
+      "sf2_prototype_address": "0x80029188",
+      "sf2_prototype_size": 572,
+      "evidence": "January SYPHON.MAP names EGSQuatSlerpInfoResetStartAndEnd at 0x80029188; relocation-masked prototype body maps uniquely to retail 0x80029194. Function and referenced global names are the MAP's original names. Authored C rebuilds all 572 retail bytes."
     }
   ]
 }
