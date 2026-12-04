@@ -3362,7 +3362,13 @@ raw incoming-field gates, with no C/profile/API or emitted48 claim.
 
 The unpublished ChatGPT and Claude handoff exports were reviewed against
 published base `23f26fe4f8a9d6edb7d43828496afc991c4abd60`, not accepted on
-their publication claims. The accepted unchanged-source subset adds 17 MAIN
+their publication claims. During verification, external commit `7aedd467`
+published the ChatGPT batch. Reconciliation preserves that commit and all its
+source files: seven already-public eligible entries are retained without
+double credit, eleven additional entries add 2,924 bytes, and eight
+unsupported mission rows lose 4,568 bytes of coverage. The net change from
+that incoming head is -1,644 code bytes, not a new eighteen-function batch.
+The accepted unchanged-source subset relative to `23f26fe` contains 17 MAIN
 entries: seven C routines (2,852 bytes) and ten original hand-written assembly
 reconstructions (2,600 bytes). A separate MOSCOW3 C callback adds 240 mission
 bytes. These 18 entries add **5,692 code bytes and zero data bytes**.
@@ -3391,7 +3397,7 @@ Every proposed entry first matched its complete native target with unchanged
 source and recipe. Exactness alone was insufficient: the complete emitted
 allocations were independently compared with historical holds, current native
 roots, and each other in their actual image or module namespace. Intersecting
-proposals remain private and unregistered; none was cropped, retuned, or given
+proposals remain uncredited and unregistered; none was cropped, retuned, or given
 credit because only its function symbol matched. January-only allocations
 remain separate from actual-retail allocations.
 
@@ -3401,6 +3407,8 @@ source are preserved; neither the proposed handler nor its companion rename
 gets new credit. GARAGE, TRAIN2 and SLUMS2 proposals similarly remain pending
 where full emissions intersect other retained roots. All historical
 Cheat/CAS/parachute first nonmatches and native-only holds remain independent.
+The eight mission source files already published by `7aedd467` are retained
+unchanged without coverage; the other 23 new MAIN proposals remain private.
 
 The accepted sources are verified by the repository's actual retail,
 SDK-library, data, host-guard and report workflow with one matching worker.

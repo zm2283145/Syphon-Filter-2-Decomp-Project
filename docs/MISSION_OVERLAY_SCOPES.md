@@ -133,8 +133,10 @@ routine hashes are pinned in the function ledger and checked against the
 authenticated archive extraction. The routine's minimum pointer views are
 matching interfaces, not an original type, ownership, or callback-ABI claim.
 
-The other eight proposed mission routines remain private and unregistered
-because complete emissions intersect retained allocations. For example,
+The other eight proposed mission routines remain unregistered and uncredited
+because complete emissions intersect retained allocations. Their source was
+published separately by `7aedd467` during verification and is retained unchanged;
+its presence in `src/recovered/` does not confer coverage. For example,
 GARAGE FirstAction emits 1,360 bytes for a 1,356-byte function, reaching four
 bytes into the existing flag setter. GARAGE ReferenceAction emits 1,504 bytes
 for 1,496 native bytes, overlapping the proposed destroyed callback; TRAIN2's

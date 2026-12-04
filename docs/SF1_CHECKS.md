@@ -960,3 +960,27 @@ zero new hits. Its source ledger was current; SF1 remained read-only.
 Before the mission-category handoff report, SF1 continuation `4ed5220` had
 226 exact functions, 24 unique SF2 main-code hits, and zero new hits. Its
 source ledger was current; SF1 remained read-only.
+
+## December 3 shared assembly round
+
+The following are the incoming publisher's historical selected-byte/reuse
+observations. The December 4 complete-allocation reconciliation retains the
+six eligible assembly entries, but unregisters eight mission entries
+without deleting their source. Its current mission coverage is
+8,600/15,128, not full reviewed GARAGE/TRAIN2/SLUMS2 coverage.
+
+At SF1 `d7f36da`, the reuse check found 898 exact SF1 functions, 40 unique
+raw-byte hits in SF2 retail main code, and six hits not yet registered here.
+The six are GTE display routines totaling 2,528 bytes. Their SF1 sources are
+labeled hand-written assembly reconstructions, themselves derived from SF3,
+and were independently assembled and linked at the SF2 retail addresses.
+They are recorded as `main_asm`, not C decompilation. The subsequent check
+against SF1 `1ec3e0a` found the same 40 unique hits and zero unregistered
+hits. SF1 was read-only throughout.
+
+After the TRAIN2, MOSCOW3, SLUMS2 and GARAGE mission-overlay C rounds,
+the check against SF1 `db42044` still found 898 exact SF1 functions,
+40 unique SF2 retail main-code hits and zero unregistered hits. The
+per-round metadata is under ignored `local/investigation/sf1_after_*.json`.
+After full reviewed GARAGE code was matched, SF1 `fbc141f` still had 898 exact
+functions, 40 unique SF2 retail main-code hits and zero unregistered hits.
