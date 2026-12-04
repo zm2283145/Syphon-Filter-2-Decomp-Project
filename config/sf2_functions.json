@@ -37448,6 +37448,29 @@
       "sf2_prototype_size": 224,
       "map_name": "HotboxInit",
       "source_provenance": "Ported unchanged from SF3 integrator hotbox_init.c"
+    },
+    {
+      "name": "UseAddUseString",
+      "scope": "main_core",
+      "address": "0x800AAB28",
+      "size": 336,
+      "target_sha256": "4d90c0995d6f4030eba6ddc562f772614d305523f3f68ff07213c478badffd7a",
+      "source_path": "src/recovered/use_add_use_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "HotboxIDMatchToObjectID": "0x800A541C",
+        "gMultiPlayerFlag_far": "0x8011F624",
+        "sf_use_string_list_npc": "0x8012A3D8",
+        "mScriptedCamInUse_far": "0x8011F5E0",
+        "iUseSetUseString": "0x800AA914"
+      },
+      "sf2_prototype_address": "0x800A8D44",
+      "sf2_prototype_size": 440,
+      "map_name": "UseAddUseString",
+      "source_provenance": "Ported from SF3 integrator use_add_use_string.c; SF2 player struct 0x55C (player 2 index 0x157), use-string list +0x3C0, player-2 list = npc list + 0xAB8"
     }
   ]
 }
