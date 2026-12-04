@@ -28,17 +28,18 @@ and comparison evidence; the retail game remains the target.
   these also match an SF1 mapped interval byte for byte. These are research
   leads requiring code-boundary and caller validation before naming retail
   functions.
-- Twenty-six SF1 reconstructed C routines have now been compiled for SF2 with the
+- An early batch of twenty-six SF1 reconstructed C routines was compiled for SF2 with the
   pinned PS1 toolchain and checked against SF2 retail bytes: **1,416 exact main
   executable bytes** in twenty-five routines and **52 exact `INIT.OVL` bytes** in one.
   See [the shared-code batch](docs/SHARED_CODE.md).
-- Eighty-four SF3 reconstructed C routines were independently compiled at their SF2
+- An early batch of eighty-four SF3 reconstructed C routines was independently compiled at their SF2
   retail addresses and matched both discs exactly, adding **5,504 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- Source-built retail matches now total **29,960 main executable bytes** and
-  **20,056 shared overlay code bytes**, plus **40 mission-overlay code bytes**.
-  See [the SF2 core batch](docs/SF2_CORE.md), [the shared-overlay matches](docs/OVERLAY_MATCHES.md)
-  and [the mission match](docs/MISSION_OVERLAY_SCOPES.md).
+- Later source matches cover more of the main executable, shared overlays,
+  mission overlays, and data. The [checked report](config/progress/SCUS_944.51_MAIN/report.json)
+  carries the current byte counts. See [the SF2 core batch](docs/SF2_CORE.md),
+  [the shared-overlay matches](docs/OVERLAY_MATCHES.md), and
+  [mission scopes](docs/MISSION_OVERLAY_SCOPES.md).
 
 After each matching round, run the [SF1 reuse check](docs/SF1_CHECKS.md) and
 [SF3 reuse check](docs/SF3_CHECKS.md) to identify newly shared retail bytes.
@@ -51,19 +52,20 @@ results, evidence levels, and next steps.
 The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
 tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
 categories, four shared-overlay file categories, and 22 partial mission-overlay
-file categories. The main category covers **1,017,820 bytes** with **29,960**
-reproduced by authored C (about **2.944%**). Overlay code covers **162,596
-reviewed bytes**, with **20,096 matched**; overlay data covers **6,196 reviewed
-bytes**, with **2,032 matched**. The mission categories include only one
-reviewed native routine and a four-byte ID per file, except GARAGE's two adjacent
-reviewed routines; its 40-byte zero-gated flag setter is now matched from C.
+file categories. The [checked report](config/progress/SCUS_944.51_MAIN/report.json)
+is the current source of exact byte counts. Hand-written assembly is identified
+in the `main_asm` view and remains separate from C progress. Mission categories
+track reviewed complete routines and a four-byte ID per file; the reviewed code
+coverage differs by file.
 Unrecovered bytes remain in each denominator; unresolved data and BSS are
 excluded. Main-code function entries are an estimate from
 direct-call targets and exact matches. See [tracker setup](docs/BYTEMATCH.md),
 [main-code evidence](docs/RETAIL_CODE_SCOPE.md), and [overlay boundaries](docs/OVERLAY_CODE_SCOPE.md).
 See [mission scopes](docs/MISSION_OVERLAY_SCOPES.md) and the
-[current AI handoff](docs/HANDOFF_2026-12-02.md) for the extracted FOG modules,
-verification commands, and next work.
+[earlier AI handoff](docs/HANDOFF_2026-12-02.md) for the extracted FOG modules
+and verification commands.
+The [GitHub Copilot handoff](docs/GITHUB_COPILOT_HANDOFF.md) records the latest
+verified batch and remaining investigated routines.
 The [overlay RAM mapping](docs/OVERLAY_RUNTIME_MAPPING.md) records static
 load-address inferences and their remaining verification work.
 
@@ -73,7 +75,7 @@ are not tracked in this repository.
 
 ## Repository policy
 
-Only authored C, documentation, tools, and report metadata are tracked. The source archives, disc
+Only authored source, documentation, tools, and report metadata are tracked. The source archives, disc
 images, extracted game files, linker maps, assets, and generated analysis remain
 local and ignored by Git. Nothing from the game discs is needed to clone this
 repository.

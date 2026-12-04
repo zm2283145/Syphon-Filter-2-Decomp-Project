@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 38.430862,
+    "fuzzy_match_percent": 39.09637,
     "total_code": "1102312",
-    "matched_code": "423628",
-    "matched_code_percent": 38.430862,
+    "matched_code": "430964",
+    "matched_code_percent": 39.096375,
     "total_data": "207312",
     "matched_data": "207218",
     "matched_data_percent": 99.95466,
-    "total_functions": 2828,
-    "matched_functions": 2245,
-    "matched_functions_percent": 79.38473,
-    "total_units": 2951
+    "total_functions": 2833,
+    "matched_functions": 2260,
+    "matched_functions_percent": 79.77409,
+    "total_units": 2966
   },
   "units": [
     {
@@ -5935,45 +5935,136 @@
       }
     },
     {
-      "name": "Unrecovered_8001AAE8_8001BA68",
+      "name": "EGSDisplaySetupGTE_SP",
       "measures": {
-        "total_code": "3968",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "700",
+        "matched_code": "700",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3968",
+          "size": "700",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8001AAE8",
+          "name": "EGSDisplaySetupGTE_SP",
           "size": "700",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/asm/egs_display_setup_gte_sp.s",
+        "progress_categories": [
+          "main_code",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8001ADA4_8001B380",
+      "measures": {
+        "total_code": "1500",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1500",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8001ADA4",
           "size": "1500",
           "metadata": {},
-          "address": "700"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iegsSetupGTE_800D2168",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "700",
+        "matched_code": "700",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8001B380",
+          "name": ".text",
           "size": "700",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iegsSetupGTE_800D2168",
+          "size": "700",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2200"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/asm/iegs_setup_gte_800d2168.s",
+        "progress_categories": [
+          "main_code",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8001B63C_8001BA68",
+      "measures": {
+        "total_code": "1068",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1068",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8001B63C",
           "size": "1068",
           "metadata": {},
-          "address": "2900"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -6294,18 +6385,18 @@
       }
     },
     {
-      "name": "Unrecovered_8001C828_800205E4",
+      "name": "Unrecovered_8001C828_8001D17C",
       "measures": {
-        "total_code": "15804",
+        "total_code": "2388",
         "matched_data_percent": 100.0,
-        "total_functions": 16,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15804",
+          "size": "2388",
           "metadata": {}
         }
       ],
@@ -6315,96 +6406,303 @@
           "size": "2388",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "EGSDisplaySetupGTENoLight",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "476",
+        "matched_code": "476",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8001D17C",
+          "name": ".text",
           "size": "476",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplaySetupGTENoLight",
+          "size": "476",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2388"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/asm/egs_display_setup_gte_no_light.s",
+        "progress_categories": [
+          "main_code",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8001D358_8001D5EC",
+      "measures": {
+        "total_code": "660",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "660",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8001D358",
           "size": "436",
           "metadata": {},
-          "address": "2864"
+          "address": "0"
         },
         {
           "name": "Unknown_8001D50C",
           "size": "224",
           "metadata": {},
-          "address": "3300"
-        },
+          "address": "436"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iegsLoadGTEMatrix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "72",
+        "matched_code": "72",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8001D5EC",
+          "name": ".text",
           "size": "72",
-          "metadata": {},
-          "address": "3524"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "Unknown_8001D634",
-          "size": "156",
+          "name": "iegsLoadGTEMatrix",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3596"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/asm/iegs_load_gte_matrix.s",
+        "progress_categories": [
+          "main_code",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "iegsAddColorSaturate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iegsAddColorSaturate",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/asm/iegs_add_color_saturate.s",
+        "progress_categories": [
+          "main_code",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8001D6D0_8001F498",
+      "measures": {
+        "total_code": "7624",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "7624",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8001D6D0",
           "size": "456",
           "metadata": {},
-          "address": "3752"
+          "address": "0"
         },
         {
           "name": "Unknown_8001D898",
           "size": "432",
           "metadata": {},
-          "address": "4208"
+          "address": "456"
         },
         {
           "name": "Unknown_8001DA48",
           "size": "4276",
           "metadata": {},
-          "address": "4640"
+          "address": "888"
         },
         {
           "name": "Unknown_8001EAFC",
           "size": "1896",
           "metadata": {},
-          "address": "8916"
+          "address": "5164"
         },
         {
           "name": "Unknown_8001F264",
           "size": "124",
           "metadata": {},
-          "address": "10812"
+          "address": "7060"
         },
         {
           "name": "Unknown_8001F2E0",
           "size": "292",
           "metadata": {},
-          "address": "10936"
+          "address": "7184"
         },
         {
           "name": "Unknown_8001F404",
           "size": "148",
           "metadata": {},
-          "address": "11228"
-        },
+          "address": "7476"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "iegsDisplay_800D5824",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "424",
+        "matched_code": "424",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8001F498",
+          "name": ".text",
           "size": "424",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iegsDisplay_800D5824",
+          "size": "424",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "11376"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/asm/iegs_display_800d5824.s",
+        "progress_categories": [
+          "main_code",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8001F640_800205E4",
+      "measures": {
+        "total_code": "4004",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "4004",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8001F640",
           "size": "388",
           "metadata": {},
-          "address": "11800"
+          "address": "0"
         },
         {
           "name": "Unknown_8001F7C4",
           "size": "3616",
           "metadata": {},
-          "address": "12188"
+          "address": "388"
         }
       ],
       "metadata": {
@@ -99771,11 +100069,16 @@
       }
     },
     {
-      "name": "UnrecoveredMission_GARAGE_Code_00040_0058C",
+      "name": "SF2Mission_GarageFirstAction",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1356",
+        "matched_code": "1356",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -99783,24 +100086,26 @@
         {
           "name": ".text",
           "size": "1356",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_GARAGE_Code_00040_0058C",
+          "name": "SF2Mission_GarageFirstAction",
           "size": "1356",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/mission_garage_first_action.c",
         "progress_categories": [
           "overlays",
           "overlay_garage",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -99844,36 +100149,203 @@
       }
     },
     {
-      "name": "UnrecoveredMission_GARAGE_Code_005B4_00F64",
+      "name": "SF2Mission_GarageReferenceAction",
       "measures": {
-        "total_code": "2480",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1496",
+        "matched_code": "1496",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2480",
+          "size": "1496",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_GARAGE_Code_005B4_00F64",
-          "size": "2480",
+          "name": "SF2Mission_GarageReferenceAction",
+          "size": "1496",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/mission_garage_reference_action.c",
         "progress_categories": [
           "overlays",
           "overlay_garage",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
+      }
+    },
+    {
+      "name": "iGarageDamageDestroyedCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "368",
+        "matched_code": "368",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "368",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iGarageDamageDestroyedCallback",
+          "size": "368",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_garage_damage_destroyed_callback.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_garage",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "SF2Mission_GarageNearAction",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "164",
+        "matched_code": "164",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF2Mission_GarageNearAction",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_garage_near_action.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_garage",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "SF2Mission_GarageEvent18Action",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "140",
+        "matched_code": "140",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "140",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF2Mission_GarageEvent18Action",
+          "size": "140",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_garage_event18_action.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_garage",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "iGarageFinishInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "312",
+        "matched_code": "312",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iGarageFinishInit",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_garage_finish_init.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_garage",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -100694,9 +101166,49 @@
       }
     },
     {
-      "name": "UnrecoveredMission_MOSCOW3_Code_00028_006EC",
+      "name": "iMoscow3DamageDestroyedCallback",
       "measures": {
-        "total_code": "1732",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iMoscow3DamageDestroyedCallback",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_moscow3_damage_destroyed_callback.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_moscow3",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredMission_MOSCOW3_Code_00118_006EC",
+      "measures": {
+        "total_code": "1492",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -100705,14 +101217,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1732",
+          "size": "1492",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_MOSCOW3_Code_00028_006EC",
-          "size": "1732",
+          "name": "UnrecoveredMission_MOSCOW3_Code_00118_006EC",
+          "size": "1492",
           "metadata": {},
           "address": "0"
         }
@@ -100863,11 +101375,16 @@
       }
     },
     {
-      "name": "UnrecoveredMission_SLUMS2_Code_00028_001AC",
+      "name": "iSlums2ParticleTimerCallback",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "388",
+        "matched_code": "388",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -100875,24 +101392,26 @@
         {
           "name": ".text",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_SLUMS2_Code_00028_001AC",
+          "name": "iSlums2ParticleTimerCallback",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/mission_slums2_particle_timer_callback.c",
         "progress_categories": [
           "overlays",
           "overlay_slums2",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -101312,11 +101831,16 @@
       }
     },
     {
-      "name": "UnrecoveredMission_TRAIN2_Code_0007C_001D4",
+      "name": "iTrain2DamageDestroyedCallback",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "344",
+        "matched_code": "344",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -101324,24 +101848,26 @@
         {
           "name": ".text",
           "size": "344",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_TRAIN2_Code_0007C_001D4",
+          "name": "iTrain2DamageDestroyedCallback",
           "size": "344",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/mission_train2_damage_destroyed_callback.c",
         "progress_categories": [
           "overlays",
           "overlay_train2",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -108538,33 +109064,33 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 45.418373,
+        "fuzzy_match_percent": 45.720974,
         "total_code": "835424",
-        "matched_code": "379436",
-        "matched_code_percent": 45.418377,
+        "matched_code": "381964",
+        "matched_code_percent": 45.720978,
         "matched_data_percent": 100.0,
         "total_functions": 2359,
-        "matched_functions": 1929,
-        "matched_functions_percent": 81.77194,
+        "matched_functions": 1935,
+        "matched_functions_percent": 82.02628,
         "complete_data_percent": 100.0,
-        "total_units": 2218
+        "total_units": 2228
       }
     },
     {
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 16.558256,
+        "fuzzy_match_percent": 18.359762,
         "total_code": "266888",
-        "matched_code": "44192",
-        "matched_code_percent": 16.558256,
+        "matched_code": "49000",
+        "matched_code_percent": 18.35976,
         "total_data": "16620",
         "matched_data": "16532",
         "matched_data_percent": 99.47052,
-        "total_functions": 469,
-        "matched_functions": 316,
-        "matched_functions_percent": 67.3774,
-        "total_units": 530
+        "total_functions": 474,
+        "matched_functions": 325,
+        "matched_functions_percent": 68.5654,
+        "total_units": 535
       }
     },
     {
@@ -108775,15 +109301,15 @@
       "id": "overlay_garage",
       "name": "GARAGE.OVL (partial scope)",
       "measures": {
-        "fuzzy_match_percent": 2.9352226,
+        "fuzzy_match_percent": 100.0,
         "total_code": "3952",
-        "matched_code": "116",
-        "matched_code_percent": 2.9352226,
+        "matched_code": "3952",
+        "matched_code_percent": 100.0,
         "total_data": "4",
-        "total_functions": 4,
-        "matched_functions": 2,
-        "matched_functions_percent": 50.0,
-        "total_units": 5,
+        "total_functions": 8,
+        "matched_functions": 8,
+        "matched_functions_percent": 100.0,
+        "total_units": 9,
         "matched_data": "0",
         "matched_data_percent": 0.0
       }
@@ -108911,15 +109437,15 @@
       "id": "overlay_moscow3",
       "name": "MOSCOW3.OVL (partial scope)",
       "measures": {
-        "fuzzy_match_percent": 3.5634744,
+        "fuzzy_match_percent": 16.926504,
         "total_code": "1796",
-        "matched_code": "64",
-        "matched_code_percent": 3.5634744,
+        "matched_code": "304",
+        "matched_code_percent": 16.926502,
         "total_data": "4",
-        "total_functions": 2,
-        "matched_functions": 1,
-        "matched_functions_percent": 50.0,
-        "total_units": 3,
+        "total_functions": 3,
+        "matched_functions": 2,
+        "matched_functions_percent": 66.66667,
+        "total_units": 4,
         "matched_data": "0",
         "matched_data_percent": 0.0
       }
@@ -108945,14 +109471,14 @@
       "id": "overlay_slums2",
       "name": "SLUMS2.OVL (partial scope)",
       "measures": {
-        "fuzzy_match_percent": 68.50649,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1232",
-        "matched_code": "844",
-        "matched_code_percent": 68.50649,
+        "matched_code": "1232",
+        "matched_code_percent": 100.0,
         "total_data": "4",
         "total_functions": 5,
-        "matched_functions": 4,
-        "matched_functions_percent": 80.0,
+        "matched_functions": 5,
+        "matched_functions_percent": 100.0,
         "total_units": 6,
         "matched_data": "0",
         "matched_data_percent": 0.0
@@ -108979,14 +109505,14 @@
       "id": "overlay_train2",
       "name": "TRAIN2.OVL (partial scope)",
       "measures": {
-        "fuzzy_match_percent": 45.91195,
+        "fuzzy_match_percent": 100.0,
         "total_code": "636",
-        "matched_code": "292",
-        "matched_code_percent": 45.91195,
+        "matched_code": "636",
+        "matched_code_percent": 100.0,
         "total_data": "4",
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.66667,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
         "total_units": 4,
         "matched_data": "0",
         "matched_data_percent": 0.0
@@ -109452,16 +109978,16 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 16.558256,
+        "fuzzy_match_percent": 18.359762,
         "total_code": "266888",
-        "matched_code": "44192",
-        "matched_code_percent": 16.558256,
+        "matched_code": "49000",
+        "matched_code_percent": 18.35976,
         "matched_data_percent": 100.0,
-        "total_functions": 469,
-        "matched_functions": 316,
-        "matched_functions_percent": 67.3774,
+        "total_functions": 474,
+        "matched_functions": 325,
+        "matched_functions_percent": 68.5654,
         "complete_data_percent": 100.0,
-        "total_units": 469
+        "total_units": 474
       }
     },
     {
@@ -109555,15 +110081,15 @@
       "name": "Main executable code matched as hand-written assembly (src/asm)",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "14088",
-        "matched_code": "14088",
+        "total_code": "16616",
+        "matched_code": "16616",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 37,
-        "matched_functions": 37,
+        "total_functions": 43,
+        "matched_functions": 43,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 37
+        "total_units": 43
       }
     },
     {

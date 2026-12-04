@@ -2,39 +2,39 @@
 
 SF2 retail stores mission-specific `.OVL` files inside `.FOG` archives.
 The tracker has one category per distinct overlay, with reviewed complete native
-MIPS routines and its four-byte mission ID. These are **partial**
-scopes: only GARAGE's 40-byte zero-gated flag setter has a source match; all unreviewed code/data, zero-filled
-header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
+MIPS routines and its four-byte mission ID. These are **partial** scopes:
+source matches cover only the listed reviewed code intervals; unreviewed code/data,
+zero-filled header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 `ARENA1.OVL`; three FOG archives share `GULAG.OVL`. Each is counted once.
 
-| Overlay category | Canonical retail FOG | Code interval | Code bytes | ID bytes | Instances |
-| --- | --- | --- | ---: | ---: | ---: |
-| `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xA8)` | 128 | 4 | 1 |
-| `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2D4)` | 652 | 4 | 1 |
-| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 4 | 20 |
-| `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0x98)` | 112 | 4 | 1 |
-| `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xA4)` | 124 | 4 | 1 |
-| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x174)` | 316 | 4 | 1 |
-| `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0xCC)` | 116 | 4 | 1 |
-| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0x5B4)` | 1396 | 4 | 1 |
-| `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 4 | 3 |
-| `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x250)` | 544 | 4 | 1 |
-| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x1FC)` | 468 | 4 | 1 |
-| `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xA4)` | 124 | 4 | 1 |
-| `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 4 | 1 |
-| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x118)` | 240 | 4 | 1 |
-| `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 4 | 1 |
-| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x1AC)` | 388 | 4 | 1 |
-| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x15C)` | 260 | 4 | 1 |
-| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x7C)` | 68 | 4 | 1 |
-| `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0xB0)` | 136 | 4 | 1 |
+| Overlay category | Canonical retail FOG | Reviewed code interval | Reviewed code bytes | Matched code bytes | ID bytes | Instances |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xD0)` | 168 | 168 | 4 | 1 |
+| `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2E8)` | 672 | 672 | 4 | 1 |
+| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 60 | 4 | 20 |
+| `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0xC0)` | 152 | 152 | 4 | 1 |
+| `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xBC)` | 148 | 148 | 4 | 1 |
+| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x304)` | 716 | 716 | 4 | 1 |
+| `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 8 | 4 | 1 |
+| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x68C)` | 1588 | 1588 | 4 | 1 |
+| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 3952 | 4 | 1 |
+| `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 4 | 3 |
+| `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 4 | 1 |
+| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x678)` | 1608 | 1608 | 4 | 1 |
+| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 92 | 4 | 1 |
+| `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 8 | 4 | 1 |
+| `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xCC)` | 164 | 164 | 4 | 1 |
+| `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 40 | 4 | 1 |
+| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 304 | 4 | 1 |
+| `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 8 | 4 | 1 |
+| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 1232 | 4 | 1 |
+| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x528)` | 1232 | 1232 | 4 | 1 |
+| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 4 | 1 |
+| `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 4 | 1 |
 
-**Total:** 5,212 reviewed code bytes and 88 ID bytes across 22 categories;
-40 source-matched code bytes and zero matched ID bytes. Each file has one reviewed
-routine except GARAGE, whose two adjacent complete routines are partitioned separately.
+**Total:** 15,128 reviewed code bytes, 13,168 source-matched code bytes,
+and 88 unmatched mission ID bytes across 22 categories. The intervals remain
+partial where native code or data boundaries have not been reviewed.
 
 The full file and interval SHA-256 hashes, sector positions, and all repeated
 instances are pinned in [`config/mission_overlay_scope.json`](../config/mission_overlay_scope.json).
@@ -56,11 +56,12 @@ boundaries need separate review before their bytes enter the denominator.
 
 ## Module-separated C matching
 
-`config/mission_overlay_functions.json` is the C ledger for these modules. The
-first source match is independently authored `SF2Mission_GarageSetFlagIfZero`,
-the complete 40-byte routine at GARAGE `[0x58C, 0x5B4)`. It extends that module's
-reviewed code scope by exactly 40 bytes. The preceding 1,356 bytes remain
-target-only, as do the other mission modules and every mission ID.
+`config/mission_overlay_functions.json` is the C ledger for these modules.
+The first source match was independently authored `SF2Mission_GarageSetFlagIfZero`,
+the complete 40-byte routine at GARAGE `[0x58C, 0x5B4)`. It extended that module's
+reviewed code scope by exactly 40 bytes. Subsequent authored C now covers all
+3,952 reviewed GARAGE code bytes, including the preceding 1,356-byte routine.
+Uncredited intervals in other missions and every mission ID remain target-only.
 
 A future row uses `scope: "mission_overlay"`, the canonical `MISSION/<ID>.OVL`
 `target_file`, complete `target_file_sha256`, file offset, size, target hash,
