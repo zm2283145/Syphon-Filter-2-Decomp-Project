@@ -35522,6 +35522,21 @@
       "sf2_prototype_size": 476,
       "map_name": "snd_PitchBend",
       "source_provenance": "Port of SF3 main-b snd_pitch_bend.c (9dc6b9c); SYPHON.MAP snd_PitchBend 0x800FC458 same size"
+    },
+    {
+      "name": "snd_PanSweepEventProc",
+      "scope": "main_core",
+      "address": "0x800FB304",
+      "size": 448,
+      "target_sha256": "52cf12da89eea517dc52290e9baa8af3f135f1f3020ce2276bea1617c281171f",
+      "source_path": "src/recovered/snd_pan_sweep_event_proc.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_IsSoundPlaying": "0x800FA560",
+        "snd_SetSoundVolPan": "0x800FA8D8"
+      },
+      "source_provenance": "Port of SF3 snd_pan_sweep_event_proc.c (23e382f); AUTHORED name (no SYPHON.MAP counterpart: prototype snd_GetTickRate is followed directly by snd_SetSoundNoteFine)"
     }
   ]
 }
