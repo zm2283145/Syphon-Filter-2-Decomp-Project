@@ -263,7 +263,8 @@ def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, a
         raise ValueError(f"Unsupported compiler: {compiler}")
     subprocess.run(
         [f"local/toolchain/{compiler}/cc1", "-quiet", "-O2", "-G8",
-         "-mips1", "-mcpu=3000", "-msoft-float", relative(pp_path),
+         "-mips1", "-mcpu=3000", "-msoft-float", *function.get("compiler_extra_flags", []),
+         relative(pp_path),
          "-o", relative(asm_path)], cwd=ROOT, check=True
     )
     ld_path.write_text(
@@ -369,6 +370,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
                 pp_path.read_text(encoding="utf-8"), function.get("compiler", "gcc-2.7.2-cdk"),
                 function.get("assembler_flags", []), function.get("linker_symbols", {}),
                 address, name, TOOL_FINGERPRINT]
+                + ([function["compiler_extra_flags"]] if "compiler_extra_flags" in function else [])
                 + ([function["absolute_symbols"]] if "absolute_symbols" in function else [])
                 + ([function["rdata_address"]] if "rdata_address" in function else [])).encode())
         if cache is not None and (cache / "function.elf").exists():
