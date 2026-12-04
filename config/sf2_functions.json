@@ -36659,7 +36659,7 @@
       "sf2_prototype_address": "0x800110fc",
       "sf2_prototype_size": 212,
       "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x800110E0 (212 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
+      "hand_written_evidence": "SF2 retail 0x800110E0 (212 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data and is credited neither as C nor as assembly (not excluded from the denominator).",
       "source_provenance": "Ported from SF3 main-a src/asm/egs_device_protected_call.s (split per routine); SYPHON.MAP name (prototype 0x800110fc)."
     },
     {
@@ -36674,7 +36674,7 @@
       "sf2_prototype_address": "0x800111d0",
       "sf2_prototype_size": 120,
       "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x800111B4 (120 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
+      "hand_written_evidence": "SF2 retail 0x800111B4 (120 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data and is credited neither as C nor as assembly (not excluded from the denominator).",
       "source_provenance": "Ported from SF3 main-a src/asm/egs_device_protected_call.s (split per routine); SYPHON.MAP name (prototype 0x800111d0)."
     },
     {
@@ -36691,7 +36691,7 @@
       "sf2_prototype_address": "0x80011278",
       "sf2_prototype_size": 88,
       "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x8001125C (88 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (_patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses)); SF3 judgement: non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
+      "hand_written_evidence": "SF2 retail 0x8001125C (88 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (_patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses)); SF3 judgement: non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s; in SF2 the _patch1Array zero buffer (0x8001122C-0x8001125B, 48 B) is in-text data and is credited neither as C nor as assembly (not excluded from the denominator).",
       "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80011278)."
     },
     {
@@ -37327,26 +37327,6 @@
       "sf2_prototype_size": 948,
       "map_name": "iCollisionGobjUpdateInAir",
       "source_provenance": "Adapted from SF3 main-b collision_gobj_update_in_air.c: SF2 adds the level 5/6 class-8 face message tail; no spare 16-byte slot (SF2 has 32 bytes of outgoing args)"
-    },
-    {
-      "name": "EGSDisplayPointSourceOff",
-      "scope": "main_core",
-      "address": "0x800175DC",
-      "size": 72,
-      "target_sha256": "789ac96ec1b7003ad1995f1dd1a77d321331ca9431721efb859a83c58ab6d32b",
-      "source_path": "src/recovered/sf2_egsdisplay_point_source_off.c",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "--dont-force-G0"
-      ],
-      "linker_symbols": {
-        "gPointSourceList": "0x8011ECA4",
-        "EGSListRemove": "0x80025D3C",
-        "_gp": "0x8011EC64"
-      },
-      "sf2_prototype_address": "0x8001754c",
-      "sf2_prototype_size": 72,
-      "evidence": "January SYPHON.MAP names EGSDisplayPointSourceOff at 0x8001754C; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x800175DC) is assigned by prototype order (EGSDisplayPointSourceOff 0x8001754C before EGSDisplayFlashlightOff 0x80017664) and its gp+64 global is gPointSourceList (InitPointSources reads the same address). Authored C rebuilds all 72 retail bytes. (Corrects the earlier row that named this copy EGSDisplayFlashlightOff.)"
     },
     {
       "name": "EGSQuatSlerp",
