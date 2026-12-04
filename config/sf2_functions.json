@@ -35748,6 +35748,44 @@
       "sf2_prototype_size": 484,
       "map_name": "LOSVerifyHits",
       "source_provenance": "main-b round 10: SF2 version of SF3 LOSProcessHits + LOSVerifyHits (assets agent los_process_hits.c), SYPHON.MAP name by position; GTELOSFinish callee renamed LOSProcessHits -> LOSVerifyHits"
+    },
+    {
+      "name": "SwapExec",
+      "scope": "main_core",
+      "address": "0x800A41AC",
+      "size": 676,
+      "target_sha256": "4849991262df54596f198e95637133e231afa054cfc61b84e903cc329610b3a1",
+      "source_path": "src/recovered/swap_exec.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentDisc,gMovieCount,gCdKeyFile"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSwapState": "0x8011F994",
+        "gCurrentDisc": "0x8011F608",
+        "gMovieCount": "0x8011EE9C",
+        "gInterface": "0x80114704",
+        "gStringTable": "0x80138554",
+        "gCdKeyFile": "0x8011F210",
+        "mSwapErrorText": "0x8011F218",
+        "cdResult": "0x8011F99C",
+        "CdSync": "0x800F5D48",
+        "CdControl": "0x800F5DB0",
+        "CdGetDiskType": "0x800FEF48",
+        "CdSearchFile": "0x800F78B8",
+        "FileCloseFog": "0x8002605C",
+        "SwapCancel": "0x800A4154",
+        "iStopCD": "0x800A410C",
+        "TextAddString": "0x800A6B7C",
+        "TextAddWindow": "0x800A5B48",
+        "TextSetWindowJustification": "0x800A5E88"
+      },
+      "sf2_prototype_address": "0x800A2564",
+      "sf2_prototype_size": 476,
+      "map_name": "SwapExec",
+      "source_provenance": "Adapted from SF3 main-b swap_exec.c (SF2 adds the CdSearchFile key-file check and per-disc prompt); mSwapErrorText authored"
     }
   ]
 }
