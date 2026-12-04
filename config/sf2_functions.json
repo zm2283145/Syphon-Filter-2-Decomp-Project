@@ -34381,6 +34381,86 @@
         "sf_collision_gobj_get_mode_word": "0x8008F8EC"
       },
       "source_provenance": "main-b SF2 reconstruction from retail asm; authored name (retail-only helper, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "CobjHandleHotBoxXZ",
+      "scope": "main_core",
+      "address": "0x80097838",
+      "size": 128,
+      "target_sha256": "0f2cc547920967f5b7094e46eff4bb93e1b2e76799f64b999dbd856312e1f08b",
+      "source_path": "src/recovered/cobj_handle_hot_box_xz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x80095B2C",
+      "sf2_prototype_size": 128,
+      "map_name": "CobjHandleHotBoxXZ",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssModelOpCallback",
+      "scope": "main_core",
+      "address": "0x800AFD6C",
+      "size": 228,
+      "target_sha256": "dde304f70d21709bfd9ba51294d9411ec99c80173860dfbd3d2a20733d640ac5",
+      "source_path": "src/recovered/script_model_op_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gStreamingModelGobjID": "0x8011FA18",
+        "gStreamingModelSlot": "0x8011F9F0",
+        "gStreamingHog": "0x8011F9E0",
+        "gStreamingModel": "0x8011FA00",
+        "gModelHeaders": "0x8013BC94",
+        "EGSHogGetBlock": "0x80026D28",
+        "EGSHogGetBlockCount": "0x80026D04",
+        "EGSDisplayRegisterHMD": "0x80016204",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800AE22C",
+      "sf2_prototype_size": 228,
+      "map_name": "ssModelOpCallback",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "RELOC_OBJ_SCEN",
+      "scope": "main_core",
+      "address": "0x800C2A24",
+      "size": 688,
+      "target_sha256": "383134ec39c016d6d48f38fda3de5ae7f32dd3bf49b288e723d46dffd8912689",
+      "source_path": "src/recovered/reloc_obj_scen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gTrainSpeed": "0x8011F36C",
+        "gTunnelMode": "0x8011F37E",
+        "gTunnelCount": "0x8011F37C",
+        "UpdateScenery": "0x800C2EBC",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "LevelCreateGOBJ": "0x8015BB50",
+        "PathSetupEX": "0x801631C0",
+        "RegisterScenery": "0x800C2CD4",
+        "memset": "0x800F4190",
+        "dummyMoveInfo": "0x8013C9E0",
+        "mSceneryZeroVector": "0x8010B67C"
+      },
+      "sf2_prototype_address": "0x800C09F8",
+      "sf2_prototype_size": 688,
+      "map_name": "RELOC_OBJ_SCEN",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
     }
   ]
 }
