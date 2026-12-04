@@ -35901,6 +35901,187 @@
       "sf2_prototype_address": "0x8006d4f0",
       "sf2_prototype_size": 276,
       "evidence": "January SYPHON.MAP names ParticleTaserGetDestination at 0x8006d4f0; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8006E0CC. Function and referenced global names are the MAP's original names, except sf_taser_target_offset_8012fc5c (no MAP symbol at that address; authored name). Authored C rebuilds all 352 retail bytes."
+    },
+    {
+      "name": "EGSRotMatYXZ",
+      "scope": "main_core",
+      "address": "0x8001C264",
+      "size": 656,
+      "target_sha256": "52ba31620d3d85958ef7e69037008f915b74e207613b1ed333e3a0895868e68f",
+      "source_path": "src/asm/egs_rot_mat_yxz.s",
+      "linker_symbols": {
+        "rcossin_tbl": "0x80117D98"
+      },
+      "map_name": "EGSRotMatYXZ",
+      "sf2_prototype_address": "0x8001bda8",
+      "sf2_prototype_size": 656,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001C264 (656 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (rcossin_tbl 0x8011AA6C -> 0x80117D98); SF3 judgement: t7 is the first temporary (lh t7,0(a0)), t0-t9 throughout and v1 never written (1 of 1151 gcc leaf functions), return value set by addu v0,a1,zero at entry, table loads through $at; only caller is the hand-written iEGSDisplayAnimateFromStream. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 18 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001bda8)."
+    },
+    {
+      "name": "EGSDisplaySortDamage",
+      "scope": "main_core",
+      "address": "0x800205E4",
+      "size": 304,
+      "target_sha256": "d8d213e149684cd4c9914c3650f2414bffad87cecba2d72a3e93c4f842ab5b0c",
+      "source_path": "src/asm/egs_display_sort_damage.s",
+      "linker_symbols": {
+        "GsOUT_PACKET_P": "0x8013E6DC"
+      },
+      "map_name": "EGSDisplaySortDamage",
+      "sf2_prototype_address": "0x8001ff6c",
+      "sf2_prototype_size": 304,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800205E4 (304 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (GsOUT_PACKET_P 0x80142EDC -> 0x8013E6DC); SF3 judgement: a leaf GTE routine (lwc2/swc2, raw RTPT/NCLIP/RTPS cop2 words with explicit pipeline nops), trapping add/addi, $at compares and an open-coded OT insertion; gcc 2.7.2 cannot emit cop2 code. Counted in the source: 4 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 8 explicit $at uses, 19 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001ff6c)."
+    },
+    {
+      "name": "EGSDisplayFindHMDBoneNormalFacing",
+      "scope": "main_core",
+      "address": "0x8001BE08",
+      "size": 484,
+      "target_sha256": "d0868926def2100a30236ed7de9d52fa5accfcc01a79bb2531ccef637a8d33d3",
+      "source_path": "src/asm/egs_display_find_hmd_bone_normal_facing.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE": "0x8001084C",
+        "GsSetFlatLight": "0x800EFD3C"
+      },
+      "map_name": "EGSDisplayFindHMDBoneNormalFacing",
+      "sf2_prototype_address": "0x8001b94c",
+      "sf2_prototype_size": 484,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001BE08 (484 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (GsSetFlatLight 0x800F2A50 -> 0x800EFD3C; addiu\t$a1, $a1, -15308 -> addiu\t$a1, $a1, -16916); SF3 judgement: trapping add/addi/sub/neg x5 at 0x8001C4FC,0x8001C518,0x8001C5A0...; computes into $at x2 at 0x8001C47C,0x8001C598...; GTE ops: 17; trapping add/addi/sub + slti into $at (0x8001C47C) - both impossible for gcc. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001b94c)."
+    },
+    {
+      "name": "EGSDisplayFindAnimBoneVertexNearAndFacing",
+      "scope": "main_core",
+      "address": "0x8001BFEC",
+      "size": 632,
+      "target_sha256": "b78f4f6c097d15a9796ffd46763244bcbb3556bc8a0ae4e0ca94a7fd68bcfed6",
+      "source_path": "src/asm/egs_display_find_anim_bone_vertex_near_and_facing.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE": "0x8001084C",
+        "GsSetFlatLight": "0x800EFD3C"
+      },
+      "map_name": "EGSDisplayFindAnimBoneVertexNearAndFacing",
+      "sf2_prototype_address": "0x8001bb30",
+      "sf2_prototype_size": 632,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001BFEC (632 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (GsSetFlatLight 0x800F2A50 -> 0x800EFD3C; addiu\t$a1, $a1, -15308 -> addiu\t$a1, $a1, -16916; addiu\t$a0, $a0, -3888 -> addiu\t$a0, $a0, -15436); SF3 judgement: trapping add/addi/sub/neg x11 at 0x8001C6D4,0x8001C734,0x8001C750...; computes into $at x2 at 0x8001C660,0x8001C83C...; GTE ops: 23; trapping add/addi/sub + slti into $at (0x8001C660) - both impossible for gcc. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001bb30)."
+    },
+    {
+      "name": "EGSDisplaySortGMD",
+      "scope": "main_core",
+      "address": "0x800188E0",
+      "size": 1456,
+      "target_sha256": "5448d8ee61afab76da68aff09a3d98c33ad1a032eae32855ad76023be0333452",
+      "source_path": "src/asm/egs_display_sort_gmd.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplaySortGMD",
+      "sf2_prototype_address": "0x80018370",
+      "sf2_prototype_size": 1456,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800188E0 (1456 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (lw\t$t0, 6560($t0) -> lw\t$t0, -4916($t0); lw\t$t1, 6456($t1) -> lw\t$t1, -5020($t1); 11996($s3) -> -6436($s3); 11996($at) -> -6436($at); sw\t$t0, 6556($at) -> sw\t$t0, -4920($at)); SF3 judgement: trapping add/addi/sub/neg x13 at 0x80018D64,0x80018DAC,0x80018DB0...; computes into $at x7 at 0x80018F58,0x80018F70,0x80018FC8...; GTE ops: 40 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80018370)."
+    },
+    {
+      "name": "ParticleUpdateGlass",
+      "scope": "main_core",
+      "address": "0x80075FF4",
+      "size": 80,
+      "target_sha256": "33b5359c7c07c3cd4ee9a3cfcd41ffeae3088027d3c71a703c7b7bce20fcadc3",
+      "source_path": "src/asm/particle_update_glass.s",
+      "linker_symbols": {
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "map_name": "ParticleUpdateGlass",
+      "sf2_prototype_address": "0x800751b0",
+      "sf2_prototype_size": 80,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x80075FF4 (80 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (ParticleTransformWorldToScreen 0x800784F4 -> 0x80076044; 1368($gp) -> 1284($gp); 1364($gp) -> 1280($gp); gp+1364 -> gp+1280; gp+1368 -> gp+1284); SF3 judgement: Self-modifying code patcher: 8-byte frame without the gcc argument area, a dead load, and a tail jump into another routine's epilogue. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x800751b0)."
+    },
+    {
+      "name": "EGSDisplaySectorLight",
+      "scope": "main_core",
+      "address": "0x80010444",
+      "size": 528,
+      "target_sha256": "b80b853d1518c45d100bb3ee42e67a0cc7bc51db06f1614bd87783cd952f834c",
+      "source_path": "src/asm/egs_display_sector_light.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplaySectorLight",
+      "sf2_prototype_address": "0x80010444",
+      "sf2_prototype_size": 528,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x80010444 (528 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (bltz\t$a1, .Lnot_found\t\t# light < 0: nothing to do -> blez\t$a1, .Lnot_found\t\t# light <= 0: nothing to do); SF3 judgement: trapping add/addi/sub throughout, slti/sll into $at as data registers, s2 used as a running vertex base that is only set inside the loop (inherited from the caller on entry), fp/s7 as scratch, unfilled branch delay slots, copies encoded as addu rd,rs,$zero; the same routine sits at the same address in SF2 retail (131/132 words identical). Counted in the source: 13 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 10 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80010444)."
+    },
+    {
+      "name": "EGSDisplaySetupGTE",
+      "scope": "main_core",
+      "address": "0x8001084C",
+      "size": 712,
+      "target_sha256": "5dc74b8cef958afdd022581029a314caa071b0c3b39ddb2eed056870ca30f8c2",
+      "source_path": "src/asm/egs_display_setup_gte.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplaySetupGTE",
+      "sf2_prototype_address": "0x8001084c",
+      "sf2_prototype_size": 712,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001084C (712 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (addiu\t$fp, $fp, 5264 -> addiu\t$fp, $fp, -13168; addiu\t$fp, $fp, 5200 -> addiu\t$fp, $fp, -13232); SF3 judgement: trapping add/addi/sub/neg x3 at 0x80010AB8,0x80010ABC,0x80010AC0...; GTE ops: 66; t-regs only, v1 never written; the four SetupGTE variants are one hand-written template (identical shape, 66 GTE ops each). [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001084c)."
+    },
+    {
+      "name": "EGSDeviceProtectedCall",
+      "scope": "main_core",
+      "address": "0x800110E0",
+      "size": 212,
+      "target_sha256": "21cd63162a81badc871ffec15ab65cad941bb0d99da958d18efc9babf658a38f",
+      "source_path": "src/asm/egs_device_protected_call.s",
+      "linker_symbols": {},
+      "map_name": "EGSDeviceProtectedCall",
+      "sf2_prototype_address": "0x800110fc",
+      "sf2_prototype_size": 212,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800110E0 (212 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
+      "source_provenance": "Ported from SF3 main-a src/asm/egs_device_protected_call.s (split per routine); SYPHON.MAP name (prototype 0x800110fc)."
+    },
+    {
+      "name": "EGSDeviceProtectReturn",
+      "scope": "main_core",
+      "address": "0x800111B4",
+      "size": 120,
+      "target_sha256": "d2ce61fde68307c251af9f41daf0932bae6cd59c478035fd1834a893d16f036f",
+      "source_path": "src/asm/egs_device_protect_return.s",
+      "linker_symbols": {},
+      "map_name": "EGSDeviceProtectReturn",
+      "sf2_prototype_address": "0x800111d0",
+      "sf2_prototype_size": 120,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800111B4 (120 B) assembles byte-exact from the SF3 hand-written source with SF2 global offsets; SF3 judgement: reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
+      "source_provenance": "Ported from SF3 main-a src/asm/egs_device_protected_call.s (split per routine); SYPHON.MAP name (prototype 0x800111d0)."
+    },
+    {
+      "name": "_Patch1",
+      "scope": "main_core",
+      "address": "0x8001125C",
+      "size": 88,
+      "target_sha256": "ce3d406b7787d10bfe684bf11d98ed5c23a24f9de63be8460ac35cd916790998",
+      "source_path": "src/asm/patch1.s",
+      "linker_symbols": {
+        "_patch1Array": "0x8001122C"
+      },
+      "map_name": "_Patch1",
+      "sf2_prototype_address": "0x80011278",
+      "sf2_prototype_size": 88,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001125C (88 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (_patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses)); SF3 judgement: non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80011278)."
     }
   ]
 }
