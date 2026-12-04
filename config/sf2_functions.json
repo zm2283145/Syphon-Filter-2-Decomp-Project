@@ -35482,6 +35482,46 @@
       "sf2_prototype_size": 464,
       "map_name": "EdgeGobjUpdateBeforeCollision",
       "source_provenance": "main-b 2026-12-03 round 9"
+    },
+    {
+      "name": "snd_IsSoundPlaying",
+      "scope": "main_core",
+      "address": "0x800FA560",
+      "size": 288,
+      "target_sha256": "1036237bdb3854f8b8077ba6405d8fcca6a7b196898c4085ad16e8b14061b8ad",
+      "source_path": "src/recovered/snd_is_sound_playing.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "g_sndproc_GetRealMIDIStream": "0x8011F3D0"
+      },
+      "sf2_prototype_address": "0x800F84A4",
+      "sf2_prototype_size": 288,
+      "map_name": "snd_IsSoundPlaying",
+      "source_provenance": "Port of SF3 main-b snd_is_sound_playing.c (23e382f); SYPHON.MAP snd_IsSoundPlaying 0x800F84A4 same size"
+    },
+    {
+      "name": "snd_PitchBend",
+      "scope": "main_core",
+      "address": "0x800FEAE4",
+      "size": 476,
+      "target_sha256": "f3842a735685d3a9cb3149cff441863126d6d570ef310ada6b52050728095124",
+      "source_path": "src/recovered/snd_pitch_bend.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_GetVoiceStatusPtr": "0x800FD584",
+        "SpuSetVoiceNote": "0x801058AC",
+        "snd_UnlockVoiceAllocator": "0x800FCE58"
+      },
+      "sf2_prototype_address": "0x800FC458",
+      "sf2_prototype_size": 476,
+      "map_name": "snd_PitchBend",
+      "source_provenance": "Port of SF3 main-b snd_pitch_bend.c (9dc6b9c); SYPHON.MAP snd_PitchBend 0x800FC458 same size"
     }
   ]
 }
