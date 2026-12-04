@@ -37628,6 +37628,28 @@
       "sf2_prototype_size": 588,
       "map_name": "iScriptEvent",
       "source_provenance": "main-b SF2 port of SF3 main-b script_event_run.c; SYPHON.MAP names (helper renamed iScriptEventSubtitle, authored)."
+    },
+    {
+      "name": "SHReq",
+      "scope": "main_core",
+      "address": "0x800A3170",
+      "size": 172,
+      "target_sha256": "75af946f45ce0e6998ea6d17b845f0f87e610076e2f2f69fe476b0bc334f4c8d",
+      "source_path": "src/recovered/sh_req.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gSHCount": "0x8011F1E4",
+        "gSHArray": "0x80136538"
+      },
+      "sf2_prototype_address": "0x800A13D8",
+      "sf2_prototype_size": 220,
+      "map_name": "SHReq",
+      "source_provenance": "main-b SF2 port of SF3 sh_req.c; SYPHON.MAP names."
     }
   ]
 }
