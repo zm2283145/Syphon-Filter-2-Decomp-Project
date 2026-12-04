@@ -35878,6 +35878,29 @@
       "sf2_prototype_address": "0x80038db8",
       "sf2_prototype_size": 328,
       "evidence": "January SYPHON.MAP names iEndScriptedCam at 0x80038db8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80038C9C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 308 retail bytes."
+    },
+    {
+      "name": "ParticleTaserGetDestination",
+      "scope": "main_core",
+      "address": "0x8006E0CC",
+      "size": 352,
+      "target_sha256": "be7ab3074cb64b9bd53c0a3c61e90b639aef5d0b2445fea17ec89b8d61a60ce9",
+      "source_path": "src/recovered/sf2_particle_taser_get_destination.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "taserTargetBone": "0x8011F7A2",
+        "taserSniperFlag": "0x8011F7A4",
+        "taserShooter": "0x8011F798",
+        "SniperGetTarget": "0x80048F30",
+        "_gp": "0x8011EC64",
+        "sf_taser_target_offset_8012fc5c": "0x8012FC5C"
+      },
+      "sf2_prototype_address": "0x8006d4f0",
+      "sf2_prototype_size": 276,
+      "evidence": "January SYPHON.MAP names ParticleTaserGetDestination at 0x8006d4f0; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8006E0CC. Function and referenced global names are the MAP's original names, except sf_taser_target_offset_8012fc5c (no MAP symbol at that address; authored name). Authored C rebuilds all 352 retail bytes."
     }
   ]
 }
