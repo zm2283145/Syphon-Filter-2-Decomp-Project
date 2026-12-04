@@ -35301,6 +35301,28 @@
       "sf2_prototype_address": "0x8005ba54",
       "sf2_prototype_size": 1216,
       "evidence": "January SYPHON.MAP names iPlaceTargetCursor at 0x8005ba54; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005C1AC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 1216 retail bytes."
+    },
+    {
+      "name": "TargetViewConeCheck",
+      "scope": "main_core",
+      "address": "0x8004EC7C",
+      "size": 696,
+      "target_sha256": "c3b46ea6b007aacae5c0aad26cd05829026e88bc3cced2da9695e03ef39a6189",
+      "source_path": "src/recovered/sf2_target_view_cone_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "gGobjArray": "0x8011EEFC",
+        "ratan2": "0x800F02AC",
+        "gPlayerInfo": "0x8012A574",
+        "gWeaponInfo": "0x8012F624",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x80027828",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8004e5b4",
+      "sf2_prototype_size": 696,
+      "evidence": "January SYPHON.MAP names TargetViewConeCheck at 0x8004e5b4; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8004EC7C. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 696 retail bytes."
     }
   ]
 }
