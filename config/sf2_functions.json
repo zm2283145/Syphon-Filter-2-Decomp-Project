@@ -36242,6 +36242,33 @@
       "sf2_prototype_address": "0x80017664",
       "sf2_prototype_size": 72,
       "evidence": "January SYPHON.MAP names EGSDisplayFlashlightOff at 0x80017664; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x800176F4) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 72 retail bytes."
+    },
+    {
+      "name": "InitPointSources",
+      "scope": "main_core",
+      "address": "0x800164F8",
+      "size": 640,
+      "target_sha256": "5dfd9195244b22e8f6469d3680e99cdeb13840c63c11c8503f056286e0f047a6",
+      "source_path": "src/recovered/sf2_init_point_sources.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGabeInCamera,gMultiPlayerFlag",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gPointSourceList": "0x8011ECA4",
+        "gPointSourceCount": "0x8011ECF4",
+        "gGabeInCamera": "0x8011F504",
+        "gPointSourceArray": "0x801205D8",
+        "gPointSourceHMD": "0x8011F49C",
+        "_gp": "0x8011EC64",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x8001647c",
+      "sf2_prototype_size": 600,
+      "evidence": "January SYPHON.MAP names InitPointSources at 0x8001647c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800164F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 640 retail bytes."
     }
   ]
 }
