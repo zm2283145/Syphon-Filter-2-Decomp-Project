@@ -1,7 +1,9 @@
 #include "sf/recovered.h"
 
-int32_t MainFunction_8007B740(void)
+/* NPCDebugGetNoDamageFlag: SYPHON.MAP name (prototype 0x8007a5c4, same 12 bytes; renamed from the generic
+ * MainFunction_8007B740). Returns 1 while NPC shooting is disabled (shootFlag clear). */
+int32_t NPCDebugGetNoDamageFlag(void)
 {
-    extern uint32_t sf_main_flag_8007b740;
-    return sf_main_flag_8007b740 == 0;
+    extern uint32_t shootFlag;
+    return shootFlag == 0;
 }

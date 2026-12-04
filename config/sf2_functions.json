@@ -215,19 +215,6 @@
       "evidence": "Retail direct-JAL target at 0x8008D824. It sign-extends the halfword at absolute address 0x80134D24 and returns it. Natural C compiled byte-exact against both NTSC-U retail discs. The January SF2 SYPHON.MAP names the unique same-shape 16-byte prototype interval at 0x8008BEE8 SysXAGetQuipID; its instruction pattern differs only in the halfword address immediate. Global name and value semantics remain unconfirmed."
     },
     {
-      "name": "MainFunction_8008357C",
-      "scope": "main_core",
-      "address": "0x8008357C",
-      "size": 16,
-      "target_sha256": "3bb27222cbe96f8c42ea2809c9e006b930d2f155d56f32c7061834f4787b15c0",
-      "source_path": "src/recovered/main_word_get.c",
-      "linker_symbols": {
-        "sf_main_word_801348d8": "0x801348D8"
-      },
-      "assembler_flags": [],
-      "evidence": "Retail direct-JAL target at 0x8008357C. It loads a word from absolute address 0x801348D8, returns it, and has no other observable instruction. Natural C compiled byte-exact against both NTSC-U retail discs. Original function/global names and value semantics remain unconfirmed."
-    },
-    {
       "name": "EGSAnimGetFrame",
       "scope": "main_core",
       "address": "0x80017E8C",
@@ -236,23 +223,6 @@
       "source_path": "src/recovered/anim_get_frame.c",
       "assembler_flags": [],
       "evidence": "Retail direct-JAL target at 0x80017E8C. January SF2 SYPHON.MAP identifies the aligned 32-byte prototype interval at 0x80017E6C as EGSAnimGetFrame; its instruction shape differs only in the relocated J target. SF1 recovered EGSAnimGetFrame uses the same SfAnim.frame layout. Typed C compiled byte-exact against both NTSC-U retail discs."
-    },
-    {
-      "name": "MainFunction_8007B740",
-      "scope": "main_core",
-      "address": "0x8007B740",
-      "size": 12,
-      "target_sha256": "dc7fc95cab65951cf434fef78103434f455ff7b3b81c02b031f236eb56a5e3de",
-      "source_path": "src/recovered/main_flag_zero_test.c",
-      "linker_symbols": {
-        "_gp": "0x8011EC64",
-        "sf_main_flag_8007b740": "0x8011F17C"
-      },
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "--dont-force-G0"
-      ],
-      "evidence": "Retail direct-JAL target at 0x8007B740. The 12-byte body loads the word at GP+0x518 and returns whether it is zero. Natural C compiled byte-exact against both NTSC-U retail discs. Original function and global names are not established."
     },
     {
       "name": "SpriteDestroyMulti",
@@ -33784,6 +33754,506 @@
       "sf2_prototype_size": 696,
       "map_name": "iAnimateFrameRestoreLocalMatrix",
       "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
+    },
+    {
+      "name": "LOSOverrideGetValue",
+      "scope": "main_core",
+      "address": "0x8008357C",
+      "size": 16,
+      "target_sha256": "3bb27222cbe96f8c42ea2809c9e006b930d2f155d56f32c7061834f4787b15c0",
+      "source_path": "src/recovered/main_word_get.c",
+      "linker_symbols": {
+        "mLosOverride": "0x801348CC"
+      },
+      "assembler_flags": [],
+      "evidence": "AUTHORED function name: retail-only 16-byte getter with no SYPHON.MAP symbol (the prototype has no counterpart; iPlayerHandleWeapons calls it where the prototype called iPlayerFindCloseTarget directly). Renamed from the generic MainFunction_8008357C. It returns the word at 0x801348D8 = mLosOverride[3] (the MAP's mLosOverride at 0x801348CC, whose [3] LOSOverride writes). Natural C compiled byte-exact against both NTSC-U retail discs."
+    },
+    {
+      "name": "NPCDebugGetNoDamageFlag",
+      "scope": "main_core",
+      "address": "0x8007B740",
+      "size": 12,
+      "target_sha256": "dc7fc95cab65951cf434fef78103434f455ff7b3b81c02b031f236eb56a5e3de",
+      "source_path": "src/recovered/main_flag_zero_test.c",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "shootFlag": "0x8011F17C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "evidence": "January SYPHON.MAP names NPCDebugGetNoDamageFlag at 0x8007a5c4 (12 B; renamed from the generic MainFunction_8007B740). Its masked body has two retail copies; this one (0x8007B740) lies in the MAP order slot between NPCGetVisibilityDistance and NPCDoNoDamage (the other, 0x800FC268, reads a different gp word in a far module). It reads the gp word at retail 0x8011F17C, the slot of the MAP's shootFlag (prototype 0x8011D034, 4 bytes before npcPCInvisibleFlag in both builds). Function and global names are the MAP's original names. Natural C compiled byte-exact (same body as SF3 main-a's port)."
+    },
+    {
+      "name": "NPCProcessShortScream",
+      "scope": "main_core",
+      "address": "0x80077A58",
+      "size": 424,
+      "target_sha256": "05508656b61c3aa0a942c72ee141f025305e8fbcf9382629185e1dc8714d5d98",
+      "source_path": "src/recovered/sf2_npcprocess_short_scream.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "rand": "0x800F41F0",
+        "gGobjArray": "0x8011EEFC",
+        "mXAFemaleFireScream": "0x80115078",
+        "mXAMaleFireScream": "0x80115064",
+        "mXAMaleDeathFallScream": "0x8011508C",
+        "gCurrentDisc": "0x8011F608",
+        "SysPlayXA": "0x8008DBE4",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x80076b98",
+      "sf2_prototype_size": 436,
+      "evidence": "January SYPHON.MAP names NPCProcessShortScream at 0x80076b98; no masked byte hit (the retail body differs from the prototype: SF2 retail uses the shared bit-array test and a scream-state field); placed positionally between its resolved MAP neighbours NPCShortScream and npcIsPosInThisDirection at retail 0x80077A58. The three XA tables mXAMaleFireScream/mXAFemaleFireScream/mXAMaleDeathFallScream keep the prototype's data order (retail 0x80115064/0x80115078/0x8011508C). rand is its unique masked hit 0x800F41F0; the callee at 0x8008DBE4 is named SysPlayXA by call-site correspondence with the prototype call (SysPlayXA itself has no masked hit). Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view, no MAP symbol at that address). Authored C rebuilds all 424 retail bytes."
+    },
+    {
+      "name": "WeaponThrowGrenade",
+      "scope": "main_core",
+      "address": "0x80040960",
+      "size": 444,
+      "target_sha256": "3428787fece20442eac1ede6b7e8458f42bae8ce072f502f4e19d9e108bac2fa",
+      "source_path": "src/recovered/sf2_weapon_throw_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iWeaponGetGrenadeFromOwner": "0x800408D8",
+        "MovementGobjReset": "0x80066610",
+        "movementExecuteResetFunction_ByRotation": "0x8006ADE0",
+        "gPlayerInfo": "0x8012A574",
+        "npcGetGrenadeDestination": "0x80079F1C",
+        "MovementAddGobj": "0x80066B54",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayAddAnim": "0x80012CD4",
+        "iWeaponGrenadeCB": "0x8003FDA0",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "SysPostMessage": "0x8002AC88",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gSysInfo": "0x8012B02C"
+      },
+      "sf2_prototype_address": "0x80040450",
+      "sf2_prototype_size": 424,
+      "evidence": "January SYPHON.MAP names WeaponThrowGrenade at 0x80040450 (424 B); no masked byte hit (SF2 retail adds a gSysInfo != 8 test before the NPC grenade-destination mode, 444 B); placed positionally between its resolved MAP neighbours WeaponStartThrowGrenade and PlayerChangeSniperWpnCAS at retail 0x80040960. The timer callback address 0x8003FDA0 is named iWeaponGrenadeCB by position (the slot after PlayerGrenadeReleaseCASAnimCB, where the MAP places iWeaponGrenadeCB) and by correspondence with the prototype's EGSDisplayQueueInterrupt argument; gSysInfo is the MAP symbol following gPlayerInfo. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 444 retail bytes."
+    },
+    {
+      "name": "ParticleUpdateTracer",
+      "scope": "main_core",
+      "address": "0x8007650C",
+      "size": 472,
+      "target_sha256": "b0fcae87d15fe0cd3ab641b178bfa73cddef31c0d2467bf126e001d52620ce62",
+      "source_path": "src/recovered/sf2_particle_update_tracer.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ParticleFree": "0x8006CB4C",
+        "_gp": "0x8011EC64",
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "tracerGroup": "0x8011F7BC"
+      },
+      "sf2_prototype_address": "0x800756c8",
+      "sf2_prototype_size": 468,
+      "evidence": "January SYPHON.MAP names ParticleUpdateTracer at 0x800756c8 (468 B); no masked byte hit (SF2 retail calls ParticleTransformWorldToScreen instead of EGSDisplayTransformWorldToScreen, 472 B); placed positionally between its resolved MAP neighbours ParticleDisplayPolyWorld and ParticleUpdateShell at retail 0x8007650C. ParticleFree and ParticleTransformWorldToScreen are those names' unique masked prototype hits (0x8006CB4C / 0x80076044); tracerGroup is the MAP global at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 472 retail bytes."
+    },
+    {
+      "name": "MovementCalculateApproachSpeed",
+      "scope": "main_core",
+      "address": "0x80066038",
+      "size": 568,
+      "target_sha256": "9f6f6081c5e4e43928d203ba06c38ec1a1916c081b32991c2bea4aaad7e503fb",
+      "source_path": "src/recovered/sf2_movement_calculate_approach_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800657f8",
+      "sf2_prototype_size": 364,
+      "evidence": "January SYPHON.MAP names MovementCalculateApproachSpeed at 0x800657f8 (364 B); no masked byte hit (SF2 retail adds the optional player camera-tracker target, 568 B); placed positionally between its resolved MAP neighbours MovementGobjGetPivotPointHeightAboveLowestPoint and movementGobjIsStopMoving at retail 0x80066038. EGSMathFIXMul is that name's unique masked hit 0x80010654; 0x80010B14 is named GTEMath_VectorNormal by call-site correspondence with the prototype (same address in both builds, the slot after EGSDisplaySetupGTE). Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 568 retail bytes."
+    },
+    {
+      "name": "iInterfaceSetScopeDoodads",
+      "scope": "main_core",
+      "address": "0x80060AAC",
+      "size": 588,
+      "target_sha256": "3816670c7464e37abe8fc6c5d4d57808b1d2c48087357d65afeb3eadb78af109",
+      "source_path": "src/recovered/sf2_i_interface_set_scope_doodads.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CameraGetMoveValue": "0x8002F08C",
+        "rsin": "0x800F6574",
+        "rcos": "0x800F64D4"
+      },
+      "sf2_prototype_address": "0x80060328",
+      "sf2_prototype_size": 588,
+      "evidence": "January SYPHON.MAP names iInterfaceSetScopeDoodads at 0x80060328 (588 B); no masked byte hit (same size, only the interface-struct offsets differ in SF2 retail); placed positionally at retail 0x80060AAC, the first function after the 8-byte empty stub that follows its MAP neighbour InterfaceSetMode and before iInterfaceSetBinocularsDoodads. CameraGetMoveValue, rsin and rcos are those names' unique masked hits. Function names are the MAP's original names. Authored C rebuilds all 588 retail bytes."
+    },
+    {
+      "name": "iSysStartState",
+      "scope": "main_core",
+      "address": "0x8002B9A8",
+      "size": 668,
+      "target_sha256": "403a456a8a48d87d5004a67d70a949f91d72497113c89c36a96430ad1bfd12ee",
+      "source_path": "src/recovered/sf2_i_sys_start_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gLevelRestartHeap,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "gCameraArray": "0x80120900",
+        "gSystemState": "0x8011EE90",
+        "gMultiPlayerFlag": "0x8011F624",
+        "SysPauseSound": "0x8008D7A0",
+        "UnpauseTerrainStream": "0x800A4A70",
+        "RestoreIRMode": "0x8002B980",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "PauseTerrainStream": "0x800A4A10",
+        "SysStopXA": "0x8008DF60",
+        "StreamSynchronous": "0x800A3ED0",
+        "SoundStopAmbientsBeforeEOLM": "0x8008EBD8",
+        "gSysInfo": "0x8012B02C",
+        "SysPlayMovie": "0x8002C414",
+        "gLevelRestartHeap": "0x8011EF04",
+        "gSysMovieDoneCallback": "0x8011EE98",
+        "EGSDisplayStopLevel": "0x80016B24",
+        "EGSDisplayFlush": "0x80014E40",
+        "DrawSync": "0x800F1384",
+        "SysLoadOverlay": "0x8002B4C4",
+        "SysLoadTextureCacheOverlay": "0x8002B354",
+        "EGSMemSetHeap": "0x80025B48",
+        "EGSDisplayResetOTs": "0x800179A8",
+        "EGSMemAvail": "0x80025AC0",
+        "EGSDisplayMalloc": "0x80015748",
+        "iSysFinallyPause": "0x8002B698",
+        "SysStall": "0x8002B7F0",
+        "_gp": "0x8011EC64",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "sf_sys_title_overlay_name_801090a0": "0x801090A0",
+        "sf_sys_movie_overlay_name_8010904c": "0x8010904C",
+        "sf_sys_menu_stall_name_8011eedc": "0x8011EEDC",
+        "_SN_OVL_title_org": "0x8014B950"
+      },
+      "rdata_address": "0x801090B0",
+      "rdata_sha256": "d19deb574cfc3808f4fa6c0d15c59716b5f89e3cad12f4c9ecceac714c34ff36",
+      "sf2_prototype_address": "0x8002bb14",
+      "sf2_prototype_size": 696,
+      "evidence": "January SYPHON.MAP names iSysStartState at 0x8002bb14; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8002B9A8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info, sf_sys_title_overlay_name_801090a0, sf_sys_movie_overlay_name_8010904c, sf_sys_menu_stall_name_8011eedc (no MAP symbol at that address; authored name). Authored C rebuilds all 668 retail bytes."
+    },
+    {
+      "name": "NPCActivateImmediate",
+      "scope": "main_core",
+      "address": "0x80087518",
+      "size": 164,
+      "target_sha256": "dbbcf174ff3571fffcdba20939c6326064e541486331788174d0101dcca3f690",
+      "source_path": "src/recovered/sf2_npcactivate_immediate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayAddAnim": "0x80012CD4",
+        "_gp": "0x8011EC64",
+        "NPCActivate": "0x80086D4C",
+        "NPCNumActive": "0x8011F8C4"
+      },
+      "sf2_prototype_address": "0x80085f44",
+      "sf2_prototype_size": 136,
+      "evidence": "January SYPHON.MAP names NPCActivateImmediate at 0x80085f44 (136 B); no masked byte hit (SF2 retail calls NPCActivate first and only shows/counts the NPC when it succeeds, 164 B); placed positionally between its resolved MAP neighbours NPCDeactivateImmediate and NPCDamagedByPC at retail 0x80087518. The callee 0x80086D4C is NPCActivate by MAP order (the slot after NPCListDelete) and by the prototype call; NPCNumActive is the MAP global at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 164 retail bytes."
+    },
+    {
+      "name": "NPCKillParachuter",
+      "scope": "main_core",
+      "address": "0x800877EC",
+      "size": 292,
+      "target_sha256": "c0bcb4501528d45ebf56db64262665754194351b400561a06178e96f423e3d78",
+      "source_path": "src/recovered/sf2_npckill_parachuter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCShortScream": "0x80077948",
+        "DamageDestroyImmediately": "0x8008BA18",
+        "CASRequestAction": "0x80042CF4",
+        "NPCRadarRemove": "0x8007BB60",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "pcPos": "0x801340B4"
+      },
+      "sf2_prototype_address": "0x800861fc",
+      "sf2_prototype_size": 164,
+      "evidence": "January SYPHON.MAP names NPCKillParachuter at 0x800861fc (164 B); no masked byte hit (SF2 retail adds the fall-height scream test against pcPos and the collision-box removal, 292 B); placed positionally between its resolved MAP neighbours NPCFlashlightToggle and NPCRadio at retail 0x800877EC. NPCShortScream, DamageDestroyImmediately, CASRequestAction and NPCRadarRemove are existing retail rows; CobjRemoveCollisionBoxGobj (0x800975FC) is the address already used for that name by the NPCIncapacitate row; pcPos is the existing pcPos symbol (0x801340B4, read at +4). Function and referenced global names are the MAP's original names. Authored C rebuilds all 292 retail bytes."
+    },
+    {
+      "name": "NPCSetAwarenessLevel",
+      "scope": "main_core",
+      "address": "0x8007AE9C",
+      "size": 580,
+      "target_sha256": "e1c0198f84c61414ff56def822739c616694b65bb6251b08da8dedc8585f1a13",
+      "source_path": "src/recovered/sf2_npcset_awareness_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "npcPCInvisibleFlag": "0x8011F180",
+        "NPCRecordPlayerSighting": "0x8007AD34",
+        "mNPCCombatModeCallback": "0x8011F170",
+        "npcRequestKneelRelease": "0x80079E7C",
+        "aimID": "0x8011F890",
+        "npcRequestKneel": "0x80079D50",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x8011EC64",
+        "pcPos": "0x801340B4",
+        "gSysInfo": "0x8012B02C"
+      },
+      "sf2_prototype_address": "0x80079ee8",
+      "sf2_prototype_size": 484,
+      "evidence": "January SYPHON.MAP names NPCSetAwarenessLevel at 0x80079ee8 (484 B); no masked byte hit (SF2 retail adds the scripted-path cleanup, the reason-4 message suppression and the level-14 pcPos target, 580 B); placed positionally between its resolved MAP neighbours NPCRecordPlayerSighting and npcSetLevelAlert at retail 0x8007AE9C. Callees are existing retail rows; npcPCInvisibleFlag, mNPCCombatModeCallback and aimID are the MAP globals at the matching gp slots; pcPos and gSysInfo are existing symbols. Function and referenced global names are the MAP's original names. Authored C rebuilds all 580 retail bytes."
+    },
+    {
+      "name": "ObjectInitData",
+      "scope": "main_core",
+      "address": "0x80043CA8",
+      "size": 560,
+      "target_sha256": "fe2db9f241096fc76f8b047158ddefca83bb8589562d425d64db01b33deafe56",
+      "source_path": "src/recovered/sf2_object_init_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo"
+      ],
+      "linker_symbols": {
+        "mObjectTargetableList": "0x8012C724",
+        "gNotKilledByMovingObject": "0x8011F714",
+        "mFlashlightData": "0x8012C908",
+        "iObjectFlashlightShow": "0x80044870",
+        "iObjectFlashlightHide": "0x80044984",
+        "ObjectSpecialLightDataInit": "0x80044468",
+        "mFallingCatwalkSndData": "0x80113D80",
+        "ObjectSoundBlockInit": "0x80044FDC",
+        "mFallingDebrisSndData": "0x80113DC0",
+        "mFanSndData": "0x80113E00",
+        "mGenSndData": "0x80113E40",
+        "mSmallFireSndData": "0x80113E80",
+        "mMedFireSndData": "0x80113EC0",
+        "mTgtSpecialSndData": "0x80113F40",
+        "mSirenSndData": "0x80113F00",
+        "mVehicleSndData": "0x80113F80",
+        "mWaterSndData": "0x80113FC0",
+        "gObjectSoundTable": "0x8012C77C",
+        "gObjectStringTable": "0x8012C758",
+        "mHStringObjectInfo": "0x8012C734",
+        "_gp": "0x8011EC64",
+        "gSysInfo": "0x8012B02C"
+      },
+      "sf2_prototype_address": "0x80043778",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names ObjectInitData at 0x80043778 (480 B); no masked byte hit (SF2 retail adds the level 18/20 fan and level 4/11 vehicle sound-mode overrides, 560 B); placed positionally between its resolved MAP neighbours PostEventCAS and objIDGetInitPosition at retail 0x80043CA8. Callees are existing retail rows. The object data symbols keep the prototype MAP's data order and relative layout: mObjectTargetableList, mHStringObjectInfo, gObjectStringTable, gObjectSoundTable (0x8012C724..; same 0x58 spacing as the prototype), mFlashlightData, the ten m*SndData blocks (0x80113D80.., 64 bytes apart, in MAP order) and gNotKilledByMovingObject at the matching gp slot. Function and referenced global names are the MAP's original names. Authored C rebuilds all 560 retail bytes."
+    },
+    {
+      "name": "ParticleShatter",
+      "scope": "main_core",
+      "address": "0x80074B98",
+      "size": 520,
+      "target_sha256": "b59b1208ff45509d9a50c33fb5f5704ceae4ad14754b5f0b6fc0baf027803c2d",
+      "source_path": "src/recovered/sf2_particle_shatter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "numActiveParticles": "0x8011F808",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitLifeColor": "0x8006D4EC",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleInitDirection": "0x8006D6B4",
+        "particleInitRadius": "0x8011F7CC",
+        "ParticleStart": "0x8006D758",
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "glassBreakSoundPos": "0x8011F76C",
+        "cosTable": "0x8013330C",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64",
+        "sf_particle_shatter_size_8011f838": "0x8011F838",
+        "gSysInfo": "0x8012B02C",
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x80073db0",
+      "sf2_prototype_size": 460,
+      "evidence": "January SYPHON.MAP names ParticleShatter at 0x80073db0 (460 B); no masked byte hit (SF2 retail adds the level-9 emitter-height clamp and a shard-size byte, 520 B); placed positionally between its resolved MAP neighbours ParticleUpdateExplosion and ParticleUpdateMovement at retail 0x80074B98. Callees: ParticleInitEmitterPoint/ParticleInitDirection/ParticleTransformWorldToScreen/rand are known retail addresses; 0x8006D4C0 (ParticleInitAngle), 0x8006D4EC (ParticleInitLifeColor) and 0x8006D758 (ParticleStart) are named by MAP order and the prototype's call sequence. numActiveParticles, particleInitFlag, particleInitRadius, glassBreakSoundPos and cosTable are the MAP globals at the matching gp/data slots. Authored names: sf_particle_shatter_size_8011f838 (retail-only gp byte after groupUpdateListIndex; no MAP symbol identified). Authored C rebuilds all 520 retail bytes."
+    },
+    {
+      "name": "NPCPutFireOnNPCShow",
+      "scope": "main_core",
+      "address": "0x800794D4",
+      "size": 516,
+      "target_sha256": "eef40ac4d0189da5431c26bd4985d580db9b719178aab85305c2ac7594b35727",
+      "source_path": "src/recovered/sf2_npcput_fire_on_npcshow.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "bone": "0x8011F184",
+        "ParticleNPCFireShow": "0x800710F4",
+        "NPCShortScream": "0x80077948",
+        "gTaserGobjID": "0x8011F71C",
+        "rand": "0x800F41F0",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x80078564",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names NPCPutFireOnNPCShow at 0x80078564 (480 B); no masked byte hit (SF2 retail adds a target reset and the burn-death CASRequestAction(80), 516 B); placed positionally at retail 0x800794D4, right after its resolved MAP neighbour NPCSetSurrenderFlag and before NPCPutFireOnNPCHide. ParticleNPCFireShow, NPCShortScream and CASRequestAction are existing retail rows; 'bone' (0x8011F184) and gTaserGobjID (0x8011F71C) are the MAP globals at the slots matching the prototype's references. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 516 retail bytes."
+    },
+    {
+      "name": "iJoystickDoWeaponSel",
+      "scope": "main_core",
+      "address": "0x80055C4C",
+      "size": 620,
+      "target_sha256": "75eb315ebdbd829261f8c2d0dff0b7783dad3818eefeb4604e596e972c33416c",
+      "source_path": "src/recovered/sf2_i_joystick_do_weapon_sel.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDeviceControllerRead": "0x800222BC",
+        "gPlayerInfo": "0x8012A574",
+        "gJoyMap": "0x801140E4",
+        "InterfaceWeaponSelect": "0x8005D244",
+        "sf_joystick_prev_weapon_buttons_8011f120": "0x8011F120",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8005551c",
+      "sf2_prototype_size": 608,
+      "evidence": "January SYPHON.MAP names iJoystickDoWeaponSel at 0x8005551c (608 B); no masked byte hit (SF2 retail indexes the previous-button word and gJoyMap per player, 620 B); placed positionally between its resolved MAP neighbours JoystickGobjTurn and JoystickCameraRequestGetBehind at retail 0x80055C4C. EGSDeviceControllerRead is an existing retail row; InterfaceWeaponSelect (0x8005D244) and gJoyMap (0x801140E4) are the addresses other rows already use for those MAP names. Authored names: sf_gPlayer2Info (gPlayerInfo[1] view) and sf_joystick_prev_weapon_buttons_8011f120 (per-player previous button state; the prototype keeps a single gp halfword at 0x8011CFD2 with no MAP symbol). Authored C rebuilds all 620 retail bytes."
+    },
+    {
+      "name": "iWeaponGrenadeCB",
+      "scope": "main_core",
+      "address": "0x8003FDA0",
+      "size": 760,
+      "target_sha256": "e5f7082a790e7c4bb40f8d4de6ba46edea431910b0c34f381ae9e10fac3ec924",
+      "source_path": "src/recovered/sf2_i_weapon_grenade_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "npcGrenadeThrowerID": "0x8011F8C8",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayDeleteAnim": "0x80012D70",
+        "DamageGasCloud": "0x8008C8E8",
+        "DamageExplosion": "0x8008C478",
+        "MovementRemoveGobj": "0x80066BE0",
+        "SysPostMessage": "0x8002AC88",
+        "NPCGrenadeLanded": "0x80079F98",
+        "ParticleFuse": "0x80071B88",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "WeaponSubRound": "0x800644AC",
+        "SysPlaySong": "0x8008D21C",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x8003f924",
+      "sf2_prototype_size": 612,
+      "evidence": "January SYPHON.MAP names iWeaponGrenadeCB at 0x8003f924 (612 B); no masked byte hit (SF2 retail consumes the player's round via WeaponSubRound and adds the bounce SysPlaySong, 760 B); placed positionally at retail 0x8003FDA0, the slot after its resolved MAP neighbour PlayerGrenadeReleaseCASAnimCB (and the address WeaponThrowGrenade queues). Callees: MovementRemoveGobj, NPCGrenadeLanded, ParticleFuse are existing rows; EGSDisplayDeleteAnim, SysPlaySong, EGSDisplayQueueInterrupt, SysPostMessage use the addresses other rows already bind to those names; DamageExplosion (0x8008C478) and DamageGasCloud (0x8008C8E8) by MAP order and the prototype calls; WeaponSubRound (0x800644AC) is the single MAP function of its retail gap. gPlayerInfo[6] is the player-1 record's grenade field (+24); npcGrenadeThrowerID as in npcReserveGrenade. Function and global names are the MAP's original names, except sf_gPlayer2Info (authored: gPlayerInfo[1] view). Authored C rebuilds all 760 retail bytes."
+    },
+    {
+      "name": "ParticleGlassPoint",
+      "scope": "main_core",
+      "address": "0x80072478",
+      "size": 832,
+      "target_sha256": "3d9e91e53fb51a79ecc20c9545f1b2e67271a230b3eb9d349f06bc8c4c3fe858",
+      "source_path": "src/recovered/sf2_particle_glass_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gLevData2,gameObjectsInfo,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitLifeColor": "0x8006D4EC",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleInitDirection": "0x8006D6B4",
+        "particleInitRadius": "0x8011F7CC",
+        "ParticleStart": "0x8006D758",
+        "ParticleFindFloor": "0x80071E58",
+        "ParticleInitLifeColorFade": "0x8006D59C",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "gSysInfo": "0x8012B02C",
+        "gLevData2": "0x8011F6C4"
+      },
+      "rdata_address": "0x8010A840",
+      "rdata_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+      "sf2_prototype_address": "0x800717a4",
+      "sf2_prototype_size": 644,
+      "evidence": "January SYPHON.MAP names ParticleGlassPoint at 0x800717a4 (644 B); no masked byte hit (SF2 retail adds the LevelGetPathInfo / level-specific floor logic, 832 B); placed positionally between its resolved MAP neighbours ParticleWood and particleGlassVRamSetup at retail 0x80072478. The local direction initializer {0, 4096, 0, 0} is .rdata 0x8010A840 (16 bytes). Callees: LevelGetPathInfo is an existing row; ParticleFindFloor, ParticleInitEmitterPoint, ParticleInitDirection, ParticleInitLifeColorFade, rand use the addresses other rows bind; ParticleInitAngle (0x8006D4C0), ParticleInitLifeColor (0x8006D4EC) and ParticleStart (0x8006D758) by MAP order and the prototype calls. Globals are existing symbols (particleInitFlag, particleInitRadius, gSysInfo, gLevData2, gameObjectsInfo, gGobjArray). Authored C rebuilds all 832 retail bytes."
+    },
+    {
+      "name": "MultiPlayerIRLensFlare",
+      "scope": "main_core",
+      "address": "0x80041AF0",
+      "size": 288,
+      "target_sha256": "ad20ab6a3e6f09a8314ab3946337b68315620572eca1137e5940cf25851a9edd",
+      "source_path": "src/recovered/sf2_multi_player_irlens_flare.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "EGSLensFlareAddLightSourceToCamera": "0x800BE3D4",
+        "gMultiPlayerFlag": "0x8011F624",
+        "EGSLensFlareRemoveLightSourceFromCamera": "0x800BE4F4"
+      },
+      "sf2_prototype_address": "0x800415b0",
+      "sf2_prototype_size": 288,
+      "evidence": "January SYPHON.MAP names MultiPlayerIRLensFlare at 0x800415b0; relocation-masked prototype body maps uniquely to retail 0x80041AF0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
+    },
+    {
+      "name": "iGameCameraScriptedCamSetupPath",
+      "scope": "main_core",
+      "address": "0x8003850C",
+      "size": 480,
+      "target_sha256": "74d08a1efedbe7c23f98e9e1fe8846aab39847f84b7594d16c730c29f60dc571",
+      "source_path": "src/recovered/sf2_i_game_camera_scripted_cam_setup_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800B9958",
+        "gPlayerInfo": "0x8012A574",
+        "iGameCameraFixUpLastPathPointOfScriptedCamera": "0x80037954",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800B99F4",
+        "iGameCameraScriptedCamGetPathFromGobj": "0x80037D8C",
+        "iGameCameraScriptedCamCreateSplineFromPath": "0x80038110",
+        "iGameCameraScriptedCamRecordTimeAtSplinePoints": "0x80038320",
+        "iGameCameraScriptedCamCollapsePathToSinglePoint": "0x800384C0"
+      },
+      "sf2_prototype_address": "0x800386a8",
+      "sf2_prototype_size": 480,
+      "evidence": "January SYPHON.MAP names iGameCameraScriptedCamSetupPath at 0x800386a8; relocation-masked prototype body maps uniquely to retail 0x8003850C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 480 retail bytes."
     },
     {
       "name": "iTextAnimateStringOn",
