@@ -35557,6 +35557,29 @@
       "sf2_prototype_size": 240,
       "map_name": "SysStopXA",
       "source_provenance": "main-b round 10 fresh (WIP r8/r9 finished: id masked with & 0xFFFF)"
+    },
+    {
+      "name": "snd_ProcessEventList",
+      "scope": "main_core",
+      "address": "0x80104E50",
+      "size": 216,
+      "target_sha256": "45971983edc466441592bc45fe616825c30f7af5f373d614b52a8c8947eec30d",
+      "source_path": "src/recovered/snd_process_event_list.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gEventListHead": "0x8011F478",
+        "gLockoutEventProcessing": "0x8011F47C",
+        "gSEventsPaused": "0x8011F480",
+        "snd_RemoveEvent": "0x80104F28"
+      },
+      "sf2_prototype_address": "0x80102A50",
+      "sf2_prototype_size": 216,
+      "map_name": "snd_ProcessEventList",
+      "source_provenance": "main-b round 10 (SF3 WIP finished: delta read into the result variable)"
     }
   ]
 }
