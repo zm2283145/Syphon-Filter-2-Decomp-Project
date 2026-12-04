@@ -1872,4 +1872,11 @@ typedef struct SfTerrSectorEntry {
     uint8_t pad_14[44];
 } SfTerrSectorEntry;
 
+/* iFriendlyGobjGetEdge0 helper (inlined in retail; SF3 main-b name, authored). */
+static inline uint8_t iFriendlyEdgeListHasRoom(uint8_t *friendly)
+{
+    if (*(int32_t *)(friendly + 0x48) < 25) return 1;
+    return 0;
+}
+
 #endif

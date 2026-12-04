@@ -34843,6 +34843,125 @@
       "sf2_prototype_size": 44,
       "map_name": "SaveCreateContinue",
       "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssGabeIsActionMode10",
+      "scope": "main_core",
+      "address": "0x800B0B14",
+      "size": 40,
+      "target_sha256": "fcc15eb0bfd5cbd0a34768d07e8659f646bc3558c9e4c07fa50dca6a50446530",
+      "source_path": "src/recovered/script_gabe_is_mode10.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "SaveClearData",
+      "scope": "main_core",
+      "address": "0x800AE308",
+      "size": 104,
+      "target_sha256": "7c92d05e162c51b8f49c66b0872b520bab0ee8f9db085d982328c8589aba52e9",
+      "source_path": "src/recovered/save_clear_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "EGSMiscMemset": "0x80025E40",
+        "mSolData": "0x80138808",
+        "mPlayerData": "0x8013A198",
+        "mLevelData": "0x8013A238",
+        "sf_save_word_f9cc": "0x8011F9CC",
+        "gSaveTimer": "0x8011F2F0"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "iPickupFromCrate",
+      "scope": "main_core",
+      "address": "0x800ABA1C",
+      "size": 248,
+      "target_sha256": "dd379f488cf0225a6bd10c9ddab664502a0a25a3d13497ca2caf5259a7053679",
+      "source_path": "src/recovered/pickup_from_crate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gameObjectsInfo_far,gameObjectsModelInfo_far"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gameObjectsModelInfo_far": "0x8011F59C",
+        "ObjectPlaySong": "0x80044E38",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "EGSAnimShowDetailDef": "0x80017F3C"
+      },
+      "sf2_prototype_address": "0x800A9CB8",
+      "sf2_prototype_size": 248,
+      "map_name": "iPickupFromCrate",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b (SF3 iPickupObjectCrateOpened)"
+    },
+    {
+      "name": "iCollisionGobjFaceScreenDepth",
+      "scope": "main_core",
+      "address": "0x8008F97C",
+      "size": 272,
+      "target_sha256": "e0a3d5f6faad0636e6a4b2cb979f3a0d68fa992f65579b3edd49bfa2dd086a5d",
+      "source_path": "src/recovered/collision_gobj_face_depth.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "EGSFastCalculateZ": "0x80010810",
+        "gPlayerInfo": "0x8012A574",
+        "PushMatrix": "0x800F0DFC",
+        "PopMatrix": "0x800F0EA0"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "AllocateFromTerrainCache",
+      "scope": "main_core",
+      "address": "0x800A1E44",
+      "size": 744,
+      "target_sha256": "87532894b23850b3e7c7d0d9479b0a16c36f38cdcab151dee1281847e996bee3",
+      "source_path": "src/recovered/allocate_from_terrain_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSectorsPerBlock": "0x8011F98C",
+        "gNumTerrainDataBlocks": "0x8011F96C",
+        "gTerrainCache": "0x8011F968",
+        "gTerrainCacheInactiveBlocks": "0x8011F980",
+        "gTerrainCacheFreeBlocks": "0x8011F970",
+        "FindBadCacheEntries": "0x800A1CE4",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A0078",
+      "sf2_prototype_size": 792,
+      "map_name": "AllocateFromTerrainCache",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iFriendlyGobjGetEdge0",
+      "scope": "main_core",
+      "address": "0x800B9BA8",
+      "size": 168,
+      "target_sha256": "2d6450b4a9a20c260985ce979546ba6f6d8c880dc21e45f1dce59f3513419151",
+      "source_path": "src/recovered/friendly_gobj_get_edge0.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B7C48",
+      "sf2_prototype_size": 168,
+      "map_name": "iFriendlyGobjGetEdge0",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
     }
   ]
 }
