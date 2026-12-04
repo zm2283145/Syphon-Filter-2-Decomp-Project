@@ -35267,6 +35267,637 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x8001BA68 (316 B) is the masked prototype hit for EGSDisplayGetSectorBox and assembles byte-exact from the SF3 hand-written source; SF3 judgement: saves every s-register plus fp although it uses only s1-s6, compares with the trapping sub and an explicit $at constant, leaves all branch delay slots empty and walks the list with a pre-incremented byte offset; none of that is gcc 2.7.2 output. Counted in the source: 2 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
       "source_provenance": "Ported unchanged from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001b5ac, masked hit at this address)."
+    },
+    {
+      "name": "CobjHandleHotBoxXZ",
+      "scope": "main_core",
+      "address": "0x80097838",
+      "size": 128,
+      "target_sha256": "0f2cc547920967f5b7094e46eff4bb93e1b2e76799f64b999dbd856312e1f08b",
+      "source_path": "src/recovered/cobj_handle_hot_box_xz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x80095B2C",
+      "sf2_prototype_size": 128,
+      "map_name": "CobjHandleHotBoxXZ",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssModelOpCallback",
+      "scope": "main_core",
+      "address": "0x800AFD6C",
+      "size": 228,
+      "target_sha256": "dde304f70d21709bfd9ba51294d9411ec99c80173860dfbd3d2a20733d640ac5",
+      "source_path": "src/recovered/script_model_op_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gStreamingModelGobjID": "0x8011FA18",
+        "gStreamingModelSlot": "0x8011F9F0",
+        "gStreamingHog": "0x8011F9E0",
+        "gStreamingModel": "0x8011FA00",
+        "gModelHeaders": "0x8013BC94",
+        "EGSHogGetBlock": "0x80026D28",
+        "EGSHogGetBlockCount": "0x80026D04",
+        "EGSDisplayRegisterHMD": "0x80016204",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800AE22C",
+      "sf2_prototype_size": 228,
+      "map_name": "ssModelOpCallback",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "RELOC_OBJ_SCEN",
+      "scope": "main_core",
+      "address": "0x800C2A24",
+      "size": 688,
+      "target_sha256": "383134ec39c016d6d48f38fda3de5ae7f32dd3bf49b288e723d46dffd8912689",
+      "source_path": "src/recovered/reloc_obj_scen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gTrainSpeed": "0x8011F36C",
+        "gTunnelMode": "0x8011F37E",
+        "gTunnelCount": "0x8011F37C",
+        "UpdateScenery": "0x800C2EBC",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "LevelCreateGOBJ": "0x8015BB50",
+        "PathSetupEX": "0x801631C0",
+        "RegisterScenery": "0x800C2CD4",
+        "memset": "0x800F4190",
+        "dummyMoveInfo": "0x8013C9E0",
+        "mSceneryZeroVector": "0x8010B67C"
+      },
+      "sf2_prototype_address": "0x800C09F8",
+      "sf2_prototype_size": 688,
+      "map_name": "RELOC_OBJ_SCEN",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iShadowGetColor",
+      "scope": "main_core",
+      "address": "0x800AE370",
+      "size": 432,
+      "target_sha256": "f079a27f61650ed4426fc861463db1a26a17d485ef3837ed7e57deaf8359add8",
+      "source_path": "src/recovered/shadow_get_color.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800AC8F4",
+      "sf2_prototype_size": 176,
+      "map_name": "iShadowGetColor",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iShadowIsInFrontOfCamera",
+      "scope": "main_core",
+      "address": "0x800AF0C8",
+      "size": 296,
+      "target_sha256": "9819bc8c7ff889ecb6c426eb475b73cf805fe16d9dda50ef883c1e0c95c05740",
+      "source_path": "src/recovered/shadow_is_in_front_of_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "RotTrans": "0x800FEE98"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; name from SF3 SIPHON.MAP (SF2 SYPHON.MAP position suggests iShadowIsInFrontOfAndFacingCamera)"
+    },
+    {
+      "name": "ssNpcTrackElevator",
+      "scope": "main_core",
+      "address": "0x800AFA4C",
+      "size": 284,
+      "target_sha256": "1fb10852bc99cdf94ef6b4c2a27bca65dc40a64b9c494c69c3fc029a5d244e83",
+      "source_path": "src/recovered/ss_npc_track_elevator.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800ADF0C",
+      "sf2_prototype_size": 284,
+      "map_name": "ssNpcTrackElevator",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssGobjUseTerrainModel",
+      "scope": "main_core",
+      "address": "0x800AFE50",
+      "size": 188,
+      "target_sha256": "171b4939a0d7e2bde4774dc4b422fe28091520dacd2ae88dcb0d92bfa204026f",
+      "source_path": "src/recovered/script_gobj_use_terrain_model.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gTerrSector": "0x8011F680"
+      },
+      "sf2_prototype_address": "0x800AE310",
+      "sf2_prototype_size": 276,
+      "map_name": "ssGobjUseTerrainModel",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "SavePrepareMemoryCardSave",
+      "scope": "main_core",
+      "address": "0x800ADDE4",
+      "size": 584,
+      "target_sha256": "24e87b8c7f0a53e6cca1d5af8083fff9285254cfcc01c1a071376ac01b0e9e81",
+      "source_path": "src/recovered/save_prepare_memory_card_save.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGameOptionFlags,gAmbientLight,gScreenOffset,gDifficultyHard,gSaveContinueFlag,mLevelData"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSolData": "0x80138808",
+        "mPlayerData": "0x8013A198",
+        "mLevelData": "0x8013A238",
+        "gJoyMap": "0x801140E4",
+        "gAmbientLight": "0x8001D174",
+        "gScreenOffset": "0x8011EDE0",
+        "gDifficultyHard": "0x8011F638",
+        "gSaveTimer": "0x8011F2F0",
+        "SysSoundGetMasterVolume": "0x8008CCB8",
+        "SysSoundGetStereoFlag": "0x8008CC64",
+        "EGSMiscMemcpy": "0x80010750",
+        "gGameOptionFlags": "0x8012A4C0",
+        "gSaveContinueFlag": "0x8011F61C"
+      },
+      "sf2_prototype_address": "0x800AC434",
+      "sf2_prototype_size": 516,
+      "map_name": "SavePrepareMemoryCardSave",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ClearTerrainCachePending",
+      "scope": "main_core",
+      "address": "0x800A22EC",
+      "size": 116,
+      "target_sha256": "32c4f757e5690aab17d7f100b419e27b696b84fa1b3c5c9cab59ff87a10b85e2",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gNumTerrainDataBlocks": "0x8011F96C",
+        "gTerrainCache": "0x8011F968",
+        "gTerrainCacheFreeBlocks": "0x8011F970"
+      },
+      "sf2_prototype_address": "0x800A055C",
+      "sf2_prototype_size": 212,
+      "map_name": "ClearTerrainCachePending",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "TerrainPartCallback",
+      "scope": "main_core",
+      "address": "0x800A2360",
+      "size": 8,
+      "target_sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800A0630",
+      "sf2_prototype_size": 8,
+      "map_name": "TerrainPartCallback",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "FlushedStreamCallback",
+      "scope": "main_core",
+      "address": "0x800A2368",
+      "size": 8,
+      "target_sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800A0638",
+      "sf2_prototype_size": 8,
+      "map_name": "FlushedStreamCallback",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "iShadowRemove",
+      "scope": "main_core",
+      "address": "0x800AF044",
+      "size": 132,
+      "target_sha256": "aaebd171e9e2e7774970608000693ceb00343b1184151bd5a11f765fc11e19fb",
+      "source_path": "src/recovered/shadow_remove.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800128D8"
+      },
+      "sf2_prototype_address": "0x800AD824",
+      "sf2_prototype_size": 104,
+      "map_name": "iShadowRemove",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iShadowAdd",
+      "scope": "main_core",
+      "address": "0x800AF264",
+      "size": 176,
+      "target_sha256": "30b90e4b86ed19bbc62a964950cd118605f7e3dd7215f828b2f2b25de87b03e5",
+      "source_path": "src/recovered/shadow_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iShadowIsInFrontOfCamera": "0x800AF0C8",
+        "GobjGetViewZ": "0x800AF1F0"
+      },
+      "sf2_prototype_address": "0x800AD6B8",
+      "sf2_prototype_size": 364,
+      "map_name": "iShadowAdd",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ShadowProcess",
+      "scope": "main_core",
+      "address": "0x800AF428",
+      "size": 180,
+      "target_sha256": "a613a04b56a1e002828c31f8e1316f498c6e3dfe305b873ac19b901df7825366",
+      "source_path": "src/recovered/shadow_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mShadowPool": "0x8013BB0C",
+        "gPlayerInfo": "0x8012A574",
+        "mShadowRequestList": "0x8011F9D0",
+        "iShadowRemove": "0x800AF044",
+        "iShadowAddIfSlotAvailable": "0x800AF314",
+        "EGSListFlush": "0x80025DE8",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800AD908",
+      "sf2_prototype_size": 220,
+      "map_name": "ShadowProcess",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "GobjGetViewZ",
+      "scope": "main_core",
+      "address": "0x800AF1F0",
+      "size": 116,
+      "target_sha256": "8695b9ef6491fb2fc78667ac3ff3e1c465f31edba839cfb2728ffacebe93c2f6",
+      "source_path": "src/recovered/gobj_get_view_z.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "RotTrans": "0x800FEE98"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "GobjDisplaySortDepth",
+      "scope": "main_core",
+      "address": "0x800AE520",
+      "size": 152,
+      "target_sha256": "d984942fa711604d086f086dae8048da80a7f7c029f7e6f3e6fee96433aa8dfd",
+      "source_path": "src/recovered/gobj_display_sort_depth.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHMDSortOffset": "0x800197D0",
+        "sf_collision_gobj_clamp_by_mode_word": "0x8008F908"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "iShadowBuildAndAddPolys",
+      "scope": "main_core",
+      "address": "0x800AE5B8",
+      "size": 392,
+      "target_sha256": "805b41053d216cfb875eba5e6fb4a5d3ee96ce16d32ead054a04886108c864ca",
+      "source_path": "src/recovered/shadow_build_and_add_polys.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildPoly4FT": "0x80012A84",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "GobjDisplaySortDepth": "0x800AE520"
+      },
+      "sf2_prototype_address": "0x800AC9A4",
+      "sf2_prototype_size": 400,
+      "map_name": "iShadowBuildAndAddPolys",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "UseActionStringMsg",
+      "scope": "main_core",
+      "address": "0x800AAF10",
+      "size": 176,
+      "target_sha256": "873c3804261f21f710e183dd7680a160cb68c0a932d9d4d84c5984704ed55c17",
+      "source_path": "src/recovered/use_action_string_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iUseCheckActionStringTable": "0x800AAE38",
+        "InterfaceMessage": "0x800613D4"
+      },
+      "sf2_prototype_address": "0x800A9194",
+      "sf2_prototype_size": 176,
+      "map_name": "UseActionStringMsg",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssCheckpoint",
+      "scope": "main_core",
+      "address": "0x800B1F90",
+      "size": 112,
+      "target_sha256": "dc1ce02fb3b6ce4f9f77d208e43b83d77430e66e9bcd89ba62722c20d6299257",
+      "source_path": "src/recovered/script_checkpoint.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMissionFailed": "0x8011F640",
+        "LevelCheckpointMsg": "0x8002DEBC",
+        "SaveCreateContinue": "0x800AD460"
+      },
+      "sf2_prototype_address": "0x800B0444",
+      "sf2_prototype_size": 144,
+      "map_name": "ssCheckpoint",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssGobjMessage",
+      "scope": "main_core",
+      "address": "0x800B1DE4",
+      "size": 128,
+      "target_sha256": "1ce13fead5e19648d7e621ad8d194a899c8c6a99f905676578906c31f7b91705",
+      "source_path": "src/recovered/script_gobj_message.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B00C8",
+      "sf2_prototype_size": 68,
+      "map_name": "ssGobjMessage",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "InitScenery",
+      "scope": "main_core",
+      "address": "0x800C2E6C",
+      "size": 56,
+      "target_sha256": "874d79cbc7e537e6eda5810487ce8d5d8124e04974041bf0c16281899ef03882",
+      "source_path": "src/recovered/scenery_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gRestartFlag": "0x8011F374",
+        "gTrackBase": "0x8011FA24",
+        "gPlayerInfoFar": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800C0E3C",
+      "sf2_prototype_size": 56,
+      "map_name": "InitScenery",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "TunnelScenery",
+      "scope": "main_core",
+      "address": "0x800C2EA4",
+      "size": 24,
+      "target_sha256": "1bfd75d83744529747ac71f04de62a56a2f89aa2bafc852c0441a62218dfe198",
+      "source_path": "src/recovered/scenery_tunnel.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTunnelMode": "0x8011F37E",
+        "gTunnelCount": "0x8011F37C"
+      },
+      "sf2_prototype_address": "0x800C0E74",
+      "sf2_prototype_size": 24,
+      "map_name": "TunnelScenery",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "SaveCreateContinue",
+      "scope": "main_core",
+      "address": "0x800AD460",
+      "size": 44,
+      "target_sha256": "b3bd9f64373ec946edb47efa73082002c5cd9547c4490beebd6b2337d2ea92a6",
+      "source_path": "src/recovered/save_create_continue.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iSaveCreateContinue": "0x800AD48C",
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x800AB8D8",
+      "sf2_prototype_size": 44,
+      "map_name": "SaveCreateContinue",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssGabeIsActionMode10",
+      "scope": "main_core",
+      "address": "0x800B0B14",
+      "size": 40,
+      "target_sha256": "fcc15eb0bfd5cbd0a34768d07e8659f646bc3558c9e4c07fa50dca6a50446530",
+      "source_path": "src/recovered/script_gabe_is_mode10.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "SaveClearData",
+      "scope": "main_core",
+      "address": "0x800AE308",
+      "size": 104,
+      "target_sha256": "7c92d05e162c51b8f49c66b0872b520bab0ee8f9db085d982328c8589aba52e9",
+      "source_path": "src/recovered/save_clear_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "EGSMiscMemset": "0x80025E40",
+        "mSolData": "0x80138808",
+        "mPlayerData": "0x8013A198",
+        "mLevelData": "0x8013A238",
+        "sf_save_word_f9cc": "0x8011F9CC",
+        "gSaveTimer": "0x8011F2F0"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "iPickupFromCrate",
+      "scope": "main_core",
+      "address": "0x800ABA1C",
+      "size": 248,
+      "target_sha256": "dd379f488cf0225a6bd10c9ddab664502a0a25a3d13497ca2caf5259a7053679",
+      "source_path": "src/recovered/pickup_from_crate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gameObjectsInfo_far,gameObjectsModelInfo_far"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo_far": "0x8011EEF8",
+        "gameObjectsModelInfo_far": "0x8011F59C",
+        "ObjectPlaySong": "0x80044E38",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "EGSAnimShowDetailDef": "0x80017F3C"
+      },
+      "sf2_prototype_address": "0x800A9CB8",
+      "sf2_prototype_size": 248,
+      "map_name": "iPickupFromCrate",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b (SF3 iPickupObjectCrateOpened)"
+    },
+    {
+      "name": "iCollisionGobjFaceScreenDepth",
+      "scope": "main_core",
+      "address": "0x8008F97C",
+      "size": 272,
+      "target_sha256": "e0a3d5f6faad0636e6a4b2cb979f3a0d68fa992f65579b3edd49bfa2dd086a5d",
+      "source_path": "src/recovered/collision_gobj_face_depth.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "EGSFastCalculateZ": "0x80010810",
+        "gPlayerInfo": "0x8012A574",
+        "PushMatrix": "0x800F0DFC",
+        "PopMatrix": "0x800F0EA0"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "AllocateFromTerrainCache",
+      "scope": "main_core",
+      "address": "0x800A1E44",
+      "size": 744,
+      "target_sha256": "87532894b23850b3e7c7d0d9479b0a16c36f38cdcab151dee1281847e996bee3",
+      "source_path": "src/recovered/allocate_from_terrain_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSectorsPerBlock": "0x8011F98C",
+        "gNumTerrainDataBlocks": "0x8011F96C",
+        "gTerrainCache": "0x8011F968",
+        "gTerrainCacheInactiveBlocks": "0x8011F980",
+        "gTerrainCacheFreeBlocks": "0x8011F970",
+        "FindBadCacheEntries": "0x800A1CE4",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A0078",
+      "sf2_prototype_size": 792,
+      "map_name": "AllocateFromTerrainCache",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iFriendlyGobjGetEdge0",
+      "scope": "main_core",
+      "address": "0x800B9BA8",
+      "size": 168,
+      "target_sha256": "2d6450b4a9a20c260985ce979546ba6f6d8c880dc21e45f1dce59f3513419151",
+      "source_path": "src/recovered/friendly_gobj_get_edge0.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B7C48",
+      "sf2_prototype_size": 168,
+      "map_name": "iFriendlyGobjGetEdge0",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdateInAir",
+      "scope": "main_core",
+      "address": "0x8009153C",
+      "size": 212,
+      "target_sha256": "7f1b27a59252986c0e4b6d7e8211ffaef02e038689f36d0620ebf5d61a91e1a3",
+      "source_path": "src/recovered/collision_gobj_basic_update_in_air.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008F850",
+      "sf2_prototype_size": 212,
+      "map_name": "iCollisionGobjBasicUpdateInAir",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "CollisionGobjSetGrabInfo",
+      "scope": "main_core",
+      "address": "0x80090054",
+      "size": 432,
+      "target_sha256": "dcdb1e96938fcc325212466acf95ce48e1e4a54ba0ab1c98e5b15e88439c0bf1",
+      "source_path": "src/recovered/collision_gobj_set_grab_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008E368",
+      "sf2_prototype_size": 432,
+      "map_name": "CollisionGobjSetGrabInfo",
+      "source_provenance": "main-b 2026-12-03 round 9"
+    },
+    {
+      "name": "EdgeGobjUpdateBeforeCollision",
+      "scope": "main_core",
+      "address": "0x800BD2C0",
+      "size": 524,
+      "target_sha256": "cb7fca1d8b442bc66fa4d8c1ae2c78c58e6f184bac34d89bf4f4ce08ac57e954",
+      "source_path": "src/recovered/edge_gobj_update_before_collision.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf2_level_index": "0x8012B02C",
+        "FriendlyGobjGetReferenceY": "0x800A9760",
+        "JoystickGobjGetIntendedClimbDir": "0x800509F0",
+        "iEdgeGobjFindFloorEdgesAndPutUpFakePolys": "0x800BCC40"
+      },
+      "sf2_prototype_address": "0x800BB360",
+      "sf2_prototype_size": 464,
+      "map_name": "EdgeGobjUpdateBeforeCollision",
+      "source_provenance": "main-b 2026-12-03 round 9"
     }
   ]
 }
