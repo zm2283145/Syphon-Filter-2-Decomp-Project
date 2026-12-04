@@ -37219,6 +37219,40 @@
       "sf2_prototype_size": 948,
       "map_name": "iCollisionGobjUpdateInAir",
       "source_provenance": "Adapted from SF3 main-b collision_gobj_update_in_air.c: SF2 adds the level 5/6 class-8 face message tail; no spare 16-byte slot (SF2 has 32 bytes of outgoing args)"
+    },
+    {
+      "name": "iSndCalcVolPan",
+      "scope": "main_core",
+      "address": "0x8008CDD0",
+      "size": 1100,
+      "target_sha256": "cfb629befa77a5bf22734d10e6b5c6ff17a1d5cbb33d0e3307cb7a500f20ec7f",
+      "source_path": "src/recovered/snd_calc_vol_pan.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gMultiPlayerFlag,gPlayerInfo,gPlayer2Info,mSndListenAtCamera,mSndFarSoundsEnabled,mScriptedCamInUse,mSndBankList,mSndCallbackInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "mSndBankList": "0x80134CF4",
+        "mSndCallbackInfo": "0x80134D1C",
+        "mMstrVol": "0x8011F1A4",
+        "ObjectIDGetPosition": "0x80043F24",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027298",
+        "snd_GetSoundVol": "0x800FABF0",
+        "ratan2": "0x800F02AC",
+        "gPlayer2Info": "0x8012AAD0",
+        "mSndListenAtCamera": "0x8011F650",
+        "mSndFarSoundsEnabled": "0x8011F6D8",
+        "mScriptedCamInUse": "0x8011F5E0"
+      },
+      "sf2_prototype_address": "0x8008B4FC",
+      "sf2_prototype_size": 1048,
+      "map_name": "iSndCalcVolPan",
+      "source_provenance": "Ported from SF3 main-b snd_calc_vol_pan.c (same 1100-byte body): SF2 camera field +224, far sound 0/42, bank-1 sound 19; gobj as a #define parameter view"
     }
   ]
 }
