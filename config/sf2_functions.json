@@ -35706,6 +35706,28 @@
       "sf2_prototype_address": "0x80028654",
       "sf2_prototype_size": 320,
       "evidence": "January SYPHON.MAP names EGSGeometryFIX_PointProjectOnPlaneAlongY at 0x80028654; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x80028660) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 320 retail bytes."
+    },
+    {
+      "name": "iObjectSpecialLightCallback",
+      "scope": "main_core",
+      "address": "0x80044670",
+      "size": 512,
+      "target_sha256": "d3f8b5438b719516e25af5e89f8644d9b4f6fe6340c50f6d186e1767fe190f2f",
+      "source_path": "src/recovered/sf2_i_object_special_light_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gGobjArray": "0x8011EEFC",
+        "ObjectIDGetPosition": "0x80043F24",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354",
+        "SysExeTickQueueTimer": "0x8002C5EC"
+      },
+      "sf2_prototype_address": "0x800440f0",
+      "sf2_prototype_size": 512,
+      "evidence": "January SYPHON.MAP names iObjectSpecialLightCallback at 0x800440f0; relocation-masked prototype body maps uniquely to retail 0x80044670. Function and referenced global names are the MAP's original names. Authored C rebuilds all 512 retail bytes."
     }
   ]
 }
