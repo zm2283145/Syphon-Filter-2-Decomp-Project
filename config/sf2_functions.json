@@ -34558,6 +34558,58 @@
       "sf2_prototype_size": 516,
       "map_name": "SavePrepareMemoryCardSave",
       "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ClearTerrainCachePending",
+      "scope": "main_core",
+      "address": "0x800A22EC",
+      "size": 116,
+      "target_sha256": "32c4f757e5690aab17d7f100b419e27b696b84fa1b3c5c9cab59ff87a10b85e2",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gNumTerrainDataBlocks": "0x8011F96C",
+        "gTerrainCache": "0x8011F968",
+        "gTerrainCacheFreeBlocks": "0x8011F970"
+      },
+      "sf2_prototype_address": "0x800A055C",
+      "sf2_prototype_size": 212,
+      "map_name": "ClearTerrainCachePending",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "TerrainPartCallback",
+      "scope": "main_core",
+      "address": "0x800A2360",
+      "size": 8,
+      "target_sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800A0630",
+      "sf2_prototype_size": 8,
+      "map_name": "TerrainPartCallback",
+      "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "FlushedStreamCallback",
+      "scope": "main_core",
+      "address": "0x800A2368",
+      "size": 8,
+      "target_sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800A0638",
+      "sf2_prototype_size": 8,
+      "map_name": "FlushedStreamCallback",
+      "source_provenance": "main-b 2026-12-03"
     }
   ]
 }
