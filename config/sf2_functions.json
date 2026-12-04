@@ -35323,6 +35323,26 @@
       "sf2_prototype_address": "0x8004e5b4",
       "sf2_prototype_size": 696,
       "evidence": "January SYPHON.MAP names TargetViewConeCheck at 0x8004e5b4; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8004EC7C. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 696 retail bytes."
+    },
+    {
+      "name": "PlayerShootCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8003E81C",
+      "size": 492,
+      "target_sha256": "73553bf437bdc6be301685d981ff3ba429396d9b9a802f58da2ced2eddb777e0",
+      "source_path": "src/recovered/sf2_player_shoot_casanim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "iWeaponShootCB": "0x8003E750",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8003e44c",
+      "sf2_prototype_size": 492,
+      "evidence": "January SYPHON.MAP names PlayerShootCASAnimCB at 0x8003e44c; relocation-masked prototype body maps uniquely to retail 0x8003E81C. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 492 retail bytes."
     }
   ]
 }
