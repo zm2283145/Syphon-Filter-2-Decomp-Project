@@ -35343,6 +35343,69 @@
       "sf2_prototype_address": "0x8003e44c",
       "sf2_prototype_size": 492,
       "evidence": "January SYPHON.MAP names PlayerShootCASAnimCB at 0x8003e44c; relocation-masked prototype body maps uniquely to retail 0x8003E81C. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 492 retail bytes."
+    },
+    {
+      "name": "seekToTarget",
+      "scope": "main_core",
+      "address": "0x800307A4",
+      "size": 364,
+      "target_sha256": "cadabe6f16549fc9ea304ef09072d139e6c8fb8cbedf7ad5813bc1ffe093ce1b",
+      "source_path": "src/recovered/sf2_seek_to_target.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80030aa4",
+      "sf2_prototype_size": 364,
+      "evidence": "January SYPHON.MAP names seekToTarget at 0x80030aa4; relocation-masked prototype body maps uniquely to retail 0x800307A4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 364 retail bytes."
+    },
+    {
+      "name": "NPCStrafeTowardPath",
+      "scope": "main_core",
+      "address": "0x8007D470",
+      "size": 276,
+      "target_sha256": "f6d8ecbc1b929e45570f7875bb8cbb3197c0c576551326f75036312d48734be7",
+      "source_path": "src/recovered/sf2_npcstrafe_toward_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x8011F848",
+        "getPointActionLink": "0x8007C284",
+        "pointActionMoveMode": "0x8011F85C",
+        "NPCDeltaToPathPoint": "0x8007C2B0",
+        "npcMovementGobjSetPathEndPoints": "0x800776A0",
+        "NPCNavigateActionPath": "0x8007D1C8",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007c1dc",
+      "sf2_prototype_size": 276,
+      "evidence": "January SYPHON.MAP names NPCStrafeTowardPath at 0x8007c1dc; relocation-masked prototype body maps uniquely to retail 0x8007D470. Function and referenced global names are the MAP's original names. Authored C rebuilds all 276 retail bytes."
+    },
+    {
+      "name": "NPCGoToSafePoint",
+      "scope": "main_core",
+      "address": "0x8007D6D8",
+      "size": 300,
+      "target_sha256": "0e99e3f79f48b1f72297881df297c647e4e2be0a8592f8732b33f3aefff10210",
+      "source_path": "src/recovered/sf2_npcgo_to_safe_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x8011F848",
+        "getPointActionLink": "0x8007C284",
+        "pointActionMoveMode": "0x8011F85C",
+        "NPCDeltaToPathPoint": "0x8007C2B0",
+        "npcMovementGobjSetPathEndPoints": "0x800776A0",
+        "NPCNavigateActionPath": "0x8007D1C8",
+        "CASRequestAction": "0x80042CF4",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8007c444",
+      "sf2_prototype_size": 300,
+      "evidence": "January SYPHON.MAP names NPCGoToSafePoint at 0x8007c444; relocation-masked prototype body maps uniquely to retail 0x8007D6D8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 300 retail bytes."
     }
   ]
 }
