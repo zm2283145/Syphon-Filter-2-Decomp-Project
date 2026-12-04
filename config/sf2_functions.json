@@ -34610,6 +34610,115 @@
       "sf2_prototype_size": 8,
       "map_name": "FlushedStreamCallback",
       "source_provenance": "main-b 2026-12-03"
+    },
+    {
+      "name": "iShadowRemove",
+      "scope": "main_core",
+      "address": "0x800AF044",
+      "size": 132,
+      "target_sha256": "aaebd171e9e2e7774970608000693ceb00343b1184151bd5a11f765fc11e19fb",
+      "source_path": "src/recovered/shadow_remove.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800128D8"
+      },
+      "sf2_prototype_address": "0x800AD824",
+      "sf2_prototype_size": 104,
+      "map_name": "iShadowRemove",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iShadowAdd",
+      "scope": "main_core",
+      "address": "0x800AF264",
+      "size": 176,
+      "target_sha256": "30b90e4b86ed19bbc62a964950cd118605f7e3dd7215f828b2f2b25de87b03e5",
+      "source_path": "src/recovered/shadow_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iShadowIsInFrontOfCamera": "0x800AF0C8",
+        "GobjGetViewZ": "0x800AF1F0"
+      },
+      "sf2_prototype_address": "0x800AD6B8",
+      "sf2_prototype_size": 364,
+      "map_name": "iShadowAdd",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ShadowProcess",
+      "scope": "main_core",
+      "address": "0x800AF428",
+      "size": 180,
+      "target_sha256": "a613a04b56a1e002828c31f8e1316f498c6e3dfe305b873ac19b901df7825366",
+      "source_path": "src/recovered/shadow_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mShadowPool": "0x8013BB0C",
+        "gPlayerInfo": "0x8012A574",
+        "mShadowRequestList": "0x8011F9D0",
+        "iShadowRemove": "0x800AF044",
+        "iShadowAddIfSlotAvailable": "0x800AF314",
+        "EGSListFlush": "0x80025DE8",
+        "gMultiPlayerFlag_far": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x800AD908",
+      "sf2_prototype_size": 220,
+      "map_name": "ShadowProcess",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "GobjGetViewZ",
+      "scope": "main_core",
+      "address": "0x800AF1F0",
+      "size": 116,
+      "target_sha256": "8695b9ef6491fb2fc78667ac3ff3e1c465f31edba839cfb2728ffacebe93c2f6",
+      "source_path": "src/recovered/gobj_get_view_z.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "RotTrans": "0x800FEE98"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "GobjDisplaySortDepth",
+      "scope": "main_core",
+      "address": "0x800AE520",
+      "size": 152,
+      "target_sha256": "d984942fa711604d086f086dae8048da80a7f7c029f7e6f3e6fee96433aa8dfd",
+      "source_path": "src/recovered/gobj_display_sort_depth.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHMDSortOffset": "0x800197D0",
+        "sf_collision_gobj_clamp_by_mode_word": "0x8008F908"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; authored name (SF3 guess, no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "iShadowBuildAndAddPolys",
+      "scope": "main_core",
+      "address": "0x800AE5B8",
+      "size": 392,
+      "target_sha256": "805b41053d216cfb875eba5e6fb4a5d3ee96ce16d32ead054a04886108c864ca",
+      "source_path": "src/recovered/shadow_build_and_add_polys.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildPoly4FT": "0x80012A84",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "GobjDisplaySortDepth": "0x800AE520"
+      },
+      "sf2_prototype_address": "0x800AC9A4",
+      "sf2_prototype_size": 400,
+      "map_name": "iShadowBuildAndAddPolys",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
     }
   ]
 }
