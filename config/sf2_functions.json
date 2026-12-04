@@ -35883,6 +35883,29 @@
       "sf2_prototype_size": 1212,
       "map_name": "iCollisionGobjBasicUpdate_PathCollision",
       "source_provenance": "Port of SF3 main-b collision_gobj_path_collision.c (same 1212-byte size); local-typedef parameters as #define views"
+    },
+    {
+      "name": "TextAddStringMulti",
+      "scope": "main_core",
+      "address": "0x800A6CE0",
+      "size": 856,
+      "target_sha256": "aa8a7098e3bb841dd4d4059a3c29b299f45c07a905f913931f217415b8ffbfe5",
+      "source_path": "src/recovered/text_add_string_multi.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "iTextGetWindowOffsets": "0x800A6AE0",
+        "iTextAddStringCommon": "0x800A6350",
+        "iGetString": "0x800A5718",
+        "iTextRemoveString": "0x800A71A4",
+        "EGSListAddToEnd": "0x80025CA0",
+        "iPlaceString": "0x800A5758"
+      },
+      "sf2_prototype_address": "0x800A4FAC",
+      "sf2_prototype_size": 856,
+      "map_name": "TextAddStringMulti",
+      "source_provenance": "Port of SF3 main-b/integrator text_add_string_multi.c (same 856-byte size); window lookup via sf2_text_window_for_index"
     }
   ]
 }
