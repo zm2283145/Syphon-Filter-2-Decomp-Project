@@ -34719,6 +34719,130 @@
       "sf2_prototype_size": 400,
       "map_name": "iShadowBuildAndAddPolys",
       "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "UseActionStringMsg",
+      "scope": "main_core",
+      "address": "0x800AAF10",
+      "size": 176,
+      "target_sha256": "873c3804261f21f710e183dd7680a160cb68c0a932d9d4d84c5984704ed55c17",
+      "source_path": "src/recovered/use_action_string_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iUseCheckActionStringTable": "0x800AAE38",
+        "InterfaceMessage": "0x800613D4"
+      },
+      "sf2_prototype_address": "0x800A9194",
+      "sf2_prototype_size": 176,
+      "map_name": "UseActionStringMsg",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssCheckpoint",
+      "scope": "main_core",
+      "address": "0x800B1F90",
+      "size": 112,
+      "target_sha256": "dc1ce02fb3b6ce4f9f77d208e43b83d77430e66e9bcd89ba62722c20d6299257",
+      "source_path": "src/recovered/script_checkpoint.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMissionFailed": "0x8011F640",
+        "LevelCheckpointMsg": "0x8002DEBC",
+        "SaveCreateContinue": "0x800AD460"
+      },
+      "sf2_prototype_address": "0x800B0444",
+      "sf2_prototype_size": 144,
+      "map_name": "ssCheckpoint",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "ssGobjMessage",
+      "scope": "main_core",
+      "address": "0x800B1DE4",
+      "size": 128,
+      "target_sha256": "1ce13fead5e19648d7e621ad8d194a899c8c6a99f905676578906c31f7b91705",
+      "source_path": "src/recovered/script_gobj_message.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x800B00C8",
+      "sf2_prototype_size": 68,
+      "map_name": "ssGobjMessage",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "InitScenery",
+      "scope": "main_core",
+      "address": "0x800C2E6C",
+      "size": 56,
+      "target_sha256": "874d79cbc7e537e6eda5810487ce8d5d8124e04974041bf0c16281899ef03882",
+      "source_path": "src/recovered/scenery_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gRestartFlag": "0x8011F374",
+        "gTrackBase": "0x8011FA24",
+        "gPlayerInfoFar": "0x8012A574"
+      },
+      "sf2_prototype_address": "0x800C0E3C",
+      "sf2_prototype_size": 56,
+      "map_name": "InitScenery",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "TunnelScenery",
+      "scope": "main_core",
+      "address": "0x800C2EA4",
+      "size": 24,
+      "target_sha256": "1bfd75d83744529747ac71f04de62a56a2f89aa2bafc852c0441a62218dfe198",
+      "source_path": "src/recovered/scenery_tunnel.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gTunnelMode": "0x8011F37E",
+        "gTunnelCount": "0x8011F37C"
+      },
+      "sf2_prototype_address": "0x800C0E74",
+      "sf2_prototype_size": 24,
+      "map_name": "TunnelScenery",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "SaveCreateContinue",
+      "scope": "main_core",
+      "address": "0x800AD460",
+      "size": 44,
+      "target_sha256": "b3bd9f64373ec946edb47efa73082002c5cd9547c4490beebd6b2337d2ea92a6",
+      "source_path": "src/recovered/save_create_continue.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iSaveCreateContinue": "0x800AD48C",
+        "EGSDisplayQueueInterrupt": "0x80013610"
+      },
+      "sf2_prototype_address": "0x800AB8D8",
+      "sf2_prototype_size": 44,
+      "map_name": "SaveCreateContinue",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
     }
   ]
 }
