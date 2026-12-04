@@ -37272,6 +37272,29 @@
       "sf2_prototype_size": 968,
       "map_name": "iCollisionIsIntersectPoint2CoplanarFace",
       "source_provenance": "Ported unchanged from SF3 main-b collision_is_intersect_point_coplanar_face.c"
+    },
+    {
+      "name": "ShadowCalculateProjectionMatrix",
+      "scope": "main_core",
+      "address": "0x800AF4DC",
+      "size": 1088,
+      "target_sha256": "06d2d967887d8f8d2d2fcfcadb1a91b7882a47ee465c789b770513fa0f611dcc",
+      "source_path": "src/recovered/shadow_calculate_projection_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnPlaneAlongY": "0x80028520",
+        "EGSMathFIX_VectorScaleToLength": "0x80022F54",
+        "mShadowZeroPlane": "0x8010B310",
+        "mShadowAxisY": "0x8010B410",
+        "mShadowAxisX": "0x8010B420",
+        "mShadowAxisZ": "0x8010B430",
+        "mShadowZero": "0x8010B440"
+      },
+      "sf2_prototype_address": "0x800AD9E4",
+      "sf2_prototype_size": 1088,
+      "map_name": "ShadowCalculateProjectionMatrix",
+      "source_provenance": "Ported unchanged from SF3 main-b shadow_calculate_projection_matrix.c; static inline helper iShadowProjectAxis + types in sf/recovered.h"
     }
   ]
 }
