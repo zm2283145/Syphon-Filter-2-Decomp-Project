@@ -35865,6 +35865,24 @@
       "sf2_prototype_size": 912,
       "map_name": "iCollisionGobjBasicUpdate_Path",
       "source_provenance": "Port of SF3 main-b collision_gobj_path_update.c (same 912-byte size); local-typedef parameters as #define views"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_PathCollision",
+      "scope": "main_core",
+      "address": "0x80092B20",
+      "size": 1212,
+      "target_sha256": "556a2d17075591fe64444e9387d32fce22b87c09083121c8ab78467dff522843",
+      "source_path": "src/recovered/collision_gobj_path_collision.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "mCollisionDetectorOffset": "0x8010AA60"
+      },
+      "sf2_prototype_address": "0x80090E34",
+      "sf2_prototype_size": 1212,
+      "map_name": "iCollisionGobjBasicUpdate_PathCollision",
+      "source_provenance": "Port of SF3 main-b collision_gobj_path_collision.c (same 1212-byte size); local-typedef parameters as #define views"
     }
   ]
 }
