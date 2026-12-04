@@ -34461,6 +34461,35 @@
       "sf2_prototype_size": 688,
       "map_name": "RELOC_OBJ_SCEN",
       "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iShadowGetColor",
+      "scope": "main_core",
+      "address": "0x800AE370",
+      "size": 432,
+      "target_sha256": "f079a27f61650ed4426fc861463db1a26a17d485ef3837ed7e57deaf8359add8",
+      "source_path": "src/recovered/shadow_get_color.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800AC8F4",
+      "sf2_prototype_size": 176,
+      "map_name": "iShadowGetColor",
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b"
+    },
+    {
+      "name": "iShadowIsInFrontOfCamera",
+      "scope": "main_core",
+      "address": "0x800AF0C8",
+      "size": 296,
+      "target_sha256": "9819bc8c7ff889ecb6c426eb475b73cf805fe16d9dda50ef883c1e0c95c05740",
+      "source_path": "src/recovered/shadow_is_in_front_of_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "RotTrans": "0x800FEE98"
+      },
+      "source_provenance": "main-b 2026-12-03 port of SF3 main-b; name from SF3 SIPHON.MAP (SF2 SYPHON.MAP position suggests iShadowIsInFrontOfAndFacingCamera)"
     }
   ]
 }
