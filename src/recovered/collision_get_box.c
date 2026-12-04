@@ -30,3 +30,19 @@ int32_t CollisionHumanSphere2Cylinder(uint8_t *human, int32_t radius, int32_t cy
     }
     return hit;
 }
+
+/* CollisionHumanSphere2Box (SYPHON.MAP; port of SF3 main-b): the human sphere center, in the gobj's frame, against
+ * the gobj's box grown by radius + extra. */
+uint8_t CollisionHumanSphere2Box(uint8_t *human, int32_t radius, int32_t extra, uint8_t *gobj)
+{
+    typedef struct SfSphereCenter { int32_t x, y, z, pad; } SfSphereCenter;
+    SfSphereCenter center;
+    SfCollisionBox box;
+    uint8_t inside;
+
+    CollisionGetHumanSphereCenter(human, radius, &center.x);
+    EGSFrameTransformPoint((uint32_t *)&center, 0, *(const SfFrame **)(*(uint8_t **)(gobj + 8) + 12), (uint32_t *)&center);
+    CollisionGetBox(gobj, &box);
+    iCollisionIsPointInBox(&center.x, &box, radius + extra, &inside);
+    return inside;
+}

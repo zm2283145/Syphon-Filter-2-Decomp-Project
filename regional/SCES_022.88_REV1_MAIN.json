@@ -24610,7 +24610,7 @@
       "us_address": "0x8007B0E0"
     },
     {
-      "name": "MainFunction_8007B740",
+      "name": "NPCDebugGetNoDamageFlag",
       "scope": "main_core",
       "address": "0x8007B810",
       "size": 12,
@@ -24618,7 +24618,7 @@
       "source_path": "src/recovered/main_flag_zero_test.c",
       "linker_symbols": {
         "_gp": "0x8011EAA4",
-        "sf_main_flag_8007b740": "0x8011EFC4"
+        "shootFlag": "0x8011EFC4"
       },
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
@@ -24992,14 +24992,14 @@
       "us_address": "0x80083540"
     },
     {
-      "name": "MainFunction_8008357C",
+      "name": "LOSOverrideGetValue",
       "scope": "main_core",
       "address": "0x8008364C",
       "size": 16,
       "target_sha256": "79a26aa4b512b5a282b88fa914e6d18ec6312fe0908f1176248b3dd81aaf5953",
       "source_path": "src/recovered/main_word_get.c",
       "linker_symbols": {
-        "sf_main_word_801348d8": "0x8013486C"
+        "mLosOverride": "0x80134860"
       },
       "assembler_flags": [],
       "us_manifest": "sf2_functions",
