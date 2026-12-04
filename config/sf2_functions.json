@@ -35604,6 +35604,35 @@
       "sf2_prototype_size": 124,
       "map_name": "iShadowAddIfSlotAvailable",
       "source_provenance": "main-b round 10 fresh; MAP name by position (proto 0x800AD88C, 124 bytes; retail body larger); callee 0x800AEEF8 authored name iShadowBuildSlot"
+    },
+    {
+      "name": "SoundProcessThreat",
+      "scope": "main_core",
+      "address": "0x8008E4BC",
+      "size": 880,
+      "target_sha256": "7f322bd8a31dceda4041b8020cfc638877a5e9c3b53effc73afb886fece575f8",
+      "source_path": "src/recovered/sound_process_threat.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,mExciteLevelModTable"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "mExciteLevelModTable": "0x801150C8",
+        "mExciteConstant": "0x8011F1AC",
+        "mExciteShootFlag": "0x8011F1A7",
+        "npcGetActive": "0x80077DA4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "SysUpdateMusicExciteLevel": "0x8008E468",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x8008C9EC",
+      "sf2_prototype_size": 848,
+      "map_name": "SoundProcessThreat",
+      "source_provenance": "Port of SF3 main-b sound_process_threat.c; SF3 guessed mExciteFrozen is SYPHON.MAP gMultiPlayerFlag (0x8011F624)"
     }
   ]
 }
