@@ -15,11 +15,11 @@ void ObjectBeamLightHide(uint8_t *gobj)
     uint8_t *other;
 
     if (*(int16_t *)(beam + 4) != -1)
-        source = gGobjArray[*(int16_t *)(beam + 4)];
+        source = (uint8_t *)gGobjArray[*(int16_t *)(beam + 4)];
     else
         source = 0;
     if (*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 72) != -1)
-        other = gGobjArray[*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 72)];
+        other = (uint8_t *)gGobjArray[*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 72)];
     else
         other = 0;
     if (beam != 0 && (*(uint32_t *)(beam + 4) & 0x10000)) {

@@ -33564,6 +33564,23 @@
       "sf2_prototype_address": "0x80046b30",
       "sf2_prototype_size": 552,
       "evidence": "January SYPHON.MAP names ObjectBeamLightHide at 0x80046b30 (552 B); no masked byte hit (SF2 retail is 476 B); placed positionally as the fourth of the four functions in the retail gap after ObjectMultiStateSetModel (MAP order ObjectBeamSetFlashlightParams, ObjectBeamLightConsider, ObjectBeamLightShow, ObjectBeamLightHide), before ObjectBeamSourceCanHaveLensFlare. It calls ObjectBeamLightShow (0x80046DAC); ObjectFlashlightSectorsHide is an existing row; 0x800176F4 is EGSDisplayFlashlightOff by MAP order (after EGSDisplayFlashlightOn, 0x8001769C). Function and global names are the MAP's original names. Authored C (port of SF3 main-a's match) rebuilds all 476 retail bytes."
+    },
+    {
+      "name": "ObjectBeamSetFlashlightParams",
+      "scope": "main_core",
+      "address": "0x80046950",
+      "size": 144,
+      "target_sha256": "e6193d16e2c90028675e07dc55f7e94efd5824a425ff832c2a28474d046d61c3",
+      "source_path": "src/recovered/sf2_object_beam_set_flashlight_params.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "EGSDisplayFlashlightParams": "0x8001768C"
+      },
+      "sf2_prototype_address": "0x8004640c",
+      "sf2_prototype_size": 308,
+      "evidence": "January SYPHON.MAP names ObjectBeamSetFlashlightParams at 0x8004640c (308 B); no masked byte hit (SF2 retail drops the prototype's EGSDebugAssert class checks, 144 B); placed positionally as the first of the four functions in the retail gap after ObjectMultiStateSetModel (MAP order ObjectBeamSetFlashlightParams, ObjectBeamLightConsider, ObjectBeamLightShow, ObjectBeamLightHide). 0x8001768C is EGSDisplayFlashlightParams by MAP order (after EGSDisplayFlashlightFrame) and by the prototype call. Function names are the MAP's original names. Authored C rebuilds all 144 retail bytes. (This commit also adds explicit gGobjArray casts in ObjectBeamLightShow/Hide to silence pointer warnings; their bytes are unchanged.)"
     }
   ]
 }
