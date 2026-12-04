@@ -36190,6 +36190,38 @@
       "sf2_prototype_address": "0x80081b4c",
       "sf2_prototype_size": 1376,
       "evidence": "January SYPHON.MAP names NPCAim at 0x80081b4c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80082FE0. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1376 retail bytes."
+    },
+    {
+      "name": "iInterfaceAnimateMP",
+      "scope": "main_core",
+      "address": "0x8006288C",
+      "size": 1396,
+      "target_sha256": "1d83f9b0ab9f4a44ae3df211b9685b201dc9e8fdfcd0aff88496897a78a04826",
+      "source_path": "src/recovered/sf2_i_interface_animate_mp.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSplitVertical,gPlayerInfo,sf_mp_interface_80114a74"
+      ],
+      "linker_symbols": {
+        "gSplitVertical": "0x8011EC89",
+        "gInterface": "0x80114704",
+        "gPlayerInfo": "0x8012A574",
+        "sprintf": "0x800F045C",
+        "TextReplaceString": "0x800A8068",
+        "TextIsStringShowing": "0x800A7258",
+        "_gp": "0x8011EC64",
+        "sf_mp_interface_80114a74": "0x80114A74",
+        "sf_mp_boxes_80114a78": "0x80114A78",
+        "sf_mp_frame_80114af8": "0x80114AF8",
+        "sf_mp_dividers_80114b88": "0x80114B88",
+        "sf_mp_ticks_80114ba8": "0x80114BA8",
+        "sf_str_percent_d_8011f150": "0x8011F150",
+        "sf_str_space_8011f148": "0x8011F148"
+      },
+      "sf2_prototype_address": "0x80062098",
+      "sf2_prototype_size": 1396,
+      "evidence": "January SYPHON.MAP names iInterfaceAnimateMP at 0x80062098; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8006288C. Function and referenced global names are the MAP's original names, except sf_mp_interface_80114a74, sf_mp_boxes_80114a78, sf_mp_frame_80114af8, sf_mp_dividers_80114b88, sf_mp_ticks_80114ba8, sf_str_percent_d_8011f150, sf_str_space_8011f148 (no MAP symbol at that address; authored name). Authored C rebuilds all 1396 retail bytes."
     }
   ]
 }
