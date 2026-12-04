@@ -37614,6 +37614,47 @@
       "sf2_prototype_address": "0x80019008",
       "sf2_prototype_size": 224,
       "evidence": "January SYPHON.MAP names egsDisplaySetupDamage at 0x80019008; relocation-masked prototype body maps uniquely to retail 0x8001952C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 224 retail bytes."
+    },
+    {
+      "name": "_LOSPointAlongAngleDirectionYXZ",
+      "scope": "main_core",
+      "address": "0x80057540",
+      "size": 248,
+      "target_sha256": "cc29d0b5c824c84f7d243ee76e95f5469b6e31146630b014ced76a6ce8cddc80",
+      "source_path": "src/recovered/sf2__lospoint_along_angle_direction_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_VectorRotateYXZ": "0x80027618",
+        "EGSMathFIXMul": "0x80010654",
+        "sf_los_unit_z_8010A460": "0x8010A460",
+        "_LOSPoint2Point": "0x800570A0"
+      },
+      "sf2_prototype_address": "0x80056dd4",
+      "sf2_prototype_size": 248,
+      "evidence": "January SYPHON.MAP names _LOSPointAlongAngleDirectionYXZ at 0x80056dd4; relocation-masked prototype body maps uniquely to retail 0x80057540. Function and referenced global names are the MAP's original names, except sf_los_unit_z_8010A460 (no MAP symbol at that address; authored name). Authored C rebuilds all 248 retail bytes."
+    },
+    {
+      "name": "EGSDisplayTransformWorldPointToScreen",
+      "scope": "main_core",
+      "address": "0x80015B6C",
+      "size": 288,
+      "target_sha256": "ee5669d6f0cc062dcf6f862868e1ae000e36f2b093295ec2f97706c53902ed0c",
+      "source_path": "src/recovered/sf2_egsdisplay_transform_world_point_to_screen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDeviceGraphicsGetResolution": "0x800217E4",
+        "EGSFrameGetMatrix": "0x80024684",
+        "EGSGeometry_ReverseTransformPoint": "0x8002881C",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x80015ad8",
+      "sf2_prototype_size": 288,
+      "evidence": "January SYPHON.MAP names EGSDisplayTransformWorldPointToScreen at 0x80015ad8; relocation-masked prototype body maps uniquely to retail 0x80015B6C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 288 retail bytes."
     }
   ]
 }
