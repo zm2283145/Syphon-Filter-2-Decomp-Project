@@ -38600,6 +38600,44 @@
       "sf2_prototype_address": "0x80066d38",
       "sf2_prototype_size": 640,
       "evidence": "January SYPHON.MAP names iMovementGobjUpdateParentChildRotation at 0x80066d38; relocation-masked prototype body maps uniquely to retail 0x800675B0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 640 retail bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateCollisionLowestFrame",
+      "scope": "main_core",
+      "address": "0x80066CD4",
+      "size": 612,
+      "target_sha256": "ff4f0c3cb53c4ddc777d4c2caf1194419caef607042fd7b1a21c40405c4bbe2b",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_collision_lowest_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_ValueLimitMagnitude": "0x80023E8C"
+      },
+      "sf2_prototype_address": "0x800663f4",
+      "sf2_prototype_size": 612,
+      "evidence": "January SYPHON.MAP names iMovementGobjUpdateCollisionLowestFrame at 0x800663f4; relocation-masked prototype body maps uniquely to retail 0x80066CD4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 612 retail bytes."
+    },
+    {
+      "name": "iMovementUpdateLoop0_2",
+      "scope": "main_core",
+      "address": "0x800689E4",
+      "size": 596,
+      "target_sha256": "aa39319b8a661a4a2821d7af460df89e22f59b0c0ecd781d8fa2614ab0ad6feb",
+      "source_path": "src/recovered/sf2_i_movement_update_loop0_2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "mMovementList": "0x8011F160",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8006816c",
+      "sf2_prototype_size": 596,
+      "evidence": "January SYPHON.MAP names iMovementUpdateLoop0_2 at 0x8006816c; relocation-masked prototype body maps uniquely to retail 0x800689E4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 596 retail bytes."
     }
   ]
 }
