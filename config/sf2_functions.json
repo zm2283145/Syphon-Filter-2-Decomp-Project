@@ -38214,6 +38214,49 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "Trapping add/addi x3 at 0x80020CD4,0x80020D0C,0x80020DF8; 10 GTE cop2 operations including a raw RTPT command word. Full 448 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
       "source_provenance": "Ported from SF3 src/asm/iegs_display_800213c8.s (SF3 retail 0x800213C8), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 operands applied in the source: global word 0x8013E6DC (SF3 0x80142EDC) at its load and store. Address suffix is retained from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_800D59CC",
+      "scope": "main_core",
+      "address": "0x8001F640",
+      "size": 388,
+      "target_sha256": "46bd4cae6857148130ae81f94ff9971734f1f406b42e525051ce888f5289df0e",
+      "source_path": "src/asm/iegs_display_800d59cc.s",
+      "linker_symbols": {
+        "iegsDisplay_800D5B50": "0x8001F7C4",
+        "iegsDisplay_800D7110": "0x80020E44"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add/addi/sub x27 at 0x8001F6A8,0x8001F6B0,0x8001F6B8...; computes into $at x5 at 0x8001F6E4,0x8001F6FC,0x8001F714...; non-ABI register interface into iegsDisplay_800D5B50 and iegsDisplay_800D7110 with scratchpad (0x1F80xxxx) addressing. Full 388 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF1 src/asm/iegs_display_800d59cc.s (SF1 retail 0x800D59CC), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 data addresses applied in the source: 0x8013E6DC and 0x8011ECC8. Address suffix is retained from SF1. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_800D5680",
+      "scope": "main_core",
+      "address": "0x8001F2E0",
+      "size": 292,
+      "target_sha256": "a091d4a65caf4f1e31e9d1a4b772ebe82a0b4b75ad4bfa9c1028552093f4f7a9",
+      "source_path": "src/asm/iegs_display_800d5680.s",
+      "linker_symbols": {
+        "iegsGetFaceUVs": "0x8001F264"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add x2 at 0x8001F348,0x8001F3E4; computes into $at x13 at 0x8001F308,0x8001F318,0x8001F328...; 3 GTE cop2 operations and a non-ABI call to iegsGetFaceUVs. Full 292 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF1 src/asm/iegs_display_800d5680.s (SF1 retail 0x800D5680), a labeled hand-written assembly reconstruction; SF2 retail differs only in one relocated call. Address suffix is retained from SF1. Assembly credit only."
+    },
+    {
+      "name": "EGSDisplaySortSmallHMD",
+      "scope": "main_core",
+      "address": "0x8001B63C",
+      "size": 1068,
+      "target_sha256": "307c83b93840932792c8d948390206ee99f1e7709b1139d95a3f4a9d320cec04",
+      "source_path": "src/asm/egs_display_sort_small_hmd.s",
+      "linker_symbols": {
+        "iegsSetupGTE_800D2168": "0x8001B380"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add/addi/sub x11 at 0x8001B764,0x8001B850,0x8001B8B4...; computes into $at x4 at 0x8001B91C,0x8001B944,0x8001B960...; 41 GTE cop2 operations including raw command words, scratchpad (0x1F80xxxx) addressing and a non-ABI call to iegsSetupGTE_800D2168. Full 1,068 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF1 src/asm/egs_display_sort_small_hmd.s (SF1 retail 0x800D2424), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 data addresses applied in the source: 0x8011ED88, 0x8011ED8C, 0x8011EC72, 0x8011ED74, 0x8013CC90, 0x8013CC50 and 0x8013E6DC. Assembly credit only."
     }
   ]
 }

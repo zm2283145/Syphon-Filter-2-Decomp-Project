@@ -984,3 +984,17 @@ the check against SF1 `db42044` still found 898 exact SF1 functions,
 per-round metadata is under ignored `local/investigation/sf1_after_*.json`.
 After full reviewed GARAGE code was matched, SF1 `fbc141f` still had 898 exact
 functions, 40 unique SF2 retail main-code hits and zero unregistered hits.
+
+The check against SF1 `d30acaf` found 984 exact SF1 functions, 43 unique
+SF2 retail main-code hits and zero new byte-identical hits. A masked
+comparison of SF1's 60 hand-written-assembly sources then found three SF2
+units that differ only in relocations. All three assemble exactly at their
+SF2 addresses as assembly-only credit (1,748 bytes); see the
+[core section](SF2_CORE.md#sf1-hand-written-assembly-ports-assembly-only).
+The same masked comparison over all 1,045 matched SF1 functions found six
+SF1 C functions in SF2 gaps (`EGSDisplayDeleteAnim`, `EGSDisplayHASetCurrentFrame`,
+`EGSFrameSetRotationMatrix`, `EGSFrameSetMatrix`, `EGSGeometry_GetBoxPoints` and
+`_LOSPointAlongAngleDirectionYXZ`) plus the held `VectorModulus` (R191). Their SF1
+bodies compile to the exact SF2 function bytes, but none is credited: each whole
+linked `.text` allocation (padded to 16 bytes) intersects a neighbouring row's
+range, or a neighbour's allocation intersects it. That is not waived.

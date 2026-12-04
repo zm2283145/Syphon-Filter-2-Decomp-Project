@@ -3514,3 +3514,25 @@ the GTE data base `0x8013CC50`, a record field at offset 4, record strides 16
 and 28, and the global word `0x8013E6DC`. Trapping arithmetic, explicit `$at`
 use, raw GTE command words, non-ABI register interfaces and `addi` on `sp`
 support the hand-written classification. No holds or mission exclusions change.
+
+### SF1 hand-written assembly ports: assembly only
+
+A masked comparison of SF1's 60 hand-written-assembly sources against the
+remaining SF2 gaps found three more routines. They assemble and link exactly at
+their SF2 retail addresses, adding **1,748 hand-written-assembly bytes**, not C
+or data. Each fills its whole retail call-target unit with no padding or overlap.
+
+| Routine | SF2 address | Bytes | Source | SF1 address | SF2 SHA256 |
+| --- | --- | ---: | --- | --- | --- |
+| `EGSDisplaySortSmallHMD` | `0x8001B63C` | 1,068 | `src/asm/egs_display_sort_small_hmd.s` | `0x800D2424` | `307c83b93840932792c8d948390206ee99f1e7709b1139d95a3f4a9d320cec04` |
+| `iegsDisplay_800D5680` | `0x8001F2E0` | 292 | `src/asm/iegs_display_800d5680.s` | `0x800D5680` | `a091d4a65caf4f1e31e9d1a4b772ebe82a0b4b75ad4bfa9c1028552093f4f7a9` |
+| `iegsDisplay_800D59CC` | `0x8001F640` | 388 | `src/asm/iegs_display_800d59cc.s` | `0x800D59CC` | `46bd4cae6857148130ae81f94ff9971734f1f406b42e525051ce888f5289df0e` |
+
+SF2 differs from SF1 only in relocated calls and data addresses, written into
+the sources from the SF2 bytes. The external calls bind to the already-credited
+`iegsSetupGTE_800D2168` (`0x8001B380`) and to the unrecovered units at
+`0x8001F264`, `0x8001F7C4` and `0x80020E44`. That binding is not an ownership
+or C claim. `EGSDisplaySortSmallHMD` lies outside the held HMD interval
+`[0x8001ADA4,0x8001B380)`. Trapping arithmetic, `$at` arithmetic, raw GTE
+operations, scratchpad addressing and non-ABI register interfaces support the
+hand-written classification. No holds or mission exclusions change.
