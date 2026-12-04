@@ -15046,6 +15046,20 @@
       "evidence": "January SYPHON.MAP names ObjectSoundBlockLoopStart at 0x80044c48; relocation-masked prototype body maps uniquely to retail 0x800451B4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 144 retail bytes."
     },
     {
+      "name": "ObjectSoundBlockLoopStop",
+      "scope": "main_core",
+      "address": "0x80045244",
+      "size": 208,
+      "target_sha256": "40519041595bb641e819fa0a22bad4a14534ccd94da71e5e17c9a4d9f5624467",
+      "source_path": "src/recovered/sf2_object_sound_block_loop_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectSndGenStop": "0x80045164"
+      },
+      "evidence": "January SYPHON.MAP names ObjectSoundBlockLoopStop at 0x80044CD8; existing retail callsites and exact adjacent routines bind the actual retail entry at 0x80045244. Independently authored C rebuilds all 208 retail bytes; the sole entire allocated text ends at the next positive 0x80045314. Actual native and full emitted guest execution plus high64 UBSan C agree in 8192 bounded valid-object cases, using the existing canonical ObjectSndGenStop80 provider. No new prototype-body, provider, data or SDK credit."
+    },
+    {
       "name": "ObjectSpecialLightStart",
       "scope": "main_core",
       "address": "0x800444A0",

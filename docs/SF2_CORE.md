@@ -3424,3 +3424,39 @@ existing copy wrapper. These two ranges reduce the code denominator by 144
 bytes, receive no C/assembly/data credit, and do not remove the particle
 routine's separate 16-byte epilogue. The main report's matched-byte increase
 is 5,452; denominator corrections are not presented as recovered bytes.
+
+### Sound-loop stop: independent retail reconstruction
+
+`ObjectSoundBlockLoopStop` at `0x80045244` adds **208 authored C bytes** in
+`src/recovered/sf2_object_sound_block_loop_stop.c`. January's authenticated
+MAP supplies the name at `0x80044CD8`; existing actual-retail callsites and
+the exact neighboring routines supply the retail binding. This is not a new
+January-body match or an imported SF3 C/API/profile.
+
+The routine decrements and clamps the count at block offset 4, searches the
+remaining signed-word IDs for the descriptor's signed halfword at offset 2,
+shifts later IDs left when found, and writes the tail sentinel even when the
+ID is absent. Nonzero low-seven descriptor flag bits invoke the existing
+canonical `ObjectSndGenStop` with the full opaque word at block offset `0x38`
+and the unchanged descriptor pointer.
+
+The unchanged default PSX compiler profile produces one entire 208-byte text
+allocation, exactly `[0x80045244,0x80045314)`, with no other allocated section.
+All bytes match retail SHA256
+`40519041595bb641e819fa0a22bad4a14534ccd94da71e5e17c9a4d9f5624467`.
+Three preceding ordinary source versions emitted 192, 192, and 208 bytes but
+were not byte-exact. Their complete sources and ELFs remain private and
+uncredited; equal length alone did not establish a match.
+
+Actual native execution, each entire emitted guest routine, and the actual
+function bodies compiled for high64 hosts under UBSan agree in 8,192 cases
+per version. These use genuine load/branch delays, the existing native/C
+80-byte provider, guarded disjoint objects, signed ID endpoints, missing IDs,
+all counts 0 through 12, selected negative counts down to -32,767, and full
+opaque 32-bit handles. Count-zero cases also place two-byte descriptors at a
+real guard page so an unnecessary halfword read fails. Only the provider's
+external two-word `SysStopSong` boundary is modeled, with controlled memory
+effects and caller-saved clobbers; its complete execution is not claimed.
+Malformed `INT_MIN` counts, excess capacity, overlapping objects, original
+complete layouts, and general host/guest equivalence are outside this domain.
+All earlier independent reservations and unsupported mission exclusions remain.
