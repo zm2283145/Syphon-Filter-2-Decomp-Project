@@ -3460,3 +3460,27 @@ effects and caller-saved clobbers; its complete execution is not claimed.
 Malformed `INT_MIN` counts, excess capacity, overlapping objects, original
 complete layouts, and general host/guest equivalence are outside this domain.
 All earlier independent reservations and unsupported mission exclusions remain.
+
+### Sector-depth GTE leaves: assembly only
+
+`EGSDisplaySectorOnScreen` at `0x80020714` and `EGSDisplaySectorNearestZ`
+at `0x8002081C` add **604 hand-written-assembly bytes**, not C or data.
+Their authored positional labels follow the January MAP leads at `0x8002009C`
+and `0x800201A4`; this is not a retail symbol-table or cross-image body-match claim.
+
+The independent retail reconstructions are in
+`src/asm/egs_display_sector_on_screen.s` and
+`src/asm/egs_display_sector_nearest_z.s`. Both are closed leaves without calls.
+Explicit RTPT commands, COP2 transfers, pipeline NOPs, trapping ADD instructions,
+and reserved-register comparisons support the existing hand-written-GTE
+classification. No C wrapper, inferred complete layout, or new API is introduced.
+
+The unchanged repository assembly profile produces sole complete text allocations
+of **264** and **340 bytes**, exactly `[0x80020714,0x8002081C)` and
+`[0x8002081C,0x80020970)`. Every emitted byte equals retail SHA256
+`a28182d59a671fd7bc0a3091ffd7f05cdc801f1389dde2f66cc3b78e363244c3`
+and `eb1bd7963ff8107a48e5c58531e4925d20370361212551b3bd8fbfcfb0d99d5c`,
+respectively. There is no padding, overlapping allocation, normalization, or
+candidate-specific profile change. Native instruction identity is the evidence;
+independent GTE-effects execution, host equivalence, and a C ABI are not claimed.
+All previous holds and the unregistered mission-source exclusions remain intact.

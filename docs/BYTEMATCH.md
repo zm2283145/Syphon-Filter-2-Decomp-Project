@@ -16,8 +16,8 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **385,096 main-code bytes**
-(about **46.104%**), with authored C, original hand-written assembly, and
+therefore **835,280 bytes**. Pinned builds reproduce **385,700 main-code bytes**
+(about **46.176%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
 with **44,432 matched** across the shared overlays, partial mission scopes, and
@@ -56,7 +56,7 @@ matched as assembly sources under `src/asm/` (one routine per file, with labels,
 SYPHON.MAP names). Their ledger rows carry `hand_written_assembly: true` and a per-routine
 `hand_written_evidence`, take no compiler or assembler settings, and are assembled with GNU as
 (`-march=r3000 -mabi=32 -EL -no-pad-sections`), then linked and verified exactly like C. They
-count in `main_code` and also form the `main_asm` view (**16,688 bytes**).
+count in `main_code` and also form the `main_asm` view (**17,292 bytes**).
 Subtracting this view from `main_code` leaves non-assembly matches, including
 the separately identified SDK-library credit; it is not an authored-C-only
 total. Anything that looks compiled must be matched in C instead.

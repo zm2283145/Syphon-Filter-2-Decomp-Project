@@ -38086,6 +38086,30 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "Non-ABI t5 input and raw GTE control-register writes without a compiler-style prologue. Full 72 retail bytes assembled and linked exactly at the SF2 address.",
       "source_provenance": "Ported from SF1 src/asm/iegs_load_gte_matrix.s, a labeled hand-written assembly reconstruction derived from SF3. Assembly credit only."
+    },
+    {
+      "name": "EGSDisplaySectorOnScreen",
+      "scope": "main_core",
+      "address": "0x80020714",
+      "size": 264,
+      "target_sha256": "a28182d59a671fd7bc0a3091ffd7f05cdc801f1389dde2f66cc3b78e363244c3",
+      "source_path": "src/asm/egs_display_sector_on_screen.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Closed 66-word leaf with no calls or stack frame: three raw RTPT commands, explicit COP2 data-register transfers and pipeline NOPs, five trapping ADD instructions and a return delay-slot result move. These instructions and their scheduling are preserved literally under the existing handwritten-assembly profile, not replaced by a C body or generated padding. Whole native and emitted allocations must agree before admission.",
+      "source_provenance": "Independent reconstruction from authenticated SF2 retail 75a360bf MAIN at 0x80020714. Authored positional label follows the existing January MAP lead (0x8002009C); not an original retail symbol-table, cross-image byte-identity, C ABI, or independent GTE-effects claim."
+    },
+    {
+      "name": "EGSDisplaySectorNearestZ",
+      "scope": "main_core",
+      "address": "0x8002081C",
+      "size": 340,
+      "target_sha256": "eb1bd7963ff8107a48e5c58531e4925d20370361212551b3bd8fbfcfb0d99d5c",
+      "source_path": "src/asm/egs_display_sector_nearest_z.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Closed 85-word leaf with no calls or stack frame: three raw RTPT commands, explicit COP2 data-register transfers and pipeline NOPs, seven open-coded SLT/BEQ comparisons using the reserved AT register under noat. Original instructions, branch delays and shifts are preserved under the unchanged handwritten-assembly profile. This is assembly reconstruction, not C or a new GTE emulator qualification; complete native/emitted allocations must agree.",
+      "source_provenance": "Independent reconstruction from authenticated SF2 retail 75a360bf MAIN at 0x8002081C. Authored positional label follows the existing January MAP lead (0x800201A4); not an original retail symbol-table, cross-image byte-identity, C ABI, or independent GTE-effects claim."
     }
   ]
 }
