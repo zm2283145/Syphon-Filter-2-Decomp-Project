@@ -3536,3 +3536,33 @@ or C claim. `EGSDisplaySortSmallHMD` lies outside the held HMD interval
 `[0x8001ADA4,0x8001B380)`. Trapping arithmetic, `$at` arithmetic, raw GTE
 operations, scratchpad addressing and non-ABI register interfaces support the
 hand-written classification. No holds or mission exclusions change.
+
+### SF3 C ports: relocation masked
+
+A masked comparison of SF3's matched C functions against the remaining SF2 gaps
+found eight functions whose SF3 retail bodies differ from SF2 only in
+relocations. Their SF3 sources, ported with block-scope declarations, rebuild
+all **3,680 C bytes** exactly at their SF2 retail addresses.
+
+| Function | SF2 address | Bytes | Source |
+| --- | --- | ---: | --- |
+| `iPickupHandleMatchedWeaponID` | `0x800ABD98` | 240 | `src/recovered/sf2_pickup_handle_matched_weapon_id.c` |
+| `CollisionGobjSetFaceDepthInfo` | `0x8008FA8C` | 112 | `src/recovered/sf2_collision_gobj_set_face_depth_info.c` |
+| `iFriendlyLinkUpEdges` | `0x800B9EB4` | 1,144 | `src/recovered/sf2_friendly_link_up_edges.c` |
+| `iPlayerOpenWeaponMenuCheck` | `0x8003D088` | 324 | `src/recovered/sf2_i_player_open_weapon_menu_check.c` |
+| `LevelObjectiveFail` | `0x8002DF04` | 464 | `src/recovered/sf2_level_objective_fail.c` |
+| `iMovementUpdateLoop0_2` | `0x800689E4` | 596 | `src/recovered/sf2_i_movement_update_loop0_2.c` |
+| `iJoystickSetCamtrollerMode` | `0x80056064` | 160 | `src/recovered/sf2_i_joystick_set_camtroller_mode.c` |
+| `iMovementGobjUpdateParentChildRotation` | `0x800675B0` | 640 | `src/recovered/sf2_i_movement_gobj_update_parent_child_rotation.c` |
+
+Call and data targets are decoded from the SF2 bytes and bind to existing SF2
+names (`mLevelObjectives` 0x80127CA0, `gWeaponInfo` 0x8012F624, `gPlayerInfo`
+0x8012A574 and others). SF2 differs from SF3 in three field offsets, taken from
+the SF2 bytes: the player interface pointer is at +216 (SF3 +240), the camera
+frames are at `gPlayerInfo` +224 and +1596 (SF3 +248 and +1676), and
+`mLevelObjectives.parameterOn` is at +130 (SF3 +139).
+`CollisionGobjSetFaceDepthInfo` keeps SF3's `-fno-cse-follow-jumps`. Each whole
+linked `.text` allocation stays inside its gap with no neighbour intersection
+in either direction, and none lies in a held interval (the movement185 hold
+is at 0x80065DC8). Other SF3 hits are withheld: they are held families,
+private holds, or allocations that would intersect a neighbour.

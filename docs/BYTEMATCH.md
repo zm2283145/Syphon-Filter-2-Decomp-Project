@@ -16,8 +16,8 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **389,644 main-code bytes**
-(about **46.648%**), with authored C, original hand-written assembly, and
+therefore **835,280 bytes**. Pinned builds reproduce **393,324 main-code bytes**
+(about **47.089%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
 with **44,432 matched** across the shared overlays, partial mission scopes, and

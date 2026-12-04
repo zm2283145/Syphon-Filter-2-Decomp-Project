@@ -38257,6 +38257,148 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "Trapping add/addi/sub x11 at 0x8001B764,0x8001B850,0x8001B8B4...; computes into $at x4 at 0x8001B91C,0x8001B944,0x8001B960...; 41 GTE cop2 operations including raw command words, scratchpad (0x1F80xxxx) addressing and a non-ABI call to iegsSetupGTE_800D2168. Full 1,068 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
       "source_provenance": "Ported from SF1 src/asm/egs_display_sort_small_hmd.s (SF1 retail 0x800D2424), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 data addresses applied in the source: 0x8011ED88, 0x8011ED8C, 0x8011EC72, 0x8011ED74, 0x8013CC90, 0x8013CC50 and 0x8013E6DC. Assembly credit only."
+    },
+    {
+      "name": "iPickupHandleMatchedWeaponID",
+      "scope": "main_core",
+      "address": "0x800ABD98",
+      "size": 240,
+      "target_sha256": "994c073ff254743a95edb86162c0b65f9edf0833912e18fbbd87234bc3f52269",
+      "source_path": "src/recovered/sf2_pickup_handle_matched_weapon_id.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624",
+        "gGobjArray": "0x8011EEFC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iPickupHandleMatchedWeaponID (SF3 retail 0x800AE8F0, 240 bytes) differs from SF2 retail 0x800ABD98 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 240 SF2 retail bytes."
+    },
+    {
+      "name": "CollisionGobjSetFaceDepthInfo",
+      "scope": "main_core",
+      "address": "0x8008FA8C",
+      "size": 112,
+      "target_sha256": "7a84421fb40e55c14ae4a44d2a67c80dc254603054cbf83c56f611acdae34216",
+      "source_path": "src/recovered/sf2_collision_gobj_set_face_depth_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "iCollisionGobjFaceScreenDepth": "0x8008F97C"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact CollisionGobjSetFaceDepthInfo (SF3 retail 0x800922D0, 112 bytes) differs from SF2 retail 0x8008FA8C only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 112 SF2 retail bytes.",
+      "compiler_extra_flags": [
+        "-fno-cse-follow-jumps"
+      ]
+    },
+    {
+      "name": "iFriendlyLinkUpEdges",
+      "scope": "main_core",
+      "address": "0x800B9EB4",
+      "size": 1144,
+      "target_sha256": "c7ea853fc3ff0d1b9cf6d9beea7ee274d9bff0683dd542f0278edad7d2132933",
+      "source_path": "src/recovered/sf2_friendly_link_up_edges.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iFriendlyGetFuzzyDistancePoint2Point": "0x800B9C50",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027298",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iFriendlyLinkUpEdges (SF3 retail 0x800BCE20, 1144 bytes) differs from SF2 retail 0x800B9EB4 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 1144 SF2 retail bytes."
+    },
+    {
+      "name": "iPlayerOpenWeaponMenuCheck",
+      "scope": "main_core",
+      "address": "0x8003D088",
+      "size": 324,
+      "target_sha256": "9f4bd53dc71d137d98fc257a363fe1500ec7feffa8f658f5825fe5dca6d9a718",
+      "source_path": "src/recovered/sf2_i_player_open_weapon_menu_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InterfaceWeaponSelect": "0x8005D244"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iPlayerOpenWeaponMenuCheck (SF3 retail 0x8003DF80, 324 bytes) differs from SF2 retail 0x8003D088 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 324 SF2 retail bytes."
+    },
+    {
+      "name": "LevelObjectiveFail",
+      "scope": "main_core",
+      "address": "0x8002DF04",
+      "size": 464,
+      "target_sha256": "b7b69182cf53c6844ef21980b897ae246002a9bdd5f11a0d9fa1afa6c7676792",
+      "source_path": "src/recovered/sf2_level_objective_fail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gMissionFailed": "0x8011F640",
+        "StringObjectiveMsg": "0x800A9CA8",
+        "gObjectives": "0x8011F570",
+        "mLevelObjectives": "0x80127CA0",
+        "strlen": "0x800F9244",
+        "gExeTick": "0x8011F604",
+        "SetNextTickAllowMsgLongText": "0x800AA090",
+        "LevelMissionCenterMsg": "0x8002D624",
+        "LevelCheckpointMsg": "0x8002DEBC",
+        "SaveCreateContinue": "0x800AD460",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact LevelObjectiveFail (SF3 retail 0x8002E9F4, 464 bytes) differs from SF2 retail 0x8002DF04 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 464 SF2 retail bytes."
+    },
+    {
+      "name": "iMovementUpdateLoop0_2",
+      "scope": "main_core",
+      "address": "0x800689E4",
+      "size": 596,
+      "target_sha256": "aa39319b8a661a4a2821d7af460df89e22f59b0c0ecd781d8fa2614ab0ad6feb",
+      "source_path": "src/recovered/sf2_i_movement_update_loop0_2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "mMovementList": "0x8011F160",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iMovementUpdateLoop0_2 (SF3 retail 0x8006AE54, 596 bytes) differs from SF2 retail 0x800689E4 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 596 SF2 retail bytes."
+    },
+    {
+      "name": "iJoystickSetCamtrollerMode",
+      "scope": "main_core",
+      "address": "0x80056064",
+      "size": 160,
+      "target_sha256": "896fcf3be4839ee98e99551ba1f175e8667f567e5035a1584ad53dc9464a5b1f",
+      "source_path": "src/recovered/sf2_i_joystick_set_camtroller_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SetOrClearState": "0x8002D1A0",
+        "JoystickSetMode": "0x800500C8"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iJoystickSetCamtrollerMode (SF3 retail 0x800575C4, 160 bytes) differs from SF2 retail 0x80056064 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 160 SF2 retail bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateParentChildRotation",
+      "scope": "main_core",
+      "address": "0x800675B0",
+      "size": 640,
+      "target_sha256": "274b161dff2717513d1e9e9d45dbf25c6c3c2829dd4dee2bf955f4a625d15a47",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_parent_child_rotation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "imovementGobjIsFrozen": "0x800685B0",
+        "EGSFrameUpdateNode": "0x80024470",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x80027930"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iMovementGobjUpdateParentChildRotation (SF3 retail 0x80069A10, 640 bytes) differs from SF2 retail 0x800675B0 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 640 SF2 retail bytes."
     }
   ]
 }

@@ -35,14 +35,16 @@ and comparison evidence; the retail game remains the target.
 - An early batch of eighty-four SF3 reconstructed C routines was independently compiled at their SF2
   retail addresses and matched both discs exactly, adding **5,504 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- Verified retail matches now total **389,644 main executable bytes** and
+- Verified retail matches now total **393,324 main executable bytes** and
   **44,432 overlay code bytes**, including the separately identified SDK-library
   and hand-written-assembly views. The December 4 integration adds **3,092
   authored C bytes and 2,600 authored assembly bytes**, not new data credit.
   A subsequent independently reconstructed sound-loop stop adds **208 C bytes**;
   two independently reconstructed sector-depth GTE leaves add **604 assembly bytes**;
   eight SF3 hand-written-assembly routines, assembled exactly at their SF2
-  addresses, add **2,196 assembly bytes**, and three SF1 ones add **1,748**.
+  addresses, add **2,196 assembly bytes**, and three SF1 ones add **1,748**;
+  eight relocation-masked SF3 C functions, rebuilt exactly at SF2 addresses, add
+  **3,680 C bytes**.
   See [the SF2 core batch](docs/SF2_CORE.md), [the shared-overlay matches](docs/OVERLAY_MATCHES.md)
   and [the mission match](docs/MISSION_OVERLAY_SCOPES.md).
 
@@ -58,8 +60,8 @@ The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-P
 tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
 categories, four shared-overlay file categories, 22 partial mission-overlay
 file categories, and separately scoped BNR modules. After the pinned non-code
-exclusions, the main category covers **835,280 bytes**, with **389,644 matched**
-(about **46.648%**). Its assembly view contains **21,236 matched bytes**;
+exclusions, the main category covers **835,280 bytes**, with **393,324 matched**
+(about **47.089%**). Its assembly view contains **21,236 matched bytes**;
 category views are not additional byte credit. Overlay code covers **266,888
 reviewed bytes**, with **44,432 matched**. The 22 mission categories account for
 **15,128 reviewed code bytes**, with **8,600 matched** and **88 uncredited ID

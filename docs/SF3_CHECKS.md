@@ -2000,3 +2000,12 @@ sources found seven more same-size SF2 units. All eight assemble exactly at
 their SF2 addresses as assembly-only credit (2,196 bytes). SF3 C reuse stays at
 84/5,504. See the
 [core section](SF2_CORE.md#sf3-hand-written-assembly-ports-assembly-only).
+
+A masked comparison of all 1,801 matched SF3 functions against the remaining
+SF2 gaps then found 74 relocation-only hits. After the held families, private
+holds and the whole linked-allocation gate (16-byte padded `.text` against
+neighbouring rows in both directions) are applied, eight C functions remain.
+Their SF3 bodies, with SF2 relocations decoded from the SF2 bytes and three
+SF2 field offsets, rebuild exactly at their SF2 addresses (3,680 C bytes).
+SF3-source reuse is now 92/9,184. See the
+[core section](SF2_CORE.md#sf3-c-ports-relocation-masked).
