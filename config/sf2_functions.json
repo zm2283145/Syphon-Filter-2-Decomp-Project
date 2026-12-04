@@ -33455,6 +33455,33 @@
       "sf2_prototype_address": "0x800386a8",
       "sf2_prototype_size": 480,
       "evidence": "January SYPHON.MAP names iGameCameraScriptedCamSetupPath at 0x800386a8; relocation-masked prototype body maps uniquely to retail 0x8003850C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 480 retail bytes."
+    },
+    {
+      "name": "SysJoystickInit",
+      "scope": "main_core",
+      "address": "0x8004F36C",
+      "size": 204,
+      "target_sha256": "6bda8d50b7693aeb0c10ef1ce8c197d2edc823446d27edc98539d28683cfe55b",
+      "source_path": "src/recovered/sf2_sys_joystick_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gDemoJoyIndex": "0x8011F0F4",
+        "iJoystickSetDefaultMode": "0x8004EFE8",
+        "iJoystickSetFixedMode": "0x8004F0A4",
+        "iJoystickSetHangMode": "0x8004F114",
+        "iJoystickSetSniperMode": "0x8004F184",
+        "iJoystickSetWeaponSelMode": "0x8004F240",
+        "iJoystickSetDeactivateDirInputMode": "0x8004F2FC",
+        "gJoyMap": "0x801140E4",
+        "gPlayerInfo": "0x8012A574",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8004eca4",
+      "sf2_prototype_size": 108,
+      "evidence": "January SYPHON.MAP names SysJoystickInit at 0x8004eca4 (108 B); no masked byte hit (SF2 retail runs it for both players, 204 B, as SF3 does); placed positionally at retail 0x8004F36C, the first function after its resolved MAP neighbour iJoystickSetDeactivateDirInputMode (then JoystickInfoReset and JoystickInit). The six iJoystickSet*Mode callees are existing retail rows; gJoyMap and gPlayerInfo are existing symbols; gDemoJoyIndex is the gp word written at the matching point (prototype gp+1244 = gDemoJoyIndex, retail 0x8011F0F4). Function and global names are the MAP's original names. Authored C (port of SF3 main-a's match with SF2 record offsets) rebuilds all 204 retail bytes."
     }
   ]
 }
