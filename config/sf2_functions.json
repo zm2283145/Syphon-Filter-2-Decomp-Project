@@ -37295,6 +37295,120 @@
       "sf2_prototype_size": 1088,
       "map_name": "ShadowCalculateProjectionMatrix",
       "source_provenance": "Ported unchanged from SF3 main-b shadow_calculate_projection_matrix.c; static inline helper iShadowProjectAxis + types in sf/recovered.h"
+    },
+    {
+      "name": "snd_SoundTickHandler",
+      "scope": "main_core",
+      "address": "0x80104B40",
+      "size": 496,
+      "target_sha256": "8b845075cbda97f09bcf9c34b2d2c6cd0ba072cfdc8050fd4e17b9b5d6dd351f",
+      "source_path": "src/recovered/snd_sound_tick_handler.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gVoiceAllocatorInUse,gTickAttentionNeeded,gAwaitingKeyOn,gKeyedOffVoices,gKeyedOnVoices"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "snd_ProcessEventList": "0x80104E50",
+        "snd_StartPendingVoices": "0x800FD1CC",
+        "SpuGetVoiceEnvelope": "0x80107C0C",
+        "MyGP": "0x80105300",
+        "snd_CheckStop": "0x800FD38C",
+        "snd_VoiceIsDone": "0x800FD30C",
+        "gLockMasterTick": "0x8011F470",
+        "snd_StopPendingVoices": "0x800FD258",
+        "snd_KeyOffVoice": "0x800FD430",
+        "gAwaitingKeyOn": "0x8011F42C",
+        "gChannelStatus": "0x801412C0",
+        "sf_sound_tick_word": "0x8011F464",
+        "sf_sound_tick_busy": "0x8011F474",
+        "gEnvelopeStatus": "0x80141A70",
+        "g_sndproc_XATickProc": "0x8011F46C",
+        "gKeyedOffVoices": "0x8011F438",
+        "gKeyedOnVoices": "0x8011F434",
+        "gVoiceAllocatorInUse": "0x8011F424",
+        "g_sndproc_MIDITickProc": "0x8011F468",
+        "gAutoFreeState": "0x80141A58",
+        "gTickAttentionNeeded": "0x8011F41C",
+        "TheirGP": "0x80105318"
+      },
+      "compiler_extra_flags": [
+        "-fno-schedule-insns2"
+      ],
+      "sf2_prototype_address": "0x80102740",
+      "sf2_prototype_size": 496,
+      "map_name": "snd_SoundTickHandler",
+      "source_provenance": "main-b SF2 reconstruction (989snd); -fno-schedule-insns2 per SF3 main-b snd_sound_tick_handler.c"
+    },
+    {
+      "name": "StoreMyGP",
+      "scope": "main_core",
+      "address": "0x801052F0",
+      "size": 16,
+      "target_sha256": "9c98d87a107df0b707ce1b39fd450b5beb67615e2339fbeb40c957e54f4153f6",
+      "source_path": "src/asm/snd_store_my_gp.s",
+      "linker_symbols": {
+        "gTheirGP": "0x8011E040",
+        "gMyGP": "0x8011E03C"
+      },
+      "map_name": "StoreMyGP",
+      "sf2_prototype_address": "0x800FE88C",
+      "sf2_prototype_size": 16,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; the routine moves the $gp register itself to/from a global (sw $gp / lw $gp through $at), which compiled C cannot produce; no frame or compiler register discipline; one of the three 989snd gp-switch routines StoreMyGP/MyGP/TheirGP.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction (989snd); SYPHON.MAP names StoreMyGP/gMyGP/gTheirGP."
+    },
+    {
+      "name": "MyGP",
+      "scope": "main_core",
+      "address": "0x80105300",
+      "size": 24,
+      "target_sha256": "cd5a0fecf23079739e9138a29fc3be76fe6a1304fe65fabfdbb0aa3ddee9b259",
+      "source_path": "src/asm/snd_my_gp.s",
+      "linker_symbols": {
+        "gTheirGP": "0x8011E040",
+        "gMyGP": "0x8011E03C"
+      },
+      "map_name": "MyGP",
+      "sf2_prototype_address": "0x800FE89C",
+      "sf2_prototype_size": 24,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; the routine moves the $gp register itself to/from a global (sw $gp / lw $gp through $at), which compiled C cannot produce; no frame or compiler register discipline; one of the three 989snd gp-switch routines StoreMyGP/MyGP/TheirGP.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction (989snd); SYPHON.MAP names MyGP/gMyGP/gTheirGP."
+    },
+    {
+      "name": "TheirGP",
+      "scope": "main_core",
+      "address": "0x80105318",
+      "size": 16,
+      "target_sha256": "0e5caf0110d4962bb9b49df4af0bfd4e8d30ef84ffa934491109acd6e9f80836",
+      "source_path": "src/asm/snd_their_gp.s",
+      "linker_symbols": {
+        "gTheirGP": "0x8011E040",
+        "gMyGP": "0x8011E03C"
+      },
+      "map_name": "TheirGP",
+      "sf2_prototype_address": "0x800FE8B4",
+      "sf2_prototype_size": 16,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; the routine moves the $gp register itself to/from a global (sw $gp / lw $gp through $at), which compiled C cannot produce; no frame or compiler register discipline; one of the three 989snd gp-switch routines StoreMyGP/MyGP/TheirGP.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction (989snd); SYPHON.MAP names TheirGP/gTheirGP."
+    },
+    {
+      "name": "GetSp",
+      "scope": "main_core",
+      "address": "0x800F9264",
+      "size": 16,
+      "target_sha256": "1c40fad5d713f11511e38a7462a37f5687315bfe2b3bf109de07f017606d7f19",
+      "source_path": "src/asm/get_sp.s",
+      "linker_symbols": {},
+      "map_name": "GetSp",
+      "sf2_prototype_address": "0x800F2E10",
+      "sf2_prototype_size": 16,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes assemble from this hand-written source; returns the $sp register itself (jr ra / addu v0,sp,zero) with no prologue, which compiled C cannot produce; two nop words of padding complete the 16-byte map extent.",
+      "source_provenance": "main-b SF2 hand-written assembly reconstruction; SYPHON.MAP name GetSp."
     }
   ]
 }
