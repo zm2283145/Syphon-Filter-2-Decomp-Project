@@ -34610,6 +34610,66 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail bytes at 0x80011084 (92 B) are identical to SF3 retail at the same address, where this routine is matched as hand-written assembly: trapping add/addi/sub/neg x2 at 0x80011084,0x800110D4...; addi on sp (trapping frame adjust) x2 at 0x80011084,0x800110D4 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
       "source_provenance": "Ported from SF3 main-a src/asm (byte-identical routine); SYPHON.MAP name (prototype 0x80011084, masked hit at this address); assembled with the repo .s path (GNU as -march=r3000 -mabi=32 -EL -no-pad-sections)."
+    },
+    {
+      "name": "GTEMath_VectorNormal",
+      "scope": "main_core",
+      "address": "0x80010B14",
+      "size": 304,
+      "target_sha256": "b257128f6931194fe11fcd3485ae4ac3a9d71ba0d7f722366a2670574fc8258b",
+      "source_path": "src/asm/gte_math_vector_normal.s",
+      "linker_symbols": {},
+      "map_name": "GTEMath_VectorNormal",
+      "sf2_prototype_address": "0x80010b14",
+      "sf2_prototype_size": 304,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail bytes at 0x80010B14 (304 B) are the SF3 hand-written routine at the same address with only data-address immediates changed (lh\t$t5, -7596($at)\t\t# SF2 _nrm_dat 0x800BE254): trapping add/addi/sub/neg x10 at 0x80010B28,0x80010B34,0x80010B40...; computes into $at x1 at 0x80010BB8...; GTE ops: 19 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm with SF2 data addresses; SYPHON.MAP name (prototype 0x80010b14)."
+    },
+    {
+      "name": "EGSDisplayPointColor",
+      "scope": "main_core",
+      "address": "0x8001BBA4",
+      "size": 612,
+      "target_sha256": "2a8b37a54cb21b6e3cdf06aa0c4c8757c0a80ee0235895199aa52e30128cc1b8",
+      "source_path": "src/asm/egs_display_point_color.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplayPointColor",
+      "sf2_prototype_address": "0x8001b6e8",
+      "sf2_prototype_size": 612,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001BBA4 (612 B) is the masked prototype hit for EGSDisplayPointColor and assembles byte-exact from the SF3 hand-written source; SF3 judgement: trapping add/sub/neg, div with no break checks, li into $at for compares, all s-registers plus fp saved; Counted in the source: 20 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses.",
+      "source_provenance": "Ported unchanged from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001b6e8, masked hit at this address)."
+    },
+    {
+      "name": "EGSDisplayGetGMDTextureInfo",
+      "scope": "main_core",
+      "address": "0x80018E90",
+      "size": 464,
+      "target_sha256": "d247bfbac8f39cb93a95f14e3048fcbfda61262a2945d016901f5de2b83105dd",
+      "source_path": "src/asm/egs_display_get_gmd_texture_info.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplayGetGMDTextureInfo",
+      "sf2_prototype_address": "0x80018920",
+      "sf2_prototype_size": 464,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x80018E90 (464 B) is the masked prototype hit for EGSDisplayGetGMDTextureInfo and assembles byte-exact from the SF3 hand-written source; SF3 judgement: trapping addi/sub, all s-registers plus fp saved and fp used as scratch, unfilled delay slots; Counted in the source: 9 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 14 explicit $at uses.",
+      "source_provenance": "Ported unchanged from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80018920, masked hit at this address)."
+    },
+    {
+      "name": "EGSDisplayGetSectorBox",
+      "scope": "main_core",
+      "address": "0x8001BA68",
+      "size": 316,
+      "target_sha256": "2ac0807aa4a9ca0dcb56fbb6dea6b19a47482c612821b753130a9b8c03336454",
+      "source_path": "src/asm/egs_display_get_sector_box.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplayGetSectorBox",
+      "sf2_prototype_address": "0x8001b5ac",
+      "sf2_prototype_size": 316,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001BA68 (316 B) is the masked prototype hit for EGSDisplayGetSectorBox and assembles byte-exact from the SF3 hand-written source; SF3 judgement: saves every s-register plus fp although it uses only s1-s6, compares with the trapping sub and an explicit $at constant, leaves all branch delay slots empty and walks the list with a pre-incremented byte offset; none of that is gcc 2.7.2 output. Counted in the source: 2 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Ported unchanged from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001b5ac, masked hit at this address)."
     }
   ]
 }
