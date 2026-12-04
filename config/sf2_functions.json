@@ -35443,6 +35443,36 @@
       "sf2_prototype_address": "0x80017664",
       "sf2_prototype_size": 72,
       "evidence": "January SYPHON.MAP names EGSDisplayFlashlightOff at 0x80017664; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x800175DC) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 72 retail bytes."
+    },
+    {
+      "name": "LevelObjectiveAdd",
+      "scope": "main_core",
+      "address": "0x8002E6E8",
+      "size": 276,
+      "target_sha256": "a23f1a3dd2f51bedac809bd4cde1978e711463f5fa12d1151dcad8fa7efe5382",
+      "source_path": "src/recovered/sf2_level_objective_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gExeTick,gPlayerRadioFlag"
+      ],
+      "linker_symbols": {
+        "gObjectives": "0x8011F570",
+        "mLastTickAddedObjectives": "0x8011F56C",
+        "gExeTick": "0x8011F604",
+        "gAddingObjectiveViaQuip": "0x8011F5C4",
+        "LevelRemoveContactMeiXingMsgForAddingObjectiveMsg": "0x8002E6B4",
+        "ObjectDoQuip": "0x80048114",
+        "gPlayerRadioFlag": "0x8011F6D0",
+        "iLevelAddingObjectiveMsgDelayedByXA": "0x8002E628",
+        "iLevelAddingObjectiveMsgDelayed": "0x8002E5E0",
+        "SysExeTickQueueTimer": "0x8002C5EC",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8002e978",
+      "sf2_prototype_size": 276,
+      "evidence": "January SYPHON.MAP names LevelObjectiveAdd at 0x8002e978; relocation-masked prototype body maps uniquely to retail 0x8002E6E8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 276 retail bytes."
     }
   ]
 }
