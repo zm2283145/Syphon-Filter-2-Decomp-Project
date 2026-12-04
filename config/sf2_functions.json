@@ -37723,6 +37723,30 @@
       "sf2_prototype_size": 484,
       "map_name": "iSndXACB",
       "source_provenance": "main-b SF2 port of SF3 main-b snd_xa_callback.c; SYPHON.MAP names."
+    },
+    {
+      "name": "iSndQueueXACB",
+      "scope": "main_core",
+      "address": "0x8008DB48",
+      "size": 156,
+      "target_sha256": "49c42f90734ecd768960ed8911953e6145b64da9ad72473697bcbeaad2c0f4a0",
+      "source_path": "src/recovered/snd_queue_xa_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSndCallbackInfo1": "0x80134D2C",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "sf2_prototype_address": "0x8008C150",
+      "sf2_prototype_size": 156,
+      "map_name": "iSndQueueXACB",
+      "source_provenance": "main-b SF2 port of SF3 main-b snd_queue_xa_callback.c; SYPHON.MAP names (mSndCallbackInfo1 = mSndCallbackInfo[1] view)."
     }
   ]
 }
