@@ -35906,6 +35906,29 @@
       "sf2_prototype_size": 856,
       "map_name": "TextAddStringMulti",
       "source_provenance": "Port of SF3 main-b/integrator text_add_string_multi.c (same 856-byte size); window lookup via sf2_text_window_for_index"
+    },
+    {
+      "name": "iCollisionGobjUpdateInAir",
+      "scope": "main_core",
+      "address": "0x800A92DC",
+      "size": 1156,
+      "target_sha256": "e7ff62226a8c6e55c00912f1056f854df5613054a5babc55c8e344a75b4b104e",
+      "source_path": "src/recovered/collision_gobj_update_in_air.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetFaceBelow": "0x800A8F54",
+        "ShadowCalculateProjectionMatrix": "0x800AF4DC",
+        "ShadowCalculateProjectionMatrixTranslation": "0x800AF91C",
+        "CollisionGobjSetFaceDepthInfo": "0x8008FA8C",
+        "gSysInfo": "0x8012B02C",
+        "gGobjArray": "0x8011EEFC",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A75C8",
+      "sf2_prototype_size": 948,
+      "map_name": "iCollisionGobjUpdateInAir",
+      "source_provenance": "Adapted from SF3 main-b collision_gobj_update_in_air.c: SF2 adds the level 5/6 class-8 face message tail; no spare 16-byte slot (SF2 has 32 bytes of outgoing args)"
     }
   ]
 }
