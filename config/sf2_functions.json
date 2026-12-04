@@ -35537,6 +35537,26 @@
         "snd_SetSoundVolPan": "0x800FA8D8"
       },
       "source_provenance": "Port of SF3 snd_pan_sweep_event_proc.c (23e382f); AUTHORED name (no SYPHON.MAP counterpart: prototype snd_GetTickRate is followed directly by snd_SetSoundNoteFine)"
+    },
+    {
+      "name": "SysStopXA",
+      "scope": "main_core",
+      "address": "0x8008DF60",
+      "size": 240,
+      "target_sha256": "5085aca507c51ee86c4dc37e69666a1a9270fd3cc41a6d8a77f3428240d8be2f",
+      "source_path": "src/recovered/sys_stop_xa.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndCallbackInfo": "0x80134D1C",
+        "SysPostMessage": "0x8002AC88",
+        "snd_StopXA": "0x800F9A10",
+        "SysFlushXA": "0x8008CCCC"
+      },
+      "sf2_prototype_address": "0x8008C4B8",
+      "sf2_prototype_size": 240,
+      "map_name": "SysStopXA",
+      "source_provenance": "main-b round 10 fresh (WIP r8/r9 finished: id masked with & 0xFFFF)"
     }
   ]
 }
