@@ -1993,3 +1993,10 @@ unread/uncompiled/uncredited. No peer C/API/profile/vector is imported, so
 SF3-source reuse stays84/5,504; no original callback ABI/data/owner credit
 or private/fullspan hold changes. See the
 [core qualification](SF2_CORE.md#resumed-round-175-xa-frame-callback-wrapper).
+
+A later SF3 check of commit `e3b596a` found one new byte-identical span, the
+36-byte `EGSMiscWordCopy`. A masked comparison of SF3's 62 hand-written-assembly
+sources found seven more same-size SF2 units. All eight assemble exactly at
+their SF2 addresses as assembly-only credit (2,196 bytes). SF3 C reuse stays at
+84/5,504. See the
+[core section](SF2_CORE.md#sf3-hand-written-assembly-ports-assembly-only).

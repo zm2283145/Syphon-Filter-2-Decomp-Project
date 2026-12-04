@@ -3484,3 +3484,33 @@ respectively. There is no padding, overlapping allocation, normalization, or
 candidate-specific profile change. Native instruction identity is the evidence;
 independent GTE-effects execution, host equivalence, and a C ABI are not claimed.
 All previous holds and the unregistered mission-source exclusions remain intact.
+
+### SF3 hand-written assembly ports: assembly only
+
+Eight SF3 hand-written-assembly sources assemble and link exactly at their SF2
+retail addresses, adding **2,196 hand-written-assembly bytes**, not C or data.
+Each fills its whole unrecovered allocation between existing manifest rows or
+retail call-target boundaries; there is no padding, overlap or profile change.
+
+| Routine | SF2 address | Bytes | Source | SF3 address | SF2 SHA256 |
+| --- | --- | ---: | --- | --- | --- |
+| `__reloc` | `0x80010000` | 16 | `src/asm/reloc.s` | `0x80010000` | `70b0847b92faaef84590d6f18acb020f55723d31ec1c05cee4c009a7f8e4f090` |
+| `EGSMiscWordCopy` | `0x8001072C` | 36 | `src/asm/egs_misc_word_copy.s` | `0x8001072C` | `2eeb0c6cb133c59803054b28f0685ba9eaf71a8c51c4e614bda24de6282491af` |
+| `iegsDisplay_8001D98C` | `0x8001D358` | 436 | `src/asm/iegs_display_8001d98c.s` | `0x8001D98C` | `b7e5cd298606b6bfa29e9f32d252be6222567022c22cbbaf015a30ca76d9025b` |
+| `iegsDisplay_8001DB40` | `0x8001D50C` | 224 | `src/asm/iegs_display_8001db40.s` | `0x8001DB40` | `ca47296dded52679c458ecd03070d8f91555e97f3b3947237e0dfc94a4a02279` |
+| `iegsDisplay_8001DD04` | `0x8001D6D0` | 456 | `src/asm/iegs_display_8001dd04.s` | `0x8001DD04` | `588d9be8edc3ec6c7bb34bf4c9f66c1880486901e3489f990f82eecfc4586c8e` |
+| `iegsDisplay_8001DECC` | `0x8001D898` | 432 | `src/asm/iegs_display_8001decc.s` | `0x8001DECC` | `bc98bb4c258c76d3db8bb85583f43d98df747de798f45f1465a0f27ebb2f9e5d` |
+| `iegsCheckScreenSplit` | `0x8001F404` | 148 | `src/asm/iegs_check_screen_split.s` | `0x8001FAFC` | `b005ed1333a46398dec1e13a5de0c442646cf61249976fe69c7a7f68a98d2719` |
+| `iegsDisplay_800213C8` | `0x80020C84` | 448 | `src/asm/iegs_display_800213c8.s` | `0x800213C8` | `d996707f4343a53d497a5c47abcaf0829f6ee9c7ff96f1b02d6ddb1d51de5cde` |
+
+`EGSMiscWordCopy` and the `__reloc` trampoline are byte-identical to SF3
+apart from `__reloc`'s relocated `__relocDispatch` target (`0x8002A094`).
+The word copy is the previously noted unnamed 36-byte entry filling
+`[0x8001072C,0x80010750)`. Natural C under gcc 2.7.2-cdk, 2.7.2-psx and
+2.8.1-psx uses `v0`/`v1` and does not match. The display routines keep their SF3
+address suffixes. SF2 differs only in relocated `jal` targets and four
+SF2-specific operand groups, written into the sources from the SF2 bytes:
+the GTE data base `0x8013CC50`, a record field at offset 4, record strides 16
+and 28, and the global word `0x8013E6DC`. Trapping arithmetic, explicit `$at`
+use, raw GTE command words, non-ABI register interfaces and `addi` on `sp`
+support the hand-written classification. No holds or mission exclusions change.

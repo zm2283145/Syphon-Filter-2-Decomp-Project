@@ -38110,6 +38110,110 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "Closed 85-word leaf with no calls or stack frame: three raw RTPT commands, explicit COP2 data-register transfers and pipeline NOPs, seven open-coded SLT/BEQ comparisons using the reserved AT register under noat. Original instructions, branch delays and shifts are preserved under the unchanged handwritten-assembly profile. This is assembly reconstruction, not C or a new GTE emulator qualification; complete native/emitted allocations must agree.",
       "source_provenance": "Independent reconstruction from authenticated SF2 retail 75a360bf MAIN at 0x8002081C. Authored positional label follows the existing January MAP lead (0x800201A4); not an original retail symbol-table, cross-image byte-identity, C ABI, or independent GTE-effects claim."
+    },
+    {
+      "name": "EGSMiscWordCopy",
+      "scope": "main_core",
+      "address": "0x8001072C",
+      "size": 36,
+      "target_sha256": "2eeb0c6cb133c59803054b28f0685ba9eaf71a8c51c4e614bda24de6282491af",
+      "source_path": "src/asm/egs_misc_word_copy.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Leaf word-copy loop keeping temporaries in t0/t1 while v0/v1 are free; gcc 2.7.2-cdk, 2.7.2-psx and 2.8.1-psx all compile the natural loop with v0/v1. Exactly fills [0x8001072C,0x80010750) between the hand-written EGSMathFIXDiv and EGSMiscMemcpy; no jal, j, stored pointer or lui/addiu reference. Full 36 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF3 src/asm/egs_misc_word_copy.s (SF3 retail 0x8001072C), a labeled hand-written assembly reconstruction; SF2 retail bytes are identical. Assembly credit only."
+    },
+    {
+      "name": "__reloc",
+      "scope": "main_core",
+      "address": "0x80010000",
+      "size": 16,
+      "target_sha256": "70b0847b92faaef84590d6f18acb020f55723d31ec1c05cee4c009a7f8e4f090",
+      "source_path": "src/asm/reloc.s",
+      "linker_symbols": {
+        "__relocDispatch": "0x8002A094"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Bare frameless trampoline at the first word of .text: lui/addiu t0 to __relocDispatch (0x8002A094) then jr t0; gcc emits direct j/jal. Full 16 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF3 src/asm/reloc.s (SF3 retail 0x80010000), a labeled hand-written assembly reconstruction; SF2 retail bytes are identical apart from relocated call/address fields. Assembly credit only."
+    },
+    {
+      "name": "iegsCheckScreenSplit",
+      "scope": "main_core",
+      "address": "0x8001F404",
+      "size": 148,
+      "target_sha256": "b005ed1333a46398dec1e13a5de0c442646cf61249976fe69c7a7f68a98d2719",
+      "source_path": "src/asm/iegs_check_screen_split.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Reads the GTE screen FIFO directly with mfc2 (3 cop2 transfers), takes inputs in t3/t7/s6 and returns in t6 (non-ABI), no prologue, $at arithmetic at 0x8001F474 and a j back into its own body. Full 148 retail bytes assembled and linked exactly at the SF2 address.",
+      "source_provenance": "Ported from SF3 src/asm/iegs_check_screen_split.s (SF3 retail 0x8001FAFC), a labeled hand-written assembly reconstruction; SF2 retail bytes are identical apart from relocated call/address fields. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_8001D98C",
+      "scope": "main_core",
+      "address": "0x8001D358",
+      "size": 436,
+      "target_sha256": "b7e5cd298606b6bfa29e9f32d252be6222567022c22cbbaf015a30ca76d9025b",
+      "source_path": "src/asm/iegs_display_8001d98c.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add x3 at 0x8001D4B0,0x8001D4B4,0x8001D4B8; 38 GTE cop2 operations including raw MVMVA command words; t-registers only, v1 never written. Full 436 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF3 src/asm/iegs_display_8001d98c.s (SF3 retail 0x8001D98C), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 operands applied in the source: data base 0x8013CC50 (SF3 0x80141450). Address suffix is retained from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_8001DB40",
+      "scope": "main_core",
+      "address": "0x8001D50C",
+      "size": 224,
+      "target_sha256": "ca47296dded52679c458ecd03070d8f91555e97f3b3947237e0dfc94a4a02279",
+      "source_path": "src/asm/iegs_display_8001db40.s",
+      "linker_symbols": {
+        "iegsAddColorSaturate": "0x8001D634"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add/addi/sub x9 at 0x8001D530,0x8001D548,0x8001D54C...; computes into $at x5 at 0x8001D514,0x8001D550,0x8001D568...; non-ABI inputs v0,t3-t6,t8,t9 (first instruction bltz t5); tail-jumps to iegsAddColorSaturate. Full 224 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF3 src/asm/iegs_display_8001db40.s (SF3 retail 0x8001DB40), a labeled hand-written assembly reconstruction; SF2 retail bytes are identical apart from relocated call/address fields. Address suffix is retained from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_8001DD04",
+      "scope": "main_core",
+      "address": "0x8001D6D0",
+      "size": 456,
+      "target_sha256": "588d9be8edc3ec6c7bb34bf4c9f66c1880486901e3489f990f82eecfc4586c8e",
+      "source_path": "src/asm/iegs_display_8001dd04.s",
+      "linker_symbols": {
+        "iegsAddColorSaturate": "0x8001D634"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add/addi/sub x13 at 0x8001D704,0x8001D710,0x8001D714...; computes into $at x16 at 0x8001D710,0x8001D71C,0x8001D720...; non-ABI inputs t1,t3,v0,s2,t9; saves v0 to the stack. Full 456 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF3 src/asm/iegs_display_8001dd04.s (SF3 retail 0x8001DD04), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 operands applied in the source: record field offset 4 (SF3 0) at three load/store sites. Address suffix is retained from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_8001DECC",
+      "scope": "main_core",
+      "address": "0x8001D898",
+      "size": 432,
+      "target_sha256": "bc98bb4c258c76d3db8bb85583f43d98df747de798f45f1465a0f27ebb2f9e5d",
+      "source_path": "src/asm/iegs_display_8001decc.s",
+      "linker_symbols": {
+        "iegsDisplay_8001DD04": "0x8001D6D0"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add/addi/sub x34 at 0x8001D8BC,0x8001D8C8,0x8001D8CC...; trapping addi on sp x6 at 0x8001D918,0x8001D930,0x8001D998...; non-ABI inputs t0,t2,s0,s1,s5-s7; push/pop of ra with addi sp,-4 around each of 3 jal to iegsDisplay_8001DD04. Full 432 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF3 src/asm/iegs_display_8001decc.s (SF3 retail 0x8001DECC), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 operands applied in the source: record strides 16 and 28 (SF3 12 and 20) in two addiu sites. Address suffix is retained from SF3. Assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_800213C8",
+      "scope": "main_core",
+      "address": "0x80020C84",
+      "size": 448,
+      "target_sha256": "d996707f4343a53d497a5c47abcaf0829f6ee9c7ff96f1b02d6ddb1d51de5cde",
+      "source_path": "src/asm/iegs_display_800213c8.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Trapping add/addi x3 at 0x80020CD4,0x80020D0C,0x80020DF8; 10 GTE cop2 operations including a raw RTPT command word. Full 448 retail bytes assembled and linked exactly at the SF2 address. Calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic or addi on sp.",
+      "source_provenance": "Ported from SF3 src/asm/iegs_display_800213c8.s (SF3 retail 0x800213C8), a labeled hand-written assembly reconstruction; SF2 retail differs only in relocated calls and SF2 operands applied in the source: global word 0x8013E6DC (SF3 0x80142EDC) at its load and store. Address suffix is retained from SF3. Assembly credit only."
     }
   ]
 }
