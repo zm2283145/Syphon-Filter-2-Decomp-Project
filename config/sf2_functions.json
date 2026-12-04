@@ -37253,6 +37253,25 @@
       "sf2_prototype_size": 1048,
       "map_name": "iSndCalcVolPan",
       "source_provenance": "Ported from SF3 main-b snd_calc_vol_pan.c (same 1100-byte body): SF2 camera field +224, far sound 0/42, bank-1 sound 19; gobj as a #define parameter view"
+    },
+    {
+      "name": "iCollisionIsIntersectPoint2CoplanarFace",
+      "scope": "main_core",
+      "address": "0x800B42F4",
+      "size": 968,
+      "target_sha256": "22172bf56a4effde2dbd4e6a98114aa43a359f2955b0d5881b1cd55a095deb6b",
+      "source_path": "src/recovered/collision_is_intersect_point_coplanar_face.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionINTVectorModulus": "0x800B42A0",
+        "Lzc": "0x800F115C",
+        "OuterProduct0": "0x800F1104"
+      },
+      "sf2_prototype_address": "0x800B2770",
+      "sf2_prototype_size": 968,
+      "map_name": "iCollisionIsIntersectPoint2CoplanarFace",
+      "source_provenance": "Ported unchanged from SF3 main-b collision_is_intersect_point_coplanar_face.c"
     }
   ]
 }
