@@ -1431,6 +1431,17 @@ static inline int32_t iCollisionMax(int32_t a, int32_t b)
     return a;
 }
 
+/* Point-in-grown-box test inlined into CollisionHumanSphere2Box (writes the flag through a pointer; authored name). */
+static inline void iCollisionIsPointInBox(int32_t *point, SfCollisionBox *box, int32_t grow, uint8_t *inside)
+{
+    if (point[0] >= box->min[0] - grow && box->max[0] + grow >= point[0]
+        && point[1] >= box->min[1] - grow && box->max[1] + grow >= point[1]
+        && point[2] >= box->min[2] - grow && box->max[2] + grow >= point[2]) {
+        *inside = 1;
+    } else {
+        *inside = 0;
+    }
+}
 /* Types/helpers for iFriendlyGobjEdgeProcess (i_friendly_gobj_edge_process.c; authored names). */
 typedef struct SfFeVec {
     int32_t x;
@@ -1686,5 +1697,179 @@ typedef struct SfTakenMsgList {
     int32_t string_00[35];
     uint8_t checksum_8c[35];
 } SfTakenMsgList;
+
+/* Types/helpers for CollisionGobjSetModeEdgeGrab (collision_gobj_set_mode_edge_grab.c; authored names). */
+typedef struct SfGrabEdge {
+    uint8_t type_00;
+    uint8_t opaque_01[0x17];
+    SfAddress callback_18;
+    struct SfGrabEdge *data_1c;
+    uint8_t opaque_20[0x5c];
+    uint32_t flags_7c;
+} SfGrabEdge;
+
+typedef struct SfGrabMode {
+    uint8_t opaque_00[0x18];
+    SfGrabEdge edges[2];
+    SfGrabEdge *current_118;
+} SfGrabMode;
+
+typedef struct SfEdgeVector {
+    int32_t vx, vy, vz, pad;
+} SfEdgeVector;
+
+/* Types/helpers for SysStopSound (sound_stop_sound.c; authored names). */
+typedef struct SfLoopSongView {
+    int32_t bank_00;
+    int32_t sound_04;
+    int32_t word_08;
+    int32_t word_0c[3];
+    int32_t word_18;
+} SfLoopSongView;
+
+/* Types/helpers for DeactivateCurrentTerrain (deactivate_current_terrain.c; authored names). */
+typedef struct SfActivationList {
+    int32_t count_00;
+    uint8_t **objects_04;
+} SfActivationList;
+
+/* Types/helpers for PickupObjectIsNotMaxed (pickup_object_is_not_maxed.c; authored names). */
+typedef struct SfWeaponPickupView {
+    uint8_t ammo_00;
+    uint8_t pad_01[2];
+    uint8_t clips_03;
+    uint8_t pad_04[12];
+    uint8_t message_10;
+    uint8_t pad_11[19];
+} SfWeaponPickupView;
+
+/* Types/helpers for CollisionGobjUpdate (collision_gobj_update.c; authored names). */
+typedef struct SfCollisionMode {
+    uint8_t mode_00;
+    uint8_t opaque_01[3];
+    uint32_t flags_04;
+    int32_t push_08[3];
+    uint8_t opaque_14[0x108];
+    uint8_t enable_11c[3];
+} SfCollisionMode;
+
+/* Types/helpers for RegisterScenery (register_scenery.c; authored names). */
+typedef struct SfSceneryObjectInfo {
+    uint8_t pad_00[40];
+    int16_t kind_28;
+    uint8_t pad_2a[34];
+} SfSceneryObjectInfo;
+
+typedef struct SfSceneryGobjId { int16_t pad_00; int16_t id_02; } SfSceneryGobjId;
+
+/* Bit-array helpers inlined into SaveEOL (save_eol.c; port of SF3's iBitArrayTest/iBitArrayGet; authored names). */
+static inline int32_t iSaveBitArrayTest(uint32_t *bits, int32_t index)
+{
+    uint32_t tag = (uint32_t)bits & 3;
+    int32_t word;
+    uint32_t mask;
+
+    if (tag) {
+        index += tag << 3;
+        bits = (uint32_t *)((uint32_t)bits & ~3u);
+    }
+    word = index >> 5;
+    mask = 1 << (index & 0x1f);
+    return (bits[word] & mask) != 0;
+}
+
+static inline uint32_t iSaveBitArrayGet(uint32_t *bits, int32_t index)
+{
+    uint32_t tag = (uint32_t)bits & 3;
+    int32_t word;
+    uint32_t mask;
+
+    if (tag) {
+        index += tag << 3;
+        bits = (uint32_t *)((uint32_t)bits & ~3u);
+    }
+    word = index >> 5;
+    mask = 1 << (index & 0x1f);
+    return bits[word] & mask;
+}
+
+/* Types/helpers for iCollisionGobjUpdateDetectorsInfo (collision_gobj_update_detectors_info.c; authored names). */
+typedef struct SfDetVec { int32_t x, y, z, pad; } SfDetVec;
+
+/* Types/helpers for iCollisionGobjUpdateStiffDetectorInfo (collision_gobj_update_stiff_detector_info.c; authored names). */
+typedef struct SfStiffVec { int32_t x, y, z, pad; } SfStiffVec;
+
+/* Types/helpers for GTELOSFinish (gte_los_finish.c; authored names). */
+typedef struct SfLosWindow {
+    uint8_t *poly_00;
+    uint32_t *verts_04;
+    uint8_t *gobj_08;
+    int32_t data_0c;
+} SfLosWindow;
+
+typedef struct SfLosFaceBuf {
+    uint8_t pad_00[0x14];
+    int32_t count_14;
+    uint32_t *vertex_18[4];
+    uint8_t pad_28[0x28 - 0x28];
+} SfLosFaceBuf;
+
+typedef struct SfLosHitRec {
+    uint8_t pad_00[8];
+    int32_t data_08;
+    int32_t type_0c;
+    int32_t normal_10[4];
+    int32_t point_20[4];
+    uint8_t pad_30[0x18];
+    uint8_t *gobj_48;
+    uint8_t *poly_4c;
+} SfLosHitRec;
+
+/* Types/helpers for UseLockedStringMsg (use_locked_string_msg.c; authored names). */
+typedef struct SfLockedStringHud {
+    uint8_t pad_000[0xB0];
+    uint32_t handle_0b0;
+    uint8_t checksum_0b4;
+} SfLockedStringHud;
+
+typedef struct SfPlayerInfoLocked {
+    uint8_t *gobj_000;
+    uint8_t pad_004[0xD4];
+    char *iface_0d8;
+    uint8_t pad_0dc[0x470 - 0xDC];
+    SfLockedStringHud hud_470;
+    uint8_t pad_525[0x55C - 0x470 - sizeof(SfLockedStringHud)];
+} SfPlayerInfoLocked;
+
+typedef struct SfLockedObjectInfo {
+    uint8_t pad_00[74];
+    int16_t locked_4a;
+} SfLockedObjectInfo;
+
+/* Types/helpers for EdgeGobjInit (edge_gobj_init.c; authored names). */
+typedef struct SfEdgeDetectionInfo {
+    int32_t words[1341];
+} SfEdgeDetectionInfo;
+
+/* Types/helpers for iSndRegisterXA (sound_register_xa.c; authored names). */
+typedef union SfXaName {
+    char s[12];
+    int32_t align;
+} SfXaName;
+
+/* Types/helpers for SwapStart (swap_start.c; authored names). */
+typedef struct SfSwapState {
+    uint8_t disc : 1;
+    uint8_t busy : 1;
+    uint8_t started : 1;
+    uint8_t opened : 1;
+} SfSwapState;
+
+/* Types/helpers for TerrainStreamCallback (terrain_stream_callback.c; authored names). */
+typedef struct SfTerrSectorEntry {
+    uint8_t *model_00;
+    uint32_t *blocks_04[4];
+    uint8_t pad_14[44];
+} SfTerrSectorEntry;
 
 #endif
