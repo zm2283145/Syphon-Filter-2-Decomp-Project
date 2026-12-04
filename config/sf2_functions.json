@@ -36161,6 +36161,35 @@
       "sf2_prototype_address": "0x8005b464",
       "sf2_prototype_size": 788,
       "evidence": "January SYPHON.MAP names iDrawGrenadeArc at 0x8005b464; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005BBBC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 788 retail bytes."
+    },
+    {
+      "name": "NPCAim",
+      "scope": "main_core",
+      "address": "0x80082FE0",
+      "size": 1376,
+      "target_sha256": "bec6ca408e3a0fd3df0d964fb1f323c880ffbc559c92521141061fa1c9e64fcc",
+      "source_path": "src/recovered/sf2_npcaim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gPlayerInfo,sf_gPlayer2Info,gMultiPlayerFlag,gameObjectsInfo,mLosOverride"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x8011F848",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "mLosOverride": "0x801348CC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "aimID": "0x8011F890",
+        "AnimateGobjRequestAim": "0x800A0768",
+        "_gp": "0x8011EC64",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x80081b4c",
+      "sf2_prototype_size": 1376,
+      "evidence": "January SYPHON.MAP names NPCAim at 0x80081b4c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80082FE0. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1376 retail bytes."
     }
   ]
 }
