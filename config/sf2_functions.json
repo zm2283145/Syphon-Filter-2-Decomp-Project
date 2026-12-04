@@ -35688,6 +35688,41 @@
       "sf2_prototype_size": 836,
       "map_name": "iCollisionSendMessages",
       "source_provenance": "Adapted from SF3 main-b collision_send_messages.c: SF2 adds the normal-Y >= 2896 moving-object rule; bit test as macro"
+    },
+    {
+      "name": "iSubtitle",
+      "scope": "main_core",
+      "address": "0x800B2E74",
+      "size": 636,
+      "target_sha256": "219aa89ad6f066a75b61efbdf664b07fd46d42d0fc04ac8dc7ffdfe5ec4fdb30",
+      "source_path": "src/recovered/subtitle_internal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSubtitleString": "0x8011F340",
+        "ssSubtitlePacket": "0x8013BEE4",
+        "SubtitleStart": "0x800B2D6C",
+        "SubtitleContinue": "0x800B2DA0",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "TextAddWindow": "0x800A5B48",
+        "TextSetWindowJustification": "0x800A5E88",
+        "TextSetWindowBackground": "0x800A5FD4",
+        "EGSDisplayBuildPoly4FTrans": "0x80012A20",
+        "TextAddString": "0x800A6B7C",
+        "TextSetStringIntensity": "0x800A8010",
+        "TextShowStringNow": "0x800A730C",
+        "TextIsStringShowing": "0x800A7258",
+        "TextReplaceString": "0x800A8068",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextRemoveString": "0x800A716C"
+      },
+      "sf2_prototype_address": "0x800B1334",
+      "sf2_prototype_size": 524,
+      "map_name": "iSubtitle",
+      "source_provenance": "Adapted from SF3 main-b subtitle_internal.c (SF2 adds the TextReplaceString path)"
     }
   ]
 }
