@@ -34635,7 +34635,7 @@
         "losGobjFace": "0x80136114",
         "losLine": "0x8013613C",
         "iLOSSetupAnimFace": "0x80098D4C",
-        "LOSProcessHits": "0x8009AC94"
+        "LOSVerifyHits": "0x8009AC94"
       },
       "sf2_prototype_address": "0x80097064",
       "sf2_prototype_size": 672,
@@ -36792,6 +36792,272 @@
       "sf2_prototype_address": "0x8005b464",
       "sf2_prototype_size": 788,
       "evidence": "January SYPHON.MAP names iDrawGrenadeArc at 0x8005b464; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005BBBC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 788 retail bytes."
+    },
+    {
+      "name": "snd_IsSoundPlaying",
+      "scope": "main_core",
+      "address": "0x800FA560",
+      "size": 288,
+      "target_sha256": "1036237bdb3854f8b8077ba6405d8fcca6a7b196898c4085ad16e8b14061b8ad",
+      "source_path": "src/recovered/snd_is_sound_playing.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "g_sndproc_GetRealMIDIStream": "0x8011F3D0"
+      },
+      "sf2_prototype_address": "0x800F84A4",
+      "sf2_prototype_size": 288,
+      "map_name": "snd_IsSoundPlaying",
+      "source_provenance": "Port of SF3 main-b snd_is_sound_playing.c (23e382f); SYPHON.MAP snd_IsSoundPlaying 0x800F84A4 same size"
+    },
+    {
+      "name": "snd_PitchBend",
+      "scope": "main_core",
+      "address": "0x800FEAE4",
+      "size": 476,
+      "target_sha256": "f3842a735685d3a9cb3149cff441863126d6d570ef310ada6b52050728095124",
+      "source_path": "src/recovered/snd_pitch_bend.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_GetVoiceStatusPtr": "0x800FD584",
+        "SpuSetVoiceNote": "0x801058AC",
+        "snd_UnlockVoiceAllocator": "0x800FCE58"
+      },
+      "sf2_prototype_address": "0x800FC458",
+      "sf2_prototype_size": 476,
+      "map_name": "snd_PitchBend",
+      "source_provenance": "Port of SF3 main-b snd_pitch_bend.c (9dc6b9c); SYPHON.MAP snd_PitchBend 0x800FC458 same size"
+    },
+    {
+      "name": "snd_PanSweepEventProc",
+      "scope": "main_core",
+      "address": "0x800FB304",
+      "size": 448,
+      "target_sha256": "52cf12da89eea517dc52290e9baa8af3f135f1f3020ce2276bea1617c281171f",
+      "source_path": "src/recovered/snd_pan_sweep_event_proc.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_IsSoundPlaying": "0x800FA560",
+        "snd_SetSoundVolPan": "0x800FA8D8"
+      },
+      "source_provenance": "Port of SF3 snd_pan_sweep_event_proc.c (23e382f); AUTHORED name (no SYPHON.MAP counterpart: prototype snd_GetTickRate is followed directly by snd_SetSoundNoteFine)"
+    },
+    {
+      "name": "SysStopXA",
+      "scope": "main_core",
+      "address": "0x8008DF60",
+      "size": 240,
+      "target_sha256": "5085aca507c51ee86c4dc37e69666a1a9270fd3cc41a6d8a77f3428240d8be2f",
+      "source_path": "src/recovered/sys_stop_xa.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndCallbackInfo": "0x80134D1C",
+        "SysPostMessage": "0x8002AC88",
+        "snd_StopXA": "0x800F9A10",
+        "SysFlushXA": "0x8008CCCC"
+      },
+      "sf2_prototype_address": "0x8008C4B8",
+      "sf2_prototype_size": 240,
+      "map_name": "SysStopXA",
+      "source_provenance": "main-b round 10 fresh (WIP r8/r9 finished: id masked with & 0xFFFF)"
+    },
+    {
+      "name": "snd_ProcessEventList",
+      "scope": "main_core",
+      "address": "0x80104E50",
+      "size": 216,
+      "target_sha256": "45971983edc466441592bc45fe616825c30f7af5f373d614b52a8c8947eec30d",
+      "source_path": "src/recovered/snd_process_event_list.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gEventListHead": "0x8011F478",
+        "gLockoutEventProcessing": "0x8011F47C",
+        "gSEventsPaused": "0x8011F480",
+        "snd_RemoveEvent": "0x80104F28"
+      },
+      "sf2_prototype_address": "0x80102A50",
+      "sf2_prototype_size": 216,
+      "map_name": "snd_ProcessEventList",
+      "source_provenance": "main-b round 10 (SF3 WIP finished: delta read into the result variable)"
+    },
+    {
+      "name": "iShadowAddIfSlotAvailable",
+      "scope": "main_core",
+      "address": "0x800AF314",
+      "size": 276,
+      "target_sha256": "60f7f7ee43038cef057ffaf6eb2f6152773520128ce8b216dc67d15f83fdc853",
+      "source_path": "src/recovered/shadow_add_if_slot_available.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mShadowPool": "0x8013BB0C",
+        "mShadowRequestList": "0x8011F9D0",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "iShadowAdd": "0x800AF264",
+        "iShadowBuildSlot": "0x800AEEF8"
+      },
+      "sf2_prototype_address": "0x800AD88C",
+      "sf2_prototype_size": 124,
+      "map_name": "iShadowAddIfSlotAvailable",
+      "source_provenance": "main-b round 10 fresh; MAP name by position (proto 0x800AD88C, 124 bytes; retail body larger); callee 0x800AEEF8 authored name iShadowBuildSlot"
+    },
+    {
+      "name": "SoundProcessThreat",
+      "scope": "main_core",
+      "address": "0x8008E4BC",
+      "size": 880,
+      "target_sha256": "7f322bd8a31dceda4041b8020cfc638877a5e9c3b53effc73afb886fece575f8",
+      "source_path": "src/recovered/sound_process_threat.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,mExciteLevelModTable"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "mExciteLevelModTable": "0x801150C8",
+        "mExciteConstant": "0x8011F1AC",
+        "mExciteShootFlag": "0x8011F1A7",
+        "npcGetActive": "0x80077DA4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "SysUpdateMusicExciteLevel": "0x8008E468",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x8008C9EC",
+      "sf2_prototype_size": 848,
+      "map_name": "SoundProcessThreat",
+      "source_provenance": "Port of SF3 main-b sound_process_threat.c; SF3 guessed mExciteFrozen is SYPHON.MAP gMultiPlayerFlag (0x8011F624)"
+    },
+    {
+      "name": "CollisionGobj2ConstrainingEdge",
+      "scope": "main_core",
+      "address": "0x8008FC1C",
+      "size": 1080,
+      "target_sha256": "81ee93b2b7462e17514990db019c50da1738199261fce9555760d0b8e36021e8",
+      "source_path": "src/recovered/collision_gobj_2_constraining_edge.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "sf2_prototype_address": "0x8008DF30",
+      "sf2_prototype_size": 1080,
+      "map_name": "CollisionGobj2ConstrainingEdge",
+      "source_provenance": "Port of SF3 main-b collision_gobj_2_constraining_edge.c (same 1080-byte size)"
+    },
+    {
+      "name": "snd_SetXAStreamMode",
+      "scope": "main_core",
+      "address": "0x800F9F5C",
+      "size": 12,
+      "target_sha256": "c6c3341fcf7362b57901e34d5403c4ec29a1b5f60b68422370912aa80073b34f",
+      "source_path": "src/recovered/snd_set_xa_stream_mode.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_xa_word_8011F3BC": "0x8011F3BC"
+      },
+      "source_provenance": "Port of SF3 main-b snd_set_xa_stream_mode.c; authored name (no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "iCollisionSendMessages",
+      "scope": "main_core",
+      "address": "0x800B7CC8",
+      "size": 836,
+      "target_sha256": "549563a9adabaed85ff41a36e468a29fd4dca420aba1ab8e27db2abaf354f861",
+      "source_path": "src/recovered/collision_send_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "EGSMathFIXMul": "0x80010654",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B6070",
+      "sf2_prototype_size": 836,
+      "map_name": "iCollisionSendMessages",
+      "source_provenance": "Adapted from SF3 main-b collision_send_messages.c: SF2 adds the normal-Y >= 2896 moving-object rule; bit test as macro"
+    },
+    {
+      "name": "iSubtitle",
+      "scope": "main_core",
+      "address": "0x800B2E74",
+      "size": 636,
+      "target_sha256": "219aa89ad6f066a75b61efbdf664b07fd46d42d0fc04ac8dc7ffdfe5ec4fdb30",
+      "source_path": "src/recovered/subtitle_internal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssSubtitleString": "0x8011F340",
+        "ssSubtitlePacket": "0x8013BEE4",
+        "SubtitleStart": "0x800B2D6C",
+        "SubtitleContinue": "0x800B2DA0",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "TextAddWindow": "0x800A5B48",
+        "TextSetWindowJustification": "0x800A5E88",
+        "TextSetWindowBackground": "0x800A5FD4",
+        "EGSDisplayBuildPoly4FTrans": "0x80012A20",
+        "TextAddString": "0x800A6B7C",
+        "TextSetStringIntensity": "0x800A8010",
+        "TextShowStringNow": "0x800A730C",
+        "TextIsStringShowing": "0x800A7258",
+        "TextReplaceString": "0x800A8068",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextRemoveString": "0x800A716C"
+      },
+      "sf2_prototype_address": "0x800B1334",
+      "sf2_prototype_size": 524,
+      "map_name": "iSubtitle",
+      "source_provenance": "Adapted from SF3 main-b subtitle_internal.c (SF2 adds the TextReplaceString path)"
+    },
+    {
+      "name": "LOSVerifyHits",
+      "scope": "main_core",
+      "address": "0x8009AC94",
+      "size": 492,
+      "target_sha256": "5ec629a8d649d951c6cab742cf78ebba0dce0c94c031cdca87078bb9e8a6b9d6",
+      "source_path": "src/recovered/los_verify_hits.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losWindowCount": "0x8011F938",
+        "losSortedCount": "0x8011F940",
+        "losEndPointZ": "0x8011F960",
+        "losHitsSorted": "0x801357FC",
+        "losBlocker": "0x8011F930",
+        "losWindowHits": "0x80135FCC",
+        "losWindowArray": "0x801360C0",
+        "LOSSortHits": "0x8009AA5C",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x80098F6C",
+      "sf2_prototype_size": 484,
+      "map_name": "LOSVerifyHits",
+      "source_provenance": "main-b round 10: SF2 version of SF3 LOSProcessHits + LOSVerifyHits (assets agent los_process_hits.c), SYPHON.MAP name by position; GTELOSFinish callee renamed LOSProcessHits -> LOSVerifyHits"
     }
   ]
 }
