@@ -37837,6 +37837,147 @@
       "sf2_prototype_address": "0x80062d70",
       "sf2_prototype_size": 492,
       "evidence": "January SYPHON.MAP names WeaponGetTip at 0x80062d70; relocation-masked prototype body maps uniquely to retail 0x80063564. Function and referenced global names are the MAP's original names, except sf_weapon_tip_m_8012F080, sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 492 retail bytes."
+    },
+    {
+      "name": "EGSFrameSetMatrix",
+      "scope": "main_core",
+      "address": "0x80024D48",
+      "size": 516,
+      "target_sha256": "b5a75d4bc0e13acf20b1a354d25c1cb96a1e51409d1f4c7e92d2321eaec9b306",
+      "source_path": "src/recovered/sf2_egsframe_set_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_MatrixInvert": "0x80023450",
+        "CompMatrixLV": "0x800F6918"
+      },
+      "sf2_prototype_address": "0x80024a90",
+      "sf2_prototype_size": 516,
+      "evidence": "January SYPHON.MAP names EGSFrameSetMatrix at 0x80024a90; relocation-masked prototype body maps uniquely to retail 0x80024D48. Function and referenced global names are the MAP's original names. Authored C rebuilds all 516 retail bytes."
+    },
+    {
+      "name": "EGSFrameSetRotationMatrix",
+      "scope": "main_core",
+      "address": "0x800249F4",
+      "size": 792,
+      "target_sha256": "3c3c57f19ee9dfa83c873e30fe6874c38fa8dd254a2891c7097adfc2a8398325",
+      "source_path": "src/recovered/sf2_egsframe_set_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TransposeMatrix": "0x800F6364",
+        "MulMatrix0": "0x800F6DF8"
+      },
+      "sf2_prototype_address": "0x8002473c",
+      "sf2_prototype_size": 792,
+      "evidence": "January SYPHON.MAP names EGSFrameSetRotationMatrix at 0x8002473c; relocation-masked prototype body maps uniquely to retail 0x800249F4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 792 retail bytes."
+    },
+    {
+      "name": "EGSGeometry_GetBoxPoints",
+      "scope": "main_core",
+      "address": "0x800289F8",
+      "size": 808,
+      "target_sha256": "3b463a9e14de26393363d39e741b891e7e189c9aba03de67cc02cd77e705ba42",
+      "source_path": "src/recovered/sf2_egsgeometry_get_box_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800F83F8",
+        "ScaleMatrix": "0x800F8458",
+        "gEGSIdentityMatrix": "0x8010C3B4"
+      },
+      "sf2_prototype_address": "0x800289ec",
+      "sf2_prototype_size": 808,
+      "evidence": "January SYPHON.MAP names EGSGeometry_GetBoxPoints at 0x800289ec; relocation-masked prototype body maps uniquely to retail 0x800289F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 808 retail bytes."
+    },
+    {
+      "name": "EGSMath_VectorModulus",
+      "scope": "main_core",
+      "address": "0x80022A18",
+      "size": 440,
+      "target_sha256": "dc2d36de365b2b5c9437d6b5aa186101e6a1983021e235f1ed7a28aca8fd1de4",
+      "source_path": "src/recovered/sf2_egsmath_vector_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "EGSMathFIXMul": "0x80010654",
+        "SquareRoot12": "0x800F6434",
+        "SquareRoot0": "0x800F63A4"
+      },
+      "rdata_address": "0x80108900",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "sf2_prototype_address": "0x80022760",
+      "sf2_prototype_size": 440,
+      "evidence": "January SYPHON.MAP names EGSMath_VectorModulus at 0x80022760; relocation-masked prototype body maps uniquely to retail 0x80022A18. Function and referenced global names are the MAP's original names. Authored C rebuilds all 440 retail bytes."
+    },
+    {
+      "name": "EGSMath_VectorFuzzyModulus",
+      "scope": "main_core",
+      "address": "0x80022BD0",
+      "size": 588,
+      "target_sha256": "dc5ef93764c2a0fbfc2cccd3875287157f0f3de6ae3c895bc74393407444c7eb",
+      "source_path": "src/recovered/sf2_egsmath_vector_fuzzy_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80022918",
+      "sf2_prototype_size": 588,
+      "evidence": "January SYPHON.MAP names EGSMath_VectorFuzzyModulus at 0x80022918; relocation-masked prototype body maps uniquely to retail 0x80022BD0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 588 retail bytes."
+    },
+    {
+      "name": "iTargetProbMotion",
+      "scope": "main_core",
+      "address": "0x8004B1F8",
+      "size": 976,
+      "target_sha256": "f3add3128bfa6e58c861cf73a35e3f14c75ebc9dfa26200998b6b3e55d61905b",
+      "source_path": "src/recovered/sf2_i_target_prob_motion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gExeTick,gMultiPlayerFlag,gLevData,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gExeTick": "0x8011F604",
+        "gLevData": "0x8011F6E0",
+        "_gp": "0x8011EC64",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "sf_mTargetLastMoving": "0x8011F718"
+      },
+      "sf2_prototype_address": "0x8004ac7c",
+      "sf2_prototype_size": 976,
+      "evidence": "January SYPHON.MAP names iTargetProbMotion at 0x8004ac7c; relocation-masked prototype body maps uniquely to retail 0x8004B1F8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info, sf_mTargetLastMoving (no MAP symbol at that address; authored name). Authored C rebuilds all 976 retail bytes."
+    },
+    {
+      "name": "iTargetProbAiming",
+      "scope": "main_core",
+      "address": "0x8004B5C8",
+      "size": 1044,
+      "target_sha256": "61388df586288155b0acfae90878d3de461de72db66487f721c4baa3ca5a0056",
+      "source_path": "src/recovered/sf2_i_target_prob_aiming.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "ratan2": "0x800F02AC",
+        "NPCPickAimer": "0x80082EA0",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gWeaponInfo": "0x8012F624",
+        "gPlayerRadioFlag": "0x8011F6D0",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8004b04c",
+      "sf2_prototype_size": 1044,
+      "evidence": "January SYPHON.MAP names iTargetProbAiming at 0x8004b04c; relocation-masked prototype body maps uniquely to retail 0x8004B5C8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1044 retail bytes."
     }
   ]
 }
