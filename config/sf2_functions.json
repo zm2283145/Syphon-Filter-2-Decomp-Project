@@ -37038,6 +37038,114 @@
       "source_provenance": "main-b round 10: SF2 version of SF3 LOSProcessHits + LOSVerifyHits (assets agent los_process_hits.c), SYPHON.MAP name by position; GTELOSFinish callee renamed LOSProcessHits -> LOSVerifyHits"
     },
     {
+      "name": "NPCAim",
+      "scope": "main_core",
+      "address": "0x80082FE0",
+      "size": 1376,
+      "target_sha256": "bec6ca408e3a0fd3df0d964fb1f323c880ffbc559c92521141061fa1c9e64fcc",
+      "source_path": "src/recovered/sf2_npcaim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gPlayerInfo,sf_gPlayer2Info,gMultiPlayerFlag,gameObjectsInfo,mLosOverride"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x8011F848",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "mLosOverride": "0x801348CC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "aimID": "0x8011F890",
+        "AnimateGobjRequestAim": "0x800A0768",
+        "_gp": "0x8011EC64",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x80081b4c",
+      "sf2_prototype_size": 1376,
+      "evidence": "January SYPHON.MAP names NPCAim at 0x80081b4c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80082FE0. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1376 retail bytes."
+    },
+    {
+      "name": "iInterfaceAnimateMP",
+      "scope": "main_core",
+      "address": "0x8006288C",
+      "size": 1396,
+      "target_sha256": "1d83f9b0ab9f4a44ae3df211b9685b201dc9e8fdfcd0aff88496897a78a04826",
+      "source_path": "src/recovered/sf2_i_interface_animate_mp.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSplitVertical,gPlayerInfo,sf_mp_interface_80114a74"
+      ],
+      "linker_symbols": {
+        "gSplitVertical": "0x8011EC89",
+        "gInterface": "0x80114704",
+        "gPlayerInfo": "0x8012A574",
+        "sprintf": "0x800F045C",
+        "TextReplaceString": "0x800A8068",
+        "TextIsStringShowing": "0x800A7258",
+        "_gp": "0x8011EC64",
+        "sf_mp_interface_80114a74": "0x80114A74",
+        "sf_mp_boxes_80114a78": "0x80114A78",
+        "sf_mp_frame_80114af8": "0x80114AF8",
+        "sf_mp_dividers_80114b88": "0x80114B88",
+        "sf_mp_ticks_80114ba8": "0x80114BA8",
+        "sf_str_percent_d_8011f150": "0x8011F150",
+        "sf_str_space_8011f148": "0x8011F148"
+      },
+      "sf2_prototype_address": "0x80062098",
+      "sf2_prototype_size": 1396,
+      "evidence": "January SYPHON.MAP names iInterfaceAnimateMP at 0x80062098; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8006288C. Function and referenced global names are the MAP's original names, except sf_mp_interface_80114a74, sf_mp_boxes_80114a78, sf_mp_frame_80114af8, sf_mp_dividers_80114b88, sf_mp_ticks_80114ba8, sf_str_percent_d_8011f150, sf_str_space_8011f148 (no MAP symbol at that address; authored name). Authored C rebuilds all 1396 retail bytes."
+    },
+    {
+      "name": "EGSDisplayFlashlightOff",
+      "scope": "main_core",
+      "address": "0x800176F4",
+      "size": 72,
+      "target_sha256": "961f8acf908137c218b9087044e64aea03e7cf9a0fa450f21cc5b85fe8e10fdc",
+      "source_path": "src/recovered/sf2_egsdisplay_flashlight_off.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gFlashlightList": "0x8011EC90",
+        "EGSListRemove": "0x80025D3C",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80017664",
+      "sf2_prototype_size": 72,
+      "evidence": "January SYPHON.MAP names EGSDisplayFlashlightOff at 0x80017664; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x800176F4) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 72 retail bytes."
+    },
+    {
+      "name": "InitPointSources",
+      "scope": "main_core",
+      "address": "0x800164F8",
+      "size": 640,
+      "target_sha256": "5dfd9195244b22e8f6469d3680e99cdeb13840c63c11c8503f056286e0f047a6",
+      "source_path": "src/recovered/sf2_init_point_sources.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGabeInCamera,gMultiPlayerFlag",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gPointSourceList": "0x8011ECA4",
+        "gPointSourceCount": "0x8011ECF4",
+        "gGabeInCamera": "0x8011F504",
+        "gPointSourceArray": "0x801205D8",
+        "gPointSourceHMD": "0x8011F49C",
+        "_gp": "0x8011EC64",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x8001647c",
+      "sf2_prototype_size": 600,
+      "evidence": "January SYPHON.MAP names InitPointSources at 0x8001647c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800164F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 640 retail bytes."
+    },
+    {
       "name": "SwapExec",
       "scope": "main_core",
       "address": "0x800A41AC",
