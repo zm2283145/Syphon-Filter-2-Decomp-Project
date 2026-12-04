@@ -35423,6 +35423,26 @@
       "sf2_prototype_address": "0x80028d14",
       "sf2_prototype_size": 544,
       "evidence": "January SYPHON.MAP names EGSQuatFromYXZ at 0x80028d14; relocation-masked prototype body maps uniquely to retail 0x80028D20. Function and referenced global names are the MAP's original names. Authored C rebuilds all 544 retail bytes."
+    },
+    {
+      "name": "EGSDisplayFlashlightOff",
+      "scope": "main_core",
+      "address": "0x800175DC",
+      "size": 72,
+      "target_sha256": "789ac96ec1b7003ad1995f1dd1a77d321331ca9431721efb859a83c58ab6d32b",
+      "source_path": "src/recovered/sf2_egsdisplay_flashlight_off.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gFlashlightList": "0x8011ECA4",
+        "EGSListRemove": "0x80025D3C",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x80017664",
+      "sf2_prototype_size": 72,
+      "evidence": "January SYPHON.MAP names EGSDisplayFlashlightOff at 0x80017664; relocation-masked prototype body matches 2 identical retail copies; this copy (retail 0x800175DC) is assigned by prototype order, and the callees/globals it resolves to are the MAP neighbours of this name. Function and referenced global names are the MAP's original names. Authored C rebuilds all 72 retail bytes."
     }
   ]
 }
