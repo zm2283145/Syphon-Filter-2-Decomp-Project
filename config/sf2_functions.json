@@ -33524,6 +33524,46 @@
       "sf2_prototype_address": "0x8004ef6c",
       "sf2_prototype_size": 180,
       "evidence": "January SYPHON.MAP names JoystickInit at 0x8004ef6c (180 B, same size); no masked byte hit (only the player-record offsets differ); placed positionally at retail 0x8004F694, the last of the three MAP functions in the retail gap after iJoystickSetDeactivateDirInputMode (SysJoystickInit, JoystickInfoReset, JoystickInit); it calls JoystickInfoReset at 0x8004F438. EGSMemMalloc is an existing row. Function and global names are the MAP's original names. Authored C rebuilds all 180 retail bytes."
+    },
+    {
+      "name": "ObjectBeamLightShow",
+      "scope": "main_core",
+      "address": "0x80046DAC",
+      "size": 364,
+      "target_sha256": "c3d6dc899e933f354621a70780d0282b998a07e3deb48838fad45bc5f910a106",
+      "source_path": "src/recovered/sf2_object_beam_light_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "ObjectBeamLightConsider": "0x800469E0",
+        "EGSDisplayFlashlightOn": "0x8001769C",
+        "ObjectFlashlightSectorsShow": "0x80044BC8"
+      },
+      "sf2_prototype_address": "0x8004696c",
+      "sf2_prototype_size": 452,
+      "evidence": "January SYPHON.MAP names ObjectBeamLightShow at 0x8004696c (452 B); no masked byte hit (SF2 retail is 364 B); placed positionally: the retail gap after ObjectMultiStateSetModel holds exactly four functions (0x80046950 144 B, 0x800469E0 972 B, 0x80046DAC 364 B, 0x80046F18 476 B) matching the MAP order ObjectBeamSetFlashlightParams, ObjectBeamLightConsider, ObjectBeamLightShow, ObjectBeamLightHide, so this is the third. The callee 0x800469E0 is ObjectBeamLightConsider by the same order; EGSDisplayFlashlightOn and ObjectFlashlightSectorsShow are existing rows. Function and global names are the MAP's original names. Authored C (port of SF3 main-a's match) rebuilds all 364 retail bytes."
+    },
+    {
+      "name": "ObjectBeamLightHide",
+      "scope": "main_core",
+      "address": "0x80046F18",
+      "size": 476,
+      "target_sha256": "e3703322f17bfc287c8fcee250a542a9a47011de3e2855800a5ddd513b792464",
+      "source_path": "src/recovered/sf2_object_beam_light_hide.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "ObjectFlashlightSectorsHide": "0x80044CAC",
+        "ObjectBeamLightShow": "0x80046DAC",
+        "EGSDisplayFlashlightOff": "0x800176F4"
+      },
+      "sf2_prototype_address": "0x80046b30",
+      "sf2_prototype_size": 552,
+      "evidence": "January SYPHON.MAP names ObjectBeamLightHide at 0x80046b30 (552 B); no masked byte hit (SF2 retail is 476 B); placed positionally as the fourth of the four functions in the retail gap after ObjectMultiStateSetModel (MAP order ObjectBeamSetFlashlightParams, ObjectBeamLightConsider, ObjectBeamLightShow, ObjectBeamLightHide), before ObjectBeamSourceCanHaveLensFlare. It calls ObjectBeamLightShow (0x80046DAC); ObjectFlashlightSectorsHide is an existing row; 0x800176F4 is EGSDisplayFlashlightOff by MAP order (after EGSDisplayFlashlightOn, 0x8001769C). Function and global names are the MAP's original names. Authored C (port of SF3 main-a's match) rebuilds all 476 retail bytes."
     }
   ]
 }
