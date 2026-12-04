@@ -35,7 +35,23 @@ def rel(path):
 
 
 def compile_object(row):
-    from match_shared import source_body
+    from match_shared import ASM_FLAGS, source_body, validate_asm_item
+    if row["source_path"].endswith(".s"):
+        # Hand-written assembly (src/asm): assemble the tracked file as is.
+        validate_asm_item(row)
+        text = (ROOT / row["source_path"]).read_text(encoding="utf-8")
+        key = sha(json.dumps([row["name"], text, ASM_FLAGS]).encode())[:24]
+        directory = ROOT / "local/build/regional-obj" / key
+        obj = directory / "function.o"
+        if not obj.exists():
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / "function.s").write_text(text, encoding="utf-8")
+            import threading
+            tmp = directory / f"function.{os.getpid()}-{threading.get_ident()}.o"
+            subprocess.run(["mipsel-linux-gnu-as", *ASM_FLAGS, "-o", rel(tmp),
+                            rel(directory / "function.s")], cwd=ROOT, check=True)
+            os.replace(tmp, obj)
+        return obj
     body = source_body(ROOT / row["source_path"], row["name"])
     compiler = row.get("compiler", "gcc-2.7.2-cdk")
     pinned = json.loads((ROOT / "config/matching_toolchain.json").read_text(encoding="utf-8"))
@@ -100,7 +116,8 @@ def link(version, row, obj, files):
     # regional.py) so the lui/addiu and the table's code addresses come out right.
     tables_at = rdata_address(row)
     ld_path.write_text(linker_script(address, name, row.get("linker_symbols", {}), asm,
-                                     tables_at), encoding="utf-8")
+                                     tables_at, row.get("absolute_symbols")),
+                       encoding="utf-8")
     subprocess.run(["mipsel-linux-gnu-ld", "-T", rel(ld_path), "-e", name, "-o",
                     rel(elf_path), rel(obj)], cwd=ROOT, check=True)
     symbols = [s for s in read_elf(elf_path)["symbols"] if s["name"] == name and s["type"] == 2]

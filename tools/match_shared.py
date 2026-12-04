@@ -20,6 +20,9 @@ from elf32 import function_bytes, read_elf, write_text_elf
 
 
 DEFAULT_MANIFEST = Path("config/shared_functions.json")
+# Hand-written assembly sources (src/asm/*.s, user decision 2026-12-03): GNU as for the
+# R3000 with the source's own .set noreorder, as in SF1/SF3.
+ASM_FLAGS = ["-march=r3000", "-mabi=32", "-EL", "-no-pad-sections"]
 
 
 TOOL_FINGERPRINT = None
@@ -60,6 +63,28 @@ def source_body(path, name):
             if depth == 0:
                 return source[start:index + 1]
     raise ValueError(f"Unclosed function body for {name}")
+
+
+def is_asm(function):
+    return function["source_path"].endswith(".s")
+
+
+def validate_asm_item(function):
+    """A hand-written assembly routine: one file under src/asm/, no compiler settings,
+    the routine defined globally, and the evidence that the original was assembly."""
+    path = function["source_path"]
+    if not re.fullmatch(r"src/asm/[a-z0-9_]+\.s", path):
+        raise ValueError(f"Assembly sources live directly under src/asm/: {path}")
+    if function.get("scope", "main_core") != "main_core":
+        raise ValueError(f"Assembly routines are MAIN routines: {function['name']}")
+    if any(key in function for key in ("compiler", "compiler_extra_flags", "assembler_flags")):
+        raise ValueError(f"Assembly routines take no compiler settings: {function['name']}")
+    if function.get("hand_written_assembly") is not True or len(
+            str(function.get("hand_written_evidence", "")).strip()) < 40:
+        raise ValueError(f"Missing hand-written assembly evidence: {function['name']}")
+    text = (ROOT / path).read_text(encoding="utf-8")
+    if not re.search(r"^\s*\.globl\s+" + re.escape(function["name"]) + r"\s*$", text, re.M):
+        raise ValueError(f"Assembly source does not define {function['name']}")
 
 
 def target_code(image, address, size):
@@ -216,6 +241,19 @@ def rdata_matches(table, fingerprint):
 
 
 def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, address, name):
+    if is_asm(function):
+        # Hand-written assembly: assemble the tracked source as is, then the same
+        # link and checks as compiled C.
+        subprocess.run(["mipsel-linux-gnu-as", *ASM_FLAGS, "-o", relative(obj_path),
+                        relative(asm_path)], cwd=ROOT, check=True)
+        ld_path.write_text(
+            linker_script(address, name, function.get("linker_symbols", {}),
+                          asm_path.read_text(encoding="utf-8"), rdata_address(function),
+                          function.get("absolute_symbols")),
+            encoding="utf-8")
+        subprocess.run(["mipsel-linux-gnu-ld", "-T", relative(ld_path), "-e", name,
+                        "-o", relative(elf_path), relative(obj_path)], cwd=ROOT, check=True)
+        return
     compiler = function.get("compiler", "gcc-2.7.2-cdk")
     pinned = json.loads((Path(__file__).resolve().parent.parent / "config/matching_toolchain.json")
                         .read_text(encoding="utf-8"))
@@ -309,12 +347,20 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             directory / ("function." + suffix)
             for suffix in ("c", "i", "s", "o", "elf", "ld")
         )
-        c_path.write_text('#include "sf/recovered.h"\n' +
-                          source_body(source_path, name) + "\n", encoding="utf-8")
-        subprocess.run(
-            ["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
-             "-Iinclude", relative(c_path), "-o", relative(pp_path)], cwd=ROOT, check=True
-        )
+        if is_asm(function):
+            validate_asm_item(function)
+            # The tracked assembly is both the "preprocessed" input (cache key) and
+            # the assembler input.
+            text = source_path.read_text(encoding="utf-8")
+            pp_path.write_text(text, encoding="utf-8")
+            asm_path.write_text(text, encoding="utf-8")
+        else:
+            c_path.write_text('#include "sf/recovered.h"\n' +
+                              source_body(source_path, name) + "\n", encoding="utf-8")
+            subprocess.run(
+                ["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
+                 "-Iinclude", relative(c_path), "-o", relative(pp_path)], cwd=ROOT, check=True
+            )
         cache = None
         if os.environ.get("SF_MATCH_CACHE") and pp_path.is_file():
             # Opt-in compile cache: keyed by the preprocessed source, every flag that
@@ -383,11 +429,17 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
                                            if row["exact"] and row["scope"] == "main_core"),
               "exact_overlay_code_bytes": sum(row["target_size"] for row in rows
                                               if row["exact"] and row["scope"] != "main_core")}
+    asm_names = {function["name"] for function in config["functions"] if is_asm(function)}
+    asm_bytes = sum(row["target_size"] for row in rows if row["exact"] and row["name"] in asm_names)
     build_root.mkdir(parents=True, exist_ok=True)
     (build_root / "build.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(f"Exact C: {result['exact_main_code_bytes']} main bytes, "
+    if asm_names:
+        print(f"Exact hand-written assembly (src/asm): {asm_bytes} main bytes in "
+              f"{sum(row['exact'] for row in rows if row['name'] in asm_names)}/{len(asm_names)} routines.")
+    print(f"Exact C: {result['exact_main_code_bytes'] - asm_bytes} main bytes, "
           f"{result['exact_overlay_code_bytes']} overlay bytes in "
-          f"{sum(row['exact'] for row in rows)}/{len(rows)} routines.")
+          f"{sum(row['exact'] for row in rows if row['name'] not in asm_names)}/"
+          f"{len(rows) - len(asm_names)} routines.")
     if not all(row["exact"] for row in rows):
         raise SystemExit(1)
 

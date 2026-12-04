@@ -1609,4 +1609,82 @@ typedef struct SfLosAnimFace {
     int16_t *vertex_18[3];
 } SfLosAnimFace;
 
+/* Types/helpers for LOSGeometry_GetIntersectLine2AnimFacePlane (los_geometry_intersect_line2animfaceplane.c; authored names). */
+typedef struct SfLgSVec { int16_t x, y, z, pad; } SfLgSVec;
+
+typedef struct SfLgVec { int32_t x, y, z, pad; } SfLgVec;
+
+typedef struct SfLgAnimFace {
+    uint8_t pad_00[8];
+    SfLgSVec *normal;
+    uint8_t pad_0c[8];
+    int32_t count;
+    SfLgSVec *verts[4];
+} SfLgAnimFace;
+
+typedef struct SfLgLine {
+    SfLgVec pos;
+    SfLgVec dir;
+} SfLgLine;
+
+typedef struct SfLgPoly {
+    int32_t count;
+    SfLgVec pts[4];
+    SfLgVec normal;
+} SfLgPoly;
+
+/* Types/helpers for ActivateSector (activate_sector.c; authored names). */
+typedef struct SfAsTerr {
+    uint8_t *sector;
+    SfAddress parts[14];
+    uint8_t pad_3c[0x0];
+    uint8_t mode_3c;
+    uint8_t pad_3d[3];
+} SfAsTerr;
+
+typedef struct SfAsCounts { int16_t c[4]; } SfAsCounts;
+
+typedef struct SfAsMap { int32_t w0; uint8_t loc[4]; uint8_t pad_08[8]; } SfAsMap;
+
+/* Types/helpers for iDamageTerrain (damage_terrain_internal.c; authored names). */
+typedef struct SfDamageTerrainPacket {
+    int32_t x_00;
+    int32_t z_04;
+    int16_t y_08;
+    int16_t dir_0a[3];
+    int16_t gobj_10;
+    int16_t pad_12;
+    int16_t index_14;
+    int16_t pad_16;
+    int32_t effect_18;
+    uint32_t delay_1c : 8;
+    uint32_t next_1d : 8;
+    uint32_t pending : 1;
+    uint32_t rest : 15;
+} SfDamageTerrainPacket;
+
+/* Types/helpers for iFaceListNegateY (face_list_negate_y.c; authored names). */
+typedef struct SfNegFace {
+    int16_t x;
+    int16_t y;
+    int16_t z;
+    uint16_t flags;
+} SfNegFace;
+
+typedef struct SfNegNode {
+    uint32_t pad_00;
+    struct SfNegNode *next;
+    uint32_t pad_08[2];
+    SfNegFace *origin;
+    uint32_t pad_14[2];
+    int32_t count;
+    SfNegFace *faces[1];
+} SfNegNode;
+
+/* Types/helpers for iPickupObjectTakenMsg (pickup_object_taken_msg.c; authored names). */
+typedef struct SfTakenMsgList {
+    int32_t string_00[35];
+    uint8_t checksum_8c[35];
+} SfTakenMsgList;
+
 #endif
