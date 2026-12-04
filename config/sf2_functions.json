@@ -37146,6 +37146,187 @@
       "sf2_prototype_address": "0x8001647c",
       "sf2_prototype_size": 600,
       "evidence": "January SYPHON.MAP names InitPointSources at 0x8001647c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800164F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 640 retail bytes."
+    },
+    {
+      "name": "SwapExec",
+      "scope": "main_core",
+      "address": "0x800A41AC",
+      "size": 676,
+      "target_sha256": "4849991262df54596f198e95637133e231afa054cfc61b84e903cc329610b3a1",
+      "source_path": "src/recovered/swap_exec.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentDisc,gMovieCount,gCdKeyFile"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mSwapState": "0x8011F994",
+        "gCurrentDisc": "0x8011F608",
+        "gMovieCount": "0x8011EE9C",
+        "gInterface": "0x80114704",
+        "gStringTable": "0x80138554",
+        "gCdKeyFile": "0x8011F210",
+        "mSwapErrorText": "0x8011F218",
+        "cdResult": "0x8011F99C",
+        "CdSync": "0x800F5D48",
+        "CdControl": "0x800F5DB0",
+        "CdGetDiskType": "0x800FEF48",
+        "CdSearchFile": "0x800F78B8",
+        "FileCloseFog": "0x8002605C",
+        "SwapCancel": "0x800A4154",
+        "iStopCD": "0x800A410C",
+        "TextAddString": "0x800A6B7C",
+        "TextAddWindow": "0x800A5B48",
+        "TextSetWindowJustification": "0x800A5E88"
+      },
+      "sf2_prototype_address": "0x800A2564",
+      "sf2_prototype_size": 476,
+      "map_name": "SwapExec",
+      "source_provenance": "Adapted from SF3 main-b swap_exec.c (SF2 adds the CdSearchFile key-file check and per-disc prompt); mSwapErrorText authored"
+    },
+    {
+      "name": "iLOSSetupAnimFace",
+      "scope": "main_core",
+      "address": "0x80098D4C",
+      "size": 352,
+      "target_sha256": "0fa340c9ac95222f3e3e5b5a98bae8122da9e85841bd8a42c77bd66543579b37",
+      "source_path": "src/recovered/los_setup_anim_face.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Adapted from SF3 main-b los_setup_anim_face.c; authored name (SF3 guess; the prototype GTELOSFinish contains this code)"
+    },
+    {
+      "name": "iEdgeGobjExtractEdgesFromNearFaces",
+      "scope": "main_core",
+      "address": "0x800BD4CC",
+      "size": 1144,
+      "target_sha256": "bd7ccf00a19640bb96c43c5709f35b490d5865ce7a733b6a476d38ede1af64b4",
+      "source_path": "src/recovered/edge_gobj_extract_edges_from_near_faces.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSFrameTransformPoint": "0x80025620"
+      },
+      "sf2_prototype_address": "0x800BB530",
+      "sf2_prototype_size": 1144,
+      "map_name": "iEdgeGobjExtractEdgesFromNearFaces",
+      "source_provenance": "Port of SF3 main-b edge_gobj_extract_edges_from_near_faces.c (same 1144-byte size)"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_PathMovement",
+      "scope": "main_core",
+      "address": "0x80092710",
+      "size": 1040,
+      "target_sha256": "ea242b2f9801bd96f938a4ddaec925ea1b04ba9dfa1018561a7c71d0f6702159",
+      "source_path": "src/recovered/collision_gobj_path_movement.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "mCollisionDetectorOffset": "0x8010AA60"
+      },
+      "sf2_prototype_address": "0x80090A24",
+      "sf2_prototype_size": 1040,
+      "map_name": "iCollisionGobjBasicUpdate_PathMovement",
+      "source_provenance": "Port of SF3 main-b collision_gobj_path_movement.c (same 1040-byte size); local-typedef parameters as #define views"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_Path",
+      "scope": "main_core",
+      "address": "0x80092FDC",
+      "size": 912,
+      "target_sha256": "dc227da9d8f1b7cc13fc57e002c028d1cebcf0c40b7ecc30d468ae7e195bc8a9",
+      "source_path": "src/recovered/collision_gobj_path_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "iCollisionGobjBasicUpdate_PathLegUpdate": "0x80091E2C",
+        "iCollisionGobjBasicUpdate_PathPhysics": "0x80092144",
+        "MovementGobjUpdateVelocity": "0x800681F4",
+        "iCollisionGobjBasicUpdate_PathMovement": "0x80092710",
+        "iCollisionGobjBasicUpdate_PathCollision": "0x80092B20",
+        "MovementGobjUpdatePosition": "0x80067830",
+        "ShadowCalculateProjectionMatrixTranslation": "0x800AF91C",
+        "iCollisionGobjUpdateFallState": "0x80091240",
+        "iCollisionGobjBasicUpdateInAir": "0x8009153C",
+        "iCollisionGobjUpdateRotation": "0x80091610"
+      },
+      "sf2_prototype_address": "0x800912F0",
+      "sf2_prototype_size": 912,
+      "map_name": "iCollisionGobjBasicUpdate_Path",
+      "source_provenance": "Port of SF3 main-b collision_gobj_path_update.c (same 912-byte size); local-typedef parameters as #define views"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_PathCollision",
+      "scope": "main_core",
+      "address": "0x80092B20",
+      "size": 1212,
+      "target_sha256": "556a2d17075591fe64444e9387d32fce22b87c09083121c8ab78467dff522843",
+      "source_path": "src/recovered/collision_gobj_path_collision.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "mCollisionDetectorOffset": "0x8010AA60"
+      },
+      "sf2_prototype_address": "0x80090E34",
+      "sf2_prototype_size": 1212,
+      "map_name": "iCollisionGobjBasicUpdate_PathCollision",
+      "source_provenance": "Port of SF3 main-b collision_gobj_path_collision.c (same 1212-byte size); local-typedef parameters as #define views"
+    },
+    {
+      "name": "TextAddStringMulti",
+      "scope": "main_core",
+      "address": "0x800A6CE0",
+      "size": 856,
+      "target_sha256": "aa8a7098e3bb841dd4d4059a3c29b299f45c07a905f913931f217415b8ffbfe5",
+      "source_path": "src/recovered/text_add_string_multi.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x80138204",
+        "iTextGetWindowOffsets": "0x800A6AE0",
+        "iTextAddStringCommon": "0x800A6350",
+        "iGetString": "0x800A5718",
+        "iTextRemoveString": "0x800A71A4",
+        "EGSListAddToEnd": "0x80025CA0",
+        "iPlaceString": "0x800A5758"
+      },
+      "sf2_prototype_address": "0x800A4FAC",
+      "sf2_prototype_size": 856,
+      "map_name": "TextAddStringMulti",
+      "source_provenance": "Port of SF3 main-b/integrator text_add_string_multi.c (same 856-byte size); window lookup via sf2_text_window_for_index"
+    },
+    {
+      "name": "iCollisionGobjUpdateInAir",
+      "scope": "main_core",
+      "address": "0x800A92DC",
+      "size": 1156,
+      "target_sha256": "e7ff62226a8c6e55c00912f1056f854df5613054a5babc55c8e344a75b4b104e",
+      "source_path": "src/recovered/collision_gobj_update_in_air.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetFaceBelow": "0x800A8F54",
+        "ShadowCalculateProjectionMatrix": "0x800AF4DC",
+        "ShadowCalculateProjectionMatrixTranslation": "0x800AF91C",
+        "CollisionGobjSetFaceDepthInfo": "0x8008FA8C",
+        "gSysInfo": "0x8012B02C",
+        "gGobjArray": "0x8011EEFC",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800A75C8",
+      "sf2_prototype_size": 948,
+      "map_name": "iCollisionGobjUpdateInAir",
+      "source_provenance": "Adapted from SF3 main-b collision_gobj_update_in_air.c: SF2 adds the level 5/6 class-8 face message tail; no spare 16-byte slot (SF2 has 32 bytes of outgoing args)"
     }
   ]
 }
