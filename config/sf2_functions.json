@@ -35795,6 +35795,89 @@
       "sf2_prototype_address": "0x80040680",
       "sf2_prototype_size": 280,
       "evidence": "January SYPHON.MAP names PlayerReloadCAS at 0x80040680; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80040BA4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 280 retail bytes."
+    },
+    {
+      "name": "iGameCamFadeStartCB",
+      "scope": "main_core",
+      "address": "0x80038AF4",
+      "size": 168,
+      "target_sha256": "2d3adf4faa11cfd1e865d334ffaa847440150448472f586a997aa409cf918281",
+      "source_path": "src/recovered/sf2_i_game_cam_fade_start_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceSetMode": "0x800609A8",
+        "mFadeGobjID": "0x8011F5E4",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x8011EC64",
+        "iGameCamFadeEndCB": "0x80038B9C"
+      },
+      "sf2_prototype_address": "0x80038c90",
+      "sf2_prototype_size": 140,
+      "evidence": "January SYPHON.MAP names iGameCamFadeStartCB at 0x80038c90; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80038AF4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 168 retail bytes."
+    },
+    {
+      "name": "iGameCamFadeEndCB",
+      "scope": "main_core",
+      "address": "0x80038B9C",
+      "size": 180,
+      "target_sha256": "1ec0133c0c58d806bc39cecd2899a76b6787c5e404789f503362ea4a94e3b3c3",
+      "source_path": "src/recovered/sf2_i_game_cam_fade_end_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "InterfaceSetMode": "0x800609A8",
+        "mFadeGobjID": "0x8011F5E4",
+        "mFadeCameraFlag": "0x8011F5E8",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC",
+        "iEndScriptedCam": "0x80038C9C",
+        "_gp": "0x8011EC64",
+        "sf_camera_fade_flag_8011f650": "0x8011F650"
+      },
+      "sf2_prototype_address": "0x80038d1c",
+      "sf2_prototype_size": 156,
+      "evidence": "January SYPHON.MAP names iGameCamFadeEndCB at 0x80038d1c; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80038B9C. Function and referenced global names are the MAP's original names, except sf_camera_fade_flag_8011f650 (no MAP symbol at that address; authored name). Authored C rebuilds all 180 retail bytes."
+    },
+    {
+      "name": "iEndScriptedCam",
+      "scope": "main_core",
+      "address": "0x80038C9C",
+      "size": 308,
+      "target_sha256": "d8426b52ed8e624f64a0397e9676a095b9863fcaa3092ecf67166fbb01b3f754",
+      "source_path": "src/recovered/sf2_i_end_scripted_cam.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gPlayerInfo,gGameCamScriptEndCallback"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "mFadeCameraFlag": "0x8011F5E8",
+        "mFadeGobjID": "0x8011F5E4",
+        "InterfaceSetMode": "0x800609A8",
+        "iGameCamFadeEndCB": "0x80038B9C",
+        "InterfaceSetDoneCallback": "0x80057D50",
+        "JoystickSetCamtrollerModeScripted": "0x80056624",
+        "JoystickCameraRequestGetBehind": "0x80055EB8",
+        "mScriptedCamInUse": "0x8011F5E0",
+        "UseReAddUseStringsAfterScriptCamEnd": "0x800AB104",
+        "gGameCamScriptEndCallback": "0x8011F618",
+        "_gp": "0x8011EC64",
+        "mStartCamID": "0x8011F5EC"
+      },
+      "sf2_prototype_address": "0x80038db8",
+      "sf2_prototype_size": 328,
+      "evidence": "January SYPHON.MAP names iEndScriptedCam at 0x80038db8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80038C9C. Function and referenced global names are the MAP's original names. Authored C rebuilds all 308 retail bytes."
     }
   ]
 }
