@@ -35267,6 +35267,40 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x8001BA68 (316 B) is the masked prototype hit for EGSDisplayGetSectorBox and assembles byte-exact from the SF3 hand-written source; SF3 judgement: saves every s-register plus fp although it uses only s1-s6, compares with the trapping sub and an explicit $at constant, leaves all branch delay slots empty and walks the list with a pre-incremented byte offset; none of that is gcc 2.7.2 output. Counted in the source: 2 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
       "source_provenance": "Ported unchanged from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001b5ac, masked hit at this address)."
+    },
+    {
+      "name": "iPlaceTargetCursor",
+      "scope": "main_core",
+      "address": "0x8005C1AC",
+      "size": 1216,
+      "target_sha256": "8e7eec6828290a998d8326a17b9448b56c6504fd987a8f718c45194e5bb51241",
+      "source_path": "src/recovered/sf2_i_place_target_cursor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "SniperModeHasCursor": "0x8004AB40",
+        "iDeleteTargetCursor": "0x8005A850",
+        "iAddTargetCursor": "0x8005A584",
+        "iModifyTargetAnimateFactor": "0x8005A950",
+        "iGetTargetCursorPosition": "0x8005BED0",
+        "SniperGetTarget": "0x80048F30",
+        "iConstrainTargetPos": "0x8005C02C",
+        "EGSDisplayTransformWorldPointToScreen": "0x80015B6C",
+        "iDrawTargetCursor": "0x8005A9DC",
+        "gGobjArray": "0x8011EEFC",
+        "EGSDisplayHMDSortOffset": "0x800197D0",
+        "iDrawSniperCursor": "0x8005AF14",
+        "iDrawCrossbowCursor": "0x8005B43C",
+        "iDrawGrenadeCursor": "0x8005B7AC",
+        "PlayerDetermineGrenadeInitialConditions": "0x8003F7D8",
+        "iDrawGrenadeArc": "0x8005BBBC"
+      },
+      "rdata_address": "0x8010A620",
+      "rdata_sha256": "990d8899a2f49d698b6bad73cb42a8e35c35a2c89092cc03114de2b5fe105f2a",
+      "sf2_prototype_address": "0x8005ba54",
+      "sf2_prototype_size": 1216,
+      "evidence": "January SYPHON.MAP names iPlaceTargetCursor at 0x8005ba54; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x8005C1AC. Function and referenced global names are the MAP's original names. Authored C rebuilds all 1216 retail bytes."
     }
   ]
 }
