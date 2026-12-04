@@ -35576,6 +35576,37 @@
       "sf2_prototype_address": "0x8006d2a8",
       "sf2_prototype_size": 480,
       "evidence": "January SYPHON.MAP names ParticleDamageDelay at 0x8006d2a8; relocation-masked prototype body maps uniquely to retail 0x8006DE84. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 480 retail bytes."
+    },
+    {
+      "name": "NPCPointActionThrowGrenade",
+      "scope": "main_core",
+      "address": "0x8007CD0C",
+      "size": 612,
+      "target_sha256": "c359fbb480724b1e8d4801b327e407fb48bf7fb6177a90256537f90bf95cbecf",
+      "source_path": "src/recovered/sf2_npcpoint_action_throw_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "npcFindGrenade": "0x8007C5E0",
+        "NPCGetGrenadeLink": "0x8007C9D8",
+        "MovementGobjSetOrientationXZ": "0x80065F5C",
+        "pcPos": "0x801340B4",
+        "gPlayerInfo": "0x8012A574",
+        "npcSetGrenadeDestination": "0x80079F60",
+        "CASRequestAction": "0x80042CF4",
+        "gExeTick": "0x8011F604",
+        "NPCSetLOSFirstSeen": "0x8007BBE8",
+        "gameObjectsInfo": "0x8011EEF8",
+        "WeaponGetFireRate": "0x80065D50",
+        "rand": "0x800F41F0",
+        "NPCChangeWeapon": "0x8007C7E0",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8007ba78",
+      "sf2_prototype_size": 612,
+      "evidence": "January SYPHON.MAP names NPCPointActionThrowGrenade at 0x8007ba78; relocation-masked prototype body maps uniquely to retail 0x8007CD0C. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 612 retail bytes."
     }
   ]
 }
