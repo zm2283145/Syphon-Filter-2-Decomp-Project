@@ -35668,6 +35668,26 @@
         "sf_xa_word_8011F3BC": "0x8011F3BC"
       },
       "source_provenance": "Port of SF3 main-b snd_set_xa_stream_mode.c; authored name (no SYPHON.MAP counterpart)"
+    },
+    {
+      "name": "iCollisionSendMessages",
+      "scope": "main_core",
+      "address": "0x800B7CC8",
+      "size": 836,
+      "target_sha256": "549563a9adabaed85ff41a36e468a29fd4dca420aba1ab8e27db2abaf354f861",
+      "source_path": "src/recovered/collision_send_messages.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "EGSMathFIXMul": "0x80010654",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "sf2_prototype_address": "0x800B6070",
+      "sf2_prototype_size": 836,
+      "map_name": "iCollisionSendMessages",
+      "source_provenance": "Adapted from SF3 main-b collision_send_messages.c: SF2 adds the normal-Y >= 2896 moving-object rule; bit test as macro"
     }
   ]
 }
