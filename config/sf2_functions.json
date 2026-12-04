@@ -35798,6 +35798,27 @@
       "assembler_flags": [],
       "linker_symbols": {},
       "source_provenance": "Adapted from SF3 main-b los_setup_anim_face.c; authored name (SF3 guess; the prototype GTELOSFinish contains this code)"
+    },
+    {
+      "name": "iEdgeGobjExtractEdgesFromNearFaces",
+      "scope": "main_core",
+      "address": "0x800BD4CC",
+      "size": 1144,
+      "target_sha256": "bd7ccf00a19640bb96c43c5709f35b490d5865ce7a733b6a476d38ede1af64b4",
+      "source_path": "src/recovered/edge_gobj_extract_edges_from_near_faces.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSFrameTransformPoint": "0x80025620"
+      },
+      "sf2_prototype_address": "0x800BB530",
+      "sf2_prototype_size": 1144,
+      "map_name": "iEdgeGobjExtractEdgesFromNearFaces",
+      "source_provenance": "Port of SF3 main-b edge_gobj_extract_edges_from_near_faces.c (same 1144-byte size)"
     }
   ]
 }
