@@ -37520,6 +37520,50 @@
       "sf2_prototype_address": "0x80017960",
       "sf2_prototype_size": 316,
       "evidence": "January SYPHON.MAP names EGSDisplayFogSprite at 0x80017960; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x800179F0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+    },
+    {
+      "name": "sf_anim_face_unit_normal_80018010",
+      "scope": "main_core",
+      "address": "0x80018010",
+      "size": 264,
+      "target_sha256": "544ae436e6ecc419d291eabeb8a7481b186046bd665379886e5f56f3b1f0ab98",
+      "source_path": "src/recovered/sf2_sf_anim_face_unit_normal_80018010.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "OuterProduct0": "0x800F1104",
+        "LOSVectorNormal": "0x80099D84"
+      },
+      "evidence": "AUTHORED name: SYPHON.MAP has no symbol here. Second copy of the MAP routine AnimFaceCalculateUnitNormal (matched at 0x8009AE80): same body with the OuterProduct0 operands swapped; called by iEGSDisplayGMDFind (0x80018118). SF3 keeps the same copy at 0x80018458. Authored C rebuilds all 264 retail bytes."
+    },
+    {
+      "name": "iEGSDisplayGMDFind",
+      "scope": "main_core",
+      "address": "0x80018118",
+      "size": 456,
+      "target_sha256": "01019f1a40a9f38e0ce11e472152406de4738099aaba2240cf9fe480a38cf9b9",
+      "source_path": "src/recovered/sf2_i_egsdisplay_gmdfind.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_anim_face_unit_normal_80018010": "0x80018010"
+      },
+      "evidence": "SYPHON.MAP has no symbol for this routine; name from the SF3 match (SF3 0x80018560, same body, same position after the face-normal copy) and therefore AUTHORED for SF2. Calls the local face-normal copy 0x80018010 (authored sf_anim_face_unit_normal_80018010). Authored C rebuilds all 456 retail bytes."
+    },
+    {
+      "name": "EGSDisplayGMDFindAndApply",
+      "scope": "main_core",
+      "address": "0x80018524",
+      "size": 124,
+      "target_sha256": "ac0b98ba2ec8d7c212cc2a9d761d7739eb11de4750f8b17a402be71a6d4ac17e",
+      "source_path": "src/recovered/sf2_egsdisplay_gmdfind_and_apply.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSDisplayGMDFind": "0x80018118",
+        "iEGSDisplayGMDApply": "0x800182E0"
+      },
+      "evidence": "SYPHON.MAP has no symbol for this routine; name from the SF3 match (SF3 0x8001896C, a guess there too) and therefore AUTHORED for SF2. Calls iEGSDisplayGMDFind (0x80018118) and the unmatched 0x800182E0 (iEGSDisplayGMDApply, SF3 guess name). Authored C rebuilds all 124 retail bytes."
     }
   ]
 }
