@@ -1,6 +1,6 @@
 #include "sf/recovered.h"
 
-/* GTELOSFinish (port of SF3 main-b; the SF2 prototype SYPHON.MAP has one 672-byte GTELOSFinish here that retail splits\n * into the face setup at 0x80098D4C (iLOSSetupAnimFace, SF3 name) and this routine). Intersects the LOS line with every\n * candidate window face, records hits in losHitArray (max 20) and finishes with LOSProcessHits. losSectorHitCount,\n * losSectorHitArray, losHitCount, losHitArray are SF2 MAP names; losAnimFace, losGobjFace, losLine follow SF3. */
+/* GTELOSFinish (port of SF3 main-b; the SF2 prototype SYPHON.MAP has one 672-byte GTELOSFinish here that retail splits\n * into the face setup at 0x80098D4C (iLOSSetupAnimFace, SF3 name) and this routine). Intersects the LOS line with every\n * candidate window face, records hits in losHitArray (max 20) and finishes with LOSVerifyHits (SYPHON.MAP; SF3 calls it LOSProcessHits). losSectorHitCount,\n * losSectorHitArray, losHitCount, losHitArray are SF2 MAP names; losAnimFace, losGobjFace, losLine follow SF3. */
 
 void GTELOSFinish(uint8_t *los)
 {
@@ -14,7 +14,7 @@ void GTELOSFinish(uint8_t *los)
     extern void iLOSSetupAnimFace(SfLosWindow *window, SfLosFaceBuf *face);
     extern void TransformGobjFaceToWorld(SfLosFaceBuf *src, void *matrix, SfLosFaceBuf *dst);
     extern int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(uint8_t *line, SfLosFaceBuf *face, int32_t *point, int32_t *normal);
-    extern void LOSProcessHits(uint8_t *los);
+    extern void LOSVerifyHits(uint8_t *los);
     SfLosWindow *window;
     SfLosFaceBuf *face;
     SfLosHitRec *hit;
@@ -46,5 +46,5 @@ void GTELOSFinish(uint8_t *los)
                 losHitCount++;
         }
     }
-    LOSProcessHits(los);
+    LOSVerifyHits(los);
 }

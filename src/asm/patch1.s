@@ -2,8 +2,8 @@
 # (SF3 address 0x8001132C) except: _patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses).
 # _Patch1 - SF3 retail SCUS_946.40 0x8001132C (SF2 0x8001125C), 88 bytes (SF2 SYPHON.MAP name and size). Split out of the
 # EGSDeviceProtectedCall module (src/asm/egs_device_protected_call.s) so that the 48-byte zero buffer _patch1Array
-# between them (0x8001122C..0x8001125B, SF2 addresses) is not credited as code: it is an excluded in-text data span
-# (config/main_code_exclusions.json) and is reached here through the linker symbol _patch1Array.
+# between them (0x8001122C..0x8001125B, SF2 addresses) is not credited as code: it is in-text data (in SF2 not excluded from the main_code
+# denominator; it simply stays unmatched) and is reached here through the linker symbol _patch1Array.
 #
 # Judged hand-written assembly: inputs in t0/t5-t8 (non-ABI), a trapping add, li into $at, and it returns through
 # jr t0 instead of jr ra. Records a patch (address t5, old word, and a halfword-merged value) in slot t6 of
