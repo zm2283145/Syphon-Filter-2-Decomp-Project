@@ -33482,6 +33482,48 @@
       "sf2_prototype_address": "0x8004eca4",
       "sf2_prototype_size": 108,
       "evidence": "January SYPHON.MAP names SysJoystickInit at 0x8004eca4 (108 B); no masked byte hit (SF2 retail runs it for both players, 204 B, as SF3 does); placed positionally at retail 0x8004F36C, the first function after its resolved MAP neighbour iJoystickSetDeactivateDirInputMode (then JoystickInfoReset and JoystickInit). The six iJoystickSet*Mode callees are existing retail rows; gJoyMap and gPlayerInfo are existing symbols; gDemoJoyIndex is the gp word written at the matching point (prototype gp+1244 = gDemoJoyIndex, retail 0x8011F0F4). Function and global names are the MAP's original names. Authored C (port of SF3 main-a's match with SF2 record offsets) rebuilds all 204 retail bytes."
+    },
+    {
+      "name": "JoystickInfoReset",
+      "scope": "main_core",
+      "address": "0x8004F438",
+      "size": 604,
+      "target_sha256": "0dd81a06dcf807f819bac17b4128c52e9b1072d45be86edf1aff0730fab26803",
+      "source_path": "src/recovered/sf2_joystick_info_reset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gJoyMap": "0x801140E4",
+        "gPlayerInfo": "0x8012A574",
+        "mJoyBtnInfo": "0x8012C98C",
+        "JoystickSetMode": "0x800500C8",
+        "mJoystickDirInput": "0x801143D8",
+        "mJoystickDirInputToVirtualStickMaps": "0x80114448",
+        "mJoystickMap_DirInputMapType_To_RotationMode": "0x80114528",
+        "mJoystickCamtrollerModeMaps": "0x80114594",
+        "iJoystickSetCamtrollerMode": "0x80056064"
+      },
+      "sf2_prototype_address": "0x8004ed10",
+      "sf2_prototype_size": 604,
+      "evidence": "January SYPHON.MAP names JoystickInfoReset at 0x8004ed10 (604 B, same size); no masked byte hit (only record offsets and data addresses differ); placed positionally at retail 0x8004F438, between SysJoystickInit and JoystickInit in the retail gap after iJoystickSetDeactivateDirInputMode (MAP order SysJoystickInit, JoystickInfoReset, JoystickInit). JoystickSetMode and iJoystickSetCamtrollerMode are the callees at the prototype's call sites (existing row / existing symbol address); mJoyBtnInfo, mJoystickDirInput, mJoystickDirInputToVirtualStickMaps, mJoystickMap_DirInputMapType_To_RotationMode and mJoystickCamtrollerModeMaps keep the prototype MAP's data order (retail 0x8012C98C, 0x801143D8, 0x80114448, 0x80114528, 0x80114594). Function and global names are the MAP's original names. Authored C rebuilds all 604 retail bytes."
+    },
+    {
+      "name": "JoystickInit",
+      "scope": "main_core",
+      "address": "0x8004F694",
+      "size": 180,
+      "target_sha256": "c3cbe06bd94506ff67bdde071cfbfeeb1b2a49d7ecb4197faae5214b9aef14a6",
+      "source_path": "src/recovered/sf2_joystick_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "EGSMemMalloc": "0x80025AD0",
+        "JoystickInfoReset": "0x8004F438"
+      },
+      "sf2_prototype_address": "0x8004ef6c",
+      "sf2_prototype_size": 180,
+      "evidence": "January SYPHON.MAP names JoystickInit at 0x8004ef6c (180 B, same size); no masked byte hit (only the player-record offsets differ); placed positionally at retail 0x8004F694, the last of the three MAP functions in the retail gap after iJoystickSetDeactivateDirInputMode (SysJoystickInit, JoystickInfoReset, JoystickInit); it calls JoystickInfoReset at 0x8004F438. EGSMemMalloc is an existing row. Function and global names are the MAP's original names. Authored C rebuilds all 180 retail bytes."
     }
   ]
 }
