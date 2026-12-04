@@ -38090,6 +38090,36 @@
       "sf2_prototype_address": "0x80027bc8",
       "sf2_prototype_size": 452,
       "evidence": "January SYPHON.MAP names EGSGeometry_UnitVectorToRotationMatrix at 0x80027bc8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80027B40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 600 retail bytes."
+    },
+    {
+      "name": "WhichBoneIsHit",
+      "scope": "main_core",
+      "address": "0x80087DEC",
+      "size": 732,
+      "target_sha256": "8083b94f5668d09e6afdb8584d616218e437eb080d7c81c3bef5d816b6154e8c",
+      "source_path": "src/recovered/sf2_which_bone_is_hit.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "rand": "0x800F41F0",
+        "rcos": "0x800F64D4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x8011EC64",
+        "rightHitMinCos": "0x8011F8DC",
+        "leftHitMinCos": "0x8011F8E0",
+        "frontHitMinCos": "0x8011F8E4",
+        "backHitMinCos": "0x8011F8E8",
+        "mWhichBoneIsHitInit": "0x8011F198",
+        "mBoneHitTorso": "0x801150A8",
+        "mBoneHitRight": "0x801150AC",
+        "mBoneHitLeft": "0x801150B0",
+        "mBoneHitFrontBack": "0x801150B4"
+      },
+      "sf2_prototype_address": "0x8008677c",
+      "sf2_prototype_size": 732,
+      "evidence": "January SYPHON.MAP names WhichBoneIsHit at 0x8008677C; relocation-masked prototype body maps uniquely to retail 0x80087DEC. Function and the hit-cosine statics (MAP rightHitMinCos.396 .. backHitMinCos.399, written without the static suffix) are the MAP's original names; mWhichBoneIsHitInit (0x8011F198) and mBoneHitTorso/Right/Left/FrontBack (0x801150A8..0x801150B4) have no MAP symbol and are AUTHORED (SF3 main-a names). Authored C (port of SF3 main-a's match) rebuilds all 732 retail bytes."
     }
   ]
 }
