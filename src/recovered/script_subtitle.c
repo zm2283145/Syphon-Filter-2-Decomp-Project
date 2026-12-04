@@ -18,7 +18,7 @@ void Subtitle(char *text, int32_t frames)
     }
 }
 
-void iScriptEvent(int32_t id)
+void iScriptEventSubtitle(int32_t id)
 {
     extern int32_t ssSubtitleXAPlaying;
     extern void SubtitleContinue();

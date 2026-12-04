@@ -23389,7 +23389,7 @@
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     },
     {
-      "name": "iScriptEvent",
+      "name": "iScriptEventSubtitle",
       "scope": "main_core",
       "address": "0x800B3644",
       "size": 92,
@@ -23407,9 +23407,7 @@
         "TextAddWindow": "0x800A5B48",
         "TextRemoveWindowNow": "0x800A5DCC"
       },
-      "sf2_prototype_address": "0x800B1A80",
-      "sf2_prototype_size": 588,
-      "map_name": "iScriptEvent",
+      "name_status": "authored (no SYPHON.MAP counterpart: retail split this subtitle-stop code out of the MAP routine iScriptEvent, prototype 0x800B1A80, now at 0x800B36A0)",
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     },
     {
@@ -37494,6 +37492,34 @@
       "sf2_prototype_size": 448,
       "map_name": "UseRemoveUseString",
       "source_provenance": "Ported from SF3 integrator use_remove_use_string.c; SF2 player struct 0x55C, lists at +0x3C0/+0x424"
+    },
+    {
+      "name": "iScriptEvent",
+      "scope": "main_core",
+      "address": "0x800B36A0",
+      "size": 528,
+      "target_sha256": "077c6cc1e47213f3873b8c27bb5a1a00f17fcfa60c85229677db9d550e5636da",
+      "source_path": "src/recovered/script_event_run.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssThis": "0x8011FA10",
+        "ssLevelScript": "0x8011FA04",
+        "PopScriptState": "0x800B2AC4",
+        "evgenCheck": "0x800B35C4",
+        "evgobjCheck": "0x800B3560",
+        "ssData": "0x8011FA0C",
+        "PushScriptState": "0x800B2A6C",
+        "ssBlockExecute": "0x800B3158",
+        "iScriptEventSubtitle": "0x800B3644"
+      },
+      "sf2_prototype_address": "0x800B1A80",
+      "sf2_prototype_size": 588,
+      "map_name": "iScriptEvent",
+      "source_provenance": "main-b SF2 port of SF3 main-b script_event_run.c; SYPHON.MAP names (helper renamed iScriptEventSubtitle, authored)."
     }
   ]
 }
