@@ -36082,6 +36082,68 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x8001125C (88 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (_patch1Array 0x800112FC -> 0x8001122C; 0x8001132C, 88 bytes -> 0x8001132C (SF2 0x8001125C), 88 bytes; ..0x8001132B) -> ..0x8001125B, SF2 addresses)); SF3 judgement: non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
       "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80011278)."
+    },
+    {
+      "name": "EGSDisplayTMDSetupGTE",
+      "scope": "main_core",
+      "address": "0x800185A0",
+      "size": 712,
+      "target_sha256": "5dc74b8cef958afdd022581029a314caa071b0c3b39ddb2eed056870ca30f8c2",
+      "source_path": "src/asm/egs_display_tmd_setup_gte.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplayTMDSetupGTE",
+      "sf2_prototype_address": "0x80018030",
+      "sf2_prototype_size": 712,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800185A0 (712 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (addiu\t$fp, $fp, 5264 -> addiu\t$fp, $fp, -13168; addiu\t$fp, $fp, 5200 -> addiu\t$fp, $fp, -13232); SF3 judgement: trapping add/addi/sub/neg x3 at 0x80018C54,0x80018C58,0x80018C5C...; GTE ops: 66; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x80018030). The masked prototype body has 2 identical retail copies (0x8001084C EGSDisplaySetupGTE, 0x800185A0); copies are assigned in prototype order."
+    },
+    {
+      "name": "EGSDisplayTMDOnScreen",
+      "scope": "main_core",
+      "address": "0x80018868",
+      "size": 120,
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_path": "src/asm/egs_display_tmd_on_screen.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplayTMDOnScreen",
+      "sf2_prototype_address": "0x800182f8",
+      "sf2_prototype_size": 120,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x80018868 (120 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (unchanged); SF3 judgement: GTE code with explicit pipeline nops, RTPS as a raw cop2 word, only t-registers, no stack frame and the trapping add/sub forms (add/sub instead of addu/subu) that gcc 2.7.2 never emits for int code. NOTE: EGSDisplayTMDOnScreen (0x80018CB0) and EGSDisplayOnScreen (0x8001ADC4) are byte-identical copies. Counted in the source: 5 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 1 explicit $at uses, 5 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x800182f8). The masked prototype body has 3 identical retail copies (0x80018868, 0x8001AA5C, 0x80099EF0) for EGSDisplayTMDOnScreen / EGSDisplayOnScreen / LOSOnScreen; copies are assigned in prototype order."
+    },
+    {
+      "name": "EGSDisplayOnScreen",
+      "scope": "main_core",
+      "address": "0x8001AA5C",
+      "size": 120,
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_path": "src/asm/egs_display_on_screen.s",
+      "linker_symbols": {},
+      "map_name": "EGSDisplayOnScreen",
+      "sf2_prototype_address": "0x8001a5a0",
+      "sf2_prototype_size": 120,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001AA5C (120 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (unchanged); SF3 judgement: GTE code with explicit pipeline nops, RTPS as a raw cop2 word, only t-registers, no stack frame and the trapping add/sub forms (add/sub instead of addu/subu) that gcc 2.7.2 never emits for int code. NOTE: EGSDisplayTMDOnScreen (0x80018CB0) and EGSDisplayOnScreen (0x8001ADC4) are byte-identical copies. Counted in the source: 5 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 1 explicit $at uses, 5 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001a5a0). The masked prototype body has 3 identical retail copies (0x80018868, 0x8001AA5C, 0x80099EF0) for EGSDisplayTMDOnScreen / EGSDisplayOnScreen / LOSOnScreen; copies are assigned in prototype order."
+    },
+    {
+      "name": "iEGSDisplayAnimateFromStream",
+      "scope": "main_core",
+      "address": "0x8001C4F4",
+      "size": 612,
+      "target_sha256": "ea02264d235e0225bc601f56081eaf54ea0ff17d77fa9254b533c1ea13d4ba22",
+      "source_path": "src/asm/i_egs_display_animate_from_stream.s",
+      "linker_symbols": {
+        "EGSRotMatYXZ": "0x8001C264"
+      },
+      "map_name": "iEGSDisplayAnimateFromStream",
+      "sf2_prototype_address": "0x8001c038",
+      "sf2_prototype_size": 608,
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001C4F4 (612 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (EGSRotMatYXZ 0x8001C8AC -> 0x8001C264); SF3 judgement: trapping add/addi/sub/neg x20 at 0x8001CB3C,0x8001CB6C,0x8001CBA4...; addi on sp (trapping frame adjust) x2 at 0x8001CB3C,0x8001CD98; addi sp,sp,-44 / addi sp,sp,44 frame (0x8001CB3C, 0x8001CD98) and 19 trapping adds: cannot be gcc output. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x8001c038)."
     }
   ]
 }
