@@ -3821,3 +3821,45 @@ Four shared-overlay routines add **1,532 overlay C bytes** in
   source; this body was written and compiled independently against the SF2 bytes.
 - The main-code total is **417,492** bytes and the overlay-code total is
   **53,488** bytes.
+
+### Bulk sweep rounds 7 and 8
+
+These rounds continue the ranked near-miss pass. Every routine rebuilds exactly,
+fills its whole linked allocation and scored only a few matching words in the
+masked PsyQ 4.4 library scan, so none is SDK code. Five `MAIN` routines add
+**3,312 C bytes** in `src/recovered/sf2_sweep_round7.c`:
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `sf_func_800644AC` | `0x800644AC` | 1,296 |
+| `sf_func_8006F870` | `0x8006F870` | 996 |
+| `NPCDoAction` | `0x80082174` | 728 |
+| `TextIsStringShowing` | `0x800A7258` | 120 |
+| `iCASIsAnimValid` | `0x800422E0` | 172 |
+
+Two shared-overlay routines add **316 overlay C bytes** in
+`src/recovered/overlay_sweep_round7.c`, and eleven `INIT.OVL` routines add
+**4,236 overlay C bytes** in `src/recovered/overlay_sweep_round8.c`:
+
+| Function | Overlay offset | Bytes |
+| --- | --- | ---: |
+| `EFFECTSObjInit` | `INIT.OVL` `0x6CEC` | 188 |
+| `MovieWaitTillFinishDrawFrame` | `MOVIE.OVL` `0x129C` | 128 |
+| `SetupTextures` | `INIT.OVL` `0x3F70` | 276 |
+| `iObjectInitCleanupAssociatedFireData` | `INIT.OVL` `0x5FD8` | 368 |
+| `iAssociateFireWithObject` | `INIT.OVL` `0x61E0` | 352 |
+| `iFinishElevatorDoorsInit` | `INIT.OVL` `0x6E74` | 216 |
+| `ELEVATORObjInit` | `INIT.OVL` `0x6F4C` | 368 |
+| `sf_func_80160F74` | `INIT.OVL` `0x86FC` | 440 |
+| `PICKUPObjInit` | `INIT.OVL` `0x8A7C` | 480 |
+| `SWITCHObjInit` | `INIT.OVL` `0x9208` | 448 |
+| `TGTObjInit` | `INIT.OVL` `0x93C8` | 488 |
+| `iFinishGobjInit` | `INIT.OVL` `0x995C` | 476 |
+| `NPCInit` | `INIT.OVL` `0xBC94` | 324 |
+
+- `sf_func_8006F870`, `NPCDoAction` and `TextIsStringShowing` need
+  `--dont-force-G0`; the other routines use the default flags.
+- Named routines share their names with SF1 or SF3 counterparts; every body was
+  written and compiled independently against the SF2 bytes.
+- The main-code total is **420,804** bytes and the overlay-code total is
+  **58,040** bytes.

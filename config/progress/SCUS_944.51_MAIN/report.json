@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 42.732143,
+    "fuzzy_match_percent": 43.445644,
     "total_code": "1102168",
-    "matched_code": "470980",
-    "matched_code_percent": 42.732143,
+    "matched_code": "478844",
+    "matched_code_percent": 43.44565,
     "total_data": "207312",
     "matched_data": "207218",
     "matched_data_percent": 99.95466,
-    "total_functions": 2844,
-    "matched_functions": 2354,
-    "matched_functions_percent": 82.770744,
-    "total_units": 3019
+    "total_functions": 2854,
+    "matched_functions": 2372,
+    "matched_functions_percent": 83.11142,
+    "total_units": 3031
   },
   "units": [
     {
@@ -23423,11 +23423,16 @@
       }
     },
     {
-      "name": "Unrecovered_800422E0_8004238C",
+      "name": "iCASIsAnimValid",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "172",
+        "matched_code": "172",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23435,22 +23440,24 @@
         {
           "name": ".text",
           "size": "172",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800422E0",
+          "name": "iCASIsAnimValid",
           "size": "172",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/sf2_sweep_round7.c",
         "progress_categories": [
           "main_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -34506,11 +34513,16 @@
       }
     },
     {
-      "name": "Unrecovered_800644AC_800649BC",
+      "name": "sf_func_800644AC",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1296",
+        "matched_code": "1296",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -34518,22 +34530,24 @@
         {
           "name": ".text",
           "size": "1296",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800644AC",
+          "name": "sf_func_800644AC",
           "size": "1296",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/sf2_sweep_round7.c",
         "progress_categories": [
           "main_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -38694,18 +38708,18 @@
       }
     },
     {
-      "name": "Unrecovered_8006E22C_800707D0",
+      "name": "Unrecovered_8006E22C_8006F870",
       "measures": {
-        "total_code": "9636",
+        "total_code": "5700",
         "matched_data_percent": 100.0,
-        "total_functions": 7,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "9636",
+          "size": "5700",
           "metadata": {}
         }
       ],
@@ -38721,36 +38735,93 @@
           "size": "2192",
           "metadata": {},
           "address": "3508"
-        },
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "main_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "sf_func_8006F870",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "996",
+        "matched_code": "996",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "Unknown_8006F870",
+          "name": ".text",
           "size": "996",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sf_func_8006F870",
+          "size": "996",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5700"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf2_sweep_round7.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8006FC54_800707D0",
+      "measures": {
+        "total_code": "2940",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2940",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8006FC54",
           "size": "792",
           "metadata": {},
-          "address": "6696"
+          "address": "0"
         },
         {
           "name": "Unknown_8006FF6C",
           "size": "800",
           "metadata": {},
-          "address": "7488"
+          "address": "792"
         },
         {
           "name": "Unknown_8007028C",
           "size": "660",
           "metadata": {},
-          "address": "8288"
+          "address": "1592"
         },
         {
           "name": "Unknown_80070520",
           "size": "688",
           "metadata": {},
-          "address": "8948"
+          "address": "2252"
         }
       ],
       "metadata": {
@@ -44627,9 +44698,47 @@
       }
     },
     {
-      "name": "Unrecovered_80082174_80082EA0",
+      "name": "NPCDoAction",
       "measures": {
-        "total_code": "3372",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "728",
+        "matched_code": "728",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "728",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "NPCDoAction",
+          "size": "728",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf2_sweep_round7.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8008244C_80082EA0",
+      "measures": {
+        "total_code": "2644",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -44638,14 +44747,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "3372",
+          "size": "2644",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80082174",
-          "size": "3372",
+          "name": "Unknown_8008244C",
+          "size": "2644",
           "metadata": {},
           "address": "0"
         }
@@ -55322,11 +55431,16 @@
       }
     },
     {
-      "name": "Unrecovered_800A7258_800A72D0",
+      "name": "TextIsStringShowing",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -55334,22 +55448,24 @@
         {
           "name": ".text",
           "size": "120",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800A7258",
+          "name": "TextIsStringShowing",
           "size": "120",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/sf2_sweep_round7.c",
         "progress_categories": [
           "main_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -86102,9 +86218,9 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_030F4_04774",
+      "name": "UnrecoveredOverlay_INIT_030F4_03F70",
       "measures": {
-        "total_code": "5760",
+        "total_code": "3708",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -86113,14 +86229,87 @@
       "sections": [
         {
           "name": ".text",
-          "size": "5760",
+          "size": "3708",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_030F4_04774",
-          "size": "5760",
+          "name": "UnrecoveredOverlay_INIT_030F4_03F70",
+          "size": "3708",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "SetupTextures",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "276",
+        "matched_code": "276",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "276",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetupTextures",
+          "size": "276",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_INIT_04084_04774",
+      "measures": {
+        "total_code": "1776",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1776",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnrecoveredOverlay_INIT_04084_04774",
+          "size": "1776",
           "metadata": {},
           "address": "0"
         }
@@ -86594,11 +86783,16 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_05FD8_06148",
+      "name": "iObjectInitCleanupAssociatedFireData",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "368",
+        "matched_code": "368",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -86606,24 +86800,26 @@
         {
           "name": ".text",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_05FD8_06148",
+          "name": "iObjectInitCleanupAssociatedFireData",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
         "progress_categories": [
           "overlays",
           "overlay_init",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -86667,9 +86863,49 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_061E0_065A8",
+      "name": "iAssociateFireWithObject",
       "measures": {
-        "total_code": "968",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "352",
+        "matched_code": "352",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "352",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iAssociateFireWithObject",
+          "size": "352",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_INIT_06340_065A8",
+      "measures": {
+        "total_code": "616",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -86678,14 +86914,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "968",
+          "size": "616",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_061E0_065A8",
-          "size": "968",
+          "name": "UnrecoveredOverlay_INIT_06340_065A8",
+          "size": "616",
           "metadata": {},
           "address": "0"
         }
@@ -86900,11 +87136,16 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_06CEC_06DA8",
+      "name": "EFFECTSObjInit",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "188",
+        "matched_code": "188",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -86912,24 +87153,26 @@
         {
           "name": ".text",
           "size": "188",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_06CEC_06DA8",
+          "name": "EFFECTSObjInit",
           "size": "188",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round7.c",
         "progress_categories": [
           "overlays",
           "overlay_init",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -87013,36 +87256,83 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_06E74_070BC",
+      "name": "iFinishElevatorDoorsInit",
       "measures": {
-        "total_code": "584",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "216",
+        "matched_code": "216",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "584",
+          "size": "216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_06E74_070BC",
-          "size": "584",
+          "name": "iFinishElevatorDoorsInit",
+          "size": "216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
         "progress_categories": [
           "overlays",
           "overlay_init",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
+      }
+    },
+    {
+      "name": "ELEVATORObjInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "368",
+        "matched_code": "368",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "368",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ELEVATORObjInit",
+          "size": "368",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -87785,9 +88075,9 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_085EC_088B4",
+      "name": "UnrecoveredOverlay_INIT_085EC_086FC",
       "measures": {
-        "total_code": "712",
+        "total_code": "272",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -87796,14 +88086,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "712",
+          "size": "272",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_085EC_088B4",
-          "size": "712",
+          "name": "UnrecoveredOverlay_INIT_085EC_086FC",
+          "size": "272",
           "metadata": {},
           "address": "0"
         }
@@ -87815,6 +88105,46 @@
           "overlay_code"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "sf_func_80160F74",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "440",
+        "matched_code": "440",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "440",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sf_func_80160F74",
+          "size": "440",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -87858,9 +88188,9 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_089DC_08C5C",
+      "name": "UnrecoveredOverlay_INIT_089DC_08A7C",
       "measures": {
-        "total_code": "640",
+        "total_code": "160",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -87869,14 +88199,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "640",
+          "size": "160",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_089DC_08C5C",
-          "size": "640",
+          "name": "UnrecoveredOverlay_INIT_089DC_08A7C",
+          "size": "160",
           "metadata": {},
           "address": "0"
         }
@@ -87888,6 +88218,46 @@
           "overlay_code"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "PICKUPObjInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "480",
+        "matched_code": "480",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "480",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PICKUPObjInit",
+          "size": "480",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -88084,36 +88454,83 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_09208_095B0",
+      "name": "SWITCHObjInit",
       "measures": {
-        "total_code": "936",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "448",
+        "matched_code": "448",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "936",
+          "size": "448",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_09208_095B0",
-          "size": "936",
+          "name": "SWITCHObjInit",
+          "size": "448",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
         "progress_categories": [
           "overlays",
           "overlay_init",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
+      }
+    },
+    {
+      "name": "TGTObjInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "488",
+        "matched_code": "488",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "488",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "TGTObjInit",
+          "size": "488",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -88270,9 +88687,49 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_0995C_09C9C",
+      "name": "iFinishGobjInit",
       "measures": {
-        "total_code": "832",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "476",
+        "matched_code": "476",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "476",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iFinishGobjInit",
+          "size": "476",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_INIT_09B38_09C9C",
+      "measures": {
+        "total_code": "356",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -88281,14 +88738,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "832",
+          "size": "356",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_0995C_09C9C",
-          "size": "832",
+          "name": "UnrecoveredOverlay_INIT_09B38_09C9C",
+          "size": "356",
           "metadata": {},
           "address": "0"
         }
@@ -88955,9 +89412,9 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_INIT_0B520_0BDD8",
+      "name": "UnrecoveredOverlay_INIT_0B520_0BC94",
       "measures": {
-        "total_code": "2232",
+        "total_code": "1908",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -88966,14 +89423,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "2232",
+          "size": "1908",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_INIT_0B520_0BDD8",
-          "size": "2232",
+          "name": "UnrecoveredOverlay_INIT_0B520_0BC94",
+          "size": "1908",
           "metadata": {},
           "address": "0"
         }
@@ -88985,6 +89442,46 @@
           "overlay_code"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "NPCInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "324",
+        "matched_code": "324",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "324",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "NPCInit",
+          "size": "324",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round8.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init",
+          "overlay_code"
+        ]
       }
     },
     {
@@ -94654,11 +95151,16 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_MOVIE_0129C_0131C",
+      "name": "MovieWaitTillFinishDrawFrame",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "128",
+        "matched_code": "128",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -94666,24 +95168,26 @@
         {
           "name": ".text",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_MOVIE_0129C_0131C",
+          "name": "MovieWaitTillFinishDrawFrame",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round7.c",
         "progress_categories": [
           "overlays",
           "overlay_movie",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -111138,50 +111642,50 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 49.98228,
+        "fuzzy_match_percent": 50.378796,
         "total_code": "835280",
-        "matched_code": "417492",
-        "matched_code_percent": 49.98228,
+        "matched_code": "420804",
+        "matched_code_percent": 50.37879,
         "matched_data_percent": 100.0,
-        "total_functions": 2366,
-        "matched_functions": 2019,
-        "matched_functions_percent": 85.33389,
+        "total_functions": 2367,
+        "matched_functions": 2024,
+        "matched_functions_percent": 85.50909,
         "complete_data_percent": 100.0,
-        "total_units": 2277
+        "total_units": 2280
       }
     },
     {
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 20.041367,
+        "fuzzy_match_percent": 21.74695,
         "total_code": "266888",
-        "matched_code": "53488",
-        "matched_code_percent": 20.041367,
+        "matched_code": "58040",
+        "matched_code_percent": 21.74695,
         "total_data": "16620",
         "matched_data": "16532",
         "matched_data_percent": 99.47052,
-        "total_functions": 478,
-        "matched_functions": 335,
-        "matched_functions_percent": 70.08369,
-        "total_units": 539
+        "total_functions": 487,
+        "matched_functions": 348,
+        "matched_functions_percent": 71.4579,
+        "total_units": 548
       }
     },
     {
       "id": "overlay_init",
       "name": "INIT.OVL",
       "measures": {
-        "fuzzy_match_percent": 25.134594,
+        "fuzzy_match_percent": 32.058346,
         "total_code": "63896",
-        "matched_code": "16060",
-        "matched_code_percent": 25.134594,
+        "matched_code": "20484",
+        "matched_code_percent": 32.058346,
         "total_data": "2200",
         "matched_data": "2200",
         "matched_data_percent": 100.0,
-        "total_functions": 132,
-        "matched_functions": 91,
-        "matched_functions_percent": 68.93939,
-        "total_units": 134
+        "total_functions": 141,
+        "matched_functions": 103,
+        "matched_functions_percent": 73.049644,
+        "total_units": 143
       }
     },
     {
@@ -111205,16 +111709,16 @@
       "id": "overlay_movie",
       "name": "MOVIE.OVL",
       "measures": {
-        "fuzzy_match_percent": 16.415094,
+        "fuzzy_match_percent": 17.169811,
         "total_code": "16960",
-        "matched_code": "2784",
-        "matched_code_percent": 16.415094,
+        "matched_code": "2912",
+        "matched_code_percent": 17.169811,
         "total_data": "4988",
         "matched_data": "4988",
         "matched_data_percent": 100.0,
         "total_functions": 40,
-        "matched_functions": 28,
-        "matched_functions_percent": 70.0,
+        "matched_functions": 29,
+        "matched_functions_percent": 72.5,
         "total_units": 44
       }
     },
@@ -112052,16 +112556,16 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 20.041367,
+        "fuzzy_match_percent": 21.74695,
         "total_code": "266888",
-        "matched_code": "53488",
-        "matched_code_percent": 20.041367,
+        "matched_code": "58040",
+        "matched_code_percent": 21.74695,
         "matched_data_percent": 100.0,
-        "total_functions": 478,
-        "matched_functions": 335,
-        "matched_functions_percent": 70.08369,
+        "total_functions": 487,
+        "matched_functions": 348,
+        "matched_functions_percent": 71.4579,
         "complete_data_percent": 100.0,
-        "total_units": 478
+        "total_units": 487
       }
     },
     {
