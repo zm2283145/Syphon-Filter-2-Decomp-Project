@@ -39013,6 +39013,147 @@
         "pcPos": "0x801340B4"
       },
       "evidence": "SYPHON.MAP NPCActivate at 0x80086D4C, called by NPCActivateImmediate. Bulk sweep near-miss stage: the m2c draft was rewritten with the generator lookup, restored call arguments and the gp-relative globals under --dont-force-G0. Masked PsyQ 4.4 library scan: best 5/274 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "EGSDisplayHASetCurrentFrame",
+      "scope": "main_core",
+      "address": "0x80017204",
+      "size": 300,
+      "target_sha256": "038bc51b48a5e7ba1cc47522332b203116694926214db44c476b81d0e1f73559",
+      "source_path": "src/recovered/sf2_sweep_round4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetHA": "0x80015D84"
+      },
+      "evidence": "Existing rows link EGSDisplayHASetCurrentFrame at 0x80017204 (the EGSDisplayHAStart3 alias). Bulk sweep near-miss stage: the m2c draft was rewritten with the frame-record walk; the byte-pair bit mask is loaded high byte first. Masked PsyQ 4.4 library scan: best 6/75 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "checkStreamReadyCallback",
+      "scope": "main_core",
+      "address": "0x800266D4",
+      "size": 288,
+      "target_sha256": "b69de71555ad8969099d8074202e4059850de394e74afe930baecd9084a528c9",
+      "source_path": "src/recovered/sf2_sweep_round4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CdControl": "0x800F5DB0",
+        "CdRead2": "0x800F7808",
+        "CdSync": "0x800F5D48",
+        "D_8011EE58": "0x8011EE58",
+        "EGSDeviceCounterSetPeriodicCallback": "0x800226D4",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x8002277C",
+        "EGSFileStreamPause": "0x80026910",
+        "_gp": "0x8011EC64",
+        "checkEndOfStreamCallback": "0x800267F4",
+        "fileCallErrorCallback": "0x800266AC",
+        "gCheckStreamReadyCallbackID": "0x8011EE5C",
+        "gPlaySoundOnlyFlag": "0x8011EE51",
+        "gStreamFilePointer": "0x8011EE4C"
+      },
+      "evidence": "EGSFileStreamPlay registers checkStreamReadyCallback at 0x800266D4 as its periodic callback. Bulk sweep near-miss stage: the m2c draft was rewritten with the ten-try CdControl and CdRead2 retry loop. Masked PsyQ 4.4 library scan: best 5/72 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "TargetCalcProb",
+      "scope": "main_core",
+      "address": "0x8004B9FC",
+      "size": 1728,
+      "target_sha256": "c3a4ee1836af50b5484f502215899d1f34a0bbecf0cbca20c76c94ca3a609f37",
+      "source_path": "src/recovered/sf2_sweep_round4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "D_8011F0F0": "0x8011F0F0",
+        "D_8011F6CC": "0x8011F6CC",
+        "D_8012A64C": "0x8012A64C",
+        "D_80138594": "0x80138594",
+        "InterfaceAddMarker": "0x80061464",
+        "ResetProbTimers": "0x8004B9DC",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextIsStringShowing": "0x800A7258",
+        "TextRemoveString": "0x800A716C",
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gPlayerRadioFlag": "0x8011F6D0",
+        "gTaserGobjID": "0x8011F71C",
+        "gWeaponPickupAmmo": "0x8012F630",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iTargetProbLos": "0x8004AE90",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "evidence": "Directly follows ResetProbTimers (0x8004B9DC, 0x20 bytes), as TargetCalcProb follows ResetProbTimers in the January 17 SF2 prototype SYPHON.MAP. Bulk sweep near-miss stage: the m2c draft was rewritten with the probability callbacks, the line-of-sight term and the target marker. Masked PsyQ 4.4 library scan: best 0/432 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "iMovementUpdateLoop1_0",
+      "scope": "main_core",
+      "address": "0x80068C38",
+      "size": 220,
+      "target_sha256": "d0eb1c98dafafc43c62c0b9097bef96b89e9231383ca03ccecd76bbf826673b7",
+      "source_path": "src/recovered/sf2_sweep_round4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSDisplayRequestAnimateHMD": "0x8001A740",
+        "_gp": "0x8011EC64",
+        "iPlayerClimbDownResetOrientationCallback": "0x8006C730",
+        "mMovementList": "0x8011F160"
+      },
+      "evidence": "Existing rows link iMovementUpdateLoop1_0 at 0x80068C38, called by MovementUpdateBeforeDisplay. Bulk sweep near-miss stage: the m2c draft was rewritten; a ternary absolute value reproduces the hoisted -0x801 mask. Masked PsyQ 4.4 library scan: best 0/55 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "NPCDoShootingSchedule",
+      "scope": "main_core",
+      "address": "0x80084354",
+      "size": 1044,
+      "target_sha256": "f41afe45eb28e506e4aa8454f6b633e505fb99a8e24f5c019b1706839744ecf2",
+      "source_path": "src/recovered/sf2_sweep_round4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "D_8011F6CC": "0x8011F6CC",
+        "D_8011F844": "0x8011F844",
+        "D_801348DC": "0x801348DC",
+        "_gp": "0x8011EC64",
+        "aimID": "0x8011F890",
+        "func_80083DA8": "0x80083DA8",
+        "gExeTick": "0x8011F604",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gPlayerRadioFlag": "0x8011F6D0",
+        "gTaserGobjID": "0x8011F71C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "evidence": "Ends at NPCProcessLos (0x80084768), as NPCDoShootingSchedule precedes NPCProcessLos in the January 17 SF2 prototype SYPHON.MAP. Bulk sweep near-miss stage: the m2c draft was rewritten with the five-entry schedule walk and a 5-bit field test. Masked PsyQ 4.4 library scan: best 1/261 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "iAnimateGobjAddToAimList",
+      "scope": "main_core",
+      "address": "0x800A05D8",
+      "size": 400,
+      "target_sha256": "27213c5bf67fdd4ed49bdc4734102e451f726c5d7c1c22992a4dc32003a8da9f",
+      "source_path": "src/recovered/sf2_sweep_round4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80136284": "0x80136284",
+        "mAnimateAimListInfo": "0x8013627C"
+      },
+      "evidence": "Existing rows link iAnimateGobjAddToAimList at 0x800A05D8 and mAnimateAimListInfo at 0x8013627C. Bulk sweep near-miss stage: the m2c draft was rewritten over a seven-entry table of 0x64-byte slots. The size includes the final jr ra delay slot. Masked PsyQ 4.4 library scan: best 1/100 words, so not SDK code. The allocation gate passes."
     }
   ]
 }

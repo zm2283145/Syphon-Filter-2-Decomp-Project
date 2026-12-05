@@ -5327,6 +5327,29 @@
       "assembler_flags": [],
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
       "evidence": "TITLE.OVL 0x58D8, reached by jal from 0x801542CC and through the pointer at 0x801580B8. Bulk sweep near-miss stage: the m2c draft was rewritten with the three text windows, the multiplayer HOG stream and the gCheatInfo unlock tests. Masked PsyQ 4.4 library scan: best 2/247 words, so not SDK code. Allocation gate: bounded by the preceding jr ra and the next routine."
+    },
+    {
+      "name": "iFinishBeamInit",
+      "scope": "init_overlay",
+      "address": "0x8015EF1C",
+      "size": 872,
+      "target_sha256": "24392a14f3fcb49e403807fc8dc5287f20122d3088f90ce08ac1535763e7c10e",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x66A4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_init_sweep.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002CED4",
+        "ObjectMatchToRefID": "0x80045AA4",
+        "ObjectMatchTwoToRefID": "0x80045D88",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iObjectBeamAttachFlashlightVehicle": "0x8015EE20"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL 0x66A4, directly after iObjectBeamAttachFlashlightVehicle (0x65A8, 0xFC bytes), as iFinishBeamInit follows it in the January 17 SF2 prototype SYPHON.MAP; it also calls iObjectBeamAttachFlashlightVehicle. Bulk sweep near-miss stage: the m2c draft was rewritten with the beam and flashlight-vehicle pairing. Masked PsyQ 4.4 library scan: best 3/218 words, so not SDK code. Allocation gate: bounded by the preceding jr ra and its own jr ra, with one in-file reference."
     }
   ]
 }

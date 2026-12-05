@@ -3739,3 +3739,27 @@ SDK code. Three `MAIN` routines add **3,416 C bytes** in
   `src/recovered/title_overlay_round51.c`.
 - The main-code total is **405,200** bytes and the overlay-code total is
   **51,084** bytes.
+
+### Bulk sweep round 4
+
+The fourth round refined more ranked near misses by hand. Every routine
+rebuilds exactly, fills its whole linked allocation and scored at most 6
+matching words in the masked PsyQ 4.4 library scan, so none is SDK code. Six
+`MAIN` routines add **3,980 C bytes** in `src/recovered/sf2_sweep_round4.c`:
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `EGSDisplayHASetCurrentFrame` | `0x80017204` | 300 |
+| `checkStreamReadyCallback` | `0x800266D4` | 288 |
+| `TargetCalcProb` | `0x8004B9FC` | 1,728 |
+| `iMovementUpdateLoop1_0` | `0x80068C38` | 220 |
+| `NPCDoShootingSchedule` | `0x80084354` | 1,044 |
+| `iAnimateGobjAddToAimList` | `0x800A05D8` | 400 |
+
+- `checkStreamReadyCallback`, `TargetCalcProb`, `iMovementUpdateLoop1_0` and
+  `NPCDoShootingSchedule` need `--dont-force-G0`; the other two use the default
+  flags.
+- `INIT.OVL` `iFinishBeamInit` adds **872 overlay C bytes** in
+  `src/recovered/overlay_init_sweep.c`.
+- The main-code total is **409,180** bytes and the overlay-code total is
+  **51,956** bytes.
