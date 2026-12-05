@@ -38399,6 +38399,95 @@
         "EGSGeometry_RotationMatrixToAngleYXZ": "0x80027930"
       },
       "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iMovementGobjUpdateParentChildRotation (SF3 retail 0x80069A10, 640 bytes) differs from SF2 retail 0x800675B0 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 640 SF2 retail bytes."
+    },
+    {
+      "name": "HotboxIDMatchToObjectID",
+      "scope": "main_core",
+      "address": "0x800A541C",
+      "size": 592,
+      "target_sha256": "97ea87d20cf8cad781bf1cf642a57e0e02e24b9d2d3234a9433a4d84b4465f66",
+      "source_path": "src/recovered/sf2_hotbox_id_match_to_object_id.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x8011F6E0",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerCameraF8": "0x8012A654",
+        "gTerrSector": "0x8011F680",
+        "gTerrSectorCount": "0x8011F660",
+        "EGSDisplayGetSectorRotBoxList": "0x80016ABC",
+        "TerrainSectorIsCached": "0x800A1DC8"
+      },
+      "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact HotboxIDMatchToObjectID (SF3 retail 0x800A7E68, 592 bytes) differs from SF2 retail 0x800A541C only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 592 SF2 retail bytes."
+    },
+    {
+      "name": "iAnimateBarBox",
+      "scope": "main_core",
+      "address": "0x800596E0",
+      "size": 272,
+      "target_sha256": "3cdee98284bb9e3a4e1bf26294bc82f993ce09e5ad05a6f510b4e906c3ccd929",
+      "source_path": "src/recovered/sf2_ianimate_bar_box.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "evidence": "January SF2 SYPHON.MAP places the 272-byte iAnimateBarBox between InterfaceRadarRemoveGobj and iAddTargetCursor; retail's only 272-byte routine in that interval starts at 0x800596E0 and is called three times from the following bar-update routine. Original C (gcc-2.7.2-cdk) rebuilds all retail bytes; an unused 16-byte local reproduces the empty stack frame.",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "npcReserveGrenade",
+      "scope": "main_core",
+      "address": "0x8007C640",
+      "size": 352,
+      "target_sha256": "645c28e0b9efa73997f6a8fadce32d1496d4cc88555f1a0e1aaf9503adad9c43",
+      "source_path": "src/recovered/sf2_npc_reserve_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "npcFindGrenade": "0x8007C5E0",
+        "npcGrenadeThrowerID": "0x8011F8C8",
+        "npcGrenadeThrowerID_far": "0x8011F8C8",
+        "gNPCGrenadeGobj": "0x8012B038",
+        "gGobjArray_far": "0x8011EEFC"
+      },
+      "sf2_prototype_address": "0x8007b414",
+      "sf2_prototype_size": 248,
+      "evidence": "January SYPHON.MAP names npcReserveGrenade at 0x8007b414, between npcFindGrenade (0x8007b3b4) and npcFreeGrenade (0x8007b50c); retail's matched npcFindGrenade (0x8007C5E0) and npcFreeGrenade (0x8007C7A0) bracket exactly one 352-byte routine at 0x8007C640, which calls npcFindGrenade and claims a gNPCGrenadeGobj slot in npcGrenadeThrowerID. Original C rebuilds all 352 retail bytes; the _far aliases are authored names for the same globals that keep absolute LUI addressing."
+    },
+    {
+      "name": "NPCDoDamage",
+      "scope": "main_core",
+      "address": "0x80081EBC",
+      "size": 696,
+      "target_sha256": "23a1138ac1962e95a5168a49eb5ab5e0fb004d33505ea166221de0d571ac8ead",
+      "source_path": "src/recovered/sf2_npc_do_damage.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--expand-div",
+        "--absolute-externs=gLevelGameObjCount"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "msggameDamageSenderID": "0x8011F878",
+        "gLevelGameObjCount": "0x8011F564",
+        "npcPos": "0x801340C4",
+        "gPlayerInfo": "0x8012A574",
+        "NPCSoundGobj": "0x80078AC8",
+        "NPCDamaged": "0x80078688",
+        "NPCRecordPlayerSighting": "0x8007AD34",
+        "NPCSetAwarenessLevel": "0x8007AE9C",
+        "CASRequestAction": "0x80042CF4",
+        "SysPlaySong": "0x8008D21C",
+        "SysPostMessage": "0x8002AC88",
+        "rand": "0x800F41F0"
+      },
+      "sf2_prototype_address": "0x80080b5c",
+      "sf2_prototype_size": 696,
+      "evidence": "January SYPHON.MAP names NPCDoDamage at 0x80080b5c, followed by NPCDoAction at 0x80080e14, so the prototype routine is 696 bytes. Retail's 696-byte routine at 0x80081EBC lies at the same offset from the matched NPCIncapacitate anchor (prototype 0x80080280 to retail 0x800815C4). Its body makes the same NPCSoundGobj, NPCDamaged, NPCRecordPlayerSighting, NPCSetAwarenessLevel, CASRequestAction, SysPlaySong and SysPostMessage calls, and uses the same globals, as the prototype body; those names were decoded from the map. Original C rebuilds all 696 retail bytes."
     }
   ]
 }

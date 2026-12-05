@@ -2009,3 +2009,8 @@ Their SF3 bodies, with SF2 relocations decoded from the SF2 bytes and three
 SF2 field offsets, rebuild exactly at their SF2 addresses (3,680 C bytes).
 SF3-source reuse is now 92/9,184. See the
 [core section](SF2_CORE.md#sf3-c-ports-relocation-masked).
+
+One more relocation-only hit, `HotboxIDMatchToObjectID` (592 bytes at SF2
+`0x800A541C`), passes the same gate and rebuilds exactly. SF3-source reuse is
+now 93/9,776. See the
+[core section](SF2_CORE.md#sf3-c-port-hotboxidmatchtoobjectid).

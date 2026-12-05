@@ -3566,3 +3566,37 @@ linked `.text` allocation stays inside its gap with no neighbour intersection
 in either direction, and none lies in a held interval (the movement185 hold
 is at 0x80065DC8). Other SF3 hits are withheld: they are held families,
 private holds, or allocations that would intersect a neighbour.
+
+### SF3 C port: HotboxIDMatchToObjectID
+
+A ninth relocation-only SF3 hit, `HotboxIDMatchToObjectID` (SF3 retail
+`0x800A7E68`), matches the 592-byte SF2 routine at `0x800A541C` once calls and
+data addresses decoded from the SF2 bytes are bound (`gLevData`,
+`gTerrSector`, `gTerrSectorCount`, `EGSDisplayGetSectorRotBoxList`,
+`TerrainSectorIsCached` and others). The ported source,
+`src/recovered/sf2_hotbox_id_match_to_object_id.c`, rebuilds all **592 C
+bytes**. Its padded linked allocation (`0x800A541C`-`0x800A566C`) touches no
+covered interval.
+
+### Original C named from the January SYPHON.MAP
+
+Three gap routines are named by bracketing them between matched retail
+neighbours whose prototype addresses appear in the January prototype
+`SYPHON.MAP`. Their globals are named by decoding the prototype bodies. Each is
+original C that rebuilds the retail bytes exactly (**1,320 C bytes**).
+
+| Function | SF2 address | Bytes | Prototype | Source |
+| --- | --- | ---: | --- | --- |
+| `iAnimateBarBox` | `0x800596E0` | 272 | between `InterfaceRadarRemoveGobj` and `iAddTargetCursor` | `src/recovered/sf2_ianimate_bar_box.c` |
+| `npcReserveGrenade` | `0x8007C640` | 352 | `0x8007B414` | `src/recovered/sf2_npc_reserve_grenade.c` |
+| `NPCDoDamage` | `0x80081EBC` | 696 | `0x80080B5C` (696 bytes) | `src/recovered/sf2_npc_do_damage.c` |
+
+- `npcReserveGrenade` is the only retail routine between the matched
+  `npcFindGrenade` and `npcFreeGrenade`.
+- `NPCDoDamage`'s prototype size equals its retail size. It lies at the same
+  offset from the matched `NPCIncapacitate` anchor, and it makes the same calls.
+- `iAnimateBarBox` builds with `gcc-2.7.2-cdk`. The other two build with
+  `gcc-2.7.2-psx` and gp-relative small data (`-G8`, `_gp` `0x8011EC64`).
+- The `_far` names are authored aliases for the same globals. They keep
+  retail's absolute LUI addressing for indexed accesses.
+- Every padded linked allocation passes the whole-allocation gate.
