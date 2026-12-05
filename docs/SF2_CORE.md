@@ -3787,3 +3787,37 @@ PsyQ 4.4 library scan, so none is SDK code. Eight `MAIN` routines add
   `--dont-force-G0`; the other five use the default flags.
 - The main-code total is **413,828** bytes and the overlay-code total is
   **51,956** bytes.
+
+### Bulk sweep round 6
+
+The sixth round continued the ranked near-miss pass. Every routine rebuilds
+exactly, fills its whole linked allocation and scored only a few matching words
+in the masked PsyQ 4.4 library scan, so none is SDK code. Seven `MAIN` routines
+add **3,664 C bytes** in `src/recovered/sf2_sweep_round6.c`:
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `sf_func_8002B4C4` | `0x8002B4C4` | 468 |
+| `sf_func_8002DA38` | `0x8002DA38` | 668 |
+| `sf_func_8003A478` | `0x8003A478` | 240 |
+| `sf_func_8003B85C` | `0x8003B85C` | 976 |
+| `sf_func_80041920` | `0x80041920` | 160 |
+| `sf_func_8006BA44` | `0x8006BA44` | 764 |
+| `sf_func_800BEF78` | `0x800BEF78` | 388 |
+
+Four shared-overlay routines add **1,532 overlay C bytes** in
+`src/recovered/overlay_sweep_round6.c`:
+
+| Function | Overlay offset | Bytes |
+| --- | --- | ---: |
+| `sf_func_801425F0` | `MENU.OVL` `0x4A0` | 40 |
+| `sf_func_80145268` | `MENU.OVL` `0x3118` | 444 |
+| `sf_func_8014F5EC` | `TITLE.OVL` `0x3C9C` | 488 |
+| `sf_func_80153E24` | `TITLE.OVL` `0x84D4` | 560 |
+
+- `sf_func_8002B4C4`, `sf_func_8002DA38` and `sf_func_8003A478` need
+  `--dont-force-G0`; the other routines use the default flags.
+- `sf_func_801425F0` has the same shape as the SF3 `iGetShownObjectives`
+  source; this body was written and compiled independently against the SF2 bytes.
+- The main-code total is **417,492** bytes and the overlay-code total is
+  **53,488** bytes.

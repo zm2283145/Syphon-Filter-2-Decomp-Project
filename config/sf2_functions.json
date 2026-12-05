@@ -39336,6 +39336,172 @@
         "ssData": "0x8011FA0C"
       },
       "evidence": "Script event dispatcher; it forwards nested events to the published iScriptEvent row at 0x800B3644. Bulk sweep near-miss stage: hand-matched under --dont-force-G0 with non-gp externs kept out of small data. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8002B4C4",
+      "scope": "main_core",
+      "address": "0x8002B4C4",
+      "size": 468,
+      "target_sha256": "69dfe3c79ff4bb9f7ebc45342d969d54ec39250329f43666c69c8b51f899fe09",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80109094": "0x80109094",
+        "DrawSync": "0x800F1384",
+        "EGSFileClose": "0x8002662C",
+        "EGSFileGetBufferSize": "0x800263C4",
+        "EGSFileOpen": "0x80026234",
+        "EGSFileRead": "0x80026414",
+        "EGSMemRegisterVariableOverlayEnd": "0x80025AB4",
+        "EGSMiscMemcpy": "0x80010750",
+        "SysLoadFromLoadHog": "0x8002B3D8",
+        "_SN_OVL_title_org": "0x8014B950",
+        "_gp": "0x8011EC64",
+        "gLoadHogFile": "0x8011EEC4",
+        "sf2_change_overlay_destination": "0x80158878",
+        "sf2_texture_cache_base": "0x80142150",
+        "sprintf": "0x800F045C",
+        "tcOverlay": "0x8010C60C"
+      },
+      "evidence": "Bulk sweep near-miss stage: hand-matched under --dont-force-G0. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8002DA38",
+      "scope": "main_core",
+      "address": "0x8002DA38",
+      "size": 668,
+      "target_sha256": "70fb04dcdcff3818920b168e21ac22f9a0ba2b1dbd504ad8ac819802fd82e771",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F580": "0x8011F580",
+        "LevelMissionCenterMsg": "0x8002D624",
+        "PlayerFailMission": "0x80040FA4",
+        "SetNextTickAllowMsgLongText": "0x800AA090",
+        "StringObjectiveMsg": "0x800A9CA8",
+        "SysExeTickQueueTimer": "0x8002C5EC",
+        "SysPlayXA": "0x8008DBE4",
+        "SysSoundIsXAPlaying": "0x8008D804",
+        "SysStopXA": "0x8008DF60",
+        "_gp": "0x8011EC64",
+        "gExeTick": "0x8011F604",
+        "gMissionFailed": "0x8011F640",
+        "gObjectives": "0x8011F570",
+        "gPlayerInfo": "0x8012A574",
+        "iLevelMissionFailedFade": "0x8002DA00",
+        "mMissionFailedMsgFlag": "0x8011EEF4"
+      },
+      "evidence": "Bulk sweep near-miss stage: hand-matched under --dont-force-G0. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8003A478",
+      "scope": "main_core",
+      "address": "0x8003A478",
+      "size": 240,
+      "target_sha256": "5fd0fb128a89ea14cfeb2819ff6d99fd94d5cd5f09934ce2aaefc96f1131c6f5",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "D_8011F0CC": "0x8011F0CC",
+        "_gp": "0x8011EC64",
+        "gLevelIsGabe": "0x8011F6AC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "strcmp": "0x800F8248"
+      },
+      "evidence": "Bulk sweep near-miss stage: hand-matched under --dont-force-G0 with the unaligned bitset test written as a statement-expression macro. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8003B85C",
+      "scope": "main_core",
+      "address": "0x8003B85C",
+      "size": 976,
+      "target_sha256": "25a12aa799e410574e533a4e5773dcf227a1c4f323352cd4624903d675fe4a12",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AirbasexLeafActive": "0x8011F6E4",
+        "CollisionAnimFaceGetTextureClass": "0x8008FAFC",
+        "CollisionGobjGetFaceBelow": "0x8008F8C0",
+        "D_8011F6B0": "0x8011F6B0",
+        "D_8011F828": "0x8011F828",
+        "D_8012B094": "0x8012B094",
+        "EGSDisplayRegisterFootprint": "0x80017130",
+        "SpriteFootFxTextureGet": "0x80056D28",
+        "SysPlaySong": "0x8008D21C",
+        "SysPostMessage": "0x8002AC88",
+        "SysSoundGetSongVolPan": "0x8008D738",
+        "SysSoundPlaySongVolPan": "0x8008D764",
+        "gGobjArray": "0x8011EEFC",
+        "gLevData2": "0x8011F6C4",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "evidence": "Footstep sound and footprint handler. Bulk sweep near-miss stage: hand-matched with the unaligned bitset test macro, a shared flags pointer per branch and the sprite lookup ahead of the position copy. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_80041920",
+      "scope": "main_core",
+      "address": "0x80041920",
+      "size": 160,
+      "target_sha256": "72f49902d3c18faf332701e2119c9f1336969dc7469ac5ad9910bd960f88487a",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "iParachuteIncreasePlayerCollisionRadiusWhileAttached": "0x80041894",
+        "iParachuteRevertPlayerCollisionRadiusAfterDetached": "0x800418E0"
+      },
+      "evidence": "Bulk sweep near-miss stage: hand-matched with the unaligned bitset test macro. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8006BA44",
+      "scope": "main_core",
+      "address": "0x8006BA44",
+      "size": 764,
+      "target_sha256": "78fb3ece326835a8d72d6cc3a58fc5b69399cdc38a9a38f4534fe866c40fa739",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "JoystickGobjIsInRetreat": "0x80050304",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "evidence": "Bulk sweep near-miss stage: CAS action selector hand-matched with one CASRequestAction call per arm. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_800BEF78",
+      "scope": "main_core",
+      "address": "0x800BEF78",
+      "size": 388,
+      "target_sha256": "3a40e44d0920bb9a56215f65c77bafc5ea4b070cd0a551f9d137f73da0610f98",
+      "source_path": "src/recovered/sf2_sweep_round6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8012A640": "0x8012A640",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "evidence": "Bulk sweep near-miss stage: hand-matched with the unaligned bitset test macro; the paired level range tests are kept as separate comparisons. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
     }
   ]
 }
