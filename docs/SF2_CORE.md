@@ -3716,3 +3716,26 @@ in `src/recovered/sf2_sweep_round2.c`:
   `src/recovered/movie_overlay_sweep.c`.
 - The main-code total is **401,784** bytes and the overlay-code total is
   **48,608** bytes.
+
+### Bulk sweep round 3
+
+The third round continued the hand refinement of ranked near misses. Every
+routine rebuilds exactly, was checked against its whole linked allocation and
+scored at most 6 matching words in the masked PsyQ 4.4 library scan, so none is
+SDK code. Three `MAIN` routines add **3,416 C bytes** in
+`src/recovered/sf2_sweep_round3.c`:
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `doShootingLogic` | `0x8007BCB0` | 1,432 |
+| `iObjectSoundBlockLoopCallback` | `0x800453C4` | 888 |
+| `NPCActivate` | `0x80086D4C` | 1,096 |
+
+- `NPCActivate` needs `--dont-force-G0`; the other two use the default flags.
+- Three `INIT.OVL` routines add **1,488 overlay C bytes** in
+  `src/recovered/overlay_init_sweep.c`: `InitFunction_074F0` (616),
+  `InitFunction_07F8C` (436) and `InitFunction_0837C` (436).
+- `TITLE.OVL` `sf_title_setup_mp_80151228` adds **988 overlay C bytes** in
+  `src/recovered/title_overlay_round51.c`.
+- The main-code total is **405,200** bytes and the overlay-code total is
+  **51,084** bytes.

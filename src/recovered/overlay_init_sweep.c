@@ -199,3 +199,124 @@ void InitFunction_08D70(uint8_t *gobj, int32_t kind)
     TargetInitGobj(gobj, InitGlobal_8012C7D8, 0);
     *(int32_t *)(gobj + 0x10) = 0;
 }
+
+/* INIT offset 0x7F8C (no map name). Clears the object's type and state
+ * words, sets its health word to 0x7FFF and negates five of its
+ * gameObjectsInfo fields. */
+void InitFunction_07F8C(uint8_t *gobj)
+{
+    extern uint8_t *gameObjectsModelInfo;
+    extern void InitCallee_8015BB50(int16_t id, int32_t zero);
+    int16_t index;
+
+    index = *(int16_t *)(gobj + 2);
+    if (**(uint8_t **)(gameObjectsModelInfo + *(int32_t *)(gameObjectsInfo + index * 0x4C) * 0x14 + 4) != 0) {
+        InitCallee_8015BB50(index, 0);
+        *(*(uint8_t **)(gobj + 8) + 8) |= 8;
+    }
+    gobj[0x26] = 0;
+    *(int32_t *)(gobj + 0x10) = 0;
+    gobj[0] &= 0xED;
+    *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) = 0x7FFF;
+    *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 6) = -*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 6);
+    *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0xA) = -*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0xA);
+    *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0xE) = -*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0xE);
+    *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0x12) = -*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0x12);
+    *(int32_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0x1C) = -*(int32_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 0x4C + 0x1C);
+}
+
+/* INIT offset 0x74F0 (no map name). Initialises a target object; the type
+ * code selects its object kind, bounding-volume setup and path setup. */
+void InitFunction_074F0(uint8_t *arg0, int32_t arg1) {
+    #define M2C_FIELD(e, t, o) (*(t)((uint8_t *)(e) + (o)))
+    extern uint8_t InitGlobal_8012C7D8[];
+    uint8_t var_v0;
+    uint8_t var_v0_2;
+
+    InitCallee_8015BB50(*(int16_t *)(arg0 + 2), 0);
+    M2C_FIELD(arg0, uint8_t *, 0x26) = (arg1 == 0x61) ? 3 : ((arg1 == 0x29) ? 0xF : 0xE);
+    M2C_FIELD(arg0, int32_t *, 0x10) = 0;
+    M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) & 0x35);
+    M2C_FIELD(arg0, uint8_t *, 1) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 1) & 0x7F);
+    if (((uint32_t) (arg1 - 0x26) >= 2U) && (arg1 != 0x28)) {
+        if (arg1 != 0x24) {
+            M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) & 0xFE);
+            if (((uint32_t) (arg1 - 0x2B) < 2U) || (arg1 == 0x25)) {
+                InitBxv(M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x10));
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x10), int16_t *, 0x3A) = 0x180;
+                if (arg1 != 0x2B) {
+                    PathSetupEX_NoMoveInfo(arg0, 0);
+                }
+            } else if (arg1 == 0x29) {
+                InitBxv(M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x10));
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x10), int16_t *, 0x3A) = 0x180;
+            } else if (arg1 == 0x61) {
+                M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int8_t *, 9) = 0x40;
+                M2C_FIELD(arg0, uint8_t *, 1) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 1) | 0x80);
+            }
+        } else {
+            M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) | 1);
+            M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x18) = 0;
+            M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int8_t *, 9) = 0x17;
+        }
+    } else {
+        M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) | 1);
+        M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x18) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int8_t *, 9) = 0x15;
+        M2C_FIELD(arg0, uint8_t *, 0x24) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0x24) | 0x20);
+    }
+    if ((M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), uint8_t *, 0xA) & 8) || (M2C_FIELD(arg0, uint8_t *, 0x26) == 0xF)) {
+        var_v0_2 = M2C_FIELD(arg0, uint8_t *, 0x24) | 0x80;
+    } else {
+        var_v0_2 = M2C_FIELD(arg0, uint8_t *, 0x24) & 0x7F;
+    }
+    M2C_FIELD(arg0, uint8_t *, 0x24) = var_v0_2;
+    TargetInitGobj((int32_t) arg0, (int32_t) InitGlobal_8012C7D8, 0);
+    if (arg1 == 0x61) {
+        if (!(M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), uint8_t *, 0xA) & 8)) {
+            M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) | 1);
+            M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 0x18), int16_t *, 8) = -1;
+        }
+    }
+    ObjectMakeMinimumBox(arg0, 32, 16, 32);
+#undef M2C_FIELD
+}
+
+/* INIT offset 0x837C (no map name). Initialises a target object with
+ * movement, physics and collision blocks and attaches a flashlight frame;
+ * type 0x40 takes a separate flag path. */
+void InitFunction_0837C(uint8_t *arg0, int32_t arg1) {
+    #define M2C_FIELD(e, t, o) (*(t)((uint8_t *)(e) + (o)))
+    extern uint8_t InitGlobal_8012C7D8[];
+    int32_t temp_v0;
+    uint8_t *temp_v1;
+
+    InitCallee_8015BB50(M2C_FIELD(arg0, int16_t *, 2), 0);
+    M2C_FIELD(arg0, int8_t *, 0x26) = 0xB;
+    TargetInitGobj((int32_t) arg0, (int32_t) InitGlobal_8012C7D8, 0);
+    M2C_FIELD(arg0, int32_t *, 0x10) = 0;
+    if (arg1 != 0x40) {
+        M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0x18) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int8_t *, 9) = 0x17;
+        M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) & 0xDF);
+        GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX((int32_t) (M2C_FIELD(arg0, uint8_t **, 8) + 0xC), 0);
+    } else {
+        temp_v1 = M2C_FIELD(arg0, uint8_t **, 8);
+        M2C_FIELD(temp_v1, uint8_t *, 8) = (uint8_t) (M2C_FIELD(temp_v1, uint8_t *, 8) | 8);
+        M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) (M2C_FIELD(arg0, uint8_t *, 0) | 0x20);
+        M2C_FIELD(arg0, int32_t *, 4) = (int32_t) ((M2C_FIELD(arg0, int32_t *, 4) & ~0xFF) | 0x12);
+    }
+    M2C_FIELD(arg0, int8_t *, 1) = 0;
+    M2C_FIELD(arg0, uint8_t *, 0) = (uint8_t) ((M2C_FIELD(arg0, uint8_t *, 0) | 3) & 0xB7);
+    MovementGobjInit((int32_t) arg0, 0, 0, 0, 0);
+    PhysicsGobjBasicInit((int32_t) arg0, 0x800, 1);
+    CollisionGobjBasicInit((int32_t) arg0, M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 0xC), int32_t *, 4), 0x666, 0x1000, 0x800, 0);
+    temp_v0 = EGSMemMalloc(0x50);
+    M2C_FIELD(((M2C_FIELD(arg0, int16_t *, 2) * 0x4C) + gameObjectsInfo), int32_t *, 0x24) = temp_v0;
+    InitFunction_0832C(arg0, temp_v0, 0xFF);
+    EGSDisplayFlashlightFrame(temp_v0, M2C_FIELD(M2C_FIELD(arg0, uint8_t **, 8), int32_t *, 0xC), 0);
+    if (arg1 != 0x40) {
+        M2C_FIELD(temp_v0, int32_t *, 4) = (int32_t) (M2C_FIELD(temp_v0, int32_t *, 4) | 2);
+    }
+#undef M2C_FIELD
+}
