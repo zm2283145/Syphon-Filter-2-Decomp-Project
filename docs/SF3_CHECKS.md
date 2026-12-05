@@ -2014,3 +2014,10 @@ One more relocation-only hit, `HotboxIDMatchToObjectID` (592 bytes at SF2
 `0x800A541C`), passes the same gate and rebuilds exactly. SF3-source reuse is
 now 93/9,776. See the
 [core section](SF2_CORE.md#sf3-c-port-hotboxidmatchtoobjectid).
+
+SF3 commit `28d85c1` added twelve matched `TITLE2.OVL` routines. A masked
+comparison against SF2's `TITLE.OVL` gaps found three new relocation-only hits:
+`AnimateMemCardScreen`, `iQuery` and `iInitializeMpMain`. With two SF2 constant
+changes, they rebuild exactly at their SF2 file offsets (1,332 overlay C
+bytes). SF3-source reuse is now 96/11,108. See the
+[core section](SF2_CORE.md#sf3-title2-overlay-ports).

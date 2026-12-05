@@ -3600,3 +3600,24 @@ original C that rebuilds the retail bytes exactly (**1,320 C bytes**).
 - The `_far` names are authored aliases for the same globals. They keep
   retail's absolute LUI addressing for indexed accesses.
 - Every padded linked allocation passes the whole-allocation gate.
+
+### SF3 TITLE2 overlay ports
+
+SF3 commit `28d85c1` matched twelve `TITLE2.OVL` routines. A masked
+comparison against SF2's `TITLE.OVL` gaps found three relocation-only hits not
+already covered. Each fills an SF2 gap whose size equals the routine size, and
+the January `SYPHON.MAP` names each one. Their SF3 bodies, with SF2 relocations
+decoded from the SF2 bytes, rebuild exactly at their SF2 file offsets (**1,332
+C bytes** in `src/recovered/title_overlay_sf3_title2.c`).
+
+| Function | `TITLE.OVL` offset | Bytes | Prototype | SF2 changes from SF3 |
+| --- | --- | ---: | --- | --- |
+| `AnimateMemCardScreen` | `0x7E0` | 488 | `0x8014D700` (488 bytes) | interface-buffer offsets 4 lower; packet offset `0x19CB4` (SF3 `0x17CE0`) |
+| `iQuery` | `0x2554` | 432 | between `iTitleRestart` and `iVerifyFileBuffers` | `InterfaceSetMode(0, 9)` (SF3 mode 10) |
+| `iInitializeMpMain` | `0xA014` | 412 | `0x80156AAC` (`0x19C` bytes) | none beyond relocations |
+
+- All three build with `gcc-2.7.2-psx` and are credited in
+  `config/overlay_code_scope.json`.
+- Overlay units are contiguous by file offset. The new rows overlap no
+  existing unit.
+- SF3-source reuse is now 96/11,108.
