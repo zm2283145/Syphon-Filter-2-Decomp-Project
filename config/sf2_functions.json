@@ -39913,6 +39913,253 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "Existing SF2 rows already link SysPlayXA at 0x8008DBE4. Fresh SF2 body guided by the SF3 SysPlayXA structure (SF2 has no player-null or file-null checks; snd_PlayXAStream 0x800F9458, SubtitleXAStart 0x800B30F0). Needs --dont-force-G0. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "LOSGetSortOrder",
+      "scope": "main_core",
+      "address": "0x8009860C",
+      "size": 584,
+      "target_sha256": "3d77deaf3e33f66025dea898297d3861b64cb20731fa332f444fd478e476463f",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "losEndPointZ": "0x8011F960",
+        "losHitsSorted": "0x801357FC",
+        "losSortedCount": "0x8011F940",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link LOSGetSortOrder at 0x8009860C. Bulk sweep near-miss stage: hand-refined from the ranked m2c draft. Needs --dont-force-G0. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "sf_func_80063900",
+      "scope": "main_core",
+      "address": "0x80063900",
+      "size": 244,
+      "target_sha256": "fe702b2fb4a764984b813085a23b0f87862fac3e8622e021a382695a2c1e0669",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F154": "0x8011F154",
+        "mWeaponAnimPool": "0x8012F534",
+        "mWeaponUsed": "0x8012F5AC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link func_80063900 at 0x80063900. Bulk sweep near-miss stage: hand-refined from the ranked m2c draft. Needs --dont-force-G0. Movement185 hold: this allocation lies outside the disputed 0x80065D8C-0x80065DCC padding range, so that hold is unaffected. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "sf_func_80016778",
+      "scope": "main_core",
+      "address": "0x80016778",
+      "size": 504,
+      "target_sha256": "ce5341454327b81977cc3d5bee6262f29f2e6fe34b1acd577b6033780c7e84cb",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gCollideXZ": "0x8011ECE4",
+        "gPointSourceArray": "0x801205D8",
+        "gPointSourceCount": "0x8011ECF4",
+        "sf_func_800169C8": "0x800169C8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep near-miss stage: hand-refined from the ranked m2c draft. Needs --dont-force-G0. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "NPCTryToDeactivate",
+      "scope": "main_core",
+      "address": "0x80080F6C",
+      "size": 808,
+      "target_sha256": "add4057c4d12bec22bb5ff3a8ec1589f201d529c4ac4cfc3e49f0b745729051c",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F898": "0x8011F898",
+        "EGSDisplayHMDInActiveSector": "0x800192B8",
+        "NPCDeactivateImmediate": "0x800874C0",
+        "NPCPopAddID": "0x8011F894",
+        "NPCPopRemoveID": "0x8011F858",
+        "camera": "0x8011F770",
+        "deactivatedIDTick": "0x8011F84C",
+        "gExeTick": "0x8011F604",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerCameraF8": "0x8012A654",
+        "gPlayerInfo": "0x8012A574",
+        "generatedID": "0x8011F8A8",
+        "npcGetActive": "0x80077DA4",
+        "sf_func_800777FC": "0x800777FC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link NPCTryToDeactivate at 0x80080F6C. Bulk sweep near-miss stage: hand-refined from the ranked m2c draft. Needs --dont-force-G0. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "NPCInitSlot",
+      "scope": "main_core",
+      "address": "0x80086840",
+      "size": 1004,
+      "target_sha256": "40891c81baf81183060c6222d93c2f96ddbbb6379ef740100e0107d54fa9cadf",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CollisionGobjBasicInit": "0x8008FBA4",
+        "D_801333F4": "0x801333F4",
+        "D_80133894": "0x80133894",
+        "D_801340E8": "0x801340E8",
+        "EGSFrameGetOrientation": "0x80024FB4",
+        "EGSFrameSetOrientation": "0x800253C0",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "MovementGobjInit": "0x80066924",
+        "MovementGobjInitCAS": "0x80069AC0",
+        "PhysicsGobjBasicInit": "0x80039750",
+        "SysPostMessage": "0x8002AC88",
+        "TargetInitGobj": "0x8004CD34",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcFindPathPointLink": "0x8007A0D8",
+        "npcMovementGobjSetPathEndPoints": "0x800776A0",
+        "pathInfo": "0x8011F848",
+        "pcPos": "0x801340B4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link NPCInitSlot at 0x80086840. Bulk sweep twin stage: seeded from the SF3 (88d5338) npc_init_slot.c source and rewritten for SF2. Needs --dont-force-G0. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "WeaponMakeRoundsString",
+      "scope": "main_core",
+      "address": "0x80065C24",
+      "size": 300,
+      "target_sha256": "3543ee21b18fad6a52ed55b7fd85c8982bb3a820ed3fccaabb22631b99d1471e",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x8012F624",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link WeaponMakeRoundsString at 0x80065C24. Bulk sweep twin stage: seeded from the SF3 (88d5338) WeaponMakeRoundsString source and rewritten for SF2. Movement185 hold: this allocation lies outside the disputed 0x80065D8C-0x80065DCC padding range, so that hold is unaffected. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "EGSDisplayDeleteAnim",
+      "scope": "main_core",
+      "address": "0x80012D70",
+      "size": 160,
+      "target_sha256": "402e02bc0bbe7618fc014eb5eb65e63a755779d1079c18d47bac4504a0723b2e",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetHA": "0x80015D84",
+        "EGSDisplayHAStop": "0x80015FF0",
+        "EGSListRemove": "0x80025D3C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link EGSDisplayDeleteAnim at 0x80012D70. Bulk sweep twin stage: seeded from the SF3 (88d5338) EGSDisplayDeleteAnim source and rewritten for SF2. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "WeaponGetPreviousID",
+      "scope": "main_core",
+      "address": "0x80063770",
+      "size": 168,
+      "target_sha256": "eedb0a65dbe0853d3dadf8c3bcb7787a190538188d2f20ef6c8a6bed880b1987",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWeaponPrev": "0x8012F510",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link WeaponGetPreviousID at 0x80063770. Bulk sweep twin stage: seeded from the SF3 (88d5338) WeaponGetPreviousID source and rewritten for SF2. Movement185 hold: this allocation lies outside the disputed 0x80065D8C-0x80065DCC padding range, so that hold is unaffected. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "AnimateGobjElectrocute",
+      "scope": "main_core",
+      "address": "0x800A0F4C",
+      "size": 1136,
+      "target_sha256": "273e0c075c534a1768d07357b6a1ab4c6e96ef3a98f288c6622d42c4f979bc99",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetMatrix": "0x80024D48",
+        "EGSFrameSetRotationParentYXZ": "0x800248CC",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "iAnimateFrameRestoreLocalMatrix": "0x800A0C94",
+        "iAnimateFrameSaveOffLocalMatrix": "0x800A0BD4",
+        "mElectrocuteCurrent12": "0x8013625C",
+        "mElectrocuteCurrent14": "0x8013621C",
+        "mElectrocuteCurrent6": "0x8013623C",
+        "mElectrocuteSaved12": "0x801361FC",
+        "mElectrocuteSaved14": "0x801361BC",
+        "mElectrocuteSaved6": "0x801361DC",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep twin stage: seeded from the SF3 (88d5338) AnimateGobjElectrocute source and rewritten for SF2. Electrocution state tables linked at 0x801361BC-0x8013625C. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iGameCameraScriptedCamCreateSplineFromPath",
+      "scope": "main_core",
+      "address": "0x80038110",
+      "size": 528,
+      "target_sha256": "5ed5e651bf977d4d8de9308b5742022fe5189cd1734ff41a20238697a542cc56",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGameCameraScriptedCamGetMidPoint": "0x80037F00",
+        "iGameCameraScriptedCamSubdividePathCurve": "0x80037F90",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link iGameCameraScriptedCamCreateSplineFromPath at 0x80038110. Bulk sweep twin stage: seeded from the SF3 (88d5338) iGameCameraScriptedCamCreateSplineFromPath source and rewritten for SF2. R182 was closed before any C attempt after a resource-guard failure, with ownership left unresolved; this single routine was later matched under plain gcc-2.7.2-psx over its whole 528-byte allocation (predecessor iGameCameraScriptedCamSubdividePathCurve ends exactly at 0x80038110). The rest of R182 stays closed. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "InterfaceAnimate",
+      "scope": "main_core",
+      "address": "0x80057B84",
+      "size": 460,
+      "target_sha256": "d39511cd6c4bb1c9098b3fade2048a950995e89257748ffaabb0888419a1b3d9",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010A4A0": "0x8010A4A0",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "gInterface": "0x80114704",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iInterfaceAnimateMP": "0x8006288C",
+        "iInterfaceUpdateBars": "0x800597F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link InterfaceAnimate at 0x80057B84. Bulk sweep twin stage: seeded from the SF3 (88d5338) InterfaceAnimate source and rewritten for SF2. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iCollisionGobjGetFaceBelow",
+      "scope": "main_core",
+      "address": "0x800A8F54",
+      "size": 904,
+      "target_sha256": "af0a8365f9da23e0f1edb1d8f2621d0020eb8504990b2e98fa78d44308ab1776",
+      "source_path": "src/recovered/sf2_sweep_round11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028380",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Existing SF2 rows already link iCollisionGobjGetFaceBelow at 0x800A8F54. Bulk sweep twin stage: seeded from the SF3 (88d5338) iCollisionGobjGetFaceBelow source and rewritten for SF2. The helpers are written as nested inline functions. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }

@@ -3923,3 +3923,48 @@ PsyQ 4.4 library code. Nine `MAIN` routines add **7,400 C bytes** in
   uncredited.
 - The main-code total is **428,996** bytes and the overlay-code total is
   **62,616** bytes.
+
+### Bulk sweep round 11
+
+This round continues the near-miss and SF1/SF3 twin passes with the same gates:
+every routine rebuilds exactly with `gcc-2.7.2-psx` (some with
+`--dont-force-G0`, as marked), fills its whole linked allocation, and is not
+PsyQ 4.4 library code. Twelve `MAIN` routines add **6,800 C bytes** in
+`src/recovered/sf2_sweep_round11.c`, and six shared-overlay routines add
+**1,388 overlay C bytes** in `src/recovered/overlay_sweep_round11.c`:
+
+| Function | Location | Bytes |
+| --- | --- | ---: |
+| `LOSGetSortOrder` (G0) | `0x8009860C` | 584 |
+| `menu_06178` | `MENU.OVL` `0x6178` | 140 |
+| `sf_func_80063900` (G0) | `0x80063900` | 244 |
+| `iInitializeTitle` | `TITLE.OVL` `0x61E0` | 276 |
+| `init_01D44` | `INIT.OVL` `0x1D44` | 204 |
+| `init_09CB0` | `INIT.OVL` `0x9CB0` | 352 |
+| `sf_func_80016778` (G0) | `0x80016778` | 504 |
+| `NPCTryToDeactivate` (G0) | `0x80080F6C` | 808 |
+| `iSetupLevel` | `TITLE.OVL` `0x5804` | 212 |
+| `menu_02214` | `MENU.OVL` `0x2214` | 204 |
+| `NPCInitSlot` (G0) | `0x80086840` | 1,004 |
+| `WeaponMakeRoundsString` | `0x80065C24` | 300 |
+| `EGSDisplayDeleteAnim` | `0x80012D70` | 160 |
+| `WeaponGetPreviousID` | `0x80063770` | 168 |
+| `AnimateGobjElectrocute` | `0x800A0F4C` | 1,136 |
+| `iGameCameraScriptedCamCreateSplineFromPath` | `0x80038110` | 528 |
+| `InterfaceAnimate` | `0x80057B84` | 460 |
+| `iCollisionGobjGetFaceBelow` | `0x800A8F54` | 904 |
+
+- `(G0)` marks routines built with `--dont-force-G0`.
+- Twin-stage bodies were seeded from SF3 (88d5338) sources and rewritten and
+  compiled independently against the SF2 bytes.
+- R182 (closed before any C attempt after a resource-guard failure, with
+  ownership unresolved): only `iGameCameraScriptedCamCreateSplineFromPath` was
+  later matched, with plain `gcc-2.7.2-psx` over its whole 528-byte allocation;
+  its predecessor ends exactly at `0x80038110`. The rest of R182 stays closed.
+- Movement185 hold: `sf_func_80063900`, `WeaponGetPreviousID` and
+  `WeaponMakeRoundsString` lie outside the disputed `0x80065D8C`-`0x80065DCC`
+  padding range, so that hold is unaffected.
+- The shared-overlay routine at runtime `0x80145128` (`InitCARD`) is PsyQ
+  card-library code, so it is excluded as SDK and not credited.
+- The main-code total is **435,796** bytes and the overlay-code total is
+  **64,004** bytes.
