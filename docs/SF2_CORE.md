@@ -3621,3 +3621,22 @@ C bytes** in `src/recovered/title_overlay_sf3_title2.c`).
 - Overlay units are contiguous by file offset. The new rows overlap no
   existing unit.
 - SF3-source reuse is now 96/11,108.
+### Five more TITLE.OVL routines
+
+Five further `TITLE.OVL` routines were reconstructed as C from the retail bytes and
+rebuild exactly at their SF2 file offsets (**1,092 C bytes**). Names follow the
+January `SYPHON.MAP` order, or the `mMpModes` dispatch table for the two
+multiplayer handlers; their globals are decoded from the retail `TITLE.OVL` bytes.
+
+| Function | `TITLE.OVL` offset | Bytes | Source |
+| --- | --- | ---: | --- |
+| `iExecuteNamer` | `0x4BA8` | 296 | `title_overlay_execnamer.c` |
+| `iUpdateNewGame` | `0x6948` | 412 | `title_overlay_newgame.c` |
+| `iExecuteMpPlayer` | `0x93C0` | 368 | `title_overlay_execmp.c` |
+| `iExecuteMpControl` | `0x9530` | 8 | `title_overlay_execmp.c` |
+| `iLeaveMpOptions` | `0xA58C` | 8 | `title_overlay_newgame.c` |
+
+- All five build with `gcc-2.7.2-psx` and are credited in
+  `config/overlay_code_scope.json`. They overlap no existing unit.
+- The verified shared-overlay set is now 270/270 routines (37,128 bytes), and
+  the overlay-code total is **46,856** bytes.

@@ -10,8 +10,8 @@ names, but prototype bytes alone earn no ByteMatch credit.
 | `INIT.OVL` | 7,980 | `HELICOPTERObjInit`, `ROTATINGObjInit`, `AnimateLoadingScreen`, `iObjectBeamAttachFlashlightVehicle` |
 | `MENU.OVL` | 5,412 | `iMenuStart`, `iCreateMultiString`, provisional `MenuFunction_*` routines |
 | `MOVIE.OVL` | 1,248 | `MovieClose`, `movieResetStreaming`, `movieStartStreaming`, `DecDCTin` |
-| `TITLE.OVL` | 6,748 | `iChangeMpPlayer`, `iInitializeCheckCD`, `AnimateMemCardScreen`, `iQuery` |
-| **Total** | **21,388** | |
+| `TITLE.OVL` | 7,840 | `iChangeMpPlayer`, `iInitializeCheckCD`, `AnimateMemCardScreen`, `iQuery` |
+| **Total** | **22,480** | |
 
 The 22 mission overlay categories currently contain only reviewed target code
 intervals. Their combined 5,172 code bytes have no source-built match yet;
