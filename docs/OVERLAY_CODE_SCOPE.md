@@ -10,11 +10,11 @@ offsets differ from retail and are not copied into the retail scope.
 
 | Overlay | Retail code offsets | Code bytes | Currently exact C bytes |
 | --- | --- | ---: | ---: |
-| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 7,980 |
+| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 9,788 |
 | `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 5,412 |
-| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 988 |
+| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 1,096 |
 | `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 7,936 |
-| **Total** | | **157,384** | **22,316** |
+| **Total** | | **157,384** | **24,232** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The

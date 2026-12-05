@@ -38745,6 +38745,190 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "Bulk sweep cross-game stage: same shape as SF3 PlayerResetWeaponMode (SF3 guessed name, kept). Retail-only, after PlayerGetJoystickFromGameCamera. It has no jal reference; it is referenced by address through a lui/addiu pair at 0x8006A38C. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "sf_xa_reset_state_8008DB48",
+      "scope": "main_core",
+      "address": "0x8008DB48",
+      "size": 156,
+      "target_sha256": "49c42f90734ecd768960ed8911953e6145b64da9ad72473697bcbeaad2c0f4a0",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80134D30": "0x80134D30",
+        "D_80134D32": "0x80134D32",
+        "D_80134D34": "0x80134D34",
+        "D_80134D38": "0x80134D38",
+        "D_80134D39": "0x80134D39",
+        "SysPostMessage": "0x8002AC88",
+        "sf_xa_queue_word": "0x80134D2C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "No SYPHON.MAP entry: it lies in the SysPlayXA..SysStopXA gap, which grew in retail. Bulk sweep near-miss stage: m2c draft refined with uint8_t D_80134D38. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "ParachuteCAS",
+      "scope": "main_core",
+      "address": "0x800413AC",
+      "size": 96,
+      "target_sha256": "0fcc2823089c06cda11d771060f7fec27aa0d6537f32fb49308a59dfc610b663",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8011F6EC": "0x8011F6EC",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP ParachuteCAS (96 bytes) followed by the 16-byte PlayerClearNoFallFlag leaf; both give anchor delta 0x1258. Referenced by a .data pointer word at 0x8011321C. Bulk sweep near-miss stage. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "WeaponGetTip",
+      "scope": "main_core",
+      "address": "0x80063564",
+      "size": 492,
+      "target_sha256": "287478cbd231df2d1f041f96d5052a17969036082b474a011fa18ca7f0cd23e4",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F0F4C",
+        "D_8012F080": "0x8012F080",
+        "D_8012F082": "0x8012F082",
+        "D_8012F084": "0x8012F084",
+        "D_8012F086": "0x8012F086",
+        "D_8012F088": "0x8012F088",
+        "D_8012F08A": "0x8012F08A",
+        "D_8012F08C": "0x8012F08C",
+        "D_8012F08E": "0x8012F08E",
+        "D_8012F090": "0x8012F090",
+        "D_8012F094": "0x8012F094",
+        "D_8012F098": "0x8012F098",
+        "D_8012F09C": "0x8012F09C",
+        "gPlayerInfo": "0x8012A574",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP WeaponGetTip; its neighbouring map anchors both give delta 0x26D4. Bulk sweep near-miss stage. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "iGameCameraUpdateTargetCollisionOffset",
+      "scope": "main_core",
+      "address": "0x80035860",
+      "size": 228,
+      "target_sha256": "e6e4768731d0366a160d9250fe1cfd6c2596a90af07c950dea30a25fbb26c31f",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GameCameraGetCurrentPosition": "0x80031464",
+        "GameCameraGetTargetPosition": "0x800314B0",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP iGameCameraUpdateTargetCollisionOffset at 80035488, followed by GameCameraSetCollision (8 bytes) at map 80035480 / retail 80035858; both give anchor delta 0x3D8. Bulk sweep near-miss stage (the m2c draft passed vector elements by value; the getters take 16-byte stack vectors by address). Masked PsyQ 4.4 library scan: best 4/57 words, so not SDK code. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "iMovementGobjUpdateCollisionAndTranslation",
+      "scope": "main_core",
+      "address": "0x8006870C",
+      "size": 480,
+      "target_sha256": "5929b8cb60df1dee815424647d9757a4b097f02e380caae0eae616579b641bf2",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CollisionGobjBasicUpdate_Floor": "0x80093AE0",
+        "CollisionGobjBasicUpdate_LOS": "0x80093CB4",
+        "CollisionGobjBasicUpdate_Path": "0x800934B4",
+        "CollisionGobjBasicUpdate_PathHuman": "0x8009336C",
+        "CollisionGobjUpdate": "0x80093B20",
+        "EGSFrameSetPosition": "0x80025130",
+        "MovementBasicInfoReset": "0x80066420",
+        "MovementGobjUpdatePosition": "0x80067830",
+        "MovementGobjUpdateVelocity": "0x800681F4",
+        "func_8006739C": "0x8006739C",
+        "imovementGobjIsFrozen": "0x800685B0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP iMovementGobjUpdateCollisionAndTranslation at 0x8006870C. Bulk sweep near-miss stage: refined from the m2c draft into exact C with an explicit attached-link temporary. Masked PsyQ 4.4 library scan: best 7/120 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "WeaponReplace",
+      "scope": "main_core",
+      "address": "0x800639F4",
+      "size": 604,
+      "target_sha256": "a3f7d2ff05a9f51ca9fee36fc4762b96643547929d3170ce773655ec08d1d791",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F154": "0x8011F154",
+        "EGSDisplayAddAnim": "0x80012CD4",
+        "EGSDisplayDeleteAnim": "0x80012D70",
+        "_gp": "0x8011EC64",
+        "func_80063900": "0x80063900",
+        "gCameraArray": "0x80120900",
+        "gPlayerInfo": "0x8012A574",
+        "gUseMsgs": "0x80138304",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "mWeaponAnimPool": "0x8012F534",
+        "mWeaponUsed": "0x8012F5AC",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "sprintf": "0x800F045C",
+        "weaponNameFormat_8010A75C": "0x8010A75C"
+      },
+      "evidence": "SYPHON.MAP WeaponReplace at 0x800639F4. Bulk sweep near-miss stage: the m2c draft was rewritten with the 80-byte name buffer, a break-out search of mWeaponUsed, mWeaponAnimPool and gUseMsgs, the gp-relative D_8011F154 under --dont-force-G0, and gCameraArray at 0x80120900. Masked PsyQ 4.4 library scan: best 6/151 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "CASGetHipMotion",
+      "scope": "main_core",
+      "address": "0x80042AB0",
+      "size": 524,
+      "target_sha256": "8eb47f2a3fcba14cb08eec5df0ff5dec5d0779c7d286ca52300473606c290e9c",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F0EC": "0x8011F0EC",
+        "D_8012C110": "0x8012C110",
+        "EGSDisplayGetHAWithType": "0x80015DC8",
+        "EGSDisplayHAGetHipMotionArray": "0x80015E0C",
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "rcos": "0x800F64D4"
+      },
+      "evidence": "SYPHON.MAP CASGetHipMotion at 0x80042AB0. Bulk sweep near-miss stage: the m2c draft was rewritten with an indexed gGobjArray pointer, nested hip-array test, 4-byte fallback rows at D_8012C110+4 and the gp-relative D_8011F0EC flag under --dont-force-G0. Masked PsyQ 4.4 library scan: best 2/131 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_movement_friendly_update_80068F28",
+      "scope": "main_core",
+      "address": "0x80068F28",
+      "size": 216,
+      "target_sha256": "8aa6e7e2b716415a0bfbbd98c87b7a28222602b2c1f63808b36b82446a70bf19",
+      "source_path": "src/recovered/sf2_sweep_round2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800B9958",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800B99F4",
+        "_gp": "0x8011EC64",
+        "iMovementGobjUpdateCollisionAndTranslation": "0x8006870C",
+        "mMovementList": "0x8011F160"
+      },
+      "evidence": "Bounded exactly by credited iMovementUpdateLoop3_0 (ends 0x80068F28) and iMovementUpdateLoop3_1 (0x80069000). Bulk sweep near-miss stage: the m2c draft was rewritten with a separate scan pointer and the gp-relative mMovementList under --dont-force-G0. Masked PsyQ 4.4 library scan: best 1/54 words, so not SDK code. The allocation gate passes."
     }
   ]
 }

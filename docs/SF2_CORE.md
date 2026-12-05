@@ -3686,3 +3686,33 @@ are currently unmatched.
 
 - The verified shared-overlay set is now 265/265 routines (36,964 bytes), and the
   overlay-code total is **46,692** bytes. The main-code total is **398,988** bytes.
+
+### Bulk sweep round 2
+
+The second round refined the sweep's ranked near misses by hand: restoring call
+arguments that m2c dropped, matching the target's reload and register order, and
+naming globals from existing rows. Every routine rebuilds exactly and was checked
+against its whole linked allocation. Eight `MAIN` routines add **2,796 C bytes**
+in `src/recovered/sf2_sweep_round2.c`:
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `sf_xa_reset_state_8008DB48` | `0x8008DB48` | 156 |
+| `ParachuteCAS` | `0x800413AC` | 96 |
+| `WeaponGetTip` | `0x80063564` | 492 |
+| `iGameCameraUpdateTargetCollisionOffset` | `0x80035860` | 228 |
+| `iMovementGobjUpdateCollisionAndTranslation` | `0x8006870C` | 480 |
+| `WeaponReplace` | `0x800639F4` | 604 |
+| `CASGetHipMotion` | `0x80042AB0` | 524 |
+| `sf_movement_friendly_update_80068F28` | `0x80068F28` | 216 |
+
+- `WeaponReplace`, `CASGetHipMotion` and `sf_movement_friendly_update_80068F28`
+  need `--dont-force-G0`; the others use the default flags.
+- Five `INIT.OVL` routines add **1,808 overlay C bytes** in
+  `src/recovered/overlay_init_sweep.c`: `CollisionGobjInit` (352), `CameraInit`
+  (296), `InitFunction_0A790` (228), `InitFunction_08140` (492) and
+  `InitFunction_08D70` (440).
+- `MOVIE.OVL` `sf_movie_user_func_step_8014528C` adds **108 overlay C bytes** in
+  `src/recovered/movie_overlay_sweep.c`.
+- The main-code total is **401,784** bytes and the overlay-code total is
+  **48,608** bytes.
