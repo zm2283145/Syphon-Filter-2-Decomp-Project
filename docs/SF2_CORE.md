@@ -3889,3 +3889,37 @@ routines add **3,080 overlay C bytes** in `src/recovered/overlay_sweep_round9.c`
   body was written and compiled independently against the SF2 bytes.
 - The main-code total is **421,596** bytes and the overlay-code total is
   **61,120** bytes.
+
+### Bulk sweep round 10
+
+This round continues the near-miss and SF1/SF3 twin passes with the same gates:
+every routine rebuilds exactly with `gcc-2.7.2-psx` (some with
+`--dont-force-G0`, as marked), fills its whole linked allocation, and is not
+PsyQ 4.4 library code. Nine `MAIN` routines add **7,400 C bytes** in
+`src/recovered/sf2_sweep_round10.c`, and three shared-overlay routines add
+**1,496 overlay C bytes** in `src/recovered/overlay_sweep_round10.c`:
+
+| Function | Location | Bytes |
+| --- | --- | ---: |
+| `iMenuSetMenu` | `MENU.OVL` `0xF8C` | 744 |
+| `iTargetProbLos` | `0x8004AE90` | 872 |
+| `NPCDeactivate` (G0) | `0x80087194` | 812 |
+| `EGSAnimHMDCreate` | `INIT.OVL` `0xE1F8` | 408 |
+| `SetupMultiTextures` | `INIT.OVL` `0xD730` | 344 |
+| `ParticleGrenadeLauncher` | `0x800714C8` | 496 |
+| `NPCViewConeCheck` (G0) | `0x8007B218` | 1,320 |
+| `GameCameraSetMode` | `0x8003270C` | 1,044 |
+| `InterfaceAddMarker` (G0) | `0x80061464` | 556 |
+| `LevelCheckObjectives` (G0) | `0x8002E0D4` | 912 |
+| `ParticleSparkShower` (G0) | `0x80071F0C` | 496 |
+| `SysPlayXA` (G0) | `0x8008DBE4` | 892 |
+
+- `(G0)` marks routines built with `--dont-force-G0`.
+- Names come from the January `SYPHON.MAP` or from SF1/SF3 counterparts; every
+  body was written and compiled independently against the SF2 bytes.
+- R190 (closed `MENU.OVL` prebody investigation): only `iMenuSetMenu` was later
+  matched, with plain `gcc-2.7.2-psx` and no forced flags or layout exceptions.
+  `iMenuPushMenu`, `iMenuPopMenu` and the prior96 region remain closed and
+  uncredited.
+- The main-code total is **428,996** bytes and the overlay-code total is
+  **62,616** bytes.
