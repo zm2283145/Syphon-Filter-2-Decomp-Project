@@ -28574,24 +28574,6 @@
       "us_address": "0x801443EC"
     },
     {
-      "name": "MovieResync",
-      "scope": "movie_overlay",
-      "address": "0x80142E98",
-      "size": 32,
-      "target_sha256": "d0bd3556d4f6552bf705ad793633d90970d063272898d123ba9cb35d71488c63",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0xF58",
-      "target_file_sha256": "5c6ab082190541608a700b2ee862cc7943d19f4a6258ac40522457b2773c7114",
-      "source_path": "src/recovered/movie_overlay_round10.c",
-      "linker_symbols": {
-        "movieResyncStream": "0x800FFA00"
-      },
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
-      "us_manifest": "overlay_functions",
-      "us_address": "0x801430A8",
-      "masked_candidates": 2
-    },
-    {
       "name": "MovieRewind",
       "scope": "movie_overlay",
       "address": "0x80142EB8",
@@ -28664,74 +28646,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
       "us_manifest": "overlay_functions",
       "us_address": "0x801434E0"
-    },
-    {
-      "name": "DecDCTBufSize",
-      "scope": "movie_overlay",
-      "address": "0x80143364",
-      "size": 12,
-      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x1424",
-      "target_file_sha256": "5c6ab082190541608a700b2ee862cc7943d19f4a6258ac40522457b2773c7114",
-      "source_path": "src/recovered/movie_overlay.c",
-      "linker_symbols": {},
-      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
-      "us_manifest": "overlay_functions",
-      "us_address": "0x80144B34"
-    },
-    {
-      "name": "DecDCTin",
-      "scope": "movie_overlay",
-      "address": "0x80143370",
-      "size": 124,
-      "target_sha256": "44e5408e33105bd452ef629244e3b02274e435fc36312c08bb95bb7c34e4f364",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x1430",
-      "target_file_sha256": "5c6ab082190541608a700b2ee862cc7943d19f4a6258ac40522457b2773c7114",
-      "source_path": "src/recovered/movie_overlay_round15.c",
-      "compiler": "gcc-2.7.2-psx",
-      "linker_symbols": {
-        "movieDecodeInput": "0x80143520"
-      },
-      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
-      "us_manifest": "overlay_functions",
-      "us_address": "0x80143580"
-    },
-    {
-      "name": "DecDCTout",
-      "scope": "movie_overlay",
-      "address": "0x801433EC",
-      "size": 32,
-      "target_sha256": "961e839647e7688f24b5ac1ac79d2be57599f373bb8339754dca5277e2a108b9",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x14AC",
-      "target_file_sha256": "5c6ab082190541608a700b2ee862cc7943d19f4a6258ac40522457b2773c7114",
-      "source_path": "src/recovered/movie_overlay_round6.c",
-      "linker_symbols": {
-        "movieDCToutStart": "0x801435B0"
-      },
-      "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending",
-      "us_manifest": "overlay_functions",
-      "us_address": "0x801435FC",
-      "masked_candidates": 2
-    },
-    {
-      "name": "DecDCToutCallback",
-      "scope": "movie_overlay",
-      "address": "0x8014340C",
-      "size": 36,
-      "target_sha256": "715eabf191d2bfe123c5bd34ad845cf909c30460189c067fca7858f7197e4fe0",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x14CC",
-      "target_file_sha256": "5c6ab082190541608a700b2ee862cc7943d19f4a6258ac40522457b2773c7114",
-      "source_path": "src/recovered/movie_overlay_round7.c",
-      "linker_symbols": {
-        "movieDCTSetCallback": "0x800F48D8"
-      },
-      "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending",
-      "us_manifest": "overlay_functions",
-      "us_address": "0x8014361C"
     },
     {
       "name": "MemCardInit",
