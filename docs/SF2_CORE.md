@@ -3968,3 +3968,33 @@ PsyQ 4.4 library code. Twelve `MAIN` routines add **6,800 C bytes** in
   card-library code, so it is excluded as SDK and not credited.
 - The main-code total is **435,796** bytes and the overlay-code total is
   **64,004** bytes.
+
+### Bulk sweep round 12
+
+This round continues the near-miss pass with the same gates: every routine
+rebuilds exactly with `gcc-2.7.2-psx` (some with `--dont-force-G0` or the
+assembler's `--expand-div`, as marked), fills its whole linked allocation, and
+is not PsyQ 4.4 library code. Eight `MAIN` routines add **4,496 C bytes** in
+`src/recovered/sf2_sweep_round12.c`, and three shared-overlay routines add
+**1,388 overlay C bytes** in `src/recovered/overlay_sweep_round12.c`:
+
+| Function | Location | Bytes |
+| --- | --- | ---: |
+| `EGSGeometry_VectorAlignAlongPlane` | `0x80027F90` | 368 |
+| `WeaponUpdate` | `0x80062E00` | 500 |
+| `iMovementGobjUpdateParentChildTranslation` | `0x8006739C` | 532 |
+| `iFriendlyGetFuzzyDistancePoint2Point` (div) | `0x800B9C50` | 612 |
+| `iShadowBuildSlot` | `0x800AEEF8` | 332 |
+| `ssEvaluateIf` (G0) | `0x800B2B08` | 612 |
+| `menu_0645C` | `MENU.OVL` `0x645C` | 340 |
+| `sf_func_80074288` | `0x80074288` | 336 |
+| `iLoadSettingsComplete` | `TITLE.OVL` `0x2B6C` | 528 |
+| `iExecuteNewGame` | `TITLE.OVL` `0x4D10` | 520 |
+| `InterfaceWeaponSelect` (G0) | `0x8005D244` | 1,204 |
+
+- `(G0)` marks routines built with `--dont-force-G0`.
+- `(div)` marks a routine assembled with `--expand-div`; its retail divide
+  sequence carries the `break 7` / `break 6` trap checks that this authenticated
+  assembler setting emits.
+- The main-code total is **440,292** bytes and the overlay-code total is
+  **65,392** bytes.

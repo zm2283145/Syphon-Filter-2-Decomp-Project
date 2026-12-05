@@ -35,8 +35,8 @@ and comparison evidence; the retail game remains the target.
 - An early batch of eighty-four SF3 reconstructed C routines was independently compiled at their SF2
   retail addresses and matched both discs exactly, adding **5,504 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- Verified retail matches now total **435,796 main executable bytes** and
-  **64,004 overlay code bytes**, including the separately identified SDK-library
+- Verified retail matches now total **440,292 main executable bytes** and
+  **65,392 overlay code bytes**, including the separately identified SDK-library
   and hand-written-assembly views. The December 4 integration adds **3,092
   authored C bytes and 2,600 authored assembly bytes**, not new data credit.
   A subsequent independently reconstructed sound-loop stop adds **208 C bytes**;
@@ -58,7 +58,8 @@ and comparison evidence; the retail game remains the target.
   **316 overlay C bytes**; the eighth adds **4,236 overlay C bytes**; the
   ninth adds **792 main C bytes** and **3,080 overlay C bytes**; the tenth adds
   **7,400 main C bytes** and **1,496 overlay C bytes**; the eleventh adds
-  **6,800 main C bytes** and **1,388 overlay C bytes**.
+  **6,800 main C bytes** and **1,388 overlay C bytes**; the twelfth adds
+  **4,496 main C bytes** and **1,388 overlay C bytes**.
   See [the SF2 core batch](docs/SF2_CORE.md), [the shared-overlay matches](docs/OVERLAY_MATCHES.md)
   and [the mission match](docs/MISSION_OVERLAY_SCOPES.md).
 
@@ -74,10 +75,10 @@ The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-P
 tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
 categories, four shared-overlay file categories, 22 partial mission-overlay
 file categories, and separately scoped BNR modules. After the pinned non-code
-exclusions, the main category covers **835,280 bytes**, with **435,796 matched**
-(about **52.174%**). Its assembly view contains **21,236 matched bytes**;
+exclusions, the main category covers **835,280 bytes**, with **440,292 matched**
+(about **52.712%**). Its assembly view contains **21,236 matched bytes**;
 category views are not additional byte credit. Overlay code covers **266,888
-reviewed bytes**, with **64,004 matched**. The 22 mission categories account for
+reviewed bytes**, with **65,392 matched**. The 22 mission categories account for
 **15,128 reviewed code bytes**, with **8,600 matched** and **88 uncredited ID
 bytes**. These remain partial module scopes, not whole missions or whole-game
 completion.
