@@ -87,15 +87,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "DecDCTBufSize",
-      "file": "BIN/MOVIE.OVL",
-      "offset": "0x1424",
-      "size": 12,
-      "sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
-      "source_path": "src/recovered/movie_overlay.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "MovieSetStreamBufferNumSectors",
       "file": "BIN/MOVIE.OVL",
       "offset": "0xD00",
@@ -402,24 +393,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "DecDCTout",
-      "file": "BIN/MOVIE.OVL",
-      "offset": "0x14AC",
-      "size": 32,
-      "sha256": "66717aa1c62f4b6198026be23dd7134eea1cdd63c5bde647bec0381c66abab98",
-      "source_path": "src/recovered/movie_overlay_round6.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
-      "name": "DecDCToutCallback",
-      "file": "BIN/MOVIE.OVL",
-      "offset": "0x14CC",
-      "size": 36,
-      "sha256": "a700f0f667ba61a2dc6f1d5252f96519c42a85c0db80c3243931a31522e1ea8a",
-      "source_path": "src/recovered/movie_overlay_round7.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "MemCardInit",
       "file": "BIN/MOVIE.OVL",
       "offset": "0x18C0",
@@ -645,15 +618,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "MovieResync",
-      "file": "BIN/MOVIE.OVL",
-      "offset": "0xF58",
-      "size": 32,
-      "sha256": "6e043b496eb154a83e419ba4facf3d662ab9024c1501585644ac6202c4e87c8f",
-      "source_path": "src/recovered/movie_overlay_round10.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "iInitializeChooser",
       "file": "BIN/TITLE.OVL",
       "offset": "0x64D8",
@@ -858,15 +822,6 @@
       "size": 116,
       "sha256": "6d705dea858fac8f98247eaf6e668455aa28d4ade30caef847bc42648c4b8ecd",
       "source_path": "src/recovered/movie_overlay_round14.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
-      "name": "DecDCTin",
-      "file": "BIN/MOVIE.OVL",
-      "offset": "0x1430",
-      "size": 124,
-      "sha256": "ea465369e8000583ddc955f1d93280005b278d7512b44fb32d5a3273269b699a",
-      "source_path": "src/recovered/movie_overlay_round15.c",
       "manifest": "config/overlay_functions.json"
     },
     {
@@ -2373,15 +2328,6 @@
       "manifest": "config/overlay_functions.json"
     },
     {
-      "name": "MDEC_status",
-      "file": "BIN/MOVIE.OVL",
-      "offset": "0x1824",
-      "size": 24,
-      "sha256": "4b48a2dc16af547a35f65142fcc8d89a25427f86892b8364c6cb8e1a04a59529",
-      "source_path": "src/recovered/movie_overlay_ovlb4.c",
-      "manifest": "config/overlay_functions.json"
-    },
-    {
       "name": "movieCardResultCode",
       "file": "BIN/MOVIE.OVL",
       "offset": "0x2E7C",
@@ -2478,6 +2424,15 @@
       "size": 8,
       "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
       "source_path": "src/recovered/title_overlay_execmp.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "iKillCursor",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0x16B8",
+      "size": 96,
+      "sha256": "a175ae8bc53fb0e7501437c799f5aa1f7ac1f237385e4e81652f89f89dfe5d1d",
+      "source_path": "src/recovered/title_overlay_sf3_title2.c",
       "manifest": "config/overlay_functions.json"
     }
   ]

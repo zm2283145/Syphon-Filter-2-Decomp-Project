@@ -3640,3 +3640,49 @@ multiplayer handlers; their globals are decoded from the retail `TITLE.OVL` byte
   `config/overlay_code_scope.json`. They overlap no existing unit.
 - The verified shared-overlay set is now 270/270 routines (37,128 bytes), and
   the overlay-code total is **46,856** bytes.
+### Bulk sweep round 1
+
+An automatic sweep compiled candidate C for every unmatched SF2 routine under
+`gcc-2.7.2-psx`, `gcc-2.7.2-cdk` and `gcc-2.8.1-psx`, with and without
+`--dont-force-G0`, and kept only byte-identical results. Inputs were SF2-internal
+and SF1/SF3 relocation-masked shape clones plus mechanical m2c drafts. Every kept
+routine was reviewed for readable C and checked against the whole linked
+allocation. Fifteen `MAIN` routines rebuild exactly (**3,752 C bytes**, in
+`src/recovered/sf2_sweep_round1.c`):
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `EGSDisplayFogSort` | `0x800140A0` | 116 |
+| `EGSAnimFaceCalculateUnitNormal` | `0x80018010` | 264 |
+| `EGSDisplayGMDFindAndApply` | `0x80018524` | 124 |
+| `EGSMath_RotationMatrixOrthonormalizeYXZ` | `0x8002330C` | 324 |
+| `LevelTimerEndCallback` | `0x8002DCF4` | 140 |
+| `LevelCheckpointMsg` | `0x8002DEBC` | 72 |
+| `sf_hard_difficulty_notice_80038C50` | `0x80038C50` | 76 |
+| `PlayerResetWeaponMode` | `0x80041C60` | 52 |
+| `sf_sniper_mode_outside_2_3_8004ABC4` | `0x8004ABC4` | 32 |
+| `_LOSPointAlongAngleDirectionYXZ` | `0x80057540` | 248 |
+| `sf_return_zero_8005E98C` | `0x8005E98C` | 8 |
+| `iMovementGobjUpdateVelocity` | `0x80068290` | 668 |
+| `ParticleFireWaveDeath` | `0x80071834` | 624 |
+| `HotboxInit` | `0x800A4B80` | 224 |
+| `EdgeGobjUpdateAfterDisplay` | `0x800BCFB4` | 780 |
+
+- `EGSDisplayFogSort` and `ParticleFireWaveDeath` need `--dont-force-G0`; the
+  others use the default flags.
+- `TITLE.OVL` `iKillCursor` (offset `0x16B8`) adds **96 overlay C bytes** in
+  `src/recovered/title_overlay_sf3_title2.c`.
+
+### PsyQ LIBPRESS routines removed from authored-C credit
+
+A relocation-masked comparison against the pinned PsyQ 4.4 libraries showed that
+six credited `MOVIE.OVL` routines are `LIBPRESS` library code. `DecDCTin`,
+`DecDCTout`, `DecDCToutCallback` and `DecDCTBufSize` match the exported library
+functions of those names. `MDEC_status` and `MovieResync` match unexported library
+routines in full. Their **260 bytes** are no longer counted as authored C, and their
+sources are removed. The candidate `movieDCToutStart` also matches `LIBPRESS` in
+full and is not credited. Overlays have no separate SDK view yet, so these bytes
+are currently unmatched.
+
+- The verified shared-overlay set is now 265/265 routines (36,964 bytes), and the
+  overlay-code total is **46,692** bytes. The main-code total is **398,988** bytes.

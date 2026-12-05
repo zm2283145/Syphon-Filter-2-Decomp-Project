@@ -38488,6 +38488,263 @@
       "sf2_prototype_address": "0x80080b5c",
       "sf2_prototype_size": 696,
       "evidence": "January SYPHON.MAP names NPCDoDamage at 0x80080b5c, followed by NPCDoAction at 0x80080e14, so the prototype routine is 696 bytes. Retail's 696-byte routine at 0x80081EBC lies at the same offset from the matched NPCIncapacitate anchor (prototype 0x80080280 to retail 0x800815C4). Its body makes the same NPCSoundGobj, NPCDamaged, NPCRecordPlayerSighting, NPCSetAwarenessLevel, CASRequestAction, SysPlaySong and SysPostMessage calls, and uses the same globals, as the prototype body; those names were decoded from the map. Original C rebuilds all 696 retail bytes."
+    },
+    {
+      "name": "EGSAnimFaceCalculateUnitNormal",
+      "scope": "main_core",
+      "address": "0x80018010",
+      "size": 264,
+      "target_sha256": "544ae436e6ecc419d291eabeb8a7481b186046bd665379886e5f56f3b1f0ab98",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "OuterProduct0": "0x800F1104",
+        "LOSVectorNormal": "0x80099D84"
+      },
+      "evidence": "Bulk sweep, cross-game shape stage: the SF3 body (SF3 guessed name; no SF2 SYPHON.MAP entry) has the same normalized instruction shape. Rebuilt at the SF2 address with SF2 relocations decoded from the retail bytes, it matches all 264 bytes. The previous routine ends at the entry, the next starts at the end, and one jal targets the entry."
+    },
+    {
+      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
+      "scope": "main_core",
+      "address": "0x8002330C",
+      "size": 324,
+      "target_sha256": "707f688af06206ef1befb7649999500743101f16c7fea0f6b4ec617fb3f119a2",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F10AC"
+      },
+      "evidence": "January SYPHON.MAP names EGSMath_RotationMatrixOrthonormalizeYXZ at 0x80022d44, followed by EGSMath_MatrixInvert at 0x80022e88 (324 bytes). Retail 0x8002330C is +0x5C8 like the matched EGSMath_VectorGetModulusAndNormalize (0x800223b0 to 0x80022978). The SF3 body, found by the bulk sweep shape stage and rebuilt with SF2 relocations, matches all 324 bytes."
+    },
+    {
+      "name": "_LOSPointAlongAngleDirectionYXZ",
+      "scope": "main_core",
+      "address": "0x80057540",
+      "size": 248,
+      "target_sha256": "cc29d0b5c824c84f7d243ee76e95f5469b6e31146630b014ced76a6ce8cddc80",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "sf_los_unit_z_8010A460": "0x8010A460",
+        "EGSGeometry_VectorRotateYXZ": "0x80027618",
+        "EGSMathFIXMul": "0x80010654",
+        "_LOSPoint2Point": "0x800570A0"
+      },
+      "evidence": "January SYPHON.MAP names _LOSPointAlongAngleDirectionYXZ at 0x80055000, 0xC0 after _LOSPointAlongDirection (0x80054f40); retail 0x80057540 is 0xC0 after the matched _LOSPointAlongDirection at 0x80057480. The SF3 body, found by the bulk sweep shape stage and rebuilt with SF2 relocations, matches all 248 bytes."
+    },
+    {
+      "name": "sf_return_zero_8005E98C",
+      "scope": "main_core",
+      "address": "0x8005E98C",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Authored name. 8-byte return-zero stub (jr ra; move v0,zero) with no SYPHON.MAP entry at its anchored prototype position; the previous routine ends at the entry, the next starts at the end, and one jal targets the entry."
+    },
+    {
+      "name": "sf_hard_difficulty_notice_80038C50",
+      "scope": "main_core",
+      "address": "0x80038C50",
+      "size": 76,
+      "target_sha256": "89f07c712fab7128ef4866711a32c5d08d998491a71c9d77557bf6c616c5db61",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gDifficultyHard": "0x8011F638",
+        "gStringTable": "0x80138554",
+        "gSysInfo": "0x8012B02C",
+        "InterfaceMessage": "0x800613D4"
+      },
+      "evidence": "Authored name; no SYPHON.MAP entry at the anchored prototype position. Bulk sweep m2c stage: the draft compiled exactly. The previous routine ends at the entry and the next starts at the end; no static caller or pointer was found on disc 1."
+    },
+    {
+      "name": "sf_sniper_mode_outside_2_3_8004ABC4",
+      "scope": "main_core",
+      "address": "0x8004ABC4",
+      "size": 32,
+      "target_sha256": "f9e79fe29e2581e907009f305abcd742f33715ff66cfa5c87743ef318a8250e4",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Authored name; the January SYPHON.MAP has no routine between SniperModeHasScope and iTargetProbDistance. Bulk sweep m2c stage: the draft compiled exactly. The previous routine ends at the entry, the next starts at the end, and two jal instructions target the entry."
+    },
+    {
+      "name": "EdgeGobjUpdateAfterDisplay",
+      "scope": "main_core",
+      "address": "0x800BCFB4",
+      "size": 780,
+      "target_sha256": "679cd0610e6da209ca77e46bd00ef0ae0790dafd893311deabb8ab2d3e6dfb1c",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "iEdgeGobjExtractEdgesFromNearFaces": "0x800BD4CC"
+      },
+      "evidence": "January SYPHON.MAP names EdgeGobjUpdateAfterDisplay at 0x800b7498, directly after iFriendlyGobjHandleEdges12 (0x800b7478; retail 0x800BCF94, 32 bytes) and before EdgeGobjUpdateBeforeCollision (0x800b779c; retail 0x800BD2C0). The prototype routine is 772 bytes and retail is 780. Bulk sweep m2c stage: the draft compiled exactly. Nothing outside the routine branches into it, and one jal targets the entry."
+    },
+    {
+      "name": "EGSDisplayFogSort",
+      "scope": "main_core",
+      "address": "0x800140A0",
+      "size": 116,
+      "target_sha256": "c1e99b7520e344308bc438d305d9a5c089be18ca3e7bb43051dc71a0501037a5",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gCameraArray": "0x80120900",
+        "iEGSDisplayFogSortPass": "0x80013E9C",
+        "gFogDebugEnable": "0x8011ECC8",
+        "gFogDebugText": "0x8011F4CC",
+        "gFogDebugFormat": "0x8011ED24",
+        "sprintf": "0x800F045C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep cross-game stage: same normalized instruction shape as SF3 EGSDisplayFogSort (SF3 guessed name, kept). There is no prototype map entry; it lies between iEGSDisplaySortScreenIRLight and FogFlashlightOff. One jal reference. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "EGSDisplayGMDFindAndApply",
+      "scope": "main_core",
+      "address": "0x80018524",
+      "size": 124,
+      "target_sha256": "ac0b98ba2ec8d7c212cc2a9d761d7739eb11de4750f8b17a402be71a6d4ac17e",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSDisplayGMDFind": "0x80018118",
+        "iEGSDisplayGMDApply": "0x800182E0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep cross-game stage: same shape as SF3 EGSDisplayGMDFindAndApply (SF3 guessed name, kept). There is no prototype map entry; it lies between EGSAnimHMDLinkModel and EGSDisplayTMDSetupGTE. One jal reference. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "LevelCheckpointMsg",
+      "scope": "main_core",
+      "address": "0x8002DEBC",
+      "size": 72,
+      "target_sha256": "40b0b30234a102ded13c12ccf987943cbe89d93a524f64ad48e18842a27d53b8",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelCheckpointText": "0x8013855C",
+        "strlen": "0x800F9244",
+        "LevelMissionCenterMsg": "0x8002D624",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep cross-game stage: same shape as SF3 LevelCheckpointMsg (SF3 linker-symbol name). Retail-only, between LevelObjectivesIncomplete and LevelObjectiveComplete. Three jal references. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "iMovementGobjUpdateVelocity",
+      "scope": "main_core",
+      "address": "0x80068290",
+      "size": 668,
+      "target_sha256": "83b2ee1ecace8384aab3f3051a88ac5a4cf015de341638166ca7c7922d2e6dd8",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010A7BC": "0x8010A7BC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP iMovementGobjUpdateVelocity 0x80065a04; the anchor delta 0x288C matches MovementGobjUpdateVelocity and iMovementGobjUpdateMovement. Bulk sweep cross-game stage: same shape as the SF3 routine. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "ParticleFireWaveDeath",
+      "scope": "main_core",
+      "address": "0x80071834",
+      "size": 624,
+      "target_sha256": "70cdf1014290755d837967885fff4957e02d6571722bf4a48811f029414a92dc",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "camera": "0x8011F770",
+        "particleFireWaveFlag": "0x8011F7E4",
+        "particleFloorY": "0x8011F7D0",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitDirection": "0x8006D6B4",
+        "ParticleInitLifeColorNoInfrared": "0x8006D4D4",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleInitEffectTexture": "0x8006FF6C",
+        "EGSDisplaySetFlashTime": "0x800169F4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP ParticleFireWaveDeath 0x8006e7d4; the anchor delta 0x3060 matches ParticleHitWall and ParticleFuse. Bulk sweep cross-game stage: same shape as the SF3 routine. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "HotboxInit",
+      "scope": "main_core",
+      "address": "0x800A4B80",
+      "size": 224,
+      "target_sha256": "506ecedb2e8af86ea8190fd4a736c5f2bb3cf92cabf76f88d6d5d70c664e139d",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetSectorRotBoxList": "0x80016ABC",
+        "NPCInitHotBoxGenerator": "0x80080EC8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP HotboxInit 0x8009fa6c; the anchor delta 0x5114 matches FlushStreamRequests. Bulk sweep cross-game stage: same shape as the SF3 routine. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "LevelTimerEndCallback",
+      "scope": "main_core",
+      "address": "0x8002DCF4",
+      "size": 140,
+      "target_sha256": "59c81b481849a2f6ce5555c88f106e17114494e581bda2a7646660f3c027212c",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gLevData2": "0x8011F6C4",
+        "LevelMissionFailed": "0x8002DA38",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP LevelTimerEndCallback 0x8002da24; the anchor delta 0x2D0 matches its neighbours. Bulk sweep cross-game stage: same shape as the SF3 routine. It has no jal reference; it is registered by address through a lui/addiu pair at 0x800B29EC. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
+    },
+    {
+      "name": "PlayerResetWeaponMode",
+      "scope": "main_core",
+      "address": "0x80041C60",
+      "size": 52,
+      "target_sha256": "604c08410d16d1539fbefb6c3b01e18cc862e0be8923f01b775447a6fa635a64",
+      "source_path": "src/recovered/sf2_sweep_round1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "sf2_pause_object_mode": "0x80064A74",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep cross-game stage: same shape as SF3 PlayerResetWeaponMode (SF3 guessed name, kept). Retail-only, after PlayerGetJoystickFromGameCamera. It has no jal reference; it is referenced by address through a lui/addiu pair at 0x8006A38C. The allocation gate passes: the previous routine ends at the entry, the next starts at the end, and nothing branches into or returns from inside it."
     }
   ]
 }

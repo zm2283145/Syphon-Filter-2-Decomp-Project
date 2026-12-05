@@ -1,14 +1,5 @@
 #include "sf/recovered.h"
 
-/* MOVIE overlay libpress MDEC helpers (agent ovl-b). These static Sony
- * library routines have no SYPHON.MAP symbol; MDEC_status and movieMdec1Reg
- * are authored names (after the PsyQ libpress source naming). */
-
-uint32_t MDEC_status(void)
-{
-    extern volatile uint32_t *movieMdec1Reg;
-    return *movieMdec1Reg;
-}
 int32_t movieCardResultCode(int32_t status)
 {
     int32_t result = 0;
