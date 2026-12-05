@@ -39154,6 +39154,188 @@
         "mAnimateAimListInfo": "0x8013627C"
       },
       "evidence": "Existing rows link iAnimateGobjAddToAimList at 0x800A05D8 and mAnimateAimListInfo at 0x8013627C. Bulk sweep near-miss stage: the m2c draft was rewritten over a seven-entry table of 0x64-byte slots. The size includes the final jr ra delay slot. Masked PsyQ 4.4 library scan: best 1/100 words, so not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_800162A8",
+      "scope": "main_core",
+      "address": "0x800162A8",
+      "size": 592,
+      "target_sha256": "560f127efcc9048165a94e94dd77e0d20a8e3cc1670cb0cc69675d895663ec66",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F0F4C",
+        "EGSDisplayFindAnimBoneVertexNearAndFacing": "0x8001BFEC",
+        "EGSDisplayFindHMDBoneNormalFacing": "0x8001BE08",
+        "GsSetProjection": "0x800F042C",
+        "_gp": "0x8011EC64",
+        "gCameraID": "0x8011EC70",
+        "gCameraArray": "0x80120900"
+      },
+      "evidence": "Bulk sweep near-miss stage: camera projection and bone-facing lookup hand-matched under --dont-force-G0. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_80029194",
+      "scope": "main_core",
+      "address": "0x80029194",
+      "size": 572,
+      "target_sha256": "6f0a66a3632ecf790ec98933b9886bb211bdcee71cd884624bb67a7449126563",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathArccos": "0x800295D4",
+        "rsin": "0x800F6574"
+      },
+      "evidence": "Bulk sweep near-miss stage: quaternion slerp setup (EGSMathArccos, rsin). Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8003B5FC",
+      "scope": "main_core",
+      "address": "0x8003B5FC",
+      "size": 608,
+      "target_sha256": "236fbe060d3bf9d9717023ec259b84da8993e645800c8bb697d341d6cb62f120",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CollisionAnimFaceGetTextureClass": "0x8008FAFC",
+        "CollisionGobjGetFaceBelow": "0x8008F8C0",
+        "D_8011F6B0": "0x8011F6B0",
+        "D_8011F828": "0x8011F828",
+        "EGSDeviceControllerVibrate": "0x80022428",
+        "EGSDisplayRegisterFootprint": "0x80017130",
+        "SpriteFootFxTextureGet": "0x80056D28",
+        "SysPlaySong": "0x8008D21C",
+        "SysPostMessage": "0x8002AC88",
+        "gLevData2": "0x8011F6C4",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "evidence": "Bulk sweep near-miss stage: footprint/footstep effect routine (collision face texture class, controller vibrate, footprint registration). Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_80042484",
+      "scope": "main_core",
+      "address": "0x80042484",
+      "size": 632,
+      "target_sha256": "2d68b2c2f16e9101941f0cb8904c47f69814b96208c402155ec3606e6e480e18",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "BFClear": "0x80041CB8",
+        "BFSet": "0x80041D04",
+        "CASGetAnimSequence": "0x8004224C",
+        "gCASAnimDataList": "0x8012C440"
+      },
+      "evidence": "Other rows link 0x80042484 as iCASUpdateActionData. Bulk sweep near-miss stage: action bitfield update over gCASAnimDataList with BFSet/BFClear. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8004CF8C",
+      "scope": "main_core",
+      "address": "0x8004CF8C",
+      "size": 640,
+      "target_sha256": "f0131bed45a51ecf219f28e3ecbe8498de7a1830ca1fe84ed986e70e80367f6c",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "D_80138590": "0x80138590",
+        "InterfaceMessage": "0x800613D4",
+        "TargetAcquire": "0x8004D878",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextIsStringShowing": "0x800A7258",
+        "TextRemoveString": "0x800A716C",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gWeaponPickupAmmo": "0x8012F630",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "evidence": "Bulk sweep near-miss stage: weapon pickup message handler (messages 3/4); its only reference is a code-pointer table word at 0x8011320C. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8007C7E0",
+      "scope": "main_core",
+      "address": "0x8007C7E0",
+      "size": 504,
+      "target_sha256": "1a68b32b4a79a20e997dc62ae96470885eb22cf4f9a4b8d86818ac04a878bf2b",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "WeaponDrop": "0x80063DC4",
+        "WeaponReplace": "0x800639F4",
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcFreeGrenade": "0x8007C7A0",
+        "npcReserveGrenade": "0x8007C640",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "evidence": "Other rows link 0x8007C7E0 as NPCChangeWeapon. Bulk sweep near-miss stage: grenade reservation and weapon replace/drop. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_8007CAD0",
+      "scope": "main_core",
+      "address": "0x8007CAD0",
+      "size": 572,
+      "target_sha256": "fb73c1562f5267e6d4fa0559a3d155071a3f784f32ecc836000ecd5a8422b52f",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "MovementGobjSetOrientationXZ": "0x80065F5C",
+        "NPCChangeWeapon": "0x8007C7E0",
+        "NPCPathDeltaToAction": "0x8007C30C",
+        "NPCSetLOSFirstSeen": "0x8007BBE8",
+        "WeaponGetFireRate": "0x80065D50",
+        "gExeTick": "0x8011F604",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcFindGrenade": "0x8007C5E0",
+        "npcSetGrenadeDestination": "0x80079F60",
+        "pathInfo": "0x8011F848",
+        "rand": "0x800F41F0",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "Bulk sweep near-miss stage: NPC grenade-throw decision hand-matched under --dont-force-G0; the readiness flag is set with an explicit 0/1 store after npcFindGrenade. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+    },
+    {
+      "name": "sf_func_800B36A0",
+      "scope": "main_core",
+      "address": "0x800B36A0",
+      "size": 528,
+      "target_sha256": "077c6cc1e47213f3873b8c27bb5a1a00f17fcfa60c85229677db9d550e5636da",
+      "source_path": "src/recovered/sf2_sweep_round5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "PopScriptState": "0x800B2AC4",
+        "evgenCheck": "0x800B35C4",
+        "evgobjCheck": "0x800B3560",
+        "func_800B2A6C": "0x800B2A6C",
+        "func_800B3158": "0x800B3158",
+        "iScriptEvent": "0x800B3644",
+        "ssLevelScript": "0x8011FA04",
+        "_gp": "0x8011EC64",
+        "ssThis": "0x8011FA10",
+        "ssData": "0x8011FA0C"
+      },
+      "evidence": "Script event dispatcher; it forwards nested events to the published iScriptEvent row at 0x800B3644. Bulk sweep near-miss stage: hand-matched under --dont-force-G0 with non-gp externs kept out of small data. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
     }
   ]
 }

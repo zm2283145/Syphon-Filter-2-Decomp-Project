@@ -3763,3 +3763,27 @@ matching words in the masked PsyQ 4.4 library scan, so none is SDK code. Six
   `src/recovered/overlay_init_sweep.c`.
 - The main-code total is **409,180** bytes and the overlay-code total is
   **51,956** bytes.
+
+### Bulk sweep round 5
+
+The fifth round refined more ranked near misses by hand, including routines
+that test bits in unaligned flag sets. Every routine rebuilds exactly, fills its
+whole linked allocation and scored only a few matching words in the masked
+PsyQ 4.4 library scan, so none is SDK code. Eight `MAIN` routines add
+**4,648 C bytes** in `src/recovered/sf2_sweep_round5.c`:
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `sf_func_800162A8` | `0x800162A8` | 592 |
+| `sf_func_80029194` | `0x80029194` | 572 |
+| `sf_func_8003B5FC` | `0x8003B5FC` | 608 |
+| `sf_func_80042484` | `0x80042484` | 632 |
+| `sf_func_8004CF8C` | `0x8004CF8C` | 640 |
+| `sf_func_8007C7E0` | `0x8007C7E0` | 504 |
+| `sf_func_8007CAD0` | `0x8007CAD0` | 572 |
+| `sf_func_800B36A0` | `0x800B36A0` | 528 |
+
+- `sf_func_800162A8`, `sf_func_8007CAD0` and `sf_func_800B36A0` need
+  `--dont-force-G0`; the other five use the default flags.
+- The main-code total is **413,828** bytes and the overlay-code total is
+  **51,956** bytes.
