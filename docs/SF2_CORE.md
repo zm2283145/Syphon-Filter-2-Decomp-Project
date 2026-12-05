@@ -3863,3 +3863,29 @@ Two shared-overlay routines add **316 overlay C bytes** in
   written and compiled independently against the SF2 bytes.
 - The main-code total is **420,804** bytes and the overlay-code total is
   **58,040** bytes.
+
+### Bulk sweep round 9
+
+This round continues the ranked near-miss pass with the same gates: every
+routine rebuilds exactly with the default `gcc-2.7.2-psx` flags, fills its whole
+linked allocation, and is not PsyQ 4.4 library code. Two `MAIN` routines add
+**792 C bytes** in `src/recovered/sf2_sweep_round9.c`, and eight shared-overlay
+routines add **3,080 overlay C bytes** in `src/recovered/overlay_sweep_round9.c`:
+
+| Function | Location | Bytes |
+| --- | --- | ---: |
+| `egsDisplaySetupDamage` | `0x8001952C` | 224 |
+| `LOSSortHits` | `0x8009AA5C` | 568 |
+| `iLevFileInitSounds` | `INIT.OVL` `0x1E10` | 260 |
+| `iLevFileSOLMSounds` | `INIT.OVL` `0x1F14` | 260 |
+| `LevelLoadCallback` | `INIT.OVL` `0x4084` | 356 |
+| `CollisionDetectorInitParams` | `INIT.OVL` `0xAB64` | 416 |
+| `AnimateLevel` | `TITLE.OVL` `0x111C` | 508 |
+| `iRunSelection` | `TITLE.OVL` `0x1468` | 592 |
+| `iModifyMpMain` | `TITLE.OVL` `0x9968` | 276 |
+| `iModifyMpOptions` | `TITLE.OVL` `0x9A7C` | 412 |
+
+- Names come from the January `SYPHON.MAP` or from SF1/SF3 counterparts; every
+  body was written and compiled independently against the SF2 bytes.
+- The main-code total is **421,596** bytes and the overlay-code total is
+  **61,120** bytes.
