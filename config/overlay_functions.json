@@ -7628,6 +7628,172 @@
       "assembler_flags": [],
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
       "evidence": "TITLE.OVL offset 0x9278 (0x80154BC8), 104 bytes, whole allocation; gate PASS (refs=1). Former near miss (22/26 words, local/scratch/bc8_v.c): the routine's 'mCurItem' is the TITLE-local item array at 0x80156BE4 (asm symbol mislabel), linked here as D_80156BE4. The item is read and cleared through a one-field struct pointer so the clear schedules after the mNewMenu load as in retail; the base/index register hints (register ... __asm__(\"$3\") / (\"$2\")) fix the prologue register choice, same documented technique as iDrawInstructions. No January 2000 SYPHON.MAP name, so overlay-offset name. Exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan: 0/26 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileParameters",
+      "scope": "init_overlay",
+      "address": "0x80159D84",
+      "size": 380,
+      "target_sha256": "d628bd9637047b29d23884a75fcbd022a823b735feccad18de6c6d1aa1f33635",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x150C",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_80127CB8": "0x80127CB8",
+        "gObjectives": "0x8011F570",
+        "iLevelDatGetShort": "0x801594F4",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x150C (0x80159D84), 380 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileParameters. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols (SF2 table layout: info block at +0xA8, so the leading pad is 164 bytes instead of SF3's 180); exact under plain gcc-2.7.2-psx, no flags. One local register hint (register int32_t n __asm__(\"$20\")) keeps the entry count in s4 as in retail and emits no instructions; documented in the source. Masked PsyQ 4.4 scan of INIT.OVL:0x150C: 4/95 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileUseStrings",
+      "scope": "init_overlay",
+      "address": "0x80159F00",
+      "size": 324,
+      "target_sha256": "5460bfc49b857e6d341f2582c8fb4b266403e6c988ff4be8ddc9c48b0d053173",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1688",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gUseStringTable": "0x801386A4",
+        "iLevelDatGetShort": "0x801594F4",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x1688 (0x80159F00), 324 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileUseStrings. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan of INIT.OVL:0x1688: 4/81 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileLockStrings",
+      "scope": "init_overlay",
+      "address": "0x8015A044",
+      "size": 260,
+      "target_sha256": "efa667af57a9ba407bfb94822ca83ac797c9de719f989ff33a164ee2ea081533",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x17CC",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gLockedStringTable": "0x80138680",
+        "iLevelDatGetShort": "0x801594F4",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x17CC (0x8015A044), 260 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileLockStrings. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan of INIT.OVL:0x17CC: 9/65 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileObjectStrings",
+      "scope": "init_overlay",
+      "address": "0x8015A148",
+      "size": 260,
+      "target_sha256": "8509ff2867263efe328ed112cb7bf10c5bb35c301a62a8c5f35f996dcec4cc3a",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x18D0",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gObjectStringTable": "0x8012C758",
+        "iLevelDatGetShort": "0x801594F4",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x18D0 (0x8015A148), 260 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileObjectStrings. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan of INIT.OVL:0x18D0: 9/65 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileNpcStrings",
+      "scope": "init_overlay",
+      "address": "0x8015A24C",
+      "size": 288,
+      "target_sha256": "1aeaf872531806c2908784c5177295251a9cbc2f9d515f4f4aa95f1a3a1c4f34",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x19D4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gSpecialNPCTable": "0x80134908",
+        "iLevelDatGetShort": "0x801594F4",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x19D4 (0x8015A24C), 288 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileNpcStrings. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. One local register hint (register int32_t n __asm__(\"$20\")) keeps the entry count in s4 as in retail and emits no instructions; documented in the source. Masked PsyQ 4.4 scan of INIT.OVL:0x19D4: 9/72 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileUseObjectSounds",
+      "scope": "init_overlay",
+      "address": "0x8015A36C",
+      "size": 308,
+      "target_sha256": "04d5e3b3fcdddfa211c6ecbe187620978ba9d21c8f9a5bcd74f50958a2746523",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1AF4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gObjectSoundTable": "0x8012C77C",
+        "iLevelDatGetShort": "0x801594F4",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x1AF4 (0x8015A36C), 308 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileUseObjectSounds. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan of INIT.OVL:0x1AF4: 4/77 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileAmbientObjectSounds",
+      "scope": "init_overlay",
+      "address": "0x8015A4A0",
+      "size": 284,
+      "target_sha256": "fecd098e2ff7883757be588cc70f60e8abe5f7c5f1071ed4f68c57452c93ed50",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1C28",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8016A3D0": "0x8016A3D0",
+        "iLevelDatGetShort": "0x801594F4",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x1C28 (0x8015A4A0), 284 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileAmbientObjectSounds. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. One local register hint (register int32_t n __asm__(\"$20\")) keeps the entry count in s4 as in retail and emits no instructions; documented in the source. Masked PsyQ 4.4 scan of INIT.OVL:0x1C28: 9/71 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileEOLMSounds",
+      "scope": "init_overlay",
+      "address": "0x8015A890",
+      "size": 220,
+      "target_sha256": "d6cd660a0c24c0c8776835a59333e5b6ab362b9245f7bfcd356405f01e063bb7",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x2018",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gLevelEOLMSounds": "0x80134E68",
+        "iLevelDatGetShort": "0x801594F4",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x2018 (0x8015A890), 220 bytes, whole allocation; gate PASS (refs=1). Name from the January 2000 SYPHON.MAP init.text order: the retail INIT run iLevelDatGetShort/iLevelDatGetLong (published rows at 0x801594F4/0x80159530) ... iLevFileFootSounds (init_01D44), iLevFileInitSounds, iLevFileSOLMSounds (published) lines up one-for-one with the prototype map, so this routine is iLevFileEOLMSounds. Ported from the SF3 overlay matcher branch (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl 30b5d14 / 9d6bfe9, written there from SF3 retail), relinked to SF2 symbols; exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan of INIT.OVL:0x2018: 4/55 words, not SDK. Not in any held or closed set."
     }
   ]
 }
