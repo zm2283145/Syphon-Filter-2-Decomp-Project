@@ -41949,6 +41949,48 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name snd_MIDINoteOn (prototype 0x800FBE6C, exact masked-body match). Rebuilds all 1,004 retail bytes with gcc-2.8.1-psx --dont-force-G0 --mfhi-load-hazard (both flags already authenticated on 989snd rows; --mfhi-load-hazard on snd_SetMIDIStreamVolumePan); gate PASS; not SDK (3/251); not held."
+    },
+    {
+      "name": "iInterfaceThreatBlink",
+      "scope": "main_core",
+      "address": "0x8005859C",
+      "size": 776,
+      "target_sha256": "4f13ffb56e56ce33ef5b11235ea52870009297f435fcea402e1677e9e1edc8b4",
+      "source_path": "src/recovered/sf2_claude_main_r18.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "gSystemTick": "0x8011F668",
+        "iFadeColor": "0x80057638",
+        "iInterpColor": "0x800576A8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iInterfaceThreatBlink (prototype 0x80057E78, exact masked-body match). Rebuilds all 776 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=gSystemTick; gate PASS; not SDK (4/194); not held."
+    },
+    {
+      "name": "iInterfaceThreatMaxFlash",
+      "scope": "main_core",
+      "address": "0x800581DC",
+      "size": 960,
+      "target_sha256": "b02dc3494c0aa5baa6fb47feb837d37885b191fb6afea6323f56fd30c7c76d48",
+      "source_path": "src/recovered/sf2_claude_main_r18.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x800128A4",
+        "ratan2": "0x800F02AC",
+        "rcos": "0x800F64D4",
+        "rsin": "0x800F6574",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iInterfaceThreatMaxFlash (prototype 0x80057AB8, exact masked-body match). Rebuilds all 960 retail bytes with gcc-2.7.2-psx --expand-div; gate PASS; not SDK (0/240); not held."
     }
   ]
 }
