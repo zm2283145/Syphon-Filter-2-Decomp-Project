@@ -263,7 +263,6 @@ void InitFunction_037B0(void)
     int16_t i;
     struct Marker { uint32_t magic; } *mem;
     struct Marker *mem2;
-    struct ModelInfo *p;
 
     if (InitGlobal_80168AE4 && !EGSHogGetBlockByName(sf_level_permanent_hog_word, InitGlobal_80168AE4, &model))
         EGSDisplayRegisterInfraredModel(model);
