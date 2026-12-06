@@ -40742,6 +40742,30 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x8001DA48 (6172 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_sector.s (GNU as -march=r3000). Counted in the retail bytes: 146 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 66 arithmetic writes to $at, 115 GTE cop2 transfers/commands; frame of 108 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
       "source_provenance": "SYPHON.MAP name by position (EGSDisplaySortSector, prototype 0x8001D4CC, after gCollidePolys), as SF3 names its copy. Same routine as SF3 src/asm/egs_display_sort_sector.s (SF3 0x8001E07C, 6308 bytes) and SF1 src/asm/iegs_display_800d40a4.s (5504 bytes), both hand-written assembly matches. As in SF3, the retail report splits the block at 0x8001EAFC, an internal entry (iegsSortSectorPart2, name as in SF3, a guess) that is reached by branches from the first part and called from 0x800EBD84, so the whole 0x8001DA48-0x8001F264 block is one source file. Internal code addresses (0x8001DA84, 0x8001E6AC) and the callee at 0x8001125C are loaded as absolute lui/addiu constants exactly as in retail. Real code: jal from 0x8001D010 (entry) and from 0x800EBD84 (internal entry iegsSortSectorPart2 = 0x8001EAFC). Claude MAIN matcher round 4; assembly credit only."
+    },
+    {
+      "name": "ReadController",
+      "scope": "main_core",
+      "address": "0x80021898",
+      "size": 2204,
+      "target_sha256": "f3ef94840433f969c2b4ceee500c0f5730bbe7266bf06d6e8fc0be09373d3bf1",
+      "source_path": "src/recovered/sf2_claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011EDB8": "0x8011EDB8",
+        "D_8011F50C": "0x8011F50C",
+        "PadGetState": "0x800F5888",
+        "PadInfoMode": "0x800F5954",
+        "PadSetAct": "0x800F5B58",
+        "PadSetActAlign": "0x800F5B20",
+        "gControllerSendBuf": "0x8011F508",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name ReadController by neighbour anchors (3 votes; prototype 0x800211F4 after EGSDeviceControllerInit). Same routine as SF1 sub_800D7AEC (2192 bytes, exact C in SF1); SF2 adds the port-group index for the actuator flag/table and clamps sticks with a separate temporary. Authored C rebuilds all 2204 retail bytes with gcc-2.7.2-psx, assembler -G8 --dont-force-G0 (the SF1 row's flags); gate PASS; not SDK (5/551)."
     }
   ]
 }
