@@ -42112,6 +42112,152 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "No map name (sits between snd_GetTickRate and snd_PanSweepEventProc). Rebuilds all 1020 retail bytes with gcc-2.8.1-psx -G8 --dont-force-G0 --expand-div; gate PASS; not SDK (0/255); not held."
+    },
+    {
+      "name": "EGSMathINT_SolveLinear2VectorEquationForParameters",
+      "scope": "main_core",
+      "address": "0x80023CF0",
+      "size": 324,
+      "target_sha256": "25126a3401e123048e4d51430840effaf0d8302af9d69019402dddb3c57886bf",
+      "source_path": "src/recovered/sf2_claude_main_r20.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathINT_Solve2LinearEquationsIn2Unknowns": "0x80023508",
+        "OuterProduct0": "0x800F1104",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name EGSMathINT_SolveLinear2VectorEquationForParameters (prototype 0x80023A38, exact masked-body match). Rebuilds all 324 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (5/81); not held."
+    },
+    {
+      "name": "iMovementGobjTurn",
+      "scope": "main_core",
+      "address": "0x8006B720",
+      "size": 804,
+      "target_sha256": "7a272411d15a5ebb17a023cfc9a66977539bc103e986384fc701e2e7f98eacad",
+      "source_path": "src/recovered/sf2_claude_main_r21.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "JoystickGobjTurn": "0x80055728",
+        "gPlayerInfo": "0x8012A574",
+        "memset": "0x800F4190",
+        "ratan2": "0x800F02AC",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iMovementGobjTurn (exact masked-body match). Rebuilds all 804 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (7/201); not held."
+    },
+    {
+      "name": "ObjectSetSectorLighting",
+      "scope": "main_core",
+      "address": "0x800479A4",
+      "size": 428,
+      "target_sha256": "cee83224e3cc1e736bbd9fe8dcb0c69cd3ca100bc0540dc6ddcbc87698df21e0",
+      "source_path": "src/recovered/sf2_claude_main_r21.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetSectorLightArray": "0x80010418",
+        "EGSDisplayKillAnimatedLight": "0x8001035C",
+        "EGSDisplaySectorLight": "0x80010444",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "gTerrSector": "0x8011F680",
+        "gTerrSectorCount": "0x8011F660",
+        "gameObjectsInfo": "0x8011EEF8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ObjectSetSectorLighting (exact masked-body match). Rebuilds all 428 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/107); not held."
+    },
+    {
+      "name": "ObjectTeleportPlayer",
+      "scope": "main_core",
+      "address": "0x80047E3C",
+      "size": 728,
+      "target_sha256": "b8fb219346628db08f1ecb86f7ceb6ce78b8e2cf7a93051a60a7e480c0c9c245",
+      "source_path": "src/recovered/sf2_claude_main_r21.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025620",
+        "MovementGobjGetPivotPointHeightAboveLowestPoint": "0x8006601C",
+        "ObjectIDGetOrientation": "0x80044090",
+        "ObjectIDGetPosition": "0x80043F24",
+        "ObjectMatchToRefIDByCatID": "0x80045B98",
+        "TerrainZoom": "0x800A3860",
+        "TerrainZoomAndOrient": "0x800A3914",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerCameraF8": "0x8012A654",
+        "objIDGetInitOrientation": "0x80044044",
+        "objIDGetInitPosition": "0x80043ED8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ObjectTeleportPlayer (prototype 0x80047ad4, masked-body ratio 0.865). Rebuilds all 728 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/182); not held."
+    },
+    {
+      "name": "sf_func_800182E0",
+      "scope": "main_core",
+      "address": "0x800182E0",
+      "size": 580,
+      "target_sha256": "3395ed8e1e81c3212372025c9b1d046d362c688df13e071acf257520a3182ddd",
+      "source_path": "src/recovered/sf2_claude_main_r22.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "OuterProduct0": "0x800F1104",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "No SYPHON.MAP symbol (authored sf_func name). Called by EGSDisplayGMDFindAndApply 0x80018524. Rebuilds all 580 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/145); heldchk lists 0x800182E0 only because the held row EGSDisplayGMDFindAndApply links to it (linker_symbols), not as a held row itself."
+    },
+    {
+      "name": "sf_func_8007B74C",
+      "scope": "main_core",
+      "address": "0x8007B74C",
+      "size": 692,
+      "target_sha256": "097ae2cc3750e620fb8397fdbdfef2f19994976c75f4ca9f9afe5537c0ab131b",
+      "source_path": "src/recovered/sf2_claude_main_r22.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "npcGrenadeLandedCheck": "0x8011F8B0",
+        "npcIsPosInThisDirection": "0x80077C00",
+        "npcPos": "0x801340C4",
+        "npcRequestKneelRelease": "0x80079E7C",
+        "pathInfo": "0x8011F848",
+        "pcPos": "0x801340B4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "No SYPHON.MAP symbol (authored sf_func name). Rebuilds all 692 retail bytes with gcc-2.7.2-psx (--dont-force-G0, gPlayerInfo as an absolute extern); gate PASS; not SDK (4/173); not held."
+    },
+    {
+      "name": "iSniperClearMode",
+      "scope": "main_core",
+      "address": "0x80048B20",
+      "size": 820,
+      "target_sha256": "4ffaa1a6a420a5a82a03ca028017eaf240da4d7dc7c47ea65c696865e3feb519",
+      "source_path": "src/recovered/sf2_claude_main_r22.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InterfaceSetMode": "0x800609A8",
+        "JoystickSetCamtrollerModeAim": "0x80056440",
+        "JoystickSetCamtrollerModeGrenade": "0x800564E0",
+        "JoystickSetCamtrollerModeLook": "0x800563F0",
+        "JoystickSetCamtrollerModeSniper": "0x80056490",
+        "PlayerRecordGrenadeTargetPointUponManualAimRelease": "0x8003EC00",
+        "iSniperGetHighestSetMode": "0x80048548",
+        "iSniperUpdateMode": "0x80048588",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iSniperClearMode (prototype 0x800487b4, masked-body ratio 0.973). Rebuilds all 820 retail bytes and the 36-byte jump table with gcc-2.7.2-psx; gate PASS; not SDK (4/205); not held.",
+      "rdata_address": "0x8010A36C",
+      "rdata_sha256": "0d9b0ed85a8fa63fcfba378882e7d0b3ced33800aa8b66c44d523d32b19aa79a"
     }
   ]
 }
