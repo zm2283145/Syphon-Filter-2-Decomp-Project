@@ -97,3 +97,32 @@ void OBJ_HELI_1A40(uint8_t *gobj)
         }
     }
 }
+
+/* AUTHORED name: OBJ_HELI.BNR +0x0568 (no SYPHON.MAP symbol). Destroys the referenced object when it is alive and not the caller; bal callers +0x790, +0x7A4. */
+void OBJ_HELI_0568(uint8_t *attacker, uint8_t *gobj, int32_t unused, int32_t ref)
+{
+    extern uint8_t *ObjectMatchToRefID(int32_t id, int16_t ref);
+    extern void DamageGOBJDestroy(uint8_t *gobj, uint8_t *attacker, int32_t type);
+    uint8_t *target = ObjectMatchToRefID(*(int16_t *)(gobj + 2), ref);
+    if (*(int16_t *)(target + 2) != *(int16_t *)(gobj + 2)
+        && *(int16_t *)(*(uint8_t **)(target + 0x18) + 8) > 0)
+        DamageGOBJDestroy(target, attacker, 16);
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1C08 (no SYPHON.MAP symbol). Moving-object kill of a player (gNotKilledByMovingObject bookkeeping); bal caller +0x318. */
+void OBJ_HELI_1C08(uint8_t *attacker, uint8_t *gobj)
+{
+    extern uint8_t gNotKilledByMovingObject;
+    extern uint8_t D_8011F68C;
+    extern uint8_t *gPlayerInfo;
+    extern uint8_t *sf_gPlayer2Info;
+    extern void DamageGOBJDestroy(uint8_t *gobj, uint8_t *attacker, int32_t type);
+    if (gNotKilledByMovingObject) {
+        if (gobj == gPlayerInfo || gobj == sf_gPlayer2Info) {
+            gNotKilledByMovingObject = 0;
+            if (D_8011F68C)
+                D_8011F68C = 2;
+        }
+        DamageGOBJDestroy(gobj, attacker, 18);
+    }
+}

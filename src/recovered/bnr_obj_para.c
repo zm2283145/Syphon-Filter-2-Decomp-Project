@@ -9,7 +9,7 @@
 void OBJ_PARA_01BC(void)
 {
     extern int32_t D_8011F67C;
-    extern int32_t D_8011F644;
+    extern SfAddress D_8011F644;
     D_8011F67C = 0;
     D_8011F644 = 0;
 }
@@ -63,4 +63,21 @@ int32_t OBJ_PARA_2410(uint8_t *path, int32_t mode, int32_t index)
         return *(int8_t *)(path + index * 12 + 8);
     }
     return -1;
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x01D4 (no SYPHON.MAP symbol). Chute init: state reset (via +0x2A8), movement/physics init, list add; bal caller +0x190. */
+void OBJ_PARA_01D4(uint8_t *chute)
+{
+    extern SfAddress D_8011F644;
+    extern void OBJ_PARA_02A8(uint8_t *chute, int32_t state);
+    extern void MovementGobjInit(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d);
+    extern void PhysicsGobjBasicInit(uint8_t *gobj, int32_t a, int32_t b);
+    chute[1] &= 0x7F;
+    OBJ_PARA_02A8(chute, 0);
+    *(int32_t *)(chute + 4) = *(int32_t *)(*(uint8_t **)(chute + 8) + 16);
+    *(int32_t *)(chute + 12) = 0;
+    MovementGobjInit(chute, 0, 0, 0, 0);
+    PhysicsGobjBasicInit(chute, 0x1000, 1);
+    (*(uint8_t **)(chute + 12))[0x102] = 0;
+    EGSListAdd(&D_8011F644, (uint32_t)(uintptr_t)chute);
 }

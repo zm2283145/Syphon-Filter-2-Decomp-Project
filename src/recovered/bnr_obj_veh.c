@@ -114,3 +114,36 @@ void OBJ_VEH_227C(uint8_t *gobj)
         }
     }
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x2394 (no SYPHON.MAP symbol). Fire sound / particle stop by flags (calls +0x227C, +0x24C4); bal caller +0x3E0. */
+void OBJ_VEH_2394(uint8_t *gobj, int32_t flags)
+{
+    extern void ObjectSmallFireSndStop(uint8_t *gobj);
+    extern void OBJ_VEH_227C(uint8_t *gobj);
+    extern void OBJ_VEH_24C4(uint8_t *gobj);
+    if (!(flags & 8)) {
+        if (*(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48) != -1)
+            ObjectSmallFireSndStop(gobj);
+        else
+            OBJ_VEH_227C(gobj);
+    } else
+        OBJ_VEH_24C4(gobj);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x2520 (no SYPHON.MAP symbol). Same body as OBJ_HELI_1C08; bal caller +0x49C. */
+void OBJ_VEH_2520(uint8_t *attacker, uint8_t *gobj)
+{
+    extern uint8_t gNotKilledByMovingObject;
+    extern uint8_t D_8011F68C;
+    extern uint8_t *gPlayerInfo;
+    extern uint8_t *sf_gPlayer2Info;
+    extern void DamageGOBJDestroy(uint8_t *gobj, uint8_t *attacker, int32_t type);
+    if (gNotKilledByMovingObject) {
+        if (gobj == gPlayerInfo || gobj == sf_gPlayer2Info) {
+            gNotKilledByMovingObject = 0;
+            if (D_8011F68C)
+                D_8011F68C = 2;
+        }
+        DamageGOBJDestroy(gobj, attacker, 18);
+    }
+}
