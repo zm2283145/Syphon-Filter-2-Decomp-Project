@@ -40831,6 +40831,26 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "SYPHON.MAP name by neighbour anchors (10 votes). Same routine as SF1 iMovementGobjUpdateExtendedBodyInfo (484 bytes, exact C). Calls 0x80066CD4 (iMovementGobjUpdateCollisionLowestFrame), EGSAnimGetBox and 0x800289F8 (EGSGeometry_GetBoxPoints). Authored C rebuilds all 488 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (1/122)."
+    },
+    {
+      "name": "ssVarSetInfo",
+      "scope": "main_core",
+      "address": "0x800AFB68",
+      "size": 136,
+      "target_sha256": "fc90071c17cd0c5d1df79a0897b74c68742a027b8c3eca33cf05df5a9634d510",
+      "source_path": "src/recovered/sf2_claude_main_r8.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8012A640": "0x8012A640",
+        "sf_level_serial_8012099c": "0x8012099C",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssLevelScript": "0x8011FA04",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name ssVarSetInfo by neighbour anchors (9 votes); lies between ssNpcTrackElevator (0x800AFA4C, 284) and ssLevelDisableNPCs (0x800AFBF0 = 0x800AFB68 + 136). Fresh C (no peer source) rebuilds all 136 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (1/34)."
     }
   ]
 }
