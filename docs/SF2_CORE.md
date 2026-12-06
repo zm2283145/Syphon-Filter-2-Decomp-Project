@@ -3917,10 +3917,18 @@ PsyQ 4.4 library code. Nine `MAIN` routines add **7,400 C bytes** in
 - `(G0)` marks routines built with `--dont-force-G0`.
 - Names come from the January `SYPHON.MAP` or from SF1/SF3 counterparts; every
   body was written and compiled independently against the SF2 bytes.
-- R190 (closed `MENU.OVL` prebody investigation): only `iMenuSetMenu` was later
-  matched, with plain `gcc-2.7.2-psx` and no forced flags or layout exceptions.
-  `iMenuPushMenu`, `iMenuPopMenu` and the prior96 region remain closed and
-  uncredited.
+- R190 (closed `MENU.OVL` prebody investigation): its candidates were `iMenuPopMenu`
+  and `iMenuSetMenu`; `iMenuSetMenu` was later matched, with plain `gcc-2.7.2-psx` and
+  no forced flags or layout exceptions. `iMenuPushMenu` (0x801433C4, 260 B) and the
+  96-byte predecessor of `iMenuSetMenu` (0x8014307C, now `iMenuSetupTextPointers`)
+  were pre-existing credit that the investigation checked against (its records
+  `menu190_predecessor_allocations.json` / `menu190_prebody_closure.json` name them
+  as the exact manifest's previous registered functions); they stay credited.
+  `iMenuPopMenu`'s only recorded blocker was `iMenuPushMenu`'s 12-byte `.text` zero
+  fill (the rest of the closure was a RAM resource stop); it was released on
+  2026-12-06 under the user-approved alignment-fill rule and may be matched like any
+  other routine. (Corrected 2026-12-06; this note earlier said all three stayed
+  closed and uncredited.)
 - The main-code total is **428,996** bytes and the overlay-code total is
   **62,616** bytes.
 
@@ -4274,3 +4282,39 @@ Shared-overlay C (**6,824 bytes**), all `INIT.OVL`, from `claude/sf2-match-ovl` 
 
 - The main-code total is **494,552** bytes (about 59.208%), and the overlay-code
   total is **103,868** bytes.
+
+### Round 20: matcher batches r18-r19 and co11-co12, library audit, R190 records
+
+MAIN authored C (**6,372 bytes**) from `claude/sf2-match-main` r18-r19
+(`src/recovered/sf2_claude_main_r18.c`, `_r19.c`): `iInterfaceThreatBlink` (0x8005859C, 776),
+`iInterfaceThreatMaxFlash` (0x800581DC, 960), `EGSDisplayBuildPoly4FT` (0x80012A84, 372),
+`EGSDisplayRegisterDamage` (0x80016DA4, 908), `particleGlassTexture` (0x8007282C, 680),
+`ParticleUpdateShell` (0x800766E4, 768), `FriendlyGobjGetReferenceY` (0x800A9760, 888) and
+`sf_func_800FAF08` (0x800FAF08, 1,020; an unchanged port of the SF3 989snd routine).
+
+Shared-overlay C (**5,592 bytes**) from `claude/sf2-match-ovl` co11-co12
+(`src/recovered/overlay_claude_co11.c`, `_co12.c`): `INIT.OVL` `INTERACTObjInit`, `LIGHTObjInit`,
+`EGSAnimCreateHMDCache`, `iCmnFileStringTable`, `iLevelLoadDatFileInit` (3,156 bytes) and
+`TITLE.OVL` `title_083E0`, `title_04A18`, `title_0342C` (with its 364-byte jump table),
+`title_0369C`, `title_03AB0` (32-byte jump table), `title_06BB0`, `title_04714` (2,436 bytes).
+`SysInitSound` (INIT 0xFA20) was not taken: its source keeps an unused 32-byte local array only
+for the frame layout, which counts as forcing unless evidence shows the original had it.
+
+Library audit (`tools/audit_library.py`, see [ByteMatch](BYTEMATCH.md)): 15 credited rows were
+PsyQ library code and are no longer credited (**532 bytes**): `MOVIE.OVL` LIBMCRD
+`funcEvSpIOE`, `funcEvSpError`, `funcEvSpTimeout`, `funcEvSpNewcard`, `funcEvSpIOEx`,
+`funcEvSpErrorx`, `funcEvSpTimeoutx`, `funcEvSpNewcardx` (8 x 20 bytes, same-named BIOS
+routines), `UserFuncComplete` (16) and `sf_movie_user_func_step_8014528C` (108, =
+`UserFuncExecute`; both inside the placed USERFUNC module), `MemCardInit` (48), `MemCardStop`
+(64), `MemCardEventStatusPrimary` / `MemCardEventStatusSecondary` (60 each, = BIOS
+`_chk_card_event`), and MAIN `GetSp` (16, LIBAPI `A95/GetSp`, was hand-written assembly). Their
+sources are removed and the nine regional manifests drop them; regional reports are regenerated.
+`snd_CDPosToLong` (0x800F9A94) equals LIBCD `CdPosToInt` but is a sound-code copy (the library
+routine is linked separately at 0x800F836C), as SF1's `CDPosToLong`; the audit records that.
+
+`MenuFunction_00F2C` is renamed `iMenuSetupTextPointers` (rename only, map-order evidence: the
+prototype `SYPHON.MAP` symbol sits exactly 96 bytes before `iMenuSetMenu`, as this routine does in
+retail). `tools/match_shared.py` now requires per-symbol evidence for overlay link-time constants.
+
+- The main-code total is **500,908** bytes (about 59.969%; +6,372 C bytes, -16 bytes of de-credited GetSp assembly), with **34,620**
+  hand-written-assembly bytes, and the overlay-code total is **108,944** bytes (+5,592, -516 de-credited MOVIE library bytes).
