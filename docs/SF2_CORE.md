@@ -3926,8 +3926,8 @@ PsyQ 4.4 library code. Nine `MAIN` routines add **7,400 C bytes** in
   as the exact manifest's previous registered functions); they stay credited.
   `iMenuPopMenu`'s only recorded blocker was `iMenuPushMenu`'s 12-byte `.text` zero
   fill (the rest of the closure was a RAM resource stop); it was released on
-  2026-12-06 under the user-approved alignment-fill rule and may be matched like any
-  other routine. (Corrected 2026-12-06; this note earlier said all three stayed
+  2026-12-06 under the user-approved alignment-fill rule and was later matched on its
+  own 160 bytes (round 21; this single routine, no pad flag). (Corrected 2026-12-06; this note earlier said all three stayed
   closed and uncredited.)
 - The main-code total is **428,996** bytes and the overlay-code total is
   **62,616** bytes.
@@ -4318,3 +4318,32 @@ retail). `tools/match_shared.py` now requires per-symbol evidence for overlay li
 
 - The main-code total is **500,908** bytes (about 59.969%; +6,372 C bytes, -16 bytes of de-credited GetSp assembly), with **34,620**
   hand-written-assembly bytes, and the overlay-code total is **108,944** bytes (+5,592, -516 de-credited MOVIE library bytes).
+
+### Round 21: matcher batches r20-r22 and co13-co14
+
+MAIN authored C (**4,376 bytes**) from `claude/sf2-match-main` r20-r22
+(`src/recovered/sf2_claude_main_r20.c`, `_r21.c`, `_r22.c`):
+`EGSMathINT_SolveLinear2VectorEquationForParameters` (0x80023CF0, 324), `iMovementGobjTurn`
+(0x8006B720, 804), `ObjectSetSectorLighting` (0x800479A4, 428), `ObjectTeleportPlayer`
+(0x80047E3C, 728), `sf_func_800182E0` (0x800182E0, 580), `sf_func_8007B74C` (0x8007B74C, 692)
+and `iSniperClearMode` (0x80048B20, 820, with its 36-byte jump table). `sf_func_800182E0` is only
+named in the linker symbols of a closed held row; it is not itself held and does not overlap it.
+
+Shared-overlay C (**7,296 bytes**) from `claude/sf2-match-ovl` co13-co14
+(`src/recovered/overlay_claude_co13.c`, `_co14.c`): `INIT.OVL` `ScriptInit`, `LevelLoadWorldBin`,
+`SysInitSound`, `ClearHeapBelow`, `iLevFileTextures`, `iLevFileBriefing`, `iLevFileObjectives`,
+`iLevFileSubobjectives` (4,448 bytes); `TITLE.OVL` `iCardCheckError` (with 64 bytes of jump
+tables), `iModifyMpPlayer`, `title_06D34`, `title_048A0` (1,940 bytes); `MENU.OVL`
+`iMenuPopMenu`, `iMenuVolumeSfx`, `iMenuSetOption` (908 bytes).
+- `iMenuPopMenu` (0x801434C8, 160) is the R190 routine released under the alignment-fill rule;
+  it is exact at its own 160 bytes.
+- `ClearHeapBelow` (0x8015CF84, 104) loads the link-time constant 0x11B90 (72,592, the byte
+  size of retail `BIN/INIT.OVL`) through `absolute_symbols` with per-symbol evidence.
+- `SysInitSound` (0x80168298, 944) keeps `char vhName[32]`, unused in SF2: the SF1 prototype
+  `SysInitSound` uses that 32-byte buffer at sp+0x10 for its bank-name rewrite, and SF3 retail
+  keeps the same frame, so the buffer is the original's leftover, not a dummy.
+- Matcher cleanups with no byte change: `overlay_claude_co7.c` loses three `volatile` casts and
+  three register hints, and `overlay_claude_co4.c` / `_co5.c` lose unused locals.
+
+- The main-code total is **505,284** bytes (about 60.493%), and the overlay-code total is
+  **116,240** bytes.
