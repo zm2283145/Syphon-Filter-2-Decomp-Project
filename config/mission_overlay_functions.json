@@ -3276,6 +3276,112 @@
         "gameObjectsModelInfo": "0x8011F59C",
         "open": "0x8010628C"
       }
+    },
+    {
+      "name": "LABS1DelouseSmokeAction",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 468,
+      "target_sha256": "555360609b494b22c9324a4981da7a41abd2484f0b0a5a5a887f0602719f7a0a",
+      "source_path": "src/recovered/mission_claude_co30.c",
+      "target_file": "MISSION/LABS1.OVL",
+      "target_file_sha256": "bc8313268e1135da2caf88db7c0f88f8601fc45f419ad102b09f2e92903524fd",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticleFindGroup": "0x80070934",
+        "gExeTick": "0x8011F604",
+        "mLabs1Shade_260": "0x8014BBB0",
+        "mLabs1Size_25E": "0x8014BBAE",
+        "mLabs1Speed_25C": "0x8014BBAC",
+        "mLabs1Tick_258": "0x8014BBA8",
+        "mLabs1Value_262": "0x8014BBB2",
+        "rsin": "0x800F6574"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "OBJ_PARA_0450",
+      "scope": "mission_overlay",
+      "address": "0x80180450",
+      "size": 360,
+      "target_sha256": "cc3916e1d8d145116c3df1ae8f4db60867ad9760492bb659dc8e46f06504df79",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x450",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_PARA_05B8,OBJ_PARA_08C0",
+        "--module-base-symbols=OBJ_PARA_D_2A78"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "MovementAddGobj": "0x80066B54",
+        "OBJ_PARA_05B8": "0x801805B8",
+        "OBJ_PARA_08C0": "0x801808C0",
+        "OBJ_PARA_D_2A78": "0x80182A78",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x80180000"
+      }
+    },
+    {
+      "name": "OBJ_PARA_02D4",
+      "scope": "mission_overlay",
+      "address": "0x801802D4",
+      "size": 380,
+      "target_sha256": "b92a04b40ddd86ff8370627061bd5452520a3a00d0e9a91db703c4be9065d61f",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x2D4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_PARA_02A8,OBJ_PARA_1F8C"
+      ],
+      "linker_symbols": {
+        "D_8011F6EC": "0x8011F6EC",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "OBJ_PARA_02A8": "0x801802A8",
+        "OBJ_PARA_1F8C": "0x80181F8C",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gameObjectsModelInfo": "0x8011F59C"
+      }
+    },
+    {
+      "name": "OBJ_ELEV_05C8",
+      "scope": "mission_overlay",
+      "address": "0x801805C8",
+      "size": 384,
+      "target_sha256": "6e129d1c4d0b463b2dbed349c07628c80ccf39f1385ba8e3b80721e3d1ee3ed0",
+      "source_path": "src/recovered/bnr_obj_elev.c",
+      "target_file": "BNR/OBJ_ELEV.BNR",
+      "target_file_sha256": "d72453543ec8a22f1149383e9cd680e4403d160cfdd5f8c2adc51dee6a5e329c",
+      "target_file_offset": "0x5C8",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_ELEV_0748,OBJ_ELEV_07A0,OBJ_ELEV_0990"
+      ],
+      "linker_symbols": {
+        "OBJ_ELEV_0748": "0x80180748",
+        "OBJ_ELEV_07A0": "0x801807A0",
+        "OBJ_ELEV_0990": "0x80180990",
+        "PathHandleEx": "0x80039ECC",
+        "SysPostMessage": "0x8002AC88",
+        "gExeTick": "0x8011F604",
+        "gPathData_80114010": "0x80114010"
+      }
     }
   ]
 }
