@@ -41194,6 +41194,99 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "SYPHON.MAP name iJoystickUpdateStrafeState (prototype PSRM0135.10 body at 0x80050EA4 is the same code, masked). Fresh C (no peer source) rebuilds all 476 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (3/119)."
+    },
+    {
+      "name": "iSniperGetLOSPoint_800497A8",
+      "scope": "main_core",
+      "address": "0x800497A8",
+      "size": 408,
+      "target_sha256": "3ad6764f094f06b21a7c4e6cfc3b0f6bd5566b264f6b553cbc68c842e0a4079a",
+      "source_path": "src/recovered/sf2_claude_main_r11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_PointProjectOnPlane": "0x80027DE4",
+        "GameCameraGetTargetPosition": "0x800314B0",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "camera": "0x8011F770",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "No SYPHON.MAP entry (both prototype maps go SniperCheckHits -> SniperCheckLOS; this 408-byte retail routine sits between them), so the name is authored with the SF2 address. Fresh C rebuilds all 408 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (5/102)."
+    },
+    {
+      "name": "iGameCameraVector_CameraRelativeToWorldRelative",
+      "scope": "main_core",
+      "address": "0x800311F8",
+      "size": 508,
+      "target_sha256": "547297aa17301fc98cb40111bf7772033fdedfc5a0c8fc5894a035f3a2750a2d",
+      "source_path": "src/recovered/sf2_claude_main_r11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_AngleToVectorYX": "0x80027A90",
+        "EGSMathFIXMul": "0x80010654",
+        "camera": "0x8011F770",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iGameCameraVector_CameraRelativeToWorldRelative (prototype PSRM0135.10 body at 0x800314F8 is the same code, masked). Fresh C rebuilds all 508 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (3/127)."
+    },
+    {
+      "name": "iGameCameraUpdateTargetOffsetAngle",
+      "scope": "main_core",
+      "address": "0x80032FBC",
+      "size": 748,
+      "target_sha256": "580e98a82c8f41173e953aa5d0d111869c43e54df06b235fdd6be223c29d2ca7",
+      "source_path": "src/recovered/sf2_claude_main_r11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002F208",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x80027828",
+        "EGSGeometry_VectorAlignAlongPlane": "0x80027F90",
+        "GameCameraCurrentModeGetDefaultPitchAngle": "0x8003608C",
+        "GameCameraGetTargetOrientation": "0x80031610",
+        "sf_iGameCameraUpdateTargetOffset_default_8010940c": "0x8010940C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iGameCameraUpdateTargetOffsetAngle (prototype PSRM0135.10 body at 0x800332BC is the same code, masked). Fresh C rebuilds all 748 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (4/187)."
+    },
+    {
+      "name": "GameCameraUpdateLeadAndWatchOffsets",
+      "scope": "main_core",
+      "address": "0x80032C38",
+      "size": 900,
+      "target_sha256": "dc2cda5bc725c8ff4cf189aad7a70c3a65344915c3e54fad619ee5c1b47e54bd",
+      "source_path": "src/recovered/sf2_claude_main_r11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "FriendlyGobjGetReferenceY": "0x800A9760",
+        "GameCameraModeGetDefaultLeadOffset": "0x80035FC0",
+        "GameCameraModeGetDefaultWatchOffset": "0x80036008",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name GameCameraUpdateLeadAndWatchOffsets (prototype PSRM0135.10 body at 0x80032F38 is the same code, masked). Fresh C rebuilds all 900 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (4/225)."
+    },
+    {
+      "name": "iGameCameraUpdateTargetBasePosition",
+      "scope": "main_core",
+      "address": "0x80033F9C",
+      "size": 916,
+      "target_sha256": "3192244c82611c2341ea9e6f1bc947ec326cb9dae726f1c1b0fb95fd2e3f40c9",
+      "source_path": "src/recovered/sf2_claude_main_r11.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002F208",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "RotMatrixYXZ": "0x800F6B68",
+        "memset": "0x800F4190",
+        "sf_iGameCameraUpdateTargetOffset_default_8010940c": "0x8010940C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iGameCameraUpdateTargetBasePosition (prototype PSRM0135.10 body at 0x8003424C is the same code, masked). Fresh C rebuilds all 916 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (5/229)."
     }
   ]
 }
