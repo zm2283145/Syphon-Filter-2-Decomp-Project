@@ -4248,3 +4248,29 @@ Shared-overlay C (**2,428 bytes**) from `claude/sf2-match-ovl` co6-co7: TITLE
 
 - The main-code total is **487,216** bytes (about 58.330%), with **34,636**
   hand-written-assembly bytes, and the overlay-code total is **97,044** bytes.
+
+### Round 19: matcher batches r16-r17 and co8-co10
+
+MAIN authored C (**7,336 bytes**) from `claude/sf2-match-main` r16-r17
+(`src/recovered/sf2_claude_main_r16.c`, `_r17.c`):
+`iGameCameraFixUpLastPathPointOfScriptedCamera` (0x80037954, 1,080),
+`snd_StartVoiceAllocation` (0x800FCEA8, 376), `ParticleFree` (0x8006CB4C, 720),
+`ParticleUpdateMovement` (0x80074DA0, 844), `ParticleDisplayLine` (0x80075134, 856),
+`ParticleDisplayPolyFlat` (0x8007548C, 968), `ParticleExplosion` (0x80070520, 688),
+`ParticleInitEffectTexture` (0x8006FF6C, 800) and `snd_MIDINoteOn` (0x800FE4F8, 1,004).
+The four particle routines ported from SF3 are rebuilt exactly at their SF2 addresses;
+no row needs a register hint, `volatile` or alignment fill.
+
+Shared-overlay C (**6,824 bytes**), all `INIT.OVL`, from `claude/sf2-match-ovl` co8-co10
+(`src/recovered/overlay_claude_co8.c`, `_co9.c`, `_co10.c`): `GENObjInit`,
+`iProgressSetValue`, `iPlayerCollisionInit`, `iLevelLoadDatFile`, `iLoadCommonDatFile`,
+`iLevelLoadStringDatFile`, `AllocateGOBJ`, `FinishSettingUpGameObjects`,
+`LevelSpecificInit`, `ParticleInit`, `iLevFileMovieData`, `InitFunction_089DC`,
+`InitFunction_0EDC0`, `iFinishAssociatedFireInit`, `SOUNDObjInit`,
+`iObjectAssociatedFireObjectModelCheck`, `iCmnFileItemStringTable`, `FindMasterAnim` and
+`WeaponInit` (19 routines). Four documented register hints are used in three of them
+(`iLoadCommonDatFile`, `iLevelLoadStringDatFile`, `InitFunction_089DC`). The closed
+`EGSDisplaySortHMD` hold was not taken from the matcher branch.
+
+- The main-code total is **494,552** bytes (about 59.208%), and the overlay-code
+  total is **103,868** bytes.

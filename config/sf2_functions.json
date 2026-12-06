@@ -41726,6 +41726,234 @@
       "rdata_sha256": "47cd9d154ba17f034b85aee88f78d7a48f64d567ace234882346688f00c1675e",
       "source_path": "src/recovered/sf2_egsdevice_controller_vibrate.c",
       "evidence": "SYPHON.MAP names EGSDeviceControllerVibrate; retail 0x80022428, 348 bytes, with its 5-entry switch table at 0x801088AC (20 bytes, checked by hash; the assembler's trailing zero fill is dropped as for every .rdata row). Authored C rebuilds all 348 bytes with gcc-2.7.2-psx and default flags; whole allocation bounded by retail neighbours (the next allocation is the matched ServiceCallbacks at 0x80022584; the gate flags only its next-start heuristic); masked PsyQ 4.4 scan not SDK. include/sf/recovered.h declared it void, but retail returns 6 or 7 (move v0 at both exits); the prototype now returns int32_t and all 11 matched callers (SysSaveScreen, SysReallyHalt, SysHalt, SysStartLevel, SysStatePush, SysStatePop, RestoreIRMode, GameSysEOL, SysPlayMovieCB, LevelDoEOL, sf_func_8003B5FC) still rebuild exactly."
+    },
+    {
+      "name": "iGameCameraFixUpLastPathPointOfScriptedCamera",
+      "scope": "main_core",
+      "address": "0x80037954",
+      "size": 1080,
+      "target_sha256": "0281911d8528edbc4ead2d28644ca035c8d63f6a95c3a9d97a0c71cf4b8311b2",
+      "source_path": "src/recovered/sf2_claude_main_r16.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F0F4C",
+        "D_801094A0": "0x801094A0",
+        "EGSFrameTransformVector": "0x800256B0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GameCameraGobjGetDefaultFrameOffset": "0x80031838",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "RotMatrixYXZ": "0x800F6B68",
+        "func_800B4BE4": "0x800B4BE4",
+        "gameObjectsInfo": "0x8011EEF8",
+        "memset": "0x800F4190",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iGameCameraFixUpLastPathPointOfScriptedCamera (prototype 0x80037AF0, exact masked-body match, PROTONAMES.md). Rebuilds all 1,080 retail bytes with gcc-2.7.2-psx (no flags, no register hints, no volatiles); gate PASS; not SDK (12/270); not held."
+    },
+    {
+      "name": "snd_StartVoiceAllocation",
+      "scope": "main_core",
+      "address": "0x800FCEA8",
+      "size": 376,
+      "target_sha256": "875e260e10491790e0bdaf5d1c8c5262641bf78a3db01629adba5fa6e5579d78",
+      "source_path": "src/recovered/sf2_claude_main_r16.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gChannelStatus": "0x801412C0",
+        "snd_GetTick": "0x80104D30",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name snd_StartVoiceAllocation (prototype 0x800FA81C, exact masked-body match). Rebuilds all 376 retail bytes with gcc-2.8.1-psx --dont-force-G0 (the 989snd rows' profile); gate PASS; not SDK (8/94); not held."
+    },
+    {
+      "name": "ParticleFree",
+      "scope": "main_core",
+      "address": "0x8006CB4C",
+      "size": 720,
+      "target_sha256": "87e0539816f46ab16768e49b1155d4525967a41f9b0132579771298cd416890e",
+      "source_path": "src/recovered/sf2_claude_main_r16.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "D_8011F7C0": "0x8011F7C0",
+        "D_8011F800": "0x8011F800",
+        "D_8012FC9C": "0x8012FC9C",
+        "camera": "0x8011F770",
+        "fireLightGroup": "0x8011F818",
+        "gMultiPlayerFlag": "0x8011F624",
+        "main": "0x80029624",
+        "numActiveParticles": "0x8011F808",
+        "particleDeletePoly": "0x8006C8E8",
+        "particleGroupDelete": "0x8006C864",
+        "particleGroupPool": "0x8011F80C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleFree (prototype 0x8006BF70, exact masked-body match). Rebuilds all 720 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=gMultiPlayerFlag; gate PASS; not SDK (6/180); not held."
+    },
+    {
+      "name": "ParticleUpdateMovement",
+      "scope": "main_core",
+      "address": "0x80074DA0",
+      "size": 844,
+      "target_sha256": "f3acc2bc2cee7bace13e7f715fa88d56e838df2fdaae72af925d0e5133c04a61",
+      "source_path": "src/recovered/sf2_claude_main_r16.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=D_801332FC,D_80133304,gGobjArray"
+      ],
+      "linker_symbols": {
+        "D_801332FC": "0x801332FC",
+        "D_80133304": "0x80133304",
+        "ParticleShatter": "0x80074B98",
+        "gGobjArray": "0x8011EEFC",
+        "player2UpdateFlag": "0x8011F7F8",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleUpdateMovement (prototype 0x80073F7C, exact masked-body match). Rebuilds all 844 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=D_801332FC,D_80133304,gGobjArray; gate PASS; not SDK (0/211); not held."
+    },
+    {
+      "name": "ParticleDisplayLine",
+      "scope": "main_core",
+      "address": "0x80075134",
+      "size": 856,
+      "target_sha256": "8392842378d6e320985abcb0bf32c853b82289304416d544ddb81a5e0952dbd3",
+      "source_path": "src/recovered/sf2_claude_main_r16.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "ParticleFree": "0x8006CB4C",
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "ParticleUpdateMovement": "0x80074DA0",
+        "camera2Particle": "0x8011F7F4",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gSystemTick": "0x8011F668",
+        "particleUpdatePolyCamera2": "0x800750EC",
+        "player2UpdateFlag": "0x8011F7F8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleDisplayLine (prototype 0x80074310, exact masked-body match). Rebuilds all 856 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=gMultiPlayerFlag; gate PASS; not SDK (4/214); not held."
+    },
+    {
+      "name": "ParticleDisplayPolyFlat",
+      "scope": "main_core",
+      "address": "0x8007548C",
+      "size": 968,
+      "target_sha256": "3fc152b62d233db99dc42452d28aa8e7706fbeb1a8f0783c17642361fa5bdaac",
+      "source_path": "src/recovered/sf2_claude_main_r16.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=MenuGlobal_80120906,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "D_8011F74C": "0x8011F74C",
+        "Lzc": "0x800F115C",
+        "MenuGlobal_80120906": "0x80120906",
+        "ParticleFree": "0x8006CB4C",
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "ParticleUpdateMovement": "0x80074DA0",
+        "camera2Particle": "0x8011F7F4",
+        "cosTable": "0x8013330C",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gSystemTick": "0x8011F668",
+        "main": "0x80029624",
+        "particleUpdatePolyCamera2": "0x800750EC",
+        "player2UpdateFlag": "0x8011F7F8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleDisplayPolyFlat (prototype 0x80074668, exact masked-body match). Rebuilds all 968 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=MenuGlobal_80120906,gMultiPlayerFlag; gate PASS; not SDK (4/242); not held."
+    },
+    {
+      "name": "ParticleExplosion",
+      "scope": "main_core",
+      "address": "0x80070520",
+      "size": 688,
+      "target_sha256": "0b35ee32a978b796434e49dd74a1770066eba4764fe48a29b5d63e12fb493574",
+      "source_path": "src/recovered/sf2_claude_main_r17.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "ParticleInitDirection": "0x8006D6B4",
+        "ParticleInitEffectTexture": "0x8006FF6C",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitLifeColorNoInfrared": "0x8006D4D4",
+        "SysPlaySong": "0x8008D21C",
+        "camera": "0x8011F770",
+        "gSysInfo": "0x8012B02C",
+        "numActiveParticles": "0x8011F808",
+        "particleInitFlag": "0x8011F7D8",
+        "particleMakeMask": "0x80072DA0",
+        "rand": "0x800F41F0",
+        "sf_splash_direction_8010a810": "0x8010A810",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleExplosion (prototype 0x8006F8BC, exact masked-body match, PROTONAMES.md). Rebuilds all 688 retail bytes with gcc-2.7.2-psx --dont-force-G0 --expand-div; gate PASS; not SDK (1/172); not held."
+    },
+    {
+      "name": "ParticleInitEffectTexture",
+      "scope": "main_core",
+      "address": "0x8006FF6C",
+      "size": 800,
+      "target_sha256": "fc56bdb6a26803fa618d994baa5947073fe7675e6e669b7d724653e3337baf51",
+      "source_path": "src/recovered/sf2_claude_main_r17.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_80114C98": "0x80114C98",
+        "D_8011F764": "0x8011F764",
+        "EGSMathFIX_VectorClipToLength": "0x80023010",
+        "ParticleStart": "0x8006D758",
+        "emitterPos1": "0x8012FC7C",
+        "func_80074288": "0x80074288",
+        "particleInitFlag": "0x8011F7D8",
+        "particleInitVel": "0x8012FC1C",
+        "particleWind": "0x801332FC",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleInitEffectTexture (prototype 0x8006F308, exact masked-body match). Rebuilds all 800 retail bytes with gcc-2.7.2-psx --dont-force-G0 --expand-div; gate PASS; not SDK (3/200); not held."
+    },
+    {
+      "name": "snd_MIDINoteOn",
+      "scope": "main_core",
+      "address": "0x800FE4F8",
+      "size": 1004,
+      "target_sha256": "24bc4f38cd2dc2c3622abf95020b2f9c6895a0ffbfec54b393a23eea8641d087",
+      "source_path": "src/recovered/sf2_claude_main_r17.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--mfhi-load-hazard"
+      ],
+      "linker_symbols": {
+        "snd_CollectTones": "0x800FA720",
+        "snd_FinishVoiceAllocation": "0x800FD020",
+        "snd_LockVoiceAllocator": "0x800FCE28",
+        "snd_MakeVolumes": "0x800FBC30",
+        "snd_StartVoiceAllocation": "0x800FCEA8",
+        "snd_UnlockVoiceAllocator": "0x800FCE58",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name snd_MIDINoteOn (prototype 0x800FBE6C, exact masked-body match). Rebuilds all 1,004 retail bytes with gcc-2.8.1-psx --dont-force-G0 --mfhi-load-hazard (both flags already authenticated on 989snd rows; --mfhi-load-hazard on snd_SetMIDIStreamVolumePan); gate PASS; not SDK (3/251); not held."
     }
   ]
 }
