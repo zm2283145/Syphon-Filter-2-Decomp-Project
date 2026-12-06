@@ -240,6 +240,22 @@ def rdata_matches(table, fingerprint):
     return None
 
 
+def text_overrun(text, size):
+    """Bytes by which a routine's linked .text runs past its own size.
+
+    Per-function objects are zero-filled by GNU as to a 16-byte multiple. That fill
+    is a build artifact: it is never credited and stays owned by whatever follows
+    in retail. Anything else past the routine's end (non-zero bytes, or 16 or more
+    bytes) is real extra content and fails the build. Returns the fill size.
+    """
+    overrun = len(text) - size
+    if overrun <= 0:
+        return 0
+    if overrun >= 16 or any(text[size:]):
+        raise ValueError("linked .text runs past the routine with content other than alignment fill")
+    return overrun
+
+
 def alignment_pad_ok(text, size, flag):
     """Check a row's explicit "unowned_alignment_pad" flag against its linked .text.
 
@@ -261,8 +277,8 @@ def alignment_pad_ok(text, size, flag):
 
 
 def text_bytes(elf_path):
-    sections = [section for section in read_elf(elf_path)["sections"]
-                if section["name"] == ".text" and section["type"] == 1]
+    sections = [section for section in read_elf(elf_path).get("sections", [])
+                if section.get("name") == ".text" and section.get("type") == 1]
     return sections[0]["data"] if sections else b""
 
 
@@ -420,6 +436,11 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         write_text_elf(directory / "base.elf", compiled, address, name)
         exact = (len(compiled) == size and sha(compiled) == function["target_sha256"]
                  and (target is None or compiled == target))
+        try:
+            text_overrun(text_bytes(elf_path), size)
+        except ValueError:
+            # Real content past the routine's end is never acceptable.
+            exact = False
         if "unowned_alignment_pad" in function:
             # Credit stays at the routine's own size; the zero fill past its end
             # belongs to whatever follows in retail (see docs/BYTEMATCH.md).
