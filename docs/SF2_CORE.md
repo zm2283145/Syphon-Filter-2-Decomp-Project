@@ -4022,3 +4022,48 @@ src/recovered/sf2_sweep_round13.c, and one INIT.OVL routine adds
 - EGSDisplayHMDInActiveSector lies outside the held HMD range.
 - The main-code total is **442,500** bytes and the overlay-code total is
   **67,392** bytes.
+### Bulk sweep round 14
+
+This round continues hand matching with the same gates: every routine
+rebuilds exactly under gcc-2.7.2-psx with its listed assembler flags, fills
+its whole linked allocation, and is not PsyQ 4.4 library code. Four MAIN
+routines add **4,468 C bytes** in src/recovered/sf2_sweep_round14.c, and
+eighteen MENU.OVL routines add **9,628 overlay C bytes** in
+src/recovered/overlay_sweep_round14.c:
+
+| Function | Location | Bytes |
+| --- | --- | ---: |
+| iSndXACB (G) | 0x8008D8A8 | 672 |
+| sf_func_8003D1CC | 0x8003D1CC | 968 |
+| sf_func_800A7BD4 (G, D, reg) | 0x800A7BD4 | 1,084 |
+| sf_func_800836D8 (G8, reg) | 0x800836D8 | 1,744 |
+| menu_07BE0 | MENU.OVL 0x7BE0 | 948 |
+| menu_0805C | MENU.OVL 0x805C | 1,080 |
+| menu_08980 | MENU.OVL 0x8980 | 348 |
+| menu_0852C | MENU.OVL 0x852C | 1,108 |
+| iExecuteMain | MENU.OVL 0x1AE8 | 228 |
+| menu_01C34 | MENU.OVL 0x1C34 | 236 |
+| iExecuteOption | MENU.OVL 0x1D54 | 212 |
+| iMenuQueryDirect | MENU.OVL 0x1530 | 260 |
+| iLeaveCentering | MENU.OVL 0x32D4 | 288 |
+| iChangeWeapon | MENU.OVL 0x2F00 | 456 |
+| iInitializeController | MENU.OVL 0x66C4 | 388 |
+| menu_06204 | MENU.OVL 0x6204 | 460 |
+| iMenuMoveCursor | MENU.OVL 0x6C48 | 772 |
+| iMenuSetController | MENU.OVL 0x3CFC | 692 |
+| menu_05098 | MENU.OVL 0x5098 | 492 |
+| menu_05284 | MENU.OVL 0x5284 | 636 |
+| menu_05598 | MENU.OVL 0x5598 | 280 |
+| menu_05C94 | MENU.OVL 0x5C94 | 744 |
+
+- (G) uses the existing `--dont-force-G0` assembler profile; (G8) adds `-G8`
+  so maspsx knows the gp-small targets; (D) adds `--expand-div` for retail's
+  divide trap checks. (reg) marks documented local register-variable hints,
+  which emit no instructions.
+- Five MENU switch routines carry their jump-table `.rdata` slices, checked
+  by hash.
+- Three MOVIE.OVL routines in the 0x8014353C-0x80145DA0 range rebuild exactly
+  under gcc-2.8.1-psx, but a masked whole-function scan identifies them as
+  PsyQ LIBMCRD/LIBPRESS code. They stay SDK scope and are not credited.
+- The main-code total is **446,968** bytes and the overlay-code total is
+  **77,020** bytes.
