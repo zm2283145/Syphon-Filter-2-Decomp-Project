@@ -42353,6 +42353,69 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name iMovementCharacterRelative (prototype 0x8006a5bc, exact masked-body match). Rebuilds all 828 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/207); not held."
+    },
+    {
+      "name": "iTargetGobjGetRandomNearbyPoint",
+      "scope": "main_core",
+      "address": "0x8004E8D8",
+      "size": 932,
+      "target_sha256": "0cd771b2cb1070ba8ccb3b482e2713d282df47ba85242e7c06e739e052eaeac5",
+      "source_path": "src/recovered/sf2_claude_main_r24.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iTargetGobjGetRandomNearbyPoint (prototype 0x8004e210, exact masked-body match). Rebuilds all 932 retail bytes with gcc-2.7.2-psx --expand-div; gate PASS; not SDK (6/233); not held."
+    },
+    {
+      "name": "iJoystickHandleLongJump",
+      "scope": "main_core",
+      "address": "0x80054F4C",
+      "size": 936,
+      "target_sha256": "bd1d62036b564d3b7c611fc6045df6c97fe26d80f7d7d0fe227d1c167a9fa8b0",
+      "source_path": "src/recovered/sf2_claude_main_r24.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "EGSMathFIXMul": "0x80010654",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800BE118",
+        "FriendlyGobjEdgeProcess": "0x800BDD58",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "JoystickGobjIsStrafeKeyPressedAndInPureStrafe": "0x800502CC",
+        "particleTaserState": "0x8011F7C4",
+        "sf2_pause_object_mode": "0x80064A74",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iJoystickHandleLongJump (prototype 0x80054814, exact masked-body match). Rebuilds all 936 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (9/234); not held."
+    },
+    {
+      "name": "MovementLongJumpCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8006C274",
+      "size": 884,
+      "target_sha256": "892e111b4651c9e1141dec20de9c61ac5212b862e25b48da6d9cc8b32564e438",
+      "source_path": "src/recovered/sf2_claude_main_r24.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010A7BC": "0x8010A7BC",
+        "D_8010A7CC": "0x8010A7CC",
+        "EGSMathFIXMul": "0x80010654",
+        "MovementBasicInfoReset": "0x80066420",
+        "func_80040098": "0x80040098",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "iMovementGobjGetIntendedXZMoveDir": "0x80065DC8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name MovementLongJumpCASAnimCB (prototype 0x8006b78c, exact masked-body match). Rebuilds all 884 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/221); not held."
     }
   ]
 }
