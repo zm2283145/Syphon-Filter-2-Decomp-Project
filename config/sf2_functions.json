@@ -42157,6 +42157,72 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name EGSMathINT_SolveLinear2VectorEquationForParameters (prototype 0x80023A38, exact masked-body match). Rebuilds all 324 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (5/81); not held."
+    },
+    {
+      "name": "iMovementGobjTurn",
+      "scope": "main_core",
+      "address": "0x8006B720",
+      "size": 804,
+      "target_sha256": "7a272411d15a5ebb17a023cfc9a66977539bc103e986384fc701e2e7f98eacad",
+      "source_path": "src/recovered/sf2_claude_main_r21.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "JoystickGobjTurn": "0x80055728",
+        "gPlayerInfo": "0x8012A574",
+        "memset": "0x800F4190",
+        "ratan2": "0x800F02AC",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iMovementGobjTurn (exact masked-body match). Rebuilds all 804 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (7/201); not held."
+    },
+    {
+      "name": "ObjectSetSectorLighting",
+      "scope": "main_core",
+      "address": "0x800479A4",
+      "size": 428,
+      "target_sha256": "cee83224e3cc1e736bbd9fe8dcb0c69cd3ca100bc0540dc6ddcbc87698df21e0",
+      "source_path": "src/recovered/sf2_claude_main_r21.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetSectorLightArray": "0x80010418",
+        "EGSDisplayKillAnimatedLight": "0x8001035C",
+        "EGSDisplaySectorLight": "0x80010444",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "gTerrSector": "0x8011F680",
+        "gTerrSectorCount": "0x8011F660",
+        "gameObjectsInfo": "0x8011EEF8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ObjectSetSectorLighting (exact masked-body match). Rebuilds all 428 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/107); not held."
+    },
+    {
+      "name": "ObjectTeleportPlayer",
+      "scope": "main_core",
+      "address": "0x80047E3C",
+      "size": 728,
+      "target_sha256": "b8fb219346628db08f1ecb86f7ceb6ce78b8e2cf7a93051a60a7e480c0c9c245",
+      "source_path": "src/recovered/sf2_claude_main_r21.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025620",
+        "MovementGobjGetPivotPointHeightAboveLowestPoint": "0x8006601C",
+        "ObjectIDGetOrientation": "0x80044090",
+        "ObjectIDGetPosition": "0x80043F24",
+        "ObjectMatchToRefIDByCatID": "0x80045B98",
+        "TerrainZoom": "0x800A3860",
+        "TerrainZoomAndOrient": "0x800A3914",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerCameraF8": "0x8012A654",
+        "objIDGetInitOrientation": "0x80044044",
+        "objIDGetInitPosition": "0x80043ED8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ObjectTeleportPlayer (prototype 0x80047ad4, masked-body ratio 0.865). Rebuilds all 728 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/182); not held."
     }
   ]
 }
