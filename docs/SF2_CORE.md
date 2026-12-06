@@ -4102,3 +4102,58 @@ matching words).
   `iMovementGobjUpdateCollisionLowestFrame` (0x80066CD4).
 - The main-code total is **451,108** bytes (about 54.007%) and the
   overlay-code total is unchanged at **77,020** bytes.
+
+### Round 16: Claude matcher batches (MAIN C, MAIN assembly, MENU/TITLE)
+
+Two matcher branches (`claude/sf2-match-main`, `claude/sf2-match-ovl`) were
+re-verified together on `main` with the full flow. Every routine rebuilds
+exactly at its retail address, is bounded by its retail neighbours, and is not
+PsyQ 4.4 library code.
+
+MAIN authored C (**5,600 bytes**):
+
+| Function | Address | Bytes | Source |
+| --- | --- | ---: | --- |
+| `ServiceCallbacks` (G, barrier) | `0x80022584` | 284 | `src/recovered/sf2_claude_main_r1.c` |
+| `EGSFileStreamPause` (G) | `0x80026910` | 336 | `src/recovered/sf2_claude_main_r1.c` |
+| `WeaponGetNextID` | `0x80063818` | 232 | `src/recovered/sf2_claude_main_r1.c` |
+| `ssBlockExecute` (G) | `0x800B3158` | 1,032 | `src/recovered/sf2_claude_main_r2.c` |
+| `ReadController` (G8) | `0x80021898` | 2,204 | `src/recovered/sf2_claude_main_r5.c` |
+| `SysLoadData` (G) | `0x8002B0D0` | 464 | `src/recovered/sf2_claude_main_r6.c` |
+| `iTextStringRect` (G8) | `0x800A7520` | 424 | `src/recovered/sf2_claude_main_r6.c` |
+| `iMovementGobjUpdateExtendedBodyInfo` | `0x80066F38` | 488 | `src/recovered/sf2_claude_main_r7.c` |
+| `ssVarSetInfo` (G) | `0x800AFB68` | 136 | `src/recovered/sf2_claude_main_r8.c` |
+
+MAIN hand-written assembly (**12,036 bytes**, `main_asm` view): trapping
+`add`/`sub`, `$at` arithmetic, raw GTE operations and non-ABI register
+interfaces support the classification; each row records its own counts.
+
+| Routine | Address | Bytes | Source |
+| --- | --- | ---: | --- |
+| `EGSDisplaySortSector` | `0x8001DA48` | 6,172 | `src/asm/egs_display_sort_sector.s` |
+| `iegsGetFaceUVs` | `0x8001F264` | 124 | `src/asm/iegs_get_face_uvs.s` |
+| `iegsSubdivideH4` | `0x8001F7C4` | 3,616 | `src/asm/iegs_subdivide_h4.s` |
+| `EGSDisplayLOSSectorPolys` | `0x80020970` | 788 | `src/asm/egs_display_los_sector_polys.s` |
+| `iegsDisplay_80020E44` (authored name) | `0x80020E44` | 1,336 | `src/asm/iegs_display_80020e44.s` |
+
+Shared overlays (**6,104 overlay C bytes**):
+
+| Function | Location | Bytes | Source |
+| --- | --- | ---: | --- |
+| `iMenuJoystickHandle` | `MENU.OVL` `0x6F78` | 2,780 | `src/recovered/overlay_claude_co1.c` |
+| `iChangeMap` | `MENU.OVL` `0x29AC` | 1,356 | `src/recovered/overlay_claude_co1.c` |
+| `iChangeMain` | `MENU.OVL` `0x2494` | 684 | `src/recovered/overlay_claude_co2.c` |
+| `iSetupParameters` | `MENU.OVL` `0x5F7C` | 508 | `src/recovered/overlay_claude_co2.c` |
+| `title_01718` | `TITLE.OVL` `0x1718` | 776 | `src/recovered/overlay_claude_co2.c` |
+
+- (G) `--dont-force-G0`; (G8) adds `-G8`. `ServiceCallbacks` keeps an empty
+  `__asm__("" ::: "memory")` barrier that emits no instruction.
+- `EGSDisplaySortSector` contains the retail call target
+  `iegsSortSectorPart2` (`0x8001EAFC`) as an internal label, as in SF3.
+- `0x80020E44` is a recursive helper with no SYPHON.MAP entry (the MAP's
+  `EGSDisplaySortFog` span begins at the `0x80020C84` unit), so it carries an
+  authored name with its SF2 address.
+- `EGSDisplaySortHMD` (`0x8001ADA4`) also assembles exactly but stays in the
+  closed HMD hold and is not credited.
+- The main-code total is **468,744** bytes (about 56.118%), with **33,272**
+  hand-written-assembly bytes, and the overlay-code total is **83,124** bytes.

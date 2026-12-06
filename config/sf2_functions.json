@@ -40728,6 +40728,274 @@
       "map_name": "snd_SRAMFree",
       "source_provenance": "Ported unchanged from SF3 main-b snd_sram_free.c (gcc-2.8.1-psx)",
       "evidence": "SYPHON.MAP names snd_SRAMFree (989snd SPU RAM allocator); ported unchanged from the SF3 snd_sram_free.c match (gcc-2.8.1-psx). Authored C rebuilds all 284 retail bytes. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "ServiceCallbacks",
+      "scope": "main_core",
+      "address": "0x80022584",
+      "size": 284,
+      "target_sha256": "d535a7558b929b8a3632a7bcef6880daf9e2e0c3f8cc7f97a58fc8ae16c5ca83",
+      "source_path": "src/recovered/sf2_claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011EDC4": "0x8011EDC4",
+        "D_8011EDF4": "0x8011EDF4",
+        "D_8011EE04": "0x8011EE04",
+        "D_8011EE0C": "0x8011EE0C",
+        "D_8011EE10": "0x8011EE10",
+        "D_8011EE16": "0x8011EE16",
+        "EGSDeviceProtectReturn": "0x800111B4",
+        "gCounterCallbackList": "0x8011F520",
+        "gIsCounterCallbackCodeInProgress": "0x8011F524",
+        "sf2_clock_counter_word": "0x8011F51C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP (Jan/Feb prototypes) places ServiceCallbacks directly before EGSDeviceCounterInitSystemClock; in SF2 retail this routine ends exactly at EGSDeviceCounterInitSystemClock (0x800226A0). Relocation-masked body is identical to SF3 ServiceCallbacks (71/71 words). Authored C rebuilds all 284 retail bytes with gcc-2.7.2-psx --dont-force-G0; whole-allocation gate PASS; not PsyQ SDK (0/71 masked)."
+    },
+    {
+      "name": "EGSFileStreamPause",
+      "scope": "main_core",
+      "address": "0x80026910",
+      "size": 336,
+      "target_sha256": "1b85d090bce365cd250103cb1df2c4c3f535fd65e37110259c83a59cb75467d9",
+      "source_path": "src/recovered/sf2_claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CdControl": "0x800F5DB0",
+        "D_8011EE58": "0x8011EE58",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x8002277C",
+        "fileCallErrorCallback": "0x800266AC",
+        "gCheckStreamReadyCallbackID": "0x8011EE5C",
+        "gEndOfStreamCallback": "0x8011EE54",
+        "gIsStreamingFlag": "0x8011EE50",
+        "gStreamFilePointer": "0x8011EE4C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name EGSFileStreamPause (prototype 0x80026534/0x80026924, 336 bytes); retail callers in checkEndOfStreamCallback and EGSFileStreamPlay reference 0x80026910. Relocation-masked body identical to SF3 EGSFileStreamPause (84/84 words). Authored C rebuilds all 336 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (4/84)."
+    },
+    {
+      "name": "WeaponGetNextID",
+      "scope": "main_core",
+      "address": "0x80063818",
+      "size": 232,
+      "target_sha256": "c900a64c0730ee055f1dd681c7b091dcfd0f51162bdb0d95fce28734ddcdd9b7",
+      "source_path": "src/recovered/sf2_claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponNumAvailable": "0x80062FF4",
+        "mWeaponNext": "0x8012F4E0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP order WeaponSetPreviousNextIDs, WeaponGetPreviousID, WeaponGetNextID; SF2 retail has the first two matched at 0x80063750/0x80063770 and this routine starts right after (0x80063818). Loose-masked body identical to SF3 WeaponGetNextID (58/58 words; only the info offset differs). Authored C rebuilds all 232 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (5/58)."
+    },
+    {
+      "name": "ssBlockExecute",
+      "scope": "main_core",
+      "address": "0x800B3158",
+      "size": 1032,
+      "target_sha256": "98e51bab65a88108620b0d2399ce9cbe05eb2a3e61fd9ef7dbed7da29cfb5493",
+      "source_path": "src/recovered/sf2_claude_main_r2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011527C": "0x8011527C",
+        "InterfaceMessage": "0x800613D4",
+        "NPCGetGeneratorIndex": "0x80080170",
+        "Subtitle": "0x800B2DE4",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "npcGetActive": "0x80077DA4",
+        "sf_func_800B36A0": "0x800B36A0",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssDo": "0x800B2854",
+        "ssEvaluateIf": "0x800B2B08",
+        "ssExecuteTime": "0x8011F318",
+        "ssLevelScript": "0x8011FA04",
+        "ssThis": "0x8011FA10",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP order SubtitleXAStart, ssBlockExecute, evgobjCheck: SF2 retail SubtitleXAStart (0x800B30F0, 104) ends at 0x800B3158 and evgobjCheck starts at 0x800B3560 = 0x800B3158 + 1032. Same routine as SF3 ssBlockExecute (1060 bytes) except SF2's single subtitle opcode. Authored C rebuilds all 1032 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (3/258). The call at 0x800B3368 targets 0x800B36A0 (row sf_func_800B36A0)."
+    },
+    {
+      "name": "iegsSubdivideH4",
+      "scope": "main_core",
+      "address": "0x8001F7C4",
+      "size": 3616,
+      "target_sha256": "3c0f4877cc87d6eba0346c4f4b23734c4c6bd3fb06fcb540f2a62159be7b8940",
+      "source_path": "src/asm/iegs_subdivide_h4.s",
+      "linker_symbols": {
+        "iegsDisplay_800D5824": "0x8001F498",
+        "iegsDisplay_800D7110": "0x80020E44"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001F7C4 (3616 B) assembles and links byte-exact at the SF2 address from src/asm/iegs_subdivide_h4.s (GNU as -march=r3000). Counted in the retail bytes: 135 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 34 arithmetic writes to $at, 7 GTE cop2 transfers/commands; frame of 84 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "Name from the SF2 prototype SYPHON.MAP by neighbour anchors (iegsSubdivideH4, prototype 0x8001F14C), as SF3 names its copy. Same routine as SF1 src/asm/iegs_display_800d5b50.s (SF1 0x800D5B50, 3596 bytes, hand-written assembly match) and SF3 src/asm/iegs_subdivide_h4.s (4000 bytes): SF2 differs from SF1 by four extra 'addi s6,s6,2' steps, one more delay-slot nop and the SF2 address of the global at 0x8011ECC8. Recursive subdivision of a textured quad through the GTE; calls iegsDisplay_800D5824 (0x8001F498) and iegsDisplay_800D7110 (0x80020E44). Real code: jal from iegsDisplay_800D59CC (0x8001F770) and itself (0x8002055C). Claude MAIN matcher round 3; assembly credit only."
+    },
+    {
+      "name": "iegsDisplay_80020E44",
+      "scope": "main_core",
+      "address": "0x80020E44",
+      "size": 1336,
+      "target_sha256": "b764704177903524bc7db824fcd36c2ea2db13d86d08c31650ed01bc73d285d6",
+      "source_path": "src/asm/iegs_display_80020e44.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x80020E44 (1336 B) assembles and links byte-exact at the SF2 address from src/asm/iegs_display_80020e44.s (GNU as -march=r3000). Counted in the retail bytes: 39 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 12 arithmetic writes to $at, 0 GTE cop2 transfers/commands; frame of 84 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "AUTHORED name (prototype static, no SYPHON.MAP entry); named with its SF2 retail address (the routine sits inside the prototype map span of EGSDisplaySortFog but is a separate recursive helper). Same routine as SF1 src/asm/iegs_display_800d7110.s (SF1 0x800D7110, 1284 bytes) and SF3 src/asm/iegs_display_80021588.s (1432 bytes), both hand-written assembly matches. Recursive (calls itself); called by iegsSubdivideH4. Lies between iegsDisplay_800213C8 (0x80020C84, 448) and FindFreeCallback (0x8002137C). Real code: jal from iegsDisplay_800D59CC (0x8001F7A0), iegsSubdivideH4 (0x80020580) and itself (0x80021310). Claude MAIN matcher round 3; assembly credit only."
+    },
+    {
+      "name": "EGSDisplayLOSSectorPolys",
+      "scope": "main_core",
+      "address": "0x80020970",
+      "size": 788,
+      "target_sha256": "50076b7bfa59ca806150671ba31272112aec6a66b018af164e09e57730925d2c",
+      "source_path": "src/asm/egs_display_los_sector_polys.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x80020970 (788 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_los_sector_polys.s (GNU as -march=r3000). Counted in the retail bytes: 8 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 6 arithmetic writes to $at, 28 GTE cop2 transfers/commands; frame of 108 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "SYPHON.MAP name by neighbour anchors (EGSDisplayLOSSectorPolys). Same routine as SF3 src/asm/egs_display_los_sector_polys.s (792 bytes) and SF1 src/asm/egs_display_los_sector_polys.s (828 bytes), both hand-written assembly matches. Lies between EGSDisplaySectorNearestZ (0x8002081C, 340) and iegsDisplay_800213C8 (0x80020C84). Real code: jal from the LOS code at 0x80099558 and 0x8009A568. Claude MAIN matcher round 3; assembly credit only."
+    },
+    {
+      "name": "iegsGetFaceUVs",
+      "scope": "main_core",
+      "address": "0x8001F264",
+      "size": 124,
+      "target_sha256": "f129f2d3ab44c3727c8340aa43fe1505becba77ae227e9b30ef3d1226d2797ac",
+      "source_path": "src/asm/iegs_get_face_uvs.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001F264 (124 B) assembles and links byte-exact at the SF2 address from src/asm/iegs_get_face_uvs.s (GNU as -march=r3000). Counted in the retail bytes: 4 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 0 arithmetic writes to $at, 0 GTE cop2 transfers/commands; frame none; non-ABI register inputs. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "Name used by SF1 (src/asm/iegs_get_face_uvs.s, 92 bytes) and SF3 (156 bytes) for the same leaf routine, both hand-written assembly matches; SF2's matched iegsDisplay_800D5680 (0x8001F2E0) already links iegsGetFaceUVs = 0x8001F264. Lies between the 0x8001F1xx display routines and iegsDisplay_800D5680 (0x8001F2E0 = 0x8001F264 + 124). Real code: jal (non-ABI, v1 = face base) from 0x8001EC44 and iegsDisplay_800D5680 (0x8001F368). Claude MAIN matcher round 3; assembly credit only."
+    },
+    {
+      "name": "EGSDisplaySortSector",
+      "scope": "main_core",
+      "address": "0x8001DA48",
+      "size": 6172,
+      "target_sha256": "2fc5d3fa96b04180472c0cefeff419c682e9dee2cc69b67a6e5c819b722faa48",
+      "source_path": "src/asm/egs_display_sort_sector.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001DA48 (6172 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_sector.s (GNU as -march=r3000). Counted in the retail bytes: 146 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 66 arithmetic writes to $at, 115 GTE cop2 transfers/commands; frame of 108 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "SYPHON.MAP name by position (EGSDisplaySortSector, prototype 0x8001D4CC, after gCollidePolys), as SF3 names its copy. Same routine as SF3 src/asm/egs_display_sort_sector.s (SF3 0x8001E07C, 6308 bytes) and SF1 src/asm/iegs_display_800d40a4.s (5504 bytes), both hand-written assembly matches. As in SF3, the retail report splits the block at 0x8001EAFC, an internal entry (iegsSortSectorPart2, name as in SF3, a guess) that is reached by branches from the first part and called from 0x800EBD84, so the whole 0x8001DA48-0x8001F264 block is one source file. Internal code addresses (0x8001DA84, 0x8001E6AC) and the callee at 0x8001125C are loaded as absolute lui/addiu constants exactly as in retail. Real code: jal from 0x8001D010 (entry) and from 0x800EBD84 (internal entry iegsSortSectorPart2 = 0x8001EAFC). Claude MAIN matcher round 4; assembly credit only."
+    },
+    {
+      "name": "ReadController",
+      "scope": "main_core",
+      "address": "0x80021898",
+      "size": 2204,
+      "target_sha256": "f3ef94840433f969c2b4ceee500c0f5730bbe7266bf06d6e8fc0be09373d3bf1",
+      "source_path": "src/recovered/sf2_claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011EDB8": "0x8011EDB8",
+        "D_8011F50C": "0x8011F50C",
+        "PadGetState": "0x800F5888",
+        "PadInfoMode": "0x800F5954",
+        "PadSetAct": "0x800F5B58",
+        "PadSetActAlign": "0x800F5B20",
+        "gControllerSendBuf": "0x8011F508",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name ReadController by neighbour anchors (3 votes; prototype 0x800211F4 after EGSDeviceControllerInit). Same routine as SF1 sub_800D7AEC (2192 bytes, exact C in SF1); SF2 adds the port-group index for the actuator flag/table and clamps sticks with a separate temporary. Authored C rebuilds all 2204 retail bytes with gcc-2.7.2-psx, assembler -G8 --dont-force-G0 (the SF1 row's flags); gate PASS; not SDK (5/551)."
+    },
+    {
+      "name": "SysLoadData",
+      "scope": "main_core",
+      "address": "0x8002B0D0",
+      "size": 464,
+      "target_sha256": "576366c6bc375e350296d417dd207a196bd2034d05133bbec8fa5ab0d78b85be",
+      "source_path": "src/recovered/sf2_claude_main_r6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80109058": "0x80109058",
+        "D_80109068": "0x80109068",
+        "EGSFileClose": "0x8002662C",
+        "EGSFileGetBufferSize": "0x800263C4",
+        "EGSFileOpen": "0x80026234",
+        "EGSFileRead": "0x80026414",
+        "EGSMemMalloc": "0x80025AD0",
+        "SysIsPaused": "0x8002BCF4",
+        "SysLoadFromLoadHog": "0x8002B3D8",
+        "gLevelNames": "0x8010C874",
+        "gLoadHogFile": "0x8011EEC4",
+        "gSysInfo": "0x8012B02C",
+        "sprintf": "0x800F045C",
+        "strcpy": "0x800F8258",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name SysLoadData by neighbour anchors (10 votes). Same routine as SF1 SysLoadData (432 bytes, exact C) plus SF2's leading load-hog branch. Authored C rebuilds all 464 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (0/116)."
+    },
+    {
+      "name": "iTextStringRect",
+      "scope": "main_core",
+      "address": "0x800A7520",
+      "size": 424,
+      "target_sha256": "aaec630dd41ca63983dd078ceefbbf8cea8c349dafe332743b9065d68e93723b",
+      "source_path": "src/recovered/sf2_claude_main_r6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F9B0": "0x8011F9B0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iTextStringRect by neighbour anchors (12 votes; TextStringRect at 0x800A76C8 follows). Same routine as SF1 SfTextStringRectOf (428 bytes, exact C, same assembler flags). Authored C rebuilds all 424 retail bytes with gcc-2.7.2-psx, assembler -G8 --dont-force-G0; gate PASS; not SDK (4/106)."
+    },
+    {
+      "name": "iMovementGobjUpdateExtendedBodyInfo",
+      "scope": "main_core",
+      "address": "0x80066F38",
+      "size": 488,
+      "target_sha256": "b92e04ea0e065c1d603cdcae1918c968266f0c5b747033b4ef03ff039d5d2a43",
+      "source_path": "src/recovered/sf2_claude_main_r7.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSAnimGetBox": "0x80017E3C",
+        "EGSGeometry_GetBoxPoints": "0x800289F8",
+        "iMovementGobjUpdateCollisionLowestFrame": "0x80066CD4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name by neighbour anchors (10 votes). Same routine as SF1 iMovementGobjUpdateExtendedBodyInfo (484 bytes, exact C). Calls 0x80066CD4 (iMovementGobjUpdateCollisionLowestFrame), EGSAnimGetBox and 0x800289F8 (EGSGeometry_GetBoxPoints). Authored C rebuilds all 488 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (1/122)."
+    },
+    {
+      "name": "ssVarSetInfo",
+      "scope": "main_core",
+      "address": "0x800AFB68",
+      "size": 136,
+      "target_sha256": "fc90071c17cd0c5d1df79a0897b74c68742a027b8c3eca33cf05df5a9634d510",
+      "source_path": "src/recovered/sf2_claude_main_r8.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8012A640": "0x8012A640",
+        "sf_level_serial_8012099c": "0x8012099C",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssLevelScript": "0x8011FA04",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name ssVarSetInfo by neighbour anchors (9 votes); lies between ssNpcTrackElevator (0x800AFA4C, 284) and ssLevelDisableNPCs (0x800AFBF0 = 0x800AFB68 + 136). Fresh C (no peer source) rebuilds all 136 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (1/34)."
     }
   ]
 }
