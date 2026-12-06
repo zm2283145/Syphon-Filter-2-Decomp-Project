@@ -42260,20 +42260,6 @@
       "rdata_sha256": "0d9b0ed85a8fa63fcfba378882e7d0b3ced33800aa8b66c44d523d32b19aa79a"
     },
     {
-      "name": "EGSDisplaySortHMD",
-      "scope": "main_core",
-      "address": "0x8001ADA4",
-      "size": 1500,
-      "target_sha256": "afeb35d3e9b04c9906aef498b14b23f2da2feea6a25ca5993bbd8e3f1b282b65",
-      "source_path": "src/asm/egs_display_sort_hmd.s",
-      "linker_symbols": {
-        "EGSDisplaySetupGTE_SP": "0x8001AAE8"
-      },
-      "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x8001ADA4 (1500 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_hmd.s (GNU as -march=r3000). Counted in the retail bytes: 14 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 14 arithmetic writes to $at, 56 GTE cop2 transfers/commands; frame of 80 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
-      "source_provenance": "SYPHON.MAP name by neighbour anchors (EGSDisplaySortHMD). Same routine as SF1 src/asm/egs_display_sort_hmd.s (1416 bytes) and SF3 src/asm/egs_display_sort_hmd.s (2184 bytes), both hand-written assembly matches. Lies between EGSDisplaySetupGTE_SP (0x8001AAE8, 700), which it calls, and iegsSetupGTE_800D2168 (0x8001B380). Real code: jal from DoSortHMD (0x80019760). Claude MAIN matcher round 3; assembly credit only."
-    },
-    {
       "name": "snd_ProcessMIDITick",
       "scope": "main_core",
       "address": "0x800FDD98",
@@ -42416,6 +42402,20 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name MovementLongJumpCASAnimCB (prototype 0x8006b78c, exact masked-body match). Rebuilds all 884 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/221); not held."
+    },
+    {
+      "name": "EGSDisplaySortHMD",
+      "scope": "main_core",
+      "address": "0x8001ADA4",
+      "size": 1500,
+      "target_sha256": "afeb35d3e9b04c9906aef498b14b23f2da2feea6a25ca5993bbd8e3f1b282b65",
+      "source_path": "src/asm/egs_display_sort_hmd.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE_SP": "0x8001AAE8"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001ADA4 (1500 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_hmd.s (GNU as -march=r3000). Counted in the retail bytes: 14 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 14 arithmetic writes to $at, 56 GTE cop2 transfers/commands; frame of 80 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "SYPHON.MAP name by neighbour anchors (EGSDisplaySortHMD). Same routine as SF1 src/asm/egs_display_sort_hmd.s (1416 bytes) and SF3 src/asm/egs_display_sort_hmd.s (2184 bytes), both hand-written assembly matches. Lies between EGSDisplaySetupGTE_SP (0x8001AAE8, 700), which it calls, and iegsSetupGTE_800D2168 (0x8001B380). Real code: jal from DoSortHMD (0x80019760). Claude MAIN matcher round 3; assembly credit only."
     },
     {
       "name": "iFriendlyGobjClassifyEdge",

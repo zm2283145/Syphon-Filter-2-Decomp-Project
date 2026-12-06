@@ -13,8 +13,8 @@ offsets differ from retail and are not copied into the retail scope.
 | `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 42,228 |
 | `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 23,988 |
 | `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 708 |
-| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 24,940 |
-| **Total** | | **157,384** | **91,864** |
+| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 27,244 |
+| **Total** | | **157,384** | **94,168** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The
