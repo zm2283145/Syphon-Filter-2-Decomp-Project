@@ -227,3 +227,36 @@ void OBJ_VEH_25A0(uint8_t *gobj, int32_t *point, uint32_t range)
     if (distance < range && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0 && !D_8011F68C)
         SysPostMessage(12, 4, 0x29A, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x0918 (no SYPHON.MAP symbol). Damage thirds to the detail nibble, fire via +0x2414 at state 1; bal callers +0x6A0, +0x7F4. */
+void OBJ_VEH_0918(uint8_t *gobj)
+{
+    extern void OBJ_VEH_2414(uint8_t *gobj);
+    uint8_t *damage = *(uint8_t **)(gobj + 0x18);
+    int32_t max = *(int16_t *)(damage + 6);
+    int32_t hits;
+    int32_t third = max / 3;
+    int32_t twothirds = max * 2 / 3;
+    int32_t state;
+    hits = *(int16_t *)(damage + 8);
+    if (hits < third)
+        state = 2;
+    else
+        state = hits < twothirds;
+    if (state != (*(uint32_t *)(gobj + 4) & 0xF00) >> 8) {
+        *(uint32_t *)(gobj + 4) = (*(uint32_t *)(gobj + 4) & ~0xF00) | (state << 8);
+        if (state == 1)
+            OBJ_VEH_2414(gobj);
+    }
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x0A68 (no SYPHON.MAP symbol). Vehicle destroy callback (anim state for kinds 58/36); s7-relative callback pointer passed at +0xD70. */
+void OBJ_VEH_0A68(uint8_t *gobj, int32_t attacker)
+{
+    extern void ObjectForceAnimDisplayState(uint8_t *gobj, int32_t state);
+    extern void DamageGOBJDestroy(uint8_t *gobj, uint8_t *attacker, int32_t type);
+    uint8_t kind = gameObjectsInfo[*(int16_t *)(gobj + 2) * 76 + 0x2A];
+    if (kind == 58 || kind == 36)
+        ObjectForceAnimDisplayState(gobj, 0);
+    DamageGOBJDestroy(gobj, attacker != -1 ? (uint8_t *)(uintptr_t)gGobjArray[attacker] : 0, 16);
+}

@@ -47,3 +47,23 @@ void OBJ_CAT_07B4(uint8_t *gobj)
     ObjectSoundBlockStart(mFallingCatwalkSndData, 0, 46, gobj);
     gobj[0x24] |= 0x40;
 }
+
+/* AUTHORED name: OBJ_CAT.BNR +0x0378 (no SYPHON.MAP symbol). Catwalk fall: movement, message 9, sound, camera shake; bal caller +0x188. */
+void OBJ_CAT_0378(uint8_t *gobj, uint8_t *message)
+{
+    extern void MovementAddGobj(uint8_t *gobj);
+    extern void ObjectSoundBlockStart(uint8_t *data, int32_t a, int32_t b, uint8_t *gobj);
+    extern void GameCameraShakeStart(SfAddress camera, void *shake, int32_t a, int32_t b,
+                                     void *vector, SfAddress model, int32_t c);
+    extern uint8_t mFallingCatwalkSndData[];
+    extern uint8_t mCatwalkShakeVec[];
+    extern uint8_t D_8012C8C4[];
+    uint8_t *other = (uint8_t *)(uintptr_t)gGobjArray[*(int32_t *)(message + 4)];
+    gobj[0] = 0;
+    gobj[1] = (gobj[1] & ~7) | 1;
+    MovementAddGobj(gobj);
+    SysPostMessage(9, 4, *(int16_t *)(gobj + 2), *(int16_t *)(gobj + 2), 0, 0, 0, 0);
+    ObjectSoundBlockStart(mFallingCatwalkSndData, 0, 44, gobj);
+    GameCameraShakeStart(*(SfAddress *)(*(uint8_t **)(other + 0x20) + 0xE0), D_8012C8C4, 20, 1,
+                         mCatwalkShakeVec, *(SfAddress *)(*(uint8_t **)(gobj + 8) + 12), 0);
+}

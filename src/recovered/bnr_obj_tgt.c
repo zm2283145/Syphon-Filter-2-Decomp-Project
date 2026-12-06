@@ -54,3 +54,30 @@ void OBJ_TGT_0CF4(uint8_t *gobj)
         ObjectSoundBlockLoopStart(mWaterSndData, 0, 47, gobj);
     }
 }
+
+/* AUTHORED name: OBJ_TGT.BNR +0x0654 (no SYPHON.MAP symbol). Target destroyed: explosion, song, collision removal, damage display; bal caller +0x4E4. */
+void OBJ_TGT_0654(uint8_t *gobj, uint8_t *attacker)
+{
+    extern void ObjectGetTransformedBoundingBox(uint8_t *gobj, int32_t *box);
+    extern void sf_func_80072DE0(uint8_t *attacker, uint8_t *gobj, int32_t *box, int32_t *out, void *dir);
+    extern void SysPlaySong(int32_t a, int32_t song, uint8_t *gobj, int32_t b);
+    extern void CobjRemoveBulletCollisionBoxGobj(uint8_t *gobj);
+    extern void EGSDisplayRemoveDamage(uint8_t *gobj);
+    extern void EGSAnimShowDetailDef(uint8_t *anim);
+    extern uint8_t gExploDir[];
+    if (gobj[0] & 0x40) {
+        int32_t box[4];
+        int32_t out[4];
+        ObjectGetTransformedBoundingBox(gobj, box);
+        sf_func_80072DE0(attacker, gobj, box, out, gExploDir);
+        SysPlaySong(0, 35, gobj, 0);
+        CobjRemoveBulletCollisionBoxGobj(gobj);
+        CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)gobj);
+    }
+    if (!((*(uint8_t **)(gobj + 8))[10] & 8))
+        gobj[0x27] |= 2;
+    else {
+        EGSDisplayRemoveDamage(gobj);
+        EGSAnimShowDetailDef(*(uint8_t **)(gobj + 8));
+    }
+}
