@@ -40766,6 +40766,54 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "SYPHON.MAP name ReadController by neighbour anchors (3 votes; prototype 0x800211F4 after EGSDeviceControllerInit). Same routine as SF1 sub_800D7AEC (2192 bytes, exact C in SF1); SF2 adds the port-group index for the actuator flag/table and clamps sticks with a separate temporary. Authored C rebuilds all 2204 retail bytes with gcc-2.7.2-psx, assembler -G8 --dont-force-G0 (the SF1 row's flags); gate PASS; not SDK (5/551)."
+    },
+    {
+      "name": "SysLoadData",
+      "scope": "main_core",
+      "address": "0x8002B0D0",
+      "size": 464,
+      "target_sha256": "576366c6bc375e350296d417dd207a196bd2034d05133bbec8fa5ab0d78b85be",
+      "source_path": "src/recovered/sf2_claude_main_r6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80109058": "0x80109058",
+        "D_80109068": "0x80109068",
+        "EGSFileClose": "0x8002662C",
+        "EGSFileGetBufferSize": "0x800263C4",
+        "EGSFileOpen": "0x80026234",
+        "EGSFileRead": "0x80026414",
+        "EGSMemMalloc": "0x80025AD0",
+        "SysIsPaused": "0x8002BCF4",
+        "SysLoadFromLoadHog": "0x8002B3D8",
+        "gLevelNames": "0x8010C874",
+        "gLoadHogFile": "0x8011EEC4",
+        "gSysInfo": "0x8012B02C",
+        "sprintf": "0x800F045C",
+        "strcpy": "0x800F8258",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name SysLoadData by neighbour anchors (10 votes). Same routine as SF1 SysLoadData (432 bytes, exact C) plus SF2's leading load-hog branch. Authored C rebuilds all 464 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (0/116)."
+    },
+    {
+      "name": "iTextStringRect",
+      "scope": "main_core",
+      "address": "0x800A7520",
+      "size": 424,
+      "target_sha256": "aaec630dd41ca63983dd078ceefbbf8cea8c349dafe332743b9065d68e93723b",
+      "source_path": "src/recovered/sf2_claude_main_r6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F9B0": "0x8011F9B0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iTextStringRect by neighbour anchors (12 votes; TextStringRect at 0x800A76C8 follows). Same routine as SF1 SfTextStringRectOf (428 bytes, exact C, same assembler flags). Authored C rebuilds all 424 retail bytes with gcc-2.7.2-psx, assembler -G8 --dont-force-G0; gate PASS; not SDK (4/106)."
     }
   ]
 }
