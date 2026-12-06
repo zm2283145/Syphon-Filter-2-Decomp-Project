@@ -1,0 +1,51 @@
+#include "sf/recovered.h"
+
+/* OBJ_VEH.BNR: position-independent DLF.RFF object-behaviour module.
+ * Built with maspsx_adapter --pic-local-jumps (and --pic-local-calls where an
+ * in-module JAL becomes BAL as in retail). Routine names are AUTHORED from the
+ * module offset: SYPHON.MAP has only the _obj_veh_* section symbols. */
+
+/* AUTHORED name: OBJ_VEH.BNR +0x0A34 (no SYPHON.MAP symbol). Sets flag 0x80 in byte +0x24; module-base (s7) relative callback pointer passed at +0x640. */
+void OBJ_VEH_0A34(uint8_t *gobj)
+{
+    gobj[0x24] |= 0x80;
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x0A48 (no SYPHON.MAP symbol). ObjectRemoveAndIgnoreBulletHoles wrapper; s7-relative callback pointer passed to ObjectHierarchialPartsProcessing at +0x5A0 and +0xE00. */
+void OBJ_VEH_0A48(uint8_t *gobj)
+{
+    extern void ObjectRemoveAndIgnoreBulletHoles(uint8_t *gobj);
+    ObjectRemoveAndIgnoreBulletHoles(gobj);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x1EA4 (no SYPHON.MAP symbol). Same body as OBJ_HELI_1668; bal callers +0x1F84, +0x218C. */
+int32_t OBJ_VEH_1EA4(uint8_t *gobj, int32_t force)
+{
+    int32_t state = (*(uint32_t *)(gobj + 4) & 0xF000) >> 12;
+    if (!force && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0 && state >= 2)
+        state = 1;
+    return state;
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x1EE8 (no SYPHON.MAP symbol). Same body as OBJ_HELI_16AC; bal callers +0x2068, +0x20E8. */
+void OBJ_VEH_1EE8(int32_t index, int32_t *position, int32_t value, int32_t mode, uint8_t move)
+{
+    extern void ParticleFireMove(int16_t index, int32_t *position, int32_t value, int32_t mode);
+    extern void ParticleFireShow(int16_t index, int32_t *position, int32_t value, int32_t mode);
+    if (move)
+        ParticleFireMove(index, position, value, mode);
+    else
+        ParticleFireShow(index, position, value, mode);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x2120 (no SYPHON.MAP symbol). Same body as OBJ_HELI_18E4 (calls +0x1F2C); bal caller +0x2224. */
+int32_t OBJ_VEH_2120(uint8_t *gobj, int32_t mode)
+{
+    extern void OBJ_VEH_1F2C(uint8_t *gobj, int32_t mode, int32_t flag);
+    if (!(gobj[0] & 0x10)) {
+        gobj[0] |= 0x10;
+        OBJ_VEH_1F2C(gobj, mode, 0);
+        return 1;
+    }
+    return 0;
+}
