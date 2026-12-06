@@ -48,3 +48,33 @@ void OBJ_GLSS_07AC(uint8_t *gobj)
     if (state != (*(uint32_t *)(gobj + 4) & 0xF00) >> 8)
         ObjectMultiStateSetModel(gobj, state, damage);
 }
+
+/* AUTHORED name: OBJ_GLSS.BNR +0x06BC (no SYPHON.MAP symbol). Glass destroyed: explosion, song, window/collision removal, anim delete or damage display; bal caller +0x380. */
+void OBJ_GLSS_06BC(uint8_t *gobj, uint8_t *attacker)
+{
+    extern void ObjectGetTransformedBoundingBox(uint8_t *gobj, int32_t *box);
+    extern void sf_func_80072DE0(uint8_t *attacker, uint8_t *gobj, int32_t *box, int32_t *out, void *dir);
+    extern void SysPlaySong(int32_t a, int32_t song, uint8_t *gobj, int32_t b);
+    extern void CobjRemoveWindowGobj(uint8_t *gobj);
+    extern void EGSDisplayDeleteAnim(uint8_t *camera, uint8_t *anim);
+    extern void EGSDisplayRemoveDamage(uint8_t *gobj);
+    extern void EGSAnimShowDetailDef(uint8_t *anim);
+    extern uint8_t gExploDir[];
+    if (gobj[0] & 0x40) {
+        int32_t box[4];
+        int32_t out[4];
+        ObjectGetTransformedBoundingBox(gobj, box);
+        sf_func_80072DE0(attacker, gobj, box, out, gExploDir);
+        SysPlaySong(0, 35, gobj, 0);
+        CobjRemoveWindowGobj(gobj);
+        CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)gobj);
+    }
+    if (!((*(uint8_t **)(gobj + 8))[10] & 8)) {
+        gobj[0x27] |= 2;
+        EGSDisplayDeleteAnim(gCameraArray, *(uint8_t **)(gobj + 8));
+    } else {
+        EGSDisplayRemoveDamage(gobj);
+        EGSAnimShowDetailDef(*(uint8_t **)(gobj + 8));
+    }
+    gobj[0] |= 1;
+}

@@ -23,3 +23,15 @@ void OBJ_ELEF_0618(uint8_t *gobj, int32_t a, int32_t b)
     ObjectStopSong(a, b, 1, 0, 58);
     ObjectPlaySong(a, b, 2, 0, 59, gobj, 0);
 }
+
+/* AUTHORED name: OBJ_ELEF.BNR +0x04B0 (no SYPHON.MAP symbol). Elevator door arrival: songs via +0x618, ElevatorDoorSetInfo, messages 36 and 1; s7-relative callback pointer at +0x11C. */
+void OBJ_ELEF_04B0(int32_t id)
+{
+    extern void OBJ_ELEF_0618(uint8_t *gobj, int32_t a, int32_t b);
+    extern void ElevatorDoorSetInfo(SfAddress door, SfAddress info, int32_t id);
+    uint8_t *gobj = (uint8_t *)(uintptr_t)gGobjArray[id];
+    OBJ_ELEF_0618(0, gameObjectsInfo[id * 76 + 0x2A], *(int16_t *)(gameObjectsInfo + id * 76 + 0x4A));
+    ElevatorDoorSetInfo(*(SfAddress *)(gobj + 4), *(SfAddress *)(gameObjectsInfo + id * 76 + 0x30), id);
+    SysPostMessage(36, 3, id, *(SfAddress *)(gobj + 4), 0, 0, 0, 0);
+    SysPostMessage(1, 2, 0xFFFF, 0xFFFF, (uint16_t)id | 0x150000, 0, 0, 0);
+}
