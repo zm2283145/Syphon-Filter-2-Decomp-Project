@@ -29,3 +29,22 @@ void OBJ_GLSS_0844(uint8_t *gobj)
     if (index != -1 && gameObjectsInfo[index * 76 + 0x2A] == 64)
         DamageGOBJDestroy((uint8_t *)(uintptr_t)gGobjArray[index], 0, 18);
 }
+
+/* AUTHORED name: OBJ_GLSS.BNR +0x07AC (no SYPHON.MAP symbol). Damage thirds to multi-state model; bal caller +0x474. */
+void OBJ_GLSS_07AC(uint8_t *gobj)
+{
+    extern void ObjectMultiStateSetModel(uint8_t *gobj, int32_t state, uint8_t *damage);
+    uint8_t *damage = *(uint8_t **)(gobj + 0x18);
+    int32_t max = *(int16_t *)(damage + 6);
+    int32_t hits;
+    int32_t twothirds = max * 2 / 3;
+    int32_t third = max / 3;
+    int32_t state;
+    hits = *(int16_t *)(damage + 8);
+    if (hits < third)
+        state = 2;
+    else
+        state = hits < twothirds;
+    if (state != (*(uint32_t *)(gobj + 4) & 0xF00) >> 8)
+        ObjectMultiStateSetModel(gobj, state, damage);
+}

@@ -126,3 +126,20 @@ void OBJ_HELI_1C08(uint8_t *attacker, uint8_t *gobj)
         DamageGOBJDestroy(gobj, attacker, 18);
     }
 }
+
+/* AUTHORED name: OBJ_HELI.BNR +0x07D4 (no SYPHON.MAP symbol). Path point fetch by mode (pointer table or inline 12-byte entries); bal callers +0xBA0, +0xBB4, +0xD18. */
+void OBJ_HELI_07D4(uint8_t *path, int32_t mode, int32_t index, int32_t *out)
+{
+    switch (mode) {
+    case 1:
+        out[0] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8);
+        out[1] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8 + 2);
+        out[2] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8 + 4);
+        break;
+    case 2:
+        out[0] = *(int16_t *)(path + index * 12);
+        out[1] = *(int16_t *)(path + index * 12 + 2);
+        out[2] = *(int16_t *)(path + index * 12 + 4);
+        break;
+    }
+}

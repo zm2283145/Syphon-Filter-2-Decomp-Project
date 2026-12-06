@@ -2114,6 +2114,148 @@
         "PathGetPoint": "0x80039C7C",
         "mFallingCatwalkSndData": "0x80113D80"
       }
+    },
+    {
+      "name": "OBJ_TGT_0CF4",
+      "scope": "mission_overlay",
+      "address": "0x80180CF4",
+      "size": 148,
+      "target_sha256": "23324fa9a6229981f72ad62b0b5d3a36ba2f0215098a4c7b23aacb1eaae64e79",
+      "source_path": "src/recovered/bnr_obj_tgt.c",
+      "target_file": "BNR/OBJ_TGT.BNR",
+      "target_file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "target_file_offset": "0xCF4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectSoundBlockLoopStart": "0x800451B4",
+        "ParticleFireShow": "0x80070A1C",
+        "mWaterSndData": "0x80113FC0"
+      }
+    },
+    {
+      "name": "OBJ_GLSS_07AC",
+      "scope": "mission_overlay",
+      "address": "0x801807AC",
+      "size": 152,
+      "target_sha256": "f2d3948148f830fb5f76a125c3d47eadbab1f8b52f3761f435e524277daa6a30",
+      "source_path": "src/recovered/bnr_obj_glss.c",
+      "target_file": "BNR/OBJ_GLSS.BNR",
+      "target_file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "target_file_offset": "0x7AC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectMultiStateSetModel": "0x800467D8"
+      }
+    },
+    {
+      "name": "OBJ_HELI_07D4",
+      "scope": "mission_overlay",
+      "address": "0x801807D4",
+      "size": 156,
+      "target_sha256": "aea70cbee32ba5fb40c544d5371d0e891ac41c8c026ebe052a79829fd36f9e75",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x7D4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {}
+    },
+    {
+      "name": "OBJ_PARA_2374",
+      "scope": "mission_overlay",
+      "address": "0x80182374",
+      "size": 156,
+      "target_sha256": "aea70cbee32ba5fb40c544d5371d0e891ac41c8c026ebe052a79829fd36f9e75",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x2374",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {}
+    },
+    {
+      "name": "OBJ_PARA_1F8C",
+      "scope": "mission_overlay",
+      "address": "0x80181F8C",
+      "size": 156,
+      "target_sha256": "03f6d6f951dec949ee083e0e8c799673a67308ebed51b313a767cfa45565173e",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x1F8C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8011F644": "0x8011F644",
+        "D_8011F67C": "0x8011F67C",
+        "EGSListAdd": "0x80025C3C",
+        "EGSListFind": "0x80025BFC",
+        "EGSListRemove": "0x80025D3C",
+        "MovementRemoveGobj": "0x80066BE0",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_SNKF_03EC",
+      "scope": "mission_overlay",
+      "address": "0x801803EC",
+      "size": 160,
+      "target_sha256": "9189a692673ccaa171f09dd295cbc413ed505711fcd979dd95b0db3be6969d60",
+      "source_path": "src/recovered/bnr_obj_snkf.c",
+      "target_file": "BNR/OBJ_SNKF.BNR",
+      "target_file_sha256": "d63741de3879021ee3dfb005836af59eb18c85d3ff8d1e74b493a3d2d6798988",
+      "target_file_offset": "0x3EC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_SNKF_01F0"
+      ],
+      "linker_symbols": {
+        "D_8012F634": "0x8012F634",
+        "OBJ_SNKF_01F0": "0x801801F0",
+        "SysPostMessage": "0x8002AC88",
+        "gLevelAlerted": "0x8011F5BC"
+      }
+    },
+    {
+      "name": "OBJ_VEH_0B1C",
+      "scope": "mission_overlay",
+      "address": "0x80180B1C",
+      "size": 160,
+      "target_sha256": "dc7b76356b5a6ce4589c6a582f0016fe5234796df14d9fecb3be629488854338",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0xB1C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC"
+      }
     }
   ]
 }

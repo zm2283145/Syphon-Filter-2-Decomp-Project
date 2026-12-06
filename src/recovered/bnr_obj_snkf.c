@@ -12,3 +12,16 @@ void OBJ_SNKF_01C4(void)
     extern void LevelMissionFailed(int32_t objective, int32_t parameter, int32_t flag);
     LevelMissionFailed(InitGlobal_8011F5A0, -1, 0);
 }
+
+/* AUTHORED name: OBJ_SNKF.BNR +0x03EC (no SYPHON.MAP symbol). Raises the alert (via +0x1F0) and posts message 1 unless the slot flag is set; bal caller +0xAC. */
+void OBJ_SNKF_03EC(int32_t id, int16_t slot)
+{
+    extern uint32_t D_8012F634[];
+    extern uint8_t gLevelAlerted;
+    extern void OBJ_SNKF_01F0(int32_t alert);
+    if (!((D_8012F634[slot * 9] >> 6) & 1)) {
+        if (!gLevelAlerted)
+            OBJ_SNKF_01F0(1);
+        SysPostMessage(1, 2, 0xFFFF, 0xFFFF, (uint16_t)id | 0x160000, 0, 0, 0);
+    }
+}

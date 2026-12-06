@@ -147,3 +147,15 @@ void OBJ_VEH_2520(uint8_t *attacker, uint8_t *gobj)
         DamageGOBJDestroy(gobj, attacker, 18);
     }
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x0B1C (no SYPHON.MAP symbol). Destroys the vehicle when a point is within 640 units; bal callers +0xCA8, +0xCCC. */
+void OBJ_VEH_0B1C(uint8_t *gobj, uint8_t *attacker, int32_t *point)
+{
+    extern void DamageGOBJDestroy(uint8_t *gobj, uint8_t *attacker, int32_t type);
+    SfOffset4 position;
+    int32_t distance;
+    position = **(SfOffset4 **)(gobj + 12);
+    EGSGeometry_GetFuzzyDistancePoint2Point((int32_t *)&position, point, &distance);
+    if (distance < 641 && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0)
+        DamageGOBJDestroy(gobj, attacker, 18);
+}

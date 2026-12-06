@@ -8,7 +8,7 @@
 /* AUTHORED name: OBJ_PARA.BNR +0x01BC (no SYPHON.MAP symbol). Clears two MAIN globals; bal caller +0x2358. */
 void OBJ_PARA_01BC(void)
 {
-    extern int32_t D_8011F67C;
+    extern SfAddress D_8011F67C;
     extern SfAddress D_8011F644;
     D_8011F67C = 0;
     D_8011F644 = 0;
@@ -80,4 +80,40 @@ void OBJ_PARA_01D4(uint8_t *chute)
     PhysicsGobjBasicInit(chute, 0x1000, 1);
     (*(uint8_t **)(chute + 12))[0x102] = 0;
     EGSListAdd(&D_8011F644, (uint32_t)(uintptr_t)chute);
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x2374 (no SYPHON.MAP symbol). Same body as OBJ_HELI_07D4; bal callers +0x2740, +0x2754, +0x28B8. */
+void OBJ_PARA_2374(uint8_t *path, int32_t mode, int32_t index, int32_t *out)
+{
+    switch (mode) {
+    case 1:
+        out[0] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8);
+        out[1] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8 + 2);
+        out[2] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8 + 4);
+        break;
+    case 2:
+        out[0] = *(int16_t *)(path + index * 12);
+        out[1] = *(int16_t *)(path + index * 12 + 2);
+        out[2] = *(int16_t *)(path + index * 12 + 4);
+        break;
+    }
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x1F8C (no SYPHON.MAP symbol). Moves a chute from the active to the idle list and posts message 4; bal caller +0x42C. */
+void OBJ_PARA_1F8C(uint8_t *chute)
+{
+    extern SfAddress D_8011F67C;
+    extern SfAddress D_8011F644;
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    SfAddress *list = &D_8011F67C;
+    uint8_t *node = EGSListFind((uint8_t *)list, 0, (uint32_t)(uintptr_t)chute);
+    if (node) {
+        int32_t index;
+        EGSListRemove(list, (SfListNode *)node);
+        EGSListAdd(&D_8011F644, (uint32_t)(uintptr_t)chute);
+        MovementRemoveGobj(chute);
+        chute[1] &= 0x7F;
+        index = *(int16_t *)(chute + 2);
+        SysPostMessage(4, 4, index, index, 0, 0, 0, 0);
+    }
 }
