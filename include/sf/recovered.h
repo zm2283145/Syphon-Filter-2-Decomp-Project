@@ -544,7 +544,7 @@ void SysLoadTextureCacheOverlay(char *name, uint32_t flags);
 uint32_t SysLoadOverlay(char *name, uint8_t *destination, uint32_t flags);
 extern char sf2_texture_overlay_name[];
 void TitleSaveScreen(uint32_t value);
-void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+int32_t EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 void SysStopAllSongs(void);
 void SysStopSound(void);
 void iSysCloseWindows(void);
