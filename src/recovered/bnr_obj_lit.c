@@ -22,3 +22,19 @@ int32_t OBJ_LIT_0770(int32_t kind)
         result = kind != 53;
     return result;
 }
+
+/* AUTHORED name: OBJ_LIT.BNR +0x0A0C (no SYPHON.MAP symbol). Lens flare size by flags/kind; bal callers +0x1B0, +0x234, +0x35C, +0x8D8. */
+void OBJ_LIT_0A0C(uint8_t *gobj, SfAddress model, int32_t kind, uint8_t mode)
+{
+    extern void MultiPlayerLensFlare(SfAddress model, int32_t a, int32_t size, int32_t b, int32_t c);
+    uint8_t flags = gobj[0];
+    uint16_t size;
+    if ((flags & 0x80) || kind == 98)
+        size = 0x2000;
+    else if (kind == 63 || (flags & 0x20))
+        size = 0x30A;
+    else
+        size = 0;
+    if (size)
+        MultiPlayerLensFlare(model, mode, size, 0, 0);
+}
