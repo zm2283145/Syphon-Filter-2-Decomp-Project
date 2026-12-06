@@ -13,7 +13,7 @@ Library objects are linked after the game objects, starting with
 `Gssub_make_matrix` (prototype `0x800EDC80`, retail `0x800EFC6C`) and running to
 the end of `.text`, interleaved with the 989 Studios sound library (`snd_*`,
 `ReadVarLen`, `StoreMyGP`/`MyGP`/`TheirGP`) and two uncertain helpers
-(`BreakDraw`, `GetSp`), which are left to the game-code agents. Each prototype
+(`BreakDraw`, `GetSp`), which were left to the game-code agents. `GetSp` (retail `0x800F9264`, 16 bytes) equals LIBAPI `A95/GetSp` and is no longer credited as game assembly (2026-12-06, `tools/audit_library.py`). Each prototype
 symbol was placed in retail by a 12-instruction signature with relocated fields
 (J/JAL targets, LUI and load/store/immediate low halves) masked, searched in
 address order. A range is a contiguous run of library symbols, ending at the

@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import alignment_pad_ok, text_overrun, compile_function, linker_script, rdata_address, rdata_matches, source_body, worker
+from match_shared import validate_overlay_absolute_symbols, alignment_pad_ok, text_overrun, compile_function, linker_script, rdata_address, rdata_matches, source_body, worker
 from overlay_progress import (CONFIG_PATH, expected_overlay_units, mission_function_scope,
                               mission_functions, validate_mission_functions)
 
@@ -52,6 +52,31 @@ class AbsoluteSymbolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             linker_script(0x8002B2A0, "f", {"x": "0x80010000"}, self.ASM,
                           absolute_symbols={"x": "0x00009800"})
+
+
+class OverlayAbsoluteSymbolTests(unittest.TestCase):
+    def row(self, value="0x00011B90", evidence="lui/addiu constant materialised and shifted, retail INIT.OVL 0x4720"):
+        row = {"name": "ClearHeapBelow", "absolute_symbols": {"D_00011B90": value}}
+        if evidence is not None:
+            row["absolute_symbol_evidence"] = {"D_00011B90": evidence}
+        return row
+
+    def test_accepts_an_evidenced_link_constant(self):
+        validate_overlay_absolute_symbols(self.row())
+
+    def test_rejects_missing_or_short_evidence(self):
+        for row in (self.row(evidence=None), self.row(evidence="size")):
+            with self.assertRaises(ValueError):
+                validate_overlay_absolute_symbols(row)
+        row = self.row()
+        row["absolute_symbol_evidence"] = {"other": "x" * 20}
+        with self.assertRaises(ValueError):
+            validate_overlay_absolute_symbols(row)
+
+    def test_rejects_addresses_zero_and_unaligned_values(self):
+        for value in ("0x80011B90", "0x00200000", "0x00000000", "0x00011B92", "11B90"):
+            with self.assertRaises(ValueError):
+                validate_overlay_absolute_symbols(self.row(value=value))
 
 
 class JumpTableTests(unittest.TestCase):

@@ -7,11 +7,11 @@ names, but prototype bytes alone earn no ByteMatch credit.
 
 | Retail overlay | Exact C bytes | Examples |
 | --- | ---: | --- |
-| `INIT.OVL` | 34,624 | `HELICOPTERObjInit`, `ROTATINGObjInit`, `AnimateLoadingScreen`, `iObjectBeamAttachFlashlightVehicle` |
+| `INIT.OVL` | 37,780 | `HELICOPTERObjInit`, `ROTATINGObjInit`, `AnimateLoadingScreen`, `iObjectBeamAttachFlashlightVehicle` |
 | `MENU.OVL` | 23,080 | `iMenuStart`, `iCreateMultiString`, provisional `MenuFunction_*` routines |
-| `MOVIE.OVL` | 1,224 | `MovieClose`, `movieResetStreaming`, `movieStartStreaming`, `MoviePlayNextFrame` |
-| `TITLE.OVL` | 20,564 | `iChangeMpPlayer`, `iInitializeCheckCD`, `AnimateMemCardScreen`, `iQuery` |
-| **Total** | **79,492** | |
+| `MOVIE.OVL` | 708 | `MovieClose`, `movieResetStreaming`, `movieStartStreaming`, `MoviePlayNextFrame` |
+| `TITLE.OVL` | 23,000 | `iChangeMpPlayer`, `iInitializeCheckCD`, `AnimateMemCardScreen`, `iQuery` |
+| **Total** | **84,568** | |
 
 The 22 mission overlay categories currently contain only reviewed target code
 intervals. Their combined 5,172 code bytes have no source-built match yet;

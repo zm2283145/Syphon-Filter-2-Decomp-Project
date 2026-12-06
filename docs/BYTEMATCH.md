@@ -16,11 +16,11 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **494,552 main-code bytes**
-(about **59.208%**), with authored C, original hand-written assembly, and
+therefore **835,280 bytes**. Pinned builds reproduce **500,908 main-code bytes**
+(about **59.969%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
-with **103,868 matched** across the shared overlays, partial mission scopes, and
+with **108,944 matched** across the shared overlays, partial mission scopes, and
 BNR modules. The 22 mission categories contain **15,128 reviewed code bytes**
 and **8,600 matched bytes**, including the new 240-byte MOSCOW3 callback.
 The overlay-data category covers the whole initialized `.rdata` and `.data`
@@ -56,7 +56,7 @@ matched as assembly sources under `src/asm/` (one routine per file, with labels,
 SYPHON.MAP names). Their ledger rows carry `hand_written_assembly: true` and a per-routine
 `hand_written_evidence`, take no compiler or assembler settings, and are assembled with GNU as
 (`-march=r3000 -mabi=32 -EL -no-pad-sections`), then linked and verified exactly like C. They
-count in `main_code` and also form the `main_asm` view (**34,636 bytes**).
+count in `main_code` and also form the `main_asm` view (**34,620 bytes**).
 Subtracting this view from `main_code` leaves non-assembly matches, including
 the separately identified SDK-library credit; it is not an authored-C-only
 total. Anything that looks compiled must be matched in C instead.
@@ -196,3 +196,27 @@ does not identify the same data owner. Establish the mapped owner and
 independent caller/consumer or complete neighboring-function context
 before assigning a semantic name. Round 71's callback/model correction
 is documented in [the core batch](SF2_CORE.md).
+
+## Library code audit
+
+`tools/audit_library.py` keeps PsyQ library code out of game credit in every scope: MAIN
+(`config/sf2_functions.json`, `config/shared_functions.json`), the four `BIN/*.OVL` overlays and
+the mission/BNR modules. Locally (PsyQ 4.4 LIB files in `SF_PSYQ_LIB`, retail inputs under
+`analysis/`) it places every whole library module `.text` of 64 bytes or more byte-level in each
+target, relocation-aware (relocated words keep only their instruction bits), and fails a credited
+row that overlaps a placement, equals the start of a same-named library routine, or (32 bytes or
+more) equals a whole library routine of another name whose calls all reach their SDK-scope callees.
+MAIN rows inside the PsyQ ranges of `config/sdk_ranges.json` are the separate `main_sdk` view and
+are exempt. The placements found are recorded, as module names and offsets only, in
+`config/library_placements.json`; `tests/test_audit_library.py` checks every credited row against
+that record and the SDK scope in CI. At its introduction (2026-12-06) it checked 2,341 rows and
+found 15 library routines credited as game code (532 bytes), which were de-credited: 14 `MOVIE.OVL`
+LIBMCRD routines and MAIN `GetSp` (LIBAPI); see [the SF2 core log](SF2_CORE.md).
+
+## Link-time constants in overlay rows
+
+Overlay and mission rows may name a link-time constant in `absolute_symbols` only with
+per-symbol `absolute_symbol_evidence` (16 characters or more), and only as a non-zero,
+word-aligned value below `0x00200000` (a size or offset, never a RAM or code address);
+`tools/match_shared.py` also requires the constant to be materialised only (`la`/`li`/`lui`/
+`addiu`/`ori`), never used as memory.

@@ -846,7 +846,7 @@ void iMenuSetController(int32_t button)
     }
 }
 
-/* menu_05098: Chained menu picture loader. For an index below 34 it uploads the picture already streamed into the work buffer (MenuGlobal_80114920+0x5F9C) as a texture sprite for slot index, marks the sprite ready and syncs. Unless the abort flag 0x40 is set, it then queues the next picture by name through StreamHogBlock with itself as the completion callback, wrapping to the closing request when the list returns to the first entry. For index 34 and above it copies the buffer into the palette area, runs MenuFunction_00F2C over the 34 entries and sets flag 0x40. */
+/* menu_05098: Chained menu picture loader. For an index below 34 it uploads the picture already streamed into the work buffer (MenuGlobal_80114920+0x5F9C) as a texture sprite for slot index, marks the sprite ready and syncs. Unless the abort flag 0x40 is set, it then queues the next picture by name through StreamHogBlock with itself as the completion callback, wrapping to the closing request when the list returns to the first entry. For index 34 and above it copies the buffer into the palette area, runs iMenuSetupTextPointers over the 34 entries and sets flag 0x40. */
 void menu_05098(uint32_t index)
 {
     struct HogName { int32_t word[3]; };
@@ -858,7 +858,7 @@ void menu_05098(uint32_t index)
     extern char D_801424F4[];
     extern int32_t MenuFunction_01F44(int32_t index);
     extern void MenuFunction_05004(int32_t id, char *name);
-    extern void MenuFunction_00F2C(int32_t count, uint8_t *dst, uint8_t *src);
+    extern void iMenuSetupTextPointers(int32_t count, uint8_t *dst, uint8_t *src);
     extern void EGSTextureCreate(void *texture);
     extern void EGSTextureCreateSprite(void *texture, uint8_t *sprite, int16_t x, int16_t y, int32_t u, int32_t v);
     extern void EGSTextureLoad(void *texture);
@@ -899,7 +899,7 @@ void menu_05098(uint32_t index)
         } while (id != first);
     } else {
         EGSMiscMemcpy(base + 0xaf0, buffer, 0x9c4);
-        MenuFunction_00F2C(0x22, base + 0x3200, base + 0xaf0);
+        iMenuSetupTextPointers(0x22, base + 0x3200, base + 0xaf0);
         MenuGlobal_8014AC44 |= 0x40;
     }
 }
