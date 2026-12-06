@@ -1818,6 +1818,994 @@
         "ObjectSmallFireSndStart": "0x80047460",
         "ParticleFireShow": "0x80070A1C"
       }
+    },
+    {
+      "name": "OBJ_HELI_0568",
+      "scope": "mission_overlay",
+      "address": "0x80180568",
+      "size": 120,
+      "target_sha256": "9f91e4fee691bc4acc8714a2b71520b4bfca81e22f4f8c173ea09fc3d09ca345",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x568",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "ObjectMatchToRefID": "0x80045AA4"
+      }
+    },
+    {
+      "name": "OBJ_HELI_1C08",
+      "scope": "mission_overlay",
+      "address": "0x80181C08",
+      "size": 128,
+      "target_sha256": "c6a2ad8e0aac331ede4be29f0b8c19cb8d4cced067aa27e7d84297ce11767b1a",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x1C08",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8011F68C": "0x8011F68C",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "gNotKilledByMovingObject": "0x8011F714",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      }
+    },
+    {
+      "name": "OBJ_VEH_2394",
+      "scope": "mission_overlay",
+      "address": "0x80182394",
+      "size": 128,
+      "target_sha256": "03e9c03b1cbb73dd29e1d27f26e5d038b4e6904716c74a3b095089eaec7d8515",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x2394",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_227C,OBJ_VEH_24C4"
+      ],
+      "linker_symbols": {
+        "OBJ_VEH_227C": "0x8018227C",
+        "OBJ_VEH_24C4": "0x801824C4",
+        "ObjectSmallFireSndStop": "0x8004749C",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_VEH_2520",
+      "scope": "mission_overlay",
+      "address": "0x80182520",
+      "size": 128,
+      "target_sha256": "c6a2ad8e0aac331ede4be29f0b8c19cb8d4cced067aa27e7d84297ce11767b1a",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x2520",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8011F68C": "0x8011F68C",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "gNotKilledByMovingObject": "0x8011F714",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      }
+    },
+    {
+      "name": "OBJ_PARA_01D4",
+      "scope": "mission_overlay",
+      "address": "0x801801D4",
+      "size": 136,
+      "target_sha256": "1ff54ea468322194fc509cefbdd763a162af0bd1eb33b3bd8ef29cce70a701ee",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x1D4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_PARA_02A8"
+      ],
+      "linker_symbols": {
+        "D_8011F644": "0x8011F644",
+        "EGSListAdd": "0x80025C3C",
+        "MovementGobjInit": "0x80066924",
+        "OBJ_PARA_02A8": "0x801802A8",
+        "PhysicsGobjBasicInit": "0x80039750"
+      }
+    },
+    {
+      "name": "OBJ_ELEV_07F8",
+      "scope": "mission_overlay",
+      "address": "0x801807F8",
+      "size": 116,
+      "target_sha256": "ab20496255ff0e9f4fabcf54a8a4872fc50c8d136740afadedaa332d63a1f304",
+      "source_path": "src/recovered/bnr_obj_elev.c",
+      "target_file": "BNR/OBJ_ELEV.BNR",
+      "target_file_sha256": "d72453543ec8a22f1149383e9cd680e4403d160cfdd5f8c2adc51dee6a5e329c",
+      "target_file_offset": "0x7F8",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_ELEV_07A0,OBJ_ELEV_086C"
+      ],
+      "linker_symbols": {
+        "OBJ_ELEV_07A0": "0x801807A0",
+        "OBJ_ELEV_086C": "0x8018086C"
+      }
+    },
+    {
+      "name": "OBJ_ELEV_090C",
+      "scope": "mission_overlay",
+      "address": "0x8018090C",
+      "size": 132,
+      "target_sha256": "f97e64eb4958b49176fbf114188dec137a716481aa7e838f17a7e87247e37ba4",
+      "source_path": "src/recovered/bnr_obj_elev.c",
+      "target_file": "BNR/OBJ_ELEV.BNR",
+      "target_file_sha256": "d72453543ec8a22f1149383e9cd680e4403d160cfdd5f8c2adc51dee6a5e329c",
+      "target_file_offset": "0x90C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38"
+      }
+    },
+    {
+      "name": "OBJ_ELEV_0990",
+      "scope": "mission_overlay",
+      "address": "0x80180990",
+      "size": 124,
+      "target_sha256": "008973a0ffb322d0c5a71196cacd7e19579b4d73eefbd3349dc3223856be9f5b",
+      "source_path": "src/recovered/bnr_obj_elev.c",
+      "target_file": "BNR/OBJ_ELEV.BNR",
+      "target_file_sha256": "d72453543ec8a22f1149383e9cd680e4403d160cfdd5f8c2adc51dee6a5e329c",
+      "target_file_offset": "0x990",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38",
+        "ObjectStopSong": "0x80044F08"
+      }
+    },
+    {
+      "name": "OBJ_ELEF_0594",
+      "scope": "mission_overlay",
+      "address": "0x80180594",
+      "size": 132,
+      "target_sha256": "f97e64eb4958b49176fbf114188dec137a716481aa7e838f17a7e87247e37ba4",
+      "source_path": "src/recovered/bnr_obj_elef.c",
+      "target_file": "BNR/OBJ_ELEF.BNR",
+      "target_file_sha256": "8d6c74fa9a4865b28183c1cbebec46936c70cc9c003ae24491779ad08937a9a0",
+      "target_file_offset": "0x594",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38"
+      }
+    },
+    {
+      "name": "OBJ_ELEF_0618",
+      "scope": "mission_overlay",
+      "address": "0x80180618",
+      "size": 124,
+      "target_sha256": "008973a0ffb322d0c5a71196cacd7e19579b4d73eefbd3349dc3223856be9f5b",
+      "source_path": "src/recovered/bnr_obj_elef.c",
+      "target_file": "BNR/OBJ_ELEF.BNR",
+      "target_file_sha256": "8d6c74fa9a4865b28183c1cbebec46936c70cc9c003ae24491779ad08937a9a0",
+      "target_file_offset": "0x618",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38",
+        "ObjectStopSong": "0x80044F08"
+      }
+    },
+    {
+      "name": "OBJ_GLSS_04B4",
+      "scope": "mission_overlay",
+      "address": "0x801804B4",
+      "size": 128,
+      "target_sha256": "5588502a1b44cf31e348d937f6caa2469afdaba5e74f95760df631573ca8b7cb",
+      "source_path": "src/recovered/bnr_obj_glss.c",
+      "target_file": "BNR/OBJ_GLSS.BNR",
+      "target_file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "target_file_offset": "0x4B4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "EGSAnimShowDetailDef": "0x80017F3C"
+      }
+    },
+    {
+      "name": "OBJ_GLSS_0844",
+      "scope": "mission_overlay",
+      "address": "0x80180844",
+      "size": 140,
+      "target_sha256": "3dc07f840406c23dbf66d8e31ed69c5199cb4076e9659d1f0c29c7e66b4150fb",
+      "source_path": "src/recovered/bnr_obj_glss.c",
+      "target_file": "BNR/OBJ_GLSS.BNR",
+      "target_file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "target_file_offset": "0x844",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_INTR_0D74",
+      "scope": "mission_overlay",
+      "address": "0x80180D74",
+      "size": 128,
+      "target_sha256": "e5c8a1db248348c94d062670dd53981bdc7bf961ecf2885701512d3b5fe36d32",
+      "source_path": "src/recovered/bnr_obj_intr.c",
+      "target_file": "BNR/OBJ_INTR.BNR",
+      "target_file_sha256": "c9dbeb339fc2e7ea82365d25ae8c847fc60c6ae062d71cd9b9489a30a2dca784",
+      "target_file_offset": "0xD74",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002AC88",
+        "UseStringAlreadyInList": "0x800AA594"
+      }
+    },
+    {
+      "name": "OBJ_CAT_07B4",
+      "scope": "mission_overlay",
+      "address": "0x801807B4",
+      "size": 140,
+      "target_sha256": "4b580ce7c552d098db2a1bc4fecd25bf8a605c3096a603dacc2b16f94f4f27dd",
+      "source_path": "src/recovered/bnr_obj_cat.c",
+      "target_file": "BNR/OBJ_CAT.BNR",
+      "target_file_sha256": "91c6490403671ac1890af4b7131d265ee828efbdd60a138fdad47613c5fe1c66",
+      "target_file_offset": "0x7B4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "MovementAddGobj": "0x80066B54",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "ObjectSoundBlockStart": "0x80045004",
+        "PathGetNumPoints": "0x80039C44",
+        "PathGetPoint": "0x80039C7C",
+        "mFallingCatwalkSndData": "0x80113D80"
+      }
+    },
+    {
+      "name": "OBJ_TGT_0CF4",
+      "scope": "mission_overlay",
+      "address": "0x80180CF4",
+      "size": 148,
+      "target_sha256": "23324fa9a6229981f72ad62b0b5d3a36ba2f0215098a4c7b23aacb1eaae64e79",
+      "source_path": "src/recovered/bnr_obj_tgt.c",
+      "target_file": "BNR/OBJ_TGT.BNR",
+      "target_file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "target_file_offset": "0xCF4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectSoundBlockLoopStart": "0x800451B4",
+        "ParticleFireShow": "0x80070A1C",
+        "mWaterSndData": "0x80113FC0"
+      }
+    },
+    {
+      "name": "OBJ_GLSS_07AC",
+      "scope": "mission_overlay",
+      "address": "0x801807AC",
+      "size": 152,
+      "target_sha256": "f2d3948148f830fb5f76a125c3d47eadbab1f8b52f3761f435e524277daa6a30",
+      "source_path": "src/recovered/bnr_obj_glss.c",
+      "target_file": "BNR/OBJ_GLSS.BNR",
+      "target_file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "target_file_offset": "0x7AC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectMultiStateSetModel": "0x800467D8"
+      }
+    },
+    {
+      "name": "OBJ_HELI_07D4",
+      "scope": "mission_overlay",
+      "address": "0x801807D4",
+      "size": 156,
+      "target_sha256": "aea70cbee32ba5fb40c544d5371d0e891ac41c8c026ebe052a79829fd36f9e75",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x7D4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {}
+    },
+    {
+      "name": "OBJ_PARA_2374",
+      "scope": "mission_overlay",
+      "address": "0x80182374",
+      "size": 156,
+      "target_sha256": "aea70cbee32ba5fb40c544d5371d0e891ac41c8c026ebe052a79829fd36f9e75",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x2374",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {}
+    },
+    {
+      "name": "OBJ_PARA_1F8C",
+      "scope": "mission_overlay",
+      "address": "0x80181F8C",
+      "size": 156,
+      "target_sha256": "03f6d6f951dec949ee083e0e8c799673a67308ebed51b313a767cfa45565173e",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x1F8C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8011F644": "0x8011F644",
+        "D_8011F67C": "0x8011F67C",
+        "EGSListAdd": "0x80025C3C",
+        "EGSListFind": "0x80025BFC",
+        "EGSListRemove": "0x80025D3C",
+        "MovementRemoveGobj": "0x80066BE0",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_SNKF_03EC",
+      "scope": "mission_overlay",
+      "address": "0x801803EC",
+      "size": 160,
+      "target_sha256": "9189a692673ccaa171f09dd295cbc413ed505711fcd979dd95b0db3be6969d60",
+      "source_path": "src/recovered/bnr_obj_snkf.c",
+      "target_file": "BNR/OBJ_SNKF.BNR",
+      "target_file_sha256": "d63741de3879021ee3dfb005836af59eb18c85d3ff8d1e74b493a3d2d6798988",
+      "target_file_offset": "0x3EC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_SNKF_01F0"
+      ],
+      "linker_symbols": {
+        "D_8012F634": "0x8012F634",
+        "OBJ_SNKF_01F0": "0x801801F0",
+        "SysPostMessage": "0x8002AC88",
+        "gLevelAlerted": "0x8011F5BC"
+      }
+    },
+    {
+      "name": "OBJ_VEH_0B1C",
+      "scope": "mission_overlay",
+      "address": "0x80180B1C",
+      "size": 160,
+      "target_sha256": "dc7b76356b5a6ce4589c6a582f0016fe5234796df14d9fecb3be629488854338",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0xB1C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC"
+      }
+    },
+    {
+      "name": "OBJ_HELI_08CC",
+      "scope": "mission_overlay",
+      "address": "0x801808CC",
+      "size": 184,
+      "target_sha256": "00f255cbd9696d0bffbb0adc2ae4af8179d5ab071a8b897d3731171d78a79005",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x8CC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8"
+      }
+    },
+    {
+      "name": "OBJ_HELI_0D8C",
+      "scope": "mission_overlay",
+      "address": "0x80180D8C",
+      "size": 200,
+      "target_sha256": "80a944093520bdf34c5b8dffe7576b70f887fead48a6329fd652f1faa6353dbe",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0xD8C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_08CC,OBJ_HELI_0B20,OBJ_HELI_0C70"
+      ],
+      "linker_symbols": {
+        "OBJ_HELI_08CC": "0x801808CC",
+        "OBJ_HELI_0B20": "0x80180B20",
+        "OBJ_HELI_0C70": "0x80180C70",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_HELI_1924",
+      "scope": "mission_overlay",
+      "address": "0x80181924",
+      "size": 180,
+      "target_sha256": "7e8f0c2cd8b80efd1948456046c05260ab5007cdde1dff19a9f8bf2fd5cb0a83",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x1924",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_1668"
+      ],
+      "linker_symbols": {
+        "OBJ_HELI_1668": "0x80181668",
+        "ParticleFireHide": "0x80070F80"
+      }
+    },
+    {
+      "name": "OBJ_HELI_1AA8",
+      "scope": "mission_overlay",
+      "address": "0x80181AA8",
+      "size": 176,
+      "target_sha256": "98a2f25756e9f4a7fff3b1f431a37037d35d4bf66ee32a2ced11d9c3fe8fe407",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x1AA8",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_19D8,OBJ_HELI_1B58"
+      ],
+      "linker_symbols": {
+        "OBJ_HELI_19D8": "0x801819D8",
+        "OBJ_HELI_1B58": "0x80181B58",
+        "ObjectSmallFireSndStart": "0x80047460",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_HELI_1B58",
+      "scope": "mission_overlay",
+      "address": "0x80181B58",
+      "size": 176,
+      "target_sha256": "da7fd1c39f218aea8d5d38294fa4c2cfd36ce702bdb4587854083588b40aceeb",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x1B58",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ParticleFireShow": "0x80070A1C",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_HELI_1C88",
+      "scope": "mission_overlay",
+      "address": "0x80181C88",
+      "size": 200,
+      "target_sha256": "fab0abdbb375236f8501673753535844398cf06e7b36e0cc484109d585973b75",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x1C88",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8011F68C": "0x8011F68C",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_PARA_246C",
+      "scope": "mission_overlay",
+      "address": "0x8018246C",
+      "size": 184,
+      "target_sha256": "00f255cbd9696d0bffbb0adc2ae4af8179d5ab071a8b897d3731171d78a79005",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x246C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8"
+      }
+    },
+    {
+      "name": "OBJ_PARA_292C",
+      "scope": "mission_overlay",
+      "address": "0x8018292C",
+      "size": 200,
+      "target_sha256": "80a944093520bdf34c5b8dffe7576b70f887fead48a6329fd652f1faa6353dbe",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x292C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_PARA_246C,OBJ_PARA_26C0,OBJ_PARA_2810"
+      ],
+      "linker_symbols": {
+        "OBJ_PARA_246C": "0x8018246C",
+        "OBJ_PARA_26C0": "0x801826C0",
+        "OBJ_PARA_2810": "0x80182810",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_VEH_2160",
+      "scope": "mission_overlay",
+      "address": "0x80182160",
+      "size": 180,
+      "target_sha256": "7e8f0c2cd8b80efd1948456046c05260ab5007cdde1dff19a9f8bf2fd5cb0a83",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x2160",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_1EA4"
+      ],
+      "linker_symbols": {
+        "OBJ_VEH_1EA4": "0x80181EA4",
+        "ParticleFireHide": "0x80070F80"
+      }
+    },
+    {
+      "name": "OBJ_VEH_22E4",
+      "scope": "mission_overlay",
+      "address": "0x801822E4",
+      "size": 176,
+      "target_sha256": "49079a3c64fa4b178fadd5abcc804b59fa67b8d3f41a7b29318188661b087804",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x22E4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_2214,OBJ_VEH_2414"
+      ],
+      "linker_symbols": {
+        "OBJ_VEH_2214": "0x80182214",
+        "OBJ_VEH_2414": "0x80182414",
+        "ObjectSmallFireSndStart": "0x80047460",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_VEH_2414",
+      "scope": "mission_overlay",
+      "address": "0x80182414",
+      "size": 176,
+      "target_sha256": "da7fd1c39f218aea8d5d38294fa4c2cfd36ce702bdb4587854083588b40aceeb",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x2414",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ParticleFireShow": "0x80070A1C",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_VEH_25A0",
+      "scope": "mission_overlay",
+      "address": "0x801825A0",
+      "size": 200,
+      "target_sha256": "fab0abdbb375236f8501673753535844398cf06e7b36e0cc484109d585973b75",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x25A0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8011F68C": "0x8011F68C",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_DOOR_0A58",
+      "scope": "mission_overlay",
+      "address": "0x80180A58",
+      "size": 172,
+      "target_sha256": "22a7361d5475318b6f695b93a83592d0a9e024359ecb42ca244e9a3a879631c8",
+      "source_path": "src/recovered/bnr_obj_door.c",
+      "target_file": "BNR/OBJ_DOOR.BNR",
+      "target_file_sha256": "c168d166a37c0569f5e8ef607c152158e1346e796b610d9bf8b6992c416e2d1d",
+      "target_file_offset": "0xA58",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38"
+      }
+    },
+    {
+      "name": "OBJ_DOOR_0B04",
+      "scope": "mission_overlay",
+      "address": "0x80180B04",
+      "size": 176,
+      "target_sha256": "dcce98e24f7eadcabf9d16973fbb891b8ade6280226f553e4c58639a5d2b5fb1",
+      "source_path": "src/recovered/bnr_obj_door.c",
+      "target_file": "BNR/OBJ_DOOR.BNR",
+      "target_file_sha256": "c168d166a37c0569f5e8ef607c152158e1346e796b610d9bf8b6992c416e2d1d",
+      "target_file_offset": "0xB04",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38",
+        "ObjectStopSong": "0x80044F08",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_DORP_0BF4",
+      "scope": "mission_overlay",
+      "address": "0x80180BF4",
+      "size": 176,
+      "target_sha256": "20470934d7e4cf3113da7e95fb3d2e8b035687c4145fe1701c1b7919dfc95d30",
+      "source_path": "src/recovered/bnr_obj_dorp.c",
+      "target_file": "BNR/OBJ_DORP.BNR",
+      "target_file_sha256": "0388a1db562ebd5a10fe802748dd0a5889a176e03e0847615b5cf168e79f4124",
+      "target_file_offset": "0xBF4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38"
+      }
+    },
+    {
+      "name": "OBJ_VEH_0918",
+      "scope": "mission_overlay",
+      "address": "0x80180918",
+      "size": 176,
+      "target_sha256": "88d71ce131dfc8e8e8ac7ed291f1905aaa9b453796fb466b925184c6bc0c165c",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x918",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_2414"
+      ],
+      "linker_symbols": {
+        "OBJ_VEH_2414": "0x80182414"
+      }
+    },
+    {
+      "name": "OBJ_VEH_0A68",
+      "scope": "mission_overlay",
+      "address": "0x80180A68",
+      "size": 180,
+      "target_sha256": "9a075ecd8bedfdefa54d721f3bd81a2f75a4ef2814c5de8a14213f7046eaf123",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0xA68",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "ObjectForceAnimDisplayState": "0x80045770",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_CAT_0378",
+      "scope": "mission_overlay",
+      "address": "0x80180378",
+      "size": 208,
+      "target_sha256": "5b5c4bad8f4aded7a7cbc7fabe1c8df9426067d2296d6e5a660aab6f5ec616da",
+      "source_path": "src/recovered/bnr_obj_cat.c",
+      "target_file": "BNR/OBJ_CAT.BNR",
+      "target_file_sha256": "91c6490403671ac1890af4b7131d265ee828efbdd60a138fdad47613c5fe1c66",
+      "target_file_offset": "0x378",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "D_8012C8C4": "0x8012C8C4",
+        "GameCameraShakeStart": "0x80036AAC",
+        "MovementAddGobj": "0x80066B54",
+        "ObjectSoundBlockStart": "0x80045004",
+        "SysPostMessage": "0x8002AC88",
+        "camera": "0x8011F770",
+        "gGobjArray": "0x8011EEFC",
+        "mCatwalkShakeVec": "0x80113D60",
+        "mFallingCatwalkSndData": "0x80113D80"
+      }
+    },
+    {
+      "name": "OBJ_NVNS_01E8",
+      "scope": "mission_overlay",
+      "address": "0x801801E8",
+      "size": 208,
+      "target_sha256": "745587cc810196e120894142de4b797f3e74cec9b9c9f3496fc26d1819083459",
+      "source_path": "src/recovered/bnr_obj_nvns.c",
+      "target_file": "BNR/OBJ_NVNS.BNR",
+      "target_file_sha256": "68d505468c76eee9ca6cb16496082000cbe9733a83d154d18f61c80d377a93c2",
+      "target_file_offset": "0x1E8",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "NPCGetSpecialString": "0x80077890",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_TGT_0654",
+      "scope": "mission_overlay",
+      "address": "0x80180654",
+      "size": 208,
+      "target_sha256": "c9d7512bf47510cab0097d68138fc629a7d0167c547b69dc67a8dc5d3c274215",
+      "source_path": "src/recovered/bnr_obj_tgt.c",
+      "target_file": "BNR/OBJ_TGT.BNR",
+      "target_file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "target_file_offset": "0x654",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "ObjectGetTransformedBoundingBox": "0x800441B0",
+        "SysPlaySong": "0x8008D21C",
+        "gExploDir": "0x80114030",
+        "sf_func_80072DE0": "0x80072DE0"
+      }
+    },
+    {
+      "name": "OBJ_DORP_0CA4",
+      "scope": "mission_overlay",
+      "address": "0x80180CA4",
+      "size": 216,
+      "target_sha256": "c0a95877c79446a0c9a36c42e56e8dfc72b9e73dafbf2d8e3d3c93471ffb14d6",
+      "source_path": "src/recovered/bnr_obj_dorp.c",
+      "target_file": "BNR/OBJ_DORP.BNR",
+      "target_file_sha256": "0388a1db562ebd5a10fe802748dd0a5889a176e03e0847615b5cf168e79f4124",
+      "target_file_offset": "0xCA4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ObjectPlaySong": "0x80044E38",
+        "ObjectStopSong": "0x80044F08",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_TGT_0C18",
+      "scope": "mission_overlay",
+      "address": "0x80180C18",
+      "size": 220,
+      "target_sha256": "39453eb3bf24112d21833b1d693e5a5c1940a5103d9ca750bcdd60bd7f9c5145",
+      "source_path": "src/recovered/bnr_obj_tgt.c",
+      "target_file": "BNR/OBJ_TGT.BNR",
+      "target_file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "target_file_offset": "0xC18",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ParticleExplosion": "0x80070520",
+        "PathHandleEx": "0x80039ECC",
+        "gExeTick": "0x8011F604",
+        "gExploDir": "0x80114030",
+        "gPathData_80114010": "0x80114010"
+      }
+    },
+    {
+      "name": "OBJ_ELEF_04B0",
+      "scope": "mission_overlay",
+      "address": "0x801804B0",
+      "size": 228,
+      "target_sha256": "8170a15c033c66e9af2b51ff5f46258d59062726cf184067a53dbd65639861aa",
+      "source_path": "src/recovered/bnr_obj_elef.c",
+      "target_file": "BNR/OBJ_ELEF.BNR",
+      "target_file_sha256": "8d6c74fa9a4865b28183c1cbebec46936c70cc9c003ae24491779ad08937a9a0",
+      "target_file_offset": "0x4B0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_ELEF_0618"
+      ],
+      "linker_symbols": {
+        "ElevatorDoorSetInfo": "0x800AC708",
+        "OBJ_ELEF_0618": "0x80180618",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
+    },
+    {
+      "name": "OBJ_GLSS_06BC",
+      "scope": "mission_overlay",
+      "address": "0x801806BC",
+      "size": 240,
+      "target_sha256": "dc5dc2e7077fbcf643b2fbabfeb0d97b484a8bee0b39f2d04d08c8ec591e7f9f",
+      "source_path": "src/recovered/bnr_obj_glss.c",
+      "target_file": "BNR/OBJ_GLSS.BNR",
+      "target_file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "target_file_offset": "0x6BC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "CobjRemoveWindowGobj": "0x80097644",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSDisplayDeleteAnim": "0x80012D70",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "ObjectGetTransformedBoundingBox": "0x800441B0",
+        "SysPlaySong": "0x8008D21C",
+        "camera": "0x8011F770",
+        "gCameraArray": "0x80120900",
+        "gExploDir": "0x80114030",
+        "sf_func_80072DE0": "0x80072DE0"
+      }
+    },
+    {
+      "name": "OBJ_LIT_091C",
+      "scope": "mission_overlay",
+      "address": "0x8018091C",
+      "size": 240,
+      "target_sha256": "b630c0fcdb5286d7409c937309d7b316d0943b735ca4348f581c63876293426d",
+      "source_path": "src/recovered/bnr_obj_lit.c",
+      "target_file": "BNR/OBJ_LIT.BNR",
+      "target_file_sha256": "252646089f007c5ef6b2428f19f22ca9077136a95f072151ca0966e7b553df5d",
+      "target_file_offset": "0x91C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      }
     }
   ]
 }

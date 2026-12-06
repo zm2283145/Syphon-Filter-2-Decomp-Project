@@ -8,8 +8,8 @@
 /* AUTHORED name: OBJ_PARA.BNR +0x01BC (no SYPHON.MAP symbol). Clears two MAIN globals; bal caller +0x2358. */
 void OBJ_PARA_01BC(void)
 {
-    extern int32_t D_8011F67C;
-    extern int32_t D_8011F644;
+    extern SfAddress D_8011F67C;
+    extern SfAddress D_8011F644;
     D_8011F67C = 0;
     D_8011F644 = 0;
 }
@@ -63,4 +63,100 @@ int32_t OBJ_PARA_2410(uint8_t *path, int32_t mode, int32_t index)
         return *(int8_t *)(path + index * 12 + 8);
     }
     return -1;
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x01D4 (no SYPHON.MAP symbol). Chute init: state reset (via +0x2A8), movement/physics init, list add; bal caller +0x190. */
+void OBJ_PARA_01D4(uint8_t *chute)
+{
+    extern SfAddress D_8011F644;
+    extern void OBJ_PARA_02A8(uint8_t *chute, int32_t state);
+    extern void MovementGobjInit(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d);
+    extern void PhysicsGobjBasicInit(uint8_t *gobj, int32_t a, int32_t b);
+    chute[1] &= 0x7F;
+    OBJ_PARA_02A8(chute, 0);
+    *(int32_t *)(chute + 4) = *(int32_t *)(*(uint8_t **)(chute + 8) + 16);
+    *(int32_t *)(chute + 12) = 0;
+    MovementGobjInit(chute, 0, 0, 0, 0);
+    PhysicsGobjBasicInit(chute, 0x1000, 1);
+    (*(uint8_t **)(chute + 12))[0x102] = 0;
+    EGSListAdd(&D_8011F644, (uint32_t)(uintptr_t)chute);
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x2374 (no SYPHON.MAP symbol). Same body as OBJ_HELI_07D4; bal callers +0x2740, +0x2754, +0x28B8. */
+void OBJ_PARA_2374(uint8_t *path, int32_t mode, int32_t index, int32_t *out)
+{
+    switch (mode) {
+    case 1:
+        out[0] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8);
+        out[1] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8 + 2);
+        out[2] = *(int16_t *)(*(uint8_t **)(path + 4) + index * 8 + 4);
+        break;
+    case 2:
+        out[0] = *(int16_t *)(path + index * 12);
+        out[1] = *(int16_t *)(path + index * 12 + 2);
+        out[2] = *(int16_t *)(path + index * 12 + 4);
+        break;
+    }
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x1F8C (no SYPHON.MAP symbol). Moves a chute from the active to the idle list and posts message 4; bal caller +0x42C. */
+void OBJ_PARA_1F8C(uint8_t *chute)
+{
+    extern SfAddress D_8011F67C;
+    extern SfAddress D_8011F644;
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    SfAddress *list = &D_8011F67C;
+    uint8_t *node = EGSListFind((uint8_t *)list, 0, (uint32_t)(uintptr_t)chute);
+    if (node) {
+        int32_t index;
+        EGSListRemove(list, (SfListNode *)node);
+        EGSListAdd(&D_8011F644, (uint32_t)(uintptr_t)chute);
+        MovementRemoveGobj(chute);
+        chute[1] &= 0x7F;
+        index = *(int16_t *)(chute + 2);
+        SysPostMessage(4, 4, index, index, 0, 0, 0, 0);
+    }
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x246C (no SYPHON.MAP symbol). Same body as OBJ_HELI_08CC; bal callers +0x19F8, +0x29A0. */
+uint8_t OBJ_PARA_246C(uint8_t *gobj, int32_t mode, int32_t value)
+{
+    extern void LevelGetPathInfo(int32_t id, int32_t *count, uint8_t **points);
+    int32_t count;
+    uint8_t *points;
+    uint8_t *data;
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &count, &points);
+    data = *(uint8_t **)(gobj + 12);
+    switch (mode) {
+    case 1:
+        return value == *(int32_t *)(data + 0x124);
+    case 2:
+        if (value == 0)
+            return 0;
+        return value == (*(uint16_t *)(points + *(int32_t *)(data + 0x124) * 12 + 6) & 0xF);
+    }
+    return 0;
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x292C (no SYPHON.MAP symbol). Same body as OBJ_HELI_0D8C (via +0x246C, +0x26C0, +0x2810); bal callers +0x19D0, +0x2564. */
+uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
+{
+    extern uint8_t OBJ_PARA_246C(uint8_t *gobj, int32_t mode);
+    extern uint8_t OBJ_PARA_26C0(uint8_t *gobj, int32_t mode, int32_t flag);
+    extern void OBJ_PARA_2810(uint8_t *gobj, int32_t mode);
+    uint8_t *data = *(uint8_t **)(gobj + 12);
+    uint8_t result = 0;
+    int32_t value;
+    int32_t max;
+    value = *(int32_t *)(data + 0x128);
+    value += *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x28);
+    max = *(int32_t *)(data + 0x140);
+    if (value >= max)
+        value = max;
+    *(int32_t *)(data + 0x128) = value;
+    if (value >= max && !OBJ_PARA_246C(gobj, mode))
+        result = OBJ_PARA_26C0(gobj, mode, 0);
+    else
+        OBJ_PARA_2810(gobj, mode);
+    return result;
 }

@@ -18,3 +18,32 @@ void OBJ_ELEV_07A0(uint8_t *gobj, int32_t to)
     SysPostMessage(35, 5, *(int16_t *)(gobj + 2), to, 0, 0, 0, 0);
     gobj[0] |= 2;
 }
+
+/* AUTHORED name: OBJ_ELEV.BNR +0x07F8 (no SYPHON.MAP symbol). Calls +0x7A0, sets anim flag 0x40, calls +0x86C; bal caller +0x344. */
+void OBJ_ELEV_07F8(uint8_t *gobj, int32_t a, int32_t b, int32_t to)
+{
+    extern void OBJ_ELEV_07A0(uint8_t *gobj, int32_t to);
+    extern void OBJ_ELEV_086C(uint8_t *gobj, int32_t a, int32_t b, int32_t to);
+    OBJ_ELEV_07A0(gobj, to);
+    (*(uint8_t **)(gobj + 8))[10] |= 0x40;
+    OBJ_ELEV_086C(gobj, a, b, to);
+}
+
+/* AUTHORED name: OBJ_ELEV.BNR +0x090C (no SYPHON.MAP symbol). Same body as OBJ_ELEF_0594; bal caller +0x8C4. */
+void OBJ_ELEV_090C(uint8_t *gobj, int32_t a, int32_t b)
+{
+    extern void ObjectPlaySong(int32_t a, int32_t b, int32_t c, int32_t d, int32_t song,
+                               uint8_t *gobj, int32_t e);
+    ObjectPlaySong(a, b, 0, 0, -1, gobj, 0);
+    ObjectPlaySong(a, b, 1, 0, 58, gobj, 0);
+}
+
+/* AUTHORED name: OBJ_ELEV.BNR +0x0990 (no SYPHON.MAP symbol). Same body as OBJ_ELEF_0618; bal caller +0x720. */
+void OBJ_ELEV_0990(uint8_t *gobj, int32_t a, int32_t b)
+{
+    extern void ObjectStopSong(int32_t a, int32_t b, int32_t c, int32_t d, int32_t song);
+    extern void ObjectPlaySong(int32_t a, int32_t b, int32_t c, int32_t d, int32_t song,
+                               uint8_t *gobj, int32_t e);
+    ObjectStopSong(a, b, 1, 0, 58);
+    ObjectPlaySong(a, b, 2, 0, 59, gobj, 0);
+}

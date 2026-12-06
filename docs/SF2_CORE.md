@@ -4368,3 +4368,22 @@ OBJ_TGT. No register hints, `volatile` or `asm`; the library audit finds none of
 
 - The main-code total is **513,152** bytes (about 61.435%), and the overlay-code total is
   **121,180** bytes.
+
+### Round 23: matcher batches r25-r26, co20-co27 and a BAL delay-slot fix
+
+MAIN authored C (**4,244 bytes**) from `claude/sf2-match-main` r25-r26
+(`src/recovered/sf2_claude_main_r25.c`, `_r26.c`): `iFriendlyGobjClassifyEdge` (0x800BA32C, 848),
+`GobjLOSLoop` (0x8009A340, 816; one documented register hint, the list node in `$18`), `InitBxv2`
+(0x80098854, 1,008), `iDrawGrenadeCursor` (0x8005B7AC, 1,040) and `SniperUpdate` (0x8004A050, 532).
+
+`TITLE.OVL` C (**256 bytes**): `title_050E4` (0x50E4), a port of the SF3 twin `iChangeChooser`
+(`src/recovered/overlay_claude_co27.c`).
+
+BNR module C (**7,772 bytes**, 46 routines) from co20-co26 inside the existing module scopes, in
+`src/recovered/bnr_obj_<module>.c` (new files for OBJ_DOOR, OBJ_DORP, OBJ_ELEF, OBJ_GLSS, OBJ_INTR and
+OBJ_NVNS). `tools/maspsx_adapter.py` now treats `bal` like the `jal` it replaces when
+`--pic-local-calls` is given, so an unfilled BAL delay slot gets the same `nop` (retail has it, for
+example OBJ_VEH.BNR +0x23EC); no existing row changes.
+
+- The main-code total is **517,396** bytes (about 61.943%), and the overlay-code total is
+  **129,208** bytes.
