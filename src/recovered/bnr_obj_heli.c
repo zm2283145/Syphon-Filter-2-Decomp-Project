@@ -143,3 +143,114 @@ void OBJ_HELI_07D4(uint8_t *path, int32_t mode, int32_t index, int32_t *out)
         break;
     }
 }
+
+/* AUTHORED name: OBJ_HELI.BNR +0x08CC (no SYPHON.MAP symbol). Path node test by mode (LevelGetPathInfo); bal callers +0xE00, +0x1208. */
+uint8_t OBJ_HELI_08CC(uint8_t *gobj, int32_t mode, int32_t value)
+{
+    extern void LevelGetPathInfo(int32_t id, int32_t *count, uint8_t **points);
+    int32_t count;
+    uint8_t *points;
+    uint8_t *data;
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &count, &points);
+    data = *(uint8_t **)(gobj + 12);
+    switch (mode) {
+    case 1:
+        return value == *(int32_t *)(data + 0x124);
+    case 2:
+        if (value == 0)
+            return 0;
+        return value == (*(uint16_t *)(points + *(int32_t *)(data + 0x124) * 12 + 6) & 0xF);
+    }
+    return 0;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x0D8C (no SYPHON.MAP symbol). Advances the path position (clamped) and continues via +0xC70 or finishes via +0xB20; retail calls +0x8CC with only two arguments set. bal callers +0x9C4, +0xF0C. */
+uint8_t OBJ_HELI_0D8C(uint8_t *gobj, int32_t mode)
+{
+    extern uint8_t OBJ_HELI_08CC(uint8_t *gobj, int32_t mode);
+    extern uint8_t OBJ_HELI_0B20(uint8_t *gobj, int32_t mode, int32_t flag);
+    extern void OBJ_HELI_0C70(uint8_t *gobj, int32_t mode);
+    uint8_t *data = *(uint8_t **)(gobj + 12);
+    uint8_t result = 0;
+    int32_t value;
+    int32_t max;
+    value = *(int32_t *)(data + 0x128);
+    value += *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x28);
+    max = *(int32_t *)(data + 0x140);
+    if (value >= max)
+        value = max;
+    *(int32_t *)(data + 0x128) = value;
+    if (value >= max && !OBJ_HELI_08CC(gobj, mode))
+        result = OBJ_HELI_0B20(gobj, mode, 0);
+    else
+        OBJ_HELI_0C70(gobj, mode);
+    return result;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1924 (no SYPHON.MAP symbol). Hides the fire particles once (count from +0x1668); bal caller +0x1A50. */
+uint8_t OBJ_HELI_1924(uint8_t *gobj, int32_t mode)
+{
+    extern int32_t OBJ_HELI_1668(uint8_t *gobj, int32_t force);
+    extern void ParticleFireHide(int16_t index);
+    if (gobj[0] & 0x10) {
+        int32_t count;
+        int32_t i;
+        gobj[0] &= ~0x10;
+        count = OBJ_HELI_1668(gobj, mode);
+        if (count != 0) {
+            for (i = 1; i <= count; i++)
+                ParticleFireHide((*(uint16_t *)(gobj + 2) & 0xFFF) | ((i & 0xF) << 12));
+        } else
+            ParticleFireHide(*(int16_t *)(gobj + 2));
+        return 1;
+    }
+    return 0;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1AA8 (no SYPHON.MAP symbol). Fire start by flags (associated fire object, +0x19D8 or +0x1B58); bal caller +0x1FC0. */
+void OBJ_HELI_1AA8(uint8_t *gobj, int32_t flags)
+{
+    extern void ObjectSmallFireSndStart(uint8_t *gobj);
+    extern void OBJ_HELI_19D8(uint8_t *gobj);
+    extern void OBJ_HELI_1B58(uint8_t *gobj);
+    if (!(flags & 8)) {
+        int32_t index = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+        if (index != -1) {
+            uint8_t *fire = (uint8_t *)(uintptr_t)gGobjArray[index];
+            *(int16_t *)(*(uint8_t **)(fire + 0x18) + 8) = 1;
+            fire[0x27] &= ~2;
+            ObjectSmallFireSndStart(fire);
+        } else
+            OBJ_HELI_19D8(gobj);
+    } else
+        OBJ_HELI_1B58(gobj);
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1B58 (no SYPHON.MAP symbol). Shows the fire particle at the associated object's position; bal caller +0x1B40. */
+void OBJ_HELI_1B58(uint8_t *gobj)
+{
+    extern void ParticleFireShow(int16_t index, int32_t *position, int32_t value, int32_t mode);
+    int32_t index = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+    if (index != -1) {
+        int32_t position[3];
+        int32_t *source = *(int32_t **)(*(uint8_t **)((uint8_t *)(uintptr_t)gGobjArray[index] + 8) + 12);
+        position[0] = source[5];
+        position[1] = source[6];
+        position[2] = source[7];
+        position[1] = -position[1];
+        ParticleFireShow(*(uint16_t *)(gobj + 2) & 0xFFF, position, 0x4CC, 0);
+    }
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1C88 (no SYPHON.MAP symbol). Posts message 12 when a point is within range on XZ; bal callers +0x1DF4, +0x1E18. */
+void OBJ_HELI_1C88(uint8_t *gobj, int32_t *point, uint32_t range)
+{
+    extern int32_t EGSGeometry_GetFuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right, uint32_t *output);
+    extern uint8_t D_8011F68C;
+    SfOffset4 position;
+    uint32_t distance;
+    position = **(SfOffset4 **)(gobj + 12);
+    EGSGeometry_GetFuzzyXZDistancePoint2Point(point, (int32_t *)&position, &distance);
+    if (distance < range && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0 && !D_8011F68C)
+        SysPostMessage(12, 4, 0x29A, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
+}
