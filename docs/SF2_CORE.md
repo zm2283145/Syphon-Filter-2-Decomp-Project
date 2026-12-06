@@ -4067,3 +4067,38 @@ src/recovered/overlay_sweep_round14.c:
   PsyQ LIBMCRD/LIBPRESS code. They stay SDK scope and are not credited.
 - The main-code total is **446,968** bytes and the overlay-code total is
   **77,020** bytes.
+
+### Round 15: recovered Claude-branch routines
+
+Seven MAIN routines that earlier Claude matcher branches (`claude/sf2-main-a`,
+`claude/sf2-main-b`) had verified, but that never reached `main`, were
+re-verified at their SF2 addresses under the current pinned settings and add
+**4,140 C bytes**. Each rebuilds exactly with `tools/match_shared.py`, ends
+exactly at its retail neighbour (whole-allocation gate), intersects no
+existing row, and is not PsyQ 4.4 library code (masked scan at most 8
+matching words).
+
+| Function | Address | Bytes | Source |
+| --- | --- | ---: | --- |
+| `EGSGeometry_UnitVectorToRotationMatrix` | `0x80027B40` | 600 | `src/recovered/sf2_egsgeometry_unit_vector_to_rotation_matrix.c` |
+| `EGSGeometry_GetBoxPoints` | `0x800289F8` | 808 | `src/recovered/sf2_egsgeometry_get_box_points.c` |
+| `iTargetProbAiming` | `0x8004B5C8` | 1,044 | `src/recovered/sf2_i_target_prob_aiming.c` |
+| `MovementGobjJumpCAS` | `0x8006BF08` | 500 | `src/recovered/sf2_movement_gobj_jump_cas.c` |
+| `WhichBoneIsHit` (G) | `0x80087DEC` | 732 | `src/recovered/sf2_which_bone_is_hit.c` |
+| `SHReq` (G) | `0x800A3170` | 172 | `src/recovered/sh_req.c` |
+| `snd_SRAMFree` | `0x80105434` | 284 | `src/recovered/snd_sram_free.c` |
+
+- (G) uses the existing `--dont-force-G0` profile. The two geometry routines
+  use the existing `--absolute-externs` form for `gEGSIdentityMatrix`;
+  `snd_SRAMFree` uses `gcc-2.8.1-psx` like the other 989snd rows.
+- These addresses had private allocation-intersection holds from older build
+  images (section padding past the function end). The production build links
+  without section padding, and each routine is bounded by its retail
+  neighbours, so the intersection no longer exists.
+- Withheld from the same branches: `iEGSDisplayGMDFind` (0x80018118, closed
+  main179 hold), `EGSMath_VectorModulus` / `EGSMath_VectorFuzzyModulus`
+  (closed modulus191 hold), the `EGSFrame*` rows (closed), and the
+  layout-blocked `SysStopMovie` (0x8002BE68) and
+  `iMovementGobjUpdateCollisionLowestFrame` (0x80066CD4).
+- The main-code total is **451,108** bytes (about 54.007%) and the
+  overlay-code total is unchanged at **77,020** bytes.
