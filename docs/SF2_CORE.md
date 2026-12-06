@@ -4347,3 +4347,24 @@ tables), `iModifyMpPlayer`, `title_06D34`, `title_048A0` (1,940 bytes); `MENU.OV
 
 - The main-code total is **505,284** bytes (about 60.493%), and the overlay-code total is
   **116,240** bytes.
+
+### Round 22: matcher batches r23-r24, co15 and the first matcher BNR batches (co16-co19)
+
+MAIN authored C (**7,868 bytes**) from `claude/sf2-match-main` r23-r24
+(`src/recovered/sf2_claude_main_r23.c`, `_r24.c`): `snd_ProcessMIDITick` (0x800FDD98, 1,816) and
+`snd_AMEFunction` (0x800F882C, 2,472, with its 92-byte jump table), both 989snd routines ported
+from SF3 and built with `gcc-2.8.1-psx`; `iMovementCharacterRelative` (0x8006B0D8, 828),
+`iTargetGobjGetRandomNearbyPoint` (0x8004E8D8, 932), `iJoystickHandleLongJump` (0x80054F4C, 936)
+and `MovementLongJumpCASAnimCB` (0x8006C274, 884).
+
+`TITLE.OVL` C (**2,304 bytes**) from `claude/sf2-match-ovl` co15 (`src/recovered/overlay_claude_co15.c`):
+`title_01AC0`, `title_052D8`, `title_0555C` and `title_03E84`.
+
+BNR module C (**2,636 bytes**, 38 routines) from co16-co19, inside the existing reviewed module
+scopes (no scope change), in `src/recovered/bnr_obj_<module>.c` with the published BNR row form
+(`gcc-2.7.2-psx`, `--pic-local-jumps`, `--pic-local-calls` only for in-module BAL): routines in
+OBJ_HELI, OBJ_PARA, OBJ_VEH, OBJ_LIT, OBJ_CAT, OBJ_RAIN, OBJ_SNOW, OBJ_SNKF, OBJ_ELEV, OBJ_SCAM and
+OBJ_TGT. No register hints, `volatile` or `asm`; the library audit finds none of them in a PsyQ module.
+
+- The main-code total is **513,152** bytes (about 61.435%), and the overlay-code total is
+  **121,180** bytes.

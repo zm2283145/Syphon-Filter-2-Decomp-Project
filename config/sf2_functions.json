@@ -42258,6 +42258,150 @@
       "evidence": "PSRM0135.10 SYPHON.MAP name iSniperClearMode (prototype 0x800487b4, masked-body ratio 0.973). Rebuilds all 820 retail bytes and the 36-byte jump table with gcc-2.7.2-psx; gate PASS; not SDK (4/205); not held.",
       "rdata_address": "0x8010A36C",
       "rdata_sha256": "0d9b0ed85a8fa63fcfba378882e7d0b3ced33800aa8b66c44d523d32b19aa79a"
+    },
+    {
+      "name": "snd_ProcessMIDITick",
+      "scope": "main_core",
+      "address": "0x800FDD98",
+      "size": 1816,
+      "target_sha256": "776636cfd33563ee7afc5515f4ca44e928e638ac966cc42f335fc97e96a4edae",
+      "source_path": "src/recovered/sf2_claude_main_r23.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gMicsPerTick"
+      ],
+      "linker_symbols": {
+        "D_8011F450": "0x8011F450",
+        "ReadVarLen": "0x800FE4B0",
+        "gMIDIPlayList": "0x8011F440",
+        "gMIDITickSuspended": "0x8011F448",
+        "gMicsPerTick": "0x8011F3E8",
+        "gPauseMIDIPlayback": "0x8011F444",
+        "g_sndproc_AMEFunction": "0x8011F44C",
+        "snd_FindBankByNum": "0x800FC6E8",
+        "snd_MIDINoteOff": "0x800FE8E4",
+        "snd_MIDINoteOn": "0x800FE4F8",
+        "snd_MIDITo360Pan": "0x800FC0A8",
+        "snd_PitchBend": "0x800FEAE4",
+        "snd_PlayMIDISound": "0x800FDA4C",
+        "snd_ReleaseDamper": "0x800FE9D0",
+        "snd_StopMIDI": "0x800FDC54",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name snd_ProcessMIDITick (prototype 0x800fb70c, exact masked-body match). Rebuilds all 1,816 retail bytes with gcc-2.8.1-psx -G8 --dont-force-G0 --expand-div --absolute-externs=gMicsPerTick (the SF3 row's flags); gate PASS; not SDK (0/454); not held."
+    },
+    {
+      "name": "snd_AMEFunction",
+      "scope": "main_core",
+      "address": "0x800F882C",
+      "size": 2472,
+      "target_sha256": "9d211c4219bd3a7cbc5452afec1579493520581eb800019c6268a16d24d5de88",
+      "source_path": "src/recovered/sf2_claude_main_r23.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gAMEGroups": "0x80140DF0",
+        "gAMEMacros": "0x80141140",
+        "gAMERegisters": "0x80141130",
+        "sf2_global_excite": "0x8011F394",
+        "snd_InsertMIDI": "0x800FDC04",
+        "snd_MuteMIDIChannel": "0x800FDBD0",
+        "snd_ResetControllers": "0x800FEAA4",
+        "snd_StopMIDI": "0x800FDC54",
+        "snd_UnmuteMIDIChannel": "0x800FDBE8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name snd_AMEFunction (prototype 0x800f678c, exact masked-body match). Rebuilds all 2,472 retail bytes and the 92-byte jump table with gcc-2.8.1-psx -G8 --dont-force-G0 (the SF3 row's flags); data links gAMEGroups 0x80140DF0, gAMERegisters 0x80141130 (= gMIDIRegister in other rows), gAMEMacros 0x80141140 from the retail lui/addiu pairs; gate PASS; not SDK (3/618); not held.",
+      "rdata_address": "0x8010BD7C",
+      "rdata_sha256": "f32bd6ee4cc511007231a93e0672f7fdc5c78e711f8878192e4aa8fb1bf121b4"
+    },
+    {
+      "name": "iMovementCharacterRelative",
+      "scope": "main_core",
+      "address": "0x8006B0D8",
+      "size": 828,
+      "target_sha256": "9f8b08bf2780f31587d33839691dad264be063ae8163d06e32a367da51c85cd5",
+      "source_path": "src/recovered/sf2_claude_main_r23.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "FriendlyGobjEdgeProcess": "0x800BDD58",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iMovementCharacterRelative (prototype 0x8006a5bc, exact masked-body match). Rebuilds all 828 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/207); not held."
+    },
+    {
+      "name": "iTargetGobjGetRandomNearbyPoint",
+      "scope": "main_core",
+      "address": "0x8004E8D8",
+      "size": 932,
+      "target_sha256": "0cd771b2cb1070ba8ccb3b482e2713d282df47ba85242e7c06e739e052eaeac5",
+      "source_path": "src/recovered/sf2_claude_main_r24.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iTargetGobjGetRandomNearbyPoint (prototype 0x8004e210, exact masked-body match). Rebuilds all 932 retail bytes with gcc-2.7.2-psx --expand-div; gate PASS; not SDK (6/233); not held."
+    },
+    {
+      "name": "iJoystickHandleLongJump",
+      "scope": "main_core",
+      "address": "0x80054F4C",
+      "size": 936,
+      "target_sha256": "bd1d62036b564d3b7c611fc6045df6c97fe26d80f7d7d0fe227d1c167a9fa8b0",
+      "source_path": "src/recovered/sf2_claude_main_r24.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "EGSMathFIXMul": "0x80010654",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800BE118",
+        "FriendlyGobjEdgeProcess": "0x800BDD58",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "JoystickGobjIsStrafeKeyPressedAndInPureStrafe": "0x800502CC",
+        "particleTaserState": "0x8011F7C4",
+        "sf2_pause_object_mode": "0x80064A74",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iJoystickHandleLongJump (prototype 0x80054814, exact masked-body match). Rebuilds all 936 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (9/234); not held."
+    },
+    {
+      "name": "MovementLongJumpCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8006C274",
+      "size": 884,
+      "target_sha256": "892e111b4651c9e1141dec20de9c61ac5212b862e25b48da6d9cc8b32564e438",
+      "source_path": "src/recovered/sf2_claude_main_r24.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010A7BC": "0x8010A7BC",
+        "D_8010A7CC": "0x8010A7CC",
+        "EGSMathFIXMul": "0x80010654",
+        "MovementBasicInfoReset": "0x80066420",
+        "func_80040098": "0x80040098",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "iMovementGobjGetIntendedXZMoveDir": "0x80065DC8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name MovementLongJumpCASAnimCB (prototype 0x8006b78c, exact masked-body match). Rebuilds all 884 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/221); not held."
     }
   ]
 }
