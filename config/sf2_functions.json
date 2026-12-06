@@ -40569,6 +40569,72 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "MAIN 0x800836D8, 1720 bytes (whole allocation). Bulk sweep near-miss stage (m2c 0.90): hand-written from the retail asm. Exact under gcc-2.7.2-psx with -G8 --dont-force-G0 (an existing published profile, 41 rows): retail keeps the load-delay nop before the gp-relative npcVisibilityDistance store. Small absolute globals use the existing unsized-alias convention. The NPC info and AI records are small struct types, matching retail memory-ordering. The threat boost is written with a nested auto inline helper and a block-local pointer, matching retail evaluation order. Two documented local register-variable hints keep vis in s2 and info in s3 (no instructions emitted). Masked PsyQ 4.4 library scan: not SDK code; not in any held or closed range."
+    },
+    {
+      "name": "ServiceCallbacks",
+      "scope": "main_core",
+      "address": "0x80022584",
+      "size": 284,
+      "target_sha256": "d535a7558b929b8a3632a7bcef6880daf9e2e0c3f8cc7f97a58fc8ae16c5ca83",
+      "source_path": "src/recovered/sf2_claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011EDC4": "0x8011EDC4",
+        "D_8011EDF4": "0x8011EDF4",
+        "D_8011EE04": "0x8011EE04",
+        "D_8011EE0C": "0x8011EE0C",
+        "D_8011EE10": "0x8011EE10",
+        "D_8011EE16": "0x8011EE16",
+        "EGSDeviceProtectReturn": "0x800111B4",
+        "gCounterCallbackList": "0x8011F520",
+        "gIsCounterCallbackCodeInProgress": "0x8011F524",
+        "sf2_clock_counter_word": "0x8011F51C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP (Jan/Feb prototypes) places ServiceCallbacks directly before EGSDeviceCounterInitSystemClock; in SF2 retail this routine ends exactly at EGSDeviceCounterInitSystemClock (0x800226A0). Relocation-masked body is identical to SF3 ServiceCallbacks (71/71 words). Authored C rebuilds all 284 retail bytes with gcc-2.7.2-psx --dont-force-G0; whole-allocation gate PASS; not PsyQ SDK (0/71 masked)."
+    },
+    {
+      "name": "EGSFileStreamPause",
+      "scope": "main_core",
+      "address": "0x80026910",
+      "size": 336,
+      "target_sha256": "1b85d090bce365cd250103cb1df2c4c3f535fd65e37110259c83a59cb75467d9",
+      "source_path": "src/recovered/sf2_claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CdControl": "0x800F5DB0",
+        "D_8011EE58": "0x8011EE58",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x8002277C",
+        "fileCallErrorCallback": "0x800266AC",
+        "gCheckStreamReadyCallbackID": "0x8011EE5C",
+        "gEndOfStreamCallback": "0x8011EE54",
+        "gIsStreamingFlag": "0x8011EE50",
+        "gStreamFilePointer": "0x8011EE4C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name EGSFileStreamPause (prototype 0x80026534/0x80026924, 336 bytes); retail callers in checkEndOfStreamCallback and EGSFileStreamPlay reference 0x80026910. Relocation-masked body identical to SF3 EGSFileStreamPause (84/84 words). Authored C rebuilds all 336 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (4/84)."
+    },
+    {
+      "name": "WeaponGetNextID",
+      "scope": "main_core",
+      "address": "0x80063818",
+      "size": 232,
+      "target_sha256": "c900a64c0730ee055f1dd681c7b091dcfd0f51162bdb0d95fce28734ddcdd9b7",
+      "source_path": "src/recovered/sf2_claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponNumAvailable": "0x80062FF4",
+        "mWeaponNext": "0x8012F4E0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP order WeaponSetPreviousNextIDs, WeaponGetPreviousID, WeaponGetNextID; SF2 retail has the first two matched at 0x80063750/0x80063770 and this routine starts right after (0x80063818). Loose-masked body identical to SF3 WeaponGetNextID (58/58 words; only the info offset differs). Authored C rebuilds all 232 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (5/58)."
     }
   ]
 }
