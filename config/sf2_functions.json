@@ -42010,6 +42010,137 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name iInterfaceThreatMaxFlash (prototype 0x80057AB8, exact masked-body match). Rebuilds all 960 retail bytes with gcc-2.7.2-psx --expand-div; gate PASS; not SDK (0/240); not held."
+    },
+    {
+      "name": "EGSDisplayBuildPoly4FT",
+      "scope": "main_core",
+      "address": "0x80012A84",
+      "size": 372,
+      "target_sha256": "1d3b7f5b7618eb2122460352a926a93932684e51eec36b8b2ab3366987253322",
+      "source_path": "src/recovered/sf2_claude_main_r19.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetTPage": "0x800F4860",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name EGSDisplayBuildPoly4FT (prototype 0x80012A24, exact masked-body match). Rebuilds all 372 retail bytes with gcc-2.7.2-psx; gate reports only next-start? because the successor EGSDisplayBuildPoly4G 0x80012BF8 (existing main row) is a leaf with no prologue; not SDK (4/93); not held."
+    },
+    {
+      "name": "EGSDisplayRegisterDamage",
+      "scope": "main_core",
+      "address": "0x80016DA4",
+      "size": 908,
+      "target_sha256": "91fe7936e907187abf1714a4cf6767f7bd6dadb2e0a38edc2094780817591381",
+      "source_path": "src/recovered/sf2_claude_main_r19.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011ED40": "0x8011ED40",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "InitDamagePolys": "0x80016D7C",
+        "OuterProduct12": "0x800F10AC",
+        "gDamagePolyPtr": "0x8011ED04",
+        "gDamagePolys": "0x80121F40",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name EGSDisplayRegisterDamage (prototype 0x80016CE4, exact masked-body match). Rebuilds all 908 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (0/227); not held."
+    },
+    {
+      "name": "particleGlassTexture",
+      "scope": "main_core",
+      "address": "0x8007282C",
+      "size": 680,
+      "target_sha256": "cb4378919e22aa7015e3ef9576c233bc8328db5230aebb87dc093bbf143d8e28",
+      "source_path": "src/recovered/sf2_claude_main_r19.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_8011F7B2": "0x8011F7B2",
+        "D_8011F7B4": "0x8011F7B4",
+        "D_8011F7B6": "0x8011F7B6",
+        "D_8011F7B8": "0x8011F7B8",
+        "gtCLUT": "0x8011F7A8",
+        "gtVRamH": "0x8011F7B0",
+        "gtVRamTP": "0x8011F7A6",
+        "gtVRamW": "0x8011F7AE",
+        "gtVRamX": "0x8011F7AA",
+        "gtVRamY": "0x8011F7AC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name particleGlassTexture (prototype 0x80071A9C, exact masked-body match). Rebuilds all 680 retail bytes with gcc-2.7.2-psx --dont-force-G0 --expand-div; gate PASS; not SDK (0/170); not held."
+    },
+    {
+      "name": "ParticleUpdateShell",
+      "scope": "main_core",
+      "address": "0x800766E4",
+      "size": 768,
+      "target_sha256": "3bccc3b762e5b18760095016330f284ccbe407f22fe26ce462c207f0d3886771",
+      "source_path": "src/recovered/sf2_claude_main_r19.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "D_8011F768": "0x8011F768",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "ParticleFree": "0x8006CB4C",
+        "camera2Particle": "0x8011F7F4",
+        "cosTable": "0x8013330C",
+        "gMultiPlayerFlag": "0x8011F624",
+        "particleUpdatePolyCamera2": "0x800750EC",
+        "player2UpdateFlag": "0x8011F7F8",
+        "shellGroup": "0x8011F7DC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleUpdateShell (prototype 0x8007589C, exact masked-body match). Rebuilds all 768 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=gMultiPlayerFlag; gate PASS; not SDK (4/192); not held."
+    },
+    {
+      "name": "FriendlyGobjGetReferenceY",
+      "scope": "main_core",
+      "address": "0x800A9760",
+      "size": 888,
+      "target_sha256": "0ab44589e11dc0b682af17b0d6b827cc7184067966a23ffd9c9fa47d3f757ad5",
+      "source_path": "src/recovered/sf2_claude_main_r19.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "bone": "0x8011F184",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name FriendlyGobjGetReferenceY (prototype 0x800A797C, exact masked-body match). Rebuilds all 888 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/222); not held."
+    },
+    {
+      "name": "sf_func_800FAF08",
+      "scope": "main_core",
+      "address": "0x800FAF08",
+      "size": 1020,
+      "target_sha256": "0709878b2aa8d0d2145aac790ad2b7b9b7d13e90047bedc46527af9e555c1da8",
+      "source_path": "src/recovered/sf2_claude_main_r19.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "snd_FindMatchingEvent": "0x80105048",
+        "snd_GetFreeEvent": "0x80104F98",
+        "snd_IsSoundPlaying": "0x800FA560",
+        "snd_PanSweepEventProc": "0x800FB304",
+        "snd_RemoveEvent": "0x80104F28",
+        "snd_SetSoundVolPan": "0x800FA8D8",
+        "snd_StartEvent": "0x80104FE4",
+        "snd_UnlockEventProcessing": "0x80105134",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "No map name (sits between snd_GetTickRate and snd_PanSweepEventProc). Rebuilds all 1020 retail bytes with gcc-2.8.1-psx -G8 --dont-force-G0 --expand-div; gate PASS; not SDK (0/255); not held."
     }
   ]
 }
