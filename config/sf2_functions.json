@@ -41268,25 +41268,25 @@
       "evidence": "SYPHON.MAP name GameCameraUpdateLeadAndWatchOffsets (prototype PSRM0135.10 body at 0x80032F38 is the same code, masked). Fresh C rebuilds all 900 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (4/225)."
     },
     {
-      "name": "iGameCameraUpdateTargetBasePosition",
+      "name": "iGameCameraUpdateTargetCircleAngle",
       "scope": "main_core",
-      "address": "0x80033F9C",
-      "size": 916,
-      "target_sha256": "3192244c82611c2341ea9e6f1bc947ec326cb9dae726f1c1b0fb95fd2e3f40c9",
-      "source_path": "src/recovered/sf2_claude_main_r11.c",
+      "address": "0x80033B18",
+      "size": 1096,
+      "target_sha256": "7ba5ae11188a1f62e95b69541e73cabef1d47b1a03bb1c0b0165385c51f2bb9f",
+      "source_path": "src/recovered/sf2_claude_main_r12.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
         "CameraSetTarget": "0x8002F208",
-        "EGSMathFIXMul": "0x80010654",
-        "EGSMath_VectorModulus": "0x80022A18",
-        "GTEMath_VectorNormal": "0x80010B14",
-        "RotMatrixYXZ": "0x800F6B68",
-        "memset": "0x800F4190",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x80027828",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x80027930",
+        "GameCameraGetDirectionToTarget": "0x800332A8",
+        "func_80033410": "0x80033410",
+        "ratan2": "0x800F02AC",
         "sf_iGameCameraUpdateTargetOffset_default_8010940c": "0x8010940C",
         "_gp": "0x8011EC64"
       },
-      "evidence": "SYPHON.MAP name iGameCameraUpdateTargetBasePosition (prototype PSRM0135.10 body at 0x8003424C is the same code, masked). Fresh C rebuilds all 916 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (5/229)."
+      "evidence": "SYPHON.MAP name iGameCameraUpdateTargetCircleAngle (prototype PSRM0135.10 body at 0x80033DC8 is the same code, masked). Fresh C rebuilds all 1096 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (4/274)."
     }
   ]
 }
