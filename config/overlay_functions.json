@@ -7606,6 +7606,28 @@
       "assembler_flags": [],
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
       "evidence": "INIT.OVL offset 0x37B0 (0x8015C028), 1568 bytes, whole allocation; called from InitFunction_04854. gate next-start? is a false positive: the next routine func_8015C648 (its jal target) begins with a scheduled lui a0 before its addiu sp (jr ra/nop at 0x8015C640). No January 2000 SYPHON.MAP name, so InitFunction_<offset>. Hand-written from the retail asm; the placeholder is a one-field struct (struct store) so its marker store schedules after the global reload as retail does; one placeholder pointer per model slot. Exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan: 0/392 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "title_09278",
+      "scope": "title_overlay",
+      "address": "0x80154BC8",
+      "size": 104,
+      "target_sha256": "43c1c2f358b9cfbf8e47cdcafa9de39855fb1a629575601feb6d9c43eaacc0b6",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x9278",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/overlay_claude_co6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_80156BE4": "0x80156BE4",
+        "iLeaveMpMain": "0x80155E68",
+        "mNewMenu": "0x80158508",
+        "mTitleMpMode": "0x80157000",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "TITLE.OVL offset 0x9278 (0x80154BC8), 104 bytes, whole allocation; gate PASS (refs=1). Former near miss (22/26 words, local/scratch/bc8_v.c): the routine's 'mCurItem' is the TITLE-local item array at 0x80156BE4 (asm symbol mislabel), linked here as D_80156BE4. The item is read and cleared through a one-field struct pointer so the clear schedules after the mNewMenu load as in retail; the base/index register hints (register ... __asm__(\"$3\") / (\"$2\")) fix the prologue register choice, same documented technique as iDrawInstructions. No January 2000 SYPHON.MAP name, so overlay-offset name. Exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan: 0/26 words, not SDK. Not in any held or closed set."
     }
   ]
 }
