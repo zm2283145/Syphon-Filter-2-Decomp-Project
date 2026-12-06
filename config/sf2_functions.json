@@ -41501,6 +41501,30 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name SysInit (best masked-body ratio 0.986, prototype 0x8002A738). Rebuilds all 712 retail bytes with gcc-2.7.2-psx -G8 --dont-force-G0 --absolute-externs (as the SF3 twin); gate PASS; not SDK (4/178); not held."
+    },
+    {
+      "name": "DecDCTvlcBuild3",
+      "scope": "main_core",
+      "address": "0x800C1BA4",
+      "size": 76,
+      "target_sha256": "9df6d4c5b5cef1acd5ca576e18df240f19090be0352b2a5c35ce8d1bf68f4a11",
+      "source_path": "src/asm/dec_dct_vlc_build3.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800C1BA4 (76 B) assembles and links byte-exact at the SF2 address from src/asm/dec_dct_vlc_build3.s (GNU as -march=r3000). Counted in the retail bytes: 4 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 0 arithmetic writes to $at, 0 GTE cop2 transfers/commands; frame none; non-ABI register inputs. Not PsyQ 4.4 library code (sdk_check); no C form attempted (trapping arithmetic).",
+      "source_provenance": "SYPHON.MAP name DecDCTvlcBuild3 (PSRM0135.10 prototype 0x800BFB78, exact masked-body match; PROTONAMES.md). Builds the 108-entry run/level VLC lookup in the scratchpad (0x1F800000) from the byte-pair table at 0x80116F68 (each entry written as two halfwords: hi<<10|lo and hi<<10|(-lo & 0x3FF)). Not PsyQ 4.4 library code (sdk_check 0/19). Real code: jal from 0x801CEF8C (movie code in the MAIN image). Claude MAIN matcher round 14; assembly credit only."
+    },
+    {
+      "name": "DecDCTvlc3",
+      "scope": "main_core",
+      "address": "0x800C1BF0",
+      "size": 1288,
+      "target_sha256": "1fdfeeb1f7e120bb4ea630b4e7187af15b69773331a2d5f499f732c9eb71a3aa",
+      "source_path": "src/asm/dec_dct_vlc3.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x800C1BF0 (1288 B) assembles and links byte-exact at the SF2 address from src/asm/dec_dct_vlc3.s (GNU as -march=r3000). Counted in the retail bytes: 62 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 88 arithmetic writes to $at, 8 GTE cop2 transfers/commands; frame none; non-ABI register inputs. Not PsyQ 4.4 library code (sdk_check); no C form attempted (trapping arithmetic).",
+      "source_provenance": "SYPHON.MAP name DecDCTvlc3 (PSRM0135.10 prototype 0x800BFBC4, exact masked-body match; PROTONAMES.md). The movie frame VLC decoder that uses the scratchpad table built by DecDCTvlcBuild3; resumable (state saved at 0x80117040/0x80117044 when called with a null frame). SF3 calls its copy DecDCTvlc3 (movie overlay). Not PsyQ 4.4 library code (sdk_check 0/322). Real code: jal from 0x801CE9E0 (movie code in the MAIN image). Claude MAIN matcher round 14; assembly credit only."
     }
   ]
 }
