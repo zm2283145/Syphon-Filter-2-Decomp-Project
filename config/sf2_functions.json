@@ -40730,6 +40730,18 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x8001F264 (124 B) assembles and links byte-exact at the SF2 address from src/asm/iegs_get_face_uvs.s (GNU as -march=r3000). Counted in the retail bytes: 4 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 0 arithmetic writes to $at, 0 GTE cop2 transfers/commands; frame none; non-ABI register inputs. Peer games matched the same routine as hand-written assembly (see source_provenance).",
       "source_provenance": "Name used by SF1 (src/asm/iegs_get_face_uvs.s, 92 bytes) and SF3 (156 bytes) for the same leaf routine, both hand-written assembly matches; SF2's matched iegsDisplay_800D5680 (0x8001F2E0) already links iegsGetFaceUVs = 0x8001F264. Lies between the 0x8001F1xx display routines and iegsDisplay_800D5680 (0x8001F2E0 = 0x8001F264 + 124). Real code: jal (non-ABI, v1 = face base) from 0x8001EC44 and iegsDisplay_800D5680 (0x8001F368). Claude MAIN matcher round 3; assembly credit only."
+    },
+    {
+      "name": "EGSDisplaySortSector",
+      "scope": "main_core",
+      "address": "0x8001DA48",
+      "size": 6172,
+      "target_sha256": "2fc5d3fa96b04180472c0cefeff419c682e9dee2cc69b67a6e5c819b722faa48",
+      "source_path": "src/asm/egs_display_sort_sector.s",
+      "linker_symbols": {},
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001DA48 (6172 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_sector.s (GNU as -march=r3000). Counted in the retail bytes: 146 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 66 arithmetic writes to $at, 115 GTE cop2 transfers/commands; frame of 108 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "SYPHON.MAP name by position (EGSDisplaySortSector, prototype 0x8001D4CC, after gCollidePolys), as SF3 names its copy. Same routine as SF3 src/asm/egs_display_sort_sector.s (SF3 0x8001E07C, 6308 bytes) and SF1 src/asm/iegs_display_800d40a4.s (5504 bytes), both hand-written assembly matches. As in SF3, the retail report splits the block at 0x8001EAFC, an internal entry (iegsSortSectorPart2, name as in SF3, a guess) that is reached by branches from the first part and called from 0x800EBD84, so the whole 0x8001DA48-0x8001F264 block is one source file. Internal code addresses (0x8001DA84, 0x8001E6AC) and the callee at 0x8001125C are loaded as absolute lui/addiu constants exactly as in retail. Real code: jal from 0x8001D010 (entry) and from 0x800EBD84 (internal entry iegsSortSectorPart2 = 0x8001EAFC). Claude MAIN matcher round 4; assembly credit only."
     }
   ]
 }
