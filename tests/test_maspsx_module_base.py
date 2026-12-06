@@ -1,0 +1,84 @@
+import subprocess
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+ADAPTER = ROOT / "tools" / "maspsx_adapter.py"
+MASPSX = ROOT / "local" / "toolchain" / "maspsx" / "maspsx" / "__init__.py"
+
+HEADER = "\t.text\n\t.align\t2\n\t.globl\tf\n\t.ent\tf\nf:\n\t.frame\t$sp,0,$31\n"
+FOOTER = "\tj\t$31\n\t.end\tf\n"
+
+
+def run_adapter(body, *flags):
+    process = subprocess.run(
+        ["python3", str(ADAPTER), "--aspsx-version=2.77", *flags],
+        input=HEADER + body + FOOTER, capture_output=True, text=True, cwd=ROOT)
+    return process
+
+
+def instructions(output):
+    lines = []
+    for line in output.splitlines():
+        text = line.split("#", 1)[0].strip()
+        if text and not text.startswith(".") and not text.endswith(":"):
+            lines.append(" ".join(text.split()))
+    return lines
+
+
+@unittest.skipUnless(MASPSX.exists(), "pinned maspsx checkout not present")
+class ModuleBaseSymbolTests(unittest.TestCase):
+    FLAG = "--module-base-symbols=MOD_D_11D8,MOD_D_2160,MOD_Func"
+
+    def test_without_flag_module_symbols_stay_absolute(self):
+        out = run_adapter("\tsb\t$3,MOD_D_11D8\n")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("sb $3,MOD_D_11D8", instructions(out.stdout))
+        self.assertNotIn("$23", out.stdout)
+
+    def test_direct_access_keeps_the_hi16_slot_as_nop(self):
+        out = run_adapter("\tli\t$3,1\n\tsb\t$3,MOD_D_11D8\n\tsw\t$2,MOD_D_2160+4\n", self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        code = instructions(out.stdout)
+        i = code.index("sb $3,%gp_rel(MOD_D_11D8)($23)")
+        self.assertEqual(code[i - 1], "nop")
+        j = code.index("sw $2,%gp_rel(MOD_D_2160+4)($23)")
+        self.assertEqual(code[j - 1], "nop")
+
+    def test_indexed_access_uses_base_plus_index_then_nop(self):
+        out = run_adapter("\tlw\t$2,MOD_D_2160($6)\n\taddu\t$4,$4,$5\n", self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        code = instructions(out.stdout)
+        i = code.index("addu $at,$23,$6")
+        self.assertEqual(code[i + 1], "lw $2,%gp_rel(MOD_D_2160)($at)")
+        self.assertEqual(code[i + 2], "nop")
+        self.assertFalse(any(c.startswith("lui") for c in code))
+
+    def test_address_of_module_symbol_is_base_copy_plus_offset(self):
+        out = run_adapter("\tla\t$4,MOD_Func\n", self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        code = instructions(out.stdout)
+        i = code.index("addu $4,$23,$0")
+        self.assertEqual(code[i + 1], "addiu $4,$4,%gp_rel(MOD_Func)")
+
+    def test_other_symbols_are_untouched(self):
+        out = run_adapter("\tlw\t$3,gGobjArray\n\tla\t$4,gOther\n", self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        code = instructions(out.stdout)
+        self.assertIn("lw $3,gGobjArray", code)
+        self.assertIn("la $4,gOther", code)
+        self.assertNotIn("$23", out.stdout)
+
+    def test_unsupported_uses_fail_closed(self):
+        for body in ("\tlui\t$2,%hi(MOD_D_11D8)\n", "\taddiu\t$2,$2,MOD_D_11D8\n",
+                     "\tlw\t$2,MOD_D_11D8-4\n"):
+            out = run_adapter(body, self.FLAG)
+            self.assertNotEqual(out.returncode, 0, body)
+
+    def test_rejects_invalid_names(self):
+        out = run_adapter("\tnop\n", "--module-base-symbols=MOD,1bad")
+        self.assertNotEqual(out.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

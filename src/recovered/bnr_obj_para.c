@@ -160,3 +160,129 @@ uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
         OBJ_PARA_2810(gobj, mode);
     return result;
 }
+
+/* AUTHORED name: OBJ_PARA.BNR +0x20F4 (no SYPHON.MAP symbol). Transforms the module offset static +0x2A88 ($s7 base) through the attached object's frame; bal caller +0x223C. */
+void OBJ_PARA_20F4(uint8_t *gobj)
+{
+    extern const SfOffset4 OBJ_PARA_D_2A88;
+    uint8_t *attached;
+    SfOffset4 offset;
+    attached = *(uint8_t **)(*(uint8_t **)(gobj + 0xC) + 0x184);
+    offset = OBJ_PARA_D_2A88;
+    if (attached != 0) {
+        offset.word[2] = 0x16F20;
+        offset.word[1] = -0x2000;
+        EGSFrameTransformVector((uint32_t *)&offset, *(SfFrame **)(*(uint8_t **)(attached + 8) + 0xC), 0, (uint32_t *)&offset);
+        *(SfOffset4 *)(*(uint8_t **)(attached + 0xC) + 0x60) = offset;
+    }
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x26C0 (no SYPHON.MAP symbol). Path segment setup (twin of OBJ_HELI_0B20; callees +0x2410/+0x2374); bal callers +0x2544, +0x29B8. */
+int32_t OBJ_PARA_26C0(uint8_t *gobj, int32_t mode, uint8_t restart)
+{
+    extern void LevelGetPathInfo(int32_t id, int32_t *count, uint8_t **points);
+    extern int32_t EGSMath_VectorModulus(void *vector, int32_t *length);
+    extern int32_t OBJ_PARA_2410(uint8_t *path, int32_t mode, int32_t index);
+    extern void OBJ_PARA_2374(uint8_t *path, int32_t mode, int32_t index, int32_t *out);
+    struct V4 { int32_t x, y, z, pad; };
+    struct V4 from;
+    struct V4 to;
+    struct V4 delta;
+    int32_t count;
+    uint8_t *points;
+    int32_t length;
+    int32_t index;
+    int32_t next;
+    int32_t done;
+    uint8_t *data;
+    done = 0;
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &count, &points);
+    index = 0;
+    data = *(uint8_t **)(gobj + 0xC);
+    if (!restart)
+        index = *(int32_t *)(data + 0x124);
+    next = OBJ_PARA_2410(points, mode, index);
+    if (next < 0) {
+        next = index;
+        done = 1;
+    }
+    OBJ_PARA_2374(points, mode, index, &from.x);
+    OBJ_PARA_2374(points, mode, next, &to.x);
+    delta.x = to.x - from.x;
+    delta.y = to.y - from.y;
+    delta.z = to.z - from.z;
+    EGSMath_VectorModulus(&delta, &length);
+    *(int32_t *)(data + 0x124) = next;
+    *(struct V4 *)(data + 0x130) = from;
+    *(int32_t *)(data + 0x140) = length;
+    *(struct V4 *)(data + 0x144) = delta;
+    *(int32_t *)(data + 0x128) = 0;
+    return done;
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x0450 (no SYPHON.MAP symbol). Parachute update: rider action via +0x5B8, drift by the module vector static +0x2A78 ($s7 base) when riderless, then +0x8C0; arms itself when a player boards; bal caller +0x78. */
+void OBJ_PARA_0450(uint8_t *chute)
+{
+    extern const SfOffset4 OBJ_PARA_D_2A78;
+    extern uint8_t *gPlayerInfo;
+    extern uint8_t *sf_gPlayer2Info;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern void MovementAddGobj(uint8_t *gobj);
+    extern uint8_t OBJ_PARA_05B8(uint8_t *rider);
+    extern void OBJ_PARA_08C0(uint8_t *chute, uint8_t *rider);
+    int32_t flags;
+    uint8_t *rider;
+    SfOffset4 drift;
+    flags = chute[1];
+    rider = *(uint8_t **)(*(uint8_t **)(chute + 0xC) + 0x188);
+    if (flags & 0x80) {
+        if (OBJ_PARA_05B8(rider))
+            CASRequestAction(*(int16_t *)(rider + 2), 0x73);
+        if (rider == 0) {
+            drift = OBJ_PARA_D_2A78;
+            *(int32_t *)(*(uint8_t **)(chute + 0xC) + 0x70) += drift.word[0];
+            *(int32_t *)(*(uint8_t **)(chute + 0xC) + 0x74) += drift.word[1];
+            *(int32_t *)(*(uint8_t **)(chute + 0xC) + 0x78) += drift.word[2];
+        }
+        OBJ_PARA_08C0(chute, rider);
+    } else if (*(int16_t *)(gameObjectsInfo + *(int16_t *)(chute + 2) * 76 + 0x4A) == 0
+               && rider != 0 && (rider == gPlayerInfo || rider == sf_gPlayer2Info)) {
+        chute[1] = flags | 0x80;
+        MovementAddGobj(chute);
+    }
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x02D4 (no SYPHON.MAP symbol). Parachute stage step: countdown, stage change via +0x2A8 with the plane's anim frame, message 15, or release via +0x1F8C; bal caller +0xBC. */
+void OBJ_PARA_02D4(uint8_t *chute)
+{
+    extern int32_t D_8011F6EC;
+    extern uint8_t *gameObjectsModelInfo;
+    extern void EGSAnimShowDetailDef(uint8_t *anim);
+    extern void OBJ_PARA_02A8(uint8_t *chute, int32_t state);
+    extern void OBJ_PARA_1F8C(uint8_t *chute);
+    int32_t stage;
+    uint8_t *plane;
+    if (**(uint8_t **)(gameObjectsModelInfo + *(int32_t *)(gameObjectsInfo + D_8011F6EC * 76) * 20 + 4) != 0) {
+        if (chute[0] == 0) {
+            stage = (chute[1] & 0x7F) + 1;
+            plane = (uint8_t *)(uintptr_t)gGobjArray[D_8011F6EC];
+            OBJ_PARA_02A8(chute, stage);
+            if (stage == 1) {
+                *(int32_t *)(*(uint8_t **)(chute + 8) + 0x10) = *(int32_t *)(*(uint8_t **)(plane + 8) + 0x10);
+            } else if (stage == 2) {
+                *(int32_t *)(*(uint8_t **)(chute + 8) + 0x10) = *(int32_t *)(*(uint8_t **)(plane + 8) + 0x10);
+                if ((*(uint8_t **)(chute + 8))[0xA] & 8)
+                    EGSAnimShowDetailDef(*(uint8_t **)(chute + 8));
+            }
+            if (stage < 3)
+                SysPostMessage(15, 4, *(int16_t *)(chute + 2), *(int16_t *)(chute + 2), 0, 0, 0, 0);
+            else
+                OBJ_PARA_1F8C(chute);
+        } else {
+            chute[0]--;
+            SysPostMessage(15, 4, *(int16_t *)(chute + 2), *(int16_t *)(chute + 2), 0, 0, 0, 0);
+        }
+    } else {
+        OBJ_PARA_1F8C(chute);
+    }
+}

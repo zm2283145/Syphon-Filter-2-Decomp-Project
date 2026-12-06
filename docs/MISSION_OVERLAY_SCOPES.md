@@ -22,7 +22,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 3 |
 | `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x678)` | 1608 | 1608 | 1 |
-| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 92 | 1 |
+| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 560 | 1 |
 | `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xCC)` | 164 | 164 | 1 |
 | `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 40 | 1 |
@@ -34,7 +34,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
 **Total:** 15,128 reviewed code bytes and 88 ID bytes across 22 categories;
-8,600 source-matched code bytes and zero matched ID bytes. Each category has
+9,068 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
 

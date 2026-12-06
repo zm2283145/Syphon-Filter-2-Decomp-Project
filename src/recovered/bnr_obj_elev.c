@@ -47,3 +47,35 @@ void OBJ_ELEV_0990(uint8_t *gobj, int32_t a, int32_t b)
     ObjectStopSong(a, b, 1, 0, 58);
     ObjectPlaySong(a, b, 2, 0, 59, gobj, 0);
 }
+
+/* AUTHORED name: OBJ_ELEV.BNR +0x05C8 (no SYPHON.MAP symbol). Elevator path step: message 9 while moving, arrival/departure via +0x748/+0x7A0, stop handling and message 1 at the end via +0x990; bal callers +0xC4, +0x8E4. */
+void OBJ_ELEV_05C8(uint8_t *gobj, int32_t a, int32_t b, int32_t to)
+{
+    extern uint32_t gExeTick;
+    extern uint8_t gPathData_80114010[];
+    extern void PathHandleEx(uint8_t *gobj, void *path, int32_t a, int32_t b, int32_t c, int32_t d, uint8_t *done);
+    extern void OBJ_ELEV_0748(uint8_t *gobj, int32_t to);
+    extern void OBJ_ELEV_07A0(uint8_t *gobj, int32_t to);
+    extern void OBJ_ELEV_0990(uint8_t *gobj, int32_t a, int32_t b);
+    uint8_t done;
+    int32_t waiting;
+    if (gobj[0] & 8) {
+        PathHandleEx(gobj, gPathData_80114010, 1, 0, -1, -1, &done);
+        if (!done) {
+            SysPostMessage(9, 4, to, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
+            waiting = *(uint32_t *)(gobj + 4) >= gExeTick;
+            if (!waiting) {
+                if (gobj[0] & 2)
+                    OBJ_ELEV_0748(gobj, to);
+            } else if (!(*(uint32_t *)gobj & 0x82)) {
+                OBJ_ELEV_07A0(gobj, to);
+            }
+        } else {
+            OBJ_ELEV_0748(gobj, to);
+            (*(uint8_t **)(gobj + 8))[0xA] &= ~0x40;
+            gobj[0] &= ~0x88;
+            SysPostMessage(1, 2, 0xFFFF, 0xFFFF, *(uint16_t *)(gobj + 2) | 0x150000, 0, 0, 0);
+            OBJ_ELEV_0990(gobj, a, b);
+        }
+    }
+}

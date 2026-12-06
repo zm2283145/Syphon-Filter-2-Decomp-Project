@@ -254,3 +254,80 @@ void OBJ_HELI_1C88(uint8_t *gobj, int32_t *point, uint32_t range)
     if (distance < range && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0 && !D_8011F68C)
         SysPostMessage(12, 4, 0x29A, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
 }
+
+/* AUTHORED name: OBJ_HELI.BNR +0x0B20 (no SYPHON.MAP symbol). Path segment setup: next node via +0x870, endpoints via +0x7D4, delta and length into the object data; bal callers +0x9A4, +0xE18. Byte-identical twin OBJ_PARA_26C0. */
+int32_t OBJ_HELI_0B20(uint8_t *gobj, int32_t mode, uint8_t restart)
+{
+    extern void LevelGetPathInfo(int32_t id, int32_t *count, uint8_t **points);
+    extern int32_t EGSMath_VectorModulus(void *vector, int32_t *length);
+    extern int32_t OBJ_HELI_0870(uint8_t *path, int32_t mode, int32_t index);
+    extern void OBJ_HELI_07D4(uint8_t *path, int32_t mode, int32_t index, int32_t *out);
+    struct V4 { int32_t x, y, z, pad; };
+    struct V4 from;
+    struct V4 to;
+    struct V4 delta;
+    int32_t count;
+    uint8_t *points;
+    int32_t length;
+    int32_t index;
+    int32_t next;
+    int32_t done;
+    uint8_t *data;
+    done = 0;
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &count, &points);
+    index = 0;
+    data = *(uint8_t **)(gobj + 0xC);
+    if (!restart)
+        index = *(int32_t *)(data + 0x124);
+    next = OBJ_HELI_0870(points, mode, index);
+    if (next < 0) {
+        next = index;
+        done = 1;
+    }
+    OBJ_HELI_07D4(points, mode, index, &from.x);
+    OBJ_HELI_07D4(points, mode, next, &to.x);
+    delta.x = to.x - from.x;
+    delta.y = to.y - from.y;
+    delta.z = to.z - from.z;
+    EGSMath_VectorModulus(&delta, &length);
+    *(int32_t *)(data + 0x124) = next;
+    *(struct V4 *)(data + 0x130) = from;
+    *(int32_t *)(data + 0x140) = length;
+    *(struct V4 *)(data + 0x144) = delta;
+    *(int32_t *)(data + 0x128) = 0;
+    return done;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1EC0 (no SYPHON.MAP symbol). Per-frame update via +0x1D50; when stopped, puts out the fire or the medium fire, runs +0x19D8/+0x1AA8 and removes the object; bal caller +0x1A8. Byte-identical twin OBJ_VEH_27D8. */
+void OBJ_HELI_1EC0(uint8_t *gobj, int32_t flags, uint8_t *done, uint32_t range, int32_t extra)
+{
+    extern void ObjectMedFireSndStop(uint8_t *gobj);
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    extern void OBJ_HELI_1D50(uint8_t *gobj, uint32_t range, int32_t extra);
+    extern void OBJ_HELI_19D8(uint8_t *gobj);
+    extern void OBJ_HELI_1A40(uint8_t *gobj);
+    extern void OBJ_HELI_1AA8(uint8_t *gobj, int32_t flags);
+    OBJ_HELI_1D50(gobj, range, extra);
+    if ((uint8_t)movementGobjIsStopMovingAndRotating(gobj)) {
+        if (gobj[0x26] == 7) {
+            int32_t fire = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+            if (fire != -1) {
+                uint8_t *flame = (uint8_t *)(uintptr_t)gGobjArray[fire];
+                flame[0] &= ~0x40;
+                ObjectMedFireSndStop(flame);
+            }
+        } else if (gobj[0x26] == 0x11) {
+            OBJ_HELI_1A40(gobj);
+        }
+        if (gobj[0] & 0x40) {
+            if (gobj[0x26] != 7)
+                OBJ_HELI_19D8(gobj);
+            else
+                OBJ_HELI_1AA8(gobj, flags);
+        }
+        MovementRemoveGobj(gobj);
+        gobj[0] &= ~8;
+        gobj[0x24] |= 0x80;
+        *done = 1;
+    }
+}

@@ -67,3 +67,42 @@ void OBJ_CAT_0378(uint8_t *gobj, uint8_t *message)
     GameCameraShakeStart(*(SfAddress *)(*(uint8_t **)(other + 0x20) + 0xE0), D_8012C8C4, 20, 1,
                          mCatwalkShakeVec, *(SfAddress *)(*(uint8_t **)(gobj + 8) + 12), 0);
 }
+
+/* AUTHORED name: OBJ_CAT.BNR +0x0840 (no SYPHON.MAP symbol). Falling catwalk update: fire particles follow the model, sound volume scaled by the object speed, removal and message 1 once it stops; bal caller +0x84. */
+void OBJ_CAT_0840(uint8_t *gobj)
+{
+    extern void ParticleFireMove(int16_t index, int32_t *position);
+    extern void SysSoundGetSongVolPan(int32_t bank, int32_t song, uint8_t *gobj, int16_t *volume, int16_t *pan);
+    extern void SysSoundPlaySongVolPan(int32_t bank, int32_t song, int16_t volume, int16_t pan);
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    int32_t position[3];
+    int16_t volume;
+    int16_t pan;
+    int32_t *source;
+    int32_t *where;
+    uint8_t *info;
+    int32_t scale;
+    source = *(int32_t **)(*(uint8_t **)(gobj + 8) + 12);
+    position[0] = source[5];
+    position[1] = source[6];
+    position[2] = source[7];
+    position[1] = -position[1];
+    where = position;
+    if (gobj[0] & 0x40)
+        ParticleFireMove(*(int16_t *)(gobj + 2), where);
+    info = *(uint8_t **)(gobj + 0xC);
+    if (*(uint32_t *)(info + 0x154) & 2) {
+        scale = *(int32_t *)(info + 0x24);
+        SysSoundGetSongVolPan(0, 0x10, gobj, &volume, &pan);
+        volume = volume * (scale >> 9) >> 7;
+        SysSoundPlaySongVolPan(0, 0x10, volume, pan);
+    }
+    if ((uint8_t)movementGobjIsStopMovingAndRotating(gobj)) {
+        MovementRemoveGobj(gobj);
+        gobj[0] &= ~8;
+        gobj[0x24] |= 0x80;
+        gobj[0x24] &= ~0x40;
+        *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) = -1;
+        SysPostMessage(1, 2, 0xFFFF, 0xFFFF, *(uint16_t *)(gobj + 2) | 0x150000, 0, 0, 0);
+    }
+}

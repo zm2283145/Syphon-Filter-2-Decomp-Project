@@ -260,3 +260,80 @@ void OBJ_VEH_0A68(uint8_t *gobj, int32_t attacker)
         ObjectForceAnimDisplayState(gobj, 0);
     DamageGOBJDestroy(gobj, attacker != -1 ? (uint8_t *)(uintptr_t)gGobjArray[attacker] : 0, 16);
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x1070 (no SYPHON.MAP symbol). On flag 4: anim display state, message 23, and queues the +0x1028 timer callback ($s7-relative pointer); bal callers +0x7D4, +0x1218. */
+void OBJ_VEH_1070(uint8_t *gobj, uint32_t flags)
+{
+    extern void ObjectVehicleAnimDisplayState(uint8_t *, int32_t);
+    extern void SysExeTickQueueTimer(void *callback, uint32_t ticks, void *data);
+    extern void OBJ_VEH_1028(uint8_t *gobj);
+    int32_t index;
+    if (flags & 4) {
+        ObjectVehicleAnimDisplayState(gobj, 0);
+        index = *(int16_t *)(gobj + 2);
+        SysPostMessage(23, 2, index, index, 0, 0, 0, 0);
+        SysExeTickQueueTimer(OBJ_VEH_1028, 4, gobj);
+    }
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x1250 (no SYPHON.MAP symbol). Timer callback: stops the object's looping song; s7-relative pointer passed to SysExeTickQueueTimer at +0x1330, bal caller +0x620. */
+void OBJ_VEH_1250(uint8_t *gobj)
+{
+    extern void ObjectGetSong(int32_t kind, int32_t sound, int32_t n, int32_t *bank, int32_t *song);
+    extern int32_t snd_IsSoundALooper(SfAddress bank, int32_t song);
+    extern void SysStopSong(int32_t bank, int32_t song);
+    extern SfAddress mSndBankList[];
+    int32_t bank;
+    int32_t song;
+    int32_t id;
+    id = *(int16_t *)(gobj + 2);
+    bank = -1;
+    song = -1;
+    ObjectGetSong(gameObjectsInfo[id * 76 + 0x2A], *(int16_t *)(gameObjectsInfo + id * 76 + 0x4A), 2, &bank, &song);
+    if (bank != -1 && song != -1 && snd_IsSoundALooper(mSndBankList[bank], song))
+        SysStopSong(bank, song);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x1308 (no SYPHON.MAP symbol). Starts the ambient sound and queues the +0x1250 stop callback ($s7-relative pointer); bal caller +0x1728. */
+void OBJ_VEH_1308(uint8_t *gobj, int32_t kind, int32_t sound)
+{
+    extern void ObjectStartAmbientSoundCheck(int32_t kind, int32_t sound, int32_t n, uint8_t *gobj, int32_t e);
+    extern void SysExeTickQueueTimer(void *callback, uint32_t ticks, void *data);
+    extern void OBJ_VEH_1250(uint8_t *gobj);
+    ObjectStartAmbientSoundCheck(kind, sound, 2, gobj, 0);
+    SysExeTickQueueTimer(OBJ_VEH_1250, 5, gobj);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x27D8 (no SYPHON.MAP symbol). Twin of OBJ_HELI_1EC0 (callees +0x2668/+0x227C/+0x2214/+0x22E4); bal caller +0x1D8. */
+void OBJ_VEH_27D8(uint8_t *gobj, int32_t flags, uint8_t *done, uint32_t range, int32_t extra)
+{
+    extern void ObjectMedFireSndStop(uint8_t *gobj);
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    extern void OBJ_VEH_2668(uint8_t *gobj, uint32_t range, int32_t extra);
+    extern void OBJ_VEH_2214(uint8_t *gobj);
+    extern void OBJ_VEH_227C(uint8_t *gobj);
+    extern void OBJ_VEH_22E4(uint8_t *gobj, int32_t flags);
+    OBJ_VEH_2668(gobj, range, extra);
+    if ((uint8_t)movementGobjIsStopMovingAndRotating(gobj)) {
+        if (gobj[0x26] == 7) {
+            int32_t fire = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+            if (fire != -1) {
+                uint8_t *flame = (uint8_t *)(uintptr_t)gGobjArray[fire];
+                flame[0] &= ~0x40;
+                ObjectMedFireSndStop(flame);
+            }
+        } else if (gobj[0x26] == 0x11) {
+            OBJ_VEH_227C(gobj);
+        }
+        if (gobj[0] & 0x40) {
+            if (gobj[0x26] != 7)
+                OBJ_VEH_2214(gobj);
+            else
+                OBJ_VEH_22E4(gobj, flags);
+        }
+        MovementRemoveGobj(gobj);
+        gobj[0] &= ~8;
+        gobj[0x24] |= 0x80;
+        *done = 1;
+    }
+}

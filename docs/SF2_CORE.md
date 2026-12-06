@@ -4387,3 +4387,25 @@ example OBJ_VEH.BNR +0x23EC); no existing row changes.
 
 - The main-code total is **517,396** bytes (about 61.943%), and the overlay-code total is
   **129,208** bytes.
+
+### Round 24: matcher batches r27-r28 and co28-co31, plus BNR module-base symbols
+
+This round lands the ready batches from the `claude/sf2-match-main` and `claude/sf2-match-ovl`
+branches. Each routine was re-verified exact against the current main under the recorded settings
+and screened for forcing constructs (only struct padding and symbol aliases are used).
+
+MAIN authored C (**3,488 bytes**, `src/recovered/sf2_claude_main_r27.c`, `_r28.c`):
+`CobjHandleHotBox` (0x800978B8, 988), `iCollisionAddFaceToList` (0x800B783C, 1,164) and
+`iDrawTargetCursor` (0x8005A9DC, 1,336; `--expand-div`).
+
+`TITLE.OVL` C (**1,208 bytes**): `iUpdateTitle` (0x66B8, 604) and `title_04198` (0x4198, 604)
+(`src/recovered/overlay_claude_co31.c`, `overlay_claude_co31b.c`).
+
+Mission and BNR C (**6,016 bytes**, 23 routines): `LABS1DelouseSmokeAction` (LABS1 overlay +0x28, 468;
+`src/recovered/mission_claude_co30.c`) and 22 BNR module routines from co28-co30 in
+`src/recovered/bnr_obj_<module>.c` (new OBJ_LDET and OBJ_SCEN files). `tools/maspsx_adapter.py` gains the
+opt-in `--module-base-symbols` rewrite for BNR module-base (`$23`) accesses, covered by
+`tests/test_maspsx_module_base.py`; rows without the flag are unchanged.
+
+- The main-code total is **520,884** bytes (about 62.360%), and the overlay-code total is
+  **136,432** bytes.
