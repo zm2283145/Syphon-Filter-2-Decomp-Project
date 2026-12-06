@@ -4212,3 +4212,39 @@ routine, is section fill and is not credited.
 
 - The main-code total is **476,804** bytes (about 57.083%) and the
   overlay-code total is **94,616** bytes.
+
+### Round 18: matcher batches, a header return-type fix, DecDCT assembly
+
+MAIN authored C (**9,048 bytes**): from `claude/sf2-match-main` r11-r15
+(`src/recovered/sf2_claude_main_r11.c`, `_r12.c`, `_r13.c`, `_r15.c`):
+`iSniperGetLOSPoint_800497A8` (0x800497A8, 408, authored name),
+`iGameCameraVector_CameraRelativeToWorldRelative` (0x800311F8, 508),
+`iGameCameraUpdateTargetOffsetAngle` (0x80032FBC, 748),
+`GameCameraUpdateLeadAndWatchOffsets` (0x80032C38, 900),
+`iGameCameraUpdateTargetCircleAngle` (0x80033B18, 1,096),
+`EGSDisplaySetAlternateViewpoint` (0x80017330, 556), `NPCCheckGenerators`
+(0x80080AFC, 792), `ParticleTaser` (0x8006E22C, 796), `SaveMemoryCardLoaded`
+(0x800AE084, 516), `_LOSPoint2Point` (0x800570A0, 992), `SysInit`
+(0x8002A518, 712), `JoystickGobjShouldCollideWithEdges` (0x80050448, 676);
+and `EGSDeviceControllerVibrate` (0x80022428, 348, with its 20-byte switch
+table at 0x801088AC) in `src/recovered/sf2_egsdevice_controller_vibrate.c`.
+`include/sf/recovered.h` declared that routine `void`, but retail returns 6 or
+7; the prototype now returns `int32_t`, and all eleven matched callers still
+rebuild exactly. A withdrawn candidate that needed `volatile` loads of an
+ordinary local was not taken.
+
+MAIN hand-written assembly (**1,364 bytes**): `DecDCTvlcBuild3` (0x800C1BA4,
+76) and `DecDCTvlc3` (0x800C1BF0, 1,288). A masked PsyQ 4.4 scan finds no
+library match, LIBPRESS 4.4 has only `DecDCTvlc`, `DecDCTvlc2` and
+`DecDCTvlcBuild`, and SYPHON.MAP places these between
+`iBonesModRotateLegsAndArms` and `PlasmaInitPalette` in game code, so they are
+a studio-linked variant credited as game assembly, not SDK.
+
+Shared-overlay C (**2,428 bytes**) from `claude/sf2-match-ovl` co6-co7: TITLE
+`title_09278` (0x9278, 104) and eight INIT level-file readers
+(`iLevFileParameters`, `iLevFileUseStrings`, `iLevFileLockStrings`,
+`iLevFileObjectStrings`, `iLevFileNpcStrings`, `iLevFileUseObjectSounds`,
+`iLevFileAmbientObjectSounds`, `iLevFileEOLMSounds`; 2,324 bytes).
+
+- The main-code total is **487,216** bytes (about 58.330%), with **34,636**
+  hand-written-assembly bytes, and the overlay-code total is **97,044** bytes.
