@@ -42141,6 +42141,22 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "No map name (sits between snd_GetTickRate and snd_PanSweepEventProc). Rebuilds all 1020 retail bytes with gcc-2.8.1-psx -G8 --dont-force-G0 --expand-div; gate PASS; not SDK (0/255); not held."
+    },
+    {
+      "name": "EGSMathINT_SolveLinear2VectorEquationForParameters",
+      "scope": "main_core",
+      "address": "0x80023CF0",
+      "size": 324,
+      "target_sha256": "25126a3401e123048e4d51430840effaf0d8302af9d69019402dddb3c57886bf",
+      "source_path": "src/recovered/sf2_claude_main_r20.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathINT_Solve2LinearEquationsIn2Unknowns": "0x80023508",
+        "OuterProduct0": "0x800F1104",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name EGSMathINT_SolveLinear2VectorEquationForParameters (prototype 0x80023A38, exact masked-body match). Rebuilds all 324 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (5/81); not held."
     }
   ]
 }
