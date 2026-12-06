@@ -42552,6 +42552,23 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name iCollisionAddFaceToList (exact masked-body match, prototype 0x800b5be4). Rebuilds all 1164 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/291); not held. No register hints."
+    },
+    {
+      "name": "iDrawTargetCursor",
+      "scope": "main_core",
+      "address": "0x8005A9DC",
+      "size": 1336,
+      "target_sha256": "04cad676b7590d94f6d7d564f6aa85ca348d1147398064930b4ace019589ff40",
+      "source_path": "src/recovered/sf2_claude_main_r28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "rand": "0x800F41F0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iDrawTargetCursor (exact masked-body match, prototype 0x8005a284). Rebuilds all 1336 retail bytes with gcc-2.7.2-psx and --expand-div (retail has the div-by-zero/overflow break checks); gate PASS; not SDK (2/334); not held. No register hints."
     }
   ]
 }
