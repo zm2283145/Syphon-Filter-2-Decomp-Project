@@ -42475,6 +42475,50 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name InitBxv2 (prototype 0x80096b6c, exact masked-body match). Rebuilds all 1008 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/252); not held."
+    },
+    {
+      "name": "iDrawGrenadeCursor",
+      "scope": "main_core",
+      "address": "0x8005B7AC",
+      "size": 1040,
+      "target_sha256": "f28e9a5064f2028746ccf9e17238f70a1b0807976ab8da8b60740bd6d422c684",
+      "source_path": "src/recovered/sf2_claude_main_r26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010A5D4": "0x8010A5D4",
+        "D_8010A5E4": "0x8010A5E4",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSMathFIXMul": "0x80010654",
+        "OuterProduct12": "0x800F10AC",
+        "gSystemTick": "0x8011F668",
+        "rand": "0x800F41F0",
+        "rcos": "0x800F64D4",
+        "rsin": "0x800F6574",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iDrawGrenadeCursor. Rebuilds all 1040 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/260); not held. Keys: the clamp is a self-assignment of the size parameter (size = size < 0 ? 0 : size), the ring angle advances after each projection call, the ring points are written through the indexed poly array."
+    },
+    {
+      "name": "SniperUpdate",
+      "scope": "main_core",
+      "address": "0x8004A050",
+      "size": 532,
+      "target_sha256": "712cf45698031058e057757174a7dc8879a91388784c17d4158663699d22728f",
+      "source_path": "src/recovered/sf2_claude_main_r26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "gPlayerInfo": "0x8012A574",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf_func_80049940": "0x80049940",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name SniperUpdate (prototype 0x80049bac, masked-body ratio 0.843; directly follows the sniper LOS routine as in the MAP). Port of SF3 claude/sf3-match-main 183880b sf_func_8004B438 with SF2 offsets/weapon ids. Rebuilds all 532 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (6/133); not held."
     }
   ]
 }
