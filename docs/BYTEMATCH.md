@@ -16,11 +16,11 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **468,744 main-code bytes**
-(about **56.118%**), with authored C, original hand-written assembly, and
+therefore **835,280 bytes**. Pinned builds reproduce **476,804 main-code bytes**
+(about **57.083%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
-with **83,124 matched** across the shared overlays, partial mission scopes, and
+with **94,616 matched** across the shared overlays, partial mission scopes, and
 BNR modules. The 22 mission categories contain **15,128 reviewed code bytes**
 and **8,600 matched bytes**, including the new 240-byte MOSCOW3 callback.
 The overlay-data category covers the whole initialized `.rdata` and `.data`
@@ -60,6 +60,44 @@ count in `main_code` and also form the `main_asm` view (**33,272 bytes**).
 Subtracting this view from `main_code` leaves non-assembly matches, including
 the separately identified SDK-library credit; it is not an authored-C-only
 total. Anything that looks compiled must be matched in C instead.
+
+## Per-function `.text` alignment fill (all rows)
+
+Every routine is built as its own object, and GNU as zero-fills that object's
+`.text` to a 16-byte multiple. Where retail places the next item directly after
+the routine, the linked object therefore runs up to 12 bytes past the routine's
+end. By the user's decision (2026-12-06), this fill is an artifact of the
+per-function build for every row: credit is always the row's own size, the fill
+bytes are never credited, and they remain owned by whatever follows in retail.
+`tools/match_shared.py` fails any row whose linked `.text` runs past its size
+with anything other than such zero fill (non-zero bytes, or 16 bytes or more).
+`python tools/text_pad_audit.py` lists the affected rows on demand after a build;
+at its introduction (2026-12-06) 1,265 of the 1,777 MAIN rows (13 of them flagged),
+74 of 110 \shared_functions\ rows, 258 of 347 overlay rows and 43 of 55 mission rows
+had such fill, and none had any other content past its end. Only rows that were once held for this
+reason carry the explicit `unowned_alignment_pad` flag described below.
+
+## Unowned alignment padding (flagged rows)
+
+`tools/match_shared.py` builds each routine as its own object. GNU as pads that
+object's `.text` with zero bytes to a 16-byte multiple, so when the retail routine
+is followed directly by the next item, the linked allocation runs 4, 8 or 12 bytes
+past the routine's end. By the user's decision (2026-12-06, the rule also used by
+SF1 and SF3), a routine that was held only for this reason is credited when its row
+carries an explicit, greppable flag:
+
+```json
+"unowned_alignment_pad": {"bytes": 8, "reason": "..."}
+```
+
+For a flagged row the build also requires that the linked `.text` is exactly
+`size + bytes`, that `bytes` is the zero fill completing the 16-byte multiple, and
+that every fill byte is zero; the routine's own bytes must still match retail.
+Credit stays at the routine's own size, and the fill bytes remain owned by what
+follows. The flag does not relax SDK exclusion, the no-forcing rule, identity or
+ownership disputes, or holds recorded for any other reason. If a whole-allocation
+exact grouping is found later, it replaces the flag. Rows without the flag are
+built and checked as before.
 
 ## Main-code exclusions
 

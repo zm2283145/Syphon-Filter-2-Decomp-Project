@@ -40591,7 +40591,11 @@
       },
       "sf2_prototype_address": "0x80027bc8",
       "sf2_prototype_size": 452,
-      "evidence": "January SYPHON.MAP names EGSGeometry_UnitVectorToRotationMatrix at 0x80027bc8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80027B40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 600 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "January SYPHON.MAP names EGSGeometry_UnitVectorToRotationMatrix at 0x80027bc8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80027B40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 600 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "EGSGeometry_GetBoxPoints",
@@ -40611,7 +40615,11 @@
       },
       "sf2_prototype_address": "0x800289ec",
       "sf2_prototype_size": 808,
-      "evidence": "January SYPHON.MAP names EGSGeometry_GetBoxPoints at 0x800289ec; relocation-masked prototype body maps uniquely to retail 0x800289F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 808 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "January SYPHON.MAP names EGSGeometry_GetBoxPoints at 0x800289ec; relocation-masked prototype body maps uniquely to retail 0x800289F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 808 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "iTargetProbAiming",
@@ -40635,7 +40643,11 @@
       },
       "sf2_prototype_address": "0x8004b04c",
       "sf2_prototype_size": 1044,
-      "evidence": "January SYPHON.MAP names iTargetProbAiming at 0x8004b04c; relocation-masked prototype body maps uniquely to retail 0x8004B5C8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1044 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "January SYPHON.MAP names iTargetProbAiming at 0x8004b04c; relocation-masked prototype body maps uniquely to retail 0x8004B5C8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1044 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "MovementGobjJumpCAS",
@@ -40653,7 +40665,11 @@
       },
       "sf2_prototype_address": "0x8006b420",
       "sf2_prototype_size": 500,
-      "evidence": "January SYPHON.MAP names MovementGobjJumpCAS at 0x8006b420; relocation-masked prototype body maps uniquely to retail 0x8006BF08. Function and referenced global names are the MAP's original names. Authored C rebuilds all 500 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "January SYPHON.MAP names MovementGobjJumpCAS at 0x8006b420; relocation-masked prototype body maps uniquely to retail 0x8006BF08. Function and referenced global names are the MAP's original names. Authored C rebuilds all 500 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "WhichBoneIsHit",
@@ -40683,7 +40699,11 @@
       },
       "sf2_prototype_address": "0x8008677c",
       "sf2_prototype_size": 732,
-      "evidence": "January SYPHON.MAP names WhichBoneIsHit at 0x8008677C; relocation-masked prototype body maps uniquely to retail 0x80087DEC. Function and the hit-cosine statics (MAP rightHitMinCos.396 .. backHitMinCos.399, written without the static suffix) are the MAP's original names; mWhichBoneIsHitInit (0x8011F198) and mBoneHitTorso/Right/Left/FrontBack (0x801150A8..0x801150B4) have no MAP symbol and are AUTHORED (SF3 main-a names). Authored C (port of SF3 main-a's match) rebuilds all 732 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "January SYPHON.MAP names WhichBoneIsHit at 0x8008677C; relocation-masked prototype body maps uniquely to retail 0x80087DEC. Function and the hit-cosine statics (MAP rightHitMinCos.396 .. backHitMinCos.399, written without the static suffix) are the MAP's original names; mWhichBoneIsHitInit (0x8011F198) and mBoneHitTorso/Right/Left/FrontBack (0x801150A8..0x801150B4) have no MAP symbol and are AUTHORED (SF3 main-a names). Authored C (port of SF3 main-a's match) rebuilds all 732 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "SHReq",
@@ -40706,7 +40726,11 @@
       "sf2_prototype_size": 220,
       "map_name": "SHReq",
       "source_provenance": "main-b SF2 port of SF3 sh_req.c; SYPHON.MAP names.",
-      "evidence": "SYPHON.MAP names SHReq; the SF2 body was ported from the SF3 sh_req.c match and compiled independently at the SF2 address. Authored C rebuilds all 172 retail bytes with gcc-2.7.2-psx and --dont-force-G0. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "SYPHON.MAP names SHReq; the SF2 body was ported from the SF3 sh_req.c match and compiled independently at the SF2 address. Authored C rebuilds all 172 retail bytes with gcc-2.7.2-psx and --dont-force-G0. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "snd_SRAMFree",
@@ -40727,7 +40751,11 @@
       "sf2_prototype_size": 284,
       "map_name": "snd_SRAMFree",
       "source_provenance": "Ported unchanged from SF3 main-b snd_sram_free.c (gcc-2.8.1-psx)",
-      "evidence": "SYPHON.MAP names snd_SRAMFree (989snd SPU RAM allocator); ported unchanged from the SF3 snd_sram_free.c match (gcc-2.8.1-psx). Authored C rebuilds all 284 retail bytes. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+      "evidence": "SYPHON.MAP names snd_SRAMFree (989snd SPU RAM allocator); ported unchanged from the SF3 snd_sram_free.c match (gcc-2.8.1-psx). Authored C rebuilds all 284 retail bytes. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK. Held in Copilot's private_held_rows only for the per-function .text alignment fill; published under the user-approved unowned-alignment-pad rule.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
     },
     {
       "name": "ServiceCallbacks",
@@ -40996,6 +41024,341 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "SYPHON.MAP name ssVarSetInfo by neighbour anchors (9 votes); lies between ssNpcTrackElevator (0x800AFA4C, 284) and ssLevelDisableNPCs (0x800AFBF0 = 0x800AFB68 + 136). Fresh C (no peer source) rebuilds all 136 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (1/34)."
+    },
+    {
+      "name": "EGSFrameRotateYXZ",
+      "scope": "main_core",
+      "address": "0x800247C8",
+      "size": 224,
+      "target_sha256": "d152fe422b9e77e55fc81024871acd947d32d84e19fdf8f7b6d1d4ce54260578",
+      "source_path": "src/recovered/sf2_egsframe_rotate_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024490",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8",
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "EGSFrameRotationMatrixOrthonormalize": "0x80024F4C"
+      },
+      "sf2_prototype_address": "0x80024510",
+      "sf2_prototype_size": 224,
+      "evidence": "January SYPHON.MAP names EGSFrameRotateYXZ at 0x80024510; relocation-masked prototype body maps uniquely to retail 0x800247C8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 224 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed private_held_rows (EGSFrame*) hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK."
+    },
+    {
+      "name": "EGSFrameSetRotationMatrix",
+      "scope": "main_core",
+      "address": "0x800249F4",
+      "size": 792,
+      "target_sha256": "3c3c57f19ee9dfa83c873e30fe6874c38fa8dd254a2891c7097adfc2a8398325",
+      "source_path": "src/recovered/sf2_egsframe_set_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TransposeMatrix": "0x800F6364",
+        "MulMatrix0": "0x800F6DF8"
+      },
+      "sf2_prototype_address": "0x8002473c",
+      "sf2_prototype_size": 792,
+      "evidence": "January SYPHON.MAP names EGSFrameSetRotationMatrix at 0x8002473c; relocation-masked prototype body maps uniquely to retail 0x800249F4. Function and referenced global names are the MAP's original names. Authored C rebuilds all 792 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed private_held_rows (EGSFrame*) hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
+    },
+    {
+      "name": "EGSFrameSetMatrix",
+      "scope": "main_core",
+      "address": "0x80024D48",
+      "size": 516,
+      "target_sha256": "b5a75d4bc0e13acf20b1a354d25c1cb96a1e51409d1f4c7e92d2321eaec9b306",
+      "source_path": "src/recovered/sf2_egsframe_set_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_MatrixInvert": "0x80023450",
+        "CompMatrixLV": "0x800F6918"
+      },
+      "sf2_prototype_address": "0x80024a90",
+      "sf2_prototype_size": 516,
+      "evidence": "January SYPHON.MAP names EGSFrameSetMatrix at 0x80024a90; relocation-masked prototype body maps uniquely to retail 0x80024D48. Function and referenced global names are the MAP's original names. Authored C rebuilds all 516 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed private_held_rows (EGSFrame*) hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
+    },
+    {
+      "name": "EGSFrameSetOrientation",
+      "scope": "main_core",
+      "address": "0x800253C0",
+      "size": 444,
+      "target_sha256": "61891bc18b87090e13ec9a8bce2bbf9ea7456223a3f25e77d4553b77a22a6fe8",
+      "source_path": "src/recovered/sf2_egsframe_set_orientation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F10AC",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8",
+        "EGSFrameSetRotationMatrix": "0x800249F4"
+      },
+      "sf2_prototype_address": "0x80025108",
+      "sf2_prototype_size": 444,
+      "evidence": "January SYPHON.MAP names EGSFrameSetOrientation at 0x80025108; relocation-masked prototype body maps uniquely to retail 0x800253C0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 444 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed private_held_rows (EGSFrame*) hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
+    },
+    {
+      "name": "EGSMath_VectorModulus",
+      "scope": "main_core",
+      "address": "0x80022A18",
+      "size": 440,
+      "target_sha256": "dc2d36de365b2b5c9437d6b5aa186101e6a1983021e235f1ed7a28aca8fd1de4",
+      "source_path": "src/recovered/sf2_egsmath_vector_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "EGSMathFIXMul": "0x80010654",
+        "SquareRoot12": "0x800F6434",
+        "SquareRoot0": "0x800F63A4"
+      },
+      "rdata_address": "0x80108900",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "sf2_prototype_address": "0x80022760",
+      "sf2_prototype_size": 440,
+      "evidence": "January SYPHON.MAP names EGSMath_VectorModulus at 0x80022760; relocation-masked prototype body maps uniquely to retail 0x80022A18. Function and referenced global names are the MAP's original names. Authored C rebuilds all 440 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed modulus191 and private_held_rows hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK. Boundary qualification completed from retail: VectorModulus 0x80022A18 opens with addiu sp,-64 right after EGSMath_VectorGetModulusAndNormalize's jr ra and is reached by 29 jal sites; FuzzyModulus 0x80022BD0 (frameless leaf) starts right after it and ends with jr ra directly before the existing EGSMathINT_VectorScaleToLength row; no outside branch enters either interior.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
+    },
+    {
+      "name": "EGSMath_VectorFuzzyModulus",
+      "scope": "main_core",
+      "address": "0x80022BD0",
+      "size": 588,
+      "target_sha256": "dc5ef93764c2a0fbfc2cccd3875287157f0f3de6ae3c895bc74393407444c7eb",
+      "source_path": "src/recovered/sf2_egsmath_vector_fuzzy_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x80022918",
+      "sf2_prototype_size": 588,
+      "evidence": "January SYPHON.MAP names EGSMath_VectorFuzzyModulus at 0x80022918; relocation-masked prototype body maps uniquely to retail 0x80022BD0. Function and referenced global names are the MAP's original names. Authored C rebuilds all 588 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed modulus191 and private_held_rows hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK. Boundary qualification completed from retail: VectorModulus 0x80022A18 opens with addiu sp,-64 right after EGSMath_VectorGetModulusAndNormalize's jr ra and is reached by 29 jal sites; FuzzyModulus 0x80022BD0 (frameless leaf) starts right after it and ends with jr ra directly before the existing EGSMathINT_VectorScaleToLength row; no outside branch enters either interior.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
+    },
+    {
+      "name": "iEGSDisplayGMDFind",
+      "scope": "main_core",
+      "address": "0x80018118",
+      "size": 456,
+      "target_sha256": "01019f1a40a9f38e0ce11e472152406de4738099aaba2240cf9fe480a38cf9b9",
+      "source_path": "src/recovered/sf2_i_egsdisplay_gmdfind.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_anim_face_unit_normal_80018010": "0x80018010"
+      },
+      "evidence": "SYPHON.MAP has no symbol for this routine; name from the SF3 match (SF3 0x80018560, same body, same position after the face-normal copy) and therefore AUTHORED for SF2. Calls the local face-normal copy 0x80018010 (authored sf_anim_face_unit_normal_80018010). Authored C rebuilds all 456 retail bytes. Reopened under the user-approved reopen rule (2026-12-06) from the closed main179 and private_held_rows hold, whose recorded problem was only the linked-allocation intersection caused by per-function .text alignment fill; today every neighbouring allocation overlap is zero fill only. Recovered from claude/sf2-main-a; exact under the pinned settings, whole-allocation gate PASS (retail neighbours end/start exactly at its bounds), masked PsyQ 4.4 scan not SDK.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as zero-fills this routine's per-function .text to a 16-byte multiple; retail places the next routine directly after it, so the fill is not owned by this routine (user-approved unowned-alignment-pad rule, 2026-12-06)."
+      }
+    },
+    {
+      "name": "GameSysMoveOther",
+      "scope": "main_core",
+      "address": "0x8002CAB8",
+      "size": 508,
+      "target_sha256": "dc273195824bfcfa887a8b4c4db88a7902f74a76fafb58d1e7de4ec3d8d72954",
+      "source_path": "src/recovered/sf2_claude_main_r9.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x80025130",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name GameSysMoveOther by neighbour anchors. Fresh C (no peer source) rebuilds all 508 retail bytes with gcc-2.7.2-psx (no assembler flags); gate PASS; not SDK (0/127). Called from retail code (gate refs=1)."
+    },
+    {
+      "name": "ParticleHitFlakJacket",
+      "scope": "main_core",
+      "address": "0x8006FC54",
+      "size": 792,
+      "target_sha256": "9e6e198992826ada32666429355af704f6f5217995bf847a9d7386f17e0776a4",
+      "source_path": "src/recovered/sf2_claude_main_r9.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSDisplayHMDSortOffset": "0x800197D0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticleInitAngle": "0x8006D4C0",
+        "ParticleInitDirection": "0x8006D6B4",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitLifeColorFade": "0x8006D59C",
+        "ParticleStart": "0x8006D758",
+        "gCameraArray": "0x80120900",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "particleInitFlag": "0x8011F7D8",
+        "particleInitRadius": "0x8011F7CC",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name ParticleHitFlakJacket by neighbour anchors. Same routine as SF1 ParticleHitFlakJacket (0x8004F048, 816 bytes, exact C in SF1 counterpart_matches.c), rewritten for SF2: gGobjArray/gPlayerInfo/sf_gPlayer2Info player test, gp-relative particleInitFlag/particleInitRadius, 3-argument ParticleStart, bit-array test via a nested inline helper (as SF2 mission_ovlb_round4.c). Rebuilds all 792 retail bytes with gcc-2.7.2-psx --dont-force-G0; gate PASS; not SDK (4/198)."
+    },
+    {
+      "name": "GameCamDeathViewCASAnimCB",
+      "scope": "main_core",
+      "address": "0x8004141C",
+      "size": 1144,
+      "target_sha256": "c226c89ac2aacb6e0601557bbfe2c4716839d845982b58faccfc66524145e7e5",
+      "source_path": "src/recovered/sf2_claude_main_r9.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GameCameraSetCollision": "0x80035858",
+        "InterfaceSetMode": "0x800609A8",
+        "JoystickSetCamtrollerModeDeathCircle": "0x80056720",
+        "JoystickSetCamtrollerModeDeathFixedPosition": "0x800566D0",
+        "JoystickSetCamtrollerModeDeathFreeze": "0x80056688",
+        "SysSoundIsXAPlaying": "0x8008D804",
+        "SysStopXA": "0x8008DF60",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "rand": "0x800F41F0",
+        "sf_func_8003B5FC": "0x8003B5FC",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name GameCamDeathViewCASAnimCB by neighbour anchors. Same routine family as SF1 GameCamDeathViewCASAnimCB (0x80021B68, 1116 bytes, exact C), rewritten for SF2's JoystickSetCamtrollerModeDeath* calls, gGobjArray/player tests, gMultiPlayerFlag and controller-state checks; case 20 sets view 16 (retail fills the range-test delay slot with it). Rebuilds all 1144 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (5/286)."
+    },
+    {
+      "name": "iInterfaceThreatAdd",
+      "scope": "main_core",
+      "address": "0x80058DD0",
+      "size": 312,
+      "target_sha256": "a11cd69770fedffcbe0d92ea7151e273ebb0c3d669b6ff2b361cf760a804fdf0",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x800128A4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iInterfaceThreatAdd (prototype PSRM0135.10 body at 0x800586AC is the same code, masked). Fresh C (no peer source) rebuilds all 312 retail bytes with gcc-2.7.2-psx (no assembler flags); gate PASS; not SDK (0/78). Called from retail code (gate refs=1)."
+    },
+    {
+      "name": "EGSDeviceControllerPoll",
+      "scope": "main_core",
+      "address": "0x80022134",
+      "size": 392,
+      "target_sha256": "a024e1f8c1a6b3198558e96cb23050336e5ad0d3aeaa9c7c18a7a8fbf1fab4f0",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ReadController": "0x80021898",
+        "gControllerBufSlot": "0x801231CC",
+        "gControllerInfo": "0x80122FEC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name EGSDeviceControllerPoll (prototype PSRM0135.10 body at 0x80021A88 is the same code, masked). Same routine as SF1 EGSDeviceControllerPoll (0x800D837C, exact C in SF1 counterpart_matches.c), rewritten for SF2's port id ((port != 0) * 16 | k) and SF2's gControllerInfo / gControllerBufSlot tables. Rebuilds all 392 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (3/98)."
+    },
+    {
+      "name": "iGameCameraUpdateShake",
+      "scope": "main_core",
+      "address": "0x80034BEC",
+      "size": 200,
+      "target_sha256": "5d34b73c019ff5f1a76dbad4c0e15982695490fdee202cda5a14727ff47ac32b",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x80025130",
+        "camera": "0x8011F770",
+        "main": "0x80029624",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iGameCameraUpdateShake (prototype PSRM0135.10 body at 0x80034E9C is the same code, masked). Same routine as SF3 iGameCameraUpdateShake (claude/sf3-match-main game_camera_update_shake.c, SF3 0x8003570C), with SF2's shake offsets (+5260 instead of SF3's +5336). Rebuilds all 200 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/50)."
+    },
+    {
+      "name": "iGameCameraScriptedCamGetPathFromGobj",
+      "scope": "main_core",
+      "address": "0x80037D8C",
+      "size": 372,
+      "target_sha256": "f998b62f12b3628c7eb1e1250aa61eb9ef66abfeb2f66dd932ab5eb9d1087f10",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iGameCameraScriptedCamGetPathFromGobj (prototype PSRM0135.10 body at 0x80037F28 is the same code, masked). Same routine as SF3 iGameCameraScriptedCamGetPathFromGobj (claude/sf3-match-main, SF3 0x80038BD4), unchanged. Rebuilds all 372 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (0/93)."
+    },
+    {
+      "name": "iJoystickModifyVirtualStickTurn",
+      "scope": "main_core",
+      "address": "0x80051440",
+      "size": 284,
+      "target_sha256": "ac452ba6f0f24d26197a9296fd6187d6f34b3e07b896e3c7091df171c5bec630",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "main": "0x80029624",
+        "ratan2": "0x800F02AC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iJoystickModifyVirtualStickTurn (prototype PSRM0135.10 body at 0x80050D88 is the same code, masked; the older neighbour-anchor guess iJoystickHandleBothStrafeKeysPressed was off by one). Same routine as SF3 iJoystickModifyVirtualStickTurn (claude/sf3-match-main, SF3 0x800529A0), unchanged. Rebuilds all 284 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/71)."
+    },
+    {
+      "name": "iInterfaceCountdownPlace",
+      "scope": "main_core",
+      "address": "0x8005C8E4",
+      "size": 120,
+      "target_sha256": "e86b0a55e2d0a6063a67dfe89cb2e601171861b7508fab6538e84da79d148120",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TextMoveString": "0x800A73E8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iInterfaceCountdownPlace (prototype PSRM0135.10 body at 0x8005C18C is the same code, masked). Fresh SF2 C, finished with the register-hint idea from SF3's own reconstruction (claude/sf3-match-main interface_countdown_place.c). Rebuilds all 120 retail bytes with gcc-2.7.2-psx; gate PASS (refs=2); not SDK (0/30)."
+    },
+    {
+      "name": "iJoystickUpdateStrafeState",
+      "scope": "main_core",
+      "address": "0x8005155C",
+      "size": 476,
+      "target_sha256": "779883ea0cc96a2e2ea2088e2ad0e56b4a3366bad7f199fb8a718a10cf99a38d",
+      "source_path": "src/recovered/sf2_claude_main_r10.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "SYPHON.MAP name iJoystickUpdateStrafeState (prototype PSRM0135.10 body at 0x80050EA4 is the same code, masked). Fresh C (no peer source) rebuilds all 476 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (3/119)."
     }
   ]
 }

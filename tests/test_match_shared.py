@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import compile_function, linker_script, rdata_address, rdata_matches, source_body, worker
+from match_shared import alignment_pad_ok, text_overrun, compile_function, linker_script, rdata_address, rdata_matches, source_body, worker
 from overlay_progress import (CONFIG_PATH, expected_overlay_units, mission_function_scope,
                               mission_functions, validate_mission_functions)
 
@@ -442,3 +442,38 @@ class LinkerSymbolsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnownedAlignmentPadTests(unittest.TestCase):
+    FLAG = {"bytes": 4, "reason": "GNU as 16-byte .text fill past the routine's end"}
+
+    def test_accepts_only_the_zero_fill_completing_sixteen_bytes(self):
+        own = bytes(range(1, 173))
+        self.assertTrue(alignment_pad_ok(own + bytes(4), 172, self.FLAG))
+        self.assertFalse(alignment_pad_ok(own + b"\0\0\0\1", 172, self.FLAG))
+        self.assertFalse(alignment_pad_ok(own + bytes(8), 172, self.FLAG))
+        self.assertFalse(alignment_pad_ok(own + bytes(4), 172, {"bytes": 8, "reason": "x"}))
+
+    def test_flag_must_be_explicit_and_complete(self):
+        own = bytes(range(1, 173)) + bytes(4)
+        self.assertFalse(alignment_pad_ok(own, 172, None))
+        self.assertFalse(alignment_pad_ok(own, 172, {"bytes": 4}))
+        self.assertFalse(alignment_pad_ok(own, 172, {"bytes": 4, "reason": " "}))
+        self.assertFalse(alignment_pad_ok(own, 172, {"bytes": 16, "reason": "x"}))
+        self.assertFalse(alignment_pad_ok(bytes(176), 176, {"bytes": 0, "reason": "x"}))
+
+
+class TextOverrunTests(unittest.TestCase):
+    def test_zero_fill_below_sixteen_bytes_is_reported_not_credited(self):
+        own = bytes(range(1, 173))
+        self.assertEqual(text_overrun(own, 172), 0)
+        self.assertEqual(text_overrun(own + bytes(4), 172), 4)
+        self.assertEqual(text_overrun(own + bytes(12), 172), 12)
+
+    def test_real_content_past_the_routine_is_rejected(self):
+        own = bytes(range(1, 173))
+        with self.assertRaises(ValueError):
+            text_overrun(own + b"\x08\x00\xe0\x03", 172)
+        with self.assertRaises(ValueError):
+            text_overrun(own + bytes(16), 172)
+

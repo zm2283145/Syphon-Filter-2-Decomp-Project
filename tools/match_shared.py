@@ -240,6 +240,48 @@ def rdata_matches(table, fingerprint):
     return None
 
 
+def text_overrun(text, size):
+    """Bytes by which a routine's linked .text runs past its own size.
+
+    Per-function objects are zero-filled by GNU as to a 16-byte multiple. That fill
+    is a build artifact: it is never credited and stays owned by whatever follows
+    in retail. Anything else past the routine's end (non-zero bytes, or 16 or more
+    bytes) is real extra content and fails the build. Returns the fill size.
+    """
+    overrun = len(text) - size
+    if overrun <= 0:
+        return 0
+    if overrun >= 16 or any(text[size:]):
+        raise ValueError("linked .text runs past the routine with content other than alignment fill")
+    return overrun
+
+
+def alignment_pad_ok(text, size, flag):
+    """Check a row's explicit "unowned_alignment_pad" flag against its linked .text.
+
+    A per-function object is padded by GNU as with zero bytes up to a 16-byte
+    multiple. Where the retail routine is followed directly by the next item, that
+    fill reaches past the routine's end. Such a routine is credited at its own size
+    only when its row carries {"bytes": N, "reason": "..."}, the .text is exactly
+    size + N bytes, N is the zero fill that completes the 16-byte multiple (4, 8 or
+    12) and every fill byte is zero. Rows without the flag are unchanged.
+    """
+    if not isinstance(flag, dict) or set(flag) != {"bytes", "reason"}:
+        return False
+    pad = flag["bytes"]
+    if (type(pad) is not int or pad not in (4, 8, 12) or not isinstance(flag["reason"], str)
+            or not flag["reason"].strip()):
+        return False
+    return (len(text) == size + pad and (size + pad) % 16 == 0 and pad == -size % 16
+            and not any(text[size:]))
+
+
+def text_bytes(elf_path):
+    sections = [section for section in read_elf(elf_path).get("sections", [])
+                if section.get("name") == ".text" and section.get("type") == 1]
+    return sections[0]["data"] if sections else b""
+
+
 def compile_function(function, pp_path, asm_path, ld_path, obj_path, elf_path, address, name):
     if is_asm(function):
         # Hand-written assembly: assemble the tracked source as is, then the same
@@ -394,6 +436,16 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         write_text_elf(directory / "base.elf", compiled, address, name)
         exact = (len(compiled) == size and sha(compiled) == function["target_sha256"]
                  and (target is None or compiled == target))
+        try:
+            text_overrun(text_bytes(elf_path), size)
+        except ValueError:
+            # Real content past the routine's end is never acceptable.
+            exact = False
+        if "unowned_alignment_pad" in function:
+            # Credit stays at the routine's own size; the zero fill past its end
+            # belongs to whatever follows in retail (see docs/BYTEMATCH.md).
+            exact = exact and alignment_pad_ok(text_bytes(elf_path), size,
+                                               function["unowned_alignment_pad"])
         if rdata_address(function) is not None:
             # The jump tables must also come out byte-exact at their retail address.
             # (Their bytes are credited to the data category, not to this routine.)

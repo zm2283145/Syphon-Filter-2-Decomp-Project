@@ -4157,3 +4157,58 @@ Shared overlays (**6,104 overlay C bytes**):
   closed HMD hold and is not credited.
 - The main-code total is **468,744** bytes (about 56.118%), with **33,272**
   hand-written-assembly bytes, and the overlay-code total is **83,124** bytes.
+
+### Round 17: reopened holds, flagged alignment fill, matcher batches
+
+By the user's decision of 2026-12-06 (the unowned-alignment-pad rule; see
+`docs/BYTEMATCH.md`), routines whose only recorded hold problem was the
+per-function `.text` zero fill reaching into the next retail routine are
+credited at their own size. Seven held routines were reopened this way; each
+rebuilds exactly under unchanged settings, passes the whole-allocation gate,
+and is not PsyQ 4.4 library code. Every neighbouring overlap that their holds
+recorded is now zero fill only (**3,460 C bytes**):
+
+| Function | Address | Bytes | Fill | Former hold |
+| --- | --- | ---: | ---: | --- |
+| `EGSFrameRotateYXZ` | `0x800247C8` | 224 | 0 | EGSFrame* (private) |
+| `EGSFrameSetRotationMatrix` | `0x800249F4` | 792 | 8 | EGSFrame* (private) |
+| `EGSFrameSetMatrix` | `0x80024D48` | 516 | 12 | EGSFrame* (private) |
+| `EGSFrameSetOrientation` | `0x800253C0` | 444 | 4 | EGSFrame* (private) |
+| `EGSMath_VectorModulus` | `0x80022A18` | 440 | 8 | modulus191 |
+| `EGSMath_VectorFuzzyModulus` (D) | `0x80022BD0` | 588 | 4 | modulus191 |
+| `iEGSDisplayGMDFind` | `0x80018118` | 456 | 8 | main179 |
+
+- For the two modulus routines the hold also recorded incomplete boundary
+  qualification; retail settles it: `EGSMath_VectorModulus` opens with its own
+  stack frame right after the preceding routine's return and has 29 call sites;
+  the frameless `EGSMath_VectorFuzzyModulus` follows it directly and returns
+  just before the existing `EGSMathINT_VectorScaleToLength`; no outside branch
+  enters either body. `iEGSDisplayGMDFind`'s main179 overlap is the 8-byte fill
+  of `EGSAnimFaceCalculateUnitNormal`. (D) is the existing `--expand-div` profile.
+- These rows and the seven round-15 rows carry the explicit
+  `unowned_alignment_pad` flag where they have fill (13 rows).
+- `EGSDisplaySortHMD`, `SysStopMovie` (0x8002BE68) and 0x80066CD4 stay closed.
+
+MAIN authored C from `claude/sf2-match-main` (**4,600 bytes**,
+`src/recovered/sf2_claude_main_r9.c` and `_r10.c`): `GameSysMoveOther`
+(0x8002CAB8, 508), `ParticleHitFlakJacket` (0x8006FC54, 792, G),
+`GameCamDeathViewCASAnimCB` (0x8004141C, 1,144), `iInterfaceThreatAdd`
+(0x80058DD0, 312), `EGSDeviceControllerPoll` (0x80022134, 392),
+`iGameCameraUpdateShake` (0x80034BEC, 200),
+`iGameCameraScriptedCamGetPathFromGobj` (0x80037D8C, 372),
+`iJoystickModifyVirtualStickTurn` (0x80051440, 284),
+`iInterfaceCountdownPlace` (0x8005C8E4, 120) and `iJoystickUpdateStrafeState`
+(0x8005155C, 476). Several use documented local register hints or nested
+inline helpers that emit no instructions.
+
+Shared-overlay C from `claude/sf2-match-ovl` (**11,492 bytes**,
+`src/recovered/overlay_claude_co3.c` to `co5.c`): TITLE `title_07570` (0x7570,
+760), `iSaveCheats` (0x2878, 756), `iSaveSettings` (0x2E6C, 796), `title_071D8`
+(0x71D8, 920), `iProgramMpController` (0xA628, 1,500), `title_078FC` (0x78FC,
+1,656); INIT `InitFunction_04854` (0x4854, 2,736), `InitFunction_037B0`
+(0x37B0, 1,568); MENU `iChangeGeneric` (0x22E0, 436), `iDrawInstructions`
+(0xC90, 364). The word after `iProgramMpController`, the last TITLE code
+routine, is section fill and is not credited.
+
+- The main-code total is **476,804** bytes (about 57.083%) and the
+  overlay-code total is **94,616** bytes.
