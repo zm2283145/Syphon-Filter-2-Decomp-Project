@@ -6333,6 +6333,48 @@
       "assembler_flags": [],
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
       "evidence": "TITLE.OVL 0x4D10 (runtime 0x80150660). Existing SF2 rows already link iExecuteNewGame at 0x80150660. Bulk sweep near-miss stage: hand-refined from the ranked m2c draft. The pending-operations check is a nested auto inline helper, matching the retail inlining. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "init_0CD00",
+      "scope": "init_overlay",
+      "address": "0x80165578",
+      "size": 2000,
+      "target_sha256": "ac4b88be79bab9ca7df9b9ad92ba2b4c05ebbedd64239ff7d575223c7526f640",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xCD00",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_sweep_round13.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8010A490": "0x8010A490",
+        "D_80114918": "0x80114918",
+        "D_80158BC8": "0x80158BC8",
+        "D_80158C74": "0x80158C74",
+        "D_80168944": "0x80168944",
+        "EGSCameraCreate": "0x80015960",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayBuildLineF": "0x80012C80",
+        "EGSDisplayBuildLineG": "0x80012C4C",
+        "EGSDisplayBuildPoly3F": "0x80012920",
+        "EGSDisplayBuildPoly3G": "0x800129A0",
+        "EGSDisplayBuildPoly4F": "0x800129E4",
+        "EGSDisplayBuildPoly4G": "0x80012BF8",
+        "EGSMemMalloc": "0x80025AD0",
+        "LoadImage": "0x800F1598",
+        "SpriteCreateMulti": "0x80056770",
+        "SpriteInit": "0x80056AF8",
+        "TextAddPersistentString": "0x800A7038",
+        "TextReplaceString": "0x800A8068",
+        "TextSetStringIntensity": "0x800A8010",
+        "TextSpriteInitialize": "0x800A5AFC",
+        "func_801651E8": "0x801651E8",
+        "gInterface": "0x80114704",
+        "iInterfaceHUDColor": "0x80057FB0",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL 0xCD00 (runtime 0x80165578). Bulk sweep near-miss stage: hand-refined from the ranked m2c draft. Fills the whole 2,000-byte allocation; the next routine starts at 0x80165D48. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }

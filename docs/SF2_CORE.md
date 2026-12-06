@@ -3998,3 +3998,27 @@ is not PsyQ 4.4 library code. Eight `MAIN` routines add **4,496 C bytes** in
   assembler setting emits.
 - The main-code total is **440,292** bytes and the overlay-code total is
   **65,392** bytes.
+
+### Bulk sweep round 13
+
+This round continues the near-miss pass with the same gates: every routine
+rebuilds exactly with plain gcc-2.7.2-psx, fills its whole linked allocation,
+and is not PsyQ 4.4 library code. Six MAIN routines add **2,208 C bytes** in
+src/recovered/sf2_sweep_round13.c, and one INIT.OVL routine adds
+**2,000 overlay C bytes** in src/recovered/overlay_sweep_round13.c:
+
+| Function | Location | Bytes |
+| --- | --- | ---: |
+| sf_func_80050EC4 |  x80050EC4 | 488 |
+| ssObjectiveAdd (reg) |  x800B1EEC | 120 |
+| EGSDisplayHAnimate |  x8001A8A8 | 436 |
+| EGSDisplayHMDInActiveSector (reg) |  x800192B8 | 56 |
+| sf_func_80060798 |  x80060798 | 528 |
+| sf_func_80040CBC |  x80040CBC | 580 |
+| init_0CD00 | INIT.OVL  xCD00 | 2,000 |
+
+- (reg) marks a routine with one documented local register-variable hint.
+  The hint emits no instructions; it only selects the register retail uses.
+- EGSDisplayHMDInActiveSector lies outside the held HMD range.
+- The main-code total is **442,500** bytes and the overlay-code total is
+  **67,392** bytes.
