@@ -39,7 +39,7 @@ void OBJ_HELI_16AC(int32_t index, int32_t *position, int32_t value, int32_t mode
 }
 
 /* AUTHORED name: OBJ_HELI.BNR +0x18E4 (no SYPHON.MAP symbol). Sets flag 0x10 once and calls +0x16F0; bal caller +0x19E8. */
-int32_t OBJ_HELI_18E4(uint8_t *gobj, int32_t mode)
+uint8_t OBJ_HELI_18E4(uint8_t *gobj, int32_t mode)
 {
     extern void OBJ_HELI_16F0(uint8_t *gobj, int32_t mode, int32_t flag);
     if (!(gobj[0] & 0x10)) {
@@ -48,4 +48,52 @@ int32_t OBJ_HELI_18E4(uint8_t *gobj, int32_t mode)
         return 1;
     }
     return 0;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x0870 (no SYPHON.MAP symbol). Path index step: next index (or -1 at the end) or the entry's signed byte; bal caller +0xB7C. */
+int32_t OBJ_HELI_0870(uint8_t *path, int32_t mode, int32_t index)
+{
+    switch (mode) {
+    case 1:
+        if (index == *(int32_t *)path - 1)
+            return -1;
+        return index + 1;
+    case 2:
+        return *(int8_t *)(path + index * 12 + 8);
+    }
+    return -1;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x19D8 (no SYPHON.MAP symbol). Starts the small or medium fire sound once (via +0x18E4); bal callers +0x220, +0x7AC, +0x1B30, +0x1FB0. */
+void OBJ_HELI_19D8(uint8_t *gobj)
+{
+    extern uint8_t OBJ_HELI_18E4(uint8_t *gobj, int32_t mode);
+    extern void ObjectSmallFireSndStart(uint8_t *gobj);
+    extern void ObjectMedFireSndStart(uint8_t *gobj);
+    if (OBJ_HELI_18E4(gobj, 2)) {
+        uint8_t kind = gobj[0x26];
+        if (kind != 7) {
+            if (kind != 17)
+                ObjectSmallFireSndStart(gobj);
+            else
+                ObjectMedFireSndStart(gobj);
+        }
+    }
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x1A40 (no SYPHON.MAP symbol). Stops the small or medium fire sound once (via +0x1924); bal callers +0x2B4, +0x1F84. */
+void OBJ_HELI_1A40(uint8_t *gobj)
+{
+    extern uint8_t OBJ_HELI_1924(uint8_t *gobj, int32_t mode);
+    extern void ObjectSmallFireSndStop(uint8_t *gobj);
+    extern void ObjectMedFireSndStop(uint8_t *gobj);
+    if (OBJ_HELI_1924(gobj, 2)) {
+        uint8_t kind = gobj[0x26];
+        if (kind != 7) {
+            if (kind != 17)
+                ObjectSmallFireSndStop(gobj);
+            else
+                ObjectMedFireSndStop(gobj);
+        }
+    }
 }

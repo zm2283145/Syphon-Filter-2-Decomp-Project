@@ -39,7 +39,7 @@ void OBJ_VEH_1EE8(int32_t index, int32_t *position, int32_t value, int32_t mode,
 }
 
 /* AUTHORED name: OBJ_VEH.BNR +0x2120 (no SYPHON.MAP symbol). Same body as OBJ_HELI_18E4 (calls +0x1F2C); bal caller +0x2224. */
-int32_t OBJ_VEH_2120(uint8_t *gobj, int32_t mode)
+uint8_t OBJ_VEH_2120(uint8_t *gobj, int32_t mode)
 {
     extern void OBJ_VEH_1F2C(uint8_t *gobj, int32_t mode, int32_t flag);
     if (!(gobj[0] & 0x10)) {
@@ -48,4 +48,69 @@ int32_t OBJ_VEH_2120(uint8_t *gobj, int32_t mode)
         return 1;
     }
     return 0;
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x08C4 (no SYPHON.MAP symbol). Sets the detail nibble of word +4 and shows the anim detail; bal caller +0xC18. */
+void OBJ_VEH_08C4(uint8_t *gobj, int32_t level)
+{
+    extern void EGSAnimShowDetailDef(uint8_t *anim);
+    uint8_t *anim;
+    *(uint32_t *)(gobj + 4) = (*(uint32_t *)(gobj + 4) & ~0xF00) | ((level << 8) & 0xF00);
+    anim = *(uint8_t **)(gobj + 8);
+    if (anim[10] & 8)
+        EGSAnimShowDetailDef(anim);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x09C8 (no SYPHON.MAP symbol). Parts predicate by kind; s7-relative callback pointer passed at +0x598 and +0xDF8. */
+int32_t OBJ_VEH_09C8(uint8_t *gobj, int32_t kind)
+{
+    int32_t result = 0;
+    if (kind == 37 || kind == 44
+        || ((kind == 32 || kind == 33)
+            && *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x4A) == 0))
+        result = 1;
+    return result;
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x1028 (no SYPHON.MAP symbol). Timer callback posting message 16; s7-relative pointer passed to SysExeTickQueueTimer at +0x10B4. */
+void OBJ_VEH_1028(uint8_t *gobj)
+{
+    int32_t index;
+    gobj[0] &= ~0x20;
+    index = *(int16_t *)(gobj + 2);
+    SysPostMessage(16, 2, index, index, 0, 0, 0, 0);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x2214 (no SYPHON.MAP symbol). Same body as OBJ_HELI_19D8 (via +0x2120); bal callers +0x236C, +0x28C8. */
+void OBJ_VEH_2214(uint8_t *gobj)
+{
+    extern uint8_t OBJ_VEH_2120(uint8_t *gobj, int32_t mode);
+    extern void ObjectSmallFireSndStart(uint8_t *gobj);
+    extern void ObjectMedFireSndStart(uint8_t *gobj);
+    if (OBJ_VEH_2120(gobj, 2)) {
+        uint8_t kind = gobj[0x26];
+        if (kind != 7) {
+            if (kind != 17)
+                ObjectSmallFireSndStart(gobj);
+            else
+                ObjectMedFireSndStart(gobj);
+        }
+    }
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x227C (no SYPHON.MAP symbol). Same body as OBJ_HELI_1A40 (via +0x2160); bal callers +0x23EC, +0x289C. */
+void OBJ_VEH_227C(uint8_t *gobj)
+{
+    extern uint8_t OBJ_VEH_2160(uint8_t *gobj, int32_t mode);
+    extern void ObjectSmallFireSndStop(uint8_t *gobj);
+    extern void ObjectMedFireSndStop(uint8_t *gobj);
+    if (OBJ_VEH_2160(gobj, 2)) {
+        uint8_t kind = gobj[0x26];
+        if (kind != 7) {
+            if (kind != 17)
+                ObjectSmallFireSndStop(gobj);
+            else
+                ObjectMedFireSndStop(gobj);
+        }
+    }
 }

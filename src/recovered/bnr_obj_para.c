@@ -40,3 +40,27 @@ int32_t OBJ_PARA_2A38(uint8_t *gobj)
     uint8_t *data = *(uint8_t **)(gobj + 12);
     return *(int32_t *)(data + 0x128) >= *(int32_t *)(data + 0x140);
 }
+
+/* AUTHORED name: OBJ_PARA.BNR +0x025C (no SYPHON.MAP symbol). Hides the chute anim and resets its state (via +0x2A8); bal caller +0xF4. */
+void OBJ_PARA_025C(uint8_t *chute)
+{
+    extern void EGSAnimHideDetailDef(uint8_t *anim);
+    extern void OBJ_PARA_02A8(uint8_t *chute, int32_t state);
+    *(int32_t *)(*(uint8_t **)(chute + 8) + 16) = *(int32_t *)(chute + 4);
+    EGSAnimHideDetailDef(*(uint8_t **)(chute + 8));
+    OBJ_PARA_02A8(chute, 0);
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x2410 (no SYPHON.MAP symbol). Same body as OBJ_HELI_0870; bal caller +0x271C. */
+int32_t OBJ_PARA_2410(uint8_t *path, int32_t mode, int32_t index)
+{
+    switch (mode) {
+    case 1:
+        if (index == *(int32_t *)path - 1)
+            return -1;
+        return index + 1;
+    case 2:
+        return *(int8_t *)(path + index * 12 + 8);
+    }
+    return -1;
+}
