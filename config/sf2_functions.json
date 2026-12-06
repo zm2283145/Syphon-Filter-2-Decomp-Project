@@ -42416,6 +42416,65 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name MovementLongJumpCASAnimCB (prototype 0x8006b78c, exact masked-body match). Rebuilds all 884 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/221); not held."
+    },
+    {
+      "name": "iFriendlyGobjClassifyEdge",
+      "scope": "main_core",
+      "address": "0x800BA32C",
+      "size": 848,
+      "target_sha256": "341d8b307d6705fc28866df56cdf14bef4583eccc0c8ccff937d9663b350e6db",
+      "source_path": "src/recovered/sf2_claude_main_r25.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name iFriendlyGobjClassifyEdge (prototype 0x800b83cc, masked-body ratio 0.958; between matched iFriendlyLinkUpEdges and iEdgeINT_IsIntersectXZLine2Line in both builds). Rebuilds all 848 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (0/212); not held."
+    },
+    {
+      "name": "GobjLOSLoop",
+      "scope": "main_core",
+      "address": "0x8009A340",
+      "size": 816,
+      "target_sha256": "85db37e3cf4b9a13f3d20e7197eb3db28f2311ba319a1a2dc3abba333ecd9fd8",
+      "source_path": "src/recovered/sf2_claude_main_r25.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8011F1C8": "0x8011F1C8",
+        "D_8011F94C": "0x8011F94C",
+        "D_8011F95C": "0x8011F95C",
+        "D_801360A8": "0x801360A8",
+        "EGSDisplayLOSSectorPolys": "0x80020970",
+        "InitBxv": "0x80098C44",
+        "LOSOnScreen": "0x80099EF0",
+        "LOSRotBoxV": "0x80099788",
+        "LOSSetupGTE": "0x80099F68",
+        "LOSVectorNormal": "0x80099D84",
+        "losAnimFace": "0x801360EC",
+        "losEndPointZ": "0x8011F960",
+        "losHitArray": "0x8013584C",
+        "losHitCount": "0x8011F928",
+        "losLine": "0x8013613C",
+        "losSectorHitArray": "0x80135E8C",
+        "losSectorHitCount": "0x8011F92C",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name GobjLOSLoop (prototype 0x8009862c, masked-body ratio 0.980; among the matched LOS routines LOSSetupGTE/LosTransformFaceToWorld). Rebuilds all 816 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (3/204); not held."
+    },
+    {
+      "name": "InitBxv2",
+      "scope": "main_core",
+      "address": "0x80098854",
+      "size": 1008,
+      "target_sha256": "ca910e86765c4899a648e1749b8e6d69f45963e16ad525c10c419a9343d88a72",
+      "source_path": "src/recovered/sf2_claude_main_r25.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name InitBxv2 (prototype 0x80096b6c, exact masked-body match). Rebuilds all 1008 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/252); not held."
     }
   ]
 }
