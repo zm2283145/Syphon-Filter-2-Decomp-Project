@@ -38,3 +38,22 @@ void OBJ_LIT_0A0C(uint8_t *gobj, SfAddress model, int32_t kind, uint8_t mode)
     if (size)
         MultiPlayerLensFlare(model, mode, size, 0, 0);
 }
+
+/* AUTHORED name: OBJ_LIT.BNR +0x091C (no SYPHON.MAP symbol). Switches the linked lights on or off along the gameObjectsInfo chain; bal callers +0x1E0, +0x338, +0x700, +0x8F8. */
+void OBJ_LIT_091C(uint8_t *gobj, int32_t on)
+{
+    int32_t index = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+    while (index != -1) {
+        uint8_t *light = (uint8_t *)(uintptr_t)gGobjArray[index];
+        if (!light)
+            return;
+        if (light[0x26] == 8 && !(light[0] & 0x20))
+            return;
+        if (on) {
+            *(int32_t *)(*(uint8_t **)(light + 8) + 0x18) = 0;
+            (*(uint8_t **)(light + 8))[9] = 23;
+        } else
+            (*(uint8_t **)(light + 8))[9] = 64;
+        index = *(int32_t *)(gameObjectsInfo + index * 76 + 0x30);
+    }
+}

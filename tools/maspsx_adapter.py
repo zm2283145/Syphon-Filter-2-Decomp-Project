@@ -118,6 +118,10 @@ def main():
             if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
                 raise ValueError('Invalid --pic-local-calls name list: '+arg)
             PIC_LOCAL_CALLS=names
+            # BAL is a branch with a delay slot like the JAL it replaces: let maspsx
+            # give it the same reorder-mode delay-slot NOP (without this an unfilled
+            # BAL slot silently takes the next instruction, e.g. a following branch).
+            maspsx.jump_mnemonics.add('bal')
         if arg.startswith('--absolute-externs='):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))
