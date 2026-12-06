@@ -8996,6 +8996,88 @@
       },
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
       "evidence": "INIT.OVL offset 0x470C (0x8015CF84), 104 bytes, whole allocation; gate PASS. Name by SYPHON.MAP init.text order (ClearHeapBelow). Source form from the publisher (local/claude/cf84/cf84.c, EXACT 104/104): the absolute symbol is declared inside the function and EGSMemAvail()'s result is cast to int32_t (retail uses sra). Exact under plain gcc-2.7.2-psx, no flags. Masked PsyQ 4.4 scan of INIT.OVL:0x470C: 0/26 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileTextures",
+      "scope": "init_overlay",
+      "address": "0x8015956C",
+      "size": 664,
+      "target_sha256": "27aaa9335e6eaf5b3aa67a651507028ebc0c2a8fc56d687517d5897ac1888db2",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xCF4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co14.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gTextureAnimations": "0x80127FEC",
+        "iLevelDatGetShort": "0x801594F4",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0xCF4 (0x8015956C), 664 bytes, whole allocation; gate PASS (refs=1). Name by SYPHON.MAP init.text order (iLevFileTextures). Ported from SF3 (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl src/recovered/init_i_lev_file_textures.c, read-only peer worktree; retail SF3 INIT +0xC54, same size): the SF2 retail body differs from SF3 only in data addresses; the table is gTextureAnimations (0x80127FEC). Nested GNU auto inline iLevelDatGetByte/iLevelDatGetString helpers as in SF3; no flags, no hints. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 scan of INIT.OVL:0xCF4: 4/166 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileBriefing",
+      "scope": "init_overlay",
+      "address": "0x80159804",
+      "size": 372,
+      "target_sha256": "74c700692424dba5783892306ffc908672dde85edb8a1d325c2d08bf877af11a",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xF8C",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co14.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_801282CC": "0x801282CC",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0xF8C (0x80159804), 372 bytes, whole allocation; gate PASS (refs=1). Name by SYPHON.MAP init.text order (iLevFileBriefing; former Copilot near miss 0.89). Ported from SF3 (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl src/recovered/init_i_lev_file_textures.c, read-only peer worktree; retail SF3 INIT +0xEEC, same size): the SF2 retail body differs from SF3 only in data addresses; the briefing table is D_801282CC (unnamed). Nested GNU auto inline iLevelDatGetByte/iLevelDatGetString helpers as in SF3; no flags, no hints. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 scan of INIT.OVL:0xF8C: 4/93 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileObjectives",
+      "scope": "init_overlay",
+      "address": "0x80159978",
+      "size": 452,
+      "target_sha256": "573570943161444e327280e1ea4798da433f72afe829d6e238f3bbf8b77aed18",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1100",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co14.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "LevelObjectiveAdd": "0x8002E6E8",
+        "iLevelDatGetShort": "0x801594F4",
+        "mLevelObjectives": "0x80127CA0",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x1100 (0x80159978), 452 bytes, whole allocation; gate PASS (refs=1). Name by SYPHON.MAP init.text order (iLevFileObjectives; former near miss r3 9978_a/d.c). Ported from SF3 (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl src/recovered/init_i_lev_file_textures.c, read-only peer worktree; retail SF3 INIT +0x1060, same size): the SF2 retail body differs from SF3 only in data addresses; SF2's mLevelObjectives arrays have 10 entries (SF3: 11), so the field offsets are re-laid for 10. Nested GNU auto inline iLevelDatGetByte/iLevelDatGetString helpers as in SF3; no flags, no hints. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 scan of INIT.OVL:0x1100: 4/113 words, not SDK. Not in any held or closed set."
+    },
+    {
+      "name": "iLevFileSubobjectives",
+      "scope": "init_overlay",
+      "address": "0x80159B3C",
+      "size": 584,
+      "target_sha256": "64955e7c1b6e9923c6b7de1932c7a077e11083739229c4063159f4493f3383b8",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x12C4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_claude_co14.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mLevelObjectives": "0x80127CA0",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0x12C4 (0x80159B3C), 584 bytes, whole allocation; gate PASS (refs=1). Name by SYPHON.MAP init.text order (iLevFileSubobjectives). Ported from SF3 (Syphon-Filter-3-Decomp-Project claude/sf3-match-ovl src/recovered/init_i_lev_file_subobjectives.c, read-only peer worktree; retail SF3 INIT +0x1224, same size): the SF2 retail body differs from SF3 only in data addresses; the SF2 mLevelObjectives subobjective fields sit at 10-entry offsets (count 0x24, str 0x98, subObjective 0xF8, bytes 0x120/0x122, texts 0x124-0x148, buffers 0x14C). Nested GNU auto inline iLevelDatGetByte/iLevelDatGetString helpers as in SF3; no flags, no hints. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 scan of INIT.OVL:0x12C4: 4/146 words, not SDK. Not in any held or closed set."
     }
   ]
 }
