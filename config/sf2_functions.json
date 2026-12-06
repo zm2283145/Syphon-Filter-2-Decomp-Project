@@ -40571,6 +40571,165 @@
       "evidence": "MAIN 0x800836D8, 1720 bytes (whole allocation). Bulk sweep near-miss stage (m2c 0.90): hand-written from the retail asm. Exact under gcc-2.7.2-psx with -G8 --dont-force-G0 (an existing published profile, 41 rows): retail keeps the load-delay nop before the gp-relative npcVisibilityDistance store. Small absolute globals use the existing unsized-alias convention. The NPC info and AI records are small struct types, matching retail memory-ordering. The threat boost is written with a nested auto inline helper and a block-local pointer, matching retail evaluation order. Two documented local register-variable hints keep vis in s2 and info in s3 (no instructions emitted). Masked PsyQ 4.4 library scan: not SDK code; not in any held or closed range."
     },
     {
+      "name": "EGSGeometry_UnitVectorToRotationMatrix",
+      "scope": "main_core",
+      "address": "0x80027B40",
+      "size": 600,
+      "target_sha256": "41db16c942f0efd4879f5ab84433222d8b8360f4d0c69ba92bd1bc7fe65ceb1b",
+      "source_path": "src/recovered/sf2_egsgeometry_unit_vector_to_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F10AC",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8",
+        "gEGSIdentityMatrix": "0x8010C3B4"
+      },
+      "sf2_prototype_address": "0x80027bc8",
+      "sf2_prototype_size": 452,
+      "evidence": "January SYPHON.MAP names EGSGeometry_UnitVectorToRotationMatrix at 0x80027bc8; no masked byte hit (the retail body differs from the prototype); placed positionally between its resolved MAP neighbours at retail 0x80027B40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 600 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "EGSGeometry_GetBoxPoints",
+      "scope": "main_core",
+      "address": "0x800289F8",
+      "size": 808,
+      "target_sha256": "3b463a9e14de26393363d39e741b891e7e189c9aba03de67cc02cd77e705ba42",
+      "source_path": "src/recovered/sf2_egsgeometry_get_box_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800F83F8",
+        "ScaleMatrix": "0x800F8458",
+        "gEGSIdentityMatrix": "0x8010C3B4"
+      },
+      "sf2_prototype_address": "0x800289ec",
+      "sf2_prototype_size": 808,
+      "evidence": "January SYPHON.MAP names EGSGeometry_GetBoxPoints at 0x800289ec; relocation-masked prototype body maps uniquely to retail 0x800289F8. Function and referenced global names are the MAP's original names. Authored C rebuilds all 808 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "iTargetProbAiming",
+      "scope": "main_core",
+      "address": "0x8004B5C8",
+      "size": 1044,
+      "target_sha256": "61388df586288155b0acfae90878d3de461de72db66487f721c4baa3ca5a0056",
+      "source_path": "src/recovered/sf2_i_target_prob_aiming.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "ratan2": "0x800F02AC",
+        "NPCPickAimer": "0x80082EA0",
+        "gPlayerInfo": "0x8012A574",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gWeaponInfo": "0x8012F624",
+        "gPlayerRadioFlag": "0x8011F6D0",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "sf2_prototype_address": "0x8004b04c",
+      "sf2_prototype_size": 1044,
+      "evidence": "January SYPHON.MAP names iTargetProbAiming at 0x8004b04c; relocation-masked prototype body maps uniquely to retail 0x8004B5C8. Function and referenced global names are the MAP's original names, except sf_gPlayer2Info (no MAP symbol at that address; authored name). Authored C rebuilds all 1044 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "MovementGobjJumpCAS",
+      "scope": "main_core",
+      "address": "0x8006BF08",
+      "size": 500,
+      "target_sha256": "ef5c163474827b475f30d0d1d5f8a416da8d122e265aca0d2fdde5db56f7f88c",
+      "source_path": "src/recovered/sf2_movement_gobj_jump_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "FriendlyGobjEdgeProcess": "0x800BDD58",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "sf2_prototype_address": "0x8006b420",
+      "sf2_prototype_size": 500,
+      "evidence": "January SYPHON.MAP names MovementGobjJumpCAS at 0x8006b420; relocation-masked prototype body maps uniquely to retail 0x8006BF08. Function and referenced global names are the MAP's original names. Authored C rebuilds all 500 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "WhichBoneIsHit",
+      "scope": "main_core",
+      "address": "0x80087DEC",
+      "size": 732,
+      "target_sha256": "8083b94f5668d09e6afdb8584d616218e437eb080d7c81c3bef5d816b6154e8c",
+      "source_path": "src/recovered/sf2_which_bone_is_hit.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "rand": "0x800F41F0",
+        "rcos": "0x800F64D4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x8011EC64",
+        "rightHitMinCos": "0x8011F8DC",
+        "leftHitMinCos": "0x8011F8E0",
+        "frontHitMinCos": "0x8011F8E4",
+        "backHitMinCos": "0x8011F8E8",
+        "mWhichBoneIsHitInit": "0x8011F198",
+        "mBoneHitTorso": "0x801150A8",
+        "mBoneHitRight": "0x801150AC",
+        "mBoneHitLeft": "0x801150B0",
+        "mBoneHitFrontBack": "0x801150B4"
+      },
+      "sf2_prototype_address": "0x8008677c",
+      "sf2_prototype_size": 732,
+      "evidence": "January SYPHON.MAP names WhichBoneIsHit at 0x8008677C; relocation-masked prototype body maps uniquely to retail 0x80087DEC. Function and the hit-cosine statics (MAP rightHitMinCos.396 .. backHitMinCos.399, written without the static suffix) are the MAP's original names; mWhichBoneIsHitInit (0x8011F198) and mBoneHitTorso/Right/Left/FrontBack (0x801150A8..0x801150B4) have no MAP symbol and are AUTHORED (SF3 main-a names). Authored C (port of SF3 main-a's match) rebuilds all 732 retail bytes. Recovered from the earlier claude/sf2-main-a branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "SHReq",
+      "scope": "main_core",
+      "address": "0x800A3170",
+      "size": 172,
+      "target_sha256": "75af946f45ce0e6998ea6d17b845f0f87e610076e2f2f69fe476b0bc334f4c8d",
+      "source_path": "src/recovered/sh_req.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gSHCount": "0x8011F1E4",
+        "gSHArray": "0x80136538"
+      },
+      "sf2_prototype_address": "0x800A13D8",
+      "sf2_prototype_size": 220,
+      "map_name": "SHReq",
+      "source_provenance": "main-b SF2 port of SF3 sh_req.c; SYPHON.MAP names.",
+      "evidence": "SYPHON.MAP names SHReq; the SF2 body was ported from the SF3 sh_req.c match and compiled independently at the SF2 address. Authored C rebuilds all 172 retail bytes with gcc-2.7.2-psx and --dont-force-G0. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
+      "name": "snd_SRAMFree",
+      "scope": "main_core",
+      "address": "0x80105434",
+      "size": 284,
+      "target_sha256": "217f106539d48fb8ca155df4f5413380f590ef1bc45781ba904a1bc45baa79ef",
+      "source_path": "src/recovered/snd_sram_free.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSRAMFreeNodeStorage": "0x80141F20",
+        "snd_SRAMRemoveNode": "0x80105700",
+        "snd_SRAMAddNode": "0x801057B8"
+      },
+      "sf2_prototype_address": "0x80103034",
+      "sf2_prototype_size": 284,
+      "map_name": "snd_SRAMFree",
+      "source_provenance": "Ported unchanged from SF3 main-b snd_sram_free.c (gcc-2.8.1-psx)",
+      "evidence": "SYPHON.MAP names snd_SRAMFree (989snd SPU RAM allocator); ported unchanged from the SF3 snd_sram_free.c match (gcc-2.8.1-psx). Authored C rebuilds all 284 retail bytes. Recovered from the earlier claude/sf2-main-b branch and re-verified on main: exact at its SF2 address under the pinned toolchain, whole allocation bounded by its retail neighbours with no intersection with any existing row, masked PsyQ 4.4 library scan not SDK."
+    },
+    {
       "name": "ServiceCallbacks",
       "scope": "main_core",
       "address": "0x80022584",
