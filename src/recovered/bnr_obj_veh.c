@@ -159,3 +159,71 @@ void OBJ_VEH_0B1C(uint8_t *gobj, uint8_t *attacker, int32_t *point)
     if (distance < 641 && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0)
         DamageGOBJDestroy(gobj, attacker, 18);
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x2160 (no SYPHON.MAP symbol). Same body as OBJ_HELI_1924 (via +0x1EA4); bal caller +0x228C. */
+uint8_t OBJ_VEH_2160(uint8_t *gobj, int32_t mode)
+{
+    extern int32_t OBJ_VEH_1EA4(uint8_t *gobj, int32_t force);
+    extern void ParticleFireHide(int16_t index);
+    if (gobj[0] & 0x10) {
+        int32_t count;
+        int32_t i;
+        gobj[0] &= ~0x10;
+        count = OBJ_VEH_1EA4(gobj, mode);
+        if (count != 0) {
+            for (i = 1; i <= count; i++)
+                ParticleFireHide((*(uint16_t *)(gobj + 2) & 0xFFF) | ((i & 0xF) << 12));
+        } else
+            ParticleFireHide(*(int16_t *)(gobj + 2));
+        return 1;
+    }
+    return 0;
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x22E4 (no SYPHON.MAP symbol). Same body as OBJ_HELI_1AA8 (via +0x2214, +0x2414); bal callers +0x2A8, +0x28D8. */
+void OBJ_VEH_22E4(uint8_t *gobj, int32_t flags)
+{
+    extern void ObjectSmallFireSndStart(uint8_t *gobj);
+    extern void OBJ_VEH_2214(uint8_t *gobj);
+    extern void OBJ_VEH_2414(uint8_t *gobj);
+    if (!(flags & 8)) {
+        int32_t index = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+        if (index != -1) {
+            uint8_t *fire = (uint8_t *)(uintptr_t)gGobjArray[index];
+            *(int16_t *)(*(uint8_t **)(fire + 0x18) + 8) = 1;
+            fire[0x27] &= ~2;
+            ObjectSmallFireSndStart(fire);
+        } else
+            OBJ_VEH_2214(gobj);
+    } else
+        OBJ_VEH_2414(gobj);
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x2414 (no SYPHON.MAP symbol). Same body as OBJ_HELI_1B58; bal callers +0x25C, +0x9B0, +0x237C. */
+void OBJ_VEH_2414(uint8_t *gobj)
+{
+    extern void ParticleFireShow(int16_t index, int32_t *position, int32_t value, int32_t mode);
+    int32_t index = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+    if (index != -1) {
+        int32_t position[3];
+        int32_t *source = *(int32_t **)(*(uint8_t **)((uint8_t *)(uintptr_t)gGobjArray[index] + 8) + 12);
+        position[0] = source[5];
+        position[1] = source[6];
+        position[2] = source[7];
+        position[1] = -position[1];
+        ParticleFireShow(*(uint16_t *)(gobj + 2) & 0xFFF, position, 0x4CC, 0);
+    }
+}
+
+/* AUTHORED name: OBJ_VEH.BNR +0x25A0 (no SYPHON.MAP symbol). Same body as OBJ_HELI_1C88; bal callers +0x270C, +0x2730. */
+void OBJ_VEH_25A0(uint8_t *gobj, int32_t *point, uint32_t range)
+{
+    extern int32_t EGSGeometry_GetFuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right, uint32_t *output);
+    extern uint8_t D_8011F68C;
+    SfOffset4 position;
+    uint32_t distance;
+    position = **(SfOffset4 **)(gobj + 12);
+    EGSGeometry_GetFuzzyXZDistancePoint2Point(point, (int32_t *)&position, &distance);
+    if (distance < range && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0 && !D_8011F68C)
+        SysPostMessage(12, 4, 0x29A, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
+}

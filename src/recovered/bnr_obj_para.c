@@ -117,3 +117,46 @@ void OBJ_PARA_1F8C(uint8_t *chute)
         SysPostMessage(4, 4, index, index, 0, 0, 0, 0);
     }
 }
+
+/* AUTHORED name: OBJ_PARA.BNR +0x246C (no SYPHON.MAP symbol). Same body as OBJ_HELI_08CC; bal callers +0x19F8, +0x29A0. */
+uint8_t OBJ_PARA_246C(uint8_t *gobj, int32_t mode, int32_t value)
+{
+    extern void LevelGetPathInfo(int32_t id, int32_t *count, uint8_t **points);
+    int32_t count;
+    uint8_t *points;
+    uint8_t *data;
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &count, &points);
+    data = *(uint8_t **)(gobj + 12);
+    switch (mode) {
+    case 1:
+        return value == *(int32_t *)(data + 0x124);
+    case 2:
+        if (value == 0)
+            return 0;
+        return value == (*(uint16_t *)(points + *(int32_t *)(data + 0x124) * 12 + 6) & 0xF);
+    }
+    return 0;
+}
+
+/* AUTHORED name: OBJ_PARA.BNR +0x292C (no SYPHON.MAP symbol). Same body as OBJ_HELI_0D8C (via +0x246C, +0x26C0, +0x2810); bal callers +0x19D0, +0x2564. */
+uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
+{
+    extern uint8_t OBJ_PARA_246C(uint8_t *gobj, int32_t mode);
+    extern uint8_t OBJ_PARA_26C0(uint8_t *gobj, int32_t mode, int32_t flag);
+    extern void OBJ_PARA_2810(uint8_t *gobj, int32_t mode);
+    uint8_t *data = *(uint8_t **)(gobj + 12);
+    uint8_t result = 0;
+    int32_t value;
+    int32_t max;
+    value = *(int32_t *)(data + 0x128);
+    value += *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x28);
+    max = *(int32_t *)(data + 0x140);
+    if (value >= max)
+        value = max;
+    *(int32_t *)(data + 0x128) = value;
+    if (value >= max && !OBJ_PARA_246C(gobj, mode))
+        result = OBJ_PARA_26C0(gobj, mode, 0);
+    else
+        OBJ_PARA_2810(gobj, mode);
+    return result;
+}
