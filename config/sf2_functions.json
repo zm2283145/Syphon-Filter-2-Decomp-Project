@@ -41728,20 +41728,6 @@
       "evidence": "SYPHON.MAP names EGSDeviceControllerVibrate; retail 0x80022428, 348 bytes, with its 5-entry switch table at 0x801088AC (20 bytes, checked by hash; the assembler's trailing zero fill is dropped as for every .rdata row). Authored C rebuilds all 348 bytes with gcc-2.7.2-psx and default flags; whole allocation bounded by retail neighbours (the next allocation is the matched ServiceCallbacks at 0x80022584; the gate flags only its next-start heuristic); masked PsyQ 4.4 scan not SDK. include/sf/recovered.h declared it void, but retail returns 6 or 7 (move v0 at both exits); the prototype now returns int32_t and all 11 matched callers (SysSaveScreen, SysReallyHalt, SysHalt, SysStartLevel, SysStatePush, SysStatePop, RestoreIRMode, GameSysEOL, SysPlayMovieCB, LevelDoEOL, sf_func_8003B5FC) still rebuild exactly."
     },
     {
-      "name": "EGSDisplaySortHMD",
-      "scope": "main_core",
-      "address": "0x8001ADA4",
-      "size": 1500,
-      "target_sha256": "afeb35d3e9b04c9906aef498b14b23f2da2feea6a25ca5993bbd8e3f1b282b65",
-      "source_path": "src/asm/egs_display_sort_hmd.s",
-      "linker_symbols": {
-        "EGSDisplaySetupGTE_SP": "0x8001AAE8"
-      },
-      "hand_written_assembly": true,
-      "hand_written_evidence": "SF2 retail 0x8001ADA4 (1500 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_hmd.s (GNU as -march=r3000). Counted in the retail bytes: 14 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 14 arithmetic writes to $at, 56 GTE cop2 transfers/commands; frame of 80 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
-      "source_provenance": "SYPHON.MAP name by neighbour anchors (EGSDisplaySortHMD). Same routine as SF1 src/asm/egs_display_sort_hmd.s (1416 bytes) and SF3 src/asm/egs_display_sort_hmd.s (2184 bytes), both hand-written assembly matches. Lies between EGSDisplaySetupGTE_SP (0x8001AAE8, 700), which it calls, and iegsSetupGTE_800D2168 (0x8001B380). Real code: jal from DoSortHMD (0x80019760). Claude MAIN matcher round 3; assembly credit only."
-    },
-    {
       "name": "iGameCameraFixUpLastPathPointOfScriptedCamera",
       "scope": "main_core",
       "address": "0x80037954",
@@ -41968,6 +41954,20 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name snd_MIDINoteOn (prototype 0x800FBE6C, exact masked-body match). Rebuilds all 1,004 retail bytes with gcc-2.8.1-psx --dont-force-G0 --mfhi-load-hazard (both flags already authenticated on 989snd rows; --mfhi-load-hazard on snd_SetMIDIStreamVolumePan); gate PASS; not SDK (3/251); not held."
+    },
+    {
+      "name": "EGSDisplaySortHMD",
+      "scope": "main_core",
+      "address": "0x8001ADA4",
+      "size": 1500,
+      "target_sha256": "afeb35d3e9b04c9906aef498b14b23f2da2feea6a25ca5993bbd8e3f1b282b65",
+      "source_path": "src/asm/egs_display_sort_hmd.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE_SP": "0x8001AAE8"
+      },
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail 0x8001ADA4 (1500 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_hmd.s (GNU as -march=r3000). Counted in the retail bytes: 14 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code; 0 in the C-matched SF1/SF3 calibration sets), 14 arithmetic writes to $at, 56 GTE cop2 transfers/commands; frame of 80 bytes. Peer games matched the same routine as hand-written assembly (see source_provenance).",
+      "source_provenance": "SYPHON.MAP name by neighbour anchors (EGSDisplaySortHMD). Same routine as SF1 src/asm/egs_display_sort_hmd.s (1416 bytes) and SF3 src/asm/egs_display_sort_hmd.s (2184 bytes), both hand-written assembly matches. Lies between EGSDisplaySetupGTE_SP (0x8001AAE8, 700), which it calls, and iegsSetupGTE_800D2168 (0x8001B380). Real code: jal from DoSortHMD (0x80019760). Claude MAIN matcher round 3; assembly credit only."
     },
     {
       "name": "iInterfaceThreatBlink",
