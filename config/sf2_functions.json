@@ -42519,6 +42519,22 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name SniperUpdate (prototype 0x80049bac, masked-body ratio 0.843; directly follows the sniper LOS routine as in the MAP). Port of SF3 claude/sf3-match-main 183880b sf_func_8004B438 with SF2 offsets/weapon ids. Rebuilds all 532 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (6/133); not held."
+    },
+    {
+      "name": "CobjHandleHotBox",
+      "scope": "main_core",
+      "address": "0x800978B8",
+      "size": 988,
+      "target_sha256": "3cb10eb3c089c0c68eaea3d28bbee1fc53d0c428a291bce4ad566b868a1ddc0d",
+      "source_path": "src/recovered/sf2_claude_main_r27.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F0F4C",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name CobjHandleHotBox (prototype 0x80095bac, masked-body ratio 0.982). Rebuilds all 988 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (6/247); not held. No register hints."
     }
   ]
 }
