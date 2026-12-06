@@ -160,3 +160,19 @@ uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
         OBJ_PARA_2810(gobj, mode);
     return result;
 }
+
+/* AUTHORED name: OBJ_PARA.BNR +0x20F4 (no SYPHON.MAP symbol). Transforms the module offset static +0x2A88 ($s7 base) through the attached object's frame; bal caller +0x223C. */
+void OBJ_PARA_20F4(uint8_t *gobj)
+{
+    extern const SfOffset4 OBJ_PARA_D_2A88;
+    uint8_t *attached;
+    SfOffset4 offset;
+    attached = *(uint8_t **)(*(uint8_t **)(gobj + 0xC) + 0x184);
+    offset = OBJ_PARA_D_2A88;
+    if (attached != 0) {
+        offset.word[2] = 0x16F20;
+        offset.word[1] = -0x2000;
+        EGSFrameTransformVector((uint32_t *)&offset, *(SfFrame **)(*(uint8_t **)(attached + 8) + 0xC), 0, (uint32_t *)&offset);
+        *(SfOffset4 *)(*(uint8_t **)(attached + 0xC) + 0x60) = offset;
+    }
+}
