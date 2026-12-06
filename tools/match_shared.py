@@ -170,6 +170,31 @@ def validate_absolute_symbols(absolute_symbols, symbols, name, assembly):
     return "".join(assignments)
 
 
+OVERLAY_ABSOLUTE_LIMIT = 0x00200000
+
+
+def validate_overlay_absolute_symbols(function):
+    """Overlay and mission rows may name link-time constants (absolute_symbols) only with
+    per-symbol evidence in "absolute_symbol_evidence" (at least 16 characters each, at most
+    four symbols), and only as non-zero, word-aligned values below 0x00200000: sizes and
+    offsets, never a RAM or code address. validate_absolute_symbols still requires that the
+    constant is only materialised (la/li/lui/addiu/ori), never used as memory."""
+    symbols = function.get("absolute_symbols")
+    evidence = function.get("absolute_symbol_evidence")
+    if (not isinstance(symbols, dict) or not symbols or len(symbols) > 4
+            or not isinstance(evidence, dict) or set(evidence) != set(symbols)):
+        raise ValueError(f"Overlay absolute symbols need per-symbol evidence: {function['name']}")
+    for symbol, value in symbols.items():
+        if not isinstance(value, str) or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value):
+            raise ValueError(f"Invalid absolute symbol value: {symbol}")
+        number = int(value, 16)
+        if number % 4 or not 0 < number < OVERLAY_ABSOLUTE_LIMIT:
+            raise ValueError(f"Overlay absolute symbol outside the link-constant range: {symbol}")
+        text = evidence[symbol]
+        if not isinstance(text, str) or len(text.strip()) < 16:
+            raise ValueError(f"Overlay absolute symbol needs identity evidence: {symbol}")
+
+
 def linker_script(address, name, symbols, assembly="", rdata_address=None,
                   absolute_symbols=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
@@ -359,6 +384,9 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         if scope_name not in {"main_core", "init_overlay", "movie_overlay",
                               "menu_overlay", "title_overlay", "mission_overlay"}:
             raise ValueError(f"Unknown function scope: {scope_name}")
+        if scope_name != "main_core" and ("absolute_symbols" in function
+                                           or "absolute_symbol_evidence" in function):
+            validate_overlay_absolute_symbols(function)
         if verify_only:
             target = None
         elif scope_name == "main_core":

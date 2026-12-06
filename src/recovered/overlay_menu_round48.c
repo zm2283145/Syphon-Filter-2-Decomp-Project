@@ -1,5 +1,5 @@
 #include "sf/recovered.h"
-void MenuFunction_00F2C(int32_t count, char **entries, char *cursor) {
+void iMenuSetupTextPointers(int32_t count, char **entries, char *cursor) {
     while (count-- > 0) {
         *entries = cursor;
         if (cursor[2] != '*') {
