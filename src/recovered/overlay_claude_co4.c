@@ -223,7 +223,6 @@ void InitFunction_04854(int32_t mode)
     uint32_t got;
     int32_t c;
     int32_t flag;
-    int32_t i;
 
     counter = 0;
     if (mode != 1)
