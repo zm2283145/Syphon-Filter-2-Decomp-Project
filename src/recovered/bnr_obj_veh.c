@@ -303,3 +303,37 @@ void OBJ_VEH_1308(uint8_t *gobj, int32_t kind, int32_t sound)
     ObjectStartAmbientSoundCheck(kind, sound, 2, gobj, 0);
     SysExeTickQueueTimer(OBJ_VEH_1250, 5, gobj);
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x27D8 (no SYPHON.MAP symbol). Twin of OBJ_HELI_1EC0 (callees +0x2668/+0x227C/+0x2214/+0x22E4); bal caller +0x1D8. */
+void OBJ_VEH_27D8(uint8_t *gobj, int32_t flags, uint8_t *done, uint32_t range, int32_t extra)
+{
+    extern void ObjectMedFireSndStop(uint8_t *gobj);
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    extern void OBJ_VEH_2668(uint8_t *gobj, uint32_t range, int32_t extra);
+    extern void OBJ_VEH_2214(uint8_t *gobj);
+    extern void OBJ_VEH_227C(uint8_t *gobj);
+    extern void OBJ_VEH_22E4(uint8_t *gobj, int32_t flags);
+    OBJ_VEH_2668(gobj, range, extra);
+    if ((uint8_t)movementGobjIsStopMovingAndRotating(gobj)) {
+        if (gobj[0x26] == 7) {
+            int32_t fire = *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x48);
+            if (fire != -1) {
+                uint8_t *flame = (uint8_t *)(uintptr_t)gGobjArray[fire];
+                flame[0] &= ~0x40;
+                ObjectMedFireSndStop(flame);
+            }
+        } else if (gobj[0x26] == 0x11) {
+            OBJ_VEH_227C(gobj);
+        }
+        if (gobj[0] & 0x40) {
+            if (gobj[0x26] != 7)
+                OBJ_VEH_2214(gobj);
+            else
+                OBJ_VEH_22E4(gobj, flags);
+        }
+        MovementRemoveGobj(gobj);
+        gobj[0] &= ~8;
+        gobj[0x24] |= 0x80;
+        *done = 1;
+    }
+}

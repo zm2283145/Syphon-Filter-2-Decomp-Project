@@ -105,3 +105,37 @@ void OBJ_TGT_0C18(uint8_t *gobj, uint8_t *done)
         gobj[0x27] |= 2;
     }
 }
+
+/* AUTHORED name: OBJ_TGT.BNR +0x0724 (no SYPHON.MAP symbol). Periodic explosion at the model position; final explosion and removal once the vertical velocity is no longer positive; bal caller +0xA0. */
+void OBJ_TGT_0724(uint8_t *gobj, uint8_t *done)
+{
+    extern uint32_t gExeTick;
+    extern uint8_t gExploDir[];
+    extern void ParticleExplosion(int32_t owner, int32_t *position, void *dir, int32_t size, int32_t a);
+    extern void MovementRemoveGobj(uint8_t *gobj);
+    struct V4 { int32_t x, y, z, pad; };
+    struct V4 velocity;
+    int32_t position[3];
+    int32_t final[3];
+    if ((gExeTick & 3) == (*(uint16_t *)(gobj + 2) & 3)) {
+        int32_t *source = *(int32_t **)(*(uint8_t **)(gobj + 8) + 12);
+        position[0] = source[5];
+        position[1] = source[6];
+        position[2] = source[7];
+        position[1] = -position[1];
+        ParticleExplosion(-1, position, gExploDir, 0x800, 0);
+    }
+    velocity = *(struct V4 *)(*(uint8_t **)(gobj + 0xC) + 0x20);
+    if (velocity.y <= 0) {
+        int32_t *source = *(int32_t **)(*(uint8_t **)(gobj + 8) + 12);
+        final[0] = source[5];
+        final[1] = source[6];
+        final[2] = source[7];
+        final[1] = -final[1];
+        ParticleExplosion(-1, final, gExploDir, 0x1000, 0);
+        MovementRemoveGobj(gobj);
+        gobj[0x27] |= 2;
+        gobj[0] &= ~8;
+        *done = 1;
+    }
+}

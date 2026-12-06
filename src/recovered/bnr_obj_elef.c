@@ -35,3 +35,34 @@ void OBJ_ELEF_04B0(int32_t id)
     SysPostMessage(36, 3, id, *(SfAddress *)(gobj + 4), 0, 0, 0, 0);
     SysPostMessage(1, 2, 0xFFFF, 0xFFFF, (uint16_t)id | 0x150000, 0, 0, 0);
 }
+
+/* AUTHORED name: OBJ_ELEF.BNR +0x034C (no SYPHON.MAP symbol). Opens or closes the matching elevator door (flag 0x20) and its paired door, posting message 16 on open; bal callers +0xA0, +0x264. */
+void OBJ_ELEF_034C(int32_t source, int32_t id, uint8_t open)
+{
+    extern uint8_t *ObjectMatchToRefIDByCatID(int32_t ref, int32_t category);
+    extern uint8_t ObjectMatchTwoToRefID(int32_t ref, int32_t kind, int32_t *id, int16_t *other, int32_t flag);
+    extern uint8_t *gameObjectsModelInfo;
+    uint8_t *gobj;
+    int16_t other;
+    int32_t ref;
+    gobj = ObjectMatchToRefIDByCatID((int16_t)id, 13);
+    if (gobj != 0) {
+        if (open)
+            gobj[0] &= ~0x20;
+        else
+            gobj[0] |= 0x20;
+    }
+    if (**(uint8_t **)(gameObjectsModelInfo + *(int32_t *)(gameObjectsInfo + id * 76) * 20 + 4) == 0
+        && (ref = *(int32_t *)(gameObjectsInfo + id * 76 + 0x30)) != -1
+        && ObjectMatchTwoToRefID(ref, gameObjectsInfo[id * 76 + 0x2A], &id, &other, 0)) {
+        gobj = ObjectMatchToRefIDByCatID(other, 13);
+        if (gobj != 0) {
+            if (open) {
+                gobj[0] &= ~0x20;
+                SysPostMessage(16, 5, source, *(int16_t *)(gobj + 2), source, 0, 0, 0);
+            } else {
+                gobj[0] |= 0x20;
+            }
+        }
+    }
+}

@@ -49,3 +49,30 @@ void OBJ_SNKF_01F0(uint8_t delayed)
             SysExeTickQueueTimer(OBJ_SNKF_01C4, 3, 0);
     }
 }
+
+/* AUTHORED name: OBJ_SNKF.BNR +0x02B0 (no SYPHON.MAP symbol). Sneak fail when a player hits a qualifying object: interface message (module string +0x4B0 'SNEAK FAILED BECAUSE OF EXPLODING OBJECT.' via the $s7 base), alert via +0x1F0, message 1; bal caller +0xE0. */
+void OBJ_SNKF_02B0(int16_t id, int16_t source)
+{
+    extern uint8_t *gPlayerInfo;
+    extern uint8_t *sf_gPlayer2Info;
+    extern uint8_t gMultiPlayerFlag;
+    extern uint8_t gLevelAlerted;
+    extern int32_t D_8012A64C;
+    extern char OBJ_SNKF_D_04B0[];
+    extern void InterfaceMessage(int32_t window, char *text, int32_t flag);
+    extern void OBJ_SNKF_01F0(uint8_t delayed);
+    uint8_t *gobj;
+    int32_t kind;
+    gobj = (uint8_t *)(uintptr_t)gGobjArray[id];
+    kind = gameObjectsInfo[id * 76 + 0x2A];
+    if (source == *(int16_t *)(gPlayerInfo + 2)
+        || (gMultiPlayerFlag && source == *(int16_t *)(sf_gPlayer2Info + 2))) {
+        if ((uint32_t)(kind - 0x7B) < 2 || gobj[0x26] == 7 || gobj[0x26] == 0x11 || kind == 0x27) {
+            if (!gLevelAlerted) {
+                InterfaceMessage(D_8012A64C, OBJ_SNKF_D_04B0, 0);
+                OBJ_SNKF_01F0(0);
+            }
+            SysPostMessage(1, 2, 0xFFFF, 0xFFFF, (uint16_t)source | 0x160000, 0, 0, 0);
+        }
+    }
+}

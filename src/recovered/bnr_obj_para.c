@@ -176,3 +176,46 @@ void OBJ_PARA_20F4(uint8_t *gobj)
         *(SfOffset4 *)(*(uint8_t **)(attached + 0xC) + 0x60) = offset;
     }
 }
+
+/* AUTHORED name: OBJ_PARA.BNR +0x26C0 (no SYPHON.MAP symbol). Path segment setup (twin of OBJ_HELI_0B20; callees +0x2410/+0x2374); bal callers +0x2544, +0x29B8. */
+int32_t OBJ_PARA_26C0(uint8_t *gobj, int32_t mode, uint8_t restart)
+{
+    extern void LevelGetPathInfo(int32_t id, int32_t *count, uint8_t **points);
+    extern int32_t EGSMath_VectorModulus(void *vector, int32_t *length);
+    extern int32_t OBJ_PARA_2410(uint8_t *path, int32_t mode, int32_t index);
+    extern void OBJ_PARA_2374(uint8_t *path, int32_t mode, int32_t index, int32_t *out);
+    struct V4 { int32_t x, y, z, pad; };
+    struct V4 from;
+    struct V4 to;
+    struct V4 delta;
+    int32_t count;
+    uint8_t *points;
+    int32_t length;
+    int32_t index;
+    int32_t next;
+    int32_t done;
+    uint8_t *data;
+    done = 0;
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &count, &points);
+    index = 0;
+    data = *(uint8_t **)(gobj + 0xC);
+    if (!restart)
+        index = *(int32_t *)(data + 0x124);
+    next = OBJ_PARA_2410(points, mode, index);
+    if (next < 0) {
+        next = index;
+        done = 1;
+    }
+    OBJ_PARA_2374(points, mode, index, &from.x);
+    OBJ_PARA_2374(points, mode, next, &to.x);
+    delta.x = to.x - from.x;
+    delta.y = to.y - from.y;
+    delta.z = to.z - from.z;
+    EGSMath_VectorModulus(&delta, &length);
+    *(int32_t *)(data + 0x124) = next;
+    *(struct V4 *)(data + 0x130) = from;
+    *(int32_t *)(data + 0x140) = length;
+    *(struct V4 *)(data + 0x144) = delta;
+    *(int32_t *)(data + 0x128) = 0;
+    return done;
+}
