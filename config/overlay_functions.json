@@ -9172,6 +9172,46 @@
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256",
       "evidence": "TITLE.OVL 0x8014C318 (+0x9C8), 936 bytes (whole allocation; it follows the matched AnimateMemCardScreen at +0x7E0, 488 bytes, and the next routine starts at +0xD70). The January SYPHON.MAP names AnimateTwoPlayerScreen with this 936-byte size directly after AnimateMemCardScreen, and the existing name map gives 0x8014C318. Authored in the AnimateMemCardScreen idiom; one documented local register hint (no instructions). Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "ModelStreamInit",
+      "scope": "init_overlay",
+      "address": "0x80166E54",
+      "size": 404,
+      "target_sha256": "09a98da766949f546434a205eab6976be605de3671c0218327547676e8222619",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xE5DC",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_sweep_round32.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8011F328": "0x8011F328",
+        "gLevelNames": "0x8010C874",
+        "EGSFileClose": "0x8002662C",
+        "EGSFileOpen": "0x80026234",
+        "gModelHogs": "0x8011F9F8",
+        "EGSAnimCreateHMDCache": "0x80166728",
+        "D_8011F9E8": "0x8011F9E8",
+        "gHMDVertTriplets": "0x8011F4E8",
+        "sprintf": "0x800F045C",
+        "EGSMemFree": "0x80025B3C",
+        "gModelStreamHeader": "0x8011F32C",
+        "D_8013BF10": "0x8013BF10",
+        "gModelHeaders": "0x8013BC94",
+        "EGSMemMalloc": "0x80025AD0",
+        "EGSHogGetBlockName": "0x80027038",
+        "EGSHogGetBlockCount": "0x80026D04",
+        "D_8013BF04": "0x8013BF04",
+        "EGSFileReadHogDirectory": "0x8002723C",
+        "EGSMiscMemcpy": "0x80010750",
+        "gSysInfo": "0x8012B02C",
+        "OpenHogForStreaming": "0x800A3F38",
+        "D_80158D54": "0x80158D54",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL offset 0xE5DC (0x80166E54), 404 bytes, whole allocation: the previous routine ends with jr ra at the entry and the next starts directly at the end. Named ModelStreamInit by the SYPHON.MAP init.text order. Authored from the retail control flow: opens the level model hog for streaming, reads its directory, allocates the HMD cache and records each model block header. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }
