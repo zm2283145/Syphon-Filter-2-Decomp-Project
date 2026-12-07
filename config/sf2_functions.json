@@ -43258,6 +43258,70 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "MAIN 0x800AD9F4, 1008 bytes. Whole allocation: the previous routine ends with jr ra at the entry and the next routine starts directly at the end, no pad. SYPHON.MAP name SaveRestoreContinue. Ported from the SF3 decomp (Syphon-Filter-3-Decomp-Project main, read-only peer clone) and rewritten with SF2 symbols and structure offsets found from the retail relocations; mLevelData field offsets remapped to SF2 (weapons 0xF50, records 0x1E0, soldiers 0x5F0, hotbox 0x11C, bit arrays 0x140/0x190, save word 0x1040, script 0x1044, fog 0x1890); nested GNU auto inline bit-test helper as in SaveEOL. Retail addresses these externs with lui, recorded with --absolute-externs. Masked PsyQ 4.4 library scan: not SDK code (best 2/252 words)."
+    },
+    {
+      "name": "ParticleDisplayPolyFlat4",
+      "scope": "main_core",
+      "address": "0x80075A20",
+      "size": 1492,
+      "target_sha256": "f336eaa00024456b825a168d8fbabf234da6edefbb91daf0a3ab3f6db4e0983e",
+      "source_path": "src/recovered/sf2_sweep_round33.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "ParticleTransformWorldToScreen": "0x80076044",
+        "particleAddPoly": "0x8006C9D4",
+        "particleDeletePoly": "0x8006C8E8",
+        "gMultiPlayerFlag": "0x8011F624",
+        "POSITION": "0x8013E6A8",
+        "camera": "0x8011F770",
+        "EGSDisplayFogSprite": "0x800179F0",
+        "ParticleFree": "0x8006CB4C",
+        "cosTable": "0x8013330C",
+        "player2UpdateFlag": "0x8011F7F8",
+        "camera2Particle": "0x8011F7F4",
+        "particleUpdateSpriteCamera2": "0x80075854",
+        "D_80114C98": "0x80114C98",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80075A20, 1492 bytes. Whole allocation: the previous routine ends with jr ra at the entry and the next routine starts directly at the end, no pad. Name from the SF1 counterpart ParticleDisplayPolyFlat4 (Syphon-Filter-Decompilation main, read-only peer clone); fresh C authored from the SF2 retail control flow. Exact under gcc-2.7.2-psx with the retail divide checks (--expand-div), gp-relative small data (--dont-force-G0) and gMultiPlayerFlag addressed absolutely; two documented local register-variable hints, no emitted instructions. Masked PsyQ 4.4 library scan: not SDK code (best 0/373 words)."
+    },
+    {
+      "name": "EGSDisplayCalculateHMDTerrainLighting",
+      "scope": "main_core",
+      "address": "0x80019060",
+      "size": 524,
+      "target_sha256": "aff740e8a5b3722b71460e66579d28654af8de1db27dd17152d96fd83086ce72",
+      "source_path": "src/recovered/sf2_sweep_round33.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSFrameGetPosition": "0x80025004",
+        "EGSDisplayPointColor": "0x8001BBA4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80019060, 524 bytes. Whole allocation: ends jr ra/nop at 0x80019268; the next routine EGSDisplayGetHMDSector at 0x8001926C is owned. Name from the SF1 semantic draft of EGSDisplayCalculateHMDTerrainLighting (Syphon-Filter-Decompilation main, read-only peer clone); SF2 writes 0 where SF1 writes 450, so the C is authored from the SF2 retail. Exact under gcc-2.7.2-psx with the retail divide checks (--expand-div); one documented local register-variable hint and one empty asm keep-alive, neither emits instructions. Masked PsyQ 4.4 library scan: not SDK code (best 3/131 words, LIBAPI)."
+    },
+    {
+      "name": "iMovementGobjGetIntendedXZMoveDir",
+      "scope": "main_core",
+      "address": "0x80065DC8",
+      "size": 212,
+      "target_sha256": "26361c19901f945bd113d4f76304089ce95960849ce006021851191282d67195",
+      "source_path": "src/recovered/sf2_sweep_round33.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80065DC8, 212 bytes. Whole allocation: ends jr ra/nop at 0x80065E98; the next routine MovementGobjSetOrientation at 0x80065E9C is owned. Name from the existing published linker-symbol row (used by MovementLongJumpCASAnimCB in sf2_claude_main_r24.c). Fresh C authored from the retail control flow. Exact under plain gcc-2.7.2-psx; one documented local register-variable hint, no emitted instructions. Masked PsyQ 4.4 library scan: not SDK code (best 3/53 words, LIBGPU)."
     }
   ]
 }
