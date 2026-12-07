@@ -36,7 +36,7 @@ and comparison evidence; the retail game remains the target.
   retail addresses and matched both discs exactly, adding **5,504 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
 - Verified retail matches now total **520,884 main executable bytes** and
-  **136,432 overlay code bytes**, including the separately identified SDK-library
+  **139,712 overlay code bytes**, including the separately identified SDK-library
   and hand-written-assembly views. The December 4 integration adds **3,092
   authored C bytes and 2,600 authored assembly bytes**, not new data credit.
   A subsequent independently reconstructed sound-loop stop adds **208 C bytes**;
@@ -78,7 +78,7 @@ file categories, and separately scoped BNR modules. After the pinned non-code
 exclusions, the main category covers **835,280 bytes**, with **520,884 matched**
 (about **62.360%**). Its assembly view contains **34,620 matched bytes**;
 category views are not additional byte credit. Overlay code covers **266,888
-reviewed bytes**, with **136,432 matched**. The 22 mission categories account for
+reviewed bytes**, with **139,712 matched**. The 22 mission categories account for
 **15,128 reviewed code bytes**, with **9,068 matched** and **88 uncredited ID
 bytes**. These remain partial module scopes, not whole missions or whole-game
 completion.

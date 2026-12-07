@@ -79,3 +79,19 @@ void OBJ_ELEV_05C8(uint8_t *gobj, int32_t a, int32_t b, int32_t to)
         }
     }
 }
+
+/* AUTHORED name: OBJ_ELEV.BNR +0x086C (no SYPHON.MAP symbol). Elevator helper */
+void OBJ_ELEV_086C(uint8_t *gobj, int32_t a, int32_t b, int32_t to)
+{
+    extern void OBJ_ELEV_090C(uint8_t *gobj, int32_t a, int32_t b);
+    extern void OBJ_ELEV_05C8(uint8_t *gobj, int32_t a, int32_t b, int32_t to);
+    int32_t v[3];
+    int32_t *p = (int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 0xC) + 0x14);
+    v[0] = p[0];
+    v[1] = p[1];
+    v[2] = p[2];
+    v[1] = -v[1];
+    OBJ_ELEV_090C(gobj, a, b);
+    gobj[0] |= 8;
+    OBJ_ELEV_05C8(gobj, a, b, to);
+}

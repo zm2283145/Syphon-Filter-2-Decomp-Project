@@ -20,7 +20,7 @@ therefore **835,280 bytes**. Pinned builds reproduce **520,884 main-code bytes**
 (about **62.360%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
-with **136,432 matched** across the shared overlays, partial mission scopes, and
+with **139,712 matched** across the shared overlays, partial mission scopes, and
 BNR modules. The 22 mission categories contain **15,128 reviewed code bytes**
 and **8,600 matched bytes**, including the new 240-byte MOSCOW3 callback.
 The overlay-data category covers the whole initialized `.rdata` and `.data`

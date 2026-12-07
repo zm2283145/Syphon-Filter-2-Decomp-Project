@@ -337,3 +337,12 @@ void OBJ_VEH_27D8(uint8_t *gobj, int32_t flags, uint8_t *done, uint32_t range, i
         *done = 1;
     }
 }
+
+/* AUTHORED name: OBJ_VEH.BNR +0x24C4 (no SYPHON.MAP symbol). Vehicle helper */
+void OBJ_VEH_24C4(uint8_t *gobj)
+{
+    extern void sf_func_80070F80(int32_t id);
+    int16_t id = *(int16_t *)(gobj + 2);
+    if (*(int16_t *)(gameObjectsInfo + id * 76 + 0x48) != -1)
+        sf_func_80070F80(id & 0xFFF);
+}

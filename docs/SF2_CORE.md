@@ -4409,3 +4409,19 @@ opt-in `--module-base-symbols` rewrite for BNR module-base (`$23`) accesses, cov
 
 - The main-code total is **520,884** bytes (about 62.360%), and the overlay-code total is
   **136,432** bytes.
+
+### Round 25: MovieResync and ten BNR module routines
+
+`MOVIE.OVL` C (**32 bytes**): `MovieResync` (0xF58, 32; `src/recovered/overlay_sweep_round25.c`).
+
+BNR module C (**3,248 bytes**, 10 routines) inside the existing module scopes, in
+`src/recovered/bnr_obj_<module>.c` (new OBJ_EFX2, OBJ_EFX4, OBJ_LIR, OBJ_NVIS, OBJ_PART, OBJ_PROP and
+OBJ_SND files): the message dispatchers `OBJ_PART_0000` (364), `OBJ_NVIS_0000` (320),
+`OBJ_EFX4_0000` (356), `OBJ_SND_0000` (548), `OBJ_LIR_0000` (408) and `OBJ_PROP_0000` (612;
+`--expand-div`, already used by other rows), plus the helpers `OBJ_VEH_24C4` (92),
+`OBJ_ELEV_086C` (160), `OBJ_LIR_0198` (152) and `OBJ_EFX2_0284` (236). Every routine is exact under
+plain `gcc-2.7.2-psx` with the recorded assembler flags. None uses asm, pragmas, register hints or
+volatile.
+
+- The main-code total is unchanged at **520,884** bytes (about 62.360%), and the overlay-code total is
+  **139,712** bytes.

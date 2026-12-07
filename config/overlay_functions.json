@@ -9062,6 +9062,25 @@
       "evidence": "TITLE.OVL offset 0x4198 (0x8014FAE8), 604 bytes, whole allocation, plus the 20-byte .rdata initializer template of the name table at 0x8014BFC0 (five string pointers 0x8014BF88..0x8014BFB4); gate PASS (refs=1). Port of the SF3 twin iLoadTitleSprites (SF3 claude/sf3-match-ovl round 8a 4429d4f, SF3 TITLE.OVL +0x3480, six entries) with five entries and SF2 data addresses (colour initializer 0x8014BF84, TIM name strings, hog buffer after the five entries); replaces my round-6 near miss. Named by overlay offset (TITLE convention); the January SYPHON.MAP has iLoadTitleSprites in this region and SF3 uses that name - guess, not used. No flags, no hints. Masked PsyQ 4.4 scan TITLE.OVL:0x4198 0/151, not SDK. heldchk ok (incl. EXTRA-HELD.json).",
       "rdata_address": "0x8014BFC0",
       "rdata_sha256": "682ce2e35a7347daa47a2748f5a9210560baa19d5b6b7a0cf6d21c5d719ce6be"
+    },
+    {
+      "name": "MovieResync",
+      "scope": "movie_overlay",
+      "address": "0x801430A8",
+      "size": 32,
+      "target_sha256": "6e043b496eb154a83e419ba4facf3d662ab9024c1501585644ac6202c4e87c8f",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0xF58",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/overlay_sweep_round25.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "StClearRing": "0x800FFC0C",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
+      "evidence": "SF3 twin MovieResync; called from TITLE as func_801430A8."
     }
   ]
 }
