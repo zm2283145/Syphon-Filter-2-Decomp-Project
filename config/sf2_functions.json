@@ -43035,6 +43035,35 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "MAIN 0x800506EC, 772 bytes (whole allocation; next routine starts at 0x800509F0, no pad). Named by the existing link symbol and SF3 main 4365dae joystick_gobj_alter_hip_motion.c (772 bytes in SF3), ported with the SF2 joystick block offset (+0xDC) and the uint8 result of JoystickGobjIsInFastWalkBack. One documented local register hint (no instructions). Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "DamageGOBJ",
+      "scope": "main_core",
+      "address": "0x8008B484",
+      "size": 1428,
+      "target_sha256": "a50ca2c1ae13ecd580cc920db943367187534cb384bd09f0912e73496ec17f05",
+      "source_path": "src/recovered/sf2_sweep_round31.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "DamageGobjCAS": "0x8008A5FC",
+        "ParticleGrenadeLauncher": "0x800714C8",
+        "mLosOverride": "0x801348CC",
+        "D_8012A574": "0x8012A574",
+        "gSuperAmmo": "0x8011F694",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "func_800877EC": "0x800877EC",
+        "ParticleTearGasLauncher": "0x8007147C",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "SysPostMessage": "0x8002AC88",
+        "gGameOptionFlags": "0x8012A4C0",
+        "gPlayerInfo": "0x8012A574",
+        "gGobjArray": "0x8011EEFC",
+        "CASRequestAction": "0x80042CF4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8008B484, 1428 bytes (whole allocation; next routine starts at 0x8008BA18, no pad). Named by the existing DamageGOBJ link symbol used by the matched mission callers. Authored from the retail control flow; the player-1 id test reads gPlayerInfo through the separate D_8012A574 alias as in retail. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }

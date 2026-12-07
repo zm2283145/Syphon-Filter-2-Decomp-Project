@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 62.457993,
+    "fuzzy_match_percent": 62.672478,
     "total_code": "1102168",
-    "matched_code": "688392",
-    "matched_code_percent": 62.457993,
+    "matched_code": "690756",
+    "matched_code_percent": 62.672478,
     "total_data": "207312",
     "matched_data": "207218",
     "matched_data_percent": 99.95466,
-    "total_functions": 3039,
-    "matched_functions": 2762,
-    "matched_functions_percent": 90.88516,
-    "total_units": 3276
+    "total_functions": 3040,
+    "matched_functions": 2764,
+    "matched_functions_percent": 90.92105,
+    "total_units": 3277
   },
   "units": [
     {
@@ -48647,11 +48647,16 @@
       }
     },
     {
-      "name": "Unrecovered_8008B484_8008BA18",
+      "name": "DamageGOBJ",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1428",
+        "matched_code": "1428",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -48659,22 +48664,24 @@
         {
           "name": ".text",
           "size": "1428",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8008B484",
+          "name": "DamageGOBJ",
           "size": "1428",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/sf2_sweep_round31.c",
         "progress_categories": [
           "main_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -100275,9 +100282,49 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_TITLE_009C8_0111C",
+      "name": "AnimateTwoPlayerScreen",
       "measures": {
-        "total_code": "1876",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "936",
+        "matched_code": "936",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "936",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "AnimateTwoPlayerScreen",
+          "size": "936",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/overlay_sweep_round31.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_title",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_TITLE_00D70_0111C",
+      "measures": {
+        "total_code": "940",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -100286,14 +100333,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1876",
+          "size": "940",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_TITLE_009C8_0111C",
-          "size": "1876",
+          "name": "UnrecoveredOverlay_TITLE_00D70_0111C",
+          "size": "940",
           "metadata": {},
           "address": "0"
         }
@@ -121979,14 +122026,14 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 64.7256,
+        "fuzzy_match_percent": 64.89656,
         "total_code": "835280",
-        "matched_code": "540640",
-        "matched_code_percent": 64.7256,
+        "matched_code": "542068",
+        "matched_code_percent": 64.89656,
         "matched_data_percent": 100.0,
         "total_functions": 2369,
-        "matched_functions": 2178,
-        "matched_functions_percent": 91.93752,
+        "matched_functions": 2179,
+        "matched_functions_percent": 91.97974,
         "complete_data_percent": 100.0,
         "total_units": 2342
       }
@@ -121995,17 +122042,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 55.36105,
+        "fuzzy_match_percent": 55.711758,
         "total_code": "266888",
-        "matched_code": "147752",
-        "matched_code_percent": 55.36105,
+        "matched_code": "148688",
+        "matched_code_percent": 55.711758,
         "total_data": "16620",
         "matched_data": "16532",
         "matched_data_percent": 99.47052,
-        "total_functions": 670,
-        "matched_functions": 584,
-        "matched_functions_percent": 87.164185,
-        "total_units": 731
+        "total_functions": 671,
+        "matched_functions": 585,
+        "matched_functions_percent": 87.18331,
+        "total_units": 732
       }
     },
     {
@@ -122063,17 +122110,17 @@
       "id": "overlay_title",
       "name": "TITLE.OVL",
       "measures": {
-        "fuzzy_match_percent": 82.98802,
+        "fuzzy_match_percent": 85.21194,
         "total_code": "42088",
-        "matched_code": "34928",
-        "matched_code_percent": 82.98802,
+        "matched_code": "35864",
+        "matched_code_percent": 85.21194,
         "total_data": "4972",
         "matched_data": "4972",
         "matched_data_percent": 100.0,
-        "total_functions": 132,
-        "matched_functions": 127,
-        "matched_functions_percent": 96.21212,
-        "total_units": 156
+        "total_functions": 133,
+        "matched_functions": 128,
+        "matched_functions_percent": 96.2406,
+        "total_units": 157
       }
     },
     {
@@ -123023,16 +123070,16 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 55.36105,
+        "fuzzy_match_percent": 55.711758,
         "total_code": "266888",
-        "matched_code": "147752",
-        "matched_code_percent": 55.36105,
+        "matched_code": "148688",
+        "matched_code_percent": 55.711758,
         "matched_data_percent": 100.0,
-        "total_functions": 670,
-        "matched_functions": 584,
-        "matched_functions_percent": 87.164185,
+        "total_functions": 671,
+        "matched_functions": 585,
+        "matched_functions_percent": 87.18331,
         "complete_data_percent": 100.0,
-        "total_units": 670
+        "total_units": 671
       }
     },
     {

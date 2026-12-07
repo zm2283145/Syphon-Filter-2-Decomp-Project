@@ -9132,6 +9132,46 @@
       "assembler_flags": [],
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256",
       "evidence": "TITLE.OVL 0x8014D80C, 836 bytes (whole allocation). January SF2 SYPHON.MAP names iTitleStart at prototype 0x801518F8, immediately after iTitleInit, which this routine calls. Ported from the SF3 main 8e1c943 iTitleStart source with SF2's title-data offsets, text count (129) and overlay addresses. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "AnimateTwoPlayerScreen",
+      "scope": "title_overlay",
+      "address": "0x8014C318",
+      "size": 936,
+      "target_sha256": "a45a2b5600e0d3cff4feacd6e0cb89cbbbd788e50a35707ab039d0b2448bcbf6",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x9C8",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/overlay_sweep_round31.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8014BAE0": "0x8014BAE0",
+        "D_8014BB48": "0x8014BB48",
+        "D_80157388": "0x80157388",
+        "D_801575D8": "0x801575D8",
+        "D_801575E8": "0x801575E8",
+        "D_801578E0": "0x801578E0",
+        "D_801578F0": "0x801578F0",
+        "D_801578F8": "0x801578F8",
+        "D_80157A70": "0x80157A70",
+        "D_80157A74": "0x80157A74",
+        "D_80157B30": "0x80157B30",
+        "D_80157B34": "0x80157B34",
+        "D_80157E68": "0x80157E68",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayBuildLineF": "0x80012C80",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "InterfaceAnimateBorder": "0x800624CC",
+        "InterfaceAnimateGrid": "0x800626AC",
+        "TitleCallee_800621C4": "0x800621C4",
+        "gInterface": "0x80114704",
+        "gTextCamera": "0x8011F9C4",
+        "mData": "0x80158568",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256",
+      "evidence": "TITLE.OVL 0x8014C318 (+0x9C8), 936 bytes (whole allocation; it follows the matched AnimateMemCardScreen at +0x7E0, 488 bytes, and the next routine starts at +0xD70). The January SYPHON.MAP names AnimateTwoPlayerScreen with this 936-byte size directly after AnimateMemCardScreen, and the existing name map gives 0x8014C318. Authored in the AnimateMemCardScreen idiom; one documented local register hint (no instructions). Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }
