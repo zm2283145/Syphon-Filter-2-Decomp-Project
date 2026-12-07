@@ -42708,6 +42708,292 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "MAIN 0x80092144, 1484 bytes (whole allocation). January SF2 SYPHON.MAP names iCollisionGobjBasicUpdate_PathPhysics at prototype 0x80090458 with the same 1484-byte size, and the matched iCollisionGobjBasicUpdate_Path already calls 0x80092144 under that name. Written from the retail disassembly; the first-product integer-cast store follows SF3 main iCollisionPhysicsApplySquish (same gcc 2.7.2 scheduling alias rule). Nested inline helpers for the bit test and dot products (address-taken slots). No register hints, asm or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "SysPlaySong",
+      "scope": "main_core",
+      "address": "0x8008D21C",
+      "size": 668,
+      "target_sha256": "1df2cf36eddbdb34a8c804106f89619fa987f4cafeb8f834411b9a7f05235218",
+      "source_path": "src/recovered/sf2_sweep_round28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80134E2C": "0x80134E2C",
+        "gSysInfo": "0x8012B02C",
+        "gSystemTick": "0x8011F668",
+        "iSndCalcVolPan": "0x8008CDD0",
+        "mLoopSongUpdateCounter": "0x8011F1B0",
+        "mLoopSongUpdateList": "0x80134D4C",
+        "mSndBankList": "0x80134CF4",
+        "snd_IsSoundALooper": "0x800FA680",
+        "snd_PlaySoundVolPan": "0x800F9F68",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8008D21C, 668 bytes (whole allocation). January SF2 SYPHON.MAP names SysPlaySong at prototype 0x80088C08 (648 bytes), between iSndCalcVolPan and SysStopSong, the same order as retail. Ported from the SF1 main b34612f SysPlaySong source with SF2 addresses. Exact under gcc-2.7.2-psx with the existing --dont-force-G0 assembler profile (gp-relative small data). Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "SpriteRecenterMulti",
+      "scope": "main_core",
+      "address": "0x80056A24",
+      "size": 212,
+      "target_sha256": "04ce3d5c534cb2986ee053e713ce8ca65d5a769802056356f4f8191f90144e62",
+      "source_path": "src/recovered/sf2_sweep_round28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80056A24, 212 bytes (whole allocation). January SF2 SYPHON.MAP names SpriteRecenterMulti at prototype 0x80054514, immediately followed by SpriteInit (0x800545E8), the same order as retail (SpriteInit at 0x80056AF8). Ported from the SF1 main b34612f source using a nested auto inline helper. The retail divide carries the break 7/break 6 trap checks, so it uses the existing --expand-div assembler profile. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iJoystickModifyVirtualStickDestination",
+      "scope": "main_core",
+      "address": "0x80051190",
+      "size": 688,
+      "target_sha256": "5fe80e6303b3bd5ef0240520b9a896a48cf67f49f7ea7b9c1e5b8a23236cf36f",
+      "source_path": "src/recovered/sf2_sweep_round28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80051190, 688 bytes (whole allocation). January SF2 SYPHON.MAP names iJoystickModifyVirtualStickDestination at prototype 0x8004ED7C; the next routine (iJoystickHandleBothStrafeKeysPressed, 0x8004F02C) gives 0x2B0 = 688 bytes, matching retail, where the landed sibling iJoystickModifyVirtualStickTurn follows directly at 0x80051440. Reconstructed from the retail disassembly (no peer body) with bit-array macros and a nested auto inline bit-test helper. No register hints, asm or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iCobjForceExitFromHotboxesInActiveSectors",
+      "scope": "main_core",
+      "address": "0x800980EC",
+      "size": 764,
+      "target_sha256": "ca8cfaab8879b5815a92357cabe0374717b695ac5c0bf13fe55112865d51e2d0",
+      "source_path": "src/recovered/sf2_sweep_round28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_800A4C60": "0x800A4C60",
+        "D_8011F660": "0x8011F660",
+        "D_8011F680": "0x8011F680",
+        "D_8011F6E0": "0x8011F6E0",
+        "D_8012A574": "0x8012A574",
+        "EGSDisplayGetSectorRotBoxList": "0x80016ABC",
+        "gCobjDummySector_Gobj": "0x80136080",
+        "gCobjDummySector_RotBox": "0x80135FE8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x800980EC, 764 bytes (whole allocation). Named by its caller: the landed wrapper CobjForceExitFromHotboxesInActiveSectors calls it as (gobj, 0) (src/recovered/cobj_remove_wrappers.c), and CobjLoop tail-calls it with (gobj, 1). Reconstructed from the retail disassembly (no peer body) with a bit-array test macro. No register hints, asm or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iMovementGobjUpdateCASBeforeDisplay",
+      "scope": "main_core",
+      "address": "0x8006A7E4",
+      "size": 860,
+      "target_sha256": "859c775629a26a328d2d304ad5e3bfcadc9816e61cdcb83ec3862000647e5158",
+      "source_path": "src/recovered/sf2_sweep_round28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8006B414": "0x8006B414",
+        "D_8012A574": "0x8012A574",
+        "D_8012AAD0": "0x8012AAD0",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800BE118",
+        "ShadowRequestDraw": "0x800AF9C8",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iMovementGobjTurn": "0x8006B720",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8006A7E4, 860 bytes (whole allocation). Ported from the SF3 main 8e1c943 iMovementGobjUpdateCASBeforeDisplay source (i_movement_gobj_update_cas_before_display.c) with SF2 object offsets and callee addresses. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "CobjLoop",
+      "scope": "main_core",
+      "address": "0x80097C94",
+      "size": 1112,
+      "target_sha256": "7e3264db0061e0ad34221073c59af5287ba539e6d5a5296d45193263134bd7ec",
+      "source_path": "src/recovered/sf2_sweep_round28.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_800A4C60": "0x800A4C60",
+        "D_8011F250": "0x8011F250",
+        "D_8011F660": "0x8011F660",
+        "D_8011F680": "0x8011F680",
+        "D_8011F6E0": "0x8011F6E0",
+        "EGSDisplayGetSectorRotBoxList": "0x80016ABC",
+        "EGSMiscMemset": "0x80025E40",
+        "gCobjDummySector_Gobj": "0x80136080",
+        "gCobjDummySector_RotBox": "0x80135FE8",
+        "iCobjForceExitFromHotboxesInActiveSectors": "0x800980EC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80097C94, 1112 bytes (whole allocation). Named CobjLoop in the SF2 symbol set used by this repository. Reconstructed from the retail disassembly (no peer body): bit-array test macro plus a nested auto inline set helper, a sector bitfield, and the shared SF_SCRATCHPAD_ASM_CALL2 tail call (same construct as src/recovered/friendly_gobj_edge_process.c). No register hints or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iGameCameraUpdateTargetBasePosition",
+      "scope": "main_core",
+      "address": "0x80033F9C",
+      "size": 916,
+      "target_sha256": "3192244c82611c2341ea9e6f1bc947ec326cb9dae726f1c1b0fb95fd2e3f40c9",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002F208",
+        "D_8010940C": "0x8010940C",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "RotMatrixYXZ": "0x800F6B68",
+        "camera": "0x8011F770",
+        "memset": "0x800F4190",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80033F9C, 916 bytes (whole allocation). Named by SYPHON.MAP twin votes (10) and the same-size SF3 main ed90b72 i_game_camera_update_target_base_position.c, ported with SF2 data addresses (D_8010940C). The rotation helper keeps its static inline form. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iAnimateLetterbox",
+      "scope": "main_core",
+      "address": "0x800603D8",
+      "size": 960,
+      "target_sha256": "0cdf0aab2ad2853e88c92f03aa4e1aa1e06223aac223940a8e2534e5e892df45",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x800603D8, 960 bytes (whole allocation). Named by SYPHON.MAP twin votes (4) and the same-size SF3 main ed90b72 i_animate_letterbox.c, ported with SF2 object offsets and interface mode numbers. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "ParticlePoolAllocate",
+      "scope": "main_core",
+      "address": "0x8006CE84",
+      "size": 968,
+      "target_sha256": "f9b398b4d4338162454944e250318dcb7b60906483ea980d050dd5edf2ca9619",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F764": "0x8011F764",
+        "D_8011F7C0": "0x8011F7C0",
+        "D_8011F800": "0x8011F800",
+        "D_8012FC9C": "0x8012FC9C",
+        "numActiveGroups": "0x8011F7EC",
+        "numActiveParticles": "0x8011F808",
+        "numGroups": "0x8011F820",
+        "particleGroupAdd": "0x8006C824",
+        "particleGroupPool": "0x8011F80C",
+        "particleInitFlag": "0x8011F7D8",
+        "particleInitLife": "0x8011F754",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8006CE84, 968 bytes (whole allocation). Named by SYPHON.MAP twin votes (11) and the same-size SF3 main ed90b72 particle_pool_allocate.c, ported with SF2 pool addresses and the SF2 link field at +0x0C. Exact under gcc-2.7.2-psx with the existing --dont-force-G0 assembler profile. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "TextReplaceString",
+      "scope": "main_core",
+      "address": "0x800A8068",
+      "size": 988,
+      "target_sha256": "96e5335381c9537108470ed7ff5cb4a4c949c8eccb3cec906f0b95be2dd522ef",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddChar": "0x800127AC",
+        "EGSDisplayDeleteChar": "0x800127E0",
+        "Textstrlen": "0x800A6238",
+        "func_800A8A98": "0x800A8A98",
+        "gSystemTick": "0x8011F668",
+        "gTextCamera": "0x8011F9C4",
+        "iGetString": "0x800A5718",
+        "iPlaceString": "0x800A5758",
+        "iTextAllocateSpriteBlock": "0x800A6290",
+        "iTextGetButton": "0x800A8C24",
+        "strlen": "0x800F9244",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x800A8068, 988 bytes (whole allocation). Named by SYPHON.MAP twin votes (8) and the same-size SF3 main ed90b72 text_replace_string.c, ported with the SF2 callee func_800A8A98. Exact under gcc-2.7.2-psx with the existing --dont-force-G0 assembler profile. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iJoystickAdjustCameraLag",
+      "scope": "main_core",
+      "address": "0x80053CE0",
+      "size": 1044,
+      "target_sha256": "427d69c8b77fc0d5eae955f20f13e813fe4b108d1222aff28ed2b8e6ffc31a5f",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002F0F8",
+        "gameCameraSetFollowMaxAcceleration": "0x80036358",
+        "gameCameraSetFollowSpringiness": "0x800360C8",
+        "iJoystickIsThereAnyDirectionalInput": "0x80050C88",
+        "sf_joystick_climb_dir_default_8010a3d0": "0x8010A3D0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80053CE0, 1,044 bytes (whole allocation). Named by SYPHON.MAP twin votes (7); no peer body exists. Written from the retail disassembly. Exact under plain gcc-2.7.2-psx. The successor 0x800540F4 is a frameless leaf. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "ValidateTarget",
+      "scope": "main_core",
+      "address": "0x8004C394",
+      "size": 1232,
+      "target_sha256": "a12e3d8b104f578c3f17a6ee3180106d31d329652862da80ea92d30697410357",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetFuzzyFoggedOutDistance": "0x800178EC",
+        "EGSFrameGetOrientation": "0x80024FB4",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354",
+        "EGSGeometry_VectorGetXZAngleFromZAxis": "0x800278F0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "TargetViewConeCheck": "0x8004EC7C",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8004C394, 1,232 bytes (whole allocation). Named by SYPHON.MAP twin votes (4); no peer body exists. Written from the retail disassembly. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "TargetAcquire",
+      "scope": "main_core",
+      "address": "0x8004D878",
+      "size": 1384,
+      "target_sha256": "0b3b6077e5e0e2798a4fe7cfaef38da0a49c0c1f4610e1fb6eab5a2530d1868a",
+      "source_path": "src/recovered/sf2_sweep_round29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "FindTarget": "0x8004C864",
+        "NPCChangingTarget": "0x80077F20",
+        "ResetProbTimers": "0x8004B9DC",
+        "TargetAcquireNext": "0x8004CEE4",
+        "func_8004B9FC": "0x8004B9FC",
+        "func_8004C394": "0x8004C394",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iTargetCameraUpdate": "0x8004C2B8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8004D878, 1,384 bytes (whole allocation). Named by SYPHON.MAP twin votes (5); no peer body exists. Written from the retail disassembly. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }

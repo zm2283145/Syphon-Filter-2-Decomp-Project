@@ -35,7 +35,7 @@ and comparison evidence; the retail game remains the target.
 - An early batch of eighty-four SF3 reconstructed C routines was independently compiled at their SF2
   retail addresses and matched both discs exactly, adding **5,504 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- Verified retail matches now total **527,112 main executable bytes** and
+- Verified retail matches now total **538,908 main executable bytes** and
   **147,752 overlay code bytes**, including the separately identified SDK-library
   and hand-written-assembly views. The December 4 integration adds **3,092
   authored C bytes and 2,600 authored assembly bytes**, not new data credit.
@@ -75,8 +75,8 @@ The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-P
 tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
 categories, four shared-overlay file categories, 22 partial mission-overlay
 file categories, and separately scoped BNR modules. After the pinned non-code
-exclusions, the main category covers **835,280 bytes**, with **527,112 matched**
-(about **63.106%**). Its assembly view contains **34,620 matched bytes**;
+exclusions, the main category covers **835,280 bytes**, with **538,908 matched**
+(about **64.518%**). Its assembly view contains **34,620 matched bytes**;
 category views are not additional byte credit. Overlay code covers **266,888
 reviewed bytes**, with **147,752 matched**. The 22 mission categories account for
 **15,128 reviewed code bytes**, with **9,068 matched** and **88 uncredited ID

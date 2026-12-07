@@ -4468,3 +4468,32 @@ candidate harness did.
 
 - The main-code total is **527,112** bytes (about 63.106%), and the overlay-code total is
   **147,752** bytes.
+
+### Round 28: six MAIN routines (SF1/SF3 ports and reconstructions)
+
+MAIN authored C (**4,304 bytes**, `src/recovered/sf2_sweep_round28.c`). Two are ported from the SF1
+main b34612f sources: `SysPlaySong` (0x8008D21C, 668; `--dont-force-G0`), and `SpriteRecenterMulti`
+(0x80056A24, 212; `--expand-div` for the retail divide traps, with a nested `auto inline` helper).
+`iMovementGobjUpdateCASBeforeDisplay` (0x8006A7E4, 860) is
+ported from the SF3 main 8e1c943 source. Three are written from the retail disassembly:
+`iJoystickModifyVirtualStickDestination` (0x80051190, 688; SYPHON.MAP prototype 0x8004ED7C, same size),
+`iCobjForceExitFromHotboxesInActiveSectors` (0x800980EC, 764; named by its landed wrapper, which calls it
+with `(gobj, 0)`) and `CobjLoop` (0x80097C94, 1,112; uses the shared `SF_SCRATCHPAD_ASM_CALL2` tail, as
+in `friendly_gobj_edge_process.c`). Each covers its whole allocation. None use register hints or
+volatile, and the masked PsyQ 4.4 library scan finds no SDK code.
+
+- The main-code total is **531,416** bytes (about 63.621%), and the overlay-code total is unchanged at
+  **147,752** bytes.
+
+### Round 29: seven MAIN routines (SF3 twins and reconstructions)
+
+MAIN authored C (**7,492 bytes**, `src/recovered/sf2_sweep_round29.c`). Four are ported from the same-size
+SF3 main ed90b72 sources, using SF2 addresses and field offsets: `iGameCameraUpdateTargetBasePosition`
+(0x80033F9C, 916), `iAnimateLetterbox` (0x800603D8, 960), `ParticlePoolAllocate` (0x8006CE84, 968;
+`--dont-force-G0`) and `TextReplaceString` (0x800A8068, 988; `--dont-force-G0`). Three are written
+from the retail disassembly, with SYPHON.MAP names: `iJoystickAdjustCameraLag` (0x80053CE0, 1,044),
+`ValidateTarget` (0x8004C394, 1,232) and `TargetAcquire` (0x8004D878, 1,384). Each covers its whole
+allocation. None use register hints or volatile, and the masked PsyQ 4.4 library scan finds no SDK code.
+
+- The main-code total is **538,908** bytes (about 64.518%), and the overlay-code total is unchanged at
+  **147,752** bytes.
