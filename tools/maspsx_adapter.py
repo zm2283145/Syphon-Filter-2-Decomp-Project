@@ -63,6 +63,18 @@ def module_base_rewrite(line,res):
                           f'{op}\t{dest},%gp_rel({operand})({base})']
                 else: out.append(r)
             return out
+        if op in maspsx.store_mnemonics and stripped.count(text)==1:
+            # maspsx passes indexed stores through unexpanded; give them the load path's form.
+            out=[]
+            for r,t in zip(res,stripped):
+                if t==text:
+                    out+=['.set\tnoat',
+                          f'addu\t$at,{base},{index}  # adapter: module base',
+                          f'{op}\t{dest},%gp_rel({operand})($at)',
+                          'nop  # adapter: module base (HI16 slot)',
+                          '.set\tat']
+                else: out.append(r)
+            return out
         lui=f'lui\t$at,%hi({operand})'; addu=f'addu\t$at,$at,{index}'
         access=f'{op}\t{dest},%lo({operand})($at)'
         if stripped.count(lui)!=1 or stripped.count(addu)!=1 or stripped.count(access)!=1:

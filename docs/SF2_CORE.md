@@ -4425,3 +4425,46 @@ volatile.
 
 - The main-code total is unchanged at **520,884** bytes (about 62.360%), and the overlay-code total is
   **139,712** bytes.
+
+### Round 26: five SF3-twin MAIN routines and fifteen BNR module routines
+
+MAIN authored C (**3,004 bytes**, `src/recovered/sf2_sweep_round26.c`), ported from the SF3 main
+8e1c943 sources with SF2 offsets and callee bindings: `CameraPrepareForDisplay` (0x80030F80, 208;
+`--dont-force-G0`), `iJoystickUpdateRetreatState` (0x80054464, 448; keeps SF3's two documented local
+register hints, which emit no instructions), `VIRTUALObjDispatch` (0x80048230, 792),
+`WeaponDetermineGrenadeInitialVelocity` (0x80040590, 840; `--expand-div`, already used by other rows)
+and `ParticleBuildGlass` (0x80072AD4, 716). The January SYPHON.MAP names all five; three keep their
+prototype size, while the VIRTUAL and grenade bodies were shortened for retail.
+
+BNR module C (**7,204 bytes**, 15 routines) in the existing `src/recovered/bnr_obj_<module>.c`
+files: the message dispatchers `OBJ_PARA_0000`
+(444), `OBJ_SNKF_0000` (452), `OBJ_NVNS_0000` (488), `OBJ_LDET_0000` (500), `OBJ_RAIN_0000` (320)
+and `OBJ_SCEN_0000` (912), plus `OBJ_HELI_0C70` (284), `OBJ_PARA_2810` (284), `OBJ_PARA_21A0` (468),
+`OBJ_HELI_05E0` (500), `OBJ_PARA_1980` (500), `OBJ_SNOW_0330` (696), `OBJ_RAIN_0C18` (760),
+`OBJ_RAIN_0140` (132) and `OBJ_RAIN_01C4` (464). The RAIN allocation boundary is +0x140, not +0x144:
+the first word is the routine's own HI16 load. `OBJ_SCEN_0000` contains the two retail `break 0` traps
+at OBJ_SCEN.BNR +0x104 and +0x160, written as `__asm__ volatile("break 0")`. They are real trap
+instructions, not scheduling barriers. `tools/maspsx_adapter.py --module-base-symbols` now also expands
+indexed module-base stores (`addu $at,base,idx` plus the `%gp_rel` store), covered by a new case in
+`tests/test_maspsx_module_base.py`.
+
+- The main-code total is **523,888** bytes (about 62.720%), and the overlay-code total is
+  **146,916** bytes.
+
+### Round 27: three MAIN routines and the TITLE start routine
+
+MAIN authored C (**3,224 bytes**, `src/recovered/sf2_sweep_round27.c`), written from the retail
+disassembly: `sf_func_800B8A64` (588; pairwise collision-face pruning), `sf_func_8009FD28` (1,152)
+and `iCollisionGobjBasicUpdate_PathPhysics` (0x80092144, 1,484; SYPHON.MAP name, same prototype size). The last
+stores the first product of two EGSMathFIXMul blocks through an integer-cast address, following SF3's
+matched `iCollisionPhysicsApplySquish` (same gcc 2.7.2 scheduling alias rule). TITLE overlay C (**836
+bytes**, `src/recovered/overlay_sweep_round27.c`): `iTitleStart` (0x8014D80C), ported from the SF3
+main source with SF2's title-data offsets. None of these routines use register hints, inline asm or
+volatile, and the masked PsyQ 4.4 library scan finds no SDK code.
+
+Round 26's per-function sources now put their file-scope typedefs and `static inline` helpers on the
+definition's header line (the repo convention), so the shared matcher builds them exactly as the
+candidate harness did.
+
+- The main-code total is **527,112** bytes (about 63.106%), and the overlay-code total is
+  **147,752** bytes.

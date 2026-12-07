@@ -42555,6 +42555,159 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name iDrawTargetCursor (exact masked-body match, prototype 0x8005a284). Rebuilds all 1336 retail bytes with gcc-2.7.2-psx and --expand-div (retail has the div-by-zero/overflow break checks); gate PASS; not SDK (2/334); not held. No register hints."
+    },
+    {
+      "name": "CameraPrepareForDisplay",
+      "scope": "main_core",
+      "address": "0x80030F80",
+      "size": 208,
+      "target_sha256": "2f76f35c2faf9d148464bfe3aa8ca5bae9bce6a117d98afe2321f00b2ad18009",
+      "source_path": "src/recovered/sf2_sweep_round26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSFrameGetMatrix": "0x80024684",
+        "camera": "0x8011F770",
+        "gCameraList": "0x8011F5D0",
+        "gCameraOriginalMatrices": "0x80129F2C",
+        "gCameraOriginalProjections": "0x80128398",
+        "iCameraScale": "0x800310F4",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80030F80, 208 bytes (whole allocation). January SF2 SYPHON.MAP names CameraPrepareForDisplay at prototype 0x80030CE4, also 208 bytes, followed by CameraRestoreAfterDisplay. Ported from the SF3 main 8e1c943 source: exact under gcc-2.7.2-psx with --dont-force-G0 (gCameraList is gp-relative in retail; the two save arrays use the existing unsized-alias convention). Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iJoystickUpdateRetreatState",
+      "scope": "main_core",
+      "address": "0x80054464",
+      "size": 448,
+      "target_sha256": "f9ed162dcb4545fe7a3d06f65f4da4a0225e7cf8a107e3fa74c5308dbb273bfc",
+      "source_path": "src/recovered/sf2_sweep_round26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80054464, 448 bytes (whole allocation). January SF2 SYPHON.MAP names iJoystickUpdateRetreatState at prototype 0x8005201C, also 448 bytes. Ported from the SF3 main 8e1c943 source with the SF2 object-info offsets (joystick block +220, camera block +224, vs SF3 +244/+248). Keeps SF3's two documented local register hints (\\, \\), which emit no instructions. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "VIRTUALObjDispatch",
+      "scope": "main_core",
+      "address": "0x80048230",
+      "size": 792,
+      "target_sha256": "c52819e8270efe21662f5ee37ca1a824d6ed5676df77ed03f6700641449279ef",
+      "source_path": "src/recovered/sf2_sweep_round26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "func_8002D6D8": "0x8002D6D8",
+        "func_80043F24": "0x80043F24",
+        "func_80047E3C": "0x80047E3C",
+        "func_80055EB8": "0x80055EB8",
+        "func_8005633C": "0x8005633C",
+        "func_801621C0": "0x801621C0",
+        "gExeTick": "0x8011F604",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80048230, 792 bytes (whole allocation). January SF2 SYPHON.MAP names VIRTUALObjDispatch at prototype 0x80046FD0 (1,032 bytes, a longer prototype body). The SF3 main 8e1c943 VIRTUALObjDispatch source rebuilds all 792 retail bytes exactly under plain gcc-2.7.2-psx once callees are bound to their SF2 addresses (func_80043F24, func_8005633C, func_80055EB8, func_80047E3C, func_8002D6D8, func_801621C0) and the player-info camera offset is 224 (SF3 248). Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "WeaponDetermineGrenadeInitialVelocity",
+      "scope": "main_core",
+      "address": "0x80040590",
+      "size": 840,
+      "target_sha256": "da61be3532a98de8d1bc5904a255d44f4d22adb65d48eaaa21dd2d2d015cd49e",
+      "source_path": "src/recovered/sf2_sweep_round26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "RotMatrixYXZ": "0x800F6B68",
+        "func_80040098": "0x80040098",
+        "func_80040518": "0x80040518",
+        "memset": "0x800F4190",
+        "rand": "0x800F41F0",
+        "ratan2": "0x800F02AC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80040590, 840 bytes (whole allocation). January SF2 SYPHON.MAP names WeaponDetermineGrenadeInitialVelocity at prototype 0x8003F48C (936 bytes, a longer prototype body). The SF3 main 8e1c943 source rebuilds all 840 retail bytes exactly with SF2 bindings (info offset 0xE0 vs SF3 0xF8, func_80040518, trajectory solver func_80040098). Needs assembler --expand-div for the retail divide traps, the same authenticated flag already recorded on 56 sf2_functions.json rows. The angle-to-vector helper stays a file-scope static inline as in SF3; a nested-inline form does not match. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "ParticleBuildGlass",
+      "scope": "main_core",
+      "address": "0x80072AD4",
+      "size": 716,
+      "target_sha256": "61e726cc34b8ab66b7d350505f5a87a448173fd504288ac43592122efd6b4235",
+      "source_path": "src/recovered/sf2_sweep_round26.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F63A4",
+        "func_8007282C": "0x8007282C",
+        "rand": "0x800F41F0",
+        "ratan2": "0x800F02AC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80072AD4, 716 bytes (whole allocation). January SF2 SYPHON.MAP names ParticleBuildGlass at prototype 0x8006F8E4, also 716 bytes, followed by particleMakeMask. Ported from the SF3 main 8e1c943 source with the glass-poly setter bound to SF2 func_8007282C. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "sf_func_800B8A64",
+      "scope": "main_core",
+      "address": "0x800B8A64",
+      "size": 588,
+      "target_sha256": "aa7c9fd154054fb3341ec5d1202da2d87916751c257d3da47afa6859cc3f3b52",
+      "source_path": "src/recovered/sf2_sweep_round27.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "func_800B8958": "0x800B8958",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x800B8A64, 588 bytes (whole allocation). Sits between iCollisionRemoveFaceFromListAndDecrementIndex (0x800B8958, its callee) and iCollisionTallyUpPositionAdjustments (0x800B8CB0); the January SYPHON.MAP has no routine between those two, so this is a post-prototype addition and stays unnamed. Written from the retail disassembly using the shared iBitArrayTestBits nested inline helper and a nested inline dot-product helper (gives the address-taken stack slot). No register hints, asm or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "sf_func_8009FD28",
+      "scope": "main_core",
+      "address": "0x8009FD28",
+      "size": 1152,
+      "target_sha256": "f256ed39608e842d508f7c283303812b74de1d5bdff33c4b05f005e0d0d102d9",
+      "source_path": "src/recovered/sf2_sweep_round27.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8012F630": "0x8012F630",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8009FD28, 1152 bytes (whole allocation). Leaf routine ending before 0x800A01A8. Written from the retail disassembly using the shared iBitArrayTestBits nested inline helper and the round-14 weapon kind/skip form; sub-state dispatch is an if/else chain (retail compares 2, 5, 3, 6 in order). No register hints, asm or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_PathPhysics",
+      "scope": "main_core",
+      "address": "0x80092144",
+      "size": 1484,
+      "target_sha256": "d89465ef769749d8a9263b6feabd9e2727a3f558db1299b924abf1b15d9c3aeb",
+      "source_path": "src/recovered/sf2_sweep_round27.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010AA60": "0x8010AA60",
+        "EGSGeometry_VectorAlignAlongPlane": "0x80027F90",
+        "EGSMathFIXMul": "0x80010654",
+        "iCollisionPhysicsApplySquish": "0x80096A24",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x80092144, 1484 bytes (whole allocation). January SF2 SYPHON.MAP names iCollisionGobjBasicUpdate_PathPhysics at prototype 0x80090458 with the same 1484-byte size, and the matched iCollisionGobjBasicUpdate_Path already calls 0x80092144 under that name. Written from the retail disassembly; the first-product integer-cast store follows SF3 main iCollisionPhysicsApplySquish (same gcc 2.7.2 scheduling alias rule). Nested inline helpers for the bit test and dot products (address-taken slots). No register hints, asm or volatile. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }

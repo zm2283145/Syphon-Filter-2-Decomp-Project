@@ -331,3 +331,87 @@ void OBJ_HELI_1EC0(uint8_t *gobj, int32_t flags, uint8_t *done, uint32_t range, 
         *done = 1;
     }
 }
+
+/* AUTHORED name: OBJ_HELI.BNR +0x0C70 (no SYPHON.MAP symbol). Aims the helicopter at its target object: reads the target position, scales the offset with FIX multiply/divide and hands it to OBJ_HELI_07D4. */
+void OBJ_HELI_0C70(uint8_t *gobj, int32_t arg)
+{
+    typedef struct { int32_t x, y, z, pad; } HeliVec;
+    extern void sf_func_8002D3A8(int16_t id, int32_t *first, int32_t *second);
+    extern int32_t EGSMathFIXDiv(int32_t a, int32_t b);
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern void OBJ_HELI_07D4(int32_t data, int32_t arg, int32_t c, HeliVec *out);
+    HeliVec d;
+    HeliVec r;
+    HeliVec v;
+    HeliVec w;
+    int32_t t[3];
+    int32_t c;
+    int32_t m;
+
+    sf_func_8002D3A8(*(int16_t *)(gobj + 2), &t[0], &t[1]);
+    gobj = *(uint8_t **)(gobj + 0xC);
+    c = *(int32_t *)(gobj + 0x124);
+    m = *(int32_t *)(gobj + 0x140);
+    v = *(HeliVec *)(gobj + 0x144);
+    t[2] = EGSMathFIXDiv(m - *(int32_t *)(gobj + 0x128), m);
+    w.x = EGSMathFIXMul(v.x, t[2]);
+    w.y = EGSMathFIXMul(v.y, t[2]);
+    w.z = EGSMathFIXMul(v.z, t[2]);
+    OBJ_HELI_07D4(t[1], arg, c, &r);
+    d.x = r.x - w.x;
+    d.y = r.y - w.y;
+    d.z = r.z - w.z;
+    *(HeliVec *)(gobj + 0x130) = d;
+}
+
+/* AUTHORED name: OBJ_HELI.BNR +0x05E0 (no SYPHON.MAP symbol). Computes an aim vector from the helicopter frame matrix and the selected target point. */
+void OBJ_HELI_05E0(uint8_t *gobj, int32_t idx)
+{
+    typedef struct { int32_t x, y, z, pad; } HeliVec;
+    extern uint8_t D_80114030[];
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern void sf_func_80017F3C(uint8_t *obj);
+    extern void sf_func_800171C0(uint8_t *gobj);
+    extern void sf_func_800463C0(HeliVec *pos, int32_t a, int32_t idx);
+    extern void sf_func_80070520(int32_t a, HeliVec *pos, uint8_t *tab, int32_t b, int32_t c);
+    extern void OBJ_HELI_0568(uint8_t *other, uint8_t *gobj, int32_t a, int32_t b);
+    extern void OBJ_HELI_19D8(uint8_t *gobj);
+    HeliVec d;
+    HeliVec a;
+    HeliVec t;
+    HeliVec r;
+    uint8_t *p;
+    uint8_t *o;
+
+    p = *(uint8_t **)(*(uint8_t **)(gobj + 8) + 0xC);
+    a.x = *(int32_t *)(p + 0x14);
+    a.y = *(int32_t *)(p + 0x18);
+    a.z = *(int32_t *)(p + 0x1C);
+    a.y = -a.y;
+    gobj[0] |= 0x80;
+    if ((*(uint8_t **)(gobj + 8))[0xA] & 8) {
+        sf_func_80017F3C(*(uint8_t **)(gobj + 8));
+        sf_func_800171C0(gobj);
+    }
+    sf_func_800463C0(&a, 0x1000, idx);
+    p = *(uint8_t **)(*(uint8_t **)(gobj + 8) + 0xC);
+    r.x = *(int16_t *)(p + 4);
+    r.y = *(int16_t *)(p + 0xA);
+    r.z = *(int16_t *)(p + 0x10);
+    r.y = -r.y;
+    d.x = EGSMathFIXMul(r.x, 0x100);
+    d.y = EGSMathFIXMul(r.y, 0x100);
+    d.z = EGSMathFIXMul(r.z, 0x100);
+    t.x = a.x + d.x;
+    t.y = a.y + d.y;
+    t.z = a.z + d.z;
+    sf_func_80070520(-1, &t, D_80114030, 0x1000, 0);
+    t.x = a.x - d.x;
+    t.y = a.y - d.y;
+    t.z = a.z - d.z;
+    sf_func_80070520(-1, &t, D_80114030, 0x1000, 0);
+    o = (uint8_t *)gGobjArray[idx];
+    OBJ_HELI_0568(o, gobj, 0, 0x19);
+    OBJ_HELI_0568(o, gobj, 0, 0x2E);
+    OBJ_HELI_19D8(gobj);
+}

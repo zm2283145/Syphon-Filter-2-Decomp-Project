@@ -54,6 +54,15 @@ class ModuleBaseSymbolTests(unittest.TestCase):
         self.assertEqual(code[i + 2], "nop")
         self.assertFalse(any(c.startswith("lui") for c in code))
 
+    def test_indexed_store_uses_base_plus_index_then_nop(self):
+        out = run_adapter("\tsw\t$16,MOD_D_2160($2)\n\taddu\t$4,$4,$5\n", self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        code = instructions(out.stdout)
+        i = code.index("addu $at,$23,$2")
+        self.assertEqual(code[i + 1], "sw $16,%gp_rel(MOD_D_2160)($at)")
+        self.assertEqual(code[i + 2], "nop")
+        self.assertFalse(any(c.startswith("lui") for c in code))
+
     def test_address_of_module_symbol_is_base_copy_plus_offset(self):
         out = run_adapter("\tla\t$4,MOD_Func\n", self.FLAG)
         self.assertEqual(out.returncode, 0, out.stderr)

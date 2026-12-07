@@ -76,3 +76,43 @@ void OBJ_SNKF_02B0(int16_t id, int16_t source)
         }
     }
 }
+
+/* AUTHORED name: OBJ_SNKF.BNR +0x0000 (no SYPHON.MAP symbol). SNKF message dispatcher: sets and clears the object-info active bit on messages 0x10/0x11 and runs the per-state helpers. */
+void OBJ_SNKF_0000(uint8_t *msg)
+{
+    extern uint8_t D_8011F5BC;
+    extern int16_t D_8011F62C;
+    extern void sf_func_801617A0(uint8_t *info, int32_t value);
+    extern void OBJ_SNKF_01F0(int32_t a);
+    extern void OBJ_SNKF_02B0(int32_t a, int32_t b);
+    extern void OBJ_SNKF_03EC(int32_t a, int32_t b);
+    auto inline uint8_t *ObjInfo(int16_t id)
+    {
+        return gameObjectsInfo + id * 76;
+    }
+    int32_t type = *(uint16_t *)msg;
+    int32_t value = *(int32_t *)(msg + 8);
+    uint8_t *info = ObjInfo(value);
+    if (type == 0x10) {
+        if (!(info[0x24] & 2))
+            info[0x24] |= 2;
+    } else if (type == 0x11) {
+        if (info[0x24] & 2)
+            info[0x24] &= ~2;
+    } else if (type == 6) {
+        if (info[0x24] & 2)
+            OBJ_SNKF_03EC(*(int16_t *)(msg + 4), *(int16_t *)(msg + 0xC));
+    } else if (type == 0xC) {
+        if (info[0x24] & 2)
+            OBJ_SNKF_02B0(*(int16_t *)(msg + 0xC), *(int16_t *)(msg + 4));
+    } else if (type == 0x12) {
+        if (!D_8011F5BC && (info[0x24] & 2))
+            OBJ_SNKF_01F0(0);
+    } else if (type == 0x27) {
+        **(int32_t **)(msg + 0xC) = info[0x24];
+    } else if (type == 0x28) {
+        info[0x24] = **(int32_t **)(msg + 0xC) ^ 2;
+        SysPostMessage(!(info[0x24] & 2) ? 0x10 : 0x11, 5, D_8011F62C, D_8011F62C, 0, 0, 0, 0);
+    } else if (type == 2)
+        sf_func_801617A0(info, value);
+}
