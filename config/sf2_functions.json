@@ -42994,6 +42994,47 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "MAIN 0x8004D878, 1,384 bytes (whole allocation). Named by SYPHON.MAP twin votes (5); no peer body exists. Written from the retail disassembly. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "PlayerDetermineGrenadeInitialConditions",
+      "scope": "main_core",
+      "address": "0x8003F7D8",
+      "size": 960,
+      "target_sha256": "c083417ebeb5a0a2cf504d27921401b36a5f48141bf862c052e21225140ada80",
+      "source_path": "src/recovered/sf2_sweep_round30.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "func_80040590": "0x80040590",
+        "gExeTick": "0x8011F604",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "npcFindGrenade": "0x8007C5E0",
+        "npcGetGrenadeDestination": "0x80079F1C",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "SniperGetTarget": "0x80048F30",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x8003F7D8, 960 bytes (whole allocation). Named by the existing PlayerGrenadeReleaseCASAnimCB link and SF3 main 4365dae (PlayerDetermineGrenadeInitialConditions); fresh C written from the SF2 disassembly, using SF3's block-local mask (z = 0) and MIN temp forms. Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
+    },
+    {
+      "name": "JoystickGobjAlterHipMotion",
+      "scope": "main_core",
+      "address": "0x800506EC",
+      "size": 772,
+      "target_sha256": "58fa9f8b789368df75f24df93a372742cba76a651e7c909fd2c6aeff8280becc",
+      "source_path": "src/recovered/sf2_sweep_round30.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "gPlayerInfo": "0x8012A574",
+        "JoystickGobjIsInFastWalkBack": "0x800503B4",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x800506EC, 772 bytes (whole allocation; next routine starts at 0x800509F0, no pad). Named by the existing link symbol and SF3 main 4365dae joystick_gobj_alter_hip_motion.c (772 bytes in SF3), ported with the SF2 joystick block offset (+0xDC) and the uint8 result of JoystickGobjIsInFastWalkBack. One documented local register hint (no instructions). Exact under plain gcc-2.7.2-psx. Masked PsyQ 4.4 library scan: not SDK code."
     }
   ]
 }
