@@ -1942,6 +1942,27 @@
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
     {
+      "name": "iMenuBuildSlider",
+      "scope": "menu_overlay",
+      "address": "0x801438E0",
+      "size": 416,
+      "target_sha256": "cd24bd5e6bedb477c7ddda1323f2d2df0141308f39ecae52379baa922838655e",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x1790",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/sf2_menu_build_slider.c",
+      "linker_symbols": {
+        "EGSDisplayBuildLineF": "0x80012C80",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayBuildPoly4F": "0x800129E4",
+        "InterfacePlaceQuad": "0x80057A98",
+        "gTextCamera": "0x8011F9C4"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
       "name": "iMenuSelectSlider",
       "scope": "menu_overlay",
       "address": "0x80143a80",

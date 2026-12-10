@@ -4609,3 +4609,20 @@ The MOVIE matched-code total rises from 3,680 to 3,824 bytes. All 410 overlay
 source routines rebuilt exactly, ByteMatch CI and 60 tests passed. SF1 main
 9c0426b has 1,600 exact functions and 44 unique SF2 byte hits, with zero
 unregistered matches after this round.
+
+### Sweep round 45: SF1/SF3 shared MENU slider builder
+
+`iMenuBuildSlider` at SF2 retail MENU.OVL +0x1790 is 416 bytes of exact C in
+`src/recovered/sf2_menu_build_slider.c`, built with gcc-2.7.2-psx. The January
+SF2 prototype MAP supplies the name and places `iMenuSelectSlider` exactly
+416 bytes later. Retail has the same next function at +0x1930, and callers
+reference both starts. The authored body follows the shared SF1/SF3 slider
+logic with SF2's coordinates and packet layout. It was independently compared
+against the complete SF2 retail interval, not credited from a peer game alone.
+The source ledger and overlay code scope each credit its 416 bytes once.
+SF1 main 905424e was checked after the match: 1,603 exact functions, 44 unique
+SF2 byte hits, and no newly unregistered match.
+The 411/411 overlay source routines rebuilt exactly. ByteMatch MENU matched
+code rises from 27,652 to 28,068 bytes; overall overlay matched code rises
+from 154,820 to 155,236 bytes. ByteMatch CI, 60 tests, and the library
+placement audit passed.
