@@ -4771,6 +4771,24 @@ every credited target and base ELF. ByteMatch now credits 598,452 MAIN
 code bytes and 762,176 overall code bytes. SF1 main 3d50504 has 1,617
 exact functions, 44 SF2 byte hits, and no new match.
 
+### Sweep round 55: MAIN continue-save callback
+
+`iSaveCreateContinue` at MAIN 0x800AD48C is 1,384 bytes of exact SF2 C in
+`src/recovered/sf2_save_create_continue.c`. Its name is attested by the SF2
+prototype SYPHON.MAP. The SF3 counterpart provided the save-record flow;
+SF2 removes its null-player guard and uses smaller field offsets, a 100 NPC
+limit, and a 130 object limit. All linked calls and globals resolve to the
+SF2 retail executable. The tracked matcher confirms 1,384/1,384 bytes under
+gcc-2.7.2-psx with the listed assembler flags.
+
+One retail reference enters the target and none enters its interior. Its
+JR RA/NOP ends at 0x800AD9EC/0x800AD9F0. The next owned function,
+`SaveRestoreContinue`, starts at 0x800AD9F4 with a load before its stack
+prologue. The 1,901 unchanged MAIN units were reused; report generation
+rechecked all credited target and base ELFs. ByteMatch now credits 601,028
+MAIN code bytes and 764,752 overall code bytes. SF1 main 609f6c3 has
+1,617 exact functions and 44 SF2 byte hits, with no new match.
+
 ### Sweep round 54: MAIN game-frame dispatcher
 
 `sf_func_8002A7E0` at MAIN 0x8002A7E0 is 1,192 bytes of exact SF2 C

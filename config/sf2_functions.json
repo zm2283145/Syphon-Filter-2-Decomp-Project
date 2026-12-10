@@ -44429,6 +44429,55 @@
         "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
       },
       "evidence": "MAIN 0x8002A7E0, 1192 bytes; whole-allocation gate PASS with one retail reference and no interior entry. The SF3 counterpart sf_func_8002B138 has the same opcode shape after omitting two SF3-only calls/guards. SF2 player records have 0x55C stride versus SF3 0x594. Source reuses the existing scratchpad stack-switch macros. Exact SF2 retail match under gcc-2.7.2-psx with the listed assembler flags."
+    },
+    {
+      "name": "iSaveCreateContinue",
+      "scope": "main_core",
+      "address": "0x800AD48C",
+      "size": 1384,
+      "target_sha256": "ab847b273149c519a70e6f95aea40499d3ea1232024495ba107a9c138cc4f44d",
+      "source_path": "src/recovered/sf2_save_create_continue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMissionFailed,gPlayerCameraF8,gObjectives,gFlakJacketMarker,gExeTick,gLevelGameObjCount,gGobjArray,gNPCGeneratorCount,generatorInfo,gbfHotboxOn,gbfHotboxLength,gLevData2,gTerrainFog,gSaveContinueFlag"
+      ],
+      "linker_symbols": {
+        "mLevelData": "0x8013a238",
+        "gSaveContinueFlag": "0x8011f61c",
+        "gObjectives": "0x8011f570",
+        "gPlayerCameraF8": "0x8012a654",
+        "gLevData2": "0x8011f6c4",
+        "gPlayerInfo": "0x8012a574",
+        "gFlakJacketMarker": "0x8012a64c",
+        "gExeTick": "0x8011f604",
+        "gbfHotboxOn": "0x8011f254",
+        "gbfHotboxLength": "0x8011f24c",
+        "gLevelGameObjCount": "0x8011f564",
+        "gGobjArray": "0x8011eefc",
+        "gNPCGeneratorCount": "0x8011f664",
+        "generatorInfo": "0x8011f5b8",
+        "gTerrainFog": "0x8011ec84",
+        "EGSMiscBitCopy": "0x80025e84",
+        "SysPostMessage": "0x8002ac88",
+        "gMissionFailed": "0x8011f640",
+        "SaveCreateContinue": "0x800ad460",
+        "SavePlayerPreserve": "0x800ad264",
+        "ScriptSave": "0x800b3ad0",
+        "FriendlyGobjGetReferenceY": "0x800a9760",
+        "InterfaceCountdownGet": "0x8005cd70",
+        "WeaponGetSaveInfo": "0x800658e0",
+        "EGSMiscMemcpy": "0x80010750",
+        "D_8013A6E0": "0x80136b4c",
+        "sf2_save_word_8011F9CC": "0x8011F9CC",
+        "_gp": "0x8011EC64"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
+      },
+      "evidence": "MAIN 0x800AD48C, 1384 bytes; SF2 prototype SYPHON.MAP attests iSaveCreateContinue. One retail reference enters the target and none enters its interior. The JR RA/NOP at 0x800AD9EC/0x800AD9F0 ends it; owned SaveRestoreContinue starts at 0x800AD9F4 with a load before its stack prologue. SF2 omits the SF3-only null-player guard and has smaller save-record offsets with 100 NPC and 130 object limits. Exact SF2 retail match under gcc-2.7.2-psx."
     }
   ]
 }
