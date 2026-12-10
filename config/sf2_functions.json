@@ -44530,6 +44530,40 @@
         "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
       },
       "evidence": "MAIN 0x8007DC80, 1480 bytes. The whole-allocation gate passes with two retail references and no interior entry. The SF3 counterpart has the same opcode shape except for five SF2-only case-5 guard instructions. SF2 requires the halfword at 0x8012B02C before selecting that action and writes entity type 0x16 where SF3 writes 0x1F. The 40-byte jump table at 0x8010A880 also matches retail exactly. Exact SF2 retail match under gcc-2.7.2-psx with the listed assembler flags."
+    },
+    {
+      "name": "ObjectSetLightState",
+      "scope": "main_core",
+      "address": "0x80047650",
+      "size": 852,
+      "target_sha256": "6d377ae17b762f5b9d882733e1694b2111cca8f4fa55f25b1d158a11c66c4688",
+      "source_path": "src/recovered/sf2_object_set_light_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gTerrSectorCount,gTerrSector,gMultiPlayerFlag,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011eef8",
+        "gTerrSectorCount": "0x8011f660",
+        "gTerrSector": "0x8011f680",
+        "gMultiPlayerFlag": "0x8011f624",
+        "gPlayerInfo": "0x8012a574",
+        "gGobjArray": "0x8011eefc",
+        "EGSAnimHideDetailDef": "0x80017f70",
+        "EGSAnimShowDetailDef": "0x80017f3c",
+        "TerrainSectorIsCached": "0x800a1dc8",
+        "EGSDisplayFindSectorWithLight": "0x80012e6c",
+        "EGSDisplaySectorLight": "0x80010444",
+        "EGSDisplayKillAnimatedLight": "0x8001035c",
+        "_gp": "0x8011EC64"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function."
+      },
+      "evidence": "MAIN 0x80047650, 852 bytes. SF2 prototype SYPHON.MAP attests ObjectSetLightState; owned caller and neighboring ObjectSetSectorLighting corroborate placement. Whole-allocation gate passes with one retail reference and no interior entry. SF1-authored, SF3-adapted object lighting control flow matches SF2 retail after mapping calls and globals and using the SF2 player render pointer at +0xE0 instead of SF3 +0xF8. Exact SF2 retail match under gcc-2.7.2-psx with listed flags."
     }
   ]
 }

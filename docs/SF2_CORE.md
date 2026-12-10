@@ -4805,6 +4805,22 @@ every credited target and base ELF. ByteMatch now credits 602,508 MAIN code
 bytes and 766,232 overall code bytes. SF1 main 2828249 has 1,620 exact
 functions and 44 SF2 byte hits, with no new match.
 
+### Sweep round 57: MAIN object lighting state
+
+`ObjectSetLightState` at MAIN 0x80047650 is 852 bytes of exact SF2 C in
+`src/recovered/sf2_object_set_light_state.c`. The name is attested by the
+SF2 prototype SYPHON.MAP. The SF3 version was adapted from SF1's committed
+`ObjectSetLightState`; this SF2 reconstruction shares its control flow and
+uses the player render pointer at +0xE0 instead of SF3's +0xF8. All calls
+and globals map to SF2 retail. The whole-allocation gate passes with one
+retail reference and no interior entry.
+
+The tracked matcher confirms 852/852 bytes under gcc-2.7.2-psx. The 1,903
+unchanged MAIN units were reused, and report generation rechecked all
+credited target and base ELFs. ByteMatch now credits 603,360 MAIN code bytes
+and 767,084 overall code bytes. SF1 main 9fc87cc has 1,622 exact functions
+and 44 direct SF2 byte hits, with no new byte-identical match.
+
 ### Sweep round 54: MAIN game-frame dispatcher
 
 `sf_func_8002A7E0` at MAIN 0x8002A7E0 is 1,192 bytes of exact SF2 C
