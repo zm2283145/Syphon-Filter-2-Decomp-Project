@@ -133,14 +133,26 @@ routine hashes are pinned in the function ledger and checked against the
 authenticated archive extraction. The routine's minimum pointer views are
 matching interfaces, not an original type, ownership, or callback-ABI claim.
 
-The other eight proposed mission routines remain unregistered and uncredited
+Seven of the eight proposed mission routines remain unregistered and uncredited
 because complete emissions intersect retained allocations. Their source was
 published separately by `7aedd467` during verification and is retained unchanged;
 its presence in `src/recovered/` does not confer coverage. For example,
 GARAGE FirstAction emits 1,360 bytes for a 1,356-byte function, reaching four
 bytes into the existing flag setter. GARAGE ReferenceAction emits 1,504 bytes
-for 1,496 native bytes, overlapping the proposed destroyed callback; TRAIN2's
-344-byte callback emits 352 bytes into its existing initializer. These are
+for 1,496 native bytes, overlapping the proposed destroyed callback. These are
 not compiler nonmatches: their selected native bytes matched unchanged.
 Nevertheless no padding crop, source/profile retry, paired-function waiver,
 extra data credit, or whole-module completion is accepted.
+
+## December 10 TRAIN2 verification
+
+`iTrain2DamageDestroyedCallback` is now credited for the complete
+`TRAIN2.OVL` interval `[0x7C,0x1D4)` (344 bytes). The authored source from
+`7aedd467` emits exactly 344 bytes and matches every retail byte with the
+pinned `gcc-2.7.2-psx` profile. The earlier 352-byte trial emission reached
+into `Train2Init`; the verified PSX profile has no overlap. The matcher's
+default CDK profile also differs at one instruction. `Train2Init` references
+the callback at its nominal
+`0x8014B9CC` link anchor. The module hash and exact interval hash are pinned
+in the function ledger; the anchor remains an inferred address, not a runtime
+invocation claim.

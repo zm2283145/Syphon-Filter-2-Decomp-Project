@@ -222,6 +222,28 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
+      "name": "iTrain2DamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B9CC",
+      "size": 344,
+      "target_sha256": "0d4681f5491e310896726c493d6d8289979cf47e675f1dac945b9dea08847317",
+      "source_path": "src/recovered/mission_train2_damage_destroyed_callback.c",
+      "target_file": "MISSION/TRAIN2.OVL",
+      "target_file_sha256": "23f90b0da7ed384fce03980cac5ef0988b7164f87db772af3c7d63301d17705e",
+      "target_file_offset": "0x7C",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8",
+        "NPCShortScream": "0x80077948",
+        "npcSetupHooks": "0x80077658",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "SF2Mission_Train2ActorHook": "0x8014B988",
+        "_gp": "0x8011EC64"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "Train2Init",
       "scope": "mission_overlay",
       "address": "0x8014BB24",
