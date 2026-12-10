@@ -4668,3 +4668,24 @@ retail; 1,897 unchanged retail-exact main objects were reused, and report
 generation rechecked every credited target and base ELF against retail.
 ByteMatch CI, all 60 tests, and the library audit passed. SF1 main 3e49f22
 had 1,614 exact functions and 44 unique SF2 byte hits, with zero new.
+
+### Sweep round 48: shared MOVIE callback and INIT briefing setup
+
+SF3 retail overlay opcode shapes identified two further SF2 functions. The
+MOVIE.OVL +0x994 callback `movieDrawDecodedStripOfMovieFrame` is 284 bytes;
+the name is attested in the SF2 prototype `SYPHON.MAP`. INIT.OVL +0x4250
+`InitFunction_04250` is 1,212 bytes of briefing screen setup; its offset
+name is provisional. Both whole-allocation gates passed, with two and one
+retail references respectively. Their source and SF2 symbol mappings live in
+`src/recovered/sf2_movie_draw_decoded_strip.c`,
+`src/recovered/sf2_init_briefing_screen.c`, and
+`config/overlay_functions.json`. Both compile to exact retail bytes under
+gcc-2.7.2-psx; INIT uses assembler `--expand-div` for the divide checks.
+
+The two focused matcher runs passed at 284/284 and 1,212/1,212 bytes. The
+412 previously exact overlay objects were reused unchanged; the report stage
+rechecked every credited target and base ELF against retail. The report now
+credits 159,400 overlay code bytes and 754,948 total code bytes. The SF1 main
+check at 3e49f22 found 44 unique SF2 byte hits and no new match. Another
+SF3 INIT shape candidate at SF2 +0xF1F4 compiled to the expected 1,272-byte
+size but differs in 12 of 318 words, so it receives no credit.

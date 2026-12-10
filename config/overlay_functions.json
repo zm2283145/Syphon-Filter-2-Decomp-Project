@@ -9559,6 +9559,90 @@
       "compiler": "gcc-2.8.1-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
       "evidence": "MOVIE.OVL [0x15E0,0x1670), 144 bytes. The whole-allocation gate confirms the previous return, next entry and three retail references. C reconstructed from SF2 retail disassembly, exact under pinned gcc-2.8.1-psx with no assembler flags. Name is generic because the prototype identity is not established."
+    },
+    {
+      "name": "movieDrawDecodedStripOfMovieFrame",
+      "scope": "movie_overlay",
+      "address": "0x80142AE4",
+      "size": 284,
+      "target_sha256": "25cfa11d533d226c484b1427e777dfc220990126c55c11b1437266462ef39a6f",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x994",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/sf2_movie_draw_decoded_strip.c",
+      "linker_symbols": {
+        "gMovieColorMode": "0x80146720",
+        "StCdInterrupt": "0x800ff11c",
+        "gMovieDrawArea": "0x80147730",
+        "gStripOfMovieDrawArea": "0x80147738",
+        "DecDCTout": "0x801435fc",
+        "DrawSync": "0x800f1384",
+        "LoadImage": "0x800f1598",
+        "gDecodedDataBuffer": "0x801466fc",
+        "gDecodedDataBufferIndex": "0x8014670c",
+        "gDecodedDataSize_LongWords": "0x80147728",
+        "gEndOfFrameFlag": "0x8014671a",
+        "D_8014199C": "0x8014199c"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "Whole-allocation boundary and retail reference gate passed. SF3 counterpart has identical opcode shape; this SF2 source was independently compiled and linked against SF2 retail bytes.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as pads standalone .text to 16 bytes; the four zero bytes are outside the credited retail function."
+      }
+    },
+    {
+      "name": "InitFunction_04250",
+      "scope": "init_overlay",
+      "address": "0x8015CAC8",
+      "size": 1212,
+      "target_sha256": "fa8e75ce3bfc5b58873d1aecc0dc62b800d70e8385682d6cfcd41183ad2132ab",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x4250",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/sf2_init_briefing_screen.c",
+      "linker_symbols": {
+        "InitGlobal_80117478": "0x80114710",
+        "menuValues_80122318": "0x8011f5c8",
+        "gInitHeap": "0x8011ecdc",
+        "menuDisplay": "0x8011f9c4",
+        "D_8015EBA8": "0x80158b4c",
+        "D_8015EA5C": "0x80158a00",
+        "D_8016EB64": "0x80168878",
+        "D_8016EE08": "0x80168ae8",
+        "D_8016F1F8": "0x80168ed8",
+        "D_8016F5E8": "0x801692c8",
+        "D_8016FA08": "0x801696e8",
+        "D_8016FA38": "0x80169718",
+        "D_8016FEE0": "0x80169bc0",
+        "MenuCallee_80062D10": "0x800609a8",
+        "TextAddWindow": "0x800a5b48",
+        "TextSetWindowColor": "0x800a5f90",
+        "sprintf": "0x800f045c",
+        "TextAddString": "0x800a6b7c",
+        "strlen": "0x800f9244",
+        "TextSpriteInitialize": "0x800a5afc",
+        "TextStringLength": "0x800a74b4",
+        "PlasmaInitPalette": "0x800c20f8",
+        "PlasmaInit": "0x800c2460",
+        "MenuPlasmaCallee_800C5168": "0x800c2350",
+        "EGSDisplayAddPoly": "0x800128a4",
+        "EGSDisplayBuildLineF": "0x80012c80",
+        "TitleCallee_80064664": "0x800621c4",
+        "TitleCallee_80064858": "0x800623b8"
+      },
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "Whole-allocation boundary and retail reference gate passed. SF3 counterpart has identical opcode shape; this SF2 source was independently compiled and linked against SF2 retail bytes.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as pads standalone .text to 16 bytes; the four zero bytes are outside the credited retail function."
+      }
     }
   ]
 }
