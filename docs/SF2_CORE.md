@@ -4579,3 +4579,19 @@ MAIN authored C (**652 bytes**, src/recovered/sf2_sweep_round42.c): iAnimateScop
 from the SF2 disassembly. It is a whole allocation exact under plain gcc-2.7.2-psx. SF1 (2baa747) and SF3 (10e9a9a)
 had no new commits to port this round. Near misses parked in docs/HANDOFF_2026-12-07.md: InterfaceSetupGrid,
 INIT InitFunction_0D8E0, ObjectSetLightState and iMovementGobjShouldExitCrawl.
+
+### Sweep round 43: MOVIE.OVL routine
+
+`MovieFunction_1670` at MOVIE.OVL file offset 0x1670 is 140 bytes of authored C
+in `src/recovered/movie_function_1670.c`. The source reconstructs the retail
+control flow and matches exactly with pinned gcc-2.8.1-psx and no assembler
+flags. The name is an offset-based placeholder because a prototype symbol has
+not been established. The whole-allocation gate finds one retail reference and
+validates its neighbours; the recorded PsyQ placement audit reports no
+conflict. SF1 main f0a895b has 1,599 exact functions and 44 unique SF2 byte
+hits, with no unregistered match this round.
+
+The separate `config/overlay_code_scope.json` credit row makes the match
+visible to ByteMatch: MOVIE matched code rises from 3,540 to 3,680 bytes.
+The report was regenerated from the completed exact build artifacts after
+this scope-only change, with every credited unit rechecked against retail.
