@@ -4721,3 +4721,19 @@ The 415 old overlay objects were reused unchanged; report generation
 rechecked every credited target and base ELF. ByteMatch now credits 162,604
 overlay code bytes and 758,152 overall code bytes. SF1 main 4919031 has
 1,616 exact functions and 44 SF2 byte hits, with no new match.
+
+### Sweep round 51: INIT scrim setup
+
+`InitFunction_0C254` at INIT.OVL +0xC254 is 1,120 bytes of exact SF2 C in
+`src/recovered/sf2_init_scrim_setup.c`; the name is provisional. The SF3
+scrim setup has the same 280-instruction shape after removing a final call
+that SF2 lacks. SF2 passes signed -1 to `GameCameraSetScrimFlag`. The
+tracked matcher confirms 1,120/1,120 retail bytes under gcc-2.7.2-psx.
+
+The target has two retail references and no interior entry. Its JR RA/NOP
+ends at +0xC6AC/+0xC6B0; the following function starts at +0xC6B4 with a
+load and then a stack prologue. SF3 identifies the corresponding successor
+at its +0xC920. The 416 unchanged overlay units were reused, and the
+report stage rechecked all credited target and base ELFs. ByteMatch now
+credits 163,724 overlay code bytes and 759,272 overall code bytes. SF1
+main 4919031 yielded no new SF2 match.

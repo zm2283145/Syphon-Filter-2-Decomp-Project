@@ -9710,6 +9710,33 @@
         "bytes": 4,
         "reason": "GNU as pads standalone .text to 16 bytes; four zero bytes are outside the credited retail function."
       }
+    },
+    {
+      "name": "InitFunction_0C254",
+      "scope": "init_overlay",
+      "address": "0x80164ACC",
+      "size": 1120,
+      "target_sha256": "3741d200cfd5e1c4e7a8dafe2e55802e1e5843e3371d10a034ae9ab5f1ecdace",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xC254",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/sf2_init_scrim_setup.c",
+      "linker_symbols": {
+        "LevelGetModel": "0x8002d4b4",
+        "GameCameraCreateScrimAnim": "0x800378c4",
+        "GameCameraSetScrimFlag": "0x80037940",
+        "GameCameraSetScrimFR": "0x80037948",
+        "SetDrawMove": "0x80100200",
+        "gLevData": "0x8011f6e0",
+        "mPMI": "0x80129fcc",
+        "D_8012A16C": "0x8012a16c",
+        "D_80158C38": "0x80158c38",
+        "D_80158C44": "0x80158c44"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL [0xC254,0xC6B4), 1120 bytes. The target has two retail references and no interior entry. It ends with JR RA/NOP at +0xC6AC/+0xC6B0. The next function starts at +0xC6B4 with LUI then a stack prologue; SF3 independently identifies the corresponding successor at +0xC920. The SF2 routine omits the final SF3-only call and passes signed -1 to the scrim flag setter. Exact under gcc-2.7.2-psx."
     }
   ]
 }
