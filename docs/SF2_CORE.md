@@ -4706,3 +4706,18 @@ lists the corresponding 84-byte successor at its +0xF960. The SF2 target
 has one retail reference and no interior entry. The project now credits
 160,672 overlay code bytes and 756,220 overall code bytes. SF1 main 9f24eec
 has 1,615 exact functions and 44 SF2 byte hits, with no new match.
+
+### Sweep round 50: common weapon table loader
+
+`iCmnFileWeaponTable` at INIT.OVL +0x2750 is 1,932 bytes of exact SF2 C in
+`src/recovered/sf2_init_common_weapon_table.c`. The name follows the SF2
+prototype SYPHON.MAP table-loader order. The whole-allocation gate passes
+with one retail reference. Its SF3 counterpart has an identical opcode
+sequence; only two loop-bound constants differ. SF2 caps the table at 34
+weapons, while SF3 caps it at 40. The tracked matcher confirms an exact
+retail build under gcc-2.7.2-psx with `--expand-div`.
+
+The 415 old overlay objects were reused unchanged; report generation
+rechecked every credited target and base ELF. ByteMatch now credits 162,604
+overlay code bytes and 758,152 overall code bytes. SF1 main 4919031 has
+1,616 exact functions and 44 SF2 byte hits, with no new match.

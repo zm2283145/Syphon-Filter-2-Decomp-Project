@@ -9681,6 +9681,35 @@
         "bytes": 8,
         "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
       }
+    },
+    {
+      "name": "iCmnFileWeaponTable",
+      "scope": "init_overlay",
+      "address": "0x8015AFC8",
+      "size": 1932,
+      "target_sha256": "fc35e2aa8237a32e35a1e4e0dd0a7a9ff468ff1a3cf9aeb83e87e560dc0693ff",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x2750",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/sf2_init_common_weapon_table.c",
+      "linker_symbols": {
+        "iLevelDatGetShort": "0x801594f4",
+        "iLevelDatGetLong": "0x80159530",
+        "WeaponSetPreviousNextIDs": "0x80063750",
+        "strlen": "0x800f9244",
+        "gWeaponInfo": "0x8012f624",
+        "spriteInterfaceTable_80168954": "0x80168954"
+      },
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "INIT.OVL [0x2750,0x2EDC), 1932 bytes. Whole-allocation gate PASS with one retail reference. Name attested in SF2 prototype SYPHON.MAP and the init.text table-loader order. SF3 counterpart has identical opcode shape; SF2 caps the weapon count at 34 rather than SF3 40. Exact against SF2 retail under gcc-2.7.2-psx and --expand-div.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as pads standalone .text to 16 bytes; four zero bytes are outside the credited retail function."
+      }
     }
   ]
 }
