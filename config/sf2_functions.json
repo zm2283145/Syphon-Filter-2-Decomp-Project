@@ -44478,6 +44478,58 @@
         "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
       },
       "evidence": "MAIN 0x800AD48C, 1384 bytes; SF2 prototype SYPHON.MAP attests iSaveCreateContinue. One retail reference enters the target and none enters its interior. The JR RA/NOP at 0x800AD9EC/0x800AD9F0 ends it; owned SaveRestoreContinue starts at 0x800AD9F4 with a load before its stack prologue. SF2 omits the SF3-only null-player guard and has smaller save-record offsets with 100 NPC and 130 object limits. Exact SF2 retail match under gcc-2.7.2-psx."
+    },
+    {
+      "name": "sf_func_8007DC80",
+      "scope": "main_core",
+      "address": "0x8007DC80",
+      "size": 1480,
+      "target_sha256": "93cae628296ade912f3a631aab310ae76936e1a70778d98bf9207e255f386b57",
+      "source_path": "src/recovered/sf2_npc_path_mode_action.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=D_80121BFC,D_8012D9B8,D_8012246C,D_80121C00,sf2_path_case5_enabled"
+      ],
+      "linker_symbols": {
+        "D_8012D79C": "0x8012a574",
+        "D_80117CD0": "0x80114fc0",
+        "D_80121BFC": "0x8011eef8",
+        "D_80117BF0": "0x80114ee0",
+        "D_80117C24": "0x80114f14",
+        "D_80117C74": "0x80114f64",
+        "D_8012D9B8": "0x8012a778",
+        "D_80117CA8": "0x80114f98",
+        "D_8012246C": "0x8011f71c",
+        "D_80137C38": "0x801340b4",
+        "D_80121C00": "0x8011eefc",
+        "D_80137C48": "0x801340c4",
+        "D_80117D54": "0x80115044",
+        "D_80117D2C": "0x8011501c",
+        "D_80117D0C": "0x80114ffc",
+        "func_8007C664": "0x8007a0d8",
+        "func_8007B83C": "0x800792c8",
+        "func_8007C408": "0x80079e7c",
+        "func_8007EF84": "0x8007c9d8",
+        "func_8007EB8C": "0x8007c5e0",
+        "func_8007EBEC": "0x8007c640",
+        "func_8007E8B8": "0x8007c30c",
+        "func_80027D88": "0x800273dc",
+        "func_8007E7FC": "0x8007c284",
+        "func_800801B4": "0x8007dc08",
+        "D_801225E0": "0x8011F890",
+        "D_80117CE4": "0x80114FD4",
+        "sf2_path_case5_enabled": "0x8012B02C",
+        "_gp": "0x8011EC64"
+      },
+      "rdata_address": "0x8010A880",
+      "rdata_sha256": "f386b45a2c530dcd791b1ffae8eff2bc17971a442bb3ee71632edfd4d1e107f6",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
+      },
+      "evidence": "MAIN 0x8007DC80, 1480 bytes. The whole-allocation gate passes with two retail references and no interior entry. The SF3 counterpart has the same opcode shape except for five SF2-only case-5 guard instructions. SF2 requires the halfword at 0x8012B02C before selecting that action and writes entity type 0x16 where SF3 writes 0x1F. The 40-byte jump table at 0x8010A880 also matches retail exactly. Exact SF2 retail match under gcc-2.7.2-psx with the listed assembler flags."
     }
   ]
 }

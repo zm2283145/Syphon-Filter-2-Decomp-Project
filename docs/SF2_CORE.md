@@ -4789,6 +4789,22 @@ rechecked all credited target and base ELFs. ByteMatch now credits 601,028
 MAIN code bytes and 764,752 overall code bytes. SF1 main 609f6c3 has
 1,617 exact functions and 44 SF2 byte hits, with no new match.
 
+### Sweep round 56: MAIN NPC path-mode selector
+
+`sf_func_8007DC80` at MAIN 0x8007DC80 is 1,480 bytes of exact SF2 C in
+`src/recovered/sf2_npc_path_mode_action.c`. Its SF3 counterpart supplied
+the shared nine-way NPC path-mode selection flow. SF2 adds a halfword guard
+at 0x8012B02C before choosing the case-5 action and writes entity type
+0x16 where SF3 writes 0x1F. All calls and data references resolve to SF2
+retail. The 40-byte jump table at 0x8010A880 also matches retail exactly.
+
+The whole-allocation gate passes with two retail references and no interior
+entry. The tracked matcher confirms 1,480/1,480 bytes under gcc-2.7.2-psx.
+The 1,902 unchanged MAIN units were reused, and report generation rechecked
+every credited target and base ELF. ByteMatch now credits 602,508 MAIN code
+bytes and 766,232 overall code bytes. SF1 main 2828249 has 1,620 exact
+functions and 44 SF2 byte hits, with no new match.
+
 ### Sweep round 54: MAIN game-frame dispatcher
 
 `sf_func_8002A7E0` at MAIN 0x8002A7E0 is 1,192 bytes of exact SF2 C
