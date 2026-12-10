@@ -4689,3 +4689,20 @@ credits 159,400 overlay code bytes and 754,948 total code bytes. The SF1 main
 check at 3e49f22 found 44 unique SF2 byte hits and no new match. Another
 SF3 INIT shape candidate at SF2 +0xF1F4 compiled to the expected 1,272-byte
 size but differs in 12 of 318 words, so it receives no credit.
+
+### Sweep round 49: shared INIT camera setup
+
+The 12 trial differences for INIT.OVL +0xF1F4 all came from the later SF2
+camera fields sitting 0x4C bytes earlier than in SF3. Correcting the camera
+layout produces a 1,272/1,272 retail byte match in
+`src/recovered/sf2_init_camera_setup.c`. Its `InitFunction_0F1F4` name is
+based on the SF2 file offset because no prototype name is established. The
+tracked matcher confirms exact code under gcc-2.7.2-psx and `--expand-div`.
+
+The apparent next-boundary warning was a leaf function at +0xF6EC with no
+stack prologue. The 1,272-byte target ends with JR RA/NOP at +0xF6E4/+0xF6E8;
+the 84-byte leaf ends with JR RA/NOP at +0xF738/+0xF73C. SF3 independently
+lists the corresponding 84-byte successor at its +0xF960. The SF2 target
+has one retail reference and no interior entry. The project now credits
+160,672 overlay code bytes and 756,220 overall code bytes. SF1 main 9f24eec
+has 1,615 exact functions and 44 SF2 byte hits, with no new match.
