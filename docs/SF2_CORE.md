@@ -4646,3 +4646,25 @@ All 412 overlay source functions rebuilt exactly. ByteMatch MENU matched code
 rises from 28,068 to 30,736 bytes; overall overlay matched code rises from
 155,236 to 157,904 bytes. ByteMatch CI, all 60 tests, and the library
 placement audit passed.
+
+### Sweep round 47: shared floor collision quad in MAIN
+
+`sf_func_800B6A58` is 1,200 bytes of exact C in
+`src/recovered/sf2_object_floor_quad.c`. The SF3 retail counterpart
+`sf_func_800B9C64` has the same 300-opcode sequence; its three referenced
+globals were mapped to SF2 addresses. The whole-allocation gate passes with
+one retail reference. The next owned function,
+`iFaceCollisionFirstPass_Human`, begins exactly at 0x800B6F08. The source
+matches SF2 retail under gcc-2.7.2-psx with `--dont-force-G0`, with no inline
+assembly or register hints. The name remains address based because no
+prototype symbol has been established. The library placement audit passes.
+
+The SF3 `iSniperUpdateMode` source was also trialed against SF2 MAIN
+0x80048588. The adjusted C is 1,420 bytes against SF2's 1,432-byte whole
+allocation, so it remains in ignored scratch with no ByteMatch credit.
+ByteMatch MAIN matched code rises from 594,348 to 595,548 bytes and overall
+matched code from 752,252 to 753,452 bytes. The new unit rebuilt against SF2
+retail; 1,897 unchanged retail-exact main objects were reused, and report
+generation rechecked every credited target and base ELF against retail.
+ByteMatch CI, all 60 tests, and the library audit passed. SF1 main 3e49f22
+had 1,614 exact functions and 44 unique SF2 byte hits, with zero new.

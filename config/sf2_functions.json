@@ -43903,6 +43903,25 @@
       "evidence": "MAIN 0x800B5728, 1164 bytes; SYPHON.MAP name iCollisionGetIntersectSphere2FacePlane. Whole allocation: the previous (unmatched) routine ends with jr ra/nop at 0x800B5724, just before the entry; the next routine iCollisionGetIntersectSphere2Face at 0x800B5BB4 is owned, no pad; referenced once, no outside branches into its interior. Port of the matched SF3 routine (SF3 src/recovered/i_collision_get_intersect_sphere2_face_plane.c, 1164 bytes) re-targeted to SF2 with the same instruction shape; callees EGSMathFIXMul and EGSMathFIXDiv. Exact under gcc-2.7.2-psx with --expand-div for the position divide traps; no register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 3/291 words)."
     },
     {
+      "name": "sf_func_800B6A58",
+      "scope": "main_core",
+      "address": "0x800B6A58",
+      "size": 1200,
+      "target_sha256": "94ff9a565d00df07e44f003f0a5476b2843ac5296bfef9b3898edc7532946a71",
+      "source_path": "src/recovered/sf2_object_floor_quad.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8013C158": "0x8013C158",
+        "D_8013C188": "0x8013C188",
+        "D_8011FA20": "0x8011FA20",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "MAIN 0x800B6A58, 1200 bytes; whole-allocation gate PASS with one retail reference. The previous routine ends in jr ra/nop just before this entry; the next owned iFaceCollisionFirstPass_Human starts at 0x800B6F08 with no pad and no outside branch into this interior. Port of SF3 sf_func_800B9C64 after mapping the three globals to SF2 retail: all 300 opcode positions align. Exact under gcc-2.7.2-psx with --dont-force-G0, no inline assembly or register hints. Name remains address based because a prototype name has not been established."
+    },
+    {
       "name": "iFaceCollisionFirstPass_Human",
       "scope": "main_core",
       "address": "0x800B6F08",
@@ -43915,7 +43934,7 @@
         "gGobjArray": "0x8011EEFC",
         "iCollisionAugmentBox": "0x800B3F60"
       },
-      "evidence": "MAIN 0x800B6F08, 1984 bytes; SYPHON.MAP name iFaceCollisionFirstPass_Human. Whole allocation: the previous (unmatched) routine ends with jr ra/nop just before the entry; the next routine iCollisionCopy_tEGSAnimFace_To_tEGSFace at 0x800B76C8 is owned, no pad; referenced once, no outside branches into its interior. Port of the matched SF3 routine with NULL spelled ((void *)0) and SF3's nested auto inline tri/quad tests. Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 0/496 words)."
+      "evidence": "MAIN 0x800B6F08, 1984 bytes; SYPHON.MAP name iFaceCollisionFirstPass_Human. Whole allocation: the previous matched sf_func_800B6A58 ends with jr ra/nop just before the entry; the next routine iCollisionCopy_tEGSAnimFace_To_tEGSFace at 0x800B76C8 is owned, no pad; referenced once, no outside branches into its interior. Port of the matched SF3 routine with NULL spelled ((void *)0) and SF3's nested auto inline tri/quad tests. Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 0/496 words)."
     },
     {
       "name": "UpdateScenery",
