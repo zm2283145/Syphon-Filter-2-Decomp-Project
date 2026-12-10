@@ -44250,6 +44250,24 @@
         "rsin": "0x800F6574"
       },
       "evidence": "MAIN 0x80059FD4, 1456 bytes; SYPHON.MAP name iInterfaceUpdatePointers (the prototype map places it directly before iAddTargetCursor, as in retail). Whole allocation: the preceding unowned routine ends with jr ra/nop at 0x80059FCC; the next routine iAddTargetCursor at 0x8005A584 is owned, no pad; no outside branches into its interior. Fresh C authored from the SF2 retail control flow (no SF1/SF3 matched body). The packed XY adds use the repo's nested auto-inline XYAdd form; the first two pointer stores are struct-member stores and e is held in a $4 local register variable, both reproducing retail scheduling; abs() is the gcc builtin expansion. Exact under gcc-2.7.2-psx with --expand-div (retail carries the divide-by-zero and overflow break traps; the same flag is used by existing rows); no inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 4/364 words, LIBHMD)."
+    },
+    {
+      "name": "iCameraSeekToTarget",
+      "scope": "main_core",
+      "address": "0x8003009C",
+      "size": 1800,
+      "target_sha256": "762081f7e08f05a6b375c2aa34e1ec03e2f7ce71cfabb36717467eae333a41c5",
+      "source_path": "src/recovered/sf2_sweep_round41.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SfCamSpringScalar": "0x801282FC",
+        "SfCamSpringVector": "0x8012832C",
+        "seekToTarget": "0x800307A4",
+        "seekToXYZTarget": "0x80030BBC",
+        "seekToXZTarget": "0x80030910"
+      },
+      "evidence": "MAIN 0x8003009C, 1800 bytes; January SYPHON.MAP name iCameraSeekToTarget (same 0x708-byte span, directly before seekToTarget as in retail). Whole allocation: the previous routine ends with jr ra/nop at 0x80030094; the next routine seekToTarget at 0x800307A4 is owned, no pad. Ported from SF1's exact sub_8001A0A4 (SF1 0x8001A0A4, same instruction stream once relocations are masked); the spring scratch blocks are the BSS records at 0x801282FC (scalar) and 0x8012832C (vector). Exact under plain gcc-2.7.2-psx; no inline asm."
     }
   ]
 }

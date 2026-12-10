@@ -4551,3 +4551,24 @@ The packed XY adds use the repo's nested `auto inline` helper form, and one loca
 no inline asm. The routine covers its whole allocation (the previous routine ends at 0x80059FCC; the next,
 `iAddTargetCursor` at 0x8005A584, is owned with no pad), and the masked PsyQ 4.4 library scan finds no SDK
 code (best 4/364 words, LIBHMD).
+
+### Sweep round 41: six authored INIT routines, four cross-game ports
+
+INIT.OVL authored C (**4,332 bytes**, `src/recovered/overlay_sweep_round41.c`), each a whole allocation
+identified by file offset and SHA-256, exact under plain gcc-2.7.2-psx:
+`RestoreSubobjectives` (0x5470, 652 B), `ObjectRaiseTopOfBoxIfTooShort` (0x5C70, 512 B),
+`InitFunction_0B198` (0xB198, 816 B), `InitFunction_0EE94` (0xEE94, 808 B), `ShadowCreateTexture`
+(0xF740, 360 B) and `InitFunction_085EC` (0x85EC, 272 B) were written from the SF2 disassembly.
+`iInterfaceCreateMultiplayer` (0xC970, 912 B) is ported from SF3's exact INIT `InitFunction_0CBEC`.
+January SYPHON.MAP names are used only where the span size and neighbour order agree; the rest keep
+offset-based `InitFunction_` names. `InitFunction_085EC` reproduces an inlined retail helper with a GNU nested
+inline function.
+
+MAIN authored C (**1,800 bytes**, `src/recovered/sf2_sweep_round41.c`): `iCameraSeekToTarget` (0x8003009C), ported
+from SF1's exact `sub_8001A0A4`. The January map gives the same 0x708-byte span directly before `seekToTarget`.
+The spring scratch blocks link to the BSS records at 0x801282FC (scalar) and 0x8012832C (vector).
+
+MOVIE.OVL authored C (**1,112 bytes**, same source file), both ported from matched SF3 MOVIE routines at the
+same offsets: `movieGetFrameFromStream` (0x66C, 528 B, `--expand-div` for the retail `break 7` divide check) and
+`MovieOpen` (0xD10, 584 B). The other three peer-shape hits in MOVIE (0x14AC, 0x14CC, 0x1824) are whole PsyQ
+library bodies (LIBC2/LIBCD/LIBGPU masked scans) and stay out of authored credit.
