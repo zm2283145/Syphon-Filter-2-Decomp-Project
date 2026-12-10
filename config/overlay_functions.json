@@ -9468,6 +9468,29 @@
       "compiler": "gcc-2.8.1-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
       "evidence": "MOVIE.OVL [0x1670,0x16FC), 140 bytes. The whole-allocation gate confirms the previous return, next entry and one retail reference. C reconstructed from SF2 retail disassembly, exact under pinned gcc-2.8.1-psx with no assembler flags. Name is generic because the prototype identity is not established."
+    },
+    {
+      "name": "MovieFunction_15E0",
+      "scope": "movie_overlay",
+      "address": "0x80143730",
+      "size": 144,
+      "target_sha256": "ae09736ad4e5398d6d0c941b024b2e5fa18df2672c1e2b58697d44ce130eecf3",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x15E0",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/movie_function_15e0.c",
+      "linker_symbols": {
+        "D_80146848": "0x80146848",
+        "D_80146878": "0x80146878",
+        "MovieCallee_8014384C": "0x8014384C",
+        "D_80146840": "0x80146840",
+        "D_80146844": "0x80146844",
+        "D_80146870": "0x80146870"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.8.1-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "MOVIE.OVL [0x15E0,0x1670), 144 bytes. The whole-allocation gate confirms the previous return, next entry and three retail references. C reconstructed from SF2 retail disassembly, exact under pinned gcc-2.8.1-psx with no assembler flags. Name is generic because the prototype identity is not established."
     }
   ]
 }

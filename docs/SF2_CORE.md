@@ -4595,3 +4595,17 @@ The separate `config/overlay_code_scope.json` credit row makes the match
 visible to ByteMatch: MOVIE matched code rises from 3,540 to 3,680 bytes.
 The report was regenerated from the completed exact build artifacts after
 this scope-only change, with every credited unit rechecked against retail.
+
+### Sweep round 44: adjacent MOVIE.OVL routine
+
+`MovieFunction_15E0` at MOVIE.OVL file offset 0x15E0 is a further 144 bytes of
+authored C in `src/recovered/movie_function_15e0.c`. Its name is an offset-based
+placeholder. A reconstruction from SF2 retail disassembly matches byte-for-byte
+under pinned gcc-2.8.1-psx with no assembler flags. The whole-allocation gate
+finds three retail references and validates both neighbours; the recorded
+PsyQ placement audit reports no conflict. Its `config/overlay_code_scope.json`
+row credits the routine to ByteMatch separately from the source ledger.
+The MOVIE matched-code total rises from 3,680 to 3,824 bytes. All 410 overlay
+source routines rebuilt exactly, ByteMatch CI and 60 tests passed. SF1 main
+9c0426b has 1,600 exact functions and 44 unique SF2 byte hits, with zero
+unregistered matches after this round.
