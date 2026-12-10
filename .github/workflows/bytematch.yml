@@ -14,7 +14,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PS1 assembler and linker
-        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+        # The runner's Microsoft package source can return 403; these packages
+        # come from Ubuntu, so update only the stock Ubuntu source.
+        run: |
+          sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          sudo apt-get install -y -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- cpp binutils-mipsel-linux-gnu
       - name: Validate matching tool guards
         run: python -m unittest discover -s tests
       - name: Rebuild shared SF1/SF2 routines from C
@@ -109,7 +113,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PS1 assembler and linker
-        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+        run: |
+          sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          sudo apt-get install -y -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- cpp binutils-mipsel-linux-gnu
       - name: Rebuild ${{ matrix.version }} routines from C at regional addresses
         run: python regional/verify.py --build ${{ matrix.version }}
       - name: Validate ${{ matrix.version }} report and provenance
