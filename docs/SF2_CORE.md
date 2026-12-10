@@ -4503,3 +4503,22 @@ allocation. None use register hints or volatile, and the masked PsyQ 4.4 library
 
 - The main-code total is **538,908** bytes (about 64.518%), and the overlay-code total is unchanged at
   **147,752** bytes.
+
+### Sweep round 37: nineteen MAIN routines
+
+MAIN authored C (**28,184 bytes**, `src/recovered/sf2_sweep_round37.c`), all under gcc-2.7.2-psx with the
+per-row assembler flags recorded in the manifest (`--dont-force-G0 -G8`, `--expand-div` only where retail
+has divide traps, `--absolute-externs` for lui/addiu globals). Fourteen are ports of matched SF3 source
+re-targeted to SF2 offsets, globals and callees: `iGameCameraCut`, `PhysicsCalculateInitialVelocityForTrajectory`,
+`ParticleFireShow`, `ParticleGlassPaneWall`, `ParticleUpdate`, `NPCPickNPCTarget`, `NPCGenerate`,
+`iCollisionGobjUpdateRotation`, `iCollisionGobjBasicUpdate_PathLegUpdate`, `iCollisionGobjBasicUpdate_Floor`,
+`iFaceCollisionFirstPass_Camera`, `iCollisionGetIntersectSphere2FacePlane`, `iFaceCollisionFirstPass_Human`
+and `UpdateScenery`. Five are written from the SF2 disassembly: `NPCPointIQ` (0x8007A240),
+`CAMERAObjDispatch` (0x80038DD0, with its jump-table rodata; one documented local register hint plus an
+empty asm use that emit no instructions), `GTELOSLoop` (0x80099018, the matched SF1 routine as a skeleton and
+the shared scratchpad asm call), `ParticleStart` (0x8006D758, bitfield colour word) and
+`NPCPutFireOnNPCMove` (0x80079780). The last was mislabelled `NPCPutFireOnNPCHide` by the twin list:
+`NPCPutFireOnNPCHide` already owns 0x800796D8 (168 bytes, ending at this entry), the existing linker
+symbols name 0x80079780 `NPCPutFireOnNPCMove`, and SYPHON.MAP orders Show, Hide, Move,
+NPCDeadContactTheLiving the same way. Five J/JAL callers all target the entry. Each covers its whole
+allocation, and the masked PsyQ 4.4 library scan finds no SDK code.
