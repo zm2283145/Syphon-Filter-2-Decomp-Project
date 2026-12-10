@@ -4805,6 +4805,31 @@ every credited target and base ELF. ByteMatch now credits 602,508 MAIN code
 bytes and 766,232 overall code bytes. SF1 main 2828249 has 1,620 exact
 functions and 44 SF2 byte hits, with no new match.
 
+### Sweep round 59: MENU and TRAIN2 overlay code
+
+`menu_063D0` is 140 bytes of exact C at retail `BIN/MENU.OVL` offset
+`0x63D0` (inferred link address 0x80148520). The whole-allocation gate has
+one reference and no interior entry. It lies between `menu_06204` and
+`menu_0645C`. The name remains offset based because the prototype MAP does
+not establish a retail symbol. `src/recovered/sf2_menu_map_availability.c`
+rebuilds all 35 instruction words under gcc-2.7.2-psx. The exact row is in
+`config/overlay_functions.json` and the credited interval is in
+`config/overlay_code_scope.json`.
+
+`iTrain2DamageDestroyedCallback` is 344 bytes of exact C at retail
+`MISSION/TRAIN2.OVL` offset `0x7C`, nominal link anchor 0x8014B9CC. Its
+source already existed in `src/recovered/mission_train2_damage_destroyed_callback.c`;
+the manifest needed the explicit gcc-2.7.2-psx profile. The interval ends
+at 0x1D4, where `Train2Init` begins and references the callback. The full
+mission matcher confirms 188/188 exact routines and 36,948 bytes.
+
+The tracker report was regenerated from retail-verified units and credits
+767,568/1,102,168 code bytes (69.64165%): 603,360 MAIN and 164,208 overlay
+code bytes. Overlay data stays 207,218/207,312. SF1 main `4fdf0ee`
+has 1,627 exact functions, 44 unique SF2 byte hits, and no new reusable
+byte-identical function. The MENU and TRAIN2 source matches are SF2-specific
+and do not depend on that peer result.
+
 ### Sweep round 57: MAIN object lighting state
 
 `ObjectSetLightState` at MAIN 0x80047650 is 852 bytes of exact SF2 C in
