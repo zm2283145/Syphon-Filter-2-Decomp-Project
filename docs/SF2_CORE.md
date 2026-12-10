@@ -4529,3 +4529,14 @@ MAIN authored C (**1,020 bytes**, `src/recovered/sf2_sweep_round38.c`), written 
 (no SF1/SF3 matched body exists): `iEGSLensFlareCalculatePositionsAndRegisterInDisplay` (0x800BEB28). It is
 exact under plain gcc-2.7.2-psx with no assembler flags, register hints or inline asm, covers its whole
 allocation, and the masked PsyQ 4.4 library scan finds no SDK code (best 4/255 words, LIBHMD).
+
+### Sweep round 39: iCollisionGobjGrabEdgeInitCallback, iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses
+
+MAIN authored C (**2,516 bytes**, `src/recovered/sf2_sweep_round39.c`), written from the SF2 disassembly
+(no SF1/SF3 matched body exists): `iCollisionGobjGrabEdgeInitCallback` (0x80090AEC, 1,080 bytes) and
+`iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses` (0x800BE58C, 1,436 bytes). Both are exact
+under gcc-2.7.2-psx. The lens-flare routine uses `--expand-div` because retail keeps the divide trap
+checks (the same authenticated setting already used by 82 rows); it uses no register hints or inline asm.
+Both cover their whole allocations, neighbour boundaries are contiguous, and the masked PsyQ 4.4 library
+scan finds no SDK code. The lens-flare callee at 0x80022BD0 is linked as `EGSMath_VectorFuzzyModulus`
+without gaining recovered-C credit.
