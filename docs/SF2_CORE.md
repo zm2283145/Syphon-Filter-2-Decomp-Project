@@ -4540,3 +4540,14 @@ checks (the same authenticated setting already used by 82 rows); it uses no regi
 Both cover their whole allocations, neighbour boundaries are contiguous, and the masked PsyQ 4.4 library
 scan finds no SDK code. The lens-flare callee at 0x80022BD0 is linked as `EGSMath_VectorFuzzyModulus`
 without gaining recovered-C credit.
+
+### Sweep round 40: iInterfaceUpdatePointers
+
+MAIN authored C (**1,456 bytes**, `src/recovered/sf2_sweep_round40.c`), written from the SF2 disassembly
+(no SF1/SF3 matched body exists): `iInterfaceUpdatePointers` (0x80059FD4). It is exact under gcc-2.7.2-psx
+with `--expand-div` (retail keeps the divide trap checks; an authenticated setting used by existing rows).
+The packed XY adds use the repo's nested `auto inline` helper form, and one local register-variable hint
+(`$4`, documented in the source) reproduces retail register choice; it emits no instructions and there is
+no inline asm. The routine covers its whole allocation (the previous routine ends at 0x80059FCC; the next,
+`iAddTargetCursor` at 0x8005A584, is owned with no pad), and the masked PsyQ 4.4 library scan finds no SDK
+code (best 4/364 words, LIBHMD).
