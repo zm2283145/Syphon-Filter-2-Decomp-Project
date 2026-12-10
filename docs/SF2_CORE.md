@@ -4107,7 +4107,8 @@ matching words).
   main179 hold), `EGSMath_VectorModulus` / `EGSMath_VectorFuzzyModulus`
   (closed modulus191 hold), the `EGSFrame*` rows (closed), and the
   layout-blocked `SysStopMovie` (0x8002BE68) and
-  `iMovementGobjUpdateCollisionLowestFrame` (0x80066CD4).
+  `iMovementGobjUpdateCollisionLowestFrame` (0x80066CD4). `SysStopMovie` alone
+  was later matched in sweep round 36; 0x80066CD4 remains held.
 - The main-code total is **451,108** bytes (about 54.007%) and the
   overlay-code total is unchanged at **77,020** bytes.
 
@@ -4196,6 +4197,11 @@ recorded is now zero fill only (**3,460 C bytes**):
 - These rows and the seven round-15 rows carry the explicit
   `unowned_alignment_pad` flag where they have fill (13 rows).
 - `EGSDisplaySortHMD`, `SysStopMovie` (0x8002BE68) and 0x80066CD4 stay closed.
+  Later note (sweep round 36): this single routine, `SysStopMovie`, was later
+  matched exactly under gcc-2.7.2-psx (`src/recovered/sf2_sweep_round36.c`).
+  Its closure was layout-only: the production build has no section padding and
+  `SysStartLevel` (0x8002BE3C, 44 bytes) and `SysPlayMovieCB` (0x8002C0BC)
+  abut it exactly. `EGSDisplaySortHMD` and 0x80066CD4 stay closed.
 
 MAIN authored C from `claude/sf2-match-main` (**4,600 bytes**,
 `src/recovered/sf2_claude_main_r9.c` and `_r10.c`): `GameSysMoveOther`

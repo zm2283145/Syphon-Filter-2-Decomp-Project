@@ -43417,6 +43417,116 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "MAIN 0x80041DE4, 1128 bytes. Whole allocation: the previous routine BFCompNZ (0x80041D98) ends with jr ra/nop just before the entry; the next routine CASGetAnimSequence at 0x8004224C is owned, no pad; referenced once, no outside branches into its interior. SF1's counterpart (SCUS_942.40 0x80027E50) is unnamed there and no SF3 name fits, so it keeps its address name. Fresh C authored from the retail control flow. Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 11/282 words, LIBC2)."
+    },
+    {
+      "name": "SysStopMovie",
+      "scope": "main_core",
+      "address": "0x8002BE68",
+      "size": 596,
+      "target_sha256": "92e0970fd59af9b00216a13b4f0d2ea200959065b2347ed16d0d4b680a5b2695",
+      "source_path": "src/recovered/sf2_sweep_round36.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gMovieInfo,gTexturePageMap,gCameraArray"
+      ],
+      "linker_symbols": {
+        "EGSDeviceGraphicsSetColorMode": "0x80021780",
+        "EGSDeviceGraphicsSetResolution": "0x800217C0",
+        "EGSDisplayDeleteMovie": "0x80012794",
+        "EGSDisplayFlush": "0x80014E40",
+        "EGSDisplayMovieMalloc": "0x80015510",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "FadeCB": "0x8002BDDC",
+        "GameSysEOL": "0x8002C95C",
+        "InterfaceForceOff": "0x800579AC",
+        "InterfaceSetDoneCallback": "0x80057D50",
+        "InterfaceSetMode": "0x800609A8",
+        "MovieClose": "0x801434E0",
+        "StreamSynchronous": "0x800A3ED0",
+        "StreamVramPage": "0x800A212C",
+        "SysPostMessage": "0x8002AC88",
+        "SysSoundGetMasterVolume": "0x8008CCB8",
+        "SysSoundSetMasterVolume": "0x8008CC70",
+        "SysStatePop": "0x8002BC80",
+        "UnpauseTerrainStream": "0x800A4A70",
+        "_gp": "0x8011EC64",
+        "gCameraArray": "0x80120900",
+        "gMovieInfo": "0x801279A8",
+        "gSysMovieDoneCallback": "0x8011EE98",
+        "gSystemState": "0x8011EE90",
+        "gTexturePageMap": "0x80136B4C"
+      },
+      "evidence": "MAIN 0x8002BE68, 596 bytes; SYPHON.MAP name SysStopMovie. Whole allocation: the previous routine SysStartLevel (0x8002BE3C, 44 bytes) ends with jr ra/nop just before the entry; the next routine SysPlayMovieCB at 0x8002C0BC is owned, no pad; 8 references (calls and the movie-stop callback pointer), no outside branches into its interior. This address was earlier withheld as layout-blocked because older padded build images let earlier allocations reach into its prologue; the production build links without section padding and both neighbours abut exactly, so that closure no longer applies. SF2 hand draft (cf. SF3 src/recovered/sys_stop_movie.c). Exact under gcc-2.7.2-psx with gp-relative small data (--dont-force-G0 -G8; gSystemState and gSysMovieDoneCallback) and gMovieInfo, gTexturePageMap and gCameraArray addressed absolutely; the asm label sState binds gSystemState. Masked PsyQ 4.4 library scan: not SDK code (best 1/149 words)."
+    },
+    {
+      "name": "iJoystickUpdateTargetAngle",
+      "scope": "main_core",
+      "address": "0x80053664",
+      "size": 1348,
+      "target_sha256": "ab35fd5d495098f08b3c21600ef5163258207a155f27cd4c20c9db0cb3564347",
+      "source_path": "src/recovered/sf2_sweep_round36.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002F208",
+        "CameraShiftTarget": "0x8002F284",
+        "_gp": "0x8011EC64",
+        "iJoystickResetRotationInfo": "0x800542EC",
+        "iJoystickUpdateRotationInfo": "0x8005435C"
+      },
+      "evidence": "MAIN 0x80053664, 1348 bytes; SYPHON.MAP name iJoystickUpdateTargetAngle. Whole allocation: the previous routine iJoystickHandleTransitionToCameraBehindTheBack (0x80053598, 204 bytes) ends just before the entry; the next routine iJoystickAdjustCameraPitchAndDistance at 0x80053BA8 is owned, no pad; referenced once, no outside branches into its interior. Port of the matched SF3 routine with SF2 callee names (CameraSetTarget, CameraShiftTarget, iJoystickResetRotationInfo, iJoystickUpdateRotationInfo) and SF2's joystick block offsets +0xDC/+0xE0 (SF3 +0xF4/+0xF8); a GNU nested auto inline helper reproduces the inlined angle wrap. Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 3/337 words)."
+    },
+    {
+      "name": "ParticleDisplayPolyWorld",
+      "scope": "main_core",
+      "address": "0x800760B4",
+      "size": 1112,
+      "target_sha256": "cc19c294f52357132907a235cb0ebd2b3293c43d41bc4713a79dc4b3bf2f6cfc",
+      "source_path": "src/recovered/sf2_sweep_round36.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "ParticleFree": "0x8006CB4C",
+        "ParticleUpdateMovement": "0x80074DA0",
+        "_gp": "0x8011EC64",
+        "cosTable": "0x8013330C",
+        "gCameraArray": "0x80120900",
+        "gSystemTick": "0x8011F668"
+      },
+      "evidence": "MAIN 0x800760B4, 1112 bytes; SYPHON.MAP name ParticleDisplayPolyWorld. Whole allocation: the preceding excluded ParticleTransformWorldToScreen runtime slot and its epilogue end just before the entry; the next routine ParticleUpdateTracer at 0x8007650C is owned, no pad; referenced once (particle display table), no outside branches into its interior. Port of the matched SF3 routine with SF2's particle next pointer at +0x0C (SF3 +0x1C) and the camera flag read from gCameraArray+6. Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 3/278 words)."
+    },
+    {
+      "name": "PICKUPObjDispatch",
+      "scope": "main_core",
+      "address": "0x800AC9E0",
+      "size": 1428,
+      "target_sha256": "6cca3c4e33b82b2cea5a06530146784de0b2ba49331951a2037ce54dee2d80c4",
+      "source_path": "src/recovered/sf2_sweep_round36.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "ObjectIDGetPosition": "0x80043F24",
+        "ObjectRefMultiSYSPOSTMSG4Ex": "0x80045EB4",
+        "PICKUPObjInit": "0x801612F4",
+        "PickupItemFromCrateComplete": "0x800ABB68",
+        "PickupObjectAddUseStrings": "0x800AB6F8",
+        "PickupObjectTake": "0x800AC0F0",
+        "SysPostMessage": "0x8002AC88",
+        "UseAddUseString": "0x800AAB28",
+        "UseRemoveUseString": "0x800AAC78",
+        "UseStringAlreadyInList": "0x800AA594",
+        "_gp": "0x8011EC64",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gameObjectsModelInfo": "0x8011F59C",
+        "iPickupAutomaticActionMsgHandler": "0x800AC890"
+      },
+      "evidence": "MAIN 0x800AC9E0, 1428 bytes; SYPHON.MAP name PICKUPObjDispatch. Whole allocation: the previous routine iPickupAutomaticActionMsgHandler (0x800AC890, 336 bytes) ends just before the entry; the next routine SaveReturnToSOL at 0x800ACF74 is owned, no pad; 3 references, no outside branches into its interior. Port of the matched SF3 routine with SF2 MAP callee names (PICKUPObjInit is the INIT.OVL routine at 0x801612F4) and SF2's use-string action 0x22 (SF3 0x28); asm-label aliases bind the object tables and three callees whose recovered.h prototypes differ. Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 3/357 words)."
     }
   ]
 }
