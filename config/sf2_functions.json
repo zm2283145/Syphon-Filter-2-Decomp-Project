@@ -44328,6 +44328,42 @@
         "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function."
       },
       "evidence": "MAIN 0x80055728, 1316 bytes; whole-allocation gate PASS with one retail reference and no interior entry. SF2 prototype SYPHON.MAP names JoystickGobjTurn. SF3 retail counterpart has identical opcode shape. SF2 loads the controller pointer at +0xDC instead of SF3 +0xF4. Exact SF2 retail match under gcc-2.7.2-psx with assembler -G8."
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "scope": "main_core",
+      "address": "0x80073C54",
+      "size": 1588,
+      "target_sha256": "1bac77b2fc3d3bf8773daaa94bfb7b577201188784cbc15fc32f3a28e3d9070e",
+      "source_path": "src/recovered/sf2_particle_glass_pane_ceiling.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002d3a8",
+        "ParticleFindFloor": "0x80071e58",
+        "particleMakeMask": "0x80072da0",
+        "rand": "0x800f41f0",
+        "ParticleInitEmitterMask": "0x8006d284",
+        "ParticleInitAngle": "0x8006d4c0",
+        "ParticleInitLifeColor": "0x8006d4ec",
+        "ParticleInitDirection": "0x8006d6b4",
+        "ParticleStart": "0x8006d758",
+        "ParticleBuildGlass": "0x80072ad4",
+        "D_80114D70": "0x80114d70",
+        "particleInitFlag": "0x8011f7d8",
+        "particleInitRadius": "0x8011f7cc",
+        "numActiveParticles": "0x8011f808",
+        "_gp": "0x8011EC64"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function."
+      },
+      "evidence": "MAIN 0x80073C54, 1588 bytes; whole-allocation gate PASS with one retail reference and no interior entry. SF2 prototype SYPHON.MAP attests ParticleGlassPaneCeiling. Its SF3 counterpart has the same instruction shape after removing two SF3-only level-specific floor branches. SF2 particle next is +0x0C, while SF3 places it at +0x1C. Exact SF2 retail match under gcc-2.7.2-psx with assembler -G8, --dont-force-G0, --expand-div."
     }
   ]
 }

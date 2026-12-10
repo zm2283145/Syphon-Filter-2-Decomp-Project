@@ -4754,3 +4754,19 @@ generation rechecked every credited target and base ELF against retail.
 ByteMatch now credits 596,864 MAIN code bytes and 760,588 overall code
 bytes. SF1 main 4919031 has 1,616 exact functions, 44 SF2 byte hits,
 and no new match. The closed 0x80066CD4 hold remains closed.
+
+### Sweep round 53: MAIN ceiling glass pane
+
+`ParticleGlassPaneCeiling` at MAIN 0x80073C54 is 1,588 bytes of exact SF2
+C in `src/recovered/sf2_particle_glass_pane_ceiling.c`. The SF2 prototype
+SYPHON.MAP attests the name and the whole-allocation gate passes with one
+retail reference. Compared with SF3's counterpart, SF2 omits both
+level-specific fallbacks before `ParticleFindFloor`. SF2 also stores the
+particle `next` pointer at +0x0C, while SF3 stores it at +0x1C. The
+tracked matcher confirms 1,588/1,588 retail bytes under gcc-2.7.2-psx
+with assembler `-G8`, `--dont-force-G0`, and `--expand-div`.
+
+The 1,899 unchanged MAIN units were reused; report generation rechecked
+every credited target and base ELF. ByteMatch now credits 598,452 MAIN
+code bytes and 762,176 overall code bytes. SF1 main 3d50504 has 1,617
+exact functions, 44 SF2 byte hits, and no new match.
