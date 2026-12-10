@@ -4572,3 +4572,10 @@ MOVIE.OVL authored C (**1,112 bytes**, same source file), both ported from match
 same offsets: `movieGetFrameFromStream` (0x66C, 528 B, `--expand-div` for the retail `break 7` divide check) and
 `MovieOpen` (0xD10, 584 B). The other three peer-shape hits in MOVIE (0x14AC, 0x14CC, 0x1824) are whole PsyQ
 library bodies (LIBC2/LIBCD/LIBGPU masked scans) and stay out of authored credit.
+
+### Sweep round 42: one authored MAIN routine
+
+MAIN authored C (**652 bytes**, src/recovered/sf2_sweep_round42.c): iAnimateScopeNoZoom (0x8005DEA4), written
+from the SF2 disassembly. It is a whole allocation exact under plain gcc-2.7.2-psx. SF1 (2baa747) and SF3 (10e9a9a)
+had no new commits to port this round. Near misses parked in docs/HANDOFF_2026-12-07.md: InterfaceSetupGrid,
+INIT InitFunction_0D8E0, ObjectSetLightState and iMovementGobjShouldExitCrawl.
