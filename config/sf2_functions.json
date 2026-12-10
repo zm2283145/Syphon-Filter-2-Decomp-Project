@@ -44149,6 +44149,31 @@
         "losSectorHitCount": "0x8011F92C"
       },
       "evidence": "MAIN 0x80099018, 1516 bytes; SYPHON.MAP name GTELOSLoop. Whole allocation: the previous routine GTELOSFinish (0x80098EAC, 364 bytes) is owned and ends just before the entry; the next routine gLOSFace at 0x80099604 is owned, no pad; referenced once, no outside branches into its interior. Fresh C from the SF2 disassembly with the matched SF1 routine (SF1 src/recovered/counterpart_matches.c, 1180 bytes) as a skeleton: SF2 clears the 20 per-sector hit slots, adds the second origin nudge for an ignore object with flag -1, takes the end Z from the query (+0xE0) instead of EGSFastCalculateZ, sets the far clip D_8011F95C, and skips far sectors on level 5. Exact under gcc-2.7.2-psx with gp-relative small data (--dont-force-G0 -G8) and D_8011F634, gLevData, gTerrSectorCount, gTerrSector, D_8012B02C and D_80136100 addressed absolutely. The GTELOSFinish call runs on the scratchpad stack inside one guarded inline-asm block (stack switch, argument moves, jal, restore), as in the SF1 source, and SF_LOAD_DELAY spells the load-delay nop after the SP reload; these are the retail instructions. No register hints. Masked PsyQ 4.4 library scan: not SDK code (best 3/379 words)."
+    },
+    {
+      "name": "iEGSLensFlareCalculatePositionsAndRegisterInDisplay",
+      "scope": "main_core",
+      "address": "0x800BEB28",
+      "size": 1020,
+      "target_sha256": "184c7a56de63d47651a205edebf3b16d587522f00fc201a2a6fb615d48a0bf97",
+      "source_path": "src/recovered/sf2_sweep_round38.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "PopMatrix": "0x800F0EA0",
+        "PushMatrix": "0x800F0DFC",
+        "SetGeomScreen": "0x801002A0",
+        "_gp": "0x8011EC64",
+        "lensFlareLimitX": "0x8013C9C0",
+        "lensFlareLimitY": "0x8013C9D0",
+        "mBrightnesses": "0x80116BE0",
+        "mEGSLensFlareParams": "0x80116BF0",
+        "mOffsetFractions": "0x80116BB0"
+      },
+      "evidence": "MAIN 0x800BEB28, 1020 bytes; SYPHON.MAP name iEGSLensFlareCalculatePositionsAndRegisterInDisplay. Whole allocation: the previous routine iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses (0x800BE58C, 1436 bytes) ends with jr ra/nop just before the entry; the next routine EGSLensFlareUpdateCamera at 0x800BEF24 is owned, no pad; referenced once (EGSLensFlareUpdateCamera), no outside branches into its interior. Fresh C authored from the SF2 retail control flow (SF3 has only the caller). Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 4/255 words, LIBHMD)."
     }
   ]
 }

@@ -4522,3 +4522,10 @@ the shared scratchpad asm call), `ParticleStart` (0x8006D758, bitfield colour wo
 symbols name 0x80079780 `NPCPutFireOnNPCMove`, and SYPHON.MAP orders Show, Hide, Move,
 NPCDeadContactTheLiving the same way. Five J/JAL callers all target the entry. Each covers its whole
 allocation, and the masked PsyQ 4.4 library scan finds no SDK code.
+
+### Sweep round 38: iEGSLensFlareCalculatePositionsAndRegisterInDisplay
+
+MAIN authored C (**1,020 bytes**, `src/recovered/sf2_sweep_round38.c`), written from the SF2 disassembly
+(no SF1/SF3 matched body exists): `iEGSLensFlareCalculatePositionsAndRegisterInDisplay` (0x800BEB28). It is
+exact under plain gcc-2.7.2-psx with no assembler flags, register hints or inline asm, covers its whole
+allocation, and the masked PsyQ 4.4 library scan finds no SDK code (best 4/255 words, LIBHMD).
