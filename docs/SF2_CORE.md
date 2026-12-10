@@ -4737,3 +4737,20 @@ at its +0xC920. The 416 unchanged overlay units were reused, and the
 report stage rechecked all credited target and base ELFs. ByteMatch now
 credits 163,724 overlay code bytes and 759,272 overall code bytes. SF1
 main 4919031 yielded no new SF2 match.
+
+### Sweep round 52: shared MAIN joystick turn
+
+`JoystickGobjTurn` at MAIN 0x80055728 is 1,316 bytes of byte exact C in
+`src/recovered/sf2_joystick_gobj_turn.c`. The SF2 prototype SYPHON.MAP
+attests the name, and the whole-allocation gate passes with one retail
+reference and no interior entry. The SF3 counterpart has the same 329
+opcode positions. SF2's controller pointer is at +0xDC in the player
+structure, compared with SF3 +0xF4. All other symbol operands mapped to
+SF2 retail. The tracked matcher confirms 1,316/1,316 bytes under
+gcc-2.7.2-psx with assembler `-G8`.
+
+The 1,898 previously exact MAIN objects were reused unchanged. Report
+generation rechecked every credited target and base ELF against retail.
+ByteMatch now credits 596,864 MAIN code bytes and 760,588 overall code
+bytes. SF1 main 4919031 has 1,616 exact functions, 44 SF2 byte hits,
+and no new match. The closed 0x80066CD4 hold remains closed.

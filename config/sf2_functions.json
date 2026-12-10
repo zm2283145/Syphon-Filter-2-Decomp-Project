@@ -44305,6 +44305,29 @@
         "iModifyAnimateFactor": "0x8005D6F8"
       },
       "evidence": "MAIN 0x8005DEA4, 652 bytes; January SYPHON.MAP name iAnimateScopeNoZoom (same 0x28C-byte span at prototype 0x8005D734; the retail shift here is +0x770, which also puts the next routine at retail 0x8005E130 where the map places iAnimateIR). Whole allocation: the previous routine ends with jr ra/nop at 0x8005DEA0; the next routine starts at 0x8005E130 with no pad; the only branches into the interior are its own. Fresh C authored from the SF2 retail control flow (no SF1/SF3 matched body); the line colour is one local reused by both prim loops, with the fade colour or-ed in a separate statement, and the cross-arm pairs are computed into locals before their stores, all reproducing retail allocation and scheduling. Exact under plain gcc-2.7.2-psx; no inline asm."
+    },
+    {
+      "name": "JoystickGobjTurn",
+      "scope": "main_core",
+      "address": "0x80055728",
+      "size": 1316,
+      "target_sha256": "84482fb9bbe72b10b9eec51baf1fe21ac21441a24d5c89585b8897246f423436",
+      "source_path": "src/recovered/sf2_joystick_gobj_turn.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "ratan2": "0x800f02ac",
+        "memset": "0x800f4190",
+        "RotMatrixYXZ": "0x800f6b68",
+        "D_8010A3D0": "0x8010a3d0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function."
+      },
+      "evidence": "MAIN 0x80055728, 1316 bytes; whole-allocation gate PASS with one retail reference and no interior entry. SF2 prototype SYPHON.MAP names JoystickGobjTurn. SF3 retail counterpart has identical opcode shape. SF2 loads the controller pointer at +0xDC instead of SF3 +0xF4. Exact SF2 retail match under gcc-2.7.2-psx with assembler -G8."
     }
   ]
 }
