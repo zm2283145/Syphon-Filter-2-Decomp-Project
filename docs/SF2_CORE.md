@@ -4626,3 +4626,23 @@ The 411/411 overlay source routines rebuilt exactly. ByteMatch MENU matched
 code rises from 27,652 to 28,068 bytes; overall overlay matched code rises
 from 154,820 to 155,236 bytes. ByteMatch CI, 60 tests, and the library
 placement audit passed.
+
+### Sweep round 46: shared MENU controller handler
+
+`iMenuDoController` at SF2 retail MENU.OVL +0x4058 is a 2,668-byte C match
+in `src/recovered/sf2_menu_do_controller.c`. The SF2 prototype MAP supplies
+the name. Its SF3 MENU and MENU2 counterparts have the same 667-instruction
+opcode sequence; 579 instruction words are already identical between the SF2
+and SF3 retail files. Every referenced function and global was mapped to its
+SF2 retail address before compiling the C, which reproduces all 2,668 SF2
+code bytes under gcc-2.7.2-psx. The preceding owned MENU function ends at
++0x4058, and the following routine starts at +0x4AC4 with its own setup.
+The assembler's four trailing alignment bytes are explicitly unowned. The
+60-byte switch table also matches retail and lies within the already credited
+`MenuRdata_00008` object; it receives no duplicate data credit.
+SF1 main 9e0c294 was checked afterward: 1,603 exact functions, 44 unique
+SF2 byte hits, and no new import.
+All 412 overlay source functions rebuilt exactly. ByteMatch MENU matched code
+rises from 28,068 to 30,736 bytes; overall overlay matched code rises from
+155,236 to 157,904 bytes. ByteMatch CI, all 60 tests, and the library
+placement audit passed.
