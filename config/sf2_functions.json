@@ -44364,6 +44364,71 @@
         "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function."
       },
       "evidence": "MAIN 0x80073C54, 1588 bytes; whole-allocation gate PASS with one retail reference and no interior entry. SF2 prototype SYPHON.MAP attests ParticleGlassPaneCeiling. Its SF3 counterpart has the same instruction shape after removing two SF3-only level-specific floor branches. SF2 particle next is +0x0C, while SF3 places it at +0x1C. Exact SF2 retail match under gcc-2.7.2-psx with assembler -G8, --dont-force-G0, --expand-div."
+    },
+    {
+      "name": "sf_func_8002A7E0",
+      "scope": "main_core",
+      "address": "0x8002A7E0",
+      "size": 1192,
+      "target_sha256": "01cd0a56965243fc4e255f6762fddd775ed34e6ce8ec7b79ddc392633ed2bd13",
+      "source_path": "src/recovered/sf2_game_frame_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=D_80122378,D_80122354,D_80122374,D_801222FC,D_8012D79C,D_8012E2C8,D_80121BFC,D_80121C00"
+      ],
+      "linker_symbols": {
+        "D_8010F0F0": "0x8010c3d4",
+        "D_8010F340": "0x8010c620",
+        "D_80117DA8": "0x801150d4",
+        "D_80121BFC": "0x8011eef8",
+        "D_80121C00": "0x8011eefc",
+        "D_801222FC": "0x8011f5ac",
+        "D_80122354": "0x8011f604",
+        "D_80122374": "0x8011f624",
+        "D_80122378": "0x8011f628",
+        "D_80129520": "0x80126358",
+        "D_8012A020": "0x80126e58",
+        "D_8012D79C": "0x8012a574",
+        "D_8012D894": "0x8012a654",
+        "D_8012DD30": "0x8012aad0",
+        "D_8012DE28": "0x8012abb0",
+        "D_8012E2C8": "0x8012b030",
+        "func_80022A98": "0x800222f4",
+        "func_8002AAD8": "0x8002a154",
+        "func_8002B608": "0x8002ac88",
+        "func_8002B924": "0x8002afa4",
+        "func_8002D17C": "0x8002c6c0",
+        "func_8002D828": "0x8002ccb4",
+        "func_8002D9E0": "0x8002ce6c",
+        "func_800319F0": "0x80030f28",
+        "func_80031A48": "0x80030f80",
+        "func_80031B18": "0x80031050",
+        "func_80033700": "0x80032c38",
+        "func_800357D4": "0x80034cb4",
+        "func_8003F190": "0x8003e1e0",
+        "func_80044C54": "0x80043b84",
+        "func_8004B438": "0x8004a050",
+        "func_80050D48": "0x8004f7e8",
+        "func_8005DC60": "0x8005c66c",
+        "func_8006B7C0": "0x80069350",
+        "func_8006B964": "0x800694f4",
+        "func_8006B9E0": "0x80069570",
+        "func_80086DFC": "0x80084868",
+        "func_800B1F94": "0x800af428",
+        "func_800B6AE0": "0x800b38b0",
+        "func_800BC8C4": "0x800b9958",
+        "func_800BC960": "0x800b99f4",
+        "D_80121B88": "0x8011EE90",
+        "D_80121BC4": "0x8011EEC8",
+        "D_80121BC8": "0x8011EECC",
+        "_gp": "0x8011EC64"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as pads standalone .text to 16 bytes; eight zero bytes are outside the credited retail function."
+      },
+      "evidence": "MAIN 0x8002A7E0, 1192 bytes; whole-allocation gate PASS with one retail reference and no interior entry. The SF3 counterpart sf_func_8002B138 has the same opcode shape after omitting two SF3-only calls/guards. SF2 player records have 0x55C stride versus SF3 0x594. Source reuses the existing scratchpad stack-switch macros. Exact SF2 retail match under gcc-2.7.2-psx with the listed assembler flags."
     }
   ]
 }

@@ -4770,3 +4770,19 @@ The 1,899 unchanged MAIN units were reused; report generation rechecked
 every credited target and base ELF. ByteMatch now credits 598,452 MAIN
 code bytes and 762,176 overall code bytes. SF1 main 3d50504 has 1,617
 exact functions, 44 SF2 byte hits, and no new match.
+
+### Sweep round 54: MAIN game-frame dispatcher
+
+`sf_func_8002A7E0` at MAIN 0x8002A7E0 is 1,192 bytes of exact SF2 C
+in `src/recovered/sf2_game_frame_update.c`. Its SF3 counterpart is a
+game-frame task dispatcher. SF2 omits two SF3-only call blocks and uses
+a 0x55C player record stride versus SF3 0x594. The whole-allocation
+gate passes with one retail reference and no interior entry. The
+address-based name remains because no prototype identity was established.
+The tracked matcher confirms 1,192/1,192 retail bytes under gcc-2.7.2-psx
+with the listed assembler flags and the existing scratchpad macros.
+
+The 1,900 unchanged MAIN units were reused; report generation rechecked
+every credited target and base ELF. ByteMatch now credits 599,644 MAIN
+code bytes and 763,368 overall code bytes. SF1 main b181528 has 1,617
+exact functions, 44 SF2 byte hits, and no new match.
