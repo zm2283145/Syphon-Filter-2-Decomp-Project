@@ -6639,6 +6639,33 @@
       "evidence": "MENU.OVL offset 0x6204 (0x80148354), 460 bytes, whole allocation between the published menu_06178 (ends 0x80148354) and the next routine at 0x80148520 (after jr ra/nop). No SYPHON.MAP name vote, so overlay-offset name. Plain gcc-2.7.2-psx, no assembler flags, exact on first compile. Masked PsyQ 4.4 library scan: 2/115 words (LIBC2), not SDK. Not in any held or closed set."
     },
     {
+      "name": "menu_063D0",
+      "scope": "menu_overlay",
+      "address": "0x80148520",
+      "size": 140,
+      "target_sha256": "060d1f9265921febba20603a21cc8415632752b787575b3fd7aa84996321efda",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x63D0",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/sf2_menu_map_availability.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gSysInfo": "0x8012B02C",
+        "D_80142280": "0x80142280",
+        "D_8014AE04": "0x8014AE04",
+        "D_8014B624": "0x8014B624",
+        "D_8014B628": "0x8014B628",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as pads this 140-byte routine to a 16-byte boundary; the four generated pad bytes are outside the credited retail allocation."
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending",
+      "evidence": "MENU.OVL +0x63D0, 140 bytes, whole-allocation gate passes with one retail reference and no interior entry. Adjacent menu_06204 ends at entry, and menu_0645C starts at the next boundary. MAP name unresolved; offset name retained. Plain gcc-2.7.2-psx, no assembler flags, byte-exact on all 35 retail words."
+    },
+    {
       "name": "iMenuMoveCursor",
       "scope": "menu_overlay",
       "address": "0x80148D98",
