@@ -89,15 +89,7 @@ void SysStopMovie(void)
 /* iJoystickUpdateTargetAngle (0x80053664): port of the SF3 routine. Updates the camera target
  * angles from the joystick delta, wraps each axis with a nested inline helper, and re-targets or
  * shifts the camera. SF2 keeps the joystick block at +0xDC/+0xE0 (SF3: +0xF4/+0xF8). */
-typedef struct { int32_t vx, vy, vz, pad; } SfJsVec;
-
-extern void CameraSetTarget(void *a, void *b);
-extern void CameraShiftTarget(void *a, void *b);
-extern void iJoystickResetRotationInfo(uint8_t *js, SfJsVec *ang);
-extern void iJoystickUpdateRotationInfo(uint8_t *js, SfJsVec *ang);
-
-
-void iJoystickUpdateTargetAngle(uint8_t *obj, SfJsVec *delta, uint8_t force)
+typedef struct { int32_t vx, vy, vz, pad; } SfJsVec; extern void CameraSetTarget(void *a, void *b); extern void CameraShiftTarget(void *a, void *b); extern void iJoystickResetRotationInfo(uint8_t *js, SfJsVec *ang); extern void iJoystickUpdateRotationInfo(uint8_t *js, SfJsVec *ang); void iJoystickUpdateTargetAngle(uint8_t *obj, SfJsVec *delta, uint8_t force)
 {
     uint8_t *p = *(uint8_t **)(obj + 0x20);
     uint8_t *js = *(uint8_t **)(p + 0xDC);
@@ -334,36 +326,7 @@ void ParticleDisplayPolyWorld(uint8_t *group)
 /* PICKUPObjDispatch (0x800AC9E0): port of the SF3 pickup object message dispatcher. Callees are
  * SF2's MAP names; three whose recovered.h prototypes differ are bound by asm-label aliases, as
  * are the object tables. SF2 registers the pickup use string with action 0x22 (SF3: 0x28). */
-typedef struct { int32_t snd; uint8_t pad4[0x26]; uint8_t kind; uint8_t pad2B[5]; int32_t next; uint8_t pad34[0x16]; int16_t sub; } SfPkXEnt;
-typedef struct { uint8_t pad0[4]; uint8_t *on; uint8_t pad8[0xC]; } SfPkSnd;
-typedef struct { uint8_t pad0[8]; uint8_t b8; uint8_t pad9; uint8_t bA; } SfPkSub8;
-typedef struct { uint8_t pad0[0x108]; int16_t x, y, z; } SfPkBody;
-typedef struct { union { int32_t w; struct { uint8_t fl; uint8_t b1; int16_t type; } s; } u; uint8_t pad4[4]; SfPkSub8 *p8; SfPkBody *pC; } SfPkObj;
-typedef struct { uint16_t msg; uint16_t pad2; int32_t a4; int32_t idx; union { int32_t id; int32_t *p; } arg; } SfPkMsg;
-typedef struct { int32_t vx, vy, vz; } SfPkV3;
-
-extern SfPkXEnt *pkInfo __asm__("gameObjectsInfo");
-extern SfPkObj **pkGobjs __asm__("gGobjArray");
-extern SfPkSnd *pkModel __asm__("gameObjectsModelInfo");
-
-void iPickupAutomaticActionMsgHandler(int32_t a, SfPkObj *o, int32_t k, int32_t s);
-void CobjAddBulletCollisionBoxGobj(SfPkObj *o, int32_t a, int32_t b, int32_t c);
-void pkCobjAdd(SfPkObj *o, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("CobjAddCollisionBoxGobj");
-void CobjRemoveBulletCollisionBoxGobj(SfPkObj *o);
-void pkCobjRemove(SfPkObj *o) __asm__("CobjRemoveCollisionBoxGobj");
-void ObjectIDGetPosition(int32_t t, SfPkV3 *v);
-uint8_t UseStringAlreadyInList(int32_t id, int32_t t);
-void pkPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
-void PickupObjectAddUseStrings(int32_t id, SfPkObj *o, int32_t s, int32_t b);
-void UseAddUseString(int32_t id, SfPkObj *o, int32_t n);
-void ObjectRefMultiSYSPOSTMSG4Ex(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
-void UseRemoveUseString(int32_t id, int32_t t);
-void PickupObjectTake(int32_t a, int32_t b);
-void PickupItemFromCrateComplete(int32_t a, int32_t i, int32_t k);
-void EGSAnimShowDetailDef(SfPkSub8 *p);
-void PICKUPObjInit(SfPkObj *o, int32_t k, int32_t s);
-
-void PICKUPObjDispatch(SfPkMsg *m)
+typedef struct { int32_t snd; uint8_t pad4[0x26]; uint8_t kind; uint8_t pad2B[5]; int32_t next; uint8_t pad34[0x16]; int16_t sub; } SfPkXEnt; typedef struct { uint8_t pad0[4]; uint8_t *on; uint8_t pad8[0xC]; } SfPkSnd; typedef struct { uint8_t pad0[8]; uint8_t b8; uint8_t pad9; uint8_t bA; } SfPkSub8; typedef struct { uint8_t pad0[0x108]; int16_t x, y, z; } SfPkBody; typedef struct { union { int32_t w; struct { uint8_t fl; uint8_t b1; int16_t type; } s; } u; uint8_t pad4[4]; SfPkSub8 *p8; SfPkBody *pC; } SfPkObj; typedef struct { uint16_t msg; uint16_t pad2; int32_t a4; int32_t idx; union { int32_t id; int32_t *p; } arg; } SfPkMsg; typedef struct { int32_t vx, vy, vz; } SfPkV3; extern SfPkXEnt *pkInfo __asm__("gameObjectsInfo"); extern SfPkObj **pkGobjs __asm__("gGobjArray"); extern SfPkSnd *pkModel __asm__("gameObjectsModelInfo"); void iPickupAutomaticActionMsgHandler(int32_t a, SfPkObj *o, int32_t k, int32_t s); void CobjAddBulletCollisionBoxGobj(SfPkObj *o, int32_t a, int32_t b, int32_t c); void pkCobjAdd(SfPkObj *o, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("CobjAddCollisionBoxGobj"); void CobjRemoveBulletCollisionBoxGobj(SfPkObj *o); void pkCobjRemove(SfPkObj *o) __asm__("CobjRemoveCollisionBoxGobj"); void ObjectIDGetPosition(int32_t t, SfPkV3 *v); uint8_t UseStringAlreadyInList(int32_t id, int32_t t); void pkPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage"); void PickupObjectAddUseStrings(int32_t id, SfPkObj *o, int32_t s, int32_t b); void UseAddUseString(int32_t id, SfPkObj *o, int32_t n); void ObjectRefMultiSYSPOSTMSG4Ex(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h); void UseRemoveUseString(int32_t id, int32_t t); void PickupObjectTake(int32_t a, int32_t b); void PickupItemFromCrateComplete(int32_t a, int32_t i, int32_t k); void EGSAnimShowDetailDef(SfPkSub8 *p); void PICKUPObjInit(SfPkObj *o, int32_t k, int32_t s); void PICKUPObjDispatch(SfPkMsg *m)
 {
     SfPkObj *obj;
     int32_t kind;
