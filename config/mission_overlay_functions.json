@@ -3,6 +3,35 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_HELI_0EA4",
+      "scope": "mission_overlay",
+      "address": "0x80180EA4",
+      "size": 984,
+      "target_sha256": "aa1f4b34018d816c0a7aecff3304dbd78f3b7a62a259d984f13b5a8035c37fb0",
+      "source_path": "src/recovered/bnr_obj_heli_velocity.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0xEA4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_0D8C,OBJ_HELI_0E54,OBJ_HELI_08CC,OBJ_HELI_0E84"
+      ],
+      "linker_symbols": {
+        "OBJ_HELI_0D8C": "0x80180D8C",
+        "OBJ_HELI_0E54": "0x80180E54",
+        "OBJ_HELI_08CC": "0x801808CC",
+        "OBJ_HELI_0E84": "0x80180E84",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorGetModulusAndNormalize": "0x80022978"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "Authored positional name for the complete OBJ_HELI.BNR [0x0EA4,0x127C) velocity update. The previous helper returns at +0x0E9C and the BAL at +0x13D0 targets +0x0EA4. The return and delay slot end at +0x127C, immediately before the held register-23 range. The helper uses only its four known module-local callees and does not access register-23 state."
+    },
+    {
       "name": "OBJ_DORP_08A4",
       "scope": "mission_overlay",
       "address": "0x801808a4",
