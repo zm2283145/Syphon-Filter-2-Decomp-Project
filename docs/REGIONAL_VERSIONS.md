@@ -39,6 +39,72 @@ PAL English v1.1 additionally grows one interface routine's stack frame
 (`0x80060F8C`, 0x38 to 0x68 bytes) and three data words. INIT, MOVIE and TITLE
 are unchanged between v1.0 and v1.1. `MOVIE.OVL` is identical in PAL F/I/S.
 
+## Overlay scope and inventory
+
+The [overlay inventory](../regional/overlay_inventory.json) tracks both discs
+of each of the nine registered PAL releases, with US retail as the baseline.
+Every PAL standalone OVL differs from the US counterpart, including within
+the existing reviewed code interval. Identical retail copies share a SHA-256
+record:
+
+| Standalone OVL | Distinct PAL files | Revision differences |
+| --- | ---: | --- |
+| `INIT.OVL` | 5 | None within a language |
+| `MENU.OVL` | 9 | Different in all four v1.0/v1.1 pairs |
+| `MOVIE.OVL` | 3 | None; French, Italian and Spanish share one copy |
+| `TITLE.OVL` | 5 | None within a language |
+
+All four standalone files are identical between discs within a release.
+The independently bounded 4,160-byte `MOVIE.OVL` initialized-data interval
+is identical in US and all nine PAL releases even though their code hashes
+differ. The first 64 initialized-data bytes of `TITLE.OVL` (the existing
+code-end anchor) differ from US in pointer words only. Bytes outside the
+reviewed intervals are otherwise unclassified:
+a changed file hash does not, by itself, prove a code, data or padding change.
+
+The mission inventory follows each disc's ISO9660 FOG directory, records every
+nonempty `.OVL` allocation, and inventories the overlay and `.BNR` blocks
+inside each `DLF.RFF`. Disc references point to deduplicated layouts, FOG
+member lists and payloads. A FOG allocation is not the same as a logical
+overlay: a matching standalone or DLF copy establishes the logical prefix;
+only uniform zero or `0xCD` slack within its final sector is verified padding.
+
+Each release has 43 FOGs across both discs. Compared with US, each PAL release
+changes 37 of 43 embedded mission OVL placements and 217 of 219 BNR placements.
+Across PAL there are 58 unique logical mission OVL payloads and 112 unique
+BNR blocks. The complete mission and BNR inventories group as English,
+German, and French/Italian/Spanish; they are unchanged within each language's
+v1.0/v1.1 pair. The embedded standalone MENU copies do change with the revision.
+
+The `reviewed_ranges` field is limited to already bounded US slices with
+byte-identical contents or code differences confined to direct MIPS jump/call
+targets or the address fields masked by `regional/mips_align.py`. Masked equality
+locates the code window; it does not prove the changed values are relocations,
+nor grant source credit. Missing range evidence means the payload remains
+unclassified, not that it contains no code. For example, disc 2 `SLUMS.OVL`
+has a different whole-file hash in all PAL builds but identical reviewed code,
+mission ID and verified sector padding. The remaining difference is unclassified.
+
+Reproduce the inventory from the same authorized retail BIN images (keeping
+their archive member names) and pinned standalone files (`--write` regenerates
+the JSON instead):
+
+```sh
+python regional/overlay_inventory.py --verify --images local/build/pal-overlay-images
+```
+
+Keep disc images and extracted data local and ignored. Neither inventory hashes
+nor their range comparisons add or alter any regional ByteMatch credit.
+
+The canonical report for each PAL build now includes 15,128 bytes of reviewed
+mission OVL code, 94,376 bytes of reviewed BNR code and 4,312 bytes of reviewed
+overlay data (standalone data and mission IDs), all target-only. These bytes are
+deduplicated by payload and range within each build. This adds 109,504 bytes
+to the code denominator without changing a matched byte, matched routine, or
+function count. Verified padding and unclassified bytes are not counted.
+Per-build provenance binds the reviewed ranges to the inventory and records
+the unclassified byte counts by standalone OVL, mission OVL and BNR.
+
 ## Regional code differences (research, not credit)
 
 `regional/compare.py` aligns each executable with US retail at span level
@@ -82,7 +148,8 @@ build and emits no unit for it.
 | `SCES_022.86_REV1_MAIN`, `SCES_022.88_REV1_MAIN`, `SCES_022.89_REV1_MAIN` | `0x800C3248`-`0x800EFAC4` | 1,175,100 -> 992,704 |
 | `SCES_022.87_MAIN` | `0x800C30A8`-`0x800EF924` | 1,174,684 -> 992,288 |
 
-(Main-code totals include the four executable overlays.)
+(These totals include the four standalone overlays, but not the separately
+listed mission OVL and BNR scope.)
 
 ## SDK library routines per build
 
@@ -118,8 +185,8 @@ constant per-run shifts from US (SCES_022.85: +0x8C, +0x1C8, +0xC4).
 - `regional/progress/<VERSION>/report.json` + `provenance.json` - objdiff report
   and its binding to the manifest, scope and every credited source body.
 
-Mission overlays inside the FOG archives and data sections are not yet tracked
-for regional builds.
+Reviewed mission, BNR and data ranges are included as target-only categories.
+Ranges without adequate boundary evidence remain outside the denominators.
 
 ## Commands
 
@@ -132,6 +199,7 @@ python regional/regional.py register --build pal-e-1.0 --version SCES_022.85_MAI
 python regional/regional.py derive --build pal-e-1.0     # locate + link + byte-compare every US row
 python regional/regional.py derive --build pal-e-1.0 --only NewFunction   # incremental
 python regional/regional.py report --build pal-e-1.0     # objdiff report + provenance
+python regional/regional.py report --build pal-e-1.0 --extend-scope  # reapply locally verified inventory to proven report
 python regional/verify.py --build SCES_022.85_MAIN       # ROM-free relink vs tracked hashes
 python regional/regional.py --ci                         # ROM-free report/provenance check
 ```
@@ -144,6 +212,7 @@ and byte-compares. `verify.py` compiles each routine once and links it per build
 
 CI (`.github/workflows/bytematch.yml`, job `regional`) rebuilds each version from C
 against its tracked hashes, validates the report and provenance, and uploads one
-`<VERSION>_report` artifact per version. That job is `continue-on-error`: a US push
+`<VERSION>_report` and one `<VERSION>_overlay_scope` provenance artifact per
+version. That job is `continue-on-error`: a US push
 that makes a regional report stale is not blocked, the version's artifact is simply
 withheld until the regional report is regenerated.

@@ -126,3 +126,9 @@ jobs:
           name: ${{ matrix.version }}_report
           path: local/build/bytematch/${{ matrix.version }}/report.json
           if-no-files-found: error
+      - name: Upload overlay scope provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_overlay_scope
+          path: local/build/bytematch/${{ matrix.version }}/overlay_scope.json
+          if-no-files-found: error
