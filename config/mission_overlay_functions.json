@@ -4104,6 +4104,200 @@
         "sf_func_80177820": "0x80177820",
         "_gp": "0x80180000"
       }
+    },
+    {
+      "name": "SF2Mission_GarageFirstAction",
+      "scope": "mission_overlay",
+      "address": "0x8014B990",
+      "size": 1356,
+      "target_sha256": "814ef5452f6f05b4a423a8be6d135ed82bc3047fd088a846ae6fdb9c5ce352ea",
+      "source_path": "src/recovered/mission_garage_first_action.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0x40",
+      "address_role": "nominal_link_anchor_only; GARAGE has a separately qualified load base, but this row claims only file identity and exact code bytes",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "garageDefaultVector": "0x8014B978",
+        "garageModeBytes": "0x8014B988",
+        "garageByte_8014C920": "0x8014C920",
+        "garagePathStart": "0x8014C928",
+        "garagePathEnd": "0x8014C930",
+        "garagePathData": "0x8014C938",
+        "garageModeFlag": "0x8014C940",
+        "SF2Mission_GarageFlag": "0x8014C948",
+        "garageFacingFlag": "0x8014C950",
+        "garageDamageAmount": "0x8014C958",
+        "garageDelayCount": "0x8014C960",
+        "garagePathIndex": "0x8014C978",
+        "garagePathPose": "0x8014C968",
+        "garageLevelPath": "0x8014C900",
+        "gPlayerInfo": "0x8012A574",
+        "gGobjArray": "0x8011EEFC",
+        "Unknown_8006F870": "0x8006F870",
+        "Unknown_800162A8": "0x800162A8",
+        "DamageGOBJ": "0x8008B484",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "npcChangePathData": "0x8007A0AC",
+        "npcMovementGobjSetPathEndPoints": "0x800776A0",
+        "ResetProbTimers": "0x8004B9DC",
+        "rand": "0x800F41F0"
+      },
+      "evidence": "Complete GARAGE routine [0x40,0x58C) rebuilt as 1356 exact retail bytes after verifying the original paired ZIPs, FOG directory and full module hash. The function and field names are descriptive, not attributed original symbols.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary; retained retail bytes belong to the next GARAGE routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_GarageReferenceAction",
+      "scope": "mission_overlay",
+      "address": "0x8014BF04",
+      "size": 1496,
+      "target_sha256": "82fd4bc209b2d8537524adb7bf678e2ba37ab0286bcba68a68d23b163de01f96",
+      "source_path": "src/recovered/mission_garage_reference_action.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0x5B4",
+      "address_role": "nominal_link_anchor_only; GARAGE has a separately qualified load base, but this row claims only file identity and exact code bytes",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "garageDelayCount": "0x8014C960",
+        "garagePathValue0": "0x8014C900",
+        "garagePathValue2": "0x8014C902",
+        "garagePathValue4": "0x8014C904",
+        "garagePointX": "0x8014C90C",
+        "garagePointY": "0x8014C90E",
+        "garagePointZ": "0x8014C910",
+        "garagePathStart": "0x8014C928",
+        "garagePathEnd": "0x8014C930",
+        "garagePathMode": "0x8014C940",
+        "garagePathData": "0x8014C938",
+        "SF2Mission_GarageFlag": "0x8014C948",
+        "garagePathPose": "0x8014C968",
+        "garageSecondaryIndex": "0x8014C978",
+        "gPlayerInfo": "0x8012A574",
+        "gPlayer2Info": "0x8012AAD0",
+        "gameObjectsInfo": "0x8011EEF8",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "npcChangePathData": "0x8007A0AC",
+        "SF2Mission_GarageFirstAction": "0x8014B990",
+        "SF2Mission_GarageSetFlagIfZero": "0x8014BEDC",
+        "SF2Mission_GarageEvent18Action": "0x8014C6F0",
+        "_LOSPointAlongDirection": "0x80057480",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "npcMovementGobjSetPathEndPoints": "0x800776A0",
+        "EGSMathFIXMul": "0x80010654",
+        "CASRequestAction": "0x80042CF4",
+        "npcFindGrenade": "0x8007C5E0",
+        "npcSetupHooks": "0x80077658"
+      },
+      "evidence": "Complete GARAGE routine [0x5B4,0xB8C) rebuilt as 1496 exact retail bytes after verifying the original paired ZIPs, FOG directory and full module hash. Static references from adjacent matched GARAGE routines identify this entry; its original name and runtime invocation are not claimed.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary; retained retail bytes belong to the next GARAGE routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "iGarageDamageDestroyedCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014C4DC",
+      "size": 368,
+      "target_sha256": "fc5bf7133024a8600b2b4995628ab9dc7bb46e28815c97908f7391e46dc7aa67",
+      "source_path": "src/recovered/mission_garage_damage_destroyed_callback.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0xB8C",
+      "address_role": "nominal_link_anchor_only; GARAGE has a separately qualified load base, but this row claims only file identity and exact code bytes",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "garageSourceIndex": "0x8014C918",
+        "garageSecondaryIndex": "0x8014C978",
+        "garageByte_8014C920": "0x8014C920",
+        "gPlayerInfo": "0x8012A574",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "SF2Mission_GarageReferenceAction": "0x8014BF04"
+      },
+      "evidence": "January prototype SYPHON.MAP names this callback; complete GARAGE interval [0xB8C,0xCFC) rebuilt as 368 exact retail bytes after original paired ZIP extraction."
+    },
+    {
+      "name": "iGarageFinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014C77C",
+      "size": 312,
+      "target_sha256": "e1e57148d100a397dfd2bf9696215ddc93a480552851853458d370b3301e2786",
+      "source_path": "src/recovered/mission_garage_finish_init.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0xE2C",
+      "address_role": "nominal_link_anchor_only; GARAGE has a separately qualified load base, but this row claims only file identity and exact code bytes",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "garageSourceIndex": "0x8014C918",
+        "garageSecondaryIndex": "0x8014C978",
+        "garageDamageAmount": "0x8014C958",
+        "garageDelayCount": "0x8014C960",
+        "SF2Mission_GarageFirstAction": "0x8014B990",
+        "SF2Mission_GarageEvent18Action": "0x8014C6F0",
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcSetupHooks": "0x80077658",
+        "npcCrouchRelease": "0x80087758"
+      },
+      "evidence": "January prototype SYPHON.MAP names the finish-init callback; complete GARAGE interval [0xE2C,0xF64) rebuilt as 312 exact retail bytes after original paired ZIP extraction.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary; retained retail bytes belong to the next GARAGE routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_GarageNearAction",
+      "scope": "mission_overlay",
+      "address": "0x8014C64C",
+      "size": 164,
+      "target_sha256": "e20e9ba5457bb179abedde36b216dc77ef5dc5e27fd54d7776887625e8b8e5c3",
+      "source_path": "src/recovered/mission_garage_near_action.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0xCFC",
+      "address_role": "nominal_link_anchor_only; GARAGE has a separately qualified load base, but this row claims only file identity and exact code bytes",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "garageSourceIndex": "0x8014C918",
+        "gGobjArray": "0x8011EEFC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "SF2Mission_GarageReferenceAction": "0x8014BF04"
+      },
+      "evidence": "Complete GARAGE routine [0xCFC,0xDA0), ending JR RA plus delay slot; original paired ZIP FOG extraction and full-module hash verified. The authored C rebuilds all 164 retail bytes.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary; retained retail bytes belong to the next GARAGE routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_GarageEvent18Action",
+      "scope": "mission_overlay",
+      "address": "0x8014C6F0",
+      "size": 140,
+      "target_sha256": "96ee7a0bcadf2017ea1d96dac3fc4d2a94d4e4374ee28aaaee8e6a78133b50e1",
+      "source_path": "src/recovered/mission_garage_event18_action.c",
+      "target_file": "MISSION/GARAGE.OVL",
+      "target_file_sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "target_file_offset": "0xDA0",
+      "address_role": "nominal_link_anchor_only; GARAGE has a separately qualified load base, but this row claims only file identity and exact code bytes",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "garagePlayerMode": "0x8012A640",
+        "gPlayerInfo": "0x8012A574",
+        "SF2Mission_GarageReferenceAction": "0x8014BF04"
+      },
+      "evidence": "Complete GARAGE routine [0xDA0,0xE2C), ending JR RA plus delay slot; original paired ZIP FOG extraction and full-module hash verified. The authored C rebuilds all 140 retail bytes.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary; retained retail bytes belong to the next GARAGE routine, per docs/BYTEMATCH.md."
+      }
     }
   ]
 }

@@ -18,7 +18,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x304)` | 716 | 716 | 1 |
 | `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x68C)` | 1588 | 1588 | 1 |
-| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 116 | 1 |
+| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 3952 | 1 |
 | `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 3 |
 | `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x678)` | 1608 | 1608 | 1 |
@@ -34,7 +34,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
 **Total:** 15,128 reviewed code bytes and 88 ID bytes across 22 categories;
-9,456 source-matched code bytes and zero matched ID bytes. Each category has
+13,292 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
 
@@ -133,16 +133,11 @@ routine hashes are pinned in the function ledger and checked against the
 authenticated archive extraction. The routine's minimum pointer views are
 matching interfaces, not an original type, ownership, or callback-ABI claim.
 
-Six of the eight proposed mission routines remain unregistered and uncredited
-because complete emissions intersect retained allocations. Their source was
-published separately by `7aedd467` during verification and is retained unchanged;
-its presence in `src/recovered/` does not confer coverage. For example,
-GARAGE FirstAction emits 1,360 bytes for a 1,356-byte function, reaching four
-bytes into the existing flag setter. GARAGE ReferenceAction emits 1,504 bytes
-for 1,496 native bytes, overlapping the proposed destroyed callback. These are
-not compiler nonmatches: their selected native bytes matched unchanged.
-Nevertheless no padding crop, source/profile retry, paired-function waiver,
-extra data credit, or whole-module completion is accepted.
+At that December 4 snapshot, six GARAGE routines remained unregistered and
+uncredited because their per-function linked `.text` extended into the next
+retail allocation. Their source was published by `7aedd467` but its presence
+in `src/recovered/` did not confer coverage. Subsequent verification under
+the December 6 unowned alignment-fill rule is recorded below.
 
 ## December 10 TRAIN2 verification
 
@@ -165,3 +160,17 @@ exactly 388 bytes with `gcc-2.7.2-psx` and matches every retail byte. The
 following `iSlums2FinishInit` begins exactly at `0x1AC`; no emitted bytes
 overlap it. The nominal link anchor is `0x8014B978`, qualified by the pinned
 module and interval hashes rather than a runtime callback-ABI claim.
+
+## December 10 GARAGE verification
+
+The six previously held GARAGE routines now reproduce all 3,836 retail bytes
+in their six complete code intervals. Together with the previously credited
+flag setter and initializer, this completes the reviewed `[0x40,0xFB0)` code
+scope at 3,952/3,952 bytes. Five isolated routine builds have 4, 8, 8, 12,
+and 4 bytes of zero-only GNU assembler alignment fill after their owned
+function sizes; the sixth has none. Each formerly held row carries an explicit
+`unowned_alignment_pad` declaration, verified by the matcher and audit per
+[`docs/BYTEMATCH.md`](BYTEMATCH.md). The fill bytes are not credited, and the
+native intervals, module hash, compiler profile, and link anchors are pinned
+in `config/mission_overlay_functions.json`. GARAGE's four-byte header ID
+remains uncredited.

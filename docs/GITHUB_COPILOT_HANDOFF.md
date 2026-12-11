@@ -16,12 +16,13 @@ symbol, or a retry. At that snapshot, GARAGE had 116/3,952 reviewed bytes, TRAIN
 292/636, SLUMS2 844/1,232, and all 22 mission categories totaled 8,600/15,128.
 MOSCOW3's complete 240-byte callback and six assembly entries remain admitted.
 
-December 10 follow-up: the unchanged TRAIN2 and SLUMS2 callback sources have
-now passed complete exact 344-byte and 388-byte retail checks with the pinned
-PSX compiler and are registered. Six GARAGE proposals (3,836 bytes) remain
-uncredited. Current reviewed mission code is 9,456/15,128 bytes; TRAIN2 and
-SLUMS2 are each complete within their reviewed code scopes. The four-byte
-mission IDs remain uncredited.
+December 10 follow-up: the unchanged TRAIN2 and SLUMS2 callback sources passed
+complete exact 344-byte and 388-byte retail checks with the pinned PSX compiler
+and were registered. The six GARAGE proposals subsequently passed complete
+exact checks for their owned 3,836 bytes under the December 6 unowned zero
+alignment-fill policy; five carry explicit flags. Current reviewed mission
+code is 13,292/15,128 bytes; GARAGE, TRAIN2, and SLUMS2 are each complete
+within their reviewed code scopes. The four-byte mission IDs remain uncredited.
 
 The continuation also qualifies eleven additional MAIN entries: seven C
 routines/2,852 bytes and four GP/SP assembly leaves/72 bytes. Together with
