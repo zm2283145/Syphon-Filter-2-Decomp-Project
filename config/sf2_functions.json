@@ -4,6 +4,29 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "playerWeaponActionUpdate",
+      "scope": "main_core",
+      "address": "0x8003DBFC",
+      "size": 1124,
+      "target_sha256": "f0a6c2476faa42c92d755e7dc78e214f1b5753f68704c039c0b7bfdbacf633d5",
+      "source_path": "src/recovered/sf2_player_weapon_action_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624",
+        "sf2_joystick_actor_0": "0x8012A574",
+        "sf2_joystick_actor_1": "0x8012AAD0",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcGetActive": "0x80077DA4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "TargetViewConeCheck": "0x8004EC7C",
+        "ratan2": "0x800F02AC",
+        "CASRequestAction": "0x80042CF4"
+      },
+      "evidence": "The retail JAL at 0x8003EB54 in exact iPlayerHandleWeapons targets 0x8003DBFC. The update owns [0x8003DBFC,0x8003E060), between PlayerGogglesCAS and PlayerKnifeTaserCAS; its independent C relink matches all 1,124 bytes."
+    },
+    {
       "name": "iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector",
       "scope": "main_core",
       "address": "0x8005174c",
