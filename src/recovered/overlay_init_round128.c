@@ -1,6 +1,6 @@
 #include "sf/recovered.h"
 
-void ROTATINGObjInit(uint8_t *object)
+void ROTATINGObjInit(uint8_t *object, int32_t unusedKind)
 {
     typedef struct EffectRecord {
         uint8_t pad[0x4A];
@@ -17,6 +17,7 @@ void ROTATINGObjInit(uint8_t *object)
     extern SfAddress InitGlobal_8011EEF8;
     extern uint8_t InitGlobal_8012C7D8;
     int32_t effect = ((EffectRecord *)(uintptr_t)InitGlobal_8011EEF8)[*(int16_t *)(object + 2)].effect;
+    (void)unusedKind;
     object[0x26] = 0;
     InitCallee_8015BB50(*(int16_t *)(object + 2), 0);
     InitCallee_8004CD34(object, &InitGlobal_8012C7D8, 0);
