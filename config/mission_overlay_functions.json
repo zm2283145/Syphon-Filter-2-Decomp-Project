@@ -694,6 +694,27 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
+      "name": "iSlums2ParticleTimerCallback",
+      "scope": "mission_overlay",
+      "address": "0x8014B978",
+      "size": 388,
+      "target_sha256": "259afd095bd5f4d8a906175fda252dd5a1a108a76fc09dc5a1556a9008557bd0",
+      "source_path": "src/recovered/mission_slums2_particle_timer_callback.c",
+      "target_file": "MISSION/SLUMS2.OVL",
+      "target_file_sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
+      "target_file_offset": "0x28",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "ParticleFindGroup": "0x80070934",
+        "rsin": "0x800F6574",
+        "ParticleFireHide": "0x80070F80",
+        "ParticleFireShow": "0x80070A1C",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x8011EC64"
+      },
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "iSlums2FinishInit",
       "scope": "mission_overlay",
       "address": "0x8014BAFC",

@@ -28,13 +28,13 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 40 | 1 |
 | `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 304 | 1 |
 | `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
-| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 844 | 1 |
+| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 1232 | 1 |
 | `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x528)` | 1232 | 1232 | 1 |
-| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 292 | 1 |
+| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
 **Total:** 15,128 reviewed code bytes and 88 ID bytes across 22 categories;
-9,068 source-matched code bytes and zero matched ID bytes. Each category has
+9,456 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
 
@@ -133,7 +133,7 @@ routine hashes are pinned in the function ledger and checked against the
 authenticated archive extraction. The routine's minimum pointer views are
 matching interfaces, not an original type, ownership, or callback-ABI claim.
 
-Seven of the eight proposed mission routines remain unregistered and uncredited
+Six of the eight proposed mission routines remain unregistered and uncredited
 because complete emissions intersect retained allocations. Their source was
 published separately by `7aedd467` during verification and is retained unchanged;
 its presence in `src/recovered/` does not confer coverage. For example,
@@ -156,3 +156,12 @@ the callback at its nominal
 `0x8014B9CC` link anchor. The module hash and exact interval hash are pinned
 in the function ledger; the anchor remains an inferred address, not a runtime
 invocation claim.
+
+## December 10 SLUMS2 verification
+
+`iSlums2ParticleTimerCallback` is credited for the complete `SLUMS2.OVL`
+interval `[0x28,0x1AC)` (388 bytes). The unchanged authored source emits
+exactly 388 bytes with `gcc-2.7.2-psx` and matches every retail byte. The
+following `iSlums2FinishInit` begins exactly at `0x1AC`; no emitted bytes
+overlap it. The nominal link anchor is `0x8014B978`, qualified by the pinned
+module and interval hashes rather than a runtime callback-ABI claim.
