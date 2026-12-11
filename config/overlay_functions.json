@@ -3,6 +3,22 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "iFaceListInitBoundingBoxPool",
+      "scope": "init_overlay",
+      "address": "0x80166158",
+      "size": 648,
+      "target_sha256": "0725452919c6be634484de6f713082b546dbd238d93041fb1aa6817cb25658c5",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xD8E0",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/sf2_facelist_init_bounding_box_pool.c",
+      "linker_symbols": {},
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "January SYPHON.MAP names the routine at 0x80167A3C between SpriteCreateFootFx and iFaceListInitFakeFacePool. Exact retail FaceListGobjInit calls 0x80166158 at INIT file offset 0xDC20. The complete INIT [0xD8E0,0xDB68) allocation lies between the same exact neighbors on both retail discs. Independently authored C relinks all 648 bytes."
+    },
+    {
       "name": "menu_04AC4",
       "scope": "menu_overlay",
       "address": "0x80146c14",
