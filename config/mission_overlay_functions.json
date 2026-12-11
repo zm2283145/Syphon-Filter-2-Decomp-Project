@@ -3371,6 +3371,35 @@
       }
     },
     {
+      "name": "OBJ_HELI_1D50",
+      "scope": "mission_overlay",
+      "address": "0x80181D50",
+      "size": 368,
+      "target_sha256": "0aee5ac2310272843ca560862078dd29dc17e32c436903fffe25fc67d7668343",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x1D50",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_16F0,OBJ_HELI_1C88"
+      ],
+      "linker_symbols": {
+        "D_8012AAD0": "0x8012AAD0",
+        "OBJ_HELI_16F0": "0x801816F0",
+        "OBJ_HELI_1C88": "0x80181C88",
+        "ParticleFireFade": "0x8007103C",
+        "ParticleFireMove": "0x80070EC0",
+        "SysSoundGetSongVolPan": "0x8008D738",
+        "SysSoundPlaySongVolPan": "0x8008D764",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gNotKilledByMovingObject": "0x8011F714",
+        "gPlayerInfo": "0x8012A574"
+      }
+    },
+    {
       "name": "OBJ_HELI_1EC0",
       "scope": "mission_overlay",
       "address": "0x80181EC0",
@@ -3396,6 +3425,35 @@
         "gGobjArray": "0x8011EEFC",
         "gameObjectsInfo": "0x8011EEF8",
         "movementGobjIsStopMovingAndRotating": "0x80066300"
+      }
+    },
+    {
+      "name": "OBJ_VEH_2668",
+      "scope": "mission_overlay",
+      "address": "0x80182668",
+      "size": 368,
+      "target_sha256": "683bb8f94a2e7fe298963afe1ef1023aa589cc67594e53fa028f180079719d4e",
+      "source_path": "src/recovered/bnr_obj_veh.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x2668",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_1F2C,OBJ_VEH_25A0"
+      ],
+      "linker_symbols": {
+        "D_8012AAD0": "0x8012AAD0",
+        "OBJ_VEH_1F2C": "0x80181F2C",
+        "OBJ_VEH_25A0": "0x801825A0",
+        "ParticleFireFade": "0x8007103C",
+        "ParticleFireMove": "0x80070EC0",
+        "SysSoundGetSongVolPan": "0x8008D738",
+        "SysSoundPlaySongVolPan": "0x8008D764",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gNotKilledByMovingObject": "0x8011F714",
+        "gPlayerInfo": "0x8012A574"
       }
     },
     {
