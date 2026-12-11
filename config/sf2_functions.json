@@ -4,6 +4,37 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector",
+      "scope": "main_core",
+      "address": "0x8005174c",
+      "size": 840,
+      "target_sha256": "0ba8611cd1fabb265d12090268df05a689f96e7ca6720b7b35393b75a70f3144",
+      "source_path": "src/recovered/sf2_joystick_camera_basis.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010b14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "evidence": "January MAP places the 840-byte joystick transform at 0x80051094 between iJoystickUpdateLookState and iJoystickGobjIsInRegularOrFallingRunAnimation. Retail call 0x80051DB0 targets the relocated 0x8005174C entry; the next known routine begins at 0x80051A94. Independently authored C reproduces the steep-camera basis selection and both directions across the complete interval."
+    },
+    {
+      "name": "PlasmaRun",
+      "scope": "main_core",
+      "address": "0x800c26d4",
+      "size": 848,
+      "target_sha256": "1a14b2675cf0df1660fb314fba891afd44f6e9085471e0e00b5dc1e34e23821f",
+      "source_path": "src/recovered/sf2_plasma_run.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iPlasmaHotspot": "0x800c24dc",
+        "DrawSync": "0x800f1384",
+        "LoadImage": "0x800f1598"
+      },
+      "evidence": "January MAP places PlasmaRun at 0x800C06A8 between iPlasmaHotspot and RELOC_OBJ_SCEN, with the same 848-byte spacing as retail. The exact iPlasmaHotspot ends immediately before 0x800C26D4 and exact RELOC_OBJ_SCEN begins at 0x800C2A24. Independently authored C matches the whole weighted blur and alternating image-buffer update; SDK callees, data, and the separate initializer are not credited."
+    },
+    {
       "name": "EGSDisplaySortFogScrim",
       "scope": "main_core",
       "address": "0x80013b8c",
