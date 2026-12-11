@@ -9582,6 +9582,33 @@
       "evidence": "MOVIE.OVL offset 0xD10 (0x80142E60), 584 bytes, whole allocation: MovieSetStreamBufferNumSectors ends at the entry (jr ra), the body ends with jr ra/nop and MovieResync (0xF58) starts directly at the end. Named MovieOpen by the repository's existing link at this address and by the January SYPHON.MAP movie order (directly after MovieSetStreamBufferNumSectors). Ported from the matched SF3 MovieOpen (SF3 MOVIE.OVL +0xD10) with SF2 data addresses. Exact under plain gcc-2.7.2-psx. Calls the game's MovieClose and linked libcd/libpress routines but is itself game code: masked PsyQ 4.4 scan 1/146 words, not SDK."
     },
     {
+      "name": "MovieFunction_183C",
+      "scope": "movie_overlay",
+      "address": "0x8014398C",
+      "size": 124,
+      "target_sha256": "8ad278cd255582890bc4beb54f8a3addc44df1f238c1c81383b9efdc1a7a32ff",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x183C",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/recovered/sf2_movie_mdec_reset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_80146854": "0x80146854",
+        "D_80146848": "0x80146848",
+        "printf": "0x800F41A0",
+        "movieMdec1Reg": "0x80146874",
+        "D_801421BC": "0x801421BC",
+        "_gp": "0x8011EC64"
+      },
+      "assembler_flags": [],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Standalone GNU as output pads this 124-byte routine to 16 bytes; the four pad bytes are outside the credited retail allocation."
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending",
+      "evidence": "MOVIE.OVL +0x183C, 124 bytes, whole-allocation gate PASS with two retail references and no interior entry. C preserves the volatile DMA register read and MDEC control writes; plain gcc-2.7.2-psx rebuilds all 31 retail words. No placed PsyQ module overlaps this file interval. Offset name retained; no verified MAP name."
+    },
+    {
       "name": "MovieFunction_1670",
       "scope": "movie_overlay",
       "address": "0x801437C0",
