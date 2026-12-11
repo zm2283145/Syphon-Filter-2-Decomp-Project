@@ -4,6 +4,79 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "EGSCameraCreateRetail",
+      "scope": "main_core",
+      "address": "0x80015960",
+      "size": 524,
+      "target_sha256": "1633a167de59a9b9bdb614ed2c77cce63cc21c1881bc0e38f9907d36aa38017b",
+      "source_path": "src/recovered/sf2_egs_camera_create.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gCameraID": "0x8011EC70",
+        "gCameraArray": "0x80120900",
+        "cameraDefaultParameters": "0x8013CC30",
+        "EGSFrameCreate": "0x80024000",
+        "EGSFrameGetPosition": "0x80025004",
+        "EGSFrameSetPosition": "0x80025130",
+        "cameraInitializeTransform": "0x800F3FF0",
+        "EGSMemMalloc": "0x80025AD0"
+      },
+      "evidence": "January SYPHON.MAP names EGSCameraCreate between EGSDisplayPacketAreaFree and EGSDisplayTransformWorldPointToScreen; existing MAIN linker symbols and callers identify retail 0x80015960. The complete [0x80015960,0x80015B6C) body returns status; the Retail suffix distinguishes this ABI-precise definition from the legacy caller declaration."
+    },
+    {
+      "name": "iInterfaceUpdateRadar",
+      "scope": "main_core",
+      "address": "0x8005937c",
+      "size": 868,
+      "target_sha256": "ea62094c63e8b175290169a3f3af6ff232764c6fd2656f400cbb357d4683739d",
+      "source_path": "src/recovered/sf2_interface_update_radar.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011ec64",
+        "RadarHorizontalScale": "0x8011470c",
+        "RadarVerticalAxis": "0x8011f13c",
+        "RadarBasisOrigin": "0x8010a5c8",
+        "gMultiPlayerFlag": "0x8011f624",
+        "iInterfaceRadarDeactivate": "0x80059038",
+        "iInterfaceRadarActivate": "0x80059168",
+        "RadarNormalizeMatrix": "0x800f67fc",
+        "RadarTransposeMatrix": "0x800f6364",
+        "RadarComposeMatrices": "0x800f6df8",
+        "iInterfaceUpdatePointers": "0x80059fd4",
+        "iInterfaceThreatSetPosition": "0x80058a44",
+        "iInterfaceThreatSetLevel": "0x800588a4",
+        "EGSMathFIXMul": "0x80010654",
+        "iInterfaceThreatAdd": "0x80058dd0",
+        "iInterfaceThreatRemove": "0x80058f08",
+        "iInterfaceThreatBlink": "0x8005859c"
+      },
+      "evidence": "January SYPHON.MAP orders iInterfaceUpdateRadar immediately after InterfaceRadarRemoveGobj and before iAnimateBarBox. Retail InterfaceUpdate calls 0x8005937C; [0x8005937C,0x800596E0) is its complete return-delimited body and contains both radar and threat updates."
+    },
+    {
+      "name": "iInterfaceThreatSetPosition",
+      "scope": "main_core",
+      "address": "0x80058a44",
+      "size": 908,
+      "target_sha256": "475f6bcac873d78f5e0a6101d290b8841e7b3f6c6e8860b11959618cc0908c27",
+      "source_path": "src/recovered/sf2_interface_threat_position.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800f0f4c",
+        "RadarUpdateBrightThreat": "0x800581dc",
+        "EGSDisplayDeletePoly": "0x800128d8"
+      },
+      "evidence": "January SYPHON.MAP places iInterfaceThreatSetPosition after iInterfaceThreatSetLevel and before iInterfaceThreatAdd. Retail iInterfaceUpdateRadar calls 0x80058A44; [0x80058A44,0x80058DD0) is the complete body, with its own return immediately before iInterfaceThreatAdd."
+    },
+    {
       "name": "InterfaceSetupBorder",
       "scope": "main_core",
       "address": "0x800621C4",

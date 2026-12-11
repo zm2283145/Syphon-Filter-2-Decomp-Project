@@ -3,6 +3,25 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "movieJustOpenedInitialization",
+      "scope": "movie_overlay",
+      "address": "0x80142550",
+      "size": 620,
+      "target_sha256": "33b088cda6d047c810fb4f2e7879b2fb4727d4904a9d3fb320c9b95f9f8809fd",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x400",
+      "address_role": "inferred_runtime_address_from_static_evidence",
+      "source_path": "src/recovered/sf2_movie_open_buffers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovieGetEnvironment": "0x80022814",
+        "MovieClose": "0x801434e0"
+      },
+      "evidence": "January SYPHON.MAP places movieJustOpenedInitialization between movieStartStreaming and movieGetFrameFromStream. Retail MOVIE [0x0400,0x066C) has the same ordering and is called as 0x80142550 by movieStepA_GetFrame. It clips the frame and divides the supplied memory into decode buffers; it is not an MDEC SDK routine."
+    },
+    {
       "name": "iFlashMapMarkers",
       "scope": "menu_overlay",
       "address": "0x80148A10",
