@@ -3,6 +3,41 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_ELEV_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 1480,
+      "target_sha256": "2d28348d501193072e7ff6bc72826ad40f2c8eacc566683207cb4b337f023794",
+      "source_path": "src/recovered/bnr_obj_elev_dispatch.c",
+      "target_file": "BNR/OBJ_ELEV.BNR",
+      "target_file_sha256": "d72453543ec8a22f1149383e9cd680e4403d160cfdd5f8c2adc51dee6a5e329c",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_ELEV_05C8,OBJ_ELEV_07F8,OBJ_ELEV_086C"
+      ],
+      "linker_symbols": {
+        "OBJ_ELEV_05C8": "0x801805C8",
+        "OBJ_ELEV_07F8": "0x801807F8",
+        "OBJ_ELEV_086C": "0x8018086C",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gExeTick": "0x8011F604",
+        "ELEVATORObjInit": "0x8015F7C4",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "PathObjectIsAtClosestPoint": "0x80039D5C",
+        "UseAddUseString": "0x800AAB28",
+        "UseRemoveUseString": "0x800AAC78",
+        "UseObject": "0x800AB278",
+        "UseLockedStringMsg": "0x800AA6E8",
+        "SysPostMessage": "0x8002AC88",
+        "EGSFrameSetPosition": "0x80025130"
+      }
+    },
+    {
       "name": "OBJ_TGT_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
