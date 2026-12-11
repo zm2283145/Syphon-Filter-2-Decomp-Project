@@ -4,6 +4,76 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "NPCIQ",
+      "scope": "main_core",
+      "address": "0x8007E420",
+      "size": 1928,
+      "target_sha256": "29d25f328b2a2f9c53edf649802b5de5817d8d0a045773f5a37f3b8b159d8d14",
+      "source_path": "src/recovered/sf2_npc_iq.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574",
+        "npcPCInvisibleFlag": "0x8011F180",
+        "npcGrenadeLandedCheck": "0x8011F8B0",
+        "bossSafeThreshold": "0x8011F8BC",
+        "sf_func_8007B74C": "0x8007B74C",
+        "NPCSetAwarenessLevel": "0x8007AE9C",
+        "NPCRecordPlayerSighting": "0x8007AD34",
+        "ObjectNightVisionGetState": "0x80046434",
+        "npcGetThreatFromPC": "0x80079C9C",
+        "npcRequestKneelRelease": "0x80079E7C",
+        "NPCSetLOSFirstSeen": "0x8007BBE8",
+        "doShootingLogic": "0x8007BCB0",
+        "CASRequestAction": "0x80042CF4",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "evidence": "January SYPHON.MAP names NPCIQ at 0x8007D174 between NPCRandomActions and NPCFaceDirection. The same recovered retail neighbors and an exact NPC update caller identify 0x8007E420. Independent C reproduces all 1,928 retail bytes."
+    },
+    {
+      "name": "NPCTakeShot",
+      "scope": "main_core",
+      "address": "0x80083DA8",
+      "size": 1452,
+      "target_sha256": "0386703f99bfeed41767364ef798ad81a10558045c0fca4eb57ae461c731dca0",
+      "source_path": "src/recovered/sf2_npc_take_shot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gPlayer2Info,gGobjArray,gLevData2,gameObjectsInfo,npcWeaponInfo,npcLevel,gExeTick"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gPlayerInfo": "0x8012A574",
+        "gPlayer2Info": "0x8012AAD0",
+        "gGobjArray": "0x8011EEFC",
+        "gLevData2": "0x8011F6C4",
+        "gameObjectsInfo": "0x8011EEF8",
+        "npcWeaponInfo": "0x8012F638",
+        "npcLevel": "0x8012B02C",
+        "gExeTick": "0x8011F604",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "WeaponGetFireRate": "0x80065D50",
+        "npcShotReady": "0x8002C7DC",
+        "CASRequestAction": "0x80042CF4",
+        "NPCSoundGobj": "0x80078AC8",
+        "NPCSetLOSFirstSeen": "0x8007BBE8",
+        "rand": "0x800F41F0",
+        "WeaponSubRound": "0x800644AC",
+        "npcShotResult": "0x8004DDE0",
+        "SysPostMessage": "0x8002AC88",
+        "EGSAnimGunFlash2": "0x80016C64",
+        "npcUpdateShot": "0x8008E838",
+        "DamageGOBJ": "0x8008B484"
+      },
+      "evidence": "January SYPHON.MAP names NPCTakeShot at 0x8008290C immediately before NPCDoShootingSchedule. The exact retail schedule bounds the closing address, and existing retail callers bind the opening address at 0x80083DA8. Independent C reproduces all 1,452 retail bytes."
+    },
+    {
       "name": "ParticleUpdateExplosion",
       "scope": "main_core",
       "address": "0x800743D8",
