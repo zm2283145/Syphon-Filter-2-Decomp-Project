@@ -4,6 +4,28 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "CollisionPhysicsGobj_DetectorMotion",
+      "scope": "main_core",
+      "address": "0x80096CD8",
+      "size": 1652,
+      "target_sha256": "a4ecffbc9ab165b5c1057f76c73d3c1f3ed37eefa3693ad7680e8d1ff7001234",
+      "source_path": "src/recovered/sf2_collision_detector_motion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetRelativeVelocityAndRelativeForce": "0x80095B54",
+        "iCollisionPhysicsGobjGetPush": "0x80095E5C",
+        "iCollisionGetNormalAndTangentForces": "0x80094E7C",
+        "iCollisionPhysicsVectorProjectOnFaces": "0x800966D0",
+        "iCollisionPhysicsFaceGetFrictionForceValue": "0x800968DC",
+        "iCollisionPhysicsGetKineticFrictionForce": "0x80096930",
+        "iCollisionPhysicsApplySquish": "0x80096A24",
+        "EGSMathFIXMul": "0x80010654",
+        "PhysicsGobjRegisterForce": "0x8003983C"
+      },
+      "evidence": "January SYPHON.MAP names CollisionPhysicsGobj_DetectorMotion at 0x80094FC4 between iCollisionPhysicsApplySquish and iCobjInfoAdd. The two exact retail neighbors delimit 0x80096CD8 through 0x8009734B, and the retail call-target inventory identifies the opening address. Independent C reproduces all 1,652 retail bytes."
+    },
+    {
       "name": "NPCKill",
       "scope": "main_core",
       "address": "0x80081690",
