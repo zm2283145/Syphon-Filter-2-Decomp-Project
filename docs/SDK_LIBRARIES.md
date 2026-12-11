@@ -25,14 +25,14 @@ not in the map fall inside their module's run.
 | Retail range | Bytes | Libraries (by exported names) |
 | --- | ---: | --- |
 | `0x800EFC6C`-`0x800F8744` | 35,544 | LIBGS, LIBGPU, LIBGTE, LIBETC, LIBPAD, LIBCD, LIBC2, SN startup |
-| `0x800F9244`-`0x800F9264` | 32 | LIBC2 (`strlen`, `srand`) |
+| `0x800F9244`-`0x800F9274` | 48 | LIBC2 (`strlen`, `srand`), LIBAPI (`GetSp`) |
 | `0x800FEE98`-`0x8010008C` | 4,596 | LIBGTE, LIBCD (streaming), LIBC2 |
 | `0x80100200`-`0x80104B40` | 18,752 | LIBGPU, LIBGS, LIBGTE, LIBC2, LIBETC, LIBAPI, LIBPAD, LIBCD, LIBSPU |
 | `0x80104D3C`-`0x80104E0C` | 208 | LIBSPU |
 | `0x8010515C`-`0x801052F0` | 404 | LIBSPU, LIBAPI |
 | `0x80105328`-`0x80105338` | 16 | LIBAPI (`OpenEvent`) |
 | `0x8010587C`-`0x801087DC` | 12,128 | LIBSPU, LIBAPI, LIBC2, LIBCD, LIBDS, LIBGTE, LIBPAD |
-| **Total** | **71,680** | |
+| **Total** | **71,696** | |
 
 The library-to-name assignment is by exported function name and is indicative;
 exact module boundaries inside a run come from the library archive itself.
@@ -56,7 +56,7 @@ followed directly by `SetDispMask`), so matching is done per function.
 
 ## Credit from the original library objects
 
-`config/sdk_functions.json` lists 219 library routines (64,832 bytes) not already
+`config/sdk_functions.json` lists 224 library routines (64,924 bytes) not already
 rebuilt from C: library, module, symbol, retail address, size and retail SHA-256.
 `tools/match_sdk.py` reads each routine's `.text` from the PsyQ 4.4 LIB file with the
 repository's own parser (`tools/psyq_lib.py`; the LIB files stay outside Git, path
@@ -71,3 +71,8 @@ rebuilt from C (`src/sdk/`) are listed in `config/sf2_functions.json` instead.
 Round 70 adds `BreakDraw` and the 32-byte `StSetMask` at `0x800FFD7C`
 (LIBCD `C_010/StSetMask`). `StSetStream` and MOVIE call `StSetMask` at that
 entry. No SDK source or object is included in the repository.
+
+Round 71 adds `GsSetWorkBase`, `CdSyncCallback`, `CdReadyCallback`,
+`SetVideoMode`, and `GetSp`. Prototype ordering distinguishes
+the similar callback setters; the native matcher verifies each identified
+library routine against its complete retail allocation.

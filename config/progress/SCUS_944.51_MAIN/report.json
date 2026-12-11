@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 70.28802,
+    "fuzzy_match_percent": 70.296364,
     "total_code": "1102168",
-    "matched_code": "774692",
-    "matched_code_percent": 70.28802,
+    "matched_code": "774784",
+    "matched_code_percent": 70.29636,
     "total_data": "207312",
     "matched_data": "207218",
     "matched_data_percent": 99.95466,
     "total_functions": 3056,
-    "matched_functions": 2854,
-    "matched_functions_percent": 93.39005,
-    "total_units": 3309
+    "matched_functions": 2859,
+    "matched_functions_percent": 93.553665,
+    "total_units": 3311
   },
   "units": [
     {
@@ -73612,11 +73612,16 @@
       }
     },
     {
-      "name": "Unrecovered_800F044C_800F045C",
+      "name": "GsSetWorkBase",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -73624,23 +73629,25 @@
         {
           "name": ".text",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800F044C",
+          "name": "GsSetWorkBase",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "config/sdk_functions.json",
         "progress_categories": [
           "main_code",
           "main_sdk"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -76353,41 +76360,81 @@
       }
     },
     {
-      "name": "Unrecovered_800F5D88_800F5DB0",
+      "name": "CdSyncCallback",
       "measures": {
-        "total_code": "40",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "40",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800F5D88",
+          "name": "CdSyncCallback",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_800F5D9C",
-          "size": "20",
-          "metadata": {},
-          "address": "20"
         }
       ],
       "metadata": {
+        "source_path": "config/sdk_functions.json",
         "progress_categories": [
           "main_code",
           "main_sdk"
-        ],
-        "auto_generated": true
+        ]
+      }
+    },
+    {
+      "name": "CdReadyCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdReadyCallback",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "config/sdk_functions.json",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
       }
     },
     {
@@ -76703,18 +76750,18 @@
       }
     },
     {
-      "name": "Unrecovered_800F6210_800F6228",
+      "name": "Unrecovered_800F6210_800F6214",
       "measures": {
-        "total_code": "24",
+        "total_code": "4",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "24",
+          "size": "4",
           "metadata": {}
         }
       ],
@@ -76724,12 +76771,6 @@
           "size": "4",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_800F6214",
-          "size": "20",
-          "metadata": {},
-          "address": "4"
         }
       ],
       "metadata": {
@@ -76738,6 +76779,45 @@
           "main_sdk"
         ],
         "auto_generated": true
+      }
+    },
+    {
+      "name": "SetVideoMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetVideoMode",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "config/sdk_functions.json",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
       }
     },
     {
@@ -78396,11 +78476,16 @@
       }
     },
     {
-      "name": "Unrecovered_800F9264_800F9274",
+      "name": "GetSp",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -78408,22 +78493,25 @@
         {
           "name": ".text",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800F9264",
+          "name": "GetSp",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "config/sdk_functions.json",
         "progress_categories": [
-          "main_code"
-        ],
-        "auto_generated": true
+          "main_code",
+          "main_sdk"
+        ]
       }
     },
     {
@@ -123579,16 +123667,16 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 72.39201,
+        "fuzzy_match_percent": 72.40302,
         "total_code": "835280",
-        "matched_code": "604676",
-        "matched_code_percent": 72.39201,
+        "matched_code": "604768",
+        "matched_code_percent": 72.40302,
         "matched_data_percent": 100.0,
         "total_functions": 2372,
-        "matched_functions": 2237,
-        "matched_functions_percent": 94.3086,
+        "matched_functions": 2242,
+        "matched_functions_percent": 94.519394,
         "complete_data_percent": 100.0,
-        "total_units": 2361
+        "total_units": 2363
       }
     },
     {
@@ -124709,16 +124797,16 @@
       "id": "main_sdk",
       "name": "Main executable SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 93.11942,
-        "total_code": "71680",
-        "matched_code": "66748",
-        "matched_code_percent": 93.119415,
+        "fuzzy_match_percent": 93.22696,
+        "total_code": "71696",
+        "matched_code": "66840",
+        "matched_code_percent": 93.22696,
         "matched_data_percent": 100.0,
-        "total_functions": 286,
-        "matched_functions": 260,
-        "matched_functions_percent": 90.909096,
+        "total_functions": 287,
+        "matched_functions": 265,
+        "matched_functions_percent": 92.334496,
         "complete_data_percent": 100.0,
-        "total_units": 283
+        "total_units": 286
       }
     },
     {

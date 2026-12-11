@@ -33,6 +33,15 @@
       "target_sha256": "33b6904cd7618386e178a581e6fb241163cd25ff2f2b16bd0216b8459d64132d"
     },
     {
+      "name": "GsSetWorkBase",
+      "library": "LIBGS.LIB",
+      "module": "GS_124",
+      "symbol": "GsSetWorkBase",
+      "address": "0x800F044C",
+      "size": 16,
+      "target_sha256": "35afb790a99f2f2e8169ff485baa77b071bad7c1c81eae4d24f19df2b9ac58ae"
+    },
+    {
       "name": "sprintf",
       "library": "LIBC.LIB",
       "module": "SPRINTF",
@@ -492,6 +501,24 @@
       "target_sha256": "0e167dd604bdb170130eb43de6a7f6df8f457f2c48a28db51aba8e9c040275f0"
     },
     {
+      "name": "CdSyncCallback",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "symbol": "CdSyncCallback",
+      "address": "0x800F5D88",
+      "size": 20,
+      "target_sha256": "548bdbdcf9f9a0d42517d0972dd1e6ddcf8e330d9a1bb30151e634344127b754"
+    },
+    {
+      "name": "CdReadyCallback",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "symbol": "CdReadyCallback",
+      "address": "0x800F5D9C",
+      "size": 20,
+      "target_sha256": "596456c87e883221fe33fa2a533bf15e43b70b56b8e626bf3202c602789522eb"
+    },
+    {
       "name": "CdControl",
       "library": "LIBCD.LIB",
       "module": "SYS",
@@ -517,6 +544,15 @@
       "address": "0x800F6020",
       "size": 332,
       "target_sha256": "55cd47768f6c768e8ef6e02606f1110eb672b7a9e45bf0f821b84d34a5a1befc"
+    },
+    {
+      "name": "SetVideoMode",
+      "library": "LIBETC.LIB",
+      "module": "VMODE",
+      "symbol": "SetVideoMode",
+      "address": "0x800F6214",
+      "size": 20,
+      "target_sha256": "ecb9057417bb1f0e9ca6b92c18eda6398c723193a0860be2ccf02140c6208764"
     },
     {
       "name": "GsInit3D",
@@ -769,6 +805,15 @@
       "address": "0x800F9254",
       "size": 16,
       "target_sha256": "3cb18ab36dae95c5e62edd33bc79a676e2c78fbaca8b3885e3ceda0725e008b0"
+    },
+    {
+      "name": "GetSp",
+      "library": "LIBAPI.LIB",
+      "module": "A95",
+      "symbol": "GetSp",
+      "address": "0x800F9264",
+      "size": 16,
+      "target_sha256": "1c40fad5d713f11511e38a7462a37f5687315bfe2b3bf109de07f017606d7f19"
     },
     {
       "name": "RotTrans",
