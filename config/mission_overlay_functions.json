@@ -3,6 +3,47 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_DORP_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 2212,
+      "target_sha256": "9e38d5910304abd22948a6e196c4573e28e2325dc3219ecb63d32cf88f90fb91",
+      "target_file": "BNR/OBJ_DORP.BNR",
+      "target_file_sha256": "0388a1db562ebd5a10fe802748dd0a5889a176e03e0847615b5cf168e79f4124",
+      "target_file_offset": "0x0000",
+      "address_role": "nominal_link_anchor_only",
+      "source_path": "src/recovered/bnr_obj_dorp_dispatch.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_DORP_08A4,OBJ_DORP_0BF4"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "gLevelGameObjCount": "0x8011F564",
+        "gPlayerInfo": "0x8012A574",
+        "OBJ_DORP_08A4": "0x801808A4",
+        "OBJ_DORP_0BF4": "0x80180BF4",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "UseAddUseString": "0x800AAB28",
+        "UseRemoveUseString": "0x800AAC78",
+        "PathGetPoint": "0x80039C7C",
+        "PathSetPositionToPoint": "0x80039D10",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "DOORObjInit": "0x8015F418",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "evidence": "Independently authored dispatcher at the position-independent OBJ_DORP.BNR entry. The sole JR RA at +0x089C and its delay slot end at +0x08A4, the next independently exact helper. Module-local BAL calls target the existing +0x08A4 and +0x0BF4 routines. It does not access register-23 module state."
+    },
+    {
       "name": "OBJ_HELI_0EA4",
       "scope": "mission_overlay",
       "address": "0x80180EA4",
