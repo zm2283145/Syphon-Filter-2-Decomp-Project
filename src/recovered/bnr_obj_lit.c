@@ -23,6 +23,50 @@ int32_t OBJ_LIT_0770(int32_t kind)
     return result;
 }
 
+/* AUTHORED name: OBJ_LIT.BNR +0x0790 (no SYPHON.MAP symbol); bal caller +0x98. */
+void OBJ_LIT_0790(uint8_t *gobj, SfAddress model, int32_t kind)
+{
+    extern void ObjectSetLightState(uint8_t *gobj, int32_t on);
+    extern void EGSAnimShowDetailDef(uint8_t *anim);
+    extern void EGSAnimHideDetailDef(uint8_t *anim);
+    extern void OBJ_LIT_0A0C(uint8_t *gobj, SfAddress model, int32_t kind, uint8_t mode);
+    extern void OBJ_LIT_091C(uint8_t *gobj, int32_t on);
+    register uint32_t flags __asm__("$3") = gobj[0];
+    register uint32_t enabled __asm__("$2");
+    register uint32_t count __asm__("$2");
+    register uint32_t countdown __asm__("$3");
+    uint8_t *anim;
+
+    if (!(flags & 0x40))
+        return;
+    /* Keep the native flag tests separate; this emits no instructions. */
+    __asm__ ("" : "=r"(flags) : "0"(flags));
+    enabled = flags & 1;
+    if (!enabled || *(int16_t *)(*(uint8_t **)(gobj + 24) + 8) <= 0)
+        return;
+    count = gobj[1];
+    countdown = (count & 0x7f) - 1;
+    count = (count & 0x80) | (countdown & 0x7f);
+    gobj[1] = count;
+    if (count & 0x7f)
+        return;
+
+    ObjectSetLightState(gobj, ((gobj[0] >> 1) ^ 1) & 1);
+    gobj[0] |= 0x10;
+    anim = *(uint8_t **)(gobj + 8);
+    gobj[1] = (gobj[1] & 0x80) | (gameObjectsInfo[*(int16_t *)(gobj + 2) * 76 + 74] & 0x7f);
+    if (anim[10] & 8) {
+        if (!(gobj[0] & 2))
+            EGSAnimShowDetailDef(anim);
+        else
+            EGSAnimHideDetailDef(anim);
+    }
+
+    SF_SCRATCHPAD_CALL(OBJ_LIT_0A0C(gobj, model, kind, (gobj[0] >> 1) & 1));
+    if (kind == 128)
+        OBJ_LIT_091C(gobj, gobj[0] & 2);
+}
+
 /* AUTHORED name: OBJ_LIT.BNR +0x0A0C (no SYPHON.MAP symbol). Lens flare size by flags/kind; bal callers +0x1B0, +0x234, +0x35C, +0x8D8. */
 void OBJ_LIT_0A0C(uint8_t *gobj, SfAddress model, int32_t kind, uint8_t mode)
 {

@@ -28,6 +28,47 @@ void OBJ_DOOR_0B04(uint8_t *gobj, int32_t a, int32_t b)
     ObjectPlaySong(a, b, 2, -1, -1, gobj, 0);
 }
 
+/* AUTHORED name: OBJ_DOOR.BNR +0x0758 (no SYPHON.MAP symbol); bal callers +0x428, +0x59C. */
+void OBJ_DOOR_0758(int32_t sender, uint8_t *gobj, int32_t a, int32_t b)
+{
+    extern void OBJ_DOOR_0B04(uint8_t *gobj, int32_t a, int32_t b);
+    extern void ElevatorDoorStopCheck(int32_t sender, int32_t door);
+    extern uint8_t *gPlayerInfo, *D_8012AAD0;
+    struct Rotation { int32_t x, y, z, pad; } rotation, initial;
+    uint8_t wide;
+    register uint32_t count __asm__("$2");
+    register uint32_t countdown __asm__("$3");
+    register int32_t pause __asm__("$4");
+
+    memset(&initial, 0, sizeof(initial));
+    initial.x = 0;
+    initial.y = !(gobj[0] & 0x40) ? -170 : 170;
+    initial.z = 0;
+    rotation = initial;
+    wide = IsWideDoor(gobj);
+    if (wide)
+        rotation.y = !(gobj[0] & 0x40) ? -68 : 68;
+    EGSFrameRotateLocalYXZ(*(SfFrame **)(*(uint8_t **)(gobj + 8) + 12), &rotation);
+    count = gobj[1];
+    countdown = (count & 0x7f) - 1;
+    count = (count & 0x80) | (countdown & 0x7f);
+    gobj[1] = count;
+    if (count & 0x7f)
+        SysPostMessage(9, 4, sender, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
+    else {
+        gobj[0] = (gobj[0] ^ 0x41) & ~8;
+        pause = !wide ? 6 : 15;
+        count = pause | (gobj[1] & 0x80);
+        gobj[1] = count;
+        if (!(gobj[0] & 2))
+            gobj[36] |= 0x80;
+        OBJ_DOOR_0B04(gobj, a, b);
+        if (sender == *(int16_t *)(gPlayerInfo + 2) ||
+            (gMultiPlayerFlag && sender == *(int16_t *)(D_8012AAD0 + 2)))
+            ElevatorDoorStopCheck(sender, *(int16_t *)(gobj + 2));
+    }
+}
+
 /* AUTHORED name: OBJ_DOOR.BNR +0x0950 (no SYPHON.MAP symbol). Door side test: sign of the object's offset along the door frame's z axis sets or clears flag 0x40; bal callers +0x374, +0x3DC. */
 void OBJ_DOOR_0950(uint8_t *door, int32_t id)
 {

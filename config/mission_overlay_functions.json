@@ -2898,6 +2898,36 @@
       }
     },
     {
+      "name": "OBJ_LIT_0790",
+      "scope": "mission_overlay",
+      "address": "0x80180790",
+      "size": 396,
+      "target_sha256": "af3cb030212b61a983bdb73f5586a04459ab04ff8ea35fd8ec92245a41695614",
+      "source_path": "src/recovered/bnr_obj_lit.c",
+      "target_file": "BNR/OBJ_LIT.BNR",
+      "target_file_sha256": "252646089f007c5ef6b2428f19f22ca9077136a95f072151ca0966e7b553df5d",
+      "target_file_offset": "0x790",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_LIT_0A0C,OBJ_LIT_091C"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as rounds the isolated .text to 400 bytes; the next retail routine starts at +0x91C."
+      },
+      "linker_symbols": {
+        "EGSAnimHideDetailDef": "0x80017F70",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "OBJ_LIT_091C": "0x8018091C",
+        "OBJ_LIT_0A0C": "0x80180A0C",
+        "ObjectSetLightState": "0x80047650",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "BAL at +0x0098 reaches the complete [0x0790,0x091C) routine; no other inbound code branch or interior entry was found. The routine ticks the packed light countdown, updates model visibility, applies the lens flare on the scratchpad stack, and updates linked lights for mode 128."
+    },
+    {
       "name": "OBJ_LIT_091C",
       "scope": "mission_overlay",
       "address": "0x8018091C",
@@ -3244,6 +3274,39 @@
         "gExeTick": "0x8011F604",
         "gExploDir": "0x80114030"
       }
+    },
+    {
+      "name": "OBJ_DOOR_0758",
+      "scope": "mission_overlay",
+      "address": "0x80180758",
+      "size": 504,
+      "target_sha256": "b6b654bf4b26b8abd6252c8d8d68fab700f3b755782dd9879518089623472252",
+      "source_path": "src/recovered/bnr_obj_door.c",
+      "target_file": "BNR/OBJ_DOOR.BNR",
+      "target_file_sha256": "c168d166a37c0569f5e8ef607c152158e1346e796b610d9bf8b6992c416e2d1d",
+      "target_file_offset": "0x758",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_DOOR_0B04"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as rounds the isolated .text to 512 bytes; the next retail routine starts at +0x950."
+      },
+      "linker_symbols": {
+        "D_8012AAD0": "0x8012AAD0",
+        "EGSFrameRotateLocalYXZ": "0x800248A8",
+        "ElevatorDoorStopCheck": "0x800AC7C4",
+        "IsWideDoor": "0x800AC6B4",
+        "OBJ_DOOR_0B04": "0x80180B04",
+        "SysPostMessage": "0x8002AC88",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "memset": "0x800F4190"
+      },
+      "evidence": "BAL callers +0x0428 and +0x059C reach the complete [0x0758,0x0950) routine; no incoming interior code branch was observed. It rotates the frame per tick, tracks the packed countdown, and checks elevator door stops on completion for the triggering player."
     },
     {
       "name": "OBJ_DOOR_0950",
