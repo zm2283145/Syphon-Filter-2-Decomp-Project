@@ -3265,6 +3265,36 @@
       }
     },
     {
+      "name": "OBJ_HELI_0984",
+      "scope": "mission_overlay",
+      "address": "0x80180984",
+      "size": 412,
+      "target_sha256": "3d5e59b78a67afb6ba398d208b289fbf45170467f5562bfc4a1615a065468e9c",
+      "source_path": "src/recovered/bnr_obj_heli.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x984",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_0B20,OBJ_HELI_0D8C,OBJ_HELI_0E54"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as rounds the isolated .text to 416 bytes; the next retail routine starts at +0xB20."
+      },
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OBJ_HELI_0B20": "0x80180B20",
+        "OBJ_HELI_0D8C": "0x80180D8C",
+        "OBJ_HELI_0E54": "0x80180E54",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "BAL at +0x0548 reaches this complete [0x0984,0x0B20) allocation; no incoming interior control edge was observed. The byte-identical retail OBJ_PARA_2524 twin was linked and verified separately. C reconstructs the path setup, optional vector normalization, and per-axis fixed-point scaling using HELI's own relocatable callees."
+    },
+    {
       "name": "OBJ_HELI_0B20",
       "scope": "mission_overlay",
       "address": "0x80180B20",
@@ -3286,6 +3316,36 @@
         "OBJ_HELI_07D4": "0x801807D4",
         "OBJ_HELI_0870": "0x80180870"
       }
+    },
+    {
+      "name": "OBJ_PARA_2524",
+      "scope": "mission_overlay",
+      "address": "0x80182524",
+      "size": 412,
+      "target_sha256": "3d5e59b78a67afb6ba398d208b289fbf45170467f5562bfc4a1615a065468e9c",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x2524",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_PARA_26C0,OBJ_PARA_292C,OBJ_PARA_29F4"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as rounds the isolated .text to 416 bytes; the next retail routine starts at +0x26C0."
+      },
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OBJ_PARA_26C0": "0x801826C0",
+        "OBJ_PARA_292C": "0x8018292C",
+        "OBJ_PARA_29F4": "0x801829F4",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "BAL at +0x1F60 reaches this complete [0x2524,0x26C0) allocation; no incoming interior control edge was observed. The byte-identical retail OBJ_HELI_0984 twin was linked and verified separately. C reconstructs the path setup, optional vector normalization, and per-axis fixed-point scaling using PARA's own relocatable callees."
     },
     {
       "name": "OBJ_PARA_26C0",

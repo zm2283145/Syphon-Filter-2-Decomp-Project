@@ -139,7 +139,7 @@ uint8_t OBJ_PARA_246C(uint8_t *gobj, int32_t mode, int32_t value)
 }
 
 /* AUTHORED name: OBJ_PARA.BNR +0x292C (no SYPHON.MAP symbol). Same body as OBJ_HELI_0D8C (via +0x246C, +0x26C0, +0x2810); bal callers +0x19D0, +0x2564. */
-uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
+uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode, int32_t selector)
 {
     extern uint8_t OBJ_PARA_246C(uint8_t *gobj, int32_t mode);
     extern uint8_t OBJ_PARA_26C0(uint8_t *gobj, int32_t mode, int32_t flag);
@@ -148,6 +148,7 @@ uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
     uint8_t result = 0;
     int32_t value;
     int32_t max;
+    (void)selector;
     value = *(int32_t *)(data + 0x128);
     value += *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x28);
     max = *(int32_t *)(data + 0x140);
@@ -206,6 +207,40 @@ void OBJ_PARA_20F4(uint8_t *gobj)
         offset.word[1] = -0x2000;
         EGSFrameTransformVector((uint32_t *)&offset, *(SfFrame **)(*(uint8_t **)(attached + 8) + 0xC), 0, (uint32_t *)&offset);
         *(SfOffset4 *)(*(uint8_t **)(attached + 0xC) + 0x60) = offset;
+    }
+}
+
+void OBJ_PARA_2524(uint8_t *gobj, int32_t mode, uint8_t updateVelocity)
+{
+    extern int32_t OBJ_PARA_26C0(uint8_t *gobj, int32_t mode, uint8_t restart);
+    extern uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode, int32_t selector);
+    extern void OBJ_PARA_29F4(uint8_t *gobj, SfOffset4 *out);
+    SfOffset4 current, target, velocity;
+
+    OBJ_PARA_26C0(gobj, mode, 1);
+    if (updateVelocity) {
+        OBJ_PARA_292C(gobj, mode, -(mode == 1));
+        current = **(SfOffset4 **)(gobj + 12);
+        OBJ_PARA_29F4(gobj, &target);
+        velocity.word[0] = target.word[0] - current.word[0];
+        velocity.word[1] = target.word[1] - current.word[1];
+        velocity.word[2] = target.word[2] - current.word[2];
+        GTEMath_VectorNormal(velocity.word, velocity.word);
+        {
+            int32_t x = EGSMathFIXMul(velocity.word[0],
+                *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 40));
+            register int32_t id __asm__("$5") = *(int16_t *)(gobj + 2);
+            register int32_t y __asm__("$4") = velocity.word[1];
+            int32_t factor;
+            /* The retail schedule stores the scaled X in the second call's delay slot. */
+            __asm__("" : "=r"(id), "=r"(y) : "0"(id), "1"(y));
+            factor = *(int16_t *)(gameObjectsInfo + id * 76 + 40);
+            velocity.word[0] = x;
+            velocity.word[1] = EGSMathFIXMul(y, factor);
+        }
+        velocity.word[2] = EGSMathFIXMul(velocity.word[2],
+            *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 40));
+        *(SfOffset4 *)(*(uint8_t **)(gobj + 12) + 96) = velocity;
     }
 }
 
@@ -448,7 +483,7 @@ void OBJ_PARA_1980(uint8_t *gobj, uint8_t *o, int32_t *out)
 {
     typedef struct { int32_t x, y, z, pad; } ParaVec;
     extern uint8_t OBJ_PARA_246C(uint8_t *o, int32_t a, int32_t b);
-    extern void OBJ_PARA_292C(uint8_t *o, int32_t a, int32_t b);
+    extern uint8_t OBJ_PARA_292C(uint8_t *o, int32_t a, int32_t b);
     extern void OBJ_PARA_29F4(uint8_t *o, ParaVec *v);
     extern int32_t OBJ_PARA_2A24(uint8_t *o);
     extern uint8_t OBJ_PARA_2A38(uint8_t *o);

@@ -165,7 +165,7 @@ uint8_t OBJ_HELI_08CC(uint8_t *gobj, int32_t mode, int32_t value)
 }
 
 /* AUTHORED name: OBJ_HELI.BNR +0x0D8C (no SYPHON.MAP symbol). Advances the path position (clamped) and continues via +0xC70 or finishes via +0xB20; retail calls +0x8CC with only two arguments set. bal callers +0x9C4, +0xF0C. */
-uint8_t OBJ_HELI_0D8C(uint8_t *gobj, int32_t mode)
+uint8_t OBJ_HELI_0D8C(uint8_t *gobj, int32_t mode, int32_t selector)
 {
     extern uint8_t OBJ_HELI_08CC(uint8_t *gobj, int32_t mode);
     extern uint8_t OBJ_HELI_0B20(uint8_t *gobj, int32_t mode, int32_t flag);
@@ -174,6 +174,7 @@ uint8_t OBJ_HELI_0D8C(uint8_t *gobj, int32_t mode)
     uint8_t result = 0;
     int32_t value;
     int32_t max;
+    (void)selector;
     value = *(int32_t *)(data + 0x128);
     value += *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 0x28);
     max = *(int32_t *)(data + 0x140);
@@ -253,6 +254,40 @@ void OBJ_HELI_1C88(uint8_t *gobj, int32_t *point, uint32_t range)
     EGSGeometry_GetFuzzyXZDistancePoint2Point(point, (int32_t *)&position, &distance);
     if (distance < range && *(int16_t *)(*(uint8_t **)(gobj + 0x18) + 8) > 0 && !D_8011F68C)
         SysPostMessage(12, 4, 0x29A, *(int16_t *)(gobj + 2), 0, 0, 0, 0);
+}
+
+void OBJ_HELI_0984(uint8_t *gobj, int32_t mode, uint8_t updateVelocity)
+{
+    extern int32_t OBJ_HELI_0B20(uint8_t *gobj, int32_t mode, uint8_t restart);
+    extern uint8_t OBJ_HELI_0D8C(uint8_t *gobj, int32_t mode, int32_t selector);
+    extern void OBJ_HELI_0E54(uint8_t *gobj, SfOffset4 *out);
+    SfOffset4 current, target, velocity;
+
+    OBJ_HELI_0B20(gobj, mode, 1);
+    if (updateVelocity) {
+        OBJ_HELI_0D8C(gobj, mode, -(mode == 1));
+        current = **(SfOffset4 **)(gobj + 12);
+        OBJ_HELI_0E54(gobj, &target);
+        velocity.word[0] = target.word[0] - current.word[0];
+        velocity.word[1] = target.word[1] - current.word[1];
+        velocity.word[2] = target.word[2] - current.word[2];
+        GTEMath_VectorNormal(velocity.word, velocity.word);
+        {
+            int32_t x = EGSMathFIXMul(velocity.word[0],
+                *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 40));
+            register int32_t id __asm__("$5") = *(int16_t *)(gobj + 2);
+            register int32_t y __asm__("$4") = velocity.word[1];
+            int32_t factor;
+            /* The retail schedule stores the scaled X in the second call's delay slot. */
+            __asm__("" : "=r"(id), "=r"(y) : "0"(id), "1"(y));
+            factor = *(int16_t *)(gameObjectsInfo + id * 76 + 40);
+            velocity.word[0] = x;
+            velocity.word[1] = EGSMathFIXMul(y, factor);
+        }
+        velocity.word[2] = EGSMathFIXMul(velocity.word[2],
+            *(int16_t *)(gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 40));
+        *(SfOffset4 *)(*(uint8_t **)(gobj + 12) + 96) = velocity;
+    }
 }
 
 /* AUTHORED name: OBJ_HELI.BNR +0x0B20 (no SYPHON.MAP symbol). Path segment setup: next node via +0x870, endpoints via +0x7D4, delta and length into the object data; bal callers +0x9A4, +0xE18. Byte-identical twin OBJ_PARA_26C0. */
