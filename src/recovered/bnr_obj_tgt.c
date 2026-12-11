@@ -6,12 +6,13 @@
  * module offset: SYPHON.MAP has only the _obj_tgt_* section symbols. */
 
 /* AUTHORED name: OBJ_TGT.BNR +0x05E8 (no SYPHON.MAP symbol). Removes bullet holes or shows the detail and removes damage; bal caller +0x538. */
-void OBJ_TGT_05E8(uint8_t *gobj)
+void OBJ_TGT_05E8(uint8_t *gobj, int32_t source)
 {
     extern void ObjectRemoveAndIgnoreBulletHoles(uint8_t *gobj);
     extern void EGSAnimShowDetailDef(uint8_t *anim);
     extern void EGSDisplayRemoveDamage(uint8_t *gobj);
     uint8_t *anim = *(uint8_t **)(gobj + 8);
+    (void)source;
     if (!(anim[10] & 8)) {
         gobj[0x27] |= 2;
         ObjectRemoveAndIgnoreBulletHoles(gobj);

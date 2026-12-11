@@ -3,6 +3,76 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_TGT_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 1512,
+      "target_sha256": "d47c0be62fecb056d90ba5c4017f1aa7a363a976f432413f4cf550b1afe0419a",
+      "source_path": "src/recovered/bnr_obj_tgt_dispatch.c",
+      "target_file": "BNR/OBJ_TGT.BNR",
+      "target_file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_TGT_05E8,OBJ_TGT_0654,OBJ_TGT_0724,OBJ_TGT_0854,OBJ_TGT_0C18,OBJ_TGT_0CF4,OBJ_TGT_0D88"
+      ],
+      "linker_symbols": {
+        "OBJ_TGT_05E8": "0x801805E8",
+        "OBJ_TGT_0654": "0x80180654",
+        "OBJ_TGT_0724": "0x80180724",
+        "OBJ_TGT_0854": "0x80180854",
+        "OBJ_TGT_0C18": "0x80180C18",
+        "OBJ_TGT_0CF4": "0x80180CF4",
+        "OBJ_TGT_0D88": "0x80180D88",
+        "TGTObjInit": "0x80161C40",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "ObjectSoundBlockLoopStart": "0x800451B4",
+        "ObjectSoundBlockLoopStop": "0x80045244",
+        "ObjectElectronicDestruction": "0x80047360",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSFrameLookAtPoint": "0x8002557C",
+        "SysPostMessage": "0x8002AC88",
+        "mTgtSpecialSndData": "0x80113F40",
+        "sf2_level_index": "0x8012B02C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC"
+      }
+    },
+    {
+      "name": "OBJ_TGT_0854",
+      "scope": "mission_overlay",
+      "address": "0x80180854",
+      "size": 964,
+      "target_sha256": "c3905354bd7fa78f4ea52a1a0520463d915ac561fd05294971ca84b16c4b0bd5",
+      "source_path": "src/recovered/bnr_obj_tgt_damage.c",
+      "target_file": "BNR/OBJ_TGT.BNR",
+      "target_file_sha256": "a5ef8723cabc005842f4944cef540dc52f8acb8a2ca09c0941537eabef088ef5",
+      "target_file_offset": "0x854",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageExplosion": "0x8008C478",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "MovementAddGobj": "0x80066B54",
+        "rand": "0x800F41F0",
+        "DamageGOBJDestroy": "0x8008BAD4",
+        "ObjectHugeExplosion": "0x8004632C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC"
+      }
+    },
+    {
       "name": "OBJ_CAT_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
