@@ -2898,6 +2898,69 @@
       }
     },
     {
+      "name": "OBJ_FIRE_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 576,
+      "target_sha256": "2ab2e70dc9c609324afa0ba48311a4e87625f21b2f7d7f8d09786604bca48ecf",
+      "source_path": "src/recovered/bnr_obj_fire.c",
+      "target_file": "BNR/OBJ_FIRE.BNR",
+      "target_file_sha256": "30bc16fc2e8bb6fd5ffd770ca00402c72af4838f687cc591fdb3d93e08becf02",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "D_8011F68C": "0x8011F68C",
+        "FIREObjInit": "0x8015FA48",
+        "ObjectSmallFireSndStart": "0x80047460",
+        "ObjectSmallFireSndStop": "0x8004749C",
+        "ParticleFireHide": "0x80070F80",
+        "ParticleFireShow": "0x80070A1C",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "Rebuilds the whole configured module code allocation [0x0000,0x0240), from entry prologue through JR RA and its delay slot. The surrounding BNR scope authenticates 14 identical retail placements. INIT +0x71D0 is the existing FIREObjInit binding. No BNR tail bytes are claimed."
+    },
+    {
+      "name": "OBJ_EFX_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 596,
+      "target_sha256": "d3bb6b8f9879013a0c2b0993ac1ba8e8a8a80e472d1ff37497a0410cdd332440",
+      "source_path": "src/recovered/bnr_obj_efx.c",
+      "target_file": "BNR/OBJ_EFX.BNR",
+      "target_file_sha256": "4d65fae255d2fc9496cdfa59250291744bfebf11ef51f1f0957c6cbb78c4d1bc",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as rounds the isolated .text to 608 bytes; the retail module code ends at +0x254."
+      },
+      "linker_symbols": {
+        "D_8011F70C": "0x8011F70C",
+        "EFFECTSObjInit": "0x8015F564",
+        "EfxMissionCallback": "0x8014B978",
+        "GameCameraSetScrimScrollRate": "0x800370F8",
+        "ParticleFireHide": "0x80070F80",
+        "ParticleFireShow": "0x80070A1C",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerCameraF8": "0x8012A654",
+        "gameObjectsInfo": "0x8011EEF8",
+        "sf2_level_index": "0x8012B02C"
+      },
+      "evidence": "Rebuilds the whole configured module code allocation [0x0000,0x0254) across 12 identical retail placements. Its two mission calls share a numerical slot only; EfxMissionCallback is an authored binding, not a claim that the loaded implementations are identical. INIT receives the object and variant already present in A0/A1."
+    },
+    {
       "name": "OBJ_LIT_0790",
       "scope": "mission_overlay",
       "address": "0x80180790",
