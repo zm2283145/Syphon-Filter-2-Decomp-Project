@@ -3,6 +3,31 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "VEHICLEObjInit",
+      "scope": "init_overlay",
+      "address": "0x80161F80",
+      "size": 576,
+      "target_sha256": "7ed5dd039b1604f1bc610b23d93ab62e9f11293d74d5db66a907afa211ee338e",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9708",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/overlay_vehicle_init.c",
+      "linker_symbols": {
+        "InitCallee_8015BB50": "0x8015BB50",
+        "TargetInitGobj": "0x8004CD34",
+        "PathSetupEX": "0x801631C0",
+        "MovementGobjInit": "0x80066924",
+        "PhysicsGobjBasicInit": "0x80039750",
+        "CollisionGobjBasicInit": "0x8008FBA4",
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002CED4",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "January SYPHON.MAP names VEHICLEObjInit between iFinishVehicleInit and VIRTUALObjInit. Their retail placements bound the complete [0x9708,0x9948) INIT allocation; the body returns before the next entry."
+    },
+    {
       "name": "FaceListGobjInit",
       "scope": "init_overlay",
       "address": "0x801CA1A4",
