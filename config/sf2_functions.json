@@ -4,6 +4,17 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "EGSDisplayFixupMPC",
+      "scope": "main_core",
+      "address": "0x8001B338",
+      "size": 72,
+      "target_sha256": "d5a572fac17add0f967680d4ec8f7ef0d9f8e59b20c61adab046cb2c9e98f969",
+      "source_path": "src/recovered/sf2_egs_display_fixup_mpc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "sf2_prototype_address": "0x8001AE7C",
+      "evidence": "January SYPHON.MAP places EGSDisplayFixupMPC between EGSDisplaySortHMD and EGSDisplaySortSmallHMD. Two retail INIT calls at inferred addresses 0x80163E60 and 0x80163E98 bind the MAIN entry; its return ends at 0x8001B380, the start of exact iegsSetupGTE_800D2168. The local masked PsyQ 4.4 library scan found at most 2/18 identical words per window, not a library match. Independently authored C relinks all 72 bytes; the empty clobber lets GCC keep the loop decrement in the branch delay slot."
+    },
+    {
       "name": "iSniperUpdateMode",
       "scope": "main_core",
       "address": "0x80048588",
