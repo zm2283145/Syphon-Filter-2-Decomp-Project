@@ -4,6 +4,35 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "InterfaceSetupBorder",
+      "scope": "main_core",
+      "address": "0x800621C4",
+      "size": 500,
+      "target_sha256": "c4985ca3fa8d21403d26838cbf08d2d25562a9ca461e08b3bbcf227f0d0daca9",
+      "source_path": "src/recovered/sf2_interface_setup_border.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MainFunction_800C2350": "0x800C2350",
+        "EGSDisplayBuildLineF": "0x80012C80"
+      },
+      "evidence": "January SYPHON.MAP lists InterfaceSetupBorder at 0x800619D0 immediately before InterfaceSetupGrid at 0x80061BC4, a 500-byte difference. Retail [0x800621C4,0x800623B8) ends with its own return and calls MainFunction_800C2350 at 0x80062210. The separate InterfaceSetupGrid allocation remains target-only."
+    },
+    {
+      "name": "MainFunction_800C2350",
+      "scope": "main_core",
+      "address": "0x800C2350",
+      "size": 272,
+      "target_sha256": "b5871ec9fbca8a7d2267f013336cf223396c88d1c3bf1603b0f7bb4b576da5e9",
+      "source_path": "src/recovered/sf2_interface_border_packets.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildPoly4FT": "0x80012A84"
+      },
+      "evidence": "Retail JAL at 0x80062210 in InterfaceSetupBorder targets 0x800C2350. The complete return-delimited interval [0x800C2350,0x800C2460) initializes the texture record and emits the textured border quads; the name is positional."
+    },
+    {
       "name": "iPlayerHandleWeapons",
       "scope": "main_core",
       "address": "0x8003EA08",

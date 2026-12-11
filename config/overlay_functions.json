@@ -3,6 +3,30 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "iFlashMapMarkers",
+      "scope": "menu_overlay",
+      "address": "0x80148A10",
+      "size": 744,
+      "target_sha256": "653f172f7dc648ceb56b49ff428ee43f9b4bf7a4f6b65e01fab9eb73e817187b",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x68C0",
+      "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
+      "source_path": "src/recovered/overlay_menu_flash_map_markers.c",
+      "linker_symbols": {
+        "MenuMapLists_80142280": "0x80142280",
+        "MenuGlobal_80114920": "0x80114920",
+        "MenuShort_8012B02C": "0x8012B02C",
+        "mCurItem": "0x8014AC40",
+        "MenuCallee_80057A98": "0x80057A98",
+        "rsin": "0x800F64D4",
+        "MapMarkerTick_8011F668": "0x8011F668"
+      },
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "January SYPHON.MAP orders iFlashMapMarkers between iStartSwap and iCheckForSwappedCD. Retail MENU [0x68C0,0x6BA8) is the corresponding complete return-delimited body, between MenuFunction_06848 and iCheckForSwappedCD. The menu table at file offset 0x8EA8 points at the inferred entry 0x80148A10."
+    },
+    {
       "name": "VEHICLEObjInit",
       "scope": "init_overlay",
       "address": "0x80161F80",
