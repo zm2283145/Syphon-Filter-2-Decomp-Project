@@ -3,6 +3,70 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_CAT_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 888,
+      "target_sha256": "b4dc263361e049c1fca516f1f214e9643ff4928bf5b537a13ee626803fdb50b5",
+      "source_path": "src/recovered/bnr_obj_cat_dispatch.c",
+      "target_file": "BNR/OBJ_CAT.BNR",
+      "target_file_sha256": "91c6490403671ac1890af4b7131d265ee828efbdd60a138fdad47613c5fe1c66",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_CAT_0378,OBJ_CAT_0448,OBJ_CAT_07B4,OBJ_CAT_0840,OBJ_CAT_09A0,OBJ_CAT_0A10"
+      ],
+      "linker_symbols": {
+        "OBJ_CAT_0378": "0x80180378",
+        "OBJ_CAT_0448": "0x80180448",
+        "OBJ_CAT_07B4": "0x801807B4",
+        "OBJ_CAT_0840": "0x80180840",
+        "OBJ_CAT_09A0": "0x801809A0",
+        "OBJ_CAT_0A10": "0x80180A10",
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gExeTick": "0x8011F604",
+        "D_8011F68C": "0x8011F68C",
+        "FALLINGObjInit": "0x8015F934",
+        "PathGetNumPoints": "0x80039C44",
+        "PathGetPoint": "0x80039C7C",
+        "EGSFrameSetPosition": "0x80025130",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
+      "name": "OBJ_CAT_0448",
+      "scope": "mission_overlay",
+      "address": "0x80180448",
+      "size": 876,
+      "target_sha256": "3cedacbb1d263d7d0695910455933ff49434be3467bfad82a1f2388f7553b1b0",
+      "source_path": "src/recovered/bnr_obj_cat_update.c",
+      "target_file": "BNR/OBJ_CAT.BNR",
+      "target_file_sha256": "91c6490403671ac1890af4b7131d265ee828efbdd60a138fdad47613c5fe1c66",
+      "target_file_offset": "0x448",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "PathGetVelocity": "0x80039C14",
+        "PathGetPoint": "0x80039C7C",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "SysPlaySong": "0x8008D21C",
+        "movementGobjIsStopMoving": "0x80066270",
+        "MatrixNormal_0": "0x800F67FC",
+        "MovementRemoveGobj": "0x80066BE0",
+        "SysPostMessage": "0x8002AC88"
+      }
+    },
+    {
       "name": "OBJ_SWIT_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
