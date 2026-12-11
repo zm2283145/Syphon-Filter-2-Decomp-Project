@@ -311,6 +311,44 @@
       }
     },
     {
+      "name": "SF2Mission_Moscow3RestoreLightTarget",
+      "scope": "mission_overlay",
+      "address": "0x8014BA68",
+      "size": 648,
+      "target_sha256": "888f3ee6d11eb42b9d3857eb6b8bcb6dc289ae46da75711d88e304d6c2ffede6",
+      "source_path": "src/recovered/mission_moscow3_restore_light_target.c",
+      "target_file": "MISSION/MOSCOW3.OVL",
+      "target_file_sha256": "52aa913cdb7ad7704439039133e0f81256b7dc660aa0fc3962a540b96777eaf4",
+      "target_file_offset": "0x118",
+      "address_role": "nominal_link_anchor_only; supported by a same-module entry reference; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as rounds the isolated .text to 656 bytes; the following verified hook starts at file offset 0x3A0."
+      },
+      "linker_symbols": {
+        "numRemainingLights": "0x8014CAA0",
+        "moscow3SavedX": "0x8014CA98",
+        "moscow3SavedZ": "0x8014CA9C",
+        "moscow3MovedTarget": "0x8014CAA4",
+        "moscow3Player": "0x8012A574",
+        "func_80083DA8": "0x80083DA8",
+        "NPCSetAwarenessLevel": "0x8007AE9C",
+        "NPCChangingTarget": "0x80077F20",
+        "CASRequestAction": "0x80042CF4",
+        "DamageSetDestroyedCallback": "0x800892A8",
+        "iMoscow3DamageDestroyedCallback": "0x8014B978"
+      },
+      "native_reference": {
+        "caller_file_interval": ["0x600", "0x6EC"],
+        "caller_sha256": "4df490ba77b59700380e2f6190d17e0af45f626a0b125ac468b892dd124aad64",
+        "entry_high_low_offsets": ["0x610", "0x614"],
+        "genuine_call_offset": "0x634",
+        "genuine_call_target": "0x80077658"
+      },
+      "evidence": "Independently authored from SF2 retail MOSCOW3.OVL. Whole allocation [0x118,0x3A0) abuts the matched light-destroyed callback and nearest-light hook. Finish-init passes this entry in A1 to npcSetupHooks. No outside direct control edge into the interval in reviewed MOSCOW3 code. The name describes behavior, not an original symbol; the named callees, finish-init and data receive no new credit."
+    },
+    {
       "name": "SF2Mission_Moscow3ChooseLight",
       "scope": "mission_overlay",
       "address": "0x8014BCF0",

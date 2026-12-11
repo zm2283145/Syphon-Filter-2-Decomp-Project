@@ -124,7 +124,7 @@ Mode2/directory/full-file/interval checks and all existing report/compiler
 guards remain mandatory. No bytes from SF2's distinct native 140-byte
 gated-vector routine or its callee enter this scope or matched credit.
 
-## Sweep round 63
+## Sweep rounds 63–64
 
 Sweep round 63 adds 608 exact bytes for `SF2Mission_Moscow3ChooseLight`,
 `MOSCOW3.OVL` `[0x3A0,0x600)`. The same-module finish-init code constructs
@@ -133,6 +133,13 @@ at `0x634`. This is a static hook reference, not a recovered original
 symbol or ABI. The routine compares XZ distances to the four light records
 and conditionally retargets the actor and updates its flags. This does not
 change the mission scope or credit surrounding code or data.
+
+Round 64 adds `SF2Mission_Moscow3RestoreLightTarget`, MOSCOW3
+`[0x118,0x3A0)`. Finish-init loads its address into A1 at `0x610` and
+`0x614` for the same `npcSetupHooks` call. It handles timed actor-state
+updates, registers the light-destroyed callback, and restores the saved XZ
+target when the nearest-light hook moved it. The isolated object has eight
+zero alignment bytes after the routine; only the 648 retail bytes count.
 
 ## December 4 handoff integration
 

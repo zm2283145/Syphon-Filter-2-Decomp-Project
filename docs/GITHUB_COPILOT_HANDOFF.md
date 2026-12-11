@@ -149,10 +149,9 @@ ByteMatch ingestion after pushing verified commits with Git CLI.
   bytes because of vector-register and color-mask scheduling. Evidence:
   ignored `local/investigation/labs1_nonmatch_ledger_agent.md` and
   `local/investigation/labs1_train2/nonmatch_ledger.md`.
-- `MOSCOW3.OVL` has two uncredited complete routines: `[0x118,0x3A0)`
-  648 bytes (five differing instruction words in the nearest-index restore)
-  and `[0x600,0x6EC)` 236 bytes (first branch delay slot differs). Round 63
-  matched `[0x3A0,0x600)` in full. Earlier candidate evidence:
+- `MOSCOW3.OVL` has one uncredited complete routine: `[0x600,0x6EC)`,
+  236 bytes (first branch delay slot differs). Rounds 63 and 64 matched
+  `[0x3A0,0x600)` and `[0x118,0x3A0)` in full. Earlier candidate evidence:
   ignored `local/investigation/moscow3/*variants.md` and companion candidates.
 - The other 20 mission categories, including GARAGE, fully match their
   **reviewed code intervals**. Review code/data boundaries before expanding
