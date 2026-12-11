@@ -3,6 +3,65 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_DORP_08A4",
+      "scope": "mission_overlay",
+      "address": "0x801808a4",
+      "size": 848,
+      "target_sha256": "da107ef5882368764c292ae292cd411df9151e4070b728df38fa7a37796edde6",
+      "target_file_sha256": "0388a1db562ebd5a10fe802748dd0a5889a176e03e0847615b5cf168e79f4124",
+      "target_file": "BNR/OBJ_DORP.BNR",
+      "target_file_offset": "0x8a4",
+      "address_role": "nominal_link_anchor_only",
+      "source_path": "src/recovered/bnr_obj_dorp_linked_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_DORP_0CA4"
+      ],
+      "linker_symbols": {
+        "DoorObjectRecords": "0x8011eef8",
+        "gGobjArray": "0x8011eefc",
+        "DoorPrimaryActor": "0x8012a574",
+        "DoorSecondActor": "0x8012aad0",
+        "gMultiPlayerFlag": "0x8011f624",
+        "DoorReadPathState": "0x80039ecc",
+        "OBJ_DORP_0CA4": "0x80180ca4",
+        "DoorRefreshActorUse": "0x800ac7c4",
+        "SysPostMessage": "0x8002ac88"
+      },
+      "evidence": "Authored positional name for the complete OBJ_DORP.BNR [0x08A4,0x0BF4) helper. Both BAL callers target its entry (+0x009C and +0x05D0); its last return precedes the existing OBJ_DORP_0BF4 entry. It updates linked object state and calls OBJ_DORP_0CA4 through a module-local BAL. No register-23 module state is accessed."
+    },
+    {
+      "name": "OBJ_PARA_05B8",
+      "scope": "mission_overlay",
+      "address": "0x801805B8",
+      "size": 776,
+      "target_sha256": "a58cd688e5c86abd9a8201131c0357360da01098d8b51b4484847cc7338d4922",
+      "source_path": "src/recovered/bnr_obj_para_visibility.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x5B8",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "ParaActor0_8012A574": "0x8012A574",
+        "ParaActor1_8012AAD0": "0x8012AAD0",
+        "ParaSetRotation_800FEF18": "0x800FEF18",
+        "ParaSetTranslation_800FEEC8": "0x800FEEC8",
+        "ParaProjectVertex_800FEE98": "0x800FEE98",
+        "EGSMath_MatrixInvert": "0x80023450",
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800B9958",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800B99F4"
+      },
+      "evidence": "Authored positional name for the complete OBJ_PARA.BNR [0x05B8,0x08C0) visibility helper. The interval ends at its return and delay slot; the following uncredited function begins at +0x08C0. Independent C relinks to the pinned BNR span with no register-23 module state."
+    },
+    {
       "name": "OBJ_HELI_16F0",
       "scope": "mission_overlay",
       "address": "0x801816F0",
