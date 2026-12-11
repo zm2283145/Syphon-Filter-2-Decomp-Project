@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
-  "method": "Prototype SYPHON.MAP library symbols placed in retail by masked-relocation instruction signatures (monotonic). A range runs from the first mapped Sony library symbol of a contiguous library run to the retail start of the next non-library symbol (989 sound library snd_*, ReadVarLen, StoreMyGP/MyGP/TheirGP, BreakDraw, GetSp, or game code).",
+  "method": "Prototype SYPHON.MAP library symbols placed in retail by masked-relocation instruction signatures (monotonic), refined by verified retail matches to PsyQ library objects. A range runs from the first mapped Sony library symbol of a contiguous library run to the retail start of the next symbol outside the run.",
   "sdk_evidence": {
     "libgpu": "$Id: sys.c,v 1.140 1998/01/12 07:52:27 noda Exp yos $ (retail 0x8010B7FC)",
     "libetc": "$Id: intr.c,v 1.75 1997/02/07 09:00:36 makoto Exp $ (retail 0x8010BA7C)",
@@ -12,7 +12,7 @@
   "ranges": [
     {
       "start": "0x800EFC6C",
-      "end": "0x800F86B0",
+      "end": "0x800F8744",
       "libraries": [
         "LIBC2",
         "LIBCD",
@@ -137,9 +137,10 @@
         "ApplyMatrixSV",
         "ScaleMatrix",
         "__SN_ENTRY_POINT",
-        "__main"
+        "__main",
+        "BreakDraw"
       ],
-      "sha256": "859fe3b24979ed6bf6b75c0b040730dd27833f167da039c93b49d8637fe41d2d"
+      "sha256": "25387af44be79104d61948981604981458800cf598a874e41ea30d7fa343a22b"
     },
     {
       "start": "0x800F9244",
