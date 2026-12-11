@@ -4851,6 +4851,29 @@ ByteMatch credits 768,220/1,102,168 code bytes (69.700806%), including
 audit, and tracker CI mode pass. SF1 main `4fdf0ee` still has 1,627 exact
 functions, 44 unique SF2 byte hits, and no new direct match.
 
+### Sweep round 61: MOVIE MDEC reset and GARAGE mission code
+
+`MovieFunction_183C` at `BIN/MOVIE.OVL` offset `0x183C` is 124 bytes of
+exact C under gcc-2.7.2-psx. It clears DMA registers, performs a volatile
+readback, and writes MDEC control. Its whole-allocation gate passes with
+two retail references and no interior entry; the library audit found no
+placed PsyQ overlap. The offset-based name remains pending symbol evidence.
+Its exact interval is registered in the overlay manifest and scope ledger.
+
+Six previously held GARAGE mission routines now rebuild their complete
+owned retail byte intervals under gcc-2.7.2-psx, adding 3,836 code bytes.
+Five standalone objects have 4–12 bytes of GNU as zero alignment fill
+beyond the function end. Each affected row declares `unowned_alignment_pad`;
+the fill is checked and uncredited under the documented policy. The
+complete mission matcher reports 195/195 exact routines and 41,172 bytes.
+GARAGE's reviewed code scope is now 3,952/3,952 bytes; its four-byte
+module ID stays uncredited.
+
+ByteMatch credits 772,180/1,102,168 code bytes (70.0601%), comprising
+603,360 MAIN and 168,820 overlay bytes. The 60 unit tests, library audit,
+padding audit, and tracker CI mode pass. SF1 main `4fdf0ee` has 1,627
+exact functions, 44 unique SF2 byte hits, and no newly reusable match.
+
 ### Sweep round 57: MAIN object lighting state
 
 `ObjectSetLightState` at MAIN 0x80047650 is 852 bytes of exact SF2 C in
