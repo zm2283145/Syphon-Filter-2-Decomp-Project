@@ -4,6 +4,57 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "iGameCameraScrimUpdate",
+      "scope": "main_core",
+      "address": "0x8003714C",
+      "size": 1912,
+      "target_sha256": "1071c4356531e80ab071993893095759d45a6f31aa844d95da9c91b02d2f350e",
+      "source_path": "src/recovered/sf2_game_camera_scrim_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "scrimClock": "0x8011F604",
+        "scrimMode": "0x8012B02C",
+        "scrimPackets": "0x80129FCC",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameSetPosition": "0x80025130",
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "memset": "0x800F4190",
+        "rsin": "0x800F6574",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8"
+      },
+      "sf2_prototype_address": "0x800372E8",
+      "evidence": "January SYPHON.MAP names iGameCameraScrimUpdate at 0x800372E8. Retail JALs at 0x800356D8 in iGameCameraModeUpdateDisplay_ScratchPad and 0x800370D4 in GameCameraSetScrimOnFlag target the complete [0x8003714C,0x800378C4) allocation. Adapted from the MIT SF3 source at 5690e1f8ddc44c552a22ffc64eec4aa8fd03a74d with independently verified SF2 bindings and stack layout; all 1,912 retail bytes relink exactly."
+    },
+    {
+      "name": "TargetAimCAS",
+      "scope": "main_core",
+      "address": "0x8004D274",
+      "size": 1144,
+      "target_sha256": "2612dc01d13a775202b5177b7b068d23871feab6bc59fdb666b514ed2e9210da",
+      "source_path": "src/recovered/sf2_target_aim_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "playerWeaponActionReady": "0x8012F630",
+        "gMultiPlayerFlag": "0x8011F624",
+        "sf2_joystick_actor_0": "0x8012A574",
+        "sf2_joystick_actor_1": "0x8012AAD0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "AnimateGobjRequestAim": "0x800A0768"
+      },
+      "sf2_prototype_address": "0x8004CBFC",
+      "evidence": "January SYPHON.MAP places TargetAimCAS immediately before TargetSetCAS. The retail CAS callback table at 0x80113214 refers to 0x8004D274, and 0x80113208 refers to exact TargetSetCAS at 0x8004D6EC. Independently authored C relinks all 1,144 bytes of [0x8004D274,0x8004D6EC)."
+    },
+    {
       "name": "ParticleWind",
       "scope": "main_core",
       "address": "0x8007028C",
