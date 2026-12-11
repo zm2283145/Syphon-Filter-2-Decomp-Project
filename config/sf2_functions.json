@@ -4,6 +4,41 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "AnimateProcess",
+      "scope": "main_core",
+      "address": "0x800A01A8",
+      "size": 1036,
+      "target_sha256": "4913e8f9dfc1db35fc473efedab4cb81629a1194b126ccb1cbf98928acb5c9ce",
+      "source_path": "src/recovered/sf2_animate_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mAnimateAimListInfo": "0x8013627C",
+        "sf_func_8009FD28": "0x8009FD28",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "PlayerEdgeGrabWithLeftHand": "0x8003C400",
+        "sf_animate_apply": "0x8009D02C",
+        "animateApplyScratchpad": "0x800A13BC"
+      },
+      "sf2_prototype_address": "0x8009E410",
+      "evidence": "January SYPHON.MAP names AnimateProcess at 0x8009E410. Retail calls at 0x800693A0 and 0x80069498 in exact MovementUpdateBeforeDisplay both target 0x800A01A8; independently authored C relinks all 1,036 bytes."
+    },
+    {
+      "name": "iMovementGobjShouldExitCrawl",
+      "scope": "main_core",
+      "address": "0x80069BD4",
+      "size": 736,
+      "target_sha256": "08f7e6f4fc993e73bd6953e65263db347d4d17633f314bebda56aeb9b79ce5f6",
+      "source_path": "src/recovered/sf2_movement_should_exit_crawl.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028380"
+      },
+      "sf2_prototype_address": "0x800692DC",
+      "evidence": "January SYPHON.MAP places this function 736 bytes before iMovementGobjUpdateCASAfterDisplay, whose retail call at 0x8006A4D4 targets 0x80069BD4. Independently authored C relinks all 736 bytes; the following update through 0x8006A7E4 remains target-only."
+    },
+    {
       "name": "playerWeaponActionUpdate",
       "scope": "main_core",
       "address": "0x8003DBFC",
