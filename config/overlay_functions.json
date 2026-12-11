@@ -3,6 +3,35 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "iTitleJoystick",
+      "scope": "title_overlay",
+      "address": "0x801538C4",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "size": 1132,
+      "target_sha256": "5a49780f12f43cc3da86448779f09baea27dbae88a55ab97cf6b73041a6b6440",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x7F74",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/sf2_i_title_joystick.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "mModes": "0x80156BF4",
+        "mCurItem": "0x80156BE4",
+        "titleCheats": "0x801570E4",
+        "titlePreviousButtons": "0x801570F0",
+        "titleButtonRepeat": "0x801570F8",
+        "titleBackModes": "0x8014BD14",
+        "EGSDeviceControllerRead": "0x800222BC",
+        "iTitleCheat": "0x801531B8",
+        "title_078FC": "0x8015324C",
+        "SysPlaySong": "0x8008D21C",
+        "iTitlePopMode": "0x8014D5F0"
+      },
+      "sf2_prototype_address": "0x80154B00",
+      "evidence": "January SYPHON.MAP places iTitleJoystick immediately after iTitleJoystickMp. The retail TITLE mode dispatcher at 0x80153FB4 calls 0x801538C4 with its mode, and the callee reads both controller ports, calls iTitleCheat on a new cheat input, and forwards multiplayer mode to its preceding handler at 0x8015324C. The sole return ends at file offset 0x83E0, where the following exact routine begins. Independently authored C relinks all 1,132 bytes against identical TITLE files on both discs."
+    },
+    {
       "name": "iFaceListInitBoundingBoxPool",
       "scope": "init_overlay",
       "address": "0x80166158",
