@@ -6671,7 +6671,40 @@
       },
       "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
       "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
-      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
+      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. StallFadeCallback88 was reference-only in this sweep; its independent round 66 row now owns that match."
+    },
+    {
+      "name": "StallFadeCallback",
+      "scope": "main_core",
+      "address": "0x8002B798",
+      "size": 88,
+      "target_sha256": "c12eee62cfaefda97f99c7fdb4c8d2309896fb1a457380ce07e9118809ccdc04",
+      "source_path": "src/recovered/sf2_stall_fade_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=MenuGlobal_80120906"
+      ],
+      "linker_symbols": {
+        "MenuGlobal_80120906": "0x80120906",
+        "gStallFaded": "0x8011F544",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayInfraredOff": "0x800194F8",
+        "_gp": "0x8011EC64"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as rounds the isolated .text to 96 bytes; the following verified routine SysStall starts at 0x8002B7F0."
+      },
+      "sf2_prototype_address": "0x8002B934",
+      "sf2_prototype_size": 88,
+      "native_reference": {
+        "producer": "SysStall",
+        "entry_high_low_addresses": ["0x8002B850", "0x8002B854"],
+        "argument": "a1"
+      },
+      "evidence": "January SYPHON.MAP names StallFadeCallback. Retail [0x8002B798,0x8002B7F0) abuts StallOverlayCallback and SysStall; SysStall constructs its callback argument at 0x8002B850/0x8002B854. No outside direct edge into the routine in MAIN. Independently authored against SF2 retail, using SF3 e1b357a2 as an access-order lead. The source-local volatile views preserve the observed publication of gStallFaded before reading camera flags and reloading the flags after EGSDisplayInfraredOff; they do not assert original type qualifiers or add accesses. Only the exact 88-byte body counts."
     },
     {
       "name": "SysStall",
@@ -6857,7 +6890,7 @@
       "original_exclusion": "Mapped176B original has neither retail's current-state9 early exit nor its post-InterfaceSetMode state11/12 fade bypass. Reference/name/callee provenance only; no full-original C check or whole equivalence.",
       "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
       "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
-      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
+      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. StallFadeCallback88 was reference-only in this sweep; its independent round 66 row now owns that match."
     },
     {
       "name": "SysStallCheck",
@@ -6985,7 +7018,7 @@
       ],
       "minimum_view_evidence": "Linked globals only: byte flags, signed-halfword timer, full callback word, incomplete name/destination byte views and address-only authored format symbol. Original format contents, capacities/full declarations and runtime overlay mappings unknown; no game data, storage definition, caller, alias or SDK credit.",
       "compiler_control": "First natural PSX C flows, existing G8/dont-force-G0; no assembly, register constraints, barriers, dummy storage or matcher-policy changes.",
-      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. In particular StallFadeCallback88 is reference-only/uncredited; its private natural drafts do not reproduce the target frame/register lowering."
+      "external_only_bindings": "SysStatePush remains canonical/count-once. Other interface/audio/format/copy/overlay targets have reviewed genuine bindings/minimum observed call ABI only. StallFadeCallback88 was reference-only in this sweep; its independent round 66 row now owns that match."
     },
     {
       "name": "SysLoadTextureCacheOverlay",
