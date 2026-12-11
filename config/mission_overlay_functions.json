@@ -3089,6 +3089,33 @@
       }
     },
     {
+      "name": "OBJ_PARA_2028",
+      "scope": "mission_overlay",
+      "address": "0x80182028",
+      "size": 204,
+      "target_sha256": "02144a7a417153626dd73916bf501759f8046617f7adf89aa014fe0fd00104fd",
+      "source_path": "src/recovered/bnr_obj_para.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x2028",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "MovementGobjDetachFromParent": "0x80067344",
+        "CASRequestAction": "0x80042CF4",
+        "SysPostMessage": "0x8002AC88",
+        "SysPlaySong": "0x8008D21C"
+      },
+      "evidence": "Independently authored C rebuilds the complete retail detachment handler [0x2028,0x20F4). The matched OBJ_PARA_21A0 handler calls it via bal at +0x226C; no incoming interior control edge was observed. The name is an offset-based label.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as rounds the isolated .text from 204 to 208 bytes. The next verified routine starts at file offset 0x20F4."
+      }
+    },
+    {
       "name": "OBJ_PARA_20F4",
       "scope": "mission_overlay",
       "address": "0x801820F4",

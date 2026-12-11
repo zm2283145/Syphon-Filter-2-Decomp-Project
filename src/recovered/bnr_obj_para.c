@@ -161,6 +161,38 @@ uint8_t OBJ_PARA_292C(uint8_t *gobj, int32_t mode)
     return result;
 }
 
+/* OBJ_PARA.BNR +0x2028: detaches the object if it has a parent. */
+void OBJ_PARA_2028(uint8_t *gobj)
+{
+    extern void MovementGobjDetachFromParent(uint8_t *gobj);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern int16_t SysPlaySong(int32_t type, int32_t song, int32_t source, int32_t *position);
+    register int32_t stackAddress __asm__("$29");
+    uint8_t *data;
+    uint8_t *parent;
+    int32_t id;
+
+    {
+        register uint8_t *objectData __asm__("$2") = *(uint8_t **)(gobj + 12);
+        __asm__("" : "=r"(objectData) : "0"(objectData));
+        parent = *(uint8_t **)(objectData + 0x184);
+    }
+    if (parent) {
+        id = *(int16_t *)(parent + 2);
+        SysPostMessage(15, 4, id, id, 0, 0, 0, 0);
+        MovementGobjDetachFromParent(gobj);
+        data = *(uint8_t **)(gobj + 12);
+        *(uint32_t *)(data + 0x104) |= 0x200;
+        SysPostMessage(1, 2, 0xffff, 0xffff, 0x170000 | *(uint16_t *)(gobj + 2), 0, 0, 0);
+        CASRequestAction(*(int16_t *)(gobj + 2), 134);
+        if (stackAddress < 0) {
+            /* Keep argument setup out of the retail stack-address guard's delay slot. */
+            __asm__ volatile("" : : : "$4");
+            SysPlaySong(0, 36, (int32_t)(uintptr_t)gobj, 0);
+        }
+    }
+}
+
 /* AUTHORED name: OBJ_PARA.BNR +0x20F4 (no SYPHON.MAP symbol). Transforms the module offset static +0x2A88 ($s7 base) through the attached object's frame; bal caller +0x223C. */
 void OBJ_PARA_20F4(uint8_t *gobj)
 {
