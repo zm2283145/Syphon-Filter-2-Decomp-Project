@@ -42082,6 +42082,28 @@
       "evidence": "PSRM0135.10 SYPHON.MAP name iInterfaceThreatBlink (prototype 0x80057E78, exact masked-body match). Rebuilds all 776 retail bytes with gcc-2.7.2-psx --dont-force-G0 --absolute-externs=gSystemTick; gate PASS; not SDK (4/194); not held."
     },
     {
+      "name": "iInterfaceThreatSetLevel",
+      "scope": "main_core",
+      "address": "0x800588A4",
+      "size": 416,
+      "target_sha256": "1f87ec2ddd4ddaf2a4241797fba786495a3e62d444ae813705f45d1f4bed5a5e",
+      "source_path": "src/recovered/sf2_i_interface_threat_set_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "D_8012AAD0": "0x8012AAD0",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iFadeColor": "0x80057638"
+      },
+      "sf2_prototype_address": "0x80058180",
+      "sf2_prototype_size": 416,
+      "evidence": "January MAP places iInterfaceThreatSetLevel immediately before iInterfaceThreatSetPosition. Retail JAL at 0x80059644 targets this 416-byte allocation; a separate JAL at 0x80059628 calls the next routine at 0x80058A44. No incoming interior control edge was observed. Published SF3 5aa8cca7 supplied the scheduling lead; SF2 object fields, target handling, color branches, bindings, and entire allocation were verified against SF2 retail independently."
+    },
+    {
       "name": "iInterfaceThreatMaxFlash",
       "scope": "main_core",
       "address": "0x800581DC",
