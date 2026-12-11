@@ -3,6 +3,49 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_ELEF_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 844,
+      "target_sha256": "fcd04a3a2ec24ba29dd3c71e997a1de95810fb0f9be7d9773b00a6db783d9a24",
+      "source_path": "src/recovered/bnr_obj_elef_dispatch.c",
+      "target_file": "BNR/OBJ_ELEF.BNR",
+      "target_file_sha256": "8d6c74fa9a4865b28183c1cbebec46936c70cc9c003ae24491779ad08937a9a0",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_ELEF_034C,OBJ_ELEF_0594",
+        "--module-base-symbols=OBJ_ELEF_04B0"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerCameraF8": "0x8012A654",
+        "OBJ_ELEF_034C": "0x8018034C",
+        "OBJ_ELEF_04B0": "0x801804B0",
+        "OBJ_ELEF_0594": "0x80180594",
+        "ElevatorDoorSetInfo": "0x800AC708",
+        "UseLockedStringMsg": "0x800AA6E8",
+        "SysExeTickQueueTimer": "0x8002C5EC",
+        "ObjectTeleportPlayer": "0x80047E3C",
+        "ObjectMatchTwoToRefID": "0x80045D88",
+        "ObjectMatchToRefIDByCatID": "0x80045B98",
+        "ObjectIDGetPosition": "0x80043F24",
+        "movementExecuteResetFunction_ByXZLookAtPoint": "0x8006AF40",
+        "MovementGobjRequestTeleport": "0x8006AC48",
+        "JoystickCameraRequestCutToBehind": "0x80055FC4",
+        "ELEVATORObjInit": "0x8015F7C4",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x80180000"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as rounds isolated .text to 848 bytes; the following BNR function begins immediately at +0x34C."
+      }
+    },
+    {
       "name": "OBJ_EFX2_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
