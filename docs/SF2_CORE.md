@@ -4832,6 +4832,14 @@ and do not depend on that peer result.
 
 ### Sweep round 60: MOVIE and SLUMS2 overlay code
 
+The authenticated round-62 audit supersedes the MOVIE credit below: the
+complete `BIN/MOVIE.OVL` interval `[0x34F0,0x35F8)` matches PsyQ 4.4
+`LIBMCRD.LIB:BIOS/_clr_card_event` after applying the library relocation
+masks, and all eight calls resolve to the retail SDK `TestEvent` at
+`0x8010814C`. A whole-module placement check alone missed this routine.
+The source is retained as historical reconstruction, but its 264 bytes
+no longer count as game C; the scope boundaries and data credit are unchanged.
+
 `MovieFunction_34F0` at retail `BIN/MOVIE.OVL` offset `0x34F0` is 264
 bytes of exact C under gcc-2.7.2-psx. The whole-allocation gate passes
 with 28 retail references and no interior entry; no placed PsyQ module

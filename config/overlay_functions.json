@@ -4141,45 +4141,6 @@
       "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
     },
     {
-      "name": "MovieFunction_34F0",
-      "scope": "movie_overlay",
-      "address": "0x80145640",
-      "size": 264,
-      "target_sha256": "777498aa7eac6d82c7fa12a8523470522b11ad19f94f36e4ebe93c09b81af5f4",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x34F0",
-      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/sf2_movie_event_poll.c",
-      "compiler": "gcc-2.7.2-psx",
-      "linker_symbols": {
-        "movieEventSpIOE": "0x80147840",
-        "D_80147834": "0x80147834",
-        "movieEventSpError": "0x80147844",
-        "D_8014782C": "0x8014782C",
-        "movieEventSpIOEx": "0x80147850",
-        "D_8014783C": "0x8014783C",
-        "D_80147820": "0x80147820",
-        "movieEventSpNewcardx": "0x8014785C",
-        "D_80147828": "0x80147828",
-        "TestEvent": "0x8010814C",
-        "movieEventSpTimeoutx": "0x80147858",
-        "D_80147824": "0x80147824",
-        "D_80147830": "0x80147830",
-        "movieEventSpTimeout": "0x80147848",
-        "movieEventSpErrorx": "0x80147854",
-        "movieEventSpNewcard": "0x8014784C",
-        "D_80147838": "0x80147838",
-        "_gp": "0x8011EC64"
-      },
-      "assembler_flags": [],
-      "unowned_alignment_pad": {
-        "bytes": 8,
-        "reason": "Standalone GNU as output pads this 264-byte routine to 16 bytes; the eight pad bytes are outside the credited retail allocation."
-      },
-      "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending",
-      "evidence": "MOVIE.OVL +0x34F0, 264 bytes, whole-allocation gate PASS with 28 retail references and no interior entry. Calls TestEvent on eight stream event IDs, then clears the movie event status chain. Plain gcc-2.7.2-psx; volatile event words reproduce the retail load/store chain exactly. No placed PsyQ module overlaps this file interval. Offset name retained; no verified MAP name."
-    },
-    {
       "name": "movieCardMakeDeviceName",
       "scope": "movie_overlay",
       "address": "0x801450CC",
