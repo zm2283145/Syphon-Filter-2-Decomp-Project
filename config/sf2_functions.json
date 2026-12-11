@@ -28949,6 +28949,35 @@
       "source_provenance": "main-b SF2 port of SF3 main-b/main source (SF3 origin/main); SYPHON.MAP names."
     },
     {
+      "name": "PushScriptState",
+      "scope": "main_core",
+      "address": "0x800B2A6C",
+      "size": 88,
+      "target_sha256": "8547cc7b7a892b8dc69d855fda6e0a0ba7ffe3a36c60df562cb236825e9a3cf3",
+      "source_path": "src/recovered/script_push_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ssCurrentEvent": "0x8011F9DC",
+        "ssCurrentScript": "0x8011FA1C",
+        "ssEventStack": "0x8013BC80",
+        "ssScriptStack": "0x8013C130",
+        "ssScriptStackDepth": "0x8011F320"
+      },
+      "sf2_prototype_address": "0x800B0F40",
+      "sf2_prototype_size": 88,
+      "map_name": "PushScriptState",
+      "evidence": "January MAP puts PushScriptState before PopScriptState, as in retail. Direct JAL at 0x800B36CC enters this whole 88-byte allocation; no incoming interior control edge was observed. Published SF3 81848a09 supplied the register-scheduling lead; SF2 indexing, globals, event sentinel, and bytes verified independently.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as rounds the isolated .text from 88 to 96 bytes. Retail PopScriptState starts at 0x800B2AC4."
+      }
+    },
+    {
       "name": "PopScriptState",
       "scope": "main_core",
       "address": "0x800B2AC4",
@@ -33040,6 +33069,43 @@
       "sf2_prototype_size": 440,
       "map_name": "iFaceListCalculateHumanBox",
       "source_provenance": "main-b SF2 reconstruction from retail asm (gcc-2.7.2-cdk); SYPHON.MAP name; iFaceListHumanBoxBones authored."
+    },
+    {
+      "name": "iTextConvertCharToSprite",
+      "scope": "main_core",
+      "address": "0x800A8A98",
+      "size": 396,
+      "target_sha256": "d10c376d16cd880c99adcc430b7c9dcda9903029e1274987385259ec97b114ae",
+      "source_path": "src/recovered/text_convert_char_to_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "iTextGetCharUVCoords": "0x800A8964",
+        "mMiniColonCoords": "0x8011F2A0",
+        "mMiniCommaCoords": "0x8011F2B8",
+        "mMiniDashCoords": "0x8011F2BC",
+        "mMiniExclamationCoords": "0x8011F2AC",
+        "mMiniLetterCoords": "0x8010ACF0",
+        "mMiniNumberCoords": "0x8010AD40",
+        "mMiniPeriodCoords": "0x8011F2A4",
+        "mMiniQuestionCoords": "0x8011F2A8",
+        "mMiniQuoteCoords": "0x8011F2B4",
+        "mMiniSingleQuoteCoords": "0x8011F2B0",
+        "mMiniUnderscoreCoords": "0x8011F2C0"
+      },
+      "rdata_address": "0x8010AFD8",
+      "rdata_sha256": "96705a1e6b8656c0d07a89a00371a2f9de65bb15985955f45ddf75eb7fa5ccfa",
+      "sf2_prototype_address": "0x800A6D84",
+      "map_name": "iTextConvertCharToSprite",
+      "evidence": "January MAP places iTextConvertCharToSprite immediately before iTextGetButton. Fresh C rebuilds the whole retail allocation and its 360-byte jump table, already tracked in MainRdataJtbl_8010AD98. The retail calls at 0x800A6744 and 0x800A82CC target the entry; no incoming interior control edge was observed.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as rounds the isolated .text from 396 to 400 bytes. Retail iTextGetButton starts at 0x800A8C24."
+      }
     },
     {
       "name": "iTextGetButton",
@@ -39365,7 +39431,7 @@
         "PopScriptState": "0x800B2AC4",
         "evgenCheck": "0x800B35C4",
         "evgobjCheck": "0x800B3560",
-        "func_800B2A6C": "0x800B2A6C",
+        "PushScriptState": "0x800B2A6C",
         "func_800B3158": "0x800B3158",
         "iScriptEvent": "0x800B3644",
         "ssLevelScript": "0x8011FA04",
@@ -42965,7 +43031,7 @@
         "EGSDisplayAddChar": "0x800127AC",
         "EGSDisplayDeleteChar": "0x800127E0",
         "Textstrlen": "0x800A6238",
-        "func_800A8A98": "0x800A8A98",
+        "iTextConvertCharToSprite": "0x800A8A98",
         "gSystemTick": "0x8011F668",
         "gTextCamera": "0x8011F9C4",
         "iGetString": "0x800A5718",
@@ -42975,7 +43041,7 @@
         "strlen": "0x800F9244",
         "_gp": "0x8011EC64"
       },
-      "evidence": "MAIN 0x800A8068, 988 bytes (whole allocation). Named by SYPHON.MAP twin votes (8) and the same-size SF3 main ed90b72 text_replace_string.c, ported with the SF2 callee func_800A8A98. Exact under gcc-2.7.2-psx with the existing --dont-force-G0 assembler profile. Masked PsyQ 4.4 library scan: not SDK code."
+      "evidence": "MAIN 0x800A8068, 988 bytes (whole allocation). Named by SYPHON.MAP twin votes (8) and the same-size SF3 main ed90b72 text_replace_string.c, ported with the SF2 callee iTextConvertCharToSprite. Exact under gcc-2.7.2-psx with the existing --dont-force-G0 assembler profile. Masked PsyQ 4.4 library scan: not SDK code."
     },
     {
       "name": "iJoystickAdjustCameraLag",

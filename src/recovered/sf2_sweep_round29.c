@@ -366,7 +366,7 @@ int32_t TextReplaceString(int32_t id, char *text)
     extern int32_t sfTrsAdd(uint32_t display, SfTrsGlyph *glyph) __asm__("EGSDisplayAddChar");
     extern int32_t strlen(const char *s);
     extern int32_t sfTrsButton(char *token, SfTrsGlyph *glyph) __asm__("iTextGetButton");
-    extern uint8_t func_800A8A98(int32_t c, SfTrsGlyph *glyph, int32_t mode);
+    extern uint8_t iTextConvertCharToSprite(int32_t c, void *glyph, int32_t mode);
     extern void sfTrsPlace(SfTrsString *s) __asm__("iPlaceString");
     extern uint32_t sfTrsTick[] __asm__("gSystemTick");
     extern uint32_t sfTrsCamera __asm__("gTextCamera");
@@ -433,7 +433,7 @@ int32_t TextReplaceString(int32_t id, char *text)
                         i++;
                 }
             } else {
-                x += func_800A8A98(c, g, s->flags >> 7);
+                x += iTextConvertCharToSprite(c, g, s->flags >> 7);
             }
             count++;
             g++;
