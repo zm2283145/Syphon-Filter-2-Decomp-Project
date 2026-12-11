@@ -2898,6 +2898,116 @@
       }
     },
     {
+      "name": "OBJ_PATH_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 896,
+      "target_sha256": "dfc6af4d5436092703a41406723727498517cb1ed04ced2e1b5c7e24a4e1d736",
+      "source_path": "src/recovered/bnr_obj_path.c",
+      "target_file": "BNR/OBJ_PATH.BNR",
+      "target_file_sha256": "ac14a13a46d8d5b984dea34360189ab3b854bf1fc9cafbe2a022711dbfd296c7",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "ObjectRestorePositionNPathInfo": "0x8004660C",
+        "ObjectSavePosition": "0x800464D4",
+        "PATHObjInit": "0x80160DD4",
+        "PathGetNumPoints": "0x80039C44",
+        "PathHandleEx": "0x80039ECC",
+        "PathSetPositionToPoint": "0x80039D10",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC",
+        "gPathData_80114010": "0x80114010",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "Rebuilds the whole configured module code allocation [0x0000,0x0380) across 2 identical retail placements. The existing PATHObjInit binding receives the object and an unused variant. No trailing padding is claimed."
+    },
+    {
+      "name": "OBJ_LSPT_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 1284,
+      "target_sha256": "06c24c3188d5080ad6de01249e3aa509bf9fde85bfaf80c5bb93a5469520cf37",
+      "source_path": "src/recovered/bnr_obj_lspt.c",
+      "target_file": "BNR/OBJ_LSPT.BNR",
+      "target_file_sha256": "63100f1fbaaf3f561c95717c85b34c8fb28bc00f2233f83f9f16980fc31c9d1f",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as rounds isolated .text to 1296 bytes; the retail module code ends at +0x504."
+      },
+      "linker_symbols": {
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSDisplayFlashlightOff": "0x800176F4",
+        "EGSDisplayFlashlightOn": "0x8001769C",
+        "EGSFrameLookAtPoint": "0x8002557C",
+        "InitFunction_08D70": "0x801615E8",
+        "ObjectBeamCheckAndDestroy": "0x80047218",
+        "ObjectFlashlightSectorsHide": "0x80044CAC",
+        "ObjectFlashlightSectorsShow": "0x80044BC8",
+        "PathHandleEx": "0x80039ECC",
+        "gGobjArray": "0x8011EEFC",
+        "gPathData_80114010": "0x80114010",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "Rebuilds the whole configured module code allocation [0x0000,0x0504) across 2 identical retail placements. The message-2 call uses the existing INIT +0x8D70 binding with kind 65."
+    },
+    {
+      "name": "OBJ_IMAG_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 1360,
+      "target_sha256": "781b954c754ada5317673afb8b983828e78eb619b68e1148bcce28f1333c97bf",
+      "source_path": "src/recovered/bnr_obj_imag.c",
+      "target_file": "BNR/OBJ_IMAG.BNR",
+      "target_file_sha256": "4a0e15a7c16cca779883313596fdd7172092192fc4905755f86dd68a452ab891",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--module-base-symbols=OBJ_IMAG_D_0570"
+      ],
+      "linker_symbols": {
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSDisplayGetGMDTextureInfo": "0x80018E90",
+        "EGSDisplayMonitorInit": "0x80017B34",
+        "EGSDisplayMonitorOff": "0x80017E1C",
+        "EGSDisplayMonitorOn": "0x80017C44",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "EGSFrameLookAtPoint": "0x8002557C",
+        "IMAGEObjInit": "0x801601B8",
+        "InitFunction_08D70": "0x801615E8",
+        "OBJ_IMAG_D_0570": "0x80180570",
+        "ObjectBeaconUpdate": "0x80047BEC",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "PathHandleEx": "0x80039ECC",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x80180000",
+        "gGobjArray": "0x8011EEFC",
+        "gPathData_80114010": "0x80114010",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "Rebuilds [0x0000,0x0550) in the single authenticated retail placement. The module-relative output buffer at +0x570 lies outside the credited code and is not claimed."
+    },
+    {
       "name": "OBJ_FIRE_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
