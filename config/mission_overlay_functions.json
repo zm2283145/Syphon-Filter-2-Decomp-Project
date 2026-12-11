@@ -3,6 +3,105 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_HELI_16F0",
+      "scope": "mission_overlay",
+      "address": "0x801816F0",
+      "size": 500,
+      "target_sha256": "a8907ac1d6a98fd35315c7e61252681502a636a3694a6b36f847d25c2c0c19ff",
+      "source_path": "src/recovered/bnr_obj_heli_link_particles.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x16F0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_1668,OBJ_HELI_16AC"
+      ],
+      "linker_symbols": {
+        "OBJ_HELI_1668": "0x80181668",
+        "OBJ_HELI_16AC": "0x801816AC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "EGSFrameTransformPoint": "0x80025620"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "BAL instructions at +0x1908 and +0x1DD0 reach the entry; no incoming interior control edge was observed. The byte-identical particle-link twin is built separately with this module's local callees."
+    },
+    {
+      "name": "OBJ_VEH_1F2C",
+      "scope": "mission_overlay",
+      "address": "0x80181F2C",
+      "size": 500,
+      "target_sha256": "a8907ac1d6a98fd35315c7e61252681502a636a3694a6b36f847d25c2c0c19ff",
+      "source_path": "src/recovered/bnr_obj_veh_link_particles.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x1F2C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_1EA4,OBJ_VEH_1EE8"
+      ],
+      "linker_symbols": {
+        "OBJ_VEH_1EA4": "0x80181EA4",
+        "OBJ_VEH_1EE8": "0x80181EE8",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "EGSFrameTransformPoint": "0x80025620"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "BAL instructions at +0x2144 and +0x26E8 reach the entry; no incoming interior control edge was observed. The byte-identical particle-link twin is built separately with this module's local callees."
+    },
+    {
+      "name": "OBJ_DOOR_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 1880,
+      "target_sha256": "6c9331759646b9445bdba68cb835102d386956673a3879ff547982840edf96be",
+      "source_path": "src/recovered/bnr_obj_door_dispatch.c",
+      "target_file": "BNR/OBJ_DOOR.BNR",
+      "target_file_sha256": "c168d166a37c0569f5e8ef607c152158e1346e796b610d9bf8b6992c416e2d1d",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_DOOR_0758,OBJ_DOOR_0950,OBJ_DOOR_0A58"
+      ],
+      "linker_symbols": {
+        "OBJ_DOOR_0758": "0x80180758",
+        "OBJ_DOOR_0950": "0x80180950",
+        "OBJ_DOOR_0A58": "0x80180A58",
+        "DOORObjInit": "0x8015F418",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "UseItemAlreadyInList": "0x800AA0B0",
+        "UseAddUseString": "0x800AAB28",
+        "UseRemoveUseString": "0x800AAC78",
+        "EGSFrameRotateLocalYXZ": "0x800248A8",
+        "memset": "0x800F4190",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gLevelGameObjCount": "0x8011F564",
+        "gMultiPlayerFlag": "0x8011F624",
+        "SysPostMessage": "0x8002AC88",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC"
+      }
+    },
+    {
       "name": "OBJ_PARA_1B74",
       "scope": "mission_overlay",
       "address": "0x80181B74",
