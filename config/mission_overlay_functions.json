@@ -3,6 +3,103 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_EFX2_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 644,
+      "target_sha256": "15b2e9112ef0337a97302eeaa6e3797d01848f50908093e7d370546c72177989",
+      "source_path": "src/recovered/bnr_obj_efx2_dispatch.c",
+      "target_file": "BNR/OBJ_EFX2.BNR",
+      "target_file_sha256": "39ca5e45cf5360827cb1140ccd00a25a77b127d7c388814571ec37b40b390655",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_EFX2_0284,OBJ_EFX2_0370"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "OBJ_EFX2_0284": "0x80180284",
+        "OBJ_EFX2_0370": "0x80180370",
+        "EFFECTS2ObjInit": "0x8015F620",
+        "ObjectSoundBlockLoopStart": "0x800451B4",
+        "ObjectSoundBlockLoopStop": "0x80045244",
+        "ObjectPlaySong": "0x80044E38",
+        "ObjectStopSong": "0x80044F08",
+        "mWaterSndData": "0x80113FC0"
+      }
+    },
+    {
+      "name": "OBJ_EFX2_0370",
+      "scope": "mission_overlay",
+      "address": "0x80180370",
+      "size": 880,
+      "target_sha256": "f721f6401d9d2d606a087a4ae0af8ab37386af83ac7620bfcc8c8feecce84944",
+      "source_path": "src/recovered/bnr_obj_efx2_particles.c",
+      "target_file": "BNR/OBJ_EFX2.BNR",
+      "target_file_sha256": "39ca5e45cf5360827cb1140ccd00a25a77b127d7c388814571ec37b40b390655",
+      "target_file_offset": "0x370",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574",
+        "cosTable": "0x8013330C",
+        "particleInitFlag": "0x8011F7D8",
+        "ratan2": "0x800F02AC",
+        "InitCallee_8002D3A8": "0x8002D3A8",
+        "ParticleFindFloor": "0x80071E58",
+        "ParticleInitEmitterPoint": "0x8006D24C",
+        "ParticleInitLifeColor": "0x8006D4EC",
+        "ParticleStart": "0x8006D758",
+        "rand": "0x800F41F0"
+      }
+    },
+    {
+      "name": "OBJ_SNOW_0000",
+      "scope": "mission_overlay",
+      "address": "0x80180000",
+      "size": 816,
+      "target_sha256": "e2d0a7700ffa8735ca609bbbc1f4d2d9393946dd11d2e20f0a3459a80f27092c",
+      "source_path": "src/recovered/bnr_obj_snow_dispatch.c",
+      "target_file": "BNR/OBJ_SNOW.BNR",
+      "target_file_sha256": "f76ec69e18b42988e8592976484acad31a86cdf3dce3ef766e14f98a29ee54e4",
+      "target_file_offset": "0x0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_SNOW_07B4,OBJ_SNOW_0330,OBJ_SNOW_0774,OBJ_SNOW_069C",
+        "--module-base-symbols=OBJ_SNOW_D_0E28,OBJ_SNOW_D_0E50"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "OBJ_SNOW_07B4": "0x801807B4",
+        "OBJ_SNOW_0330": "0x80180330",
+        "OBJ_SNOW_0774": "0x80180774",
+        "OBJ_SNOW_069C": "0x8018069C",
+        "OBJ_SNOW_D_0E28": "0x80180E28",
+        "OBJ_SNOW_D_0E50": "0x80180E50",
+        "D_8011F804": "0x8011F804",
+        "D_8011F83C": "0x8011F83C",
+        "D_8011F6B0": "0x8011F6B0",
+        "D_8011F82C": "0x8011F82C",
+        "D_8011F828": "0x8011F828",
+        "externalWindFlag": "0x8011F7E8",
+        "particleWind": "0x801332FC",
+        "sf2_level_index": "0x8012B02C",
+        "gExeTick": "0x8011F604",
+        "SysPostMessage": "0x8002AC88",
+        "_gp": "0x80180000"
+      }
+    },
+    {
       "name": "SF2Mission_GarageSetFlagIfZero",
       "scope": "mission_overlay",
       "address": "0x8014BEDC",
