@@ -4830,6 +4830,27 @@ has 1,627 exact functions, 44 unique SF2 byte hits, and no new reusable
 byte-identical function. The MENU and TRAIN2 source matches are SF2-specific
 and do not depend on that peer result.
 
+### Sweep round 60: MOVIE and SLUMS2 overlay code
+
+`MovieFunction_34F0` at retail `BIN/MOVIE.OVL` offset `0x34F0` is 264
+bytes of exact C under gcc-2.7.2-psx. The whole-allocation gate passes
+with 28 retail references and no interior entry; no placed PsyQ module
+overlaps it. The source in `src/recovered/sf2_movie_event_poll.c` tests
+eight movie events and clears volatile status words. Its offset-based
+name remains pending symbol evidence. The manifest and overlay code scope
+ledger both register the exact interval.
+
+`iSlums2ParticleTimerCallback` is 388 exact bytes at
+`MISSION/SLUMS2.OVL` offset `0x28` through `0x1AC`, where the next
+routine begins. Its existing source rebuilds byte-for-byte with the
+explicit gcc-2.7.2-psx manifest setting. The full mission matcher now
+reports 189/189 exact routines and 37,336 overlay bytes.
+
+ByteMatch credits 768,220/1,102,168 code bytes (69.700806%), including
+603,360 MAIN and 164,860 overlay code bytes. The 60 unit tests, library
+audit, and tracker CI mode pass. SF1 main `4fdf0ee` still has 1,627 exact
+functions, 44 unique SF2 byte hits, and no new direct match.
+
 ### Sweep round 57: MAIN object lighting state
 
 `ObjectSetLightState` at MAIN 0x80047650 is 852 bytes of exact SF2 C in

@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 69.641655,
+    "fuzzy_match_percent": 69.700806,
     "total_code": "1102168",
-    "matched_code": "767568",
-    "matched_code_percent": 69.64165,
+    "matched_code": "768220",
+    "matched_code_percent": 69.700806,
     "total_data": "207312",
     "matched_data": "207218",
     "matched_data_percent": 99.95466,
-    "total_functions": 3048,
-    "matched_functions": 2836,
-    "matched_functions_percent": 93.044624,
-    "total_units": 3299
+    "total_functions": 3050,
+    "matched_functions": 2838,
+    "matched_functions_percent": 93.04918,
+    "total_units": 3301
   },
   "units": [
     {
@@ -101274,9 +101274,9 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_MOVIE_02FD8_04580",
+      "name": "UnrecoveredOverlay_MOVIE_02FD8_034F0",
       "measures": {
-        "total_code": "5544",
+        "total_code": "1304",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -101285,14 +101285,87 @@
       "sections": [
         {
           "name": ".text",
-          "size": "5544",
+          "size": "1304",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_MOVIE_02FD8_04580",
-          "size": "5544",
+          "name": "UnrecoveredOverlay_MOVIE_02FD8_034F0",
+          "size": "1304",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "MovieFunction_34F0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "264",
+        "matched_code": "264",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "264",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MovieFunction_34F0",
+          "size": "264",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf2_movie_event_poll.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_MOVIE_035F8_04580",
+      "measures": {
+        "total_code": "3976",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3976",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnrecoveredOverlay_MOVIE_035F8_04580",
+          "size": "3976",
           "metadata": {},
           "address": "0"
         }
@@ -109886,11 +109959,16 @@
       }
     },
     {
-      "name": "UnrecoveredMission_SLUMS2_Code_00028_001AC",
+      "name": "iSlums2ParticleTimerCallback",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "388",
+        "matched_code": "388",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -109898,24 +109976,26 @@
         {
           "name": ".text",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredMission_SLUMS2_Code_00028_001AC",
+          "name": "iSlums2ParticleTimerCallback",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/mission_slums2_particle_timer_callback.c",
         "progress_categories": [
           "overlays",
           "overlay_slums2",
           "overlay_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -123154,17 +123234,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 61.52693,
+        "fuzzy_match_percent": 61.77123,
         "total_code": "266888",
-        "matched_code": "164208",
-        "matched_code_percent": 61.52693,
+        "matched_code": "164860",
+        "matched_code_percent": 61.771233,
         "total_data": "16620",
         "matched_data": "16532",
         "matched_data_percent": 99.47052,
-        "total_functions": 676,
-        "matched_functions": 606,
-        "matched_functions_percent": 89.644966,
-        "total_units": 737
+        "total_functions": 678,
+        "matched_functions": 608,
+        "matched_functions_percent": 89.675514,
+        "total_units": 739
       }
     },
     {
@@ -123205,17 +123285,17 @@
       "id": "overlay_movie",
       "name": "MOVIE.OVL",
       "measures": {
-        "fuzzy_match_percent": 24.221699,
+        "fuzzy_match_percent": 25.778301,
         "total_code": "16960",
-        "matched_code": "4108",
-        "matched_code_percent": 24.221697,
+        "matched_code": "4372",
+        "matched_code_percent": 25.778303,
         "total_data": "4988",
         "matched_data": "4988",
         "matched_data_percent": 100.0,
-        "total_functions": 26,
-        "matched_functions": 21,
-        "matched_functions_percent": 80.769226,
-        "total_units": 30
+        "total_functions": 28,
+        "matched_functions": 22,
+        "matched_functions_percent": 78.57143,
+        "total_units": 32
       }
     },
     {
@@ -123545,14 +123625,14 @@
       "id": "overlay_slums2",
       "name": "SLUMS2.OVL (partial scope)",
       "measures": {
-        "fuzzy_match_percent": 68.50649,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1232",
-        "matched_code": "844",
-        "matched_code_percent": 68.50649,
+        "matched_code": "1232",
+        "matched_code_percent": 100.0,
         "total_data": "4",
         "total_functions": 5,
-        "matched_functions": 4,
-        "matched_functions_percent": 80.0,
+        "matched_functions": 5,
+        "matched_functions_percent": 100.0,
         "total_units": 6,
         "matched_data": "0",
         "matched_data_percent": 0.0
@@ -124182,16 +124262,16 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 61.52693,
+        "fuzzy_match_percent": 61.77123,
         "total_code": "266888",
-        "matched_code": "164208",
-        "matched_code_percent": 61.52693,
+        "matched_code": "164860",
+        "matched_code_percent": 61.771233,
         "matched_data_percent": 100.0,
-        "total_functions": 676,
-        "matched_functions": 606,
-        "matched_functions_percent": 89.644966,
+        "total_functions": 678,
+        "matched_functions": 608,
+        "matched_functions_percent": 89.675514,
         "complete_data_percent": 100.0,
-        "total_units": 676
+        "total_units": 678
       }
     },
     {
