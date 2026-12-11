@@ -4,6 +4,37 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "FindTarget",
+      "scope": "main_core",
+      "address": "0x8004C864",
+      "size": 1232,
+      "target_sha256": "7a3886ea08a39d800764904173d2199ec7b117da64d61e26fcaa3cb37208a9e2",
+      "source_path": "src/recovered/sf2_find_target.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=targetMultiplayer,targetDistanceLimit,targetTaserSelection,targetFilter,targetObjects,targetObjectInfo,targetPlayer,targetOtherPlayer"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "targetMultiplayer": "0x8011F624",
+        "targetDistanceLimit": "0x8011F634",
+        "targetTaserSelection": "0x8011F71C",
+        "targetFilter": "0x8011F614",
+        "targetPlayer": "0x8012A574",
+        "targetOtherPlayer": "0x8012AAD0",
+        "targetObjects": "0x8011EEFC",
+        "targetObjectInfo": "0x8011EEF8",
+        "targetStatuses": "0x8012F630",
+        "ValidateTarget": "0x8004C394",
+        "NPCPickNPCTarget": "0x80077FF4",
+        "npcGetActive": "0x80077DA4",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354"
+      },
+      "sf2_prototype_address": "0x8004C1E0",
+      "evidence": "January SYPHON.MAP names FindTarget immediately before TargetInitGobj. Retail calls at 0x8004CEF0, 0x8004D8AC, and 0x8004D910 target 0x8004C864; the exact TargetInitGobj begins at 0x8004CD34. Independently authored C relinks the entire 1,232-byte allocation."
+    },
+    {
       "name": "iJoystickHandleDirectionalInput",
       "scope": "main_core",
       "address": "0x800552F4",
