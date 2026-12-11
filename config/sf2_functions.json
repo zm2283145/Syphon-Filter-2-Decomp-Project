@@ -4,6 +4,31 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "iPlayerRegisterPushForce",
+      "scope": "main_core",
+      "address": "0x8003BCD4",
+      "size": 1600,
+      "target_sha256": "732027db6b82b9a7d728cf46d0b182f0c3d5b5ce6d4e5f9d03fc74cb142c92bb",
+      "source_path": "src/recovered/sf2_i_player_register_push_force.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "D_80109E48": "0x80109E48",
+        "D_8011F0D8": "0x8011F0D8",
+        "EdgeGobjGetUpdatedJumpUpGrabEdge": "0x800BE1DC",
+        "CollisionGobj2ConstrainingEdge": "0x8008FC1C",
+        "SysPlaySong": "0x8008D21C",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "SquareRoot12": "0x800F6434"
+      },
+      "sf2_prototype_address": "0x8003BDA0",
+      "evidence": "January SYPHON.MAP names iPlayerRegisterPushForce at 0x8003BDA0. Exact retail PlayerJumpCASAnimCB calls 0x8003BCD4; the body ends at 0x8003C314, where exact PlayerJumpUpPrepareCASAnimCB starts. Independently authored C reproduces all 1,600 retail bytes, including channel resets, tagged push state, and fixed-point grab-edge force computation. Referenced data and SDK code are not counted as new matches."
+    },
+    {
       "name": "EGSDisplayFixupMPC",
       "scope": "main_core",
       "address": "0x8001B338",
