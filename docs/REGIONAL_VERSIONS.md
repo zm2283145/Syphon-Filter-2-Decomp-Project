@@ -71,6 +71,13 @@ literal at +0x64. The unchanged iChangeVertCentering stub also requires
 a unique callback pointer and matching neighbors. Neither the 32-byte
 menu_0852C table nor 164 bytes of assembler fill count toward progress.
 
+Round 154 adds 11 TITLE functions in English (+7,048 code bytes) and
+13 elsewhere (+8,044). English already matched AnimateMemCardScreen and
+AnimateLevel using their US bodies. The other locales use different line
+offsets. The two player setup routines calculate a 50-byte stride for
+the handicap strings. Their linked addresses also corroborate the
+existing TITLE data bindings. iSetupTally remains uncredited.
+
 The [overlay inventory](../regional/overlay_inventory.json) tracks both discs
 of each of the nine registered PAL releases, with US retail as the baseline.
 Every PAL standalone OVL differs from the US counterpart, including within
@@ -191,7 +198,7 @@ stride. The 15 directory pointers target successive 40-byte records in BSS
 at +0xB858. Neither the storage nor the card icons receive data credit.
 
 The two TITLE mode tables resolve callback addresses using regional routine
-entries and ten independently bounded code ranges in regional/standalone_data.py.
+entries and ten independently checked code ranges in regional/standalone_data.py.
 The ranges give linker destinations only. Both discs must have identical
 standalone payloads. Every object is linked at its regional address and
 compared with its own reviewed range.

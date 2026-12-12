@@ -56,6 +56,8 @@ def compile_object(row):
     if "menu_language" in row:
         from menu_variants import layout_prefix
         body = layout_prefix(row) + body
+    if "title_line_offset" in row:
+        body = f"#define TITLE_LINE_OFFSET {row['title_line_offset']}\n" + body
     compiler = row.get("compiler", "gcc-2.7.2-cdk")
     pinned = json.loads((ROOT / "config/matching_toolchain.json").read_text(encoding="utf-8"))
     allowed = {pinned["gcc"]["version"],
@@ -175,7 +177,8 @@ def load_files(manifest, directory):
 
 def object_key(row):
     return json.dumps([row["name"], row["source_path"], row.get("compiler"),
-                       row.get("assembler_flags", []), row.get("menu_language")])
+                       row.get("assembler_flags", []), row.get("menu_language"),
+                       row.get("title_line_offset")])
 
 
 def run(jobs, retail):
@@ -184,6 +187,8 @@ def run(jobs, retail):
     for manifest, _, _ in jobs:
         from menu_variants import validate_manifest
         validate_manifest(manifest)
+        import title_variants
+        title_variants.validate_manifest(manifest)
         from overlay_rdata import FIELDS, LAYOUTS, validate_layout
         if any(r.get("scope", "main_core") != "main_core"
                and (r["name"] in LAYOUTS or FIELDS.intersection(r)) for r in manifest["functions"]):

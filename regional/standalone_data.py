@@ -24,8 +24,9 @@ TITLE_OBJECTS = (
     ("mp_mode", 0xAC4, 36), ("mp_modes", 0xAE8, 192), ("cheat_keys", 0xBA8, 48),
 )
 
-# Callback destinations without a matched PAL function. Each is bounded by
-# two JR RA instructions and their delay slots. None grants instruction credit.
+# Callback boundaries also used before PAL code recovery. Each is bounded by
+# two JR RA instructions and their delay slots. Recovered owners must agree
+# with these addresses. The fallback itself grants no instruction credit.
 CALLBACKS = {
     "iExecuteIntro": (0x48A8, 0x49FC), "iSetupMp": (0x58E0, 0x5CBC),
     "iSetupTally": (0x5CBC, 0x6248), "iExecuteMpControl": (0x9598, 0x95A0),

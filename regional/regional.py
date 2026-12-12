@@ -175,7 +175,7 @@ def derive_rdata(row, us_words, us_addr, us_gp, rg_words, rg_addr, rg_gp, us_pay
 
 
 def derive(build, exe_override=None, only=None):
-    import menu_variants
+    import menu_variants, title_variants
     directory = input_dir(build, exe_override)
     rg_raw = (directory / build["executable"]).read_bytes()
     us_raw = US_EXE.read_bytes()
@@ -218,7 +218,12 @@ def derive(build, exe_override=None, only=None):
             us_file = (US_EXE.parent / file).read_bytes()
             offset = int(row["target_file_offset"], 16)
             pattern = words(us_file[offset:offset + size])
-            if scope == "menu_overlay" and name in menu_variants.OWNERS:
+            title = title_variants.fields(name, build["executable"]) if scope == "title_overlay" else {}
+            if title:
+                hit = title_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
+                lo, hi = title_variants.SPANS[name]
+                size, count = hi - lo, 1
+            elif scope == "menu_overlay" and name in menu_variants.OWNERS:
                 hit = menu_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
                 count = 1
             else:
@@ -230,8 +235,12 @@ def derive(build, exe_override=None, only=None):
         if hit is None:
             missing.append({**miss, "status": "not_found_relocation_masked"})
             continue
-        symbols, problems = derive_symbols(pattern, address, us_gp, words(target),
-                                           new_address, rg_gp, row.get("linker_symbols", {}))
+        if scope == "title_overlay" and name in title_variants.PLAYER:
+            symbols = title_variants.player_symbols(name, words(target), new_address, rg_gp)
+            problems = []
+        else:
+            symbols, problems = derive_symbols(pattern, address, us_gp, words(target),
+                                               new_address, rg_gp, row.get("linker_symbols", {}))
         if problems:
             missing.append({**miss, "status": "symbol_not_derived", "symbols": problems})
             continue
@@ -253,11 +262,14 @@ def derive(build, exe_override=None, only=None):
                 missing.append({**miss, "status": problem})
                 continue
             new.update(tables)
-        if scope == "menu_overlay" and name in menu_variants.OWNERS:
+        if ((scope == "menu_overlay" and name in menu_variants.OWNERS)
+                or (scope == "title_overlay" and title)):
             new["address_role"] = (f"inferred_runtime_address_from_static_evidence; regional base "
                                    f"0x{bases[file]:08X} from intra-function J/JAL targets; "
                                    "retail identity is target_file plus offset and SHA-256")
-            if name in menu_variants.VARIANTS:
+            if scope == "title_overlay":
+                new.update(size=size, **title)
+            elif name in menu_variants.VARIANTS:
                 new.update(source_path=menu_variants.SOURCE, regional_variant=True,
                            menu_language=menu_variants.LANGUAGES[build["executable"]])
         if count > 1:
@@ -455,6 +467,8 @@ def planned_units(build, manifest):
     validate_layout(manifest, scope)
     from menu_variants import validate_manifest
     validate_manifest(manifest)
+    import title_variants
+    title_variants.validate_manifest(manifest)
     main = [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
              "source_path": r["source_path"]}
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
