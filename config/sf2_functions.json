@@ -4,6 +4,36 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "iInterfaceMoveMarker",
+      "scope": "main_core",
+      "address": "0x80061690",
+      "size": 1792,
+      "target_sha256": "de18c8a7c15d257dcb7cb1bd77ad903a4447b426e2d2ee5dcb28fc1c2a7604e2",
+      "source_path": "src/recovered/interface_move_marker.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "EGSFrameTransformVector": "0x800256B0",
+        "ObjectIDGetPosition": "0x80043F24",
+        "TextMoveString": "0x800A73E8",
+        "TextSetStringJustification": "0x800A7430",
+        "TextStringRect": "0x800A76C8",
+        "TextChangeStringDuration": "0x800A78C0",
+        "TextSetStringIntensity": "0x800A8010",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gameObjectsModelInfo": "0x8011F59C",
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0"
+      },
+      "evidence": "Full interval between InterfaceAddMarker and iInterfaceUpdateMarkers, called by the latter at 0x800620E0. The offscreen path leaves the horizontal stack coordinate unchanged."
+    },
+    {
       "name": "PlayerUseCAS",
       "scope": "main_core",
       "address": "0x8003C7F8",

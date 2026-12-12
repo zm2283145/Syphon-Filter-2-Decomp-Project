@@ -281,28 +281,51 @@ def expected_overlay_units():
         "mFilenameLettersPointers": ("src/recovered/title_filename_letter_pointers.c", "title_filename_letter_pointers_data"),
         "titleQueryNamerState": ("src/recovered/title_query_namer_state.c", "title_query_namer_state_data"),
     }
-    result.extend(overlay_data_units(code, data, data_rebuilders))
+    objects = json.loads(DATA_OBJECTS.read_text(encoding="utf-8"))
+    result.extend(overlay_data_units(code, data, data_rebuilders, objects))
     mission_c = mission_functions()
     for overlay in mission_scopes():
         result.extend(mission_code_units(overlay, [
             row for row in mission_c if row["target_file"] == overlay["file"]]))
-        if interval := overlay["data"]:
-            start, end = int(interval["start"], 16), int(interval["end"], 16)
-            if (start, end) != (0, 4) or end > overlay["file_size"]:
-                raise ValueError(f"Invalid mission data interval: {overlay['id']}")
-            unit_name = f"UnrecoveredMission_{overlay['id']}_Data"
-            result.append({"name": unit_name, "file": overlay["file"],
-                           "file_offset": start, "size": end - start,
-                           "target_sha256": interval["sha256"],
-                           "category": "overlay_data", "kind": "data",
-                           "recovered": False, "symbols": []})
+        if overlay["data"]:
+            result.append(mission_id_unit(overlay, objects))
     return result
 
 
-def overlay_data_units(code, data, data_rebuilders):
-    """Partition every retail overlay .rdata/.data range (config/overlay_data_objects.json)
-    into source-built objects and unrecovered gaps."""
-    objects = json.loads(DATA_OBJECTS.read_text(encoding="utf-8"))
+def mission_id_unit(overlay, objects):
+    """One identity word per distinct mission, regardless of archive placements."""
+    interval, filename = overlay["data"], overlay["file"]
+    start, end = int(interval["start"], 16), int(interval["end"], 16)
+    if (start, end) != (0, 4) or end > overlay["file_size"]:
+        raise ValueError(f"Invalid mission data interval: {overlay['id']}")
+    unit = {"name": f"UnrecoveredMission_{overlay['id']}_Data", "file": filename,
+            "file_offset": start, "size": end - start, "target_sha256": interval["sha256"],
+            "category": "overlay_data", "kind": "data", "recovered": False, "symbols": []}
+    info = objects["files"].get(filename)
+    rows = [obj for obj in objects["objects"] if obj["file"] == filename]
+    if info is None and not rows:
+        return unit
+    if (not info or info["input"] != overlay["input"] or info["sha256"] != overlay["file_sha256"]
+            or len(info["sections"]) != 1 or len(rows) != 1):
+        raise ValueError(f"Invalid mission identity ownership: {filename}")
+    section, row = info["sections"][0], rows[0]
+    source = Path(row["source_path"])
+    if (section["section"] != "data" or int(section["start"], 16) != start
+            or int(section["end"], 16) != end or row["section"] != "data" or "parts" in row
+            or int(row["file_offset"], 16) != start or row["size"] != end - start
+            or row["target_sha256"] != interval["sha256"]
+            or int(row["address"], 16) != int(info["load_address"], 16)
+            or list(row["symbols"].values()) != [row["address"]]
+            or source.parent != Path("src/data/overlay") or source.suffix != ".c"
+            or not (ROOT / source).is_file()):
+        raise ValueError(f"Invalid mission identity object: {filename}")
+    return {**unit, "name": row["name"], "source_path": row["source_path"],
+            "manifest": "overlay_data", "recovered": True}
+
+
+def overlay_data_units(code, data, data_rebuilders, objects):
+    """Partition standalone and BNR data. Mission ID ownership is checked separately."""
+    missions = {row["file"] for row in mission_scopes() if row["data"]}
     overlay_files = {row["file"]: row for row in code["overlays"]}
     if not set(overlay_files) <= set(objects["files"]):
         raise ValueError("Overlay data manifest must list every retail overlay")
@@ -312,7 +335,7 @@ def overlay_data_units(code, data, data_rebuilders):
             overlay_files[row["file"]] = {"sha256": row["file_sha256"],
                                           "code_start": row["code"]["start"],
                                           "code_end": row["code"]["end"]}
-    if set(objects["files"]) != set(overlay_files):
+    if set(objects["files"]) - missions != set(overlay_files):
         raise ValueError("Overlay data manifest lists an unknown file")
     built = []
     for section in data["confirmed_data"]:
@@ -326,7 +349,11 @@ def overlay_data_units(code, data, data_rebuilders):
                           "manifest": data_rebuilders[section["name"]][1]})
     if data["matched_data_bytes"] != sum(row["size"] for row in built):
         raise ValueError("Overlay matched data differs from source-backed ranges")
+    if len({row["name"] for row in objects["objects"]}) != len(objects["objects"]):
+        raise ValueError("Duplicate overlay data object name")
     for row in objects["objects"]:
+        if row["file"] in missions:
+            continue
         built.append({"name": row["name"], "file": row["file"],
                       "file_offset": int(row["file_offset"], 16), "size": row["size"],
                       "target_sha256": row["target_sha256"], "source_path": row["source_path"],

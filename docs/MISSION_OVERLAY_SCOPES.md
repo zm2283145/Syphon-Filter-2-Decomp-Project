@@ -34,7 +34,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
 **Total:** 35,872 reviewed code bytes and 88 ID bytes across 22 categories;
-35,872 source-matched code bytes and zero matched ID bytes. Each category has
+35,872 source-matched code bytes and 88 matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
 
@@ -84,9 +84,14 @@ boundaries need separate review before their bytes enter the denominator.
 `config/mission_overlay_functions.json` is the C ledger for these modules. The
 first source match was independently authored `SF2Mission_GarageSetFlagIfZero`,
 the complete 40-byte routine at GARAGE `[0x58C, 0x5B4)`. It extends that module's
-reviewed code scope by exactly 40 bytes. Its preceding 1,356 bytes still remain
-target-only. Other modules now have their own registered source matches;
-every mission ID remains uncredited.
+reviewed code scope by exactly 40 bytes. Later rounds matched the preceding 1,356 bytes as well.
+
+The four-byte identity at offset zero is registered separately in
+`config/overlay_data_objects.json`. Both prototype maps order the
+`$SN_OVL_title` sections identically. The retail TITLE word anchors
+`src/data/overlay/mission_ids.h` at 10. Each mission builds one enum-based
+word, checked against its canonical file and all repeated placements.
+The nominal link anchor does not establish a runtime address.
 
 A future row uses `scope: "mission_overlay"`, the canonical `MISSION/<ID>.OVL`
 `target_file`, complete `target_file_sha256`, file offset, size, target hash,
@@ -105,7 +110,7 @@ bytes and target hash checks remain unchanged. Actual-input matching additionall
 checks the complete module size/hash at its canonical extracted input path.
 `build_progress.py` still verifies both archives and all placements before matching
 and report generation. Only an exact source-built unit gets report credit; gaps
-and mission IDs remain target-only. Missions are never passed off as TITLE.
+remain target-only. Missions are never passed off as TITLE.
 
 ## GARAGE zero-gated flag setter
 
@@ -213,4 +218,4 @@ function sizes; the sixth has none. Each formerly held row carries an explicit
 [`docs/BYTEMATCH.md`](BYTEMATCH.md). The fill bytes are not credited, and the
 native intervals, module hash, compiler profile, and link anchors are pinned
 in `config/mission_overlay_functions.json`. GARAGE's four-byte header ID
-remains uncredited.
+is tracked separately as data.

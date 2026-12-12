@@ -189,6 +189,314 @@
           "evidence": "Initialized data after the reviewed code interval (ends at code_end 0x2924) up to the last nonzero byte rounded to a word; the remaining 0 zero bytes (BSS or zero padding, not distinguishable) are excluded."
         }
       ]
+    },
+    "MISSION/COLO.OVL": {
+      "sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "input": "analysis/mission_overlays/disc1/COLO/COLO.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "colo$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/HWAY.OVL": {
+      "sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "input": "analysis/mission_overlays/disc1/HWAY/HWAY.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "hway$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/BRIDGE.OVL": {
+      "sha256": "ddce43e885a22c09bed9610219b4a13eb36b99cdcb61306f8c2dce884adedfb1",
+      "input": "analysis/mission_overlays/disc1/BRIDGE/BRIDGE.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "bridge$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/AIRBASE.OVL": {
+      "sha256": "d7759a4fa941149678be12c4918520fab375156793b3cb64dbec87f26f357cc6",
+      "input": "analysis/mission_overlays/disc1/AIRBASE/AIRBASE.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "airbase$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/AIRBASEX.OVL": {
+      "sha256": "c4639ea17a0c4b84047ad9640e53f1158537a885148527d4d4802afd7d45f8fb",
+      "input": "analysis/mission_overlays/disc1/AIRBASEX/AIRBASEX.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "airbasex$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/TRAIN.OVL": {
+      "sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "input": "analysis/mission_overlays/disc1/TRAIN/TRAIN.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "train$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/TRAIN2.OVL": {
+      "sha256": "23f90b0da7ed384fce03980cac5ef0988b7164f87db772af3c7d63301d17705e",
+      "input": "analysis/mission_overlays/disc1/TRAIN2/TRAIN2.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "train2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/WRECK.OVL": {
+      "sha256": "5183fa72d5b5fc02e1e7f85eb79b83a8e7fd9f4e89be073dae3c277b6efb22b9",
+      "input": "analysis/mission_overlays/disc1/WRECK/WRECK.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "wreck$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/LABS1.OVL": {
+      "sha256": "bc8313268e1135da2caf88db7c0f88f8601fc45f419ad102b09f2e92903524fd",
+      "input": "analysis/mission_overlays/disc3/LABS1/LABS1.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "labs1$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/LABS2.OVL": {
+      "sha256": "438e7f90d0f09c81a8e6a622edacbea08500094581745ff90fcf3855784ac9ba",
+      "input": "analysis/mission_overlays/disc3/LABS2/LABS2.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "labs2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/SLUMS.OVL": {
+      "sha256": "9a0074fb67fb558adee05b198fe51fe3de360c83ae0e5e19a06da92aaba33e99",
+      "input": "analysis/mission_overlays/disc3/SLUMS/SLUMS.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "slums$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/SLUMS2.OVL": {
+      "sha256": "7f287763510439aea9c67c82169e76a5e0994b69ce79f0f9b15b85cf67800ed6",
+      "input": "analysis/mission_overlays/disc3/SLUMS2/SLUMS2.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "slums2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/GARAGE.OVL": {
+      "sha256": "33b590737b908911fdd3adea7620a90fa1696dccb02d54265f0a749c15f3da62",
+      "input": "analysis/mission_overlays/disc3/GARAGE/GARAGE.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "garage$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/DARKMUSE.OVL": {
+      "sha256": "e44ab384ee2ef550262d8bbdfdb0302ba9d957e44ddebd60a8f31c8775b780e8",
+      "input": "analysis/mission_overlays/disc3/DARKMUSE/DARKMUSE.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "darkmuse$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/CHINBOSS.OVL": {
+      "sha256": "262d83b4178180307643ab1633307e6861e22a13389d75143b786b27ace8af71",
+      "input": "analysis/mission_overlays/disc3/CHINBOSS/CHINBOSS.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "chinboss$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/DISCO.OVL": {
+      "sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "input": "analysis/mission_overlays/disc3/DISCO/DISCO.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "disco$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/MOSCOW.OVL": {
+      "sha256": "df5ec0b23fa26c55d21b3e4fd304f7d0ef2090abb8c48076437b5c72057a0e61",
+      "input": "analysis/mission_overlays/disc3/MOSCOW/MOSCOW.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "moscow$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/MOSCOW2.OVL": {
+      "sha256": "6ce2144a525ae1fd60b22f89d31891fd0d264b9bb5efe8a283f6e13d4faeb266",
+      "input": "analysis/mission_overlays/disc3/MOSCOW2/MOSCOW2.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "moscow2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/MOSCOW3.OVL": {
+      "sha256": "52aa913cdb7ad7704439039133e0f81256b7dc660aa0fc3962a540b96777eaf4",
+      "input": "analysis/mission_overlays/disc3/MOSCOW3/MOSCOW3.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "moscow3$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/GULAG.OVL": {
+      "sha256": "a87cd0982e32a93590579b30fc29ef8b0943db8b0eaa26d7b5ea339353f2188a",
+      "input": "analysis/mission_overlays/disc1/MOVIE1/GULAG.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "gulag$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/GULAG2.OVL": {
+      "sha256": "320b856ae7734910ff352b2e755bdf9840c993ae9d16ea51d3d97ec3454d4252",
+      "input": "analysis/mission_overlays/disc3/GULAG2/GULAG2.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "gulag2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
+    },
+    "MISSION/ARENA1.OVL": {
+      "sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "input": "analysis/mission_overlays/disc1/ARENA01/ARENA1.OVL",
+      "load_address": "0x8014B950",
+      "load_address_evidence": "Nominal mission overlay link anchor only.",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "arena1$SN_OVL_title in both prototype maps. Only the identity word is included."
+        }
+      ]
     }
   },
   "objects": [
@@ -1188,6 +1496,314 @@
       "source_path": "src/data/overlay/obj_veh_data_02924.c",
       "symbols": {
         "D_00002924": "0x00002924"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ColoOverlayId",
+      "file": "MISSION/COLO.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "cb30e91817239109ffd0a5870046e128f04619da80c7624d921162fdfe514f76",
+      "source_path": "src/data/overlay/colo_id.c",
+      "symbols": {
+        "coloOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "HwayOverlayId",
+      "file": "MISSION/HWAY.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+      "source_path": "src/data/overlay/hway_id.c",
+      "symbols": {
+        "hwayOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "BridgeOverlayId",
+      "file": "MISSION/BRIDGE.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "43c66c260828c9839f26474151db105481ff92f5e01377f75389d4ce3d2dd574",
+      "source_path": "src/data/overlay/bridge_id.c",
+      "symbols": {
+        "bridgeOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "AirbaseOverlayId",
+      "file": "MISSION/AIRBASE.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+      "source_path": "src/data/overlay/airbase_id.c",
+      "symbols": {
+        "airbaseOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "AirbasexOverlayId",
+      "file": "MISSION/AIRBASEX.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "972b8373b897c65c4f631c6bdf2443d0d817a88f224b54d8e593fdcf32488d60",
+      "source_path": "src/data/overlay/airbasex_id.c",
+      "symbols": {
+        "airbasexOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "TrainOverlayId",
+      "file": "MISSION/TRAIN.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+      "source_path": "src/data/overlay/train_id.c",
+      "symbols": {
+        "trainOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Train2OverlayId",
+      "file": "MISSION/TRAIN2.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "84fc05949dc1e486652a4ed316afb6434e9437eb30b714594a1d0b4205776602",
+      "source_path": "src/data/overlay/train2_id.c",
+      "symbols": {
+        "train2OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "WreckOverlayId",
+      "file": "MISSION/WRECK.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "7d8e29fa389a36cca29bc0f07a7892dddd6f9070b9e33d12dce8ce3569f81810",
+      "source_path": "src/data/overlay/wreck_id.c",
+      "symbols": {
+        "wreckOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Labs1OverlayId",
+      "file": "MISSION/LABS1.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "eba09f2f48f209cfa2dfbf19fc678d755d05559671eceda0164f3e080cb49765",
+      "source_path": "src/data/overlay/labs1_id.c",
+      "symbols": {
+        "labs1OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Labs2OverlayId",
+      "file": "MISSION/LABS2.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700",
+      "source_path": "src/data/overlay/labs2_id.c",
+      "symbols": {
+        "labs2OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "SlumsOverlayId",
+      "file": "MISSION/SLUMS.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "44b34ba1e158565cd98b8b42da82ab3da3855b9828ef66847eed4a66a20c22b4",
+      "source_path": "src/data/overlay/slums_id.c",
+      "symbols": {
+        "slumsOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Slums2OverlayId",
+      "file": "MISSION/SLUMS2.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "f59d756696b2089fca5969fdfde2674e333765e1dad0a51c8ebbc63f351c4ca5",
+      "source_path": "src/data/overlay/slums2_id.c",
+      "symbols": {
+        "slums2OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "GarageOverlayId",
+      "file": "MISSION/GARAGE.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "a376d173ece243d587f352f04307fb971f10cdbc9b9d850e8ecbd414a586fa3c",
+      "source_path": "src/data/overlay/garage_id.c",
+      "symbols": {
+        "garageOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "DarkmuseOverlayId",
+      "file": "MISSION/DARKMUSE.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "source_path": "src/data/overlay/darkmuse_id.c",
+      "symbols": {
+        "darkmuseOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ChinbossOverlayId",
+      "file": "MISSION/CHINBOSS.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "0623ccb9b1619bd388284a438034d8cb6431964ba727d8b1c450303105735488",
+      "source_path": "src/data/overlay/chinboss_id.c",
+      "symbols": {
+        "chinbossOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "DiscoOverlayId",
+      "file": "MISSION/DISCO.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "3ef3bd3d6658c0dfdfdd7aa65e3d92bf1da9a04678a4ed2a5d84ed824ec91775",
+      "source_path": "src/data/overlay/disco_id.c",
+      "symbols": {
+        "discoOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "MoscowOverlayId",
+      "file": "MISSION/MOSCOW.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "bb549140670e7cab3f174160e750d9ed261491b7feb8fb75ec32f0d788f0abce",
+      "source_path": "src/data/overlay/moscow_id.c",
+      "symbols": {
+        "moscowOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Moscow2OverlayId",
+      "file": "MISSION/MOSCOW2.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "source_path": "src/data/overlay/moscow2_id.c",
+      "symbols": {
+        "moscow2OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Moscow3OverlayId",
+      "file": "MISSION/MOSCOW3.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "ad497f997ead95db601f7d7ed72a7a624ba52ce6f4145a6dc7ec10d1f03876a9",
+      "source_path": "src/data/overlay/moscow3_id.c",
+      "symbols": {
+        "moscow3OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "GulagOverlayId",
+      "file": "MISSION/GULAG.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "4f5e1d312b4d1bb8ccaf069c18cddeca414ae78160fb3c793ffc730eef4e4f17",
+      "source_path": "src/data/overlay/gulag_id.c",
+      "symbols": {
+        "gulagOverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Gulag2OverlayId",
+      "file": "MISSION/GULAG2.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "efbe2f505a2756a0891b40d01d0a7135774bbd38cdc526def968d28a7e309452",
+      "source_path": "src/data/overlay/gulag2_id.c",
+      "symbols": {
+        "gulag2OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1OverlayId",
+      "file": "MISSION/ARENA1.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x8014B950",
+      "size": 4,
+      "target_sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+      "source_path": "src/data/overlay/arena1_id.c",
+      "symbols": {
+        "arena1OverlayId": "0x8014B950"
       },
       "external_symbols": {}
     }

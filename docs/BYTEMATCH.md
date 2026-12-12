@@ -16,18 +16,18 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **538,908 main-code bytes**
-(about **64.518%**), with authored C, original hand-written assembly, and
+therefore **835,280 bytes**. Pinned builds reproduce **676,132 main-code bytes**
+(about **80.947%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
-as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
-with **147,752 matched** across the shared overlays, partial mission scopes, and
-BNR modules. The 22 mission categories contain **15,128 reviewed code bytes**
-and **8,600 matched bytes**, including the new 240-byte MOSCOW3 callback.
+as unrecovered target-only objdiff units. Overlay code covers **287,632 bytes**,
+with **272,816 matched** across the shared overlays, partial mission scopes, and
+BNR modules. The 22 mission categories contain **35,872 reviewed code bytes**
+and **35,872 matched bytes**.
 The overlay-data category covers the whole initialized `.rdata` and `.data`
 of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in
 `config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
 rebuilders and 12,508 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
-plus **88 uncredited mission ID bytes**. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
+plus **88 source-built mission ID bytes** from the 22 enum-based identity objects. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
 also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. The zero BSS suffix of each file (its length equals the
 January 2000 prototype MAP's BSS) is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
