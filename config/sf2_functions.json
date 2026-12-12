@@ -4,6 +4,22 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "iGameCameraKeepTargetInView",
+      "scope": "main_core",
+      "address": "0x80033410",
+      "size": 1800,
+      "target_sha256": "b44362f56cf33ba864cfcd08dfb46b83d58e1ab8bd87c0e5eb1c988c4447272c",
+      "source_path": "src/recovered/sf2_camera_keep_target.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x8011F624"
+      },
+      "sf2_prototype_address": "0x80033710",
+      "sf2_prototype_size": 1720,
+      "evidence": "January SYPHON.MAP places this entry between GameCameraGetDirectionToTarget and iGameCameraUpdateTargetCircleAngle. Both retail neighbors are exact and bound the 1800-byte allocation. The latter calls this entry at 0x80033D64; no direct outside jump enters its interior and no PsyQ 4.4 routine or module of the same size matches. Independently authored C reproduces the blended offsets, wrapped-angle bounds and per-mode camera limits in the full retail allocation."
+    },
+    {
       "name": "iCollisionPhysicsGobjGetPush",
       "scope": "main_core",
       "address": "0x80095E5C",
