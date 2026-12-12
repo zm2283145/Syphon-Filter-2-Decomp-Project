@@ -133,6 +133,24 @@ def nested_payloads(data, label):
         yield "bnr", name.upper(), checked_slice(blocks, start, size, f"{label}/{name}")
 
 
+def relocated_moscow_fog(module, start, original, data):
+    """The initializer passes the descriptor at +0x9B0 to EGSDisplayRegisterFogScrim."""
+    site = {"MOSCOW2": 0x30, "MOSCOW3": 0x6F8}.get(module)
+    if site is None or len(original) != 0x9F8 or len(data) < site + 8:
+        return False
+    high, low = struct.unpack_from("<II", data, site)
+    if high >> 16 != 0x3C04 or low >> 16 != 0x2484:
+        return False
+    address = ((high & 0xFFFF) << 16) + struct.unpack_from("<h", data, site + 4)[0] - 0x9B0
+    if not 0x80010000 <= address <= 0x80200000 - len(original) or address % 4:
+        return False
+    expected = bytearray(original)
+    for field, offset in ((0, 0), (4, 0x3C8), (8, 0x790),
+                          (0x1C, 0), (0x24, 0x3C8), (0x28, 0x5AC)):
+        struct.pack_into("<I", expected, 0x9B0 + field, address + offset)
+    return data[start:start + len(original)] == expected
+
+
 def qualified_ranges(data, reference, us_bytes):
     evidence = {}
 
@@ -147,6 +165,8 @@ def qualified_ranges(data, reference, us_bytes):
             raise ValueError(f"{reference['id']}: reviewed US {section} fingerprint differs")
         if target == original:
             relation = "identical"
+        elif section == "data" and relocated_moscow_fog(reference["id"], start, original, data):
+            relation = "relocated_fog_pointers_only"
         elif section == "code" and direct_targets_only(original, target):
             relation = "direct_jump_targets_only"
         elif section == "code" and masked(words(original)) == masked(words(target)):
@@ -158,6 +178,10 @@ def qualified_ranges(data, reference, us_bytes):
     for section in ("code", "data"):
         if section in reference and (span := qualify(section, reference[section])):
             evidence[section] = span
+    extra_data = [span for scope in reference.get("additional_data", [])
+                  if (span := qualify("data", scope))]
+    if extra_data:
+        evidence["additional_data"] = extra_data
     additional = [span for scope in reference.get("additional_code", [])
                   if (span := qualify("code", scope))]
     if additional:

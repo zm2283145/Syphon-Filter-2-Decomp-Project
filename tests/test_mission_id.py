@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from overlay_progress import DATA_OBJECTS, mission_id_unit, mission_scopes
+from overlay_progress import DATA_OBJECTS, mission_data_units, mission_id_unit, mission_scopes
 
 
 class MissionIdentityTests(unittest.TestCase):
@@ -52,3 +52,28 @@ class MissionIdentityTests(unittest.TestCase):
         self.objects["objects"].append(copy.deepcopy(self.row))
         with self.assertRaises(ValueError):
             mission_id_unit(self.overlay, self.objects)
+
+    def test_initialized_sections_have_disjoint_complete_owners(self):
+        expected = {"ARENA1": (0xFE8, 112), "MOSCOW2": (0x50, 2552), "MOSCOW3": (0x730, 2552)}
+        for overlay in mission_scopes():
+            if overlay["id"] not in expected:
+                continue
+            with self.subTest(module=overlay["id"]):
+                identity, data = mission_data_units(overlay, self.objects)
+                self.assertEqual((identity["file_offset"], identity["size"]), (0, 4))
+                self.assertEqual((data["file_offset"], data["size"]), expected[overlay["id"]])
+                self.assertTrue(data["recovered"])
+                self.assertEqual(data["manifest"], "overlay_data")
+                self.assertEqual(data["target_sha256"], overlay["additional_data"][0]["sha256"])
+                targets = mission_data_units(overlay, {"files": {}, "objects": []})
+                self.assertEqual([unit["recovered"] for unit in targets], [False, False])
+
+    def test_rejects_overlapping_or_misbound_mission_data(self):
+        module = copy.deepcopy(next(o for o in mission_scopes() if o["id"] == "MOSCOW2"))
+        row = next(o for o in self.objects["objects"] if o["name"] == "Moscow2Fog")
+        row["symbols"]["fogScrim"] = "0x8014C3A0"
+        with self.assertRaises(ValueError):
+            mission_data_units(module, self.objects)
+        module["additional_data"][0]["start"] = "0x4C"
+        with self.assertRaises(ValueError):
+            mission_data_units(module, {"files": {}, "objects": []})

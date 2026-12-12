@@ -34,7 +34,14 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
 **Total:** 35,872 reviewed code bytes and 88 ID bytes across 22 categories;
-35,872 source-matched code bytes and 88 matched ID bytes. Each category has
+35,872 source-matched code bytes and 88 matched ID bytes. Three more
+initialized sections contribute 5,216 matched bytes. ARENA1 has 28 signed
+voice indices at +0xFE8. MOSCOW2 and MOSCOW3 share the C definition of
+a 121-vertex, 136-face fog mesh. Each complete 0x9F8-byte section has
+six independently linked pointers. The two prototype maps agree on all
+five symbol offsets. The mesh descriptor is referenced at +0x30 in
+MOSCOW2 and +0x6F8 in MOSCOW3. BSS and alignment remain excluded.
+ Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
 

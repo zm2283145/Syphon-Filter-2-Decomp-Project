@@ -72,6 +72,9 @@ def plan(inventory, version):
                             add(family, digest, "code", interval, limit)
                     elif section in ("code", "data"):
                         add(family, digest, section, span, limit)
+                    elif section == "additional_data" and family == "mission":
+                        for interval in span:
+                            add(family, digest, "data", interval, limit)
                     else:
                         raise ValueError(f"{version}: unexpected reviewed section {section}")
 

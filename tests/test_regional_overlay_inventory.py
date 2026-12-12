@@ -98,6 +98,40 @@ class RegionalOverlayInventoryTests(unittest.TestCase):
         self.assertNotIn("matched_data", result["measures"])
         self.assertEqual(result["measures"]["total_functions"], 1)
         self.assertEqual(plan(inventory, "PAL")[1]["mission"], 12)
+        spans = mission["placements"]["allocation"]["reviewed_ranges"]
+        spans["additional_data"] = [{"start": 36, "size": 4, "sha256": "e" * 64}]
+        result = project(original, inventory, "PAL")
+        self.assertEqual(result["measures"]["total_data"], "8")
+        self.assertNotIn("matched_data", result["measures"])
+        self.assertEqual(plan(inventory, "PAL")[1]["mission"], 8)
+        spans["additional_data"][0]["start"] = 32
+        with self.assertRaisesRegex(ValueError, "overlapping reviewed ranges"):
+            plan(inventory, "PAL")
+        del spans["additional_data"]
         second_code["start"] = 24
         with self.assertRaisesRegex(ValueError, "overlapping reviewed ranges"):
             plan(inventory, "PAL")
+
+    def test_moscow_relocations_must_match_the_initializer_and_all_six_fields(self):
+        def module(address):
+            image = bytearray(0xA48)
+            descriptor = address + 0x9B0
+            struct.pack_into("<II", image, 0x30, 0x3C040000 | ((descriptor + 0x8000) >> 16),
+                             0x24840000 | (descriptor & 0xFFFF))
+            for offset, dest in ((0, 0), (4, 0x3C8), (8, 0x790),
+                                 (0x1C, 0), (0x24, 0x3C8), (0x28, 0x5AC)):
+                struct.pack_into("<I", image, 0xA00 + offset, address + dest)
+            return image
+
+        us = module(0x8014B9A0)
+        scope = {"id": "MOSCOW2", "additional_data": [{
+            "start": "0x50", "end": "0xA48", "sha256": fingerprint(us[0x50:])["sha256"],
+        }]}
+        pal = module(0x8014BBD0)
+        spans = qualified_ranges(pal, scope, us)["additional_data"]
+        self.assertEqual(spans, [{"start": 0x50, **fingerprint(pal[0x50:]),
+                                  "vs_us": "relocated_fog_pointers_only"}])
+        for index in (0x34, 0x50, 0xA00, 0xA28):
+            corrupt = bytearray(pal)
+            corrupt[index] ^= 4
+            self.assertEqual(qualified_ranges(corrupt, scope, us), {})

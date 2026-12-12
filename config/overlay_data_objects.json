@@ -439,6 +439,12 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "moscow2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "data",
+          "start": "0x50",
+          "end": "0xA48",
+          "evidence": "Both prototype maps place fogVertices, fogColors, fogIrColors, fogFaces and fogScrim at +0, +0x3C8, +0x5AC, +0x790 and +0x9B0 in 0x9F8 bytes of .data. The initializer registers the descriptor at +0x9B0. Only six internal pointers change between the two retail placements."
         }
       ]
     },
@@ -453,6 +459,12 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "moscow3$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "data",
+          "start": "0x730",
+          "end": "0x1128",
+          "evidence": "Both prototype maps place fogVertices, fogColors, fogIrColors, fogFaces and fogScrim at +0, +0x3C8, +0x5AC, +0x790 and +0x9B0 in 0x9F8 bytes of .data. The initializer registers the descriptor at +0x9B0. Only six internal pointers change between the two retail placements."
         }
       ]
     },
@@ -495,6 +507,12 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "arena1$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "data",
+          "start": "0xFE8",
+          "end": "0x1058",
+          "evidence": "Both prototype maps bound mXAMultiPlayerQuips as the full 0x70-byte .data section. MultiPlayerTrashTalk reads a signed 32-bit entry at this base indexed by the selected model."
         }
       ]
     }
@@ -1804,6 +1822,56 @@
       "source_path": "src/data/overlay/arena1_id.c",
       "symbols": {
         "arena1OverlayId": "0x8014B950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Moscow2Fog",
+      "file": "MISSION/MOSCOW2.OVL",
+      "section": "data",
+      "file_offset": "0x50",
+      "address": "0x8014B9A0",
+      "size": 2552,
+      "target_sha256": "b6ad100ab6046ca1fe673a38344c310fd1cbe7673c272bd0a703be1e1067eaa2",
+      "source_path": "src/data/overlay/moscow_fog.c",
+      "symbols": {
+        "fogVertices": "0x8014B9A0",
+        "fogColors": "0x8014BD68",
+        "fogIrColors": "0x8014BF4C",
+        "fogFaces": "0x8014C130",
+        "fogScrim": "0x8014C350"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Moscow3Fog",
+      "file": "MISSION/MOSCOW3.OVL",
+      "section": "data",
+      "file_offset": "0x730",
+      "address": "0x8014C080",
+      "size": 2552,
+      "target_sha256": "36136974964f421167641c69169d29e7e311d8a7e7f4248058c7bc8ed2e73361",
+      "source_path": "src/data/overlay/moscow_fog.c",
+      "symbols": {
+        "fogVertices": "0x8014C080",
+        "fogColors": "0x8014C448",
+        "fogIrColors": "0x8014C62C",
+        "fogFaces": "0x8014C810",
+        "fogScrim": "0x8014CA30"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1Quips",
+      "file": "MISSION/ARENA1.OVL",
+      "section": "data",
+      "file_offset": "0xFE8",
+      "address": "0x8014C938",
+      "size": 112,
+      "target_sha256": "71afc87e2c24f3a8b6ec7e9388e783c9a5d03353bd6deac559a2381c3da819b6",
+      "source_path": "src/data/overlay/arena1_quips.c",
+      "symbols": {
+        "mXAMultiPlayerQuips": "0x8014C938"
       },
       "external_symbols": {}
     }

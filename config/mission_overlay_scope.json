@@ -323,6 +323,14 @@
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc1/ARENA20/ARENA1.OVL"
         }
+      ],
+      "additional_data": [
+        {
+          "start": "0xFE8",
+          "end": "0x1058",
+          "sha256": "71afc87e2c24f3a8b6ec7e9388e783c9a5d03353bd6deac559a2381c3da819b6",
+          "evidence": "Both prototype maps bound mXAMultiPlayerQuips as the full 0x70-byte .data section. MultiPlayerTrashTalk reads a signed 32-bit entry at this base indexed by the selected model."
+        }
       ]
     },
     {
@@ -847,6 +855,14 @@
           "sector_count": 2,
           "input": "analysis/mission_overlays/disc3/MOSCOW2/MOSCOW2.OVL"
         }
+      ],
+      "additional_data": [
+        {
+          "start": "0x50",
+          "end": "0xA48",
+          "sha256": "b6ad100ab6046ca1fe673a38344c310fd1cbe7673c272bd0a703be1e1067eaa2",
+          "evidence": "Both prototype maps place fogVertices, fogColors, fogIrColors, fogFaces and fogScrim at +0, +0x3C8, +0x5AC, +0x790 and +0x9B0 in 0x9F8 bytes of .data. The initializer registers the descriptor at +0x9B0. Only six internal pointers change between the two retail placements."
+        }
       ]
     },
     {
@@ -878,6 +894,14 @@
           "start_sector": 1579,
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc3/MOSCOW3/MOSCOW3.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "start": "0x730",
+          "end": "0x1128",
+          "sha256": "36136974964f421167641c69169d29e7e311d8a7e7f4248058c7bc8ed2e73361",
+          "evidence": "Both prototype maps place fogVertices, fogColors, fogIrColors, fogFaces and fogScrim at +0, +0x3C8, +0x5AC, +0x790 and +0x9B0 in 0x9F8 bytes of .data. The initializer registers the descriptor at +0x9B0. Only six internal pointers change between the two retail placements."
         }
       ]
     },

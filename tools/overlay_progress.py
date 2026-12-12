@@ -301,39 +301,59 @@ def expected_overlay_units():
         result.extend(mission_code_units(overlay, [
             row for row in mission_c if row["target_file"] == overlay["file"]]))
         if overlay["data"]:
-            result.append(mission_id_unit(overlay, objects))
+            result.extend(mission_data_units(overlay, objects))
     return result
 
 
 def mission_id_unit(overlay, objects):
     """One identity word per distinct mission, regardless of archive placements."""
-    interval, filename = overlay["data"], overlay["file"]
-    start, end = int(interval["start"], 16), int(interval["end"], 16)
-    if (start, end) != (0, 4) or end > overlay["file_size"]:
-        raise ValueError(f"Invalid mission data interval: {overlay['id']}")
-    unit = {"name": f"UnrecoveredMission_{overlay['id']}_Data", "file": filename,
-            "file_offset": start, "size": end - start, "target_sha256": interval["sha256"],
-            "category": "overlay_data", "kind": "data", "recovered": False, "symbols": []}
+    return mission_data_units(overlay, objects)[0]
+
+
+def mission_data_units(overlay, objects):
+    """Bind each reviewed mission data range to its own complete source object."""
+    filename = overlay["file"]
+    ranges = [overlay["data"], *overlay.get("additional_data", [])]
     info = objects["files"].get(filename)
     rows = [obj for obj in objects["objects"] if obj["file"] == filename]
-    if info is None and not rows:
-        return unit
-    if (not info or info["input"] != overlay["input"] or info["sha256"] != overlay["file_sha256"]
-            or len(info["sections"]) != 1 or len(rows) != 1):
-        raise ValueError(f"Invalid mission identity ownership: {filename}")
-    section, row = info["sections"][0], rows[0]
-    source = Path(row["source_path"])
-    if (section["section"] != "data" or int(section["start"], 16) != start
-            or int(section["end"], 16) != end or row["section"] != "data" or "parts" in row
-            or int(row["file_offset"], 16) != start or row["size"] != end - start
-            or row["target_sha256"] != interval["sha256"]
-            or int(row["address"], 16) != int(info["load_address"], 16)
-            or list(row["symbols"].values()) != [row["address"]]
-            or source.parent != Path("src/data/overlay") or source.suffix != ".c"
-            or not (ROOT / source).is_file()):
-        raise ValueError(f"Invalid mission identity object: {filename}")
-    return {**unit, "name": row["name"], "source_path": row["source_path"],
-            "manifest": "overlay_data", "recovered": True}
+    if info is not None or rows:
+        if (not info or info["input"] != overlay["input"]
+                or info["sha256"] != overlay["file_sha256"]
+                or len(info["sections"]) != len(ranges) or len(rows) != len(ranges)):
+            raise ValueError(f"Invalid mission data ownership: {filename}")
+        rows.sort(key=lambda row: int(row["file_offset"], 16))
+    units = []
+    previous = 0
+    for index, interval in enumerate(ranges):
+        start, end = int(interval["start"], 16), int(interval["end"], 16)
+        if ((index == 0 and (start, end) != (0, 4))
+                or not previous <= start < end <= overlay["file_size"]
+                or any(start < hi and lo < end for _, lo, hi in mission_code_intervals(overlay))):
+            raise ValueError(f"Invalid mission data interval: {filename}")
+        previous = end
+        suffix = f"_{start:05X}" if index else ""
+        unit = {"name": f"UnrecoveredMission_{overlay['id']}_Data{suffix}", "file": filename,
+                "file_offset": start, "size": end - start, "target_sha256": interval["sha256"],
+                "category": "overlay_data", "kind": "data", "recovered": False, "symbols": []}
+        if info:
+            section, row = info["sections"][index], rows[index]
+            source = Path(row["source_path"])
+            address = int(info["load_address"], 16) + start
+            labels = [int(value, 16) for value in row["symbols"].values()]
+            if (section["section"] != "data" or int(section["start"], 16) != start
+                    or int(section["end"], 16) != end or row["section"] != "data" or "parts" in row
+                    or int(row["file_offset"], 16) != start or row["size"] != end - start
+                    or row["target_sha256"] != interval["sha256"]
+                    or int(row["address"], 16) != address or address not in labels
+                    or len(labels) != len(set(labels)) or (index == 0 and len(labels) != 1)
+                    or any(not address <= label < address + end - start for label in labels)
+                    or source.parent != Path("src/data/overlay") or source.suffix != ".c"
+                    or not (ROOT / source).is_file()):
+                raise ValueError(f"Invalid mission data object: {filename}")
+            unit.update(name=row["name"], source_path=row["source_path"],
+                        manifest="overlay_data", recovered=True)
+        units.append(unit)
+    return units
 
 
 def overlay_data_units(code, data, data_rebuilders, objects):
