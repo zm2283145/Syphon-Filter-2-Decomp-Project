@@ -15,9 +15,9 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 (`0x80010000`-`0x801087DC`, 1,017,820 bytes) minus the non-code ranges of
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
-and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **678,632 main-code bytes**
-(about **81.246%**), with authored C, original hand-written assembly, and
+the 96-byte runtime-written particle code slot and 12 bytes of display globals. The main-code denominator is
+therefore **835,268 bytes**. Pinned builds reproduce **678,632 main-code bytes**
+(about **81.247%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **287,536 bytes**,
 with **274,836 matched** across the shared overlays, partial mission scopes, and
@@ -53,12 +53,12 @@ interval and the repeated-file accounting.
 
 ## Main data and SDK views
 
-The `main_data` category covers all **93,360** initialized bytes of the main executable's
-`.rdata`, `.data` and `.sdata` (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
+The `main_data` category covers all **93,372** initialized bytes of the main executable's
+`.rdata`, `.data` and `.sdata`, including the separately linked display globals (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
 credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.py`; see
 [main data](MAIN_DATA.md). The `main_sdk` category is a view of the main-code units that lie in
 the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
-Neither changes the main-code denominator.
+Each display global is counted once as data.
 
 ## Hand-written assembly (`main_asm`)
 
@@ -124,14 +124,15 @@ authored retail-zero instructions.
 | Range | Bytes | SHA-256 | Content |
 | --- | ---: | --- | --- |
 | `0x8001122C`-`0x8001125C` | 48 | `17b0761f...10dcbcd1` | `_patch1Array`: zero data buffer addressed and indexed-written by `_Patch1` |
+| `0x8001D170`-`0x8001D17C` | 12 | `a87766fd...dbf728f1` | Initialized display globals reported as MAIN data |
 | `0x80076044`-`0x800760A4` | 96 | `2ea9ab91...ac6452d4` | Zero slot populated at runtime from the existing 24-word particle/GTE template; its separate 16-byte epilogue remains code |
 | `0x800C33F0`-`0x800EFC6C` | 182,396 | `b3aa5c58...e9dd248f` | Player-animation HOG: header stamp `0x3888AF5B`, 166 blocks `CLIMBA.HAN` ... `WKRHL2.UPR` (`.HAN`/`.UPR`/`.LWR`), names at +0x2B0, data at +0x9B4, data ends `0x800EFC50`, then 28 zero bytes |
 
 Evidence: the function before the header ends with `jr ra` + delay slot at `0x800C33E8`;
 the first PsyQ routine (`Gssub_make_matrix`) starts at `0x800EFC6C`. The header layout and
 stamp equal SF3's animation HOG (`0x800C6168`-`0x800F2980`, excluded the same way).
-Main-code denominator: **1,017,820 -> 835,424 -> 835,280 bytes**. None
-of these exclusions adds matched code or data credit.
+Main-code denominator: **1,017,820 -> 835,424 -> 835,280 -> 835,268 bytes**.
+Only the three display globals have matched data credit.
 
 The other embedded HOG archives in the executable (`AMGA.TIM` ... at `0x8016A408`,
 `90SIDE.TIM` ... at `0x80190418`, `BEEPSX.VB` ... at `0x801B92A8`, `LOAD.TIM` ... at

@@ -2,8 +2,7 @@
 
 ByteMatch tracks every initialized byte of the retail main executable
 `SCUS_944.51` data sections as the `main_data` category (with per-section
-views `main_data_rdata`, `main_data_data`, `main_data_sdata`). Code
-percentages are unaffected: these bytes are data units (`total_data`), never
+views `main_data_rdata`, `main_data_data`, `main_data_sdata`). These bytes are data units (`total_data`), never
 code units. The scope is pinned in `config/main_data_scope.json`.
 
 | Section | Retail range (half-open) | Bytes | Boundary evidence |
@@ -11,7 +10,19 @@ code units. The scope is pinned in `config/main_data_scope.json`.
 | `.rdata` | `0x801087DC`-`0x8010C1E4` | 14,856 | Starts at the retail `.text` end; ends where the prototype's first `.data` object (`hmdMin`) appears, after the same final `.rdata` strings as the prototype. |
 | `.data` | `0x8010C1E4`-`0x8011EC64` | 76,416 | Ends at the retail GP base (`lui/addiu gp` at `0x800F8614`); the prototype MAP has `__data_orgend = __sdata_org = __SN_GP_BASE`. |
 | `.sdata` | `0x8011EC64`-`0x8011F48C` | 2,088 | Ends where the entry routine (`0x800F8598`) starts clearing BSS. |
-| **Total** | | **93,360** | |
+| Display globals | `0x8001D170`-`0x8001D17C` | 12 | Three initialized words embedded in the display module. |
+| **Total** | | **93,372** | |
+
+The display globals have one data owner in `src/data/display_globals.c`.
+The linker checks all three symbols. The matching interval must appear in
+the main-code exclusions with the same hash. The ordinary contiguous
+sections after the code still start at 0x801087DC. Both prototype maps
+name gFlashIntensity, gAmbientLight and gCollidePolys consecutively at
+0x8001C9EC and 0x8001CC1C respectively. Both executables match the retail
+window including the preceding return, delay slot and following prologue.
+Retail stores to the first two words at 0x80016A00 and 0x800AE1DC.
+The third is the named zero word before EGSDisplaySetupGTENoLight.
+No direct retail call or jump enters the three words.
 
 Not tracked (documented in the scope file):
 

@@ -19,10 +19,11 @@ checks use the locally supplied retail and prototype files; no game bytes or
 linker map are committed.
 
 After the independently pinned non-code exclusions in
-`config/main_code_exclusions.json`, the code denominator is **835,280 bytes**.
+`config/main_code_exclusions.json`, the code denominator is **835,268 bytes**.
 The exclusions are the embedded player-animation archive, `_patch1Array`,
-and the retail-zero particle slot populated at runtime; they add no matching
-credit. The particle slot's existing direct-call target is retained as
+the retail-zero particle slot populated at runtime and 12 bytes of initialized
+display globals at 0x8001D170. Only the last range has a separate
+[MAIN data](MAIN_DATA.md) owner. The particle slot's existing direct-call target is retained as
 runtime-entry evidence, not as a recovered retail-zero function.
 
 `tools/build_progress.py` partitions the remaining bytes into exact
@@ -31,7 +32,7 @@ registered sources with the pinned PS1 toolchain against the retail bytes,
 links the independently qualified SDK routines, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
-The current report matches **395,236 bytes**, about **47.318%** of the
+The current report matches **678,632 bytes**, about **81.247%** of the
 code denominator. Assembly and SDK categories are views of these same bytes,
 not additive totals or authored-C claims.
 
