@@ -151,6 +151,21 @@ def relocated_moscow_fog(module, start, original, data):
     return data[start:start + len(original)] == expected
 
 
+def arena_switch_targets(image):
+    """Read the signed low half of the table load, then normalize all case destinations."""
+    if len(image) < 0xFE8:
+        return None
+    hi, index, lo = struct.unpack_from("<III", image, 0xF68)
+    if hi >> 16 != 0x3C01 or index != 0x00220821 or lo >> 16 != 0x8C22:
+        return None
+    base = ((hi & 0xFFFF) << 16) + struct.unpack_from("<h", image, 0xF70)[0] - 0x40
+    offsets = tuple(ptr - base for ptr in struct.unpack_from("<20I", image, 0x40))
+    if (0x80010000 <= base <= 0x80200000 - 0xFE8 and base % 4 == 0
+            and all(0xF54 <= off < 0xFE8 and off % 4 == 0 for off in offsets)):
+        return offsets
+    return None
+
+
 def qualified_ranges(data, reference, us_bytes):
     evidence = {}
 
@@ -180,6 +195,16 @@ def qualified_ranges(data, reference, us_bytes):
             evidence[section] = span
     extra_data = [span for scope in reference.get("additional_data", [])
                   if (span := qualify("data", scope))]
+    if table := reference.get("compiler_rdata"):
+        if (reference["id"] != "ARENA1" or table["owner"] != "MultiPlayerWpnSnd"
+                or (int(table["start"], 16), int(table["end"], 16)) != (0x40, 0x90)
+                or fingerprint(us_bytes[0x40:0x90])["sha256"] != table["sha256"]):
+            raise ValueError("Unexpected reviewed mission switch table")
+        targets = arena_switch_targets(us_bytes)
+        if (targets and arena_switch_targets(data) == targets
+                and masked(words(data[0xF54:0xFE8])) == masked(words(us_bytes[0xF54:0xFE8]))):
+            relation = "identical" if data[0x40:0x90] == us_bytes[0x40:0x90] else "relocated_switch_targets_only"
+            extra_data.append({"start": 0x40, **fingerprint(data[0x40:0x90]), "vs_us": relation})
     if extra_data:
         evidence["additional_data"] = extra_data
     additional = [span for scope in reference.get("additional_code", [])

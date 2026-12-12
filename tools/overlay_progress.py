@@ -302,7 +302,37 @@ def expected_overlay_units():
             row for row in mission_c if row["target_file"] == overlay["file"]]))
         if overlay["data"]:
             result.extend(mission_data_units(overlay, objects))
+            if "compiler_rdata" in overlay:
+                result.append(mission_switch_unit(overlay, mission_c))
     return result
+
+
+def mission_switch_unit(overlay, functions):
+    """Credit a reviewed switch table separately from its owner's instructions."""
+    table = overlay["compiler_rdata"]
+    start, end = int(table["start"], 16), int(table["end"], 16)
+    occupied = [(lo, hi) for _, lo, hi in mission_code_intervals(overlay)]
+    occupied.extend((int(r["start"], 16), int(r["end"], 16))
+                    for r in [overlay["data"], *overlay.get("additional_data", [])])
+    owners = [r for r in functions if r["name"] == table["owner"]
+              and r["target_file"] == overlay["file"]]
+    if (len(owners) != 1 or not 0 <= start < end <= overlay["file_size"] or (start | end) & 3
+            or any(start < hi and lo < end for lo, hi in occupied)):
+        raise ValueError(f"Invalid mission switch table range or owner: {overlay['id']}")
+    owner = owners[0]
+    code = int(owner["address"], 16)
+    address = code - int(owner["target_file_offset"], 16) + start
+    if (owner["target_file_sha256"] != overlay["file_sha256"]
+            or not owner["source_path"].endswith(".c")
+            or int(owner.get("rdata_address", "0"), 16) != address
+            or owner.get("rdata_sha256") != table["sha256"]):
+        raise ValueError(f"Mission switch table differs from owner: {owner['name']}")
+    return {"name": owner["name"] + "_rdata", "file": overlay["file"],
+            "file_offset": start, "size": end - start, "target_sha256": table["sha256"],
+            "category": "overlay_data", "kind": "data", "recovered": True, "symbols": [],
+            "source_path": owner["source_path"], "manifest": MISSION_FUNCTIONS.stem,
+            "owner": owner["name"], "owner_address": code, "owner_size": owner["size"],
+            "owner_sha256": owner["target_sha256"], "address": address}
 
 
 def mission_id_unit(overlay, objects):

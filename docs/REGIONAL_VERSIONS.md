@@ -120,8 +120,8 @@ Keep disc images and extracted data local and ignored. Neither inventory hashes
 nor their range comparisons add or alter any regional ByteMatch credit.
 
 The canonical report for each PAL build now includes 35,872 bytes of reviewed
-mission OVL code, 94,280 bytes of reviewed BNR code and 9,528 bytes of reviewed
-overlay data (standalone data, mission IDs, ARENA1 quips and both Moscow fog meshes), all target-only. These bytes are
+mission OVL code, 94,280 bytes of reviewed BNR code and 9,608 bytes of reviewed
+overlay data (standalone data, mission IDs, ARENA1 quips and switch table and both Moscow fog meshes), all target-only. These bytes are
 deduplicated by payload and range within each build. This adds 130,152 bytes
 to the code denominator without changing a matched byte, matched routine, or
 function count. Verified padding and unclassified bytes are not counted.

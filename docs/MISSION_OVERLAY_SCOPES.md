@@ -57,7 +57,10 @@ are bounded by local calls and callback registrations.
 
 Round 137 adds seven ARENA1 routines (1,768 bytes) and four DISCO
 routines (2,424 bytes). The 20 identical ARENA1 copies count once.
-The 80-byte jump table at +0x40 is checked without data credit.
+The 80-byte jump table at +0x40 comes from the linked read-only section
+of MultiPlayerWpnSnd. The build checks all 20 destinations against the
+function extent and compares the complete table to the retail bytes.
+This data unit has the same C owner as the code.
 
 Round 129 adds 18 individually verified TRAIN routines. Seven follow the path
 logic also seen in OBJ_HELI, two read motion state and four apply periodic

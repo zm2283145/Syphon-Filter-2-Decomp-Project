@@ -36,7 +36,9 @@ of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in
 `config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
 rebuilders and 12,508 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
 plus **88 source-built mission ID bytes** from the 22 enum-based identity objects.
-ARENA1 voice indices and the two Moscow fog meshes contribute another 5,216 source-built bytes. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
+ARENA1 voice indices and the two Moscow fog meshes contribute another 5,216 source-built bytes.
+The ARENA1 MultiPlayerWpnSnd switch adds 80 bytes from the same linked
+function ELF. Its complete .rdata section and the function must both match. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
 also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. The zero BSS suffix of each file (its length equals the
 January 2000 prototype MAP's BSS) is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163

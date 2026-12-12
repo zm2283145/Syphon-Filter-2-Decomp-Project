@@ -331,7 +331,14 @@
           "sha256": "71afc87e2c24f3a8b6ec7e9388e783c9a5d03353bd6deac559a2381c3da819b6",
           "evidence": "Both prototype maps bound mXAMultiPlayerQuips as the full 0x70-byte .data section. MultiPlayerTrashTalk reads a signed 32-bit entry at this base indexed by the selected model."
         }
-      ]
+      ],
+      "compiler_rdata": {
+        "start": "0x40",
+        "end": "0x90",
+        "sha256": "534d722123091b096650e97cacf923be4ec3b12e02742db1ea1e1f2712ceb144",
+        "owner": "MultiPlayerWpnSnd",
+        "evidence": "MultiPlayerWpnSnd checks a 20-entry switch index at +0xF58. Its LUI at +0xF68 and LW at +0xF70 address this complete 80-byte table. All targets are within the owning function. The linked .rdata ends at the Arena1Init entry."
+      }
     },
     {
       "id": "BRIDGE",

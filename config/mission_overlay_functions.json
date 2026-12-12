@@ -518,7 +518,7 @@
         "gWeaponPickupAmmo": "0x8012F630"
       },
       "compiler": "gcc-2.7.2-psx",
-      "evidence": "ARENA1.OVL complete routine [0xF54,0xFE8) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. JALs at OBJ_INTR +0x6B4 and OBJ_FNPC +0xCBC. The 20-entry jump table at +0x40 is verified independently without credit.",
+      "evidence": "ARENA1.OVL complete routine [0xF54,0xFE8) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. JALs at OBJ_INTR +0x6B4 and OBJ_FNPC +0xCBC. The compiler-generated 20-entry jump table at +0x40 is verified as a separate data unit.",
       "unowned_alignment_pad": {
         "bytes": 12,
         "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."

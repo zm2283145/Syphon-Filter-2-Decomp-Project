@@ -15,7 +15,7 @@ import bnr_storage
 from bootstrap_matching import ROOT, bootstrap, unit_dir
 from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
-from elf32 import function_bytes, write_data_elf, write_text_elf
+from elf32 import function_bytes, read_elf, write_data_elf, write_text_elf
 from extract_mission_overlays import extract_verified
 from match_shared import target_code
 from overlay_progress import (category_membership, expected_overlay_units,
@@ -29,6 +29,27 @@ from level_script_asm import assemble as assemble_level_script
 
 MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions",
              "mission_overlay_functions")
+
+
+def linked_switch_table(unit, path):
+    """Use the same linked C object as the owner, with no alignment-fill credit."""
+    elf = read_elf(path)
+    owners = [sym for sym in elf["symbols"] if sym["name"] == unit["owner"] and sym["type"] == 2]
+    tables = [s for s in elf["sections"] if s["name"] == ".rdata"]
+    if (elf["type"] != 2 or len(owners) != 1 or len(tables) != 1
+            or owners[0]["value"] != unit["owner_address"] or owners[0]["size"] != unit["owner_size"]
+            or sha256(function_bytes(path, unit["owner"])) != unit["owner_sha256"]):
+        raise ValueError(f"Missing or stale switch table owner: {unit['name']}")
+    table = tables[0]
+    data = table["data"]
+    if (table["type"] != 1 or table["flags"] & 7 != 2 or table["address"] != unit["address"]
+            or len(data) != unit["size"] or sha256(data) != unit["target_sha256"]):
+        raise ValueError(f"Invalid linked switch table: {unit['name']}")
+    for pos in range(0, len(data), 4):
+        offset = int.from_bytes(data[pos:pos + 4], "little") - unit["owner_address"]
+        if offset & 3 or not 0 <= offset < unit["owner_size"]:
+            raise ValueError(f"Switch target outside owner: {unit['name']}")
+    return data
 
 
 def build(executable, disc1_archive=None, disc2_archive=None):
@@ -125,8 +146,12 @@ def build(executable, disc1_archive=None, disc2_archive=None):
         payload = overlays[unit["file"]][unit["file_offset"]:
                                           unit["file_offset"] + unit.get("allocation_size", unit["size"])]
         if unit["recovered"]:
-            if unit["kind"] == "data" and unit["manifest"] == "overlay_data":
-                compiled = (ROOT / "local/build/overlay_data" / f"{unit['name']}.bin").read_bytes()
+            if unit["kind"] == "data" and (unit["manifest"] == "overlay_data" or "owner" in unit):
+                if "owner" in unit:
+                    path = ROOT / "local/build" / unit["manifest"] / unit_dir(unit["owner"])
+                    compiled = linked_switch_table(unit, path / "function.elf")
+                else:
+                    compiled = (ROOT / "local/build/overlay_data" / f"{unit['name']}.bin").read_bytes()
                 if compiled != payload or sha256(compiled) != unit["target_sha256"]:
                     raise ValueError(f"Source-built {unit['name']} differs from retail data")
                 directory = output / unit["name"]
