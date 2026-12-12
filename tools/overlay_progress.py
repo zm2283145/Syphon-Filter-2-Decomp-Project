@@ -176,6 +176,7 @@ def progress_categories():
             + [{"id": row["category_id"], "name": row["name"]}
                for row in mission_scopes()]
             + [{"id": "overlay_code", "name": "Overlay code"},
+               {"id": "movie_sdk", "name": "MOVIE overlay SDK library code (Sony PsyQ)"},
                {"id": "overlay_data", "name": "Overlay data"}]
             + main_data_categories()
             + [{"id": "main_sdk", "name": "Main executable SDK library code (Sony PsyQ)"},
@@ -199,7 +200,10 @@ def category_membership(unit):
         row["id"] == name for row in mission_scopes())
     if not supported or unit["category"] not in {"overlay_code", "overlay_data"}:
         raise ValueError("Unknown overlay category membership")
-    return ["overlays", f"overlay_{name.lower()}", unit["category"]]
+    categories = ["overlays", f"overlay_{name.lower()}", unit["category"]]
+    if name == "MOVIE" and unit["category"] == "overlay_code" and unit["file_offset"] >= 0x13F0:
+        categories.append("movie_sdk")
+    return categories
 
 
 def scopes():
@@ -227,6 +231,11 @@ def expected_overlay_units():
             raise ValueError(f"Invalid {name} overlay code interval")
         functions = sorted((row for row in credited if row["file"] == filename),
                            key=lambda row: int(row["offset"], 16))
+        if name == "MOVIE":
+            import movie_sdk
+            if any(int(row["offset"], 16) + row["size"] > 0x13F0 for row in functions):
+                raise ValueError("MOVIE game code overlaps the SDK allocation")
+            functions.extend(movie_sdk.entries(overlay))
         cursor = start
         for function in functions + [None]:
             next_offset = int(function["offset"], 16) if function else end
@@ -241,7 +250,17 @@ def expected_overlay_units():
                                "symbols": [{"name": unit_name, "offset": 0,
                                             "size": next_offset - cursor}]})
                 cursor = next_offset
-            if function:
+            if function and function["manifest"] == "config/movie_sdk.json":
+                result.append({"name": function["name"], "file": filename,
+                               "file_offset": cursor, "size": function["size"],
+                               "target_sha256": function["sha256"],
+                               "category": "overlay_code", "kind": "code",
+                               "recovered": True, "source_path": function["source_path"],
+                               "manifest": "movie_sdk", "sdk": True,
+                               "symbols": [{"name": function["name"], "offset": 0,
+                                            "size": function["size"]}]})
+                cursor += function["size"]
+            elif function:
                 manifest_path = ROOT / function["manifest"]
                 source = next((row for row in manifests[manifest_path]["functions"]
                                if row["name"] == function["name"]), None)

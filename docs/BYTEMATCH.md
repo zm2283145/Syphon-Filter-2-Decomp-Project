@@ -5,7 +5,7 @@ The project was confirmed in ByteMatch's project list on November 30, 2026.
 The version ID remains `SCUS_944.51_MAIN` to retain the existing ByteMatch
 history. Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
 `overlay_data` categories, plus one category for each supported overlay file:
-`overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`.
+`overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`. The `movie_sdk` view isolates the PsyQ portion of MOVIE.
 It also has one partial-scope category for each of 22 distinct mission
 `.OVL` files embedded in the retail `.FOG` archives.
 The scoped NTSC-U retail files are identical on
@@ -20,7 +20,7 @@ therefore **835,268 bytes**. Pinned builds reproduce **683,972 main-code bytes**
 (about **81.887%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **287,536 bytes**,
-with **274,836 matched** across the shared overlays, partial mission scopes, and
+with **281,868 matched** across the shared overlays, partial mission scopes, and
 BNR modules. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
 must reproduce the whole allocation including the 96-byte runtime transform
 buffer at +0x458. Its source declares a named assembly storage object.

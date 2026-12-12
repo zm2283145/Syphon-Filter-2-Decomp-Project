@@ -182,6 +182,11 @@ def ci_errors(record=None):
         placed = [(int(p['start'], 16), int(p['end'], 16), p['module']) for p in record['targets'].get(target, [])]
         game = [r for r in rows if not exempt(target, r[0], r[1], r[2], ranges)]
         errors += [f'{target}: {e}' for e in overlaps(game, placed)]
+        if target == 'BIN/MOVIE.OVL':
+            import movie_sdk
+            overlay, = (o for o in load('overlay_code_scope.json')['overlays'] if o['file'] == target)
+            movie_sdk.entries(overlay)
+            errors += [f'{target}: {e}' for e in overlaps(game, [(0x13F0, 0x4580, "MOVIE SDK")])]
         if target != 'MAIN':
             continue
         for name, a, size in rows:
@@ -259,6 +264,8 @@ def main():
     if not args.verify:
         if not args.lib or not Path(args.lib).is_dir():
             sys.exit('SF_PSYQ_LIB (or --lib) must name the PsyQ 4.4 LIB directory; use --verify without it')
+        import movie_sdk
+        movie_sdk.rebuild((ROOT / "analysis/disc1/extracted" / movie_sdk.FILE).read_bytes(), Path(args.lib))
         record, more, checked = scan(args.lib)
         placed = sum(len(v) for v in record['targets'].values())
         for target, found in record['targets'].items():

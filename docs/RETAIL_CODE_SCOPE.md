@@ -32,7 +32,7 @@ registered sources with the pinned PS1 toolchain against the retail bytes,
 links the independently qualified SDK routines, wraps the actual retail
 spans in local ELF files, and asks objdiff to generate a metadata-only report.
 The gaps have no source object and therefore count as zero matched bytes.
-The current report matches **678,632 bytes**, about **81.247%** of the
+The current report matches **683,972 bytes**, about **81.887%** of the
 code denominator. Assembly and SDK categories are views of these same bytes,
 not additive totals or authored-C claims.
 

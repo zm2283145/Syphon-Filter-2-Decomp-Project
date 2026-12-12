@@ -67,6 +67,8 @@ def build(executable, disc1_archive=None, disc2_archive=None):
         raise ValueError("Tracked JAL targets differ from the supplied retail code")
     extract_verified(disc1_archive, disc2_archive)
     overlays = verify_overlay_inputs(executable)
+    import movie_sdk
+    movie_sdk.rebuild(overlays[movie_sdk.FILE], output=ROOT / "local/build/movie_sdk")
     verify_main_data_inputs(executable.read_bytes())
     if disc1_archive is not None:
         extract_level_scripts(disc1_archive, disc2_archive)

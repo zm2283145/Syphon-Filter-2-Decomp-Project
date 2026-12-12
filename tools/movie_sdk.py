@@ -1,0 +1,206 @@
+"""Link the retained US MOVIE PsyQ 4.4 allocations, without copying retail fields."""
+
+import json
+import os
+from pathlib import Path
+import re
+
+from bootstrap_matching import ROOT, unit_dir
+from bytematch import sha256
+from elf32 import write_text_elf
+import psyq_lib
+from sdk_private import relocate
+
+FILE = "BIN/MOVIE.OVL"
+MANIFEST = "config/movie_sdk.json"
+BASE = 0x80142150
+
+# Archive, module, retail file offset, retained .text range, exports in order.
+# The private patch payload predates the first public entry in PATCH.
+RANGES = (
+    ("LIBPRESS.LIB", "LIBPRESS", 0x13F0, 0x0, 0x34, "DecDCTReset"),
+    ("LIBPRESS.LIB", "LIBPRESS", 0x1424, 0x158, 0x200, "DecDCTBufSize DecDCTin DecDCTout"),
+    ("LIBPRESS.LIB", "LIBPRESS", 0x14CC, 0x29C, 0x690, "DecDCToutCallback"),
+    ("LIBMCRD.LIB", "INIT", 0x18C0, 0x0, 0x30, "MemCardInit"),
+    ("LIBMCRD.LIB", "LIBMCRD", 0x18F0, 0x0, 0xB0, "MemCardStart MemCardStop"),
+    ("LIBMCRD.LIB", "LIBMCRD", 0x2034, 0x8F4, 0x118C, "MemCardReadData MemCardWriteData MemCardReadFile MemCardWriteFile"),
+    ("LIBMCRD.LIB", "LIBMCRD", 0x2B28, 0x13EC, 0x151C, "MemCardCallback MemCardSync"),
+    ("LIBMCRD.LIB", "LIBMCRD", 0x2DC8, 0x1988, 0x1B98, "MemCardUnformat"),
+    ("LIBMCRD.LIB", "USERFUNC", 0x30B0, 0x0, 0x110, "UserFuncInit UserFuncOpen UserFuncExecute UserFuncComplete"),
+    ("LIBMCRD.LIB", "BIOS", 0x31C0, 0x0, 0xA0, "funcEvSpIOE funcEvSpError funcEvSpTimeout funcEvSpNewcard funcEvSpIOEx funcEvSpErrorx funcEvSpTimeoutx funcEvSpNewcardx"),
+    ("LIBMCRD.LIB", "BIOS", 0x3260, 0xD0, 0x2AC, "_card_start"),
+    ("LIBMCRD.LIB", "BIOS", 0x343C, 0x2CC, 0x6B0, "_card_stop _clr_card_event _get_card_event _get_card_event_x _chk_card_event _chk_card_event_x"),
+    ("LIBCARD.LIB", "C171", 0x3820, 0x0, 0x10, "_card_info"),
+    ("LIBCARD.LIB", "CARD", 0x3830, 0x0, 0x40, "_card_clear"),
+    ("LIBCARD.LIB", "C172", 0x3870, 0x0, 0x10, "_card_load"),
+    ("LIBCARD.LIB", "A80", 0x4310, 0x0, 0x10, "_new_card"),
+    ("LIBCARD.LIB", "A78", 0x4320, 0x0, 0x10, "_card_write"),
+    ("LIBCARD.LIB", "A74", 0x4330, 0x0, 0x10, "InitCARD2"),
+    ("LIBCARD.LIB", "PATCH", 0x4384, 0x0, 0x1D0, "private_prefix _patch_card _patch_card2 _copy_memcard_patch"),
+    ("LIBCARD.LIB", "A75", 0x4560, 0x0, 0x10, "StartCARD2"),
+    ("LIBCARD.LIB", "A79", 0x4570, 0x0, 0x10, "_card_read"),
+)
+
+# Section link anchors are file offsets, derived from the matched HI/LO
+# references. They do not establish initialized data or BSS credit.
+SECTIONS = {
+    "LIBPRESS": {".data": 0x45E0, ".rdata": 0x30},
+    "LIBMCRD": {".bss": 0x55F0, ".data": 0x5584, ".rdata": 0x80},
+    "USERFUNC": {".bss": 0x5680, ".data": 0x55B0, ".rdata": 0x310},
+    "BIOS": {".bss": 0x56D0},
+    "PATCH": {".bss": 0x59D0},
+}
+
+
+def load(name):
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+
+
+def validate(manifest, overlay):
+    def fingerprint(value):
+        return isinstance(value, str) and re.fullmatch("[a-f0-9]{64}", value)
+
+    if (manifest["file"] != FILE or overlay["file"] != FILE or manifest["file_sha256"] != overlay["sha256"]
+            or manifest["release"] != "Sony PsyQ Runtime Library 4.4"
+            or manifest["load_address"] != f"0x{BASE:X}"
+            or set(manifest["archives"]) != {r[0] for r in RANGES}
+            or not all(map(fingerprint, manifest["archives"].values()))):
+        raise ValueError("Invalid MOVIE SDK identity")
+    rows = manifest["functions"]
+    index = 0
+    previous = int(overlay["code_start"], 16)
+    for _, _, pos, lo, hi, exports in RANGES:
+        if not previous <= pos < pos + hi - lo <= int(overlay["code_end"], 16):
+            raise ValueError("MOVIE SDK allocations outside reviewed scope")
+        cursor = pos
+        for symbol in exports.split():
+            if index >= len(rows):
+                raise ValueError("Incomplete MOVIE SDK manifest")
+            row = rows[index]
+            if (row["symbol"] != symbol or int(row["offset"], 16) != cursor
+                    or row["size"] <= 0 or row["size"] % 4
+                    or not fingerprint(row["target_sha256"])):
+                raise ValueError(f"Invalid MOVIE SDK export: {symbol}")
+            cursor += row["size"]
+            index += 1
+        if cursor != pos + hi - lo:
+            raise ValueError(f"Incorrect MOVIE SDK extent at {pos:#x}")
+        previous = cursor
+    if index != len(rows):
+        raise ValueError("Unexpected MOVIE SDK entries")
+    return rows
+
+
+def entries(overlay):
+    return [{"name": "MovieSDK_" + row["symbol"], "file": FILE,
+             "offset": row["offset"], "size": row["size"], "sha256": row["target_sha256"],
+             "source_path": MANIFEST, "manifest": MANIFEST, "sdk": True}
+            for row in validate(load(MANIFEST), overlay)]
+
+
+def text_address(module, offset):
+    for _, name, pos, lo, hi, _ in RANGES:
+        if name == module and lo <= offset < hi:
+            return BASE + pos + offset - lo
+    # MemCardReadFile and MemCardWriteFile both jump into MemCardExist
+    # (+0x68). Its entry is fixed by the MAP but the body differs.
+    if module == "LIBMCRD" and offset == 0x118:
+        return BASE + 0x19A0 + 0x68
+    raise ValueError(f"Unmapped {module} .text reference {offset:#x}")
+
+
+def link_range(obj, module, lo, hi, names):
+    text, = (s for s in obj.sections.values() if s.name == ".text")
+    bases = {s.id: BASE + SECTIONS[module][s.name] for s in obj.sections.values()
+             if s.name in SECTIONS.get(module, {})}
+    symbols = {i: names[name] for i, name in obj.xrefs.items() if name in names}
+    for i, (name, section, offset) in obj.xdefs.items():
+        if section == text.id and name in names:
+            symbols[i] = text_address(module, offset)
+            if symbols[i] != names[name]:
+                raise ValueError(f"Inconsistent MOVIE SDK symbol: {name}")
+
+    def remap(expr):
+        # Dead stripping changes the bias between retained segments. Remap
+        # each complete section-relative target, never a patched retail word.
+        if expr == ("secbase", text.id):
+            return ("const", text_address(module, 0))
+        if expr[0] == ("op", 44) and expr[2] == ("secbase", text.id) and expr[1][0] == "const":
+            return ("const", text_address(module, expr[1][1]))
+        return expr
+
+    patches = [(pos - lo, kind, remap(expr)) for pos, kind, expr in text.patches if lo <= pos < hi]
+    return relocate(text.data[lo:hi], patches, bases, symbols)
+
+
+def verify_data(modules, payload):
+    """Additional proof only. All these bytes already have MOVIE data owners."""
+    for archive, module, section, offset, length in (
+            ("LIBPRESS.LIB", "LIBPRESS", ".rdata", 0x30, 0x50),
+            ("LIBMCRD.LIB", "USERFUNC", ".rdata", 0x310, 0x20),
+            ("LIBPRESS.LIB", "BUILD", ".data", 0x4730, 0xE10),
+            ("LIBMCRD.LIB", "USERFUNC", ".data", 0x55B0, 0x10)):
+        obj = modules[archive, module]
+        source, = (s for s in obj.sections.values() if s.name == section)
+        if source.patches or len(source.data) != length or source.data != payload[offset:offset + length]:
+            raise ValueError(f"Unexpected MOVIE SDK {module} {section}")
+
+
+def rebuild(payload, lib_dir=None, output=None):
+    overlay, = (item for item in load("config/overlay_code_scope.json")["overlays"] if item["file"] == FILE)
+    manifest = load(MANIFEST)
+    rows = validate(manifest, overlay)
+    if sha256(payload) != overlay["sha256"]:
+        raise ValueError("Incorrect US MOVIE fingerprint")
+    lib_dir = lib_dir or Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../sdk/4.4/psx/lib"))
+    modules = {}
+    for archive, digest in manifest["archives"].items():
+        data = (lib_dir / archive).read_bytes()
+        if sha256(data) != digest:
+            raise ValueError(f"Unexpected PsyQ library: {archive}")
+        for m in psyq_lib.parse_lib(data):
+            if (archive, m.name) in modules:
+                raise ValueError(f"Duplicate MOVIE SDK module: {archive}:{m.name}")
+            modules[archive, m.name] = m.obj
+    verify_data(modules, payload)
+    names = {r["symbol"]: int(r["address"], 16) for r in load("config/sdk_functions.json")["functions"]}
+    for r in load("config/sf2_functions.json")["functions"]:
+        if r["name"] in ("ResetCallback", "DMACallback", "VSyncCallbacks"):
+            names[r["name"]] = int(r["address"], 16)
+    # These two LIBCARD exports differ from the available 4.4 object.
+    # Their targets are confirmed in the MAP and by MemCardInit.
+    names.update(InitCARD=BASE + 0x2FD8, StartCARD=BASE + 0x3068)
+    names.update({r["symbol"]: BASE + int(r["offset"], 16) for r in rows})
+    linked = {}
+    for archive, module, pos, lo, hi, exports in RANGES:
+        obj = modules[archive, module]
+        text, = (s for s in obj.sections.values() if s.name == ".text")
+        labels = {off: name for name, sid, off in list(obj.xdefs.values()) + obj.locals
+                  if sid == text.id and off is not None}
+        if module == "PATCH":
+            labels[0] = "private_prefix"
+        if module == "LIBMCRD" and hi == 0x1B98:
+            if text.data[hi:] != bytes(8) or text.data[hi-8:hi-4] != bytes.fromhex("0800e003"):
+                raise ValueError("Unexpected MemCardUnformat alignment")
+        elif hi not in labels and hi != len(text.data):
+            raise ValueError(f"Incomplete MOVIE SDK export in {module}")
+        starts = sorted(k for k in labels if lo <= k < hi)
+        if starts[0] != lo or [labels[k] for k in starts] != exports.split():
+            raise ValueError(f"Unexpected MOVIE SDK labels in {module}")
+        result = link_range(obj, module, lo, hi, names)
+        for a, b in zip(starts, starts[1:] + [hi]):
+            linked[labels[a]] = result[a - lo:b - lo]
+    for row in rows:
+        symbol = row["symbol"]
+        start = int(row["offset"], 16)
+        data = linked[symbol]
+        target = payload[start:start + row["size"]]
+        if len(data) != row["size"] or sha256(data) != row["target_sha256"] or data != target:
+            raise ValueError(f"Incorrect MOVIE SDK allocation: {symbol}")
+        if output is not None:
+            name = "MovieSDK_" + symbol
+            directory = output / unit_dir(name)
+            directory.mkdir(parents=True, exist_ok=True)
+            write_text_elf(directory / "target.elf", target, BASE + start, name)
+            write_text_elf(directory / "base.elf", data, BASE + start, name)
+    return linked

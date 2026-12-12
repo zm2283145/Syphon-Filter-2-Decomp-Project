@@ -8,13 +8,13 @@ names `.rdata`, `.text`, and `.data` for the same four overlay names. Its
 section lengths and named symbols support the classification, but its exact
 offsets differ from retail and are not copied into the retail scope.
 
-| Overlay | Retail code offsets | Code bytes | Currently exact C bytes |
+| Overlay | Retail code offsets | Code bytes | Matched code bytes |
 | --- | --- | ---: | ---: |
-| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 42,228 |
-| `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 23,988 |
-| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 740 |
-| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 28,708 |
-| **Total** | | **157,384** | **95,664** |
+| `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 63,896 |
+| `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 34,436 |
+| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 11,300 |
+| `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 42,084 |
+| **Total** | | **157,384** | **151,716** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The
@@ -41,7 +41,14 @@ inside that executable are likewise copy views.
 The credited C functions are listed in `config/shared_functions.json` and
 `config/overlay_functions.json`, with a [match summary](OVERLAY_MATCHES.md).
 Each is compiled against the exact retail
-overlay bytes before ByteMatch counts it. Everything else in these intervals
+overlay bytes before ByteMatch counts it. MOVIE additionally contains
+7,032 SDK bytes in 46 allocations linked from the original PsyQ libraries.
+The [SDK manifest](../config/movie_sdk.json) identifies the retained
+exports, including private code and the two omitted alignment words.
+The verifier remaps internal jumps across stripped exports and checks
+3,728 bytes of existing data for corroboration without additional credit.
+The movie_sdk category covers the 12,688-byte interval from 0x13F0 to
+0x4580 and is a subset of the MOVIE code total. Everything else in these intervals
 remains target-only. Prototype exact hits or plausible disassembly do not
 receive C credit.
 

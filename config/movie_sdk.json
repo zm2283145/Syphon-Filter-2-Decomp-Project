@@ -1,0 +1,291 @@
+{
+  "release": "Sony PsyQ Runtime Library 4.4",
+  "file": "BIN/MOVIE.OVL",
+  "file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+  "load_address": "0x80142150",
+  "address_role": "Inferred static link address. Retail identity is the overlay file, offset and SHA-256.",
+  "evidence": "January SYPHON.MAP MOVIE exports from DecDCTReset through _card_read at file offset plus 0x80146570. The exact object ranges in tools/movie_sdk.py account for omitted exports and two omitted alignment words. No data credit.",
+  "archives": {
+    "LIBPRESS.LIB": "c9fb79f31328c1d5760c1ce1ade8a48356e9287da7fe57d74192e9c7f9f06f1b",
+    "LIBMCRD.LIB": "082350b5c2ddd47d4ef0d24436305014fe814d563348cce6e7acfdc560470857",
+    "LIBCARD.LIB": "f50f77ccb5faab58032bf2b15715df86965eeaffeb0291cbbe0bbde7e12918ec"
+  },
+  "functions": [
+    {
+      "symbol": "DecDCTReset",
+      "offset": "0x13F0",
+      "size": 52,
+      "target_sha256": "275c94a36634d69fcd962372d312c843477ef0251fdc47f83d3c9f60a14cbdfe"
+    },
+    {
+      "symbol": "DecDCTBufSize",
+      "offset": "0x1424",
+      "size": 12,
+      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528"
+    },
+    {
+      "symbol": "DecDCTin",
+      "offset": "0x1430",
+      "size": 124,
+      "target_sha256": "ea465369e8000583ddc955f1d93280005b278d7512b44fb32d5a3273269b699a"
+    },
+    {
+      "symbol": "DecDCTout",
+      "offset": "0x14AC",
+      "size": 32,
+      "target_sha256": "66717aa1c62f4b6198026be23dd7134eea1cdd63c5bde647bec0381c66abab98"
+    },
+    {
+      "symbol": "DecDCToutCallback",
+      "offset": "0x14CC",
+      "size": 1012,
+      "target_sha256": "939e87fa4e09597a56e93b4fe06d9501bb259d31d869f6f911cd18e8fa07a920"
+    },
+    {
+      "symbol": "MemCardInit",
+      "offset": "0x18C0",
+      "size": 48,
+      "target_sha256": "f5cb16e316cab3817a5071123549eb44d7da1e1c607a9578dd0a785e3507cbb2"
+    },
+    {
+      "symbol": "MemCardStart",
+      "offset": "0x18F0",
+      "size": 112,
+      "target_sha256": "f55a18bda6dfecac785af86fd869aec302740f7aa3193b90ea94c261968cbeee"
+    },
+    {
+      "symbol": "MemCardStop",
+      "offset": "0x1960",
+      "size": 64,
+      "target_sha256": "f16869dfcb4f1eac71ec5d1398e5c835bd2992352e53ceadde1eebc484d433aa"
+    },
+    {
+      "symbol": "MemCardReadData",
+      "offset": "0x2034",
+      "size": 500,
+      "target_sha256": "7e0b63f3b089dd887b50338495fc556bcef43182020e1ab1e5fabec90af3aa43"
+    },
+    {
+      "symbol": "MemCardWriteData",
+      "offset": "0x2228",
+      "size": 500,
+      "target_sha256": "38d90f2924f448c65f6d9b4c73ed2bdff05564210d48a78c66dc3c8b4d9a8cf0"
+    },
+    {
+      "symbol": "MemCardReadFile",
+      "offset": "0x241C",
+      "size": 600,
+      "target_sha256": "231fcf06e23a80e2657a4707132f2f40eebfd6662e92b346992a87c91f76834f"
+    },
+    {
+      "symbol": "MemCardWriteFile",
+      "offset": "0x2674",
+      "size": 600,
+      "target_sha256": "7473222131a7e34eb9979d4642b064f6554bdbb1e6c1ea8afba153b8818b8390"
+    },
+    {
+      "symbol": "MemCardCallback",
+      "offset": "0x2B28",
+      "size": 20,
+      "target_sha256": "b73dcc12e0b7bdac4dd7d8b57557bcd5f428f49081d8318910395278b33b8220"
+    },
+    {
+      "symbol": "MemCardSync",
+      "offset": "0x2B3C",
+      "size": 284,
+      "target_sha256": "5fb86b8ceee84bcf0737282476cf52be53d098726249d6f54da496a1461a99b2"
+    },
+    {
+      "symbol": "MemCardUnformat",
+      "offset": "0x2DC8",
+      "size": 528,
+      "target_sha256": "c2573133b1ec2f641d97b0fc4519971d75bb028b0610e8007a8b737db6a7dc81"
+    },
+    {
+      "symbol": "UserFuncInit",
+      "offset": "0x30B0",
+      "size": 16,
+      "target_sha256": "983e51c1029a382c94dbf52b51f7e7a2a29b11a4dde0c11c16945572b44efe5e"
+    },
+    {
+      "symbol": "UserFuncOpen",
+      "offset": "0x30C0",
+      "size": 124,
+      "target_sha256": "92edeaa9c981cad712663de1884962f35f2d52e3b57b407601930eebdb880e42"
+    },
+    {
+      "symbol": "UserFuncExecute",
+      "offset": "0x313C",
+      "size": 108,
+      "target_sha256": "3e084a93a4670bb101a5916a2fb7f896b4dfa0ed88724c910fbbc94baf181d55"
+    },
+    {
+      "symbol": "UserFuncComplete",
+      "offset": "0x31A8",
+      "size": 24,
+      "target_sha256": "db7948b25aeeee7c072027ea2b9a2ebd2fc95d7b391951db576f2d6dca558c6f"
+    },
+    {
+      "symbol": "funcEvSpIOE",
+      "offset": "0x31C0",
+      "size": 20,
+      "target_sha256": "034862413734168a0caf2d5179cd814cadb1176fe33709592f3495ec735190b9"
+    },
+    {
+      "symbol": "funcEvSpError",
+      "offset": "0x31D4",
+      "size": 20,
+      "target_sha256": "4ef1061ac19bae64092a318443f1cad22ba8f465b7ea48ec5b080101ffe49aac"
+    },
+    {
+      "symbol": "funcEvSpTimeout",
+      "offset": "0x31E8",
+      "size": 20,
+      "target_sha256": "92fdb807c727df4887b79f9b80394cd6479a5a72f1e134e99c584e68f3ecf7ea"
+    },
+    {
+      "symbol": "funcEvSpNewcard",
+      "offset": "0x31FC",
+      "size": 20,
+      "target_sha256": "211a67feb632850cef26fbc91c8ba86db2e0c03529b210fb392571a1b64999cf"
+    },
+    {
+      "symbol": "funcEvSpIOEx",
+      "offset": "0x3210",
+      "size": 20,
+      "target_sha256": "9d70fecf24595b4903bef3e3dd49aed4de1db4ae4ded26d2416ac0e6e6c08302"
+    },
+    {
+      "symbol": "funcEvSpErrorx",
+      "offset": "0x3224",
+      "size": 20,
+      "target_sha256": "b7d55269607ad575b53bfd85841be5aca73fcf7336da0420462d38639c00bc58"
+    },
+    {
+      "symbol": "funcEvSpTimeoutx",
+      "offset": "0x3238",
+      "size": 20,
+      "target_sha256": "5184b187e826c2b3f4ae67dfeddf001b07d1379cf35457e1cc3d323f163ffe6f"
+    },
+    {
+      "symbol": "funcEvSpNewcardx",
+      "offset": "0x324C",
+      "size": 20,
+      "target_sha256": "7273a3557bb2c1987f2ac08416173904a97900fbafd6e156ddd0c0626ae86b45"
+    },
+    {
+      "symbol": "_card_start",
+      "offset": "0x3260",
+      "size": 476,
+      "target_sha256": "d107d292b5b26b1cd709fb394639d3286f3084f44446fbcb31aaa40f811eb6ba"
+    },
+    {
+      "symbol": "_card_stop",
+      "offset": "0x343C",
+      "size": 180,
+      "target_sha256": "faf6d8a1746eae7dc26a1a57addd7d275935febcf8625c333425708cfcfd0003"
+    },
+    {
+      "symbol": "_clr_card_event",
+      "offset": "0x34F0",
+      "size": 264,
+      "target_sha256": "777498aa7eac6d82c7fa12a8523470522b11ad19f94f36e4ebe93c09b81af5f4"
+    },
+    {
+      "symbol": "_get_card_event",
+      "offset": "0x35F8",
+      "size": 216,
+      "target_sha256": "5dd3b57042cf512751e33b6a69042d04e2749298999e83b8402a6974d34d397d"
+    },
+    {
+      "symbol": "_get_card_event_x",
+      "offset": "0x36D0",
+      "size": 216,
+      "target_sha256": "18c4323e1b454ca5053f922bd04413f14098e55db80e88029aeb76da8a96e988"
+    },
+    {
+      "symbol": "_chk_card_event",
+      "offset": "0x37A8",
+      "size": 60,
+      "target_sha256": "1bccf69742196015b9b50e9f2b076aaca5fb23659924dc2051a4413c823d0002"
+    },
+    {
+      "symbol": "_chk_card_event_x",
+      "offset": "0x37E4",
+      "size": 60,
+      "target_sha256": "e826b927e3deb753aefdbe0e2970e027388dfa620efdf1a484355ad58293742d"
+    },
+    {
+      "symbol": "_card_info",
+      "offset": "0x3820",
+      "size": 16,
+      "target_sha256": "11dcfe43209fc9bb5923bffe17270c11ea219ad0e3451eab2b6a33aa4ac963f7"
+    },
+    {
+      "symbol": "_card_clear",
+      "offset": "0x3830",
+      "size": 64,
+      "target_sha256": "b3e2eebe349a86887b2c0c7778a542a0989fded8b4087cea32c0b5d3c585c418"
+    },
+    {
+      "symbol": "_card_load",
+      "offset": "0x3870",
+      "size": 16,
+      "target_sha256": "a08dc303c2f49e952b8fea94de48c9c9394ad5224d2bed02f3eca73eda4b7dba"
+    },
+    {
+      "symbol": "_new_card",
+      "offset": "0x4310",
+      "size": 16,
+      "target_sha256": "9899f3f1d62d45d7ff9083fb267aadebc5f91b0e45585f77c63c0354d134829d"
+    },
+    {
+      "symbol": "_card_write",
+      "offset": "0x4320",
+      "size": 16,
+      "target_sha256": "200c4646072657a6bdc483f97e42a6060cfaf179a8cf487de3f834512a6a04d6"
+    },
+    {
+      "symbol": "InitCARD2",
+      "offset": "0x4330",
+      "size": 16,
+      "target_sha256": "7cfd68eefaba92fdc3389626a5aa4ef88237b50ad00d42c9a2ae8f28d70f1333"
+    },
+    {
+      "symbol": "private_prefix",
+      "offset": "0x4384",
+      "size": 152,
+      "target_sha256": "378cab2a25e1ce1c3fcc4eafbd20372718449ea25dc9f817fababb0365301325"
+    },
+    {
+      "symbol": "_patch_card",
+      "offset": "0x441C",
+      "size": 148,
+      "target_sha256": "c4e2279cacc9e05be9429e0693a011b2b75af4f11c83d94c366fc6fb193935d1"
+    },
+    {
+      "symbol": "_patch_card2",
+      "offset": "0x44B0",
+      "size": 112,
+      "target_sha256": "939c566c906cc6c9532401e3564734632d87a5e6249fb621216fe7b3b08911e8"
+    },
+    {
+      "symbol": "_copy_memcard_patch",
+      "offset": "0x4520",
+      "size": 52,
+      "target_sha256": "c25845621a059f5f743785e601a9bf5933f1d8ac91c6c8264ac30f8b16a5ea90"
+    },
+    {
+      "symbol": "StartCARD2",
+      "offset": "0x4560",
+      "size": 16,
+      "target_sha256": "3201dbd265d1f569cf4baf14ae09238125f26cc61e03ebfe31e51f5faf83600d"
+    },
+    {
+      "symbol": "_card_read",
+      "offset": "0x4570",
+      "size": 16,
+      "target_sha256": "1d26d9763e7ac1ded9996883cce47ee22af0ffccaeb17f16b671989a167172f8"
+    }
+  ]
+}
