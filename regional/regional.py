@@ -499,7 +499,11 @@ def provenance(build, manifest_bytes, report_bytes, manifest, *, include_overlay
             "target_executable_sha256": build["executable_sha256"],
             "source_body_sha256": dict(sorted(bodies.items()))}
     if include_overlay:
-        result["overlay_scope"] = overlay_report.provenance(overlay_inventory(build), build["version"])
+        import mission_matches
+        inventory = overlay_inventory(build)
+        result["overlay_scope"] = overlay_report.provenance(inventory, build["version"])
+        result["overlay_scope"]["mission_matches"] = mission_matches.binding(
+            build, inventory, mission_matches.expand(build, inventory))
     return result
 
 
@@ -517,7 +521,10 @@ def validate_report(report, build, manifest, *, include_overlay=True):
 
     if include_overlay:
         ordinary = base_report(report)
-        if report != overlay_report.project(ordinary, overlay_inventory(build), build["version"]):
+        import mission_matches
+        inventory = overlay_inventory(build)
+        matched = mission_matches.expected(mission_matches.expand(build, inventory))
+        if report != overlay_report.project(ordinary, inventory, build["version"], matched):
             raise ValueError(f"{build['version']}: report differs from the reviewed overlay scope")
         report = ordinary
     plan = planned_units(build, manifest)
@@ -644,7 +651,10 @@ def write_report(report, build, path, manifest):
     import overlay_report
 
     validate_report(report, build, manifest, include_overlay=False)
-    report = overlay_report.project(report, overlay_inventory(build), build["version"])
+    import mission_matches
+    inventory = overlay_inventory(build)
+    matched = mission_matches.accepted(build, inventory, retail=True)
+    report = overlay_report.project(report, inventory, build["version"], matched)
     validate_report(report, build, manifest)
     report_bytes = (json.dumps(report, indent=2) + "\n").encode("utf-8")
     folder = HERE / "progress" / build["version"]
@@ -826,6 +836,8 @@ def cmd_ci(args):
             raise SystemExit(f"{build['version']}: stale provenance ({', '.join(stale)}); "
                              "rerun regional.py report with the local inputs")
         validate_report(json.loads(report_bytes), build, manifest)
+        import mission_matches
+        mission_matches.accepted(build, overlay_inventory(build), retail=False)
         emit_report(build["version"], report_bytes, expected)
         m = json.loads(report_bytes)["measures"]
         print(f"{build['version']}: {m.get('matched_code', 0)}/{m['total_code']} code bytes ready")

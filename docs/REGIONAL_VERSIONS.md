@@ -84,6 +84,9 @@ nor grant source credit. Missing range evidence means the payload remains
 unclassified, not that it contains no code. For example, disc 2 `SLUMS.OVL`
 has a different whole-file hash in all PAL builds but identical reviewed code,
 mission ID and verified sector padding. The remaining difference is unclassified.
+The following inventory history describes target-only additions before
+round 145. The compiler verification below supersedes that credit status.
+
 COLO's reviewed code covers `[0x38,0xFA0)` in five independently
 fingerprinted ranges. The trigger callback, two object dispatchers and
 smoke helper each have a unique structurally matching window at the same
@@ -119,14 +122,25 @@ python regional/overlay_inventory.py --verify --images local/build/pal-overlay-i
 Keep disc images and extracted data local and ignored. Neither inventory hashes
 nor their range comparisons add or alter any regional ByteMatch credit.
 
-The canonical report for each PAL build now includes 35,872 bytes of reviewed
-mission OVL code, 94,280 bytes of reviewed BNR code and 9,608 bytes of reviewed
-overlay data (standalone data, mission IDs, ARENA1 quips and switch table and both Moscow fog meshes), all target-only. These bytes are
-deduplicated by payload and range within each build. This adds 130,152 bytes
-to the code denominator without changing a matched byte, matched routine, or
-function count. Verified padding and unclassified bytes are not counted.
-The OBJ_RAIN transform buffer at +0x458 through +0x4B7 is excluded
-from both instruction spans in every build.
+## Matched regional mission and BNR code
+
+Each PAL build now has 289 exact routines covering 35,872 mission OVL
+bytes and 94,280 BNR bytes. The 9,608 reviewed overlay data bytes remain
+target-only. The mission ledger in `regional/mission_matches.json` pins
+the US source body and manifest row, regional module hashes, link symbols
+and allocation hashes. Three sets of bindings cover the nine builds.
+Every build is relinked separately. Each reviewed code byte must have
+one owner, even when a payload occurs more than once.
+
+The retail run reads all 18 disc inputs, verifies complete module copies
+and compares each linked allocation against its own regional bytes.
+ARENA1 also requires its linked switch table, with all 20 targets inside
+the owning routine. OBJ_RAIN verifies the whole 2,116-byte allocation,
+including the 96-byte runtime buffer, before projecting 2,020 instruction
+bytes. The verifier also checks external relocations, entry addresses,
+function sizes and any declared assembler alignment. The report accepts
+only a matching compiler receipt and the corresponding objdiff units.
+
 Per-build provenance binds the reviewed ranges to the inventory and records
 the unclassified byte counts by standalone OVL, mission OVL and BNR.
 
@@ -210,7 +224,8 @@ constant per-run shifts from US (SCES_022.85: +0x8C, +0x1C8, +0xC4).
 - `regional/progress/<VERSION>/report.json` + `provenance.json` - objdiff report
   and its binding to the manifest, scope and every credited source body.
 
-Reviewed mission, BNR and data ranges are included as target-only categories.
+Reviewed mission and BNR code is rebuilt by `regional/mission_matches.py`.
+Regional data ranges remain target-only.
 Ranges without adequate boundary evidence remain outside the denominators.
 
 ## Commands
@@ -223,10 +238,13 @@ python regional/regional.py register --build pal-e-1.0 --version SCES_022.85_MAI
     --label "PAL English v1.0" --executable SCES_022.85 --input analysis/pal-e-1.0-d1/extracted
 python regional/regional.py derive --build pal-e-1.0     # locate + link + byte-compare every US row
 python regional/regional.py derive --build pal-e-1.0 --only NewFunction   # incremental
+# Run from Linux with the pinned toolchain and both disc images for each release.
+python3 regional/mission_matches.py --retail --images local/build/pal-overlay-images
+python3 regional/derive_missions.py  # reproduce the ledger from US and PAL inputs and the compiled objects
 python regional/regional.py report --build pal-e-1.0     # objdiff report + provenance
 python regional/regional.py report --build pal-e-1.0 --extend-scope  # reapply locally verified inventory to proven report
 python regional/verify.py --build SCES_022.85_MAIN       # ROM-free relink vs tracked hashes
-python regional/regional.py --ci                         # ROM-free report/provenance check
+python regional/regional.py --ci --build SCES_022.85_MAIN # check the rebuilt version
 ```
 
 `derive` locates each US routine by relocation-masked search (main code uses the

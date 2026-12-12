@@ -1,12 +1,12 @@
-"""Project authenticated regional overlay ranges into target-only objdiff units."""
+"""Project authenticated regional overlay ranges into objdiff units."""
 
 import hashlib
 import json
 
 
 CATEGORIES = [
-    {"id": "mission_overlay_code", "name": "Reviewed mission OVL code (target only)"},
-    {"id": "bnr_overlay_code", "name": "Reviewed BNR code (target only)"},
+    {"id": "mission_overlay_code", "name": "Reviewed mission OVL code"},
+    {"id": "bnr_overlay_code", "name": "Reviewed BNR code"},
     {"id": "regional_overlay_data", "name": "Reviewed regional overlay data (target only)"},
 ]
 PREFIX = "RegionalOverlayScope_"
@@ -119,10 +119,12 @@ def measures(units):
     return totals
 
 
-def project(report, inventory, version):
+def project(report, inventory, version, matched=None):
     units, _ = plan(inventory, version)
-    projected = []
+    projected = list(matched or [])
     for (family, digest, section, start), (size, _) in sorted(units.items()):
+        if matched is not None and section == "code":
+            continue
         category = f"{family}_overlay_code" if section == "code" else "regional_overlay_data"
         unit = {"name": f"{PREFIX}{family}_{digest}_{section}_{start:05X}",
                 "measures": {f"total_{section}": str(size)},

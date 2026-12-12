@@ -193,6 +193,8 @@ def main():
     parser.add_argument("--build", action="append", help="registry id or version (repeatable)")
     parser.add_argument("--manifest", help="explicit manifest (with --input and --version)")
     parser.add_argument("--input")
+    parser.add_argument("--images", type=Path, default=Path("local/build/pal-overlay-images"),
+                        help="directory of both BINs for each selected retail mission build")
     parser.add_argument("--version")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -217,6 +219,9 @@ def main():
     results = run(jobs, args.retail)
     if not args.manifest and not all(r["exact"] for res in results.values() for r in res["functions"]):
         raise SystemExit(1)
+    if not args.manifest:
+        from mission_matches import verify
+        verify([b for b in registry["builds"] if b["version"] in results], args.retail, ROOT / args.images)
 
 
 if __name__ == "__main__":
