@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 84.08789,
-    "total_code": "1117212",
-    "matched_code": "939440",
-    "matched_code_percent": 84.08789,
+    "fuzzy_match_percent": 84.313576,
+    "total_code": "1119312",
+    "matched_code": "943732",
+    "matched_code_percent": 84.313576,
     "total_data": "207312",
     "matched_data": "207218",
     "matched_data_percent": 99.95466,
-    "total_functions": 3095,
-    "matched_functions": 3013,
-    "matched_functions_percent": 97.35057,
-    "total_units": 3355
+    "total_functions": 3097,
+    "matched_functions": 3016,
+    "matched_functions_percent": 97.38457,
+    "total_units": 3357
   },
   "units": [
     {
@@ -22190,11 +22190,16 @@
       }
     },
     {
-      "name": "Unrecovered_8003C7F8_8003D088",
+      "name": "PlayerUseCAS",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2192",
+        "matched_code": "2192",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -22202,22 +22207,24 @@
         {
           "name": ".text",
           "size": "2192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8003C7F8",
+          "name": "PlayerUseCAS",
           "size": "2192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/player_use_cas.c",
         "progress_categories": [
           "main_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -108940,6 +108947,46 @@
       }
     },
     {
+      "name": "MultiPlayerDoDeath",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1208",
+        "matched_code": "1208",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1208",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MultiPlayerDoDeath",
+          "size": "1208",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_arena1_death.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_arena1",
+          "overlay_code"
+        ]
+      }
+    },
+    {
       "name": "MultiPlayerHandleDeath",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -108972,6 +109019,46 @@
       ],
       "metadata": {
         "source_path": "src/recovered/mission_arena1_helpers.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_arena1",
+          "overlay_code"
+        ]
+      }
+    },
+    {
+      "name": "MultiPlayerDamageRadius",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "892",
+        "matched_code": "892",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "892",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MultiPlayerDamageRadius",
+          "size": "892",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/mission_arena1_death.c",
         "progress_categories": [
           "overlays",
           "overlay_arena1",
@@ -126155,14 +126242,14 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 80.46978,
+        "fuzzy_match_percent": 80.73221,
         "total_code": "835280",
-        "matched_code": "672148",
-        "matched_code_percent": 80.46978,
+        "matched_code": "674340",
+        "matched_code_percent": 80.73221,
         "matched_data_percent": 100.0,
         "total_functions": 2373,
-        "matched_functions": 2297,
-        "matched_functions_percent": 96.7973,
+        "matched_functions": 2298,
+        "matched_functions_percent": 96.83945,
         "complete_data_percent": 100.0,
         "total_units": 2369
       }
@@ -126171,17 +126258,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 94.80726,
-        "total_code": "281932",
-        "matched_code": "267292",
-        "matched_code_percent": 94.80726,
+        "fuzzy_match_percent": 94.84565,
+        "total_code": "284032",
+        "matched_code": "269392",
+        "matched_code_percent": 94.84565,
         "total_data": "16620",
         "matched_data": "16532",
         "matched_data_percent": 99.47052,
-        "total_functions": 722,
-        "matched_functions": 716,
-        "matched_functions_percent": 99.168976,
-        "total_units": 783
+        "total_functions": 724,
+        "matched_functions": 718,
+        "matched_functions_percent": 99.17127,
+        "total_units": 785
       }
     },
     {
@@ -126291,14 +126378,14 @@
       "name": "ARENA1.OVL (partial scope)",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "1828",
-        "matched_code": "1828",
+        "total_code": "3928",
+        "matched_code": "3928",
         "matched_code_percent": 100.0,
         "total_data": "4",
-        "total_functions": 8,
-        "matched_functions": 8,
+        "total_functions": 10,
+        "matched_functions": 10,
         "matched_functions_percent": 100.0,
-        "total_units": 9,
+        "total_units": 11,
         "matched_data": "0",
         "matched_data_percent": 0.0
       }
@@ -127244,16 +127331,16 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 94.80726,
-        "total_code": "281932",
-        "matched_code": "267292",
-        "matched_code_percent": 94.80726,
+        "fuzzy_match_percent": 94.84565,
+        "total_code": "284032",
+        "matched_code": "269392",
+        "matched_code_percent": 94.84565,
         "matched_data_percent": 100.0,
-        "total_functions": 722,
-        "matched_functions": 716,
-        "matched_functions_percent": 99.168976,
+        "total_functions": 724,
+        "matched_functions": 718,
+        "matched_functions_percent": 99.17127,
         "complete_data_percent": 100.0,
-        "total_units": 722
+        "total_units": 724
       }
     },
     {

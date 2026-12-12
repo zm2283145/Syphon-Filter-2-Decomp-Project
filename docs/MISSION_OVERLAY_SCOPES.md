@@ -12,7 +12,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | --- | --- | --- | ---: | ---: | ---: |
 | `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xD0)` | 168 | 168 | 1 |
 | `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2E8)` | 672 | 672 | 1 |
-| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0x694)`, `[0xB4C, 0xBD8)`, `[0xF54, 0xFE8)` | 1828 | 1828 | 20 |
+| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xFE8)` | 3928 | 3928 | 20 |
 | `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0xC0)` | 152 | 152 | 1 |
 | `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xBC)` | 148 | 148 | 1 |
 | `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0xFA0)` (five separate ranges) | 3944 | 3944 | 1 |
@@ -33,10 +33,14 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 30,172 reviewed code bytes and 88 ID bytes across 22 categories;
-30,172 source-matched code bytes and zero matched ID bytes. Each category has
+**Total:** 32,272 reviewed code bytes and 88 ID bytes across 22 categories;
+32,272 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
+
+Round 139 fills both ARENA1 gaps with MultiPlayerDoDeath and
+MultiPlayerDamageRadius (2,100 bytes). The ten contiguous routines
+end at +0xFE8, immediately before the voice data.
 
 Round 138 adds five HWAY routines (1,856 bytes). The two groups
 are bounded by local calls and callback registrations. The interval
