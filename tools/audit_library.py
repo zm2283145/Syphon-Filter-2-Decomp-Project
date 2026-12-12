@@ -186,6 +186,7 @@ def ci_errors(record=None):
             import movie_sdk
             overlay, = (o for o in load('overlay_code_scope.json')['overlays'] if o['file'] == target)
             movie_sdk.entries(overlay)
+            movie_sdk.c_entries(overlay)
             errors += [f'{target}: {e}' for e in overlaps(game, [(0x13F0, 0x4580, "MOVIE SDK")])]
         if target != 'MAIN':
             continue

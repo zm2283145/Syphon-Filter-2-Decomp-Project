@@ -23,6 +23,8 @@ RANGES = (
     ("LIBPRESS.LIB", "LIBPRESS", 0x14CC, 0x29C, 0x690, "DecDCToutCallback"),
     ("LIBMCRD.LIB", "INIT", 0x18C0, 0x0, 0x30, "MemCardInit"),
     ("LIBMCRD.LIB", "LIBMCRD", 0x18F0, 0x0, 0xB0, "MemCardStart MemCardStop"),
+    ("LIBMCRD.LIB", "LIBMCRD", 0x19A0, 0xB0, 0x118, "MemCardExist"),
+    ("LIBMCRD.LIB", "LIBMCRD", 0x1D24, 0x418, 0x480, "MemCardAccept"),
     ("LIBMCRD.LIB", "LIBMCRD", 0x2034, 0x8F4, 0x118C, "MemCardReadData MemCardWriteData MemCardReadFile MemCardWriteFile"),
     ("LIBMCRD.LIB", "LIBMCRD", 0x2B28, 0x13EC, 0x151C, "MemCardCallback MemCardSync"),
     ("LIBMCRD.LIB", "LIBMCRD", 0x2DC8, 0x1988, 0x1B98, "MemCardUnformat"),
@@ -102,10 +104,11 @@ def text_address(module, offset):
     for _, name, pos, lo, hi, _ in RANGES:
         if name == module and lo <= offset < hi:
             return BASE + pos + offset - lo
-    # MemCardReadFile and MemCardWriteFile both jump into MemCardExist
-    # (+0x68). Its entry is fixed by the MAP but the body differs.
-    if module == "LIBMCRD" and offset == 0x118:
-        return BASE + 0x19A0 + 0x68
+    # The private callbacks following MemCardExist and MemCardAccept
+    # begin at the pointers passed to UserFuncOpen. Do not credit either
+    # callback from the public wrapper's match.
+    if module == "LIBMCRD" and offset in (0x118, 0x480):
+        return BASE + {0x118: 0x1A08, 0x480: 0x1D8C}[offset]
     raise ValueError(f"Unmapped {module} .text reference {offset:#x}")
 
 
@@ -167,9 +170,7 @@ def rebuild(payload, lib_dir=None, output=None):
     for r in load("config/sf2_functions.json")["functions"]:
         if r["name"] in ("ResetCallback", "DMACallback", "VSyncCallbacks"):
             names[r["name"]] = int(r["address"], 16)
-    # These two LIBCARD exports differ from the available 4.4 object.
-    # Their targets are confirmed in the MAP and by MemCardInit.
-    names.update(InitCARD=BASE + 0x2FD8, StartCARD=BASE + 0x3068)
+    names.update({r["name"]: BASE + int(r["offset"], 16) for r in c_entries(overlay)})
     names.update({r["symbol"]: BASE + int(r["offset"], 16) for r in rows})
     linked = {}
     for archive, module, pos, lo, hi, exports in RANGES:
@@ -182,6 +183,14 @@ def rebuild(payload, lib_dir=None, output=None):
         if module == "LIBMCRD" and hi == 0x1B98:
             if text.data[hi:] != bytes(8) or text.data[hi-8:hi-4] != bytes.fromhex("0800e003"):
                 raise ValueError("Unexpected MemCardUnformat alignment")
+        elif module == "LIBMCRD" and hi in (0x118, 0x480):
+            # Both wrappers load the private callback pointer at +0x20.
+            callback = (("op", 44), ("const", hi), ("secbase", text.id))
+            if (text.data[hi-8:hi] != bytes.fromhex("0800e00300000000")
+                    or (lo + 0x20, 0x52, callback) not in text.patches
+                    or (lo + 0x24, 0x54, callback) not in text.patches
+                    or text_address(module, hi) != BASE + pos + hi - lo):
+                raise ValueError("Unproven private LIBMCRD callback boundary")
         elif hi not in labels and hi != len(text.data):
             raise ValueError(f"Incomplete MOVIE SDK export in {module}")
         starts = sorted(k for k in labels if lo <= k < hi)
@@ -204,3 +213,47 @@ def rebuild(payload, lib_dir=None, output=None):
             write_text_elf(directory / "target.elf", target, BASE + start, name)
             write_text_elf(directory / "base.elf", data, BASE + start, name)
     return linked
+
+
+# Separate SDK C from game C and from byte-exact LIB object allocations.
+# InitCARD and StartCARD differ from LIBCARD 4.4 even before relocation.
+C_MANIFEST = "config/movie_sdk_c.json"
+C_EXTENTS = {
+    "InitCARD": (0x2FD8, 0x3068),
+    "StartCARD": (0x3068, 0x30B0),
+}
+
+
+def c_entries(overlay):
+    manifest = load(C_MANIFEST)
+    original = load("config/overlay_functions.json")
+    if any(manifest[k] != original[k] for k in ("version", "target_executable_sha256")):
+        raise ValueError("Wrong US MOVIE SDK C target")
+    entries = []
+    for row in manifest["functions"]:
+        name = row["name"]
+        if name not in C_EXTENTS:
+            raise ValueError(f"Unreviewed MOVIE SDK C entry: {name}")
+        lo, hi = C_EXTENTS[name]
+        if (row.get("scope") != "movie_overlay" or row["target_file"] != FILE
+                or row["target_file_sha256"] != overlay["sha256"]
+                or int(row["target_file_offset"], 16) != lo or row["size"] != hi - lo
+                or int(row["address"], 16) != BASE + lo
+                or not row["address_role"].startswith("inferred_runtime_address_from_static_evidence")
+                or not re.fullmatch(r"src/sdk/movie_\w+\.c", row["source_path"])
+                or row.get("assembler_flags") != []
+                or row.get("compiler") not in ("gcc-2.7.2-psx", "gcc-2.8.1-psx")
+                or not re.fullmatch("[a-f0-9]{64}", row["target_sha256"])
+                or any(lo < p + end - start and p < hi for _, _, p, start, end, _ in RANGES)):
+            raise ValueError(f"Invalid MOVIE SDK C owner: {name}")
+        if name in ("InitCARD", "StartCARD"):
+            flags = ["-fno-schedule-insns2"] if name == "StartCARD" else []
+            if (row["compiler"] != "gcc-2.8.1-psx" or row.get("compiler_extra_flags", []) != flags
+                    or row["source_path"] != "src/sdk/movie_card_init.c"):
+                raise ValueError(f"Incorrect MOVIE card compiler variant: {name}")
+        entries.append({"name": name, "file": FILE, "offset": row["target_file_offset"],
+                        "size": row["size"], "sha256": row["target_sha256"],
+                        "source_path": row["source_path"], "manifest": C_MANIFEST, "sdk": True})
+    if [r["name"] for r in entries] != list(C_EXTENTS):
+        raise ValueError("Incomplete MOVIE SDK C manifest")
+    return entries

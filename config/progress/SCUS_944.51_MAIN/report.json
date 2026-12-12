@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 86.020355,
+    "fuzzy_match_percent": 86.05812,
     "total_code": "1122804",
-    "matched_code": "965840",
-    "matched_code_percent": 86.020355,
+    "matched_code": "966264",
+    "matched_code_percent": 86.05811,
     "total_data": "212901",
     "matched_data": "212895",
     "matched_data_percent": 99.99718,
-    "total_functions": 3148,
-    "matched_functions": 3069,
-    "matched_functions_percent": 97.49047,
-    "total_units": 3428
+    "total_functions": 3152,
+    "matched_functions": 3073,
+    "matched_functions_percent": 97.49365,
+    "total_units": 3432
   },
   "units": [
     {
@@ -102257,9 +102257,50 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_MOVIE_019A0_02034",
+      "name": "MovieSDK_MemCardExist",
       "measures": {
-        "total_code": "1684",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MovieSDK_MemCardExist",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "config/movie_sdk.json",
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code",
+          "movie_sdk"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_MOVIE_01A08_01D24",
+      "measures": {
+        "total_code": "796",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -102268,14 +102309,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1684",
+          "size": "796",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_MOVIE_019A0_02034",
-          "size": "1684",
+          "name": "UnrecoveredOverlay_MOVIE_01A08_01D24",
+          "size": "796",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code",
+          "movie_sdk"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "MovieSDK_MemCardAccept",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MovieSDK_MemCardAccept",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "config/movie_sdk.json",
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code",
+          "movie_sdk"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_MOVIE_01D8C_02034",
+      "measures": {
+        "total_code": "680",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "680",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnrecoveredOverlay_MOVIE_01D8C_02034",
+          "size": "680",
           "metadata": {},
           "address": "0"
         }
@@ -102646,37 +102762,85 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_MOVIE_02FD8_030B0",
+      "name": "InitCARD",
       "measures": {
-        "total_code": "216",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "216",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_MOVIE_02FD8_030B0",
-          "size": "216",
+          "name": "InitCARD",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/sdk/movie_card_init.c",
         "progress_categories": [
           "overlays",
           "overlay_movie",
           "overlay_code",
           "movie_sdk"
-        ],
-        "auto_generated": true
+        ]
+      }
+    },
+    {
+      "name": "StartCARD",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "72",
+        "matched_code": "72",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StartCARD",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/movie_card_init.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code",
+          "movie_sdk"
+        ]
       }
     },
     {
@@ -128963,17 +129127,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 98.02877,
+        "fuzzy_match_percent": 98.17623,
         "total_code": "287536",
-        "matched_code": "281868",
-        "matched_code_percent": 98.02877,
+        "matched_code": "282292",
+        "matched_code_percent": 98.17623,
         "total_data": "22197",
         "matched_data": "22197",
         "matched_data_percent": 100.0,
-        "total_functions": 775,
-        "matched_functions": 765,
-        "matched_functions_percent": 98.70968,
-        "total_units": 854
+        "total_functions": 779,
+        "matched_functions": 769,
+        "matched_functions_percent": 98.7163,
+        "total_units": 858
       }
     },
     {
@@ -129014,17 +129178,17 @@
       "id": "overlay_movie",
       "name": "MOVIE.OVL",
       "measures": {
-        "fuzzy_match_percent": 66.62736,
+        "fuzzy_match_percent": 69.12736,
         "total_code": "16960",
-        "matched_code": "11300",
-        "matched_code_percent": 66.62736,
+        "matched_code": "11724",
+        "matched_code_percent": 69.12736,
         "total_data": "4988",
         "matched_data": "4988",
         "matched_data_percent": 100.0,
-        "total_functions": 72,
-        "matched_functions": 64,
-        "matched_functions_percent": 88.88889,
-        "total_units": 76
+        "total_functions": 76,
+        "matched_functions": 68,
+        "matched_functions_percent": 89.47369,
+        "total_units": 80
       }
     },
     {
@@ -130036,32 +130200,32 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 98.02877,
+        "fuzzy_match_percent": 98.17623,
         "total_code": "287536",
-        "matched_code": "281868",
-        "matched_code_percent": 98.02877,
+        "matched_code": "282292",
+        "matched_code_percent": 98.17623,
         "matched_data_percent": 100.0,
-        "total_functions": 775,
-        "matched_functions": 765,
-        "matched_functions_percent": 98.70968,
+        "total_functions": 779,
+        "matched_functions": 769,
+        "matched_functions_percent": 98.7163,
         "complete_data_percent": 100.0,
-        "total_units": 775
+        "total_units": 779
       }
     },
     {
       "id": "movie_sdk",
       "name": "MOVIE overlay SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 55.422447,
+        "fuzzy_match_percent": 58.764187,
         "total_code": "12688",
-        "matched_code": "7032",
-        "matched_code_percent": 55.422447,
+        "matched_code": "7456",
+        "matched_code_percent": 58.76419,
         "matched_data_percent": 100.0,
-        "total_functions": 53,
-        "matched_functions": 46,
-        "matched_functions_percent": 86.79245,
+        "total_functions": 57,
+        "matched_functions": 50,
+        "matched_functions_percent": 87.7193,
         "complete_data_percent": 100.0,
-        "total_units": 53
+        "total_units": 57
       }
     },
     {

@@ -28,7 +28,7 @@ from level_script_asm import assemble as assemble_level_script
 
 
 MANIFESTS = ("shared_functions", "sf2_functions", "overlay_functions",
-             "mission_overlay_functions")
+             "mission_overlay_functions", "movie_sdk_c")
 
 
 def linked_switch_table(unit, path):

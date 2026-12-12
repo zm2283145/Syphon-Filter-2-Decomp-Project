@@ -6,6 +6,7 @@ import struct
 import sys
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -21,19 +22,23 @@ class MovieSDKTests(unittest.TestCase):
 
     def test_complete_mapped_objects(self):
         rows = sdk.validate(self.manifest, self.overlay)
-        self.assertEqual(len(rows), 46)
-        self.assertEqual(sum(r["size"] for r in rows), 7032)
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(sum(r["size"] for r in rows), 7240)
         units = [u for u in expected_overlay_units() if u["file"] == sdk.FILE and u["kind"] == "code"]
         cursor = int(self.overlay["code_start"], 16)
         for unit in units:
             self.assertEqual(unit["file_offset"], cursor)
             self.assertEqual("movie_sdk" in category_membership(unit), cursor >= 0x13F0)
             if unit["recovered"] and cursor >= 0x13F0:
-                self.assertEqual(unit["source_path"], sdk.MANIFEST)
+                if unit["manifest"] == "movie_sdk":
+                    self.assertEqual(unit["source_path"], sdk.MANIFEST)
+                else:
+                    self.assertEqual(unit["manifest"], "movie_sdk_c")
+                    self.assertTrue(unit["source_path"].startswith("src/sdk/"))
                 self.assertTrue(unit["sdk"])
             cursor += unit["size"]
         self.assertEqual(cursor, int(self.overlay["code_end"], 16))
-        self.assertEqual(sum(u["size"] for u in units if u.get("sdk")), 7032)
+        self.assertEqual(sum(u["size"] for u in units if u.get("manifest") == "movie_sdk"), 7240)
 
     def test_deletions_and_invented_symbols_fail(self):
         for change in ({"offset": "0x13EC"}, {"size": 48}, {"symbol": "DecDCTGetEnv"},
@@ -52,10 +57,22 @@ class MovieSDKTests(unittest.TestCase):
 
     def test_stripped_exports_and_removed_alignment(self):
         self.assertEqual(sdk.text_address("LIBPRESS", 0x29C), sdk.BASE + 0x14CC)
+        self.assertEqual(sdk.text_address("LIBMCRD", 0x480), sdk.BASE + 0x1D8C)
         self.assertEqual(sdk.text_address("LIBMCRD", 0x118), sdk.BASE + 0x1A08)
         for module, offset in (("LIBPRESS", 0x34), ("BIOS", 0xA0), ("LIBMCRD", 0x1B98)):
             with self.assertRaises(ValueError):
                 sdk.text_address(module, offset)
+
+    def test_card_c_is_a_distinct_owner(self):
+        source = sdk.load(sdk.C_MANIFEST)
+        original = sdk.load("config/overlay_functions.json")
+        for fields in ({"target_file_offset": "0x2FD4"}, {"compiler": "gcc-2.7.2-psx"},
+                       {"size": 140}, {"target_file_sha256": "0" * 64},
+                       {"assembler_flags": ["-O2"]}, {"source_path": "src/recovered/fake.c"}):
+            changed = deepcopy(source)
+            next(r for r in changed["functions"] if r["name"] == "InitCARD").update(fields)
+            with patch.object(sdk, "load", side_effect=[changed, original]), self.assertRaises(ValueError):
+                sdk.c_entries(self.overlay)
 
     def test_remap_cross_segment_calls(self):
         section = SimpleNamespace(id=2, name=".text", data=struct.pack("<I", 0x0C000000),

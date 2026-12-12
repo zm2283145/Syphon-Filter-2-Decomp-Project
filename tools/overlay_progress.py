@@ -236,6 +236,8 @@ def expected_overlay_units():
             if any(int(row["offset"], 16) + row["size"] > 0x13F0 for row in functions):
                 raise ValueError("MOVIE game code overlaps the SDK allocation")
             functions.extend(movie_sdk.entries(overlay))
+            functions.extend(movie_sdk.c_entries(overlay))
+            functions.sort(key=lambda row: int(row["offset"], 16))
         cursor = start
         for function in functions + [None]:
             next_offset = int(function["offset"], 16) if function else end
@@ -250,13 +252,13 @@ def expected_overlay_units():
                                "symbols": [{"name": unit_name, "offset": 0,
                                             "size": next_offset - cursor}]})
                 cursor = next_offset
-            if function and function["manifest"] == "config/movie_sdk.json":
+            if function and function.get("sdk"):
                 result.append({"name": function["name"], "file": filename,
                                "file_offset": cursor, "size": function["size"],
                                "target_sha256": function["sha256"],
                                "category": "overlay_code", "kind": "code",
                                "recovered": True, "source_path": function["source_path"],
-                               "manifest": "movie_sdk", "sdk": True,
+                               "manifest": Path(function["manifest"]).stem, "sdk": True,
                                "symbols": [{"name": function["name"], "offset": 0,
                                             "size": function["size"]}]})
                 cursor += function["size"]

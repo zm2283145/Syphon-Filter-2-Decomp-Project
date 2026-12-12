@@ -4,7 +4,7 @@
   "file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
   "load_address": "0x80142150",
   "address_role": "Inferred static link address. Retail identity is the overlay file, offset and SHA-256.",
-  "evidence": "January SYPHON.MAP MOVIE exports from DecDCTReset through _card_read at file offset plus 0x80146570. The exact object ranges in tools/movie_sdk.py account for omitted exports and two omitted alignment words. No data credit.",
+  "evidence": "SYPHON.MAP MOVIE exports from DecDCTReset through _card_read at file offset plus 0x80143710 (January disc8_1) and 0x80146570 (disc4). The exact object ranges in tools/movie_sdk.py account for omitted exports and two omitted alignment words. No data credit.",
   "archives": {
     "LIBPRESS.LIB": "c9fb79f31328c1d5760c1ce1ade8a48356e9287da7fe57d74192e9c7f9f06f1b",
     "LIBMCRD.LIB": "082350b5c2ddd47d4ef0d24436305014fe814d563348cce6e7acfdc560470857",
@@ -58,6 +58,18 @@
       "offset": "0x1960",
       "size": 64,
       "target_sha256": "f16869dfcb4f1eac71ec5d1398e5c835bd2992352e53ceadde1eebc484d433aa"
+    },
+    {
+      "symbol": "MemCardExist",
+      "offset": "0x19A0",
+      "size": 104,
+      "target_sha256": "414cb23ee0c08d4cd3dc94d351944ab4b0e43ff10413b31372066d471499f347"
+    },
+    {
+      "symbol": "MemCardAccept",
+      "offset": "0x1D24",
+      "size": 104,
+      "target_sha256": "d02aaa47b79c9f997bf899b58a87c549c0385ec44f22641274f2280be39cb711"
     },
     {
       "symbol": "MemCardReadData",

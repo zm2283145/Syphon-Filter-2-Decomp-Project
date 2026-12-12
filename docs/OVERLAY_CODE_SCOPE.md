@@ -12,9 +12,9 @@ offsets differ from retail and are not copied into the retail scope.
 | --- | --- | ---: | ---: |
 | `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 63,896 |
 | `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 34,436 |
-| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 11,300 |
+| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 11,724 |
 | `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 42,084 |
-| **Total** | | **157,384** | **151,716** |
+| **Total** | | **157,384** | **152,140** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The
@@ -42,11 +42,15 @@ The credited C functions are listed in `config/shared_functions.json` and
 `config/overlay_functions.json`, with a [match summary](OVERLAY_MATCHES.md).
 Each is compiled against the exact retail
 overlay bytes before ByteMatch counts it. MOVIE additionally contains
-7,032 SDK bytes in 46 allocations linked from the original PsyQ libraries.
+7,240 SDK bytes in 48 allocations linked from the original PsyQ libraries.
 The [SDK manifest](../config/movie_sdk.json) identifies the retained
 exports, including private code and the two omitted alignment words.
 The verifier remaps internal jumps across stripped exports and checks
 3,728 bytes of existing data for corroboration without additional credit.
+Another 216 MOVIE SDK bytes come from the C versions of InitCARD and
+StartCARD. The private callbacks after the two public card wrappers are
+separate allocations. The original library versions of the callbacks
+differ. Only the two complete 104-byte wrappers count here.
 The movie_sdk category covers the 12,688-byte interval from 0x13F0 to
 0x4580 and is a subset of the MOVIE code total. Everything else in these intervals
 remains target-only. Prototype exact hits or plausible disassembly do not

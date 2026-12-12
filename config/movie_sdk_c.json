@@ -1,0 +1,59 @@
+{
+  "version": "SCUS_944.51_MAIN",
+  "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "functions": [
+    {
+      "name": "InitCARD",
+      "scope": "movie_overlay",
+      "address": "0x80145128",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "size": 144,
+      "target_sha256": "d41807d5f7bdb7793977a58f993826d7d17c36ea186e45fc12e16e8748515302",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2FD8",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_card_init.c",
+      "compiler": "gcc-2.8.1-psx",
+      "linker_symbols": {
+        "ChangeClearPAD": "0x80100F98",
+        "VSync": "0x800F48F0",
+        "EnterCriticalSection": "0x801012B8",
+        "ReadInitPadFlag": "0x80107204",
+        "InitCARD2": "0x80146480",
+        "_copy_memcard_patch": "0x80146670",
+        "_patch_card": "0x8014656C",
+        "_patch_card2": "0x80146600",
+        "_patch_card_info": "0x80146490",
+        "ExitCriticalSection": "0x80101298"
+      },
+      "assembler_flags": []
+    },
+    {
+      "name": "StartCARD",
+      "scope": "movie_overlay",
+      "address": "0x801451B8",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "size": 72,
+      "target_sha256": "da3314a81fe86c431c7c282be1a41326751b83884776bd660fd3219833fc5775",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x3068",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_card_init.c",
+      "compiler": "gcc-2.8.1-psx",
+      "linker_symbols": {
+        "EnterCriticalSection": "0x801012B8",
+        "StartCARD2": "0x801466B0",
+        "ChangeClearPAD": "0x80100F98",
+        "ExitCriticalSection": "0x80101298"
+      },
+      "assembler_flags": [],
+      "compiler_extra_flags": [
+        "-fno-schedule-insns2"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "UserFuncInit begins immediately after the return delay slot."
+      }
+    }
+  ]
+}
