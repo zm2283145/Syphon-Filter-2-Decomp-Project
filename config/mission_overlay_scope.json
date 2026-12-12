@@ -347,6 +347,14 @@
         "sha256": "2d245b55308d1c131ae7aa88d25e2218e52dcfa485d4dce83eff58ee763ff3c1",
         "evidence": "Four adjacent complete native routines [0x38,0x174), [0x174,0x204), [0x204,0x280) and [0x280,0x304); each closed-CFG with JR RA and real delay slot; ColoInit registers the two callbacks by exact entry address. No data claim; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0xDAC",
+          "end": "0xF20",
+          "sha256": "35ec8a69e9d992aed8a3c4423539f76230e81dd0e23090c6da7af6737590def7",
+          "evidence": "One complete linked-trigger callback. The LUI/ADDIU at file +0xBFC/+0xC00 passes its entry to the MAIN scheduler at +0xC08. The gap [0x304,0xDAC) remains unclassified."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",

@@ -3,6 +3,30 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "SF2Mission_ColoTriggerChain",
+      "scope": "mission_overlay",
+      "address": "0x8014C6FC",
+      "size": 372,
+      "target_sha256": "35ec8a69e9d992aed8a3c4423539f76230e81dd0e23090c6da7af6737590def7",
+      "target_file": "MISSION/COLO.OVL",
+      "target_file_sha256": "76fe8c6988d70611a4aff9c90c078eeec9c6a4795e80e1f1bd4973d0b5abec07",
+      "target_file_offset": "0xDAC",
+      "address_role": "inferred_runtime_address_from_static_evidence; native scheduler registration at file +0xBFC/+0xC00/+0xC08",
+      "source_path": "src/recovered/sf2_colo_trigger_chain.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gExeTick": "0x8011F604",
+        "SysPlaySong": "0x8008D21C",
+        "SysPostMessage": "0x8002AC88",
+        "mColoState_C964": "0x8014C964",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gGobjArray": "0x8011EEFC",
+        "PathGetVelocity": "0x80039C14"
+      },
+      "evidence": "Independently authored against SF2 COLO.OVL. The native scheduler registration binds the complete [0xDAC,0xF20) callback; no outside direct J/JAL enters it. The published SF3 AFRICA2 routine suggested the search, but SF2 starts its own song and does not use AFRICA2's smoke guard. No source was imported."
+    },
+    {
       "name": "OBJ_DORP_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",

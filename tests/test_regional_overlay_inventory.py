@@ -39,6 +39,18 @@ class RegionalOverlayInventoryTests(unittest.TestCase):
         self.assertEqual(qualified_ranges(different_addiu, scope, us_code), {})
         self.assertEqual(qualified_ranges(different_target[:8], scope, us_code), {})
 
+    def test_additional_code_can_be_qualified_without_classifying_the_gap(self):
+        us = struct.pack("<4I", 0x2402000A, 0xDEADBEEF, 0x0C001234, 0x03E00008)
+        pal = struct.pack("<4I", 0x2402000B, 0x12345678, 0x0C004321, 0x03E00008)
+        scope = {"id": "test", "code": {
+            "start": "0x0", "end": "0x4", "sha256": fingerprint(us[:4])["sha256"],
+        }, "additional_code": [{
+            "start": "0x8", "end": "0x10", "sha256": fingerprint(us[8:])["sha256"],
+        }]}
+        self.assertEqual(qualified_ranges(pal, scope, us), {"additional_code": [{
+            "start": 8, **fingerprint(pal[8:]), "vs_us": "direct_jump_targets_only",
+        }]})
+
     def test_dlf_nested_module_is_bounded_by_hog_length_not_member_end(self):
         data = bytearray(256)
         struct.pack_into("<2I", data, 0x14, 0x80, 4)
@@ -58,8 +70,9 @@ class RegionalOverlayInventoryTests(unittest.TestCase):
 
     def test_scope_reports_deduplicate_logical_copies_without_credit_or_padding(self):
         logical = "a" * 64
-        code = {"start": 8, "size": 24, "sha256": "b" * 64}
+        code = {"start": 8, "size": 20, "sha256": "b" * 64}
         data = {"start": 0, "size": 4, "sha256": "c" * 64}
+        second_code = {"start": 32, "size": 4, "sha256": "d" * 64}
         mission = {
             "discs": {"PAL": ["disc", "disc"]},
             "layouts": {"disc": {"FOG/ONE.FOG": "fog", "FOG/TWO.FOG": "fog"}},
@@ -68,7 +81,8 @@ class RegionalOverlayInventoryTests(unittest.TestCase):
                 "nested": {"payload": logical},
                 "allocation": {"payload": "allocation_bytes",
                                "logical_prefix": {"sha256": logical, "size": 40},
-                               "reviewed_ranges": {"code": code, "data": data}},
+                               "reviewed_ranges": {"code": code, "data": data,
+                                                   "additional_code": [second_code]}},
             },
             "payloads": {logical: {"size": 40}, "allocation_bytes": {"size": 2048}},
         }
@@ -77,10 +91,13 @@ class RegionalOverlayInventoryTests(unittest.TestCase):
             "total_code": "10", "matched_code": "10", "total_functions": 1, "matched_functions": 1,
         }}], "categories": []}
         result = project(original, inventory, "PAL")
-        self.assertEqual(len(result["units"]), 3)
+        self.assertEqual(len(result["units"]), 4)
         self.assertEqual(result["measures"]["total_code"], "34")
         self.assertEqual(result["measures"]["matched_code"], "10")
         self.assertEqual(result["measures"]["total_data"], "4")
         self.assertNotIn("matched_data", result["measures"])
         self.assertEqual(result["measures"]["total_functions"], 1)
         self.assertEqual(plan(inventory, "PAL")[1]["mission"], 12)
+        second_code["start"] = 24
+        with self.assertRaisesRegex(ValueError, "overlapping reviewed ranges"):
+            plan(inventory, "PAL")

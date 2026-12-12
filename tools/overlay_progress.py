@@ -48,8 +48,23 @@ def mission_scopes():
     return tuple(overlays)
 
 
+def mission_code_intervals(overlay):
+    additional = overlay.get("additional_code", [])
+    if not isinstance(additional, list) or (additional and not overlay["file"].startswith("MISSION/")):
+        raise ValueError(f"Invalid additional mission code intervals: {overlay['id']}")
+    end = int(overlay["data"]["end"], 16) if overlay.get("data") else 0
+    result = []
+    for interval in [overlay["code"], *additional]:
+        start, stop = (int(interval[key], 16) for key in ("start", "end"))
+        if not 0 <= end <= start < stop <= overlay["file_size"] or (start | stop) & 3:
+            raise ValueError(f"Invalid mission code interval: {overlay['id']}")
+        result.append((interval, start, stop))
+        end = stop
+    return result
+
+
 def mission_function_scope(function):
-    """Bind a C target to one complete module and its reviewed code interval."""
+    """Bind a C target to one reviewed code interval in its complete module."""
     overlays = [row for row in mission_scopes()
                 if row["file"] == function.get("target_file")]
     if len(overlays) != 1 or function.get("scope") != "mission_overlay":
@@ -57,10 +72,10 @@ def mission_function_scope(function):
     overlay = overlays[0]
     offset = int(function["target_file_offset"], 16)
     size = function["size"]
-    start, end = (int(overlay["code"][key], 16) for key in ("start", "end"))
     if (function["target_file_sha256"] != overlay["file_sha256"]
             or type(size) is not int or size <= 0 or (offset | size) & 3
-            or not 0 <= start <= offset < offset + size <= end <= overlay["file_size"]
+            or not any(start <= offset < offset + size <= end
+                       for _, start, end in mission_code_intervals(overlay))
             or not re.fullmatch(r"[0-9a-f]{64}", function["target_sha256"])
             or not function.get("address_role", "").startswith((
                 "nominal_link_anchor_only",
@@ -95,21 +110,32 @@ def mission_functions():
 
 
 def mission_code_units(overlay, functions):
-    start, end = (int(overlay["code"][key], 16) for key in ("start", "end"))
+    result, assigned = [], 0
+    for index, (interval, start, end) in enumerate(mission_code_intervals(overlay)):
+        contained = [row for row in functions
+                     if start <= int(row["target_file_offset"], 16) < end]
+        result.extend(mission_interval_units(overlay, interval, start, end, contained, index != 0))
+        assigned += len(contained)
+    if assigned != len(functions):
+        raise ValueError(f"Mission function lies outside scoped intervals: {overlay['id']}")
+    return result
+
+
+def mission_interval_units(overlay, interval, start, end, functions, suffix):
     functions = sorted(functions, key=lambda row: int(row["target_file_offset"], 16))
     result, cursor = [], start
     for function in functions + [None]:
         next_offset = int(function["target_file_offset"], 16) if function else end
         if cursor < next_offset:
             name = f"UnrecoveredMission_{overlay['id']}_Code"
-            if functions:
+            if functions or suffix:
                 name += f"_{cursor:05X}_{next_offset:05X}"
             result.append({
                 "name": name, "file": overlay["file"], "file_offset": cursor,
                 "size": next_offset - cursor, "category": "overlay_code",
                 "kind": "code", "recovered": False,
                 "symbols": [{"name": name, "offset": 0, "size": next_offset - cursor}],
-                **({"target_sha256": overlay["code"]["sha256"]} if not functions else {}),
+                **({"target_sha256": interval["sha256"]} if not functions else {}),
             })
         if function:
             result.append({
@@ -258,27 +284,18 @@ def expected_overlay_units():
     result.extend(overlay_data_units(code, data, data_rebuilders))
     mission_c = mission_functions()
     for overlay in mission_scopes():
-        for kind in ("code", "data"):
-            interval = overlay[kind]
-            if interval is None and kind == "data":
-                continue
+        result.extend(mission_code_units(overlay, [
+            row for row in mission_c if row["target_file"] == overlay["file"]]))
+        if interval := overlay["data"]:
             start, end = int(interval["start"], 16), int(interval["end"], 16)
-            if (start < 0 or end <= start or end > overlay["file_size"]
-                    or (kind == "code" and (start | end) & 3)
-                    or (kind == "data" and (start, end) != (0, 4))):
-                raise ValueError(f"Invalid mission {kind} interval: {overlay['id']}")
-            if kind == "code":
-                result.extend(mission_code_units(overlay, [
-                    row for row in mission_c if row["target_file"] == overlay["file"]]))
-                continue
-            unit_name = f"UnrecoveredMission_{overlay['id']}_{kind.title()}"
+            if (start, end) != (0, 4) or end > overlay["file_size"]:
+                raise ValueError(f"Invalid mission data interval: {overlay['id']}")
+            unit_name = f"UnrecoveredMission_{overlay['id']}_Data"
             result.append({"name": unit_name, "file": overlay["file"],
                            "file_offset": start, "size": end - start,
                            "target_sha256": interval["sha256"],
-                           "category": "overlay_code" if kind == "code" else "overlay_data",
-                           "kind": kind, "recovered": False,
-                           "symbols": [{"name": unit_name, "offset": 0,
-                                        "size": end - start}] if kind == "code" else []})
+                           "category": "overlay_data", "kind": "data",
+                           "recovered": False, "symbols": []})
     return result
 
 
@@ -376,13 +393,13 @@ def verify_overlay_inputs(executable):
         raw = path.read_bytes()
         if len(raw) != overlay["file_size"] or sha256(raw) != overlay["file_sha256"]:
             raise ValueError(f"Mission overlay fingerprint changed: {path}")
-        for kind in ("code", "data"):
-            interval = overlay[kind]
-            if interval is None and kind == "data":
-                continue
+        for interval, start, end in mission_code_intervals(overlay):
+            if sha256(raw[start:end]) != interval["sha256"]:
+                raise ValueError(f"Mission code scope fingerprint changed: {path} at {start:#x}")
+        if interval := overlay["data"]:
             start, end = (int(interval[key], 16) for key in ("start", "end"))
             if sha256(raw[start:end]) != interval["sha256"]:
-                raise ValueError(f"Mission {kind} scope fingerprint changed: {path}")
+                raise ValueError(f"Mission data scope fingerprint changed: {path}")
         binaries[overlay["file"]] = raw
     for unit in expected_overlay_units():
         raw = binaries[unit["file"]]

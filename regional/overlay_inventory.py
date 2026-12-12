@@ -134,13 +134,11 @@ def nested_payloads(data, label):
 
 def qualified_ranges(data, reference, us_bytes):
     evidence = {}
-    for section in ("code", "data"):
-        if section not in reference:
-            continue
-        scope = reference[section]
+
+    def qualify(section, scope):
         start, end = int(scope["start"], 16), int(scope["end"], 16)
         if end > len(data):
-            continue
+            return None
         target = data[start:end]
         original = us_bytes[start:end]
         original_sha = fingerprint(original)["sha256"]
@@ -153,8 +151,16 @@ def qualified_ranges(data, reference, us_bytes):
         elif section == "code" and masked(words(original)) == masked(words(target)):
             relation = "masked_address_fields_only"
         else:
-            continue
-        evidence[section] = {"start": start, **fingerprint(target), "vs_us": relation}
+            return None
+        return {"start": start, **fingerprint(target), "vs_us": relation}
+
+    for section in ("code", "data"):
+        if section in reference and (span := qualify(section, reference[section])):
+            evidence[section] = span
+    additional = [span for scope in reference.get("additional_code", [])
+                  if (span := qualify("code", scope))]
+    if additional:
+        evidence["additional_code"] = additional
     return evidence
 
 

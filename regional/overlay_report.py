@@ -58,9 +58,13 @@ def plan(inventory, version):
                 if extents.setdefault((family, digest), limit) != limit:
                     raise ValueError(f"{version}: conflicting payload sizes for {digest}")
                 for section, span in placement.get("reviewed_ranges", {}).items():
-                    if section not in ("code", "data"):
+                    if section == "additional_code" and family == "mission":
+                        for interval in span:
+                            add(family, digest, "code", interval, limit)
+                    elif section in ("code", "data"):
+                        add(family, digest, section, span, limit)
+                    else:
                         raise ValueError(f"{version}: unexpected reviewed section {section}")
-                    add(family, digest, section, span, limit)
 
     # Subtract each non-overlapping reviewed slice only once, regardless of
     # which disc, FOG, or DLF copy supplied it.
