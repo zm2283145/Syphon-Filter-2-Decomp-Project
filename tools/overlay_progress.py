@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
+import bnr_storage
 from bytematch import CONFIG_PATH, ROOT, sha256
 from main_data_progress import main_data_categories, main_data_membership
 from level_script_progress import level_script_categories, level_script_membership
@@ -81,6 +82,7 @@ def mission_function_scope(function):
                 "nominal_link_anchor_only",
                 "inferred_runtime_address_from_static_evidence"))):
         raise ValueError("Mission function differs from its reviewed module scope")
+    bnr_storage.function_storage(overlay, function)
     return overlay
 
 
@@ -111,6 +113,11 @@ def mission_functions():
 
 def mission_code_units(overlay, functions):
     result, assigned = [], 0
+    storage = bnr_storage.storage(overlay)
+    if storage:
+        owners = [row for row in functions if bnr_storage.function_storage(overlay, row)]
+        if len(owners) != 1:
+            raise ValueError("Missing OBJ_RAIN storage owner")
     for index, (interval, start, end) in enumerate(mission_code_intervals(overlay)):
         contained = [row for row in functions
                      if start <= int(row["target_file_offset"], 16) < end]
@@ -118,6 +125,12 @@ def mission_code_units(overlay, functions):
         assigned += len(contained)
     if assigned != len(functions):
         raise ValueError(f"Mission function lies outside scoped intervals: {overlay['id']}")
+    if storage:
+        unit = next(row for row in result if row["name"] == storage["function"])
+        unit["allocation_size"] = unit["size"]
+        unit["storage"] = storage
+        unit["size"] -= bnr_storage.END - bnr_storage.START
+        unit["symbols"][0]["size"] = unit["size"]
     return result
 
 
@@ -430,8 +443,9 @@ def verify_overlay_inputs(executable):
         binaries[overlay["file"]] = raw
     for unit in expected_overlay_units():
         raw = binaries[unit["file"]]
-        payload = raw[unit["file_offset"]:unit["file_offset"] + unit["size"]]
-        if len(payload) != unit["size"]:
+        length = unit.get("allocation_size", unit["size"])
+        payload = raw[unit["file_offset"]:unit["file_offset"] + length]
+        if len(bnr_storage.code_view(unit, payload)) != unit["size"]:
             raise ValueError(f"Overlay unit exceeds file: {unit['name']}")
         if "target_sha256" in unit and sha256(payload) != unit["target_sha256"]:
             raise ValueError(f"Overlay unit fingerprint changed: {unit['name']}")

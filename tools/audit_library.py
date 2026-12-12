@@ -129,8 +129,10 @@ def targets():
     for o in load('overlay_code_scope.json')['overlays']:
         inputs[o['file']] = 'analysis/disc1/extracted/' + o['file']
     rows = {}
-    for manifest in ('overlay_functions.json', 'mission_overlay_functions.json'):
-        for r in load(manifest)['functions']:
+    # Check storage ownership but retain full allocations for overlap tests.
+    from overlay_progress import mission_functions
+    for functions in (load('overlay_functions.json')['functions'], mission_functions()):
+        for r in functions:
             rows.setdefault(r['target_file'], []).append((r['name'], int(r['target_file_offset'], 16), r['size']))
     for f in sorted(inputs):
         out.append((f, inputs[f], 0, 0, rows.get(f, [])))

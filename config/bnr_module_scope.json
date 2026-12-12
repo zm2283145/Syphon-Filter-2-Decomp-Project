@@ -688,6 +688,16 @@
         "sha256": "701cf5260eee3198b00de7f1652285d5cde4df69e23e31935bed61d58ac6c45b",
         "evidence": "Position-independent object-behaviour module from DLF.RFF; code runs from offset 0 to the final JR RA plus delay slot; trailing zero padding excluded"
       },
+      "code_exclusions": [
+        {
+          "start": "0x458",
+          "end": "0x4B8",
+          "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+          "symbol": "OBJ_RAIN_D_0458",
+          "function": "OBJ_RAIN_03D4",
+          "evidence": "EGSMiscMemcpy at +0x420 copies 24 words of MAIN starting at EGSDisplayTransformWorldToScreen (0x800107B4) to this initially zero storage object. The unconditional branch at +0x450 skips the object. Calls at +0xA40 and +0xB58 use the saved pointer at +0xF70."
+        }
+      ],
       "instance": {
         "disc": 3,
         "fog": "FOG/SLUMS.FOG",

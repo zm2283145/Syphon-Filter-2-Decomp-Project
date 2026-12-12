@@ -3,6 +3,53 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_RAIN_03D4",
+      "scope": "mission_overlay",
+      "address": "0x801803D4",
+      "size": 2116,
+      "target_sha256": "b1b065885b7f0ec96c28d96564336d77fc135a66697f9d68d870058d5605bc31",
+      "source_path": "src/recovered/bnr_obj_rain_update.c",
+      "target_file": "BNR/OBJ_RAIN.BNR",
+      "target_file_sha256": "2a3586b157116ae16fbabcf72b8289fe7de396751bfca670f5a1573906cc5a5c",
+      "target_file_offset": "0x3D4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_RAIN_0140",
+        "--module-base-symbols=OBJ_RAIN_D_0458,OBJ_RAIN_D_0F70,OBJ_RAIN_D_0F74,OBJ_RAIN_D_0FA0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80180000",
+        "EGSMiscMemcpy": "0x80010750",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "gPlayerInfo": "0x8012A574",
+        "OBJ_RAIN_0140": "0x80180140",
+        "particleWind": "0x801332FC",
+        "cameraFlags": "0x80120906",
+        "particleWeatherZOffset": "0x800773FC",
+        "targetDistanceLimit": "0x8011F634",
+        "particleInHotboxCounter": "0x8011F824",
+        "particleHotboxDepth": "0x8011F810",
+        "gLevData2": "0x8011F6C4",
+        "sf_particle_find_floor_override_8011f7c8": "0x8011F7C8",
+        "particleFloorY": "0x8011F7D0",
+        "rand": "0x800F41F0",
+        "ParticleSplash": "0x800722C0",
+        "OBJ_RAIN_D_0F70": "0x80180F70",
+        "OBJ_RAIN_D_0F74": "0x80180F74",
+        "OBJ_RAIN_D_0FA0": "0x80180FA0"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "OBJ_RAIN dispatcher BAL +2C targets +3D4. Complete allocation includes runtime transform storage [458,4B8), separately excluded from code.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside retail allocation."
+      }
+    },
+    {
       "name": "iHwayUpdate_8E0",
       "scope": "mission_overlay",
       "address": "0x8014C230",

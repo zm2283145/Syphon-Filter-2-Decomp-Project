@@ -57,8 +57,17 @@ def plan(inventory, version):
                     limit = mission["payloads"][digest]["size"]
                 if extents.setdefault((family, digest), limit) != limit:
                     raise ValueError(f"{version}: conflicting payload sizes for {digest}")
-                for section, span in placement.get("reviewed_ranges", {}).items():
-                    if section == "additional_code" and family == "mission":
+                ranges = placement.get("reviewed_ranges", {})
+                rain = kind == "bnr" and member == "OBJ_RAIN.BNR"
+                if rain and ranges:
+                    from bnr_storage import RAIN_CODE
+                    spans = [ranges.get("code", {}), *ranges.get("additional_code", [])]
+                    if (set(ranges) != {"code", "additional_code"} or len(spans) != 2
+                            or any(s.get("start") != a or s.get("size") != b - a
+                                   for s, (a, b) in zip(spans, RAIN_CODE))):
+                        raise ValueError("Regional OBJ_RAIN code must omit runtime storage")
+                for section, span in ranges.items():
+                    if section == "additional_code" and (family == "mission" or rain):
                         for interval in span:
                             add(family, digest, "code", interval, limit)
                     elif section in ("code", "data"):

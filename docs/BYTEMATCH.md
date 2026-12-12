@@ -19,9 +19,17 @@ and the 96-byte runtime-written particle code slot. The main-code denominator is
 therefore **835,280 bytes**. Pinned builds reproduce **676,132 main-code bytes**
 (about **80.947%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
-as unrecovered target-only objdiff units. Overlay code covers **287,632 bytes**,
-with **272,816 matched** across the shared overlays, partial mission scopes, and
-BNR modules. The 22 mission categories contain **35,872 reviewed code bytes**
+as unrecovered target-only objdiff units. Overlay code covers **287,536 bytes**,
+with **274,836 matched** across the shared overlays, partial mission scopes, and
+BNR modules. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
+must reproduce the whole allocation including the 96-byte runtime transform
+buffer at +0x458. Its source declares a named assembly storage object.
+The verifier checks its type, extent, zero contents and the branch over it.
+Only after full comparison does the report concatenate the two instruction
+spans for 2,020 bytes of code credit. The 12 trailing assembler fill bytes
+are outside the allocation and receive no credit.
+
+The 22 mission categories contain **35,872 reviewed code bytes**
 and **35,872 matched bytes**.
 The overlay-data category covers the whole initialized `.rdata` and `.data`
 of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in

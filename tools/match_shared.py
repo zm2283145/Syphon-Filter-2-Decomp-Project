@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 
+import bnr_storage
 from bootstrap_matching import ROOT, bootstrap, linux_run, unit_dir
 from elf32 import function_bytes, read_elf, write_text_elf
 
@@ -459,6 +460,11 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         if len(symbols) != 1 or symbols[0]["value"] != address:
             raise ValueError(f"Linked function moved from its configured address: {name}")
         compiled = function_bytes(elf_path, name)
+        code_size = size
+        # validate_mission_functions already bound this owner to its exclusion.
+        if scope_name == "mission_overlay" and name == bnr_storage.OWNER:
+            bnr_storage.verify_object(elf, compiled)
+            code_size -= bnr_storage.END - bnr_storage.START
         if target is not None:
             write_text_elf(directory / "target.elf", target, address, name)
         write_text_elf(directory / "base.elf", compiled, address, name)
@@ -488,6 +494,8 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             "target_sha256": function["target_sha256"], "compiled_sha256": sha(compiled),
             "exact": exact,
         }
+        if code_size != size:
+            row["code_size"] = code_size
         if scope_name == "mission_overlay":
             row.update({key: function[key] for key in (
                 "target_file", "target_file_offset", "target_file_sha256")})
@@ -509,7 +517,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
               "functions": rows,
               "exact_main_code_bytes": sum(row["target_size"] for row in rows
                                            if row["exact"] and row["scope"] == "main_core"),
-              "exact_overlay_code_bytes": sum(row["target_size"] for row in rows
+              "exact_overlay_code_bytes": sum(row.get("code_size", row["target_size"]) for row in rows
                                               if row["exact"] and row["scope"] != "main_core")}
     asm_names = {function["name"] for function in config["functions"] if is_asm(function)}
     asm_bytes = sum(row["target_size"] for row in rows if row["exact"] and row["name"] in asm_names)

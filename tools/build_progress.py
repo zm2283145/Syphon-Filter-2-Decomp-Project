@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import bnr_storage
 from bootstrap_matching import ROOT, bootstrap, unit_dir
 from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
@@ -122,7 +123,7 @@ def build(executable, disc1_archive=None, disc2_archive=None):
 
     for unit in expected_overlay_units():
         payload = overlays[unit["file"]][unit["file_offset"]:
-                                          unit["file_offset"] + unit["size"]]
+                                          unit["file_offset"] + unit.get("allocation_size", unit["size"])]
         if unit["recovered"]:
             if unit["kind"] == "data" and unit["manifest"] == "overlay_data":
                 compiled = (ROOT / "local/build/overlay_data" / f"{unit['name']}.bin").read_bytes()
@@ -165,10 +166,19 @@ def build(executable, disc1_archive=None, disc2_archive=None):
             else:
                 directory = ROOT / "local/build" / unit["manifest"] / unit_dir(unit["name"])
                 target_path, base_path = directory / "target.elf", directory / "base.elf"
-                if (function_bytes(target_path, unit["name"]) != payload
-                        or function_bytes(base_path, unit["name"]) != payload
+                target = function_bytes(target_path, unit["name"])
+                compiled = function_bytes(base_path, unit["name"])
+                if (target != payload or compiled != payload
                         or sha256(payload) != unit["target_sha256"]):
                     raise ValueError(f"Stale or nonmatching overlay build: {unit['name']}")
+                if "storage" in unit:
+                    # Preserve the full matching ELFs. Only objdiff sees the compact view.
+                    view = output / unit["name"]
+                    view.mkdir(parents=True, exist_ok=True)
+                    target_path, base_path = view / "target.elf", view / "base.elf"
+                    for path, raw in ((target_path, target), (base_path, compiled)):
+                        write_text_elf(path, bnr_storage.code_view(unit, raw),
+                                       unit["file_offset"], unit["name"])
             metadata = {"source_path": unit["source_path"]}
         else:
             target_path = output / f"{unit['name']}.elf"

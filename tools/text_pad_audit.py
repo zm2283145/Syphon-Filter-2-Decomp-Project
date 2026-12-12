@@ -17,7 +17,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bootstrap_matching import ROOT, unit_dir  # noqa: E402
-from elf32 import read_elf  # noqa: E402
+import bnr_storage  # noqa: E402
+from elf32 import function_bytes, read_elf  # noqa: E402
 from match_shared import text_overrun  # noqa: E402
 
 MANIFESTS = ("config/sf2_functions.json", "config/shared_functions.json",
@@ -32,10 +33,13 @@ def audit(manifest):
         if not elf.is_file():
             missing += 1
             continue
-        text = [section["data"] for section in read_elf(elf)["sections"]
+        linked = read_elf(elf)
+        text = [section["data"] for section in linked["sections"]
                 if section["name"] == ".text" and section["type"] == 1]
         text = text[0] if text else b""
         try:
+            if function["name"] == bnr_storage.OWNER:
+                bnr_storage.verify_object(linked, function_bytes(elf, function["name"]))
             pad = text_overrun(text, function["size"])
         except ValueError:
             bad.append(function["name"])
@@ -63,7 +67,7 @@ def main():
         print(f"{manifest}: {len(rows)} rows with alignment fill past their size"
               f" ({sum(r[5] for r in rows)} flagged), {len(bad)} with other content, {missing} not built")
         for name in bad:
-            print(f"  NOT ZERO FILL: {name}")
+            print(f"  INVALID TEXT OR STORAGE: {name}")
         failed |= bool(bad)
     return 1 if failed else 0
 

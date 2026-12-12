@@ -14,6 +14,7 @@ from regional import HERE, ROOT, load_json, registry, with_scope
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "docs/formats/tools"))
 from inspect_psx_disc import Disc
+import bnr_storage
 import fog
 import hog
 
@@ -161,6 +162,19 @@ def qualified_ranges(data, reference, us_bytes):
                   if (span := qualify("code", scope))]
     if additional:
         evidence["additional_code"] = additional
+    if bnr_storage.storage(reference) and "code" in evidence:
+        # Require the whole allocation to qualify before removing its storage.
+        if any(data[bnr_storage.START:bnr_storage.END]):
+            raise ValueError("Regional OBJ_RAIN storage is not empty")
+        ranges = []
+        for start, end in bnr_storage.RAIN_CODE:
+            scope = {"start": hex(start), "end": hex(end),
+                     "sha256": fingerprint(us_bytes[start:end])["sha256"]}
+            span = qualify("code", scope)
+            if not span:
+                raise ValueError("Regional OBJ_RAIN instruction interval differs")
+            ranges.append(span)
+        evidence = {"code": ranges[0], "additional_code": ranges[1:]}
     return evidence
 
 

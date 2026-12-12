@@ -120,11 +120,13 @@ Keep disc images and extracted data local and ignored. Neither inventory hashes
 nor their range comparisons add or alter any regional ByteMatch credit.
 
 The canonical report for each PAL build now includes 35,872 bytes of reviewed
-mission OVL code, 94,376 bytes of reviewed BNR code and 4,312 bytes of reviewed
+mission OVL code, 94,280 bytes of reviewed BNR code and 4,312 bytes of reviewed
 overlay data (standalone data and mission IDs), all target-only. These bytes are
-deduplicated by payload and range within each build. This adds 130,248 bytes
+deduplicated by payload and range within each build. This adds 130,152 bytes
 to the code denominator without changing a matched byte, matched routine, or
 function count. Verified padding and unclassified bytes are not counted.
+The OBJ_RAIN transform buffer at +0x458 through +0x4B7 is excluded
+from both instruction spans in every build.
 Per-build provenance binds the reviewed ranges to the inventory and records
 the unclassified byte counts by standalone OVL, mission OVL and BNR.
 
