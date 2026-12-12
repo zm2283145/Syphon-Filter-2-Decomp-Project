@@ -3990,6 +3990,28 @@
       "assembler_flags": []
     },
     {
+      "name": "iBonesModRotateLeg",
+      "scope": "main_core",
+      "address": "0x800C0754",
+      "size": 1760,
+      "target_sha256": "f18ab552cdfc63e15ad8432c933f7b79211233c737a16bc7ba973c11f20a703d",
+      "source_path": "src/recovered/sf2_bones_mod_rotate_leg.c",
+      "sf2_prototype_address": "0x800BE72C",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorGetModulusAndNormalize": "0x80022978",
+        "EGSQuatFromAngleAxis": "0x80028F40",
+        "EGSQuatToMatrixRot": "0x8002900C",
+        "ApplyMatrixLV": "0x800F0F4C",
+        "MulMatrix0": "0x800F6DF8",
+        "CompMatrixLV": "0x800F6918"
+      },
+      "evidence": "January SYPHON.MAP places iBonesModRotateLeg between iBonesModGetSkeletonState and iBonesModRotateArm. Retail [0x800C0754,0x800C0E34) lies between the same two functions and is called from 0x800C19C8 and 0x800C19EC. Fresh C links all 1760 bytes exactly with gcc-2.7.2-psx. No whole PsyQ 4.4 routine shares the allocation size."
+    },
+    {
       "name": "iBonesModRotateArm",
       "scope": "main_core",
       "address": "0x800C0E34",
