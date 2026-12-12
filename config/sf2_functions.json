@@ -46128,6 +46128,31 @@
       "evidence": "MAIN 0x8005DEA4, 652 bytes; January SYPHON.MAP name iAnimateScopeNoZoom (same 0x28C-byte span at prototype 0x8005D734; the retail shift here is +0x770, which also puts the next routine at retail 0x8005E130 where the map places iAnimateIR). Whole allocation: the previous routine ends with jr ra/nop at 0x8005DEA0; the next routine starts at 0x8005E130 with no pad; the only branches into the interior are its own. Fresh C authored from the SF2 retail control flow (no SF1/SF3 matched body); the line colour is one local reused by both prim loops, with the fade colour or-ed in a separate statement, and the cross-arm pairs are computed into locals before their stores, all reproducing retail allocation and scheduling. Exact under plain gcc-2.7.2-psx; no inline asm."
     },
     {
+      "name": "iAnimateBinoculars",
+      "scope": "main_core",
+      "address": "0x8005F4A4",
+      "size": 1476,
+      "target_sha256": "d84454cb9ee3609341456051dd1025a1cb59b1cabb59f57d736a8e202b197af5",
+      "source_path": "src/recovered/sf2_i_animate_binoculars.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "SysPlaySong": "0x8008D21C",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "iDeleteDoodads": "0x80057884",
+        "iInterpColor": "0x800576A8",
+        "iInterfaceHUDColor": "0x80057FB0",
+        "rsin": "0x800F6574",
+        "rcos": "0x800F64D4",
+        "TextMoveString": "0x800A73E8"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as fill beyond the callback; the next retail callback starts immediately at 0x8005FA68."
+      },
+      "evidence": "January SYPHON.MAP iAnimateBinoculars at 0x8005ED34 through iAnimateMenu at 0x8005F2F8, both shifted by +0x770 in retail. US animation table D_8010A4A4[5] at 0x8010A4B8 points to the entry. Both boundaries follow jr ra/nop; no outside direct branches into the interior. Fresh C from SF2 retail control flow, with independent locals for the mirrored quad and triangle loops."
+    },
+    {
       "name": "JoystickGobjTurn",
       "scope": "main_core",
       "address": "0x80055728",
