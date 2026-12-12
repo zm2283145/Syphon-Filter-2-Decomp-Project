@@ -56,7 +56,7 @@ followed directly by `SetDispMask`), so matching is done per function.
 
 ## Credit from the original library objects
 
-`config/sdk_functions.json` lists 224 library routines (64,924 bytes) not already
+`config/sdk_functions.json` lists 224 named routines and two private code allocations (67,884 bytes) not already
 rebuilt from C: library, module, symbol, retail address, size and retail SHA-256.
 `tools/match_sdk.py` reads each routine's `.text` from the PsyQ 4.4 LIB file with the
 repository's own parser (`tools/psyq_lib.py`; the LIB files stay outside Git, path
@@ -76,3 +76,25 @@ Round 71 adds `GsSetWorkBase`, `CdSyncCallback`, `CdReadyCallback`,
 `SetVideoMode`, and `GetSp`. Prototype ordering distinguishes
 the similar callback setters; the native matcher verifies each identified
 library routine against its complete retail allocation.
+
+## Private library code in the US executable
+
+Round 155 independently resolves all 217 text relocations for two private
+allocations using [sdk_private.py](../tools/sdk_private.py). Both sections
+must equal retail in full. The linked data provides corroboration only.
+Each code allocation is a single report unit, with no inferred function count
+inside the private block.
+
+* LIBPAD PADIF has no exported code symbol. Its entire 1,584-byte text runs
+  from 0x80106BD4 to 0x80107204. The 48-byte data section starts 16 bytes
+  before padIntFunc and contains five relocated callback addresses. The
+  adjacent 192 bytes match LIBPAD WAITRC2. The prototype names and three
+  calls to setRC2wait support using its two exports in place of the identical
+  LIBMCX aliases. That correction adds no bytes.
+* LIBCD CDREAD starts with 1,376 private bytes before its first export,
+  CdReadBreak. Retail omits that export and places CdRead at 0x800F7568
+  immediately after the private prefix at 0x800F7008. The verifier checks
+  the 80-byte string section, the 64-byte data section and the 16-byte
+  EVENT data with CD_cbread at 0x8011CEA8 and CD_read_dma_mode at
+  0x8011CEAC. CdRead references the data base at 0x800F75E8 and the DMA
+  mode at 0x800F768C. The previous label at 0x8011BD98 was a placeholder.

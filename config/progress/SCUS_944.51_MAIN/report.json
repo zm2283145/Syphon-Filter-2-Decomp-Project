@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 85.09838,
+    "fuzzy_match_percent": 85.36201,
     "total_code": "1122804",
-    "matched_code": "955488",
-    "matched_code_percent": 85.09838,
+    "matched_code": "958448",
+    "matched_code_percent": 85.36201,
     "total_data": "212901",
     "matched_data": "212895",
     "matched_data_percent": 99.99718,
-    "total_functions": 3095,
-    "matched_functions": 3020,
-    "matched_functions_percent": 97.57674,
+    "total_functions": 3094,
+    "matched_functions": 3022,
+    "matched_functions_percent": 97.67291,
     "total_units": 3374
   },
   "units": [
@@ -78039,11 +78039,16 @@
       }
     },
     {
-      "name": "Unrecovered_800F7008_800F7568",
+      "name": "LIBCD_CDREAD_private",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1376",
+        "matched_code": "1376",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -78051,29 +78056,25 @@
         {
           "name": ".text",
           "size": "1376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800F7008",
-          "size": "888",
+          "name": "LIBCD_CDREAD_private",
+          "size": "1376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "Unknown_800F7380",
-          "size": "488",
-          "metadata": {},
-          "address": "888"
         }
       ],
       "metadata": {
+        "source_path": "config/sdk_functions.json",
         "progress_categories": [
           "main_code",
           "main_sdk"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -88865,7 +88866,7 @@
       }
     },
     {
-      "name": "_mcxSetRC2wait",
+      "name": "setRC2wait",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -88888,7 +88889,7 @@
       ],
       "functions": [
         {
-          "name": "_mcxSetRC2wait",
+          "name": "setRC2wait",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -88904,7 +88905,7 @@
       }
     },
     {
-      "name": "_mcxChkRC2wait",
+      "name": "chkRC2wait",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -88927,7 +88928,7 @@
       ],
       "functions": [
         {
-          "name": "_mcxChkRC2wait",
+          "name": "chkRC2wait",
           "size": "160",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -88943,11 +88944,16 @@
       }
     },
     {
-      "name": "Unrecovered_80106BD4_80107204",
+      "name": "LIBPAD_PADIF_text",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1584",
+        "matched_code": "1584",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -88955,23 +88961,25 @@
         {
           "name": ".text",
           "size": "1584",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80106BD4",
+          "name": "LIBPAD_PADIF_text",
           "size": "1584",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "config/sdk_functions.json",
         "progress_categories": [
           "main_code",
           "main_sdk"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -126776,14 +126784,14 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 81.48905,
+        "fuzzy_match_percent": 81.84343,
         "total_code": "835268",
-        "matched_code": "680652",
-        "matched_code_percent": 81.48906,
+        "matched_code": "683612",
+        "matched_code_percent": 81.84343,
         "matched_data_percent": 100.0,
-        "total_functions": 2373,
-        "matched_functions": 2301,
-        "matched_functions_percent": 96.965866,
+        "total_functions": 2372,
+        "matched_functions": 2303,
+        "matched_functions_percent": 97.091064,
         "complete_data_percent": 100.0,
         "total_units": 2369
       }
@@ -127951,14 +127959,14 @@
       "id": "main_sdk",
       "name": "Main executable SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 93.22696,
+        "fuzzy_match_percent": 97.3555,
         "total_code": "71696",
-        "matched_code": "66840",
-        "matched_code_percent": 93.22696,
+        "matched_code": "69800",
+        "matched_code_percent": 97.3555,
         "matched_data_percent": 100.0,
-        "total_functions": 287,
-        "matched_functions": 265,
-        "matched_functions_percent": 92.334496,
+        "total_functions": 286,
+        "matched_functions": 267,
+        "matched_functions_percent": 93.35664,
         "complete_data_percent": 100.0,
         "total_units": 286
       }

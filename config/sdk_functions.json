@@ -3,7 +3,7 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "release": "Sony PsyQ Runtime Library 4.4",
   "library_dir": "../../sdk/4.4/psx/lib (override with SF_PSYQ_LIB); never committed",
-  "method": "Each routine is the .text of the named library function, taken from the original LIB object and placed at its retail address. Non-relocated bytes must equal retail; relocated fields keep their instruction bits and must resolve consistently (calls to other listed routines must hit their retail addresses). See tools/match_sdk.py and docs/SDK_LIBRARIES.md.",
+  "method": "Each routine is the .text of the named library function, taken from the original LIB object and placed at its retail address. Non-relocated bytes must equal retail; relocated fields keep their instruction bits and must resolve consistently (calls to other listed routines must hit their retail addresses). See tools/match_sdk.py and docs/SDK_LIBRARIES.md. Anonymous PADIF is one complete .text allocation with all relocations resolved from tracked symbols and both sections checked against retail. The complete private CDREAD prefix is linked independently, ending before the omitted CdReadBreak export.",
   "functions": [
     {
       "name": "Gssub_make_matrix",
@@ -670,6 +670,15 @@
       "address": "0x800F6FF8",
       "size": 16,
       "target_sha256": "0164d297d907a08c301c118c43b6ac5872163f6821751e97fdc6b2d7de3183aa"
+    },
+    {
+      "name": "LIBCD_CDREAD_private",
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "symbol": ".text.prefix",
+      "address": "0x800F7008",
+      "size": 1376,
+      "target_sha256": "0137bd1bbcda6cb8eacdb152af3f728a30b5e2466bf655e78a0677cda31298f0"
     },
     {
       "name": "CdRead",
@@ -1824,22 +1833,31 @@
       "target_sha256": "0793f55754cc31987ecd9c86a69ce145afe13c746d14fbadeb054d7ffd681803"
     },
     {
-      "name": "_mcxSetRC2wait",
-      "library": "LIBMCX.LIB",
-      "module": "MCXMAIN",
-      "symbol": "_mcxSetRC2wait",
+      "name": "setRC2wait",
+      "library": "LIBPAD.LIB",
+      "module": "WAITRC2",
+      "symbol": "setRC2wait",
       "address": "0x80106B14",
       "size": 32,
       "target_sha256": "9f3fe0e835c76651cd14b7b0f1dd77f7b60f80e020942366225eb03089378df8"
     },
     {
-      "name": "_mcxChkRC2wait",
-      "library": "LIBMCX.LIB",
-      "module": "MCXMAIN",
-      "symbol": "_mcxChkRC2wait",
+      "name": "chkRC2wait",
+      "library": "LIBPAD.LIB",
+      "module": "WAITRC2",
+      "symbol": "chkRC2wait",
       "address": "0x80106B34",
       "size": 160,
       "target_sha256": "5ed13ee93cc5c0377fbbaae43065f46e82f85ab84cd4c8316e79c39bd99833de"
+    },
+    {
+      "name": "LIBPAD_PADIF_text",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "symbol": ".text",
+      "address": "0x80106BD4",
+      "size": 1584,
+      "target_sha256": "5d13e331a29c036c7cdbc485c359ad531d305ea3e1b0934a0ec3c022b8c18505"
     },
     {
       "name": "_spu_init",
