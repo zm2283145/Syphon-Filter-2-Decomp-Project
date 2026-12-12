@@ -69,8 +69,11 @@ void iPreinitializeMap(void)
             register int32_t red __asm__("$5");
             register int32_t green __asm__("$6");
             register int32_t blue __asm__("$7");
-            __asm__ volatile("addu %1,$0,$0\n\taddu %2,$0,$0\n\taddu %3,$0,$0"
-                    : "=r"(lineId), "=r"(red), "=r"(green), "=r"(blue) : "0"(lineId));
+            red = 0;
+            green = 0;
+            blue = 0;
+            __asm__("" : "=r"(lineId), "=r"(red), "=r"(green), "=r"(blue)
+                    : "0"(lineId), "1"(red), "2"(green), "3"(blue));
             line++;
             i++;
             TextSetStringIntensity(lineId, red, green, blue);
@@ -89,7 +92,7 @@ void iPreinitializeMap(void)
         table = mapTable;
         __asm__("" : "=r"(level), "=r"(table) : "0"(level), "1"(table));
         offset = level * sizeof(*map);
-        __asm__("addu %0,%1,%2" : "=r"(map) : "r"(offset), "r"(table));
+        map = (const MenuMap *)(offset + (uintptr_t)table);
     }
     if (map->position) {
         if (map->selectMap)
@@ -160,14 +163,8 @@ draw_pointer:
         scratch.position.word[1] = second;
         scratch.position.word[2] = third;
         scratch.position.word[3] = fourth;
-        __asm__ volatile(
-            ".set\tnoreorder\n\t"
-            "jalr %0\n\tla $5,%2\n\t"
-            ".set\treorder"
-            : "=r"(transform), "=r"(positionArg)
-            : "m"(scratch.center[0]), "m"(scratch.position.word[0]), "0"(transform), "1"(positionArg)
-            : "$2", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15",
-              "$24", "$25", "$31", "hi", "lo", "memory");
+        __asm__("" : : "m"(scratch.position) : "$5");
+        transform(positionArg, scratch.center);
         mask = ~0x00c00000u;
         playerLocation = &playerMapLocation;
         __asm__("" : "=r"(mask), "=r"(playerLocation) : "0"(mask), "1"(playerLocation));
@@ -176,12 +173,11 @@ draw_pointer:
             x = scratch.center[0];
             __asm__("" : "=r"(location), "=r"(x) : "0"(location), "1"(x));
             location &= mask;
-            __asm__ volatile(
-                ".set\tnoreorder\n\t"
-                "blez %1,1f\n\tsw %0,0(%2)\n\t"
-                "and %0,%0,%3\n\tlui $3,0x80\n\tor %0,%0,$3\n\tsw %0,0(%2)\n"
-                "1:\n\t.set\treorder"
-                : "=r"(location) : "r"(x), "r"(playerLocation), "r"(mask), "0"(location) : "$3", "memory");
+            *(uint32_t *)playerLocation = location;
+            if (x > 0) {
+                __asm__("" : "=r"(location) : "0"(location));
+                *playerLocation = (location & mask) | 0x00800000;
+            }
         }
         y = scratch.center[1];
         if (y < 0) {
@@ -191,7 +187,9 @@ draw_pointer:
             __asm__("" : "=r"(location) : "0"(location));
             flags = location & mask;
             __asm__("" : "=r"(flags) : "0"(flags));
-            __asm__("sll %0,%0,8\n\tsrl %0,%0,30" : "=r"(encoded) : "0"(location), "r"(flags));
+            encoded = location << 8;
+            __asm__("" : "=r"(encoded) : "0"(encoded));
+            encoded >>= 30;
             *playerLocation = flags | ((encoded | 1) << 22);
         }
         {
@@ -200,10 +198,12 @@ draw_pointer:
             register uint32_t field __asm__("$2");
             __asm__("" : "=r"(location), "=r"(verticalMask) : "0"(location), "1"(verticalMask));
             location &= ~0x00003ff0u;
-            __asm__("andi %0,%1,1023\n\tsll %0,%0,4" : "=r"(field) : "r"(x), "r"(location));
+            __asm__("" : "=r"(location) : "0"(location));
+            field = (x & 1023) << 4;
             location |= field;
             location &= verticalMask;
-            __asm__("andi %0,%1,255\n\tsll %0,%0,14" : "=r"(field) : "r"(y), "r"(location));
+            __asm__("" : "=r"(location) : "0"(location));
+            field = (y & 255) << 14;
             location |= field;
             *playerLocation = location;
         }
@@ -216,17 +216,17 @@ draw_pointer:
             vertical = -*(int16_t *)(frame + 16);
             __asm__("" : "=r"(vertical) : "0"(vertical));
             scratch.position.word[1] = vertical;
-                angle = ratan2(vertical, horizontal);
-                __asm__("" : "=r"(angle) : "0"(angle));
-                angle += 256;
+            angle = ratan2(vertical, horizontal);
+            __asm__("" : "=r"(angle) : "0"(angle));
+            angle += 256;
         }
     }
-    __asm__ volatile(
-        ".set\tnoreorder\n\t"
-        "bgez %0,1f\n\taddu %1,$0,$0\n\t"
-        "addiu %0,%0,4096\n\tbgez %0,1f\n\tnop\n\taddiu %0,%0,511\n"
-        "1:\n\t.set\treorder"
-        : "=r"(angle), "=r"(pointerCount) : "0"(angle));
+    pointerCount = 0;
+    if (angle < 0) {
+        angle += 4096;
+        if (angle < 0)
+            angle += 511;
+    }
     {
         register const int8_t (*table)[6] __asm__("$4");
         register int32_t index __asm__("$2");
@@ -237,7 +237,7 @@ draw_pointer:
         table = mapPointerOffsets;
         __asm__("" : "=r"(table) : "0"(table));
         tableOffset = index * sizeof(*table);
-        __asm__("addu %0,%2,%1" : "=r"(tableOffset) : "r"(table), "0"(tableOffset));
+        tableOffset += (uintptr_t)table;
         offsets = (const int8_t *)(uintptr_t)tableOffset;
     }
     {
@@ -330,19 +330,19 @@ draw_pointer:
                     : "0"(outline), "1"(visible), "2"(i));
             do {
                 register const uint32_t *markers __asm__("$2") = map->markers;
-                register uint32_t markerOffset __asm__("$3") = i * 4;
+                register uint32_t markerOffset __asm__("$3");
                 register uint32_t marker __asm__("$16"), packed __asm__("$16");
                 register uint32_t quadIndex __asm__("$2");
                 register uint32_t quadBase __asm__("$3");
                 MapQuad *quad;
-                __asm__("sll %0,%1,2" : "=r"(markerOffset) : "r"(i), "r"(markers));
+                __asm__("" : "=r"(markers) : "0"(markers));
+                markerOffset = i * 4;
                 marker = *(const uint32_t *)((const uint8_t *)markers + markerOffset);
                 if (!(((int32_t)visible >> (marker & 15)) & 1))
                     goto next_marker;
-                quadBase = 0x10000;
-                __asm__("ori %0,%0,0xd2f4" : "=r"(quadBase) : "0"(quadBase));
-                __asm__("sll %0,%1,6" : "=r"(quadIndex) : "r"(i), "r"(quadBase));
-                __asm__("addu %0,%0,%1" : "=r"(quadIndex) : "r"(quadBase), "0"(quadIndex));
+                quadBase = 0x1d2f4;
+                __asm__("" : "=r"(quadBase) : "0"(quadBase));
+                quadIndex = (i << 6) + quadBase;
                 quad = (MapQuad *)(base + quadIndex);
                 EGSDisplayBuildPoly4F((uint8_t *)quad, 0x00c08000, 0, 0, 0, 0);
                 EGSDisplayBuildPoly4F((uint8_t *)(quad + 1), 0, 0, 0, 0, 0);
@@ -351,8 +351,11 @@ draw_pointer:
                     goto default_pos;
                 {
                     register int32_t x __asm__("$3"), y __asm__("$2");
-                    __asm__("sll %0,%1,18\n\tsra %0,%0,22\n\tandi %0,%0,65535" : "=r"(x) : "r"(marker));
-                    __asm__("sll %0,%1,10\n\tsra %0,%0,24\n\tsll %0,%0,16" : "=r"(y) : "r"(marker), "r"(x));
+                    x = (int32_t)(marker << 18) >> 22;
+                    x &= 65535;
+                    __asm__("" : "=r"(x) : "0"(x));
+                    y = (int32_t)(marker << 10) >> 24;
+                    y = (uint32_t)y << 16;
                     packed = (uint32_t)x | (uint32_t)y;
                 }
                 goto draw_marker;
@@ -366,7 +369,7 @@ next_marker:
             } while (i < map->count);
         }
         __asm__ volatile("" : : "r"(visible));
-        __asm__ volatile("addiu %0,$0,9" : "=r"(instructionMode));
+        instructionMode = 9;
     }
 #undef MAP_XY
 draw_instructions:

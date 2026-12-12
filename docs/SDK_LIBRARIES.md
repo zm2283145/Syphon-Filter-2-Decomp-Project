@@ -98,3 +98,7 @@ inside the private block.
   EVENT data with CD_cbread at 0x8011CEA8 and CD_read_dma_mode at
   0x8011CEAC. CdRead references the data base at 0x800F75E8 and the DMA
   mode at 0x800F768C. The previous label at 0x8011BD98 was a placeholder.
+
+Round 156 reconstructs CdGetDiskType at 0x800FEF48 from C. The US
+routine is 360 bytes, while the available LIBCD TYPE export is 340.
+The last 12 bytes before bcmp are alignment and remain uncredited.

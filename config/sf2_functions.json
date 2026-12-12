@@ -4,6 +4,32 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "CdGetDiskType",
+      "scope": "main_core",
+      "address": "0x800FEF48",
+      "size": 360,
+      "target_sha256": "958359e5379313ced44ac5d14a7acb6173240db3073e61d09bb902aafe920579",
+      "source_path": "src/sdk/CdGetDiskType.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "printf": "0x800F41A0",
+        "VSync": "0x800F48F0",
+        "CdReady": "0x800F5D68",
+        "CdControl": "0x800F5DB0",
+        "CdGetSector": "0x800F618C",
+        "CdIntToPos": "0x800F8268",
+        "strncmp": "0x8010007C",
+        "D_8010BE14": "0x8010BE14",
+        "D_8010BE24": "0x8010BE24"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Unowned GNU as fill after the complete allocation."
+      },
+      "compiler": "gcc-2.8.1-psx",
+      "evidence": "US SDK code. SwapExec calls 0x800FEF48 at 0x800A42AC. Sector 16, CD001 and both retail strings identify the disc type check. The return delay slot ends at 0x800FF0B0. The 12 zero bytes before bcmp are uncredited. This retail body differs from LIBCD TYPE in the supplied SDK."
+    },
+    {
       "name": "iInterfaceUpdateBars",
       "scope": "main_core",
       "address": "0x800597F0",

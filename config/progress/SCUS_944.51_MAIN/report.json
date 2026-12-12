@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 85.36201,
+    "fuzzy_match_percent": 85.394066,
     "total_code": "1122804",
-    "matched_code": "958448",
-    "matched_code_percent": 85.36201,
+    "matched_code": "958808",
+    "matched_code_percent": 85.394066,
     "total_data": "212901",
     "matched_data": "212895",
     "matched_data_percent": 99.99718,
-    "total_functions": 3094,
-    "matched_functions": 3022,
-    "matched_functions_percent": 97.67291,
-    "total_units": 3374
+    "total_functions": 3095,
+    "matched_functions": 3023,
+    "matched_functions_percent": 97.67367,
+    "total_units": 3375
   },
   "units": [
     {
@@ -82958,9 +82958,48 @@
       }
     },
     {
-      "name": "Unrecovered_800FEF48_800FF0BC",
+      "name": "CdGetDiskType",
       "measures": {
-        "total_code": "372",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "360",
+        "matched_code": "360",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "360",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdGetDiskType",
+          "size": "360",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/CdGetDiskType.c",
+        "progress_categories": [
+          "main_code",
+          "main_sdk"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800FF0B0_800FF0BC",
+      "measures": {
+        "total_code": "12",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -82969,14 +83008,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "372",
+          "size": "12",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_800FEF48",
-          "size": "372",
+          "name": "Unknown_800FF0B0",
+          "size": "12",
           "metadata": {},
           "address": "0"
         }
@@ -126784,16 +126823,16 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 81.84343,
+        "fuzzy_match_percent": 81.886536,
         "total_code": "835268",
-        "matched_code": "683612",
-        "matched_code_percent": 81.84343,
+        "matched_code": "683972",
+        "matched_code_percent": 81.88653,
         "matched_data_percent": 100.0,
-        "total_functions": 2372,
-        "matched_functions": 2303,
-        "matched_functions_percent": 97.091064,
+        "total_functions": 2373,
+        "matched_functions": 2304,
+        "matched_functions_percent": 97.092285,
         "complete_data_percent": 100.0,
-        "total_units": 2369
+        "total_units": 2370
       }
     },
     {
@@ -127959,16 +127998,16 @@
       "id": "main_sdk",
       "name": "Main executable SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 97.3555,
+        "fuzzy_match_percent": 97.85762,
         "total_code": "71696",
-        "matched_code": "69800",
-        "matched_code_percent": 97.3555,
+        "matched_code": "70160",
+        "matched_code_percent": 97.85762,
         "matched_data_percent": 100.0,
-        "total_functions": 286,
-        "matched_functions": 267,
-        "matched_functions_percent": 93.35664,
+        "total_functions": 287,
+        "matched_functions": 268,
+        "matched_functions_percent": 93.37979,
         "complete_data_percent": 100.0,
-        "total_units": 286
+        "total_units": 287
       }
     },
     {
