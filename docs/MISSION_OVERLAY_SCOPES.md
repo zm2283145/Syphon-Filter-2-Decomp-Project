@@ -29,14 +29,19 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 1796 | 1 |
 | `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 1232 | 1 |
-| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x528)` | 1232 | 1232 | 1 |
+| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x1BB0)` | 7000 | 7000 | 1 |
 | `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 18,356 reviewed code bytes and 88 ID bytes across 22 categories;
-18,356 source-matched code bytes and zero matched ID bytes. Each category has
+**Total:** 24,124 reviewed code bytes and 88 ID bytes across 22 categories;
+24,124 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
+
+Round 129 adds 18 individually verified TRAIN routines. Seven follow the path
+logic also seen in OBJ_HELI, two read motion state and four apply periodic
+offsets. Five handle helicopter movement and dispatch. MAIN class 106 binds
+the dispatcher at +0x954. Direct calls in TRAIN reach the other entries.
 
 Round 128 closes the last gap in the reviewed MOSCOW3 code. At +0x6EC,
 Moscow3Init registers the +0x600 callback that installs two NPC hooks and

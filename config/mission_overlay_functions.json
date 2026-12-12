@@ -3,6 +3,418 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "SF2Mission_TrainHeliUpdate",
+      "scope": "mission_overlay",
+      "address": "0x8014BE78",
+      "size": 680,
+      "target_sha256": "4061e18898e3c06f73275ffe91cef1e4fb0aba4d39bfef443d86b72d2c4b0a8b",
+      "source_path": "src/recovered/sf2_train_heli.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x528",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "trainHeliBias": "0x8014B988",
+        "trainHeliFacing": "0x8014B998",
+        "SF2Mission_TrainHeliSteer": "0x8014CF30",
+        "SF2Mission_TrainApplyOscillation": "0x8014D3EC",
+        "iTrainHelicopterDrop_300": "0x8014BC50",
+        "MovementRemoveGobj": "0x80066BE0",
+        "ObjectHelicopterPartsCheck": "0x80047CE0",
+        "ObjectForceAnimDisplayState": "0x80045770",
+        "ObjectHierarchialPartsProcessing": "0x80045850",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x9AC.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainHeliInit",
+      "scope": "mission_overlay",
+      "address": "0x8014C120",
+      "size": 388,
+      "target_sha256": "eb23c2d971ac2fbf99493931c7e5ba4c9c02e87712f21c84ec5b3d435d063a76",
+      "source_path": "src/recovered/sf2_train_heli.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x7D0",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "HELICOPTERObjInit": "0x801600A0",
+        "SF2Mission_TrainStartPath": "0x8014C638",
+        "gameObjectsInfo": "0x8011EEF8",
+        "mTrainDropRetries_1C04": "0x8014D554",
+        "NPCDisableGenerator": "0x80080F14",
+        "ObjectSetBlinkingRadar": "0x80044378"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xB10.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainHeliDispatch",
+      "scope": "mission_overlay",
+      "address": "0x8014C2A4",
+      "size": 484,
+      "target_sha256": "4662b81dd093b2507709ca6be356487602ab9541006d0634ad57176ec4915f24",
+      "source_path": "src/recovered/sf2_train_heli.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x954",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "SF2Mission_TrainHeliUpdate": "0x8014BE78",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "ObjectRadarAdd": "0x80044308",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "ObjectRadarRemove": "0x80044340",
+        "ObjectHelicopterPartsCheck": "0x80047CE0",
+        "ObjectForceAnimDisplayState": "0x80045770",
+        "ObjectHierarchialPartsProcessing": "0x80045850",
+        "MovementAddGobj": "0x80066B54",
+        "SysPostMessage": "0x8002AC88",
+        "SF2Mission_TrainHeliInit": "0x8014C120",
+        "gRotationPitch_8011F710": "0x8011F710"
+      },
+      "evidence": "Complete TRAIN helicopter dispatcher ending JR RA and delay slot; MAIN gDispatchFunctions[106] at 0x8010C57C binds 0x8014C2A4.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainReadNode",
+      "scope": "mission_overlay",
+      "address": "0x8014C488",
+      "size": 156,
+      "target_sha256": "b5c047cdf4758fbb39c26fd407abcb8451c4bd9d66175e986dc8bcca4af17d1d",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0xB38",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xF04, +0xF18, +0x107C.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainNextNode",
+      "scope": "mission_overlay",
+      "address": "0x8014C524",
+      "size": 92,
+      "target_sha256": "7ced6a5dcbf8c2344de449ac65300118c421dc24ff999a79ed1f6b352052f2b6",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0xBD4",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xEE0.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainAtNode",
+      "scope": "mission_overlay",
+      "address": "0x8014C580",
+      "size": 184,
+      "target_sha256": "2eced2d453a9778f6bcf10fce9b0c6b2bf8bad1c193ebc741534ba6ac7a07f96",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0xC30",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1164, +0x1570.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainStartPath",
+      "scope": "mission_overlay",
+      "address": "0x8014C638",
+      "size": 412,
+      "target_sha256": "fb4a97c55e89665550c12c7e16abea035a5908694062fc9c10b08aab2f7b08d5",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0xCE8",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "SF2Mission_TrainSetupSegment": "0x8014C7D4",
+        "SF2Mission_TrainAdvancePath": "0x8014CA40",
+        "SF2Mission_TrainCopyVector": "0x8014CB08",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x80C.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainSetupSegment",
+      "scope": "mission_overlay",
+      "address": "0x8014C7D4",
+      "size": 336,
+      "target_sha256": "c4f71e372db6f33ab9fce9e8abb71c32a85638749810806381f52f950f2a1cd5",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0xE84",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8",
+        "SF2Mission_TrainNextNode": "0x8014C524",
+        "SF2Mission_TrainReadNode": "0x8014C488",
+        "EGSMath_VectorModulus": "0x80022A18"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD08, +0x117C."
+    },
+    {
+      "name": "SF2Mission_TrainInterpolate",
+      "scope": "mission_overlay",
+      "address": "0x8014C924",
+      "size": 284,
+      "target_sha256": "1927d61756794a1a557c9b5a790f3ef9510fe42578d05ebcc0fd847871b32b7a",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0xFD4",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002D3A8",
+        "SF2Mission_TrainReadNode": "0x8014C488",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1190.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainAdvancePath",
+      "scope": "mission_overlay",
+      "address": "0x8014CA40",
+      "size": 200,
+      "target_sha256": "b0dea72f7b7e6ede96afb946d93a32d9cf6eceac32ba6a297551871f93ff2798",
+      "source_path": "src/recovered/sf2_train_path.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x10F0",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "SF2Mission_TrainAtNode": "0x8014C580",
+        "SF2Mission_TrainSetupSegment": "0x8014C7D4",
+        "SF2Mission_TrainInterpolate": "0x8014C924",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD28, +0x1274.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainCopyVector",
+      "scope": "mission_overlay",
+      "address": "0x8014CB08",
+      "size": 48,
+      "target_sha256": "52d0bf50214c9e8091149527c50b98cfb5588545c49346acff2bafb10cc7902a",
+      "source_path": "src/recovered/sf2_train_motion.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x11B8",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD5C, +0x1284."
+    },
+    {
+      "name": "SF2Mission_TrainReachedLimit",
+      "scope": "mission_overlay",
+      "address": "0x8014CB38",
+      "size": 32,
+      "target_sha256": "4c48da605104c68a46126cf9addf5e75b8a309f003cfd03a52d846e8e546e45f",
+      "source_path": "src/recovered/sf2_train_motion.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x11E8",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x158C."
+    },
+    {
+      "name": "SF2Mission_TrainHeliVelocity",
+      "scope": "mission_overlay",
+      "address": "0x8014CB58",
+      "size": 984,
+      "target_sha256": "94f14f0f7ec5583112d0fa0ccdee442b31df6f432d7838afa5b7cbd73e4560a5",
+      "source_path": "src/recovered/sf2_train_heli.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x1208",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "SF2Mission_TrainAdvancePath": "0x8014CA40",
+        "SF2Mission_TrainCopyVector": "0x8014CB08",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorGetModulusAndNormalize": "0x80022978",
+        "SF2Mission_TrainAtNode": "0x8014C580",
+        "SF2Mission_TrainReachedLimit": "0x8014CB38"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1738.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainHeliSteer",
+      "scope": "mission_overlay",
+      "address": "0x8014CF30",
+      "size": 1012,
+      "target_sha256": "3f005838a9ce941772cfc7834e2df39cec017ffc9857fdb1f4078acdd0e1d4ee",
+      "source_path": "src/recovered/sf2_train_steer.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x15E0",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "SF2Mission_TrainHeliVelocity": "0x8014CB58",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "PhysicsGobjTriggerRotation": "0x80039954",
+        "PhysicsGobjDampenRotation": "0x80039B24",
+        "EGSGeometryFIX_PointProjectOnPlaneAlongY": "0x80028660",
+        "trainZeroPlane": "0x8014B958"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x628, +0x68C, +0x730.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainCyclePhase",
+      "scope": "mission_overlay",
+      "address": "0x8014D324",
+      "size": 104,
+      "target_sha256": "50af5849529d0ace74a25a0b99a034dfed912d41eca8112e18dcc2a3fcc12585",
+      "source_path": "src/recovered/sf2_train_motion.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x19D4",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1A6C.",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainScale",
+      "scope": "mission_overlay",
+      "address": "0x8014D38C",
+      "size": 28,
+      "target_sha256": "1af124a0ba722356a0e8bf1b3403558f628f42bc02cdf063d81c703884636b6b",
+      "source_path": "src/recovered/sf2_train_motion.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x1A3C",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1A80.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainOscillation",
+      "scope": "mission_overlay",
+      "address": "0x8014D3A8",
+      "size": 68,
+      "target_sha256": "e9fe9380883f2f6a90b5ebc62ba5ad8fbb55bd25bdaeb30f1c3440c40e6dc337",
+      "source_path": "src/recovered/sf2_train_motion.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x1A58",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "SF2Mission_TrainScale": "0x8014D38C",
+        "rsin": "0x800F6574",
+        "SF2Mission_TrainCyclePhase": "0x8014D324"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1AE8, +0x1B00, +0x1B18.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
+      "name": "SF2Mission_TrainApplyOscillation",
+      "scope": "mission_overlay",
+      "address": "0x8014D3EC",
+      "size": 276,
+      "target_sha256": "2f1a3d4e90e2ad1a9552431a2e10985c51a8041808e809e081ba9de51407b870",
+      "source_path": "src/recovered/sf2_train_motion.c",
+      "target_file": "MISSION/TRAIN.OVL",
+      "target_file_sha256": "e9716d194a7e90469df5a011ed6b3a6e1f8bf4315bbeeda46d3e2b8c3148bc07",
+      "target_file_offset": "0x1A9C",
+      "address_role": "nominal_link_anchor_only; TRAIN JALs agree with base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "memset": "0x800F4190",
+        "trainTick": "0x8011F604",
+        "SF2Mission_TrainOscillation": "0x8014D3A8"
+      },
+      "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x6A8.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary outside the owned TRAIN routine, per docs/BYTEMATCH.md."
+      }
+    },
+    {
       "name": "iMoscow3FinishInit",
       "scope": "mission_overlay",
       "address": "0x8014BF50",

@@ -3,6 +3,100 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "CASInitOnceOnly",
+      "scope": "init_overlay",
+      "address": "0x801623B0",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "size": 356,
+      "target_sha256": "d5fdb6b274563cc7a2ec6d2763367926c4979f9b1e4d194791e49c7f43bd4769",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9B38",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/sf2_cas_init_once_only.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gCASActionData": "0x8011F6FC",
+        "gCASAnimData": "0x8011F700",
+        "casActions": "0x800ECA5C",
+        "casAnimations": "0x800EE92C",
+        "gCASAnimDataList": "0x8012C440",
+        "gCASActionDataList": "0x8012C1EC",
+        "gCASAnimSeqList": "0x80113050"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as rounds the isolated .text to 368 bytes. AckVram begins at +0x9C9C."
+      },
+      "evidence": "JAL at INIT +0x49B8 targets the entry after the return and delay slot at +0x9B30 and +0x9B34. The return and delay slot at +0x9C94 and +0x9C98 end immediately before AckVram. The January prototype map names CASInitOnceOnly immediately before AckVram with the same length."
+    },
+    {
+      "name": "EGSLensFlareInitCamera",
+      "scope": "init_overlay",
+      "address": "0x8016705C",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "size": 1088,
+      "target_sha256": "94765f7e83b35331bc3e204444fbb5e80a2fba16ce92b057966ddeec316a1975",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xE7E4",
+      "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "source_path": "src/recovered/sf2_lens_flare_init_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80025AD0",
+        "EGSDisplayBuildPoly4FT": "0x80012A84",
+        "mTextureListIndexes": "0x80116BD0",
+        "mSizeFractions": "0x80116BC0",
+        "mEGSLensFlareParams": "0x80116BF0",
+        "lensFlareLimitX": "0x8013C9C0",
+        "lensFlareLimitY": "0x8013C9D0"
+      },
+      "evidence": "PlayerInit JAL at +0xB868 reaches this entry immediately after EGSLensFlareInitSystem. Return at +0xEC1C and its delay slot precede SYSCameraInit. January prototype map also locates EGSLensFlareInitCamera between these functions with the same size."
+    },
+    {
+      "name": "AnimateTallyScreen",
+      "scope": "title_overlay",
+      "address": "0x8014C6C0",
+      "size": 940,
+      "target_sha256": "ebd4b08296479ced875db623c1058ced435e77a3da6e62dea1510e1fb4cebb62",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0xD70",
+      "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
+      "source_path": "src/recovered/sf2_animate_tally_screen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_80157388": "0x80157388",
+        "D_801578F8": "0x801578F8",
+        "D_80157E68": "0x80157E68",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayBuildLineF": "0x80012C80",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "InterfaceAnimateBorder": "0x800624CC",
+        "InterfaceAnimateGrid": "0x800626AC",
+        "TitleCallee_800621C4": "0x800621C4",
+        "gInterface": "0x80114704",
+        "gTextCamera": "0x8011F9C4",
+        "mData": "0x80158568",
+        "D_80157A58": "0x80157A58",
+        "D_80157AEC": "0x80157AEC",
+        "D_801575B8": "0x801575B8",
+        "D_801575A8": "0x801575A8",
+        "D_80157738": "0x80157738",
+        "D_80157740": "0x80157740",
+        "D_8014BBD8": "0x8014BBD8",
+        "D_8014BC38": "0x8014BC38"
+      },
+      "assembler_flags": [],
+      "address_role": "inferred_runtime_address_from_static_evidence; runtime load base 0x8014B950 derived from in-overlay JAL/J targets; retail identity is target_file plus offset and SHA-256",
+      "evidence": "TITLE +0x1374 JAL targets this entry, between AnimateTwoPlayerScreen and AnimateLevel. The prototype map gives the same 940-byte size.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "The isolated .text rounds to 944 bytes. AnimateLevel starts at +0x111C."
+      }
+    },
+    {
       "name": "PlayerInit",
       "scope": "init_overlay",
       "address": "0x80163D98",

@@ -51,6 +51,33 @@
   ],
   "credited_exact_c": [
     {
+      "name": "CASInitOnceOnly",
+      "file": "BIN/INIT.OVL",
+      "offset": "0x9B38",
+      "size": 356,
+      "sha256": "d5fdb6b274563cc7a2ec6d2763367926c4979f9b1e4d194791e49c7f43bd4769",
+      "source_path": "src/recovered/sf2_cas_init_once_only.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "EGSLensFlareInitCamera",
+      "file": "BIN/INIT.OVL",
+      "offset": "0xE7E4",
+      "size": 1088,
+      "sha256": "94765f7e83b35331bc3e204444fbb5e80a2fba16ce92b057966ddeec316a1975",
+      "source_path": "src/recovered/sf2_lens_flare_init_camera.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
+      "name": "AnimateTallyScreen",
+      "file": "BIN/TITLE.OVL",
+      "offset": "0xD70",
+      "size": 940,
+      "sha256": "ebd4b08296479ced875db623c1058ced435e77a3da6e62dea1510e1fb4cebb62",
+      "source_path": "src/recovered/sf2_animate_tally_screen.c",
+      "manifest": "config/overlay_functions.json"
+    },
+    {
       "name": "PlayerInit",
       "file": "BIN/INIT.OVL",
       "offset": "0xB520",

@@ -839,6 +839,116 @@
         "sha256": "625d6d6ff09b9fa788eb3650814314322b12ebaa7ab6ba20adf38dd819ffe7dd",
         "evidence": "Four adjacent complete native routines [0x58,0x15C), [0x15C,0x258), [0x258,0x300) and [0x300,0x528); each closed-CFG with JR RA and real delay slot; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x528",
+          "end": "0x7D0",
+          "sha256": "4061e18898e3c06f73275ffe91cef1e4fb0aba4d39bfef443d86b72d2c4b0a8b",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x9AC."
+        },
+        {
+          "start": "0x7D0",
+          "end": "0x954",
+          "sha256": "eb23c2d971ac2fbf99493931c7e5ba4c9c02e87712f21c84ec5b3d435d063a76",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xB10."
+        },
+        {
+          "start": "0x954",
+          "end": "0xB38",
+          "sha256": "4662b81dd093b2507709ca6be356487602ab9541006d0634ad57176ec4915f24",
+          "evidence": "Complete TRAIN helicopter dispatcher ending JR RA and delay slot; MAIN gDispatchFunctions[106] at 0x8010C57C binds 0x8014C2A4."
+        },
+        {
+          "start": "0xB38",
+          "end": "0xBD4",
+          "sha256": "b5c047cdf4758fbb39c26fd407abcb8451c4bd9d66175e986dc8bcca4af17d1d",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xF04, +0xF18, +0x107C."
+        },
+        {
+          "start": "0xBD4",
+          "end": "0xC30",
+          "sha256": "7ced6a5dcbf8c2344de449ac65300118c421dc24ff999a79ed1f6b352052f2b6",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xEE0."
+        },
+        {
+          "start": "0xC30",
+          "end": "0xCE8",
+          "sha256": "2eced2d453a9778f6bcf10fce9b0c6b2bf8bad1c193ebc741534ba6ac7a07f96",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1164, +0x1570."
+        },
+        {
+          "start": "0xCE8",
+          "end": "0xE84",
+          "sha256": "fb4a97c55e89665550c12c7e16abea035a5908694062fc9c10b08aab2f7b08d5",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x80C."
+        },
+        {
+          "start": "0xE84",
+          "end": "0xFD4",
+          "sha256": "c4f71e372db6f33ab9fce9e8abb71c32a85638749810806381f52f950f2a1cd5",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD08, +0x117C."
+        },
+        {
+          "start": "0xFD4",
+          "end": "0x10F0",
+          "sha256": "1927d61756794a1a557c9b5a790f3ef9510fe42578d05ebcc0fd847871b32b7a",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1190."
+        },
+        {
+          "start": "0x10F0",
+          "end": "0x11B8",
+          "sha256": "b0dea72f7b7e6ede96afb946d93a32d9cf6eceac32ba6a297551871f93ff2798",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD28, +0x1274."
+        },
+        {
+          "start": "0x11B8",
+          "end": "0x11E8",
+          "sha256": "52d0bf50214c9e8091149527c50b98cfb5588545c49346acff2bafb10cc7902a",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD5C, +0x1284."
+        },
+        {
+          "start": "0x11E8",
+          "end": "0x1208",
+          "sha256": "4c48da605104c68a46126cf9addf5e75b8a309f003cfd03a52d846e8e546e45f",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x158C."
+        },
+        {
+          "start": "0x1208",
+          "end": "0x15E0",
+          "sha256": "94f14f0f7ec5583112d0fa0ccdee442b31df6f432d7838afa5b7cbd73e4560a5",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1738."
+        },
+        {
+          "start": "0x15E0",
+          "end": "0x19D4",
+          "sha256": "3f005838a9ce941772cfc7834e2df39cec017ffc9857fdb1f4078acdd0e1d4ee",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x628, +0x68C, +0x730."
+        },
+        {
+          "start": "0x19D4",
+          "end": "0x1A3C",
+          "sha256": "50af5849529d0ace74a25a0b99a034dfed912d41eca8112e18dcc2a3fcc12585",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1A6C."
+        },
+        {
+          "start": "0x1A3C",
+          "end": "0x1A58",
+          "sha256": "1af124a0ba722356a0e8bf1b3403558f628f42bc02cdf063d81c703884636b6b",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1A80."
+        },
+        {
+          "start": "0x1A58",
+          "end": "0x1A9C",
+          "sha256": "e9fe9380883f2f6a90b5ebc62ba5ad8fbb55bd25bdaeb30f1c3440c40e6dc337",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1AE8, +0x1B00, +0x1B18."
+        },
+        {
+          "start": "0x1A9C",
+          "end": "0x1BB0",
+          "sha256": "2f1a3d4e90e2ad1a9552431a2e10985c51a8041808e809e081ba9de51407b870",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x6A8."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
