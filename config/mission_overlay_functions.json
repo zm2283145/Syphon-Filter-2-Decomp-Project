@@ -3,6 +3,81 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_VEH_1358",
+      "scope": "mission_overlay",
+      "address": "0x80181358",
+      "size": 2892,
+      "target_sha256": "c35e8edb6f9419a8c753075c4c2dfe1d81b8d77d638730b8129dd7e8a3dfc220",
+      "source_path": "src/recovered/bnr_obj_veh_drive.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x1358",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div",
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_1308"
+      ],
+      "linker_symbols": {
+        "sf2_level_index": "0x8012B02C",
+        "LevelGetPathInfo": "0x8002D3A8",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "OBJ_VEH_1308": "0x80181308",
+        "ratan2": "0x800F02AC",
+        "EGSGeometryFIX_VectorGetAngleFromXZPlane": "0x8002789C",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "rsin": "0x800F6574",
+        "EGSGeometry_PointProjectOnPlane": "0x80027DE4",
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "GameSysRequestMove": "0x8002CA80",
+        "PathSetPositionToPoint": "0x80039D10"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "Complete OBJ_VEH path motion routine at +0x1358, entered by BAL at +0x11F8. No writes to the reserved module base.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary. The following retail instruction belongs to OBJ_VEH_1EA4."
+      }
+    },
+    {
+      "name": "OBJ_SNOW_07B4",
+      "scope": "mission_overlay",
+      "address": "0x801807B4",
+      "size": 1616,
+      "target_sha256": "759c65ab4c341387406183de4948d5afebbbfaa84fd090a63ec70b871ab8cc52",
+      "source_path": "src/recovered/bnr_obj_snow_update.c",
+      "target_file": "BNR/OBJ_SNOW.BNR",
+      "target_file_sha256": "f76ec69e18b42988e8592976484acad31a86cdf3dce3ef766e14f98a29ee54e4",
+      "target_file_offset": "0x7B4",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--module-base-symbols=OBJ_SNOW_D_0E50"
+      ],
+      "linker_symbols": {
+        "particleWeatherZOffset": "0x800773FC",
+        "gPlayerInfo": "0x8012A574",
+        "targetDistanceLimit": "0x8011F634",
+        "particleInHotboxCounter": "0x8011F824",
+        "OBJ_SNOW_D_0E50": "0x80180E50",
+        "particleWind": "0x801332FC",
+        "cosTable": "0x8013330C",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "_gp": "0x80180000"
+      },
+      "evidence": "OBJ_SNOW.BNR BAL at +0x6C targets this final routine after +0x774. The only s7 reference loads the wind flag at +0xE50.",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ]
+    },
+    {
       "name": "OBJ_SCEN_05C0",
       "scope": "mission_overlay",
       "address": "0x801805C0",
