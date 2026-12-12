@@ -39,9 +39,9 @@ class RegionalMissionTests(unittest.TestCase):
                                           self.version, m.expected(self.full))
         self.assertEqual(report["measures"]["matched_code"], "130152")
         self.assertEqual(report["measures"]["matched_functions"], 289)
-        self.assertEqual(report["measures"]["matched_data"], "5704")
-        self.assertEqual(report["categories"][2]["measures"]["matched_data"], "5704")
-        self.assertGreater(int(report["measures"]["total_data"]), 5704)
+        self.assertEqual(report["measures"]["matched_data"], "7784")
+        self.assertEqual(report["categories"][2]["measures"]["matched_data"], "7784")
+        self.assertEqual(int(report["measures"]["total_data"]), 11852)
         with self.assertRaises(ValueError):
             m.overlay_report.project({"units": [], "categories": []}, self.inv,
                                      self.version, m.expected(self.full[:-1]))
@@ -51,7 +51,7 @@ class RegionalMissionTests(unittest.TestCase):
         self.assertEqual(m.allocation(rain), [(0x3D4, 0x458), (0x4B8, 0xC18)])
 
     def test_mission_data_bindings_and_unowned_targets(self):
-        data = self.full[len(self.rows):]
+        data = [r for r in self.full if "section" in r and r["target_file"].startswith("MISSION/")]
         self.assertEqual(len(data), 41)
         source = next(r for r in data if r["name"] == "Moscow3Fog")
         address = int(source["address"], 16)
@@ -83,6 +83,36 @@ class RegionalMissionTests(unittest.TestCase):
             m.mission_data.check(data, bytes(12), None, None)
         with self.assertRaises(ValueError):
             m.mission_data.check(data, payload, None, {data["target_file"]: payload})
+
+    def test_standalone_data_is_complete_and_excludes_the_sdk_tail(self):
+        owners = {r["name"]: r for r in self.full if r["target_file"].startswith("BIN/")}
+        self.assertEqual(len(owners), 24)
+        self.assertEqual(sum(r["size"] for r in owners.values()), 2080)
+        for name, size in (("mMpModelFilenames", 112), ("mTitleModeMovies", 244),
+                           ("movieGlobals", 84), ("movieFrameLimits", 8)):
+            self.assertEqual(owners[name]["size"], size)
+        frame = owners["movieFrameLimits"]
+        key = ("standalone", frame["target_file_sha256"], "data",
+               int(frame["target_file_offset"], 16) + 8)
+        self.assertEqual(self.units[key][0], 4068)
+        directory = owners["mFilenameArray"]
+        self.assertEqual(int(directory["external_symbols"]["mFileList"], 16),
+                         int(owners["mTitleCheatKeys"]["address"], 16) + 48)
+
+    def test_standalone_objects_reject_partial_owners_and_overlaps(self):
+        for path in ("BIN/TITLE.OVL", "BIN/MOVIE.OVL"):
+            data = copy.deepcopy(self.inv)
+            group = data["standalone"][path]
+            payload = group["payloads"][group["builds"][self.version]]
+            payload["initialized_objects"][2]["size"] -= 4
+            with self.assertRaises(ValueError):
+                m.overlay_report.plan(data, self.version)
+        data = copy.deepcopy(self.inv)
+        group = data["standalone"]["BIN/MOVIE.OVL"]
+        payload = group["payloads"][group["builds"][self.version]]
+        payload["confirmed_data"]["start"] -= 4
+        with self.assertRaises(ValueError):
+            m.overlay_report.plan(data, self.version)
 
     def test_overlap_and_missing_coverage(self):
         for rows in (self.rows[:-1], self.rows + self.rows[:1],

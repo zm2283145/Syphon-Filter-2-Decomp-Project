@@ -25,6 +25,7 @@ from match_shared import (alignment_pad_ok, compile_function, linker_script, rda
 from overlay_progress import mission_functions
 import overlay_report
 import mission_data
+import standalone_data
 
 LEDGER = HERE / "mission_matches.json"
 OUTPUT = ROOT / "local/build/regional-mission"
@@ -173,10 +174,14 @@ def full_rows(build, inventory):
     code = expand(build, inventory)
     plan, _ = overlay_report.plan(inventory, build["version"])
     objects = load(ROOT / "config/overlay_data_objects.json")
-    return code + mission_data.expand(code, plan, objects)
+    rows = (code + mission_data.expand(code, plan, objects)
+            + standalone_data.expand(build, inventory, objects))
+    if len({r["name"] for r in rows}) != len(rows):
+        raise ValueError("Duplicate regional overlay owner")
+    return rows
 
 
-def retail_files(build, inventory, images):
+def retail_files(build, inventory, images, *, include_standalone=False):
     from overlay_inventory import disc_payloads, image_path
     version = build["version"]
     pending = placements(inventory, version)
@@ -199,14 +204,20 @@ def retail_files(build, inventory, images):
             raise ValueError(f"{version}: logical payload differs: {file}")
 
     for disc in (1, 2):
-        disc_payloads(image_path(images, build, disc), build, disc, inventory["standalone"], observe)
+        resident = disc_payloads(image_path(images, build, disc), build, disc, inventory["standalone"], observe)
+        if include_standalone:
+            for name, data in resident.items():
+                if files.setdefault("BIN/" + name, data) != data:
+                    raise ValueError(f"{version}: standalone copies differ for {name}")
     if pending:
         raise ValueError(f"{version}: missing mission/BNR copies")
     units, _ = overlay_report.plan(inventory, version)
     by_hash = {sha(data): data for data in files.values()}
     for (kind, key, section, start), (size, pin) in units.items():
-        if kind in ("mission", "bnr") and sha(by_hash[key][start:start + size]) != pin:
+        if (include_standalone or kind != "standalone") and sha(by_hash[key][start:start + size]) != pin:
             raise ValueError(f"{version}: reviewed {section} hash differs: {key}")
+    if include_standalone:
+        standalone_data.verify_retail(build, inventory, files)
     return files
 
 
@@ -292,13 +303,15 @@ COMPILERS = {
 
 
 def binding(build, inventory, rows):
-    inputs = ("src/data/overlay/mission_ids.h",
+    inputs = ("src/data/overlay/mission_ids.h", "regional/standalone_data.py",
+              "config/overlay_functions.json", "config/movie_data_globals.json",
               "config/matching_toolchain.json", "tools/maspsx_adapter.py", "tools/match_shared.py",
               "tools/bnr_storage.py", "tools/build_progress.py", "tools/elf32.py",
               "config/mission_overlay_scope.json", "config/overlay_data_objects.json",
               "tools/match_overlay_data.py", "tools/overlay_progress.py", "regional/mission_data.py",
               "include/sf/recovered.h", "include/sf/psx_inline.h", "regional/mission_matches.py")
     paths = [ROOT / path for path in inputs] + sorted((ROOT / "tools/ps1_compat").glob("*.h"))
+    paths.extend(ROOT / f"config/title_{stem}_data.json" for stem, _, _ in standalone_data.TITLE_OBJECTS)
     paths.extend(ROOT / r["source_path"] for r in rows if "section" in r and "owner" not in r)
     return {"version": build["version"], "exe": build["executable_sha256"],
             "rows_sha256": digest(rows), "ledger_sha256": digest(load(LEDGER)),
@@ -375,7 +388,7 @@ def verify(builds, retail=False, images=ROOT / "local/build/pal-overlay-images")
     if retail and sha((ROOT / "local/toolchain/objdiff-cli").read_bytes()) != load(
             ROOT / "config/matching_toolchain.json")["objdiff"]["linux"]["sha256"]:
         raise ValueError("Unexpected regional objdiff tool")
-    targets = {b["version"]: retail_files(b, inventory, images) for b in builds} if retail else {}
+    targets = {b["version"]: retail_files(b, inventory, images, include_standalone=True) for b in builds} if retail else {}
     tasks = [(list(zip(selected, group)), targets) for group in zip(*code.values(), strict=True)]
     with ThreadPoolExecutor(int(os.environ.get("SF_REGIONAL_JOBS", "4"))) as pool:
         list(pool.map(link_task, tasks))

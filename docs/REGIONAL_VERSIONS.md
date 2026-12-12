@@ -147,8 +147,9 @@ nor their range comparisons add or alter any regional ByteMatch credit.
 ## Matched regional missions and BNR code
 
 Each PAL build now has 289 exact routines covering 35,872 mission OVL
-bytes and 94,280 BNR bytes. Of 9,928 reviewed overlay data bytes,
-5,704 mission bytes match C and 4,224 standalone bytes remain target-only.
+bytes and 94,280 BNR bytes. Of 11,852 reviewed overlay data bytes,
+5,704 mission bytes and 2,080 standalone bytes match C. The remaining
+4,068 bytes of MOVIE stay target-only.
 The mission ledger in `regional/mission_matches.json` pins
 the US source body and manifest row, regional module hashes, link symbols
 and allocation hashes. Three sets of bindings cover the nine builds.
@@ -171,6 +172,21 @@ the six pointers in each MOSCOW mesh through the linker. The ARENA1 switch
 table comes from the same linked ELF as `MultiPlayerWpnSnd`. Every payload
 is checked against its own hashes and, in retail mode, its own bytes.
 The report excludes alignment tails and counts repeated placements once.
+
+The PAL standalone verifier checks the identity words of MENU, MOVIE and
+TITLE. It rebuilds 84 bytes of MOVIE globals and the two four-byte frame
+bounds used by movieGetFrameFromStream. It excludes the following alignment
+and library data from source credit. TITLE now owns all 28 filename pointers
+and 18 other complete objects. The PAL layout adds one startup descriptor
+and pointer, and iSetupMpPlayer at +0xA03C uses a 50-byte handicap string
+stride. The 15 directory pointers target successive 40-byte records in BSS
+at +0xB858. Neither the storage nor the card icons receive data credit.
+
+The two TITLE mode tables resolve callback addresses using regional routine
+entries and ten independently bounded code ranges in regional/standalone_data.py.
+The ranges give linker destinations only. Both discs must have identical
+standalone payloads. Every object is linked at its regional address and
+compared with its own reviewed range.
 
 Per-build provenance binds the reviewed ranges to the inventory and records
 the unclassified byte counts by standalone OVL, mission OVL and BNR.
@@ -256,7 +272,7 @@ constant per-run shifts from US (SCES_022.85: +0x8C, +0x1C8, +0xC4).
   and its binding to the manifest, scope and every credited source body.
 
 Reviewed mission and BNR code is rebuilt by `regional/mission_matches.py`.
-The same command checks the reviewed mission data.
+The same command checks the reviewed mission and standalone data.
 Ranges without adequate boundary evidence remain outside the denominators.
 
 ## Commands

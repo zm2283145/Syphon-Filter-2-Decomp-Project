@@ -29,10 +29,22 @@ def plan(inventory, version):
     for path, group in standalone.items():
         digest = group["builds"][version]
         payload = group["payloads"][digest]
-        unclassified["standalone", digest] = (payload["prefix_unclassified"]["size"]
-                                                + payload["suffix_unclassified"]["size"])
+        code = payload["code"]
+        cursor = code["start"] + code["size"]
+        spans = []
+        if "initialized_objects" in payload:
+            from standalone_data import ranges
+            spans.extend(ranges(path, payload))
         if span := payload.get("confirmed_data"):
+            spans.append(span)
+        for span in spans:
+            start, end = span["start"], span["start"] + span["size"]
+            if end > code["start"] and start < cursor:
+                raise ValueError(f"{version}: standalone data overlaps code or another object")
+            cursor = max(cursor, end)
             add("standalone", digest, "data", span, payload["size"])
+        unclassified["standalone", digest] = (
+            payload["size"] - code["size"] - sum(span["size"] for span in spans))
 
     extents = {}
     for layout in mission["discs"][version]:
@@ -122,13 +134,19 @@ def measures(units):
 def project(report, inventory, version, matched=None):
     units, _ = plan(inventory, version)
     projected = list(matched or [])
+    initialized = set()
+    for group in inventory["standalone"].values():
+        digest = group["builds"][version]
+        for span in group["payloads"][digest].get("initialized_objects", []):
+            initialized.add((digest, span["start"]))
     if matched is not None:
-        expected = sum(size for (kind, _, section, _), (size, _) in units.items()
-                       if kind == "mission" and section == "data")
+        expected = sum(size for (kind, key, section, offset), (size, _) in units.items()
+                       if section == "data" and (kind == "mission" or (key, offset) in initialized))
         if sum(int(unit["measures"].get("matched_data", 0)) for unit in projected) != expected:
-            raise ValueError(f"{version}: incomplete mission data projection")
+            raise ValueError(f"{version}: incomplete overlay data projection")
     for (family, digest, section, start), (size, _) in sorted(units.items()):
-        if matched is not None and (section == "code" or family == "mission"):
+        if matched is not None and (section == "code" or family == "mission"
+                                    or (digest, start) in initialized):
             continue
         category = f"{family}_overlay_code" if section == "code" else "regional_overlay_data"
         unit = {"name": f"{PREFIX}{family}_{digest}_{section}_{start:05X}",

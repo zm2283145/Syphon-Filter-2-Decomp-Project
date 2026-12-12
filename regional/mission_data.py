@@ -99,7 +99,8 @@ def verify(selected, targets, output, pool):
         cache = {}
         for version, row in group:
             key = (row["name"], row["address"], row["section"], row["size"],
-                   tuple(sorted(row["symbols"].items())))
+                   tuple(sorted(row["symbols"].items())),
+                   tuple(sorted(row["external_symbols"].items())))
             if key not in cache:
                 built = link_object(row, folder / row["address"], assembly, obj)
                 cache[key] = built[row["name"]]

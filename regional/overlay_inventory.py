@@ -27,7 +27,7 @@ def fingerprint(data):
     return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def standalone_payload(path, scope, expected_size, anchors):
+def standalone_payload(path, scope, expected_size, anchors, *, pal=False):
     data = path.read_bytes()
     full = fingerprint(data)
     if full != {"size": expected_size, "sha256": scope["file_sha256"]}:
@@ -45,6 +45,9 @@ def standalone_payload(path, scope, expected_size, anchors):
         result["confirmed_data"] = confirmed
         tail_start += confirmed["size"]
     result["suffix_unclassified"] = {"start": tail_start, **fingerprint(data[tail_start:])}
+    if pal and path.name in ("MENU.OVL", "MOVIE.OVL", "TITLE.OVL"):
+        from standalone_data import classify
+        return {**full, **classify("BIN/" + path.name, data, result)}
     return result
 
 
@@ -92,7 +95,7 @@ def standalone_inventory():
     def add(version, directory, scope, size):
         file = scope["file"]
         row = inventory[file]
-        payload = standalone_payload(directory / file, scope, size, anchors)
+        payload = standalone_payload(directory / file, scope, size, anchors, pal=version != US)
         digest = payload.pop("sha256")
         previous = row["payloads"].setdefault(digest, payload)
         if previous != payload:
@@ -326,6 +329,7 @@ def disc_payloads(image, build, disc_number, standalone, observe):
                 observe("fog_overlay", path, name, data, logical)
         if not fogs:
             raise ValueError(f"{image.name}: no FOGs in disc inventory")
+        return resident
     finally:
         disc.f.close()
 
