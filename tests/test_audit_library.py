@@ -13,6 +13,14 @@ class LibraryAuditTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertGreater(checked, 2000)
 
+    def test_movie_private_helpers_are_covered_by_libpress(self):
+        rows = A.load("library_placements.json")["targets"]["BIN/MOVIE.OVL"]
+        placed = [(int(p["start"], 16), int(p["end"], 16), p["module"])
+                  for p in rows if p["module"] == "LIBPRESS.LIB:LIBPRESS/DecDCToutCallback"]
+        self.assertEqual([(s, e) for s, e, _ in placed], [(0x14CC, 0x18C0)])
+        helpers = [("a", 0x15E0, 144), ("b", 0x1670, 140), ("c", 0x183C, 124)]
+        self.assertEqual(len(A.overlaps(helpers, placed)), 3)
+
     def test_placement_is_relocation_aware(self):
         module = [0x27BDFFE8, 0xAFBF0010, 0x0C000000, 0x00000000, 0x8FBF0010, 0x27BD0018,
                   0x03E00008, 0x00000000] * 2

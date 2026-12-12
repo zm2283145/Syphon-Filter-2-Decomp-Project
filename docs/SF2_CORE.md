@@ -4913,3 +4913,16 @@ The 1,900 unchanged MAIN units were reused; report generation rechecked
 every credited target and base ELF. ByteMatch now credits 599,644 MAIN
 code bytes and 763,368 overall code bytes. SF1 main b181528 has 1,617
 exact functions, 44 SF2 byte hits, and no new match.
+
+### Round 128 MOVIE ownership correction
+
+PsyQ 4.4 LIBPRESS exports DecDCToutCallback at module text offset 0x29C.
+The complete symbol span through 0x690 includes private decoder helpers.
+The 1,012 bytes match MOVIE [0x14CC,0x18C0) after resolving 84 patches
+with section bases 0x80142180, 0x80143380 and 0x80146730 (sections
+0xF001 through 0xF003), DMACallback at 0x800F4C20 and printf at
+0x800F41A0. Earlier module code differs, so a whole-module scan missed
+this span. The local audit now also places that symbol in MOVIE, and the
+recorded placement protects it in CI. The C reconstructions at 0x15E0,
+0x1670 and 0x183C remain historical references. They contribute no game
+credit, reducing the previous MOVIE total by 408 bytes.

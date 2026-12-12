@@ -10,6 +10,8 @@ Local mode (PsyQ 4.4 LIB directory in SF_PSYQ_LIB or --lib, retail inputs under 
   * every whole PsyQ module .text of 64 bytes or more is placed byte-level in every target,
     relocation-aware (relocated words keep only their instruction bits, KEEP masks as in
     tools/match_sdk.py); a credited row overlapping a placement fails;
+  * the complete DecDCToutCallback symbol span is also placed in MOVIE, where
+    only the tail of the PsyQ 4.4 LIBPRESS module matches;
   * a row whose retail body equals the start of a library routine of the same name fails;
   * a row of 32 bytes or more whose whole body equals a whole library routine of another name
     fails when every call in that library routine reaches the retail address of its callee in
@@ -212,6 +214,12 @@ def scan(lib_dir):
         data = (ROOT / path).read_bytes()[base:]
         raw = words(data)
         found = placements(raw, modules)
+        if target == 'BIN/MOVIE.OVL':
+            # Includes private helpers after the last exported LIBPRESS symbol.
+            # The earlier part of this module differs in the retail overlay.
+            tail = [(label, w, mask) for label, _, w, mask, _ in routines
+                    if label == 'LIBPRESS.LIB:LIBPRESS/DecDCToutCallback']
+            found = sorted(found + placements(raw, tail))
         record['targets'][target] = [{'module': m, 'start': f'0x{s + load_address:X}', 'end': f'0x{e + load_address:X}'}
                                      for s, e, m in found]
         checked += len(rows)
@@ -249,7 +257,7 @@ def main():
         if args.write:
             RECORD.write_text(json.dumps({
                 'schema_version': 1,
-                'method': 'tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware; '
+                'method': 'tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback span in MOVIE; '
                           'MAIN coordinates are RAM addresses, every other target uses file offsets',
                 'targets': record['targets']}, indent=2) + '\n', encoding='utf-8')
             errors = ci_errors(record)[0]

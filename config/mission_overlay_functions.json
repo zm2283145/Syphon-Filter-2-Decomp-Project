@@ -3,6 +3,32 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "iMoscow3FinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014BF50",
+      "size": 236,
+      "target_sha256": "4df490ba77b59700380e2f6190d17e0af45f626a0b125ac468b892dd124aad64",
+      "source_path": "src/recovered/mission_moscow3_finish_init.c",
+      "target_file": "MISSION/MOSCOW3.OVL",
+      "target_file_sha256": "52aa913cdb7ad7704439039133e0f81256b7dc660aa0fc3962a540b96777eaf4",
+      "target_file_offset": "0x600",
+      "address_role": "nominal_link_anchor_only; supported by a same-module entry reference; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mMoscow3ActorIndex": "0x8014CAA2",
+        "numRemainingLights": "0x8014CAA0",
+        "mMoscow3Lights": "0x8014CA78",
+        "npcSetupHooks": "0x80077658",
+        "SF2Mission_Moscow3RestoreLightTarget": "0x8014BA68",
+        "SF2Mission_Moscow3ChooseLight": "0x8014BCF0"
+      },
+      "evidence": "Moscow3Init at +0x6EC installs +0x600 as gLevelSpecificFinishGobjInitCallback. The preceding +0x3A0 hook ends at +0x600. This callback installs both +0x118 and +0x3A0 via npcSetupHooks and returns at +0x6E4 with its delay slot at +0x6E8.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "GNU as zero fill to the 16-byte boundary. Moscow3Init owns the following retail bytes at +0x6EC."
+      }
+    },
+    {
       "name": "SF2Mission_ColoFireDispatch",
       "scope": "mission_overlay",
       "address": "0x8014BC54",

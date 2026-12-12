@@ -4,6 +4,28 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "__relocDispatch",
+      "scope": "main_core",
+      "address": "0x8002A094",
+      "size": 192,
+      "target_sha256": "cd6087b849f9356cf3ae867a6aa777b5a1c3c485082849f8584d8e340c478556",
+      "source_path": "src/recovered/sf2_reloc_dispatch.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=levelLoadHeader"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "moduleFormat": "0x8011EE84",
+        "levelLoadHeader": "0x8011F598",
+        "sprintf": "0x800F045C",
+        "EGSHogGetBlockByName": "0x80026E00"
+      },
+      "evidence": "SYSRelocInit ends at this entry and iSysDisplayWindows starts at 0x8002A154. The MAIN __reloc trampoline loads this address into t0. The dispatcher looks up %s.BNR in the level HOG on first use, sets bit zero and passes the resolved module base in s7 to the indirect call."
+    },
+    {
       "name": "iGameCameraKeepTargetInView",
       "scope": "main_core",
       "address": "0x80033410",

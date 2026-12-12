@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "method": "tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware; MAIN coordinates are RAM addresses, every other target uses file offsets",
+  "method": "tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback span in MOVIE; MAIN coordinates are RAM addresses, every other target uses file offsets",
   "targets": {
     "MAIN": [
       {
@@ -432,6 +432,11 @@
     "BIN/INIT.OVL": [],
     "BIN/MENU.OVL": [],
     "BIN/MOVIE.OVL": [
+      {
+        "module": "LIBPRESS.LIB:LIBPRESS/DecDCToutCallback",
+        "start": "0x14CC",
+        "end": "0x18C0"
+      },
       {
         "module": "LIBMCRD.LIB:USERFUNC",
         "start": "0x30B0",
