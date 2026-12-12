@@ -40158,6 +40158,37 @@
       "evidence": "Relocation-masked SF3 match: the SF3 decomp's exact iMovementGobjUpdateParentChildRotation (SF3 retail 0x80069A10, 640 bytes) differs from SF2 retail 0x800675B0 only in relocated calls and data addresses, decoded from the SF2 bytes. Ported C rebuilds all 640 SF2 retail bytes."
     },
     {
+      "name": "HotboxCallback",
+      "scope": "main_core",
+      "address": "0x800A4C60",
+      "size": 1980,
+      "target_sha256": "672842ed0bcc41414250c6c386fc4e2ec5ca670783434747a20513c899f5f35a",
+      "source_path": "src/recovered/sf2_hotbox_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gbfHotboxOn": "0x8011F254",
+        "gLevelReady": "0x8011F628",
+        "gMissionFailed": "0x8011F640",
+        "D_8011F68C": "0x8011F68C",
+        "SysPostMessage": "0x8002AC88",
+        "CASRequestAction": "0x80042CF4",
+        "NPCEnableGenerator": "0x80080F3C",
+        "CollisionGobjSetLowCeilingBox": "0x80091B2C",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005633C"
+      },
+      "rdata_address": "0x8010ABD0",
+      "rdata_sha256": "227482289667abbfdec83ff0ea6f96ad88b0ba8b2bbc00ff2c96475c525a0a48",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Isolated GNU as fill only; retail HotboxIDMatchToObjectID starts immediately at 0x800A541C."
+      },
+      "sf2_prototype_address": "0x800A2F44",
+      "sf2_prototype_size": 1980,
+      "evidence": "January SYPHON.MAP HotboxCallback through HotboxIDMatchToObjectID at 0x800A3700. Direct retail call at 0x8009838C, both boundaries after jr ra/nop. No external code branches into the body: 0x800C4718 is in the excluded player-animation HOG. Independent SF2 C reproduces the two 8-entry dispatch tables already owned by MainRdataJtbl_8010ABD0."
+    },
+    {
       "name": "HotboxIDMatchToObjectID",
       "scope": "main_core",
       "address": "0x800A541C",
