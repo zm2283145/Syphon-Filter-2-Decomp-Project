@@ -354,11 +354,17 @@ def mission_data_units(overlay, objects):
         rows.sort(key=lambda row: int(row["file_offset"], 16))
     units = []
     previous = 0
+    code = mission_code_intervals(overlay)
+    first = min(lo for _, lo, _ in code)
+    last = max(hi for _, _, hi in code)
     for index, interval in enumerate(ranges):
         start, end = int(interval["start"], 16), int(interval["end"], 16)
-        if ((index == 0 and (start, end) != (0, 4))
-                or not previous <= start < end <= overlay["file_size"]
-                or any(start < hi and lo < end for _, lo, hi in mission_code_intervals(overlay))):
+        kind = interval.get("section", "data")
+        if ((index == 0 and (start, end, kind) != (0, 4, "data"))
+                or kind not in ("rdata", "data")
+                or (kind == "rdata" and end > first)
+                or (index and kind == "data" and start < last)
+                or not previous <= start < end <= overlay["file_size"]):
             raise ValueError(f"Invalid mission data interval: {filename}")
         previous = end
         suffix = f"_{start:05X}" if index else ""
@@ -370,8 +376,8 @@ def mission_data_units(overlay, objects):
             source = Path(row["source_path"])
             address = int(info["load_address"], 16) + start
             labels = [int(value, 16) for value in row["symbols"].values()]
-            if (section["section"] != "data" or int(section["start"], 16) != start
-                    or int(section["end"], 16) != end or row["section"] != "data" or "parts" in row
+            if (section["section"] != kind or int(section["start"], 16) != start
+                    or int(section["end"], 16) != end or row["section"] != kind or "parts" in row
                     or int(row["file_offset"], 16) != start or row["size"] != end - start
                     or row["target_sha256"] != interval["sha256"]
                     or int(row["address"], 16) != address or address not in labels

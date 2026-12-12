@@ -59,14 +59,49 @@ class MissionIdentityTests(unittest.TestCase):
             if overlay["id"] not in expected:
                 continue
             with self.subTest(module=overlay["id"]):
-                identity, data = mission_data_units(overlay, self.objects)
+                identity, *rest = mission_data_units(overlay, self.objects)
+                data = rest[-1]
                 self.assertEqual((identity["file_offset"], identity["size"]), (0, 4))
                 self.assertEqual((data["file_offset"], data["size"]), expected[overlay["id"]])
                 self.assertTrue(data["recovered"])
                 self.assertEqual(data["manifest"], "overlay_data")
-                self.assertEqual(data["target_sha256"], overlay["additional_data"][0]["sha256"])
+                self.assertEqual(data["target_sha256"], overlay["additional_data"][-1]["sha256"])
                 targets = mission_data_units(overlay, {"files": {}, "objects": []})
-                self.assertEqual([unit["recovered"] for unit in targets], [False, False])
+                self.assertEqual([unit["recovered"] for unit in targets], [False] * (len(rest) + 1))
+
+    def test_mission_constants_exclude_alignment_and_bss(self):
+        expected = {
+            "AIRBASEX": [(0x28, 32)],
+            "ARENA1": [(0x28, 17), (0x3C, 3), (0xFE8, 112)],
+            "COLO": [(0x28, 16), (0xFA0, 16), (0xFB0, 16)],
+            "DISCO": [(0x28, 48)],
+            "GARAGE": [(0x28, 20), (0xFB0, 24)],
+            "HWAY": [(0x28, 4), (0x18F0, 4)],
+            "TRAIN": [(8, 80), (0x1BB0, 12)],
+            "TRAIN2": [(0x28, 16), (0x2B8, 12)],
+        }
+        modules = {o["id"]: o for o in mission_scopes()}
+        for name, ranges in expected.items():
+            with self.subTest(module=name):
+                overlay = modules[name]
+                units = mission_data_units(overlay, self.objects)[1:]
+                self.assertEqual([(u["file_offset"], u["size"]) for u in units], ranges)
+                for unit, interval in zip(units, overlay["additional_data"]):
+                    self.assertTrue(unit["recovered"])
+                    self.assertEqual(unit["target_sha256"], interval["sha256"])
+
+    def test_rejects_wrong_section_or_order(self):
+        module = copy.deepcopy(self.overlay)
+        module["additional_data"][0]["section"] = "data"
+        with self.assertRaises(ValueError):
+            mission_data_units(module, {"files": {}, "objects": []})
+        module = copy.deepcopy(self.overlay)
+        module["additional_data"].reverse()
+        with self.assertRaises(ValueError):
+            mission_data_units(module, self.objects)
+        self.info["sections"][1]["section"] = "data"
+        with self.assertRaises(ValueError):
+            mission_data_units(self.overlay, self.objects)
 
     def test_rejects_overlapping_or_misbound_mission_data(self):
         module = copy.deepcopy(next(o for o in mission_scopes() if o["id"] == "MOSCOW2"))

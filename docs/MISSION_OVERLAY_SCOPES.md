@@ -122,6 +122,19 @@ checks the complete module size/hash at its canonical extracted input path.
 and report generation. Only an exact source-built unit gets report credit; gaps
 remain target-only. Missions are never passed off as TITLE.
 
+## Additional initialized objects in round 146
+
+Fifteen source-built objects add 320 bytes across AIRBASEX, ARENA1,
+COLO, DISCO, GARAGE, HWAY, TRAIN and TRAIN2. The scope pins each range,
+its retail references and the matching prototype evidence. The two COLO
+shake vectors have separate names and extents in both maps. Both complete
+prototype pairs match the 32 retail bytes. The first has a prototype
+reference but no known surviving retail reference. Retail +0xB88 selects
+the second vector. HWAY's index is read at +0x15F4 before increment or
+reset. Its four-byte successor and the trailing words after both wind
+vectors remain unclaimed. The GARAGE path has two 12-byte records with
+internal padding. ARENA1 format strings end at their terminators.
+
 ## GARAGE zero-gated flag setter
 
 The complete 6,144-byte module hash is

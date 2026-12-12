@@ -201,6 +201,24 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "colo$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x38",
+          "evidence": "SF2Mission_ColoFireDispatch copies a full direction vector from +0x28 via +0x43C, including the fourth load at +0x458."
+        },
+        {
+          "section": "data",
+          "start": "0xFA0",
+          "end": "0xFB0",
+          "evidence": "Both prototype maps bound mCaveinShakeVector1 between the start of .data and mCaveinShakeVector2. Both prototype modules match the complete 32-byte retail pair. No independent retail reference to the first vector was found."
+        },
+        {
+          "section": "data",
+          "start": "0xFB0",
+          "end": "0xFC0",
+          "evidence": "Both prototype maps name mCaveinShakeVector2. Retail +0xB88 forms this address for GameCameraShakeStart, which copies four words. Ends before mCaveinShakePos."
         }
       ]
     },
@@ -215,6 +233,18 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "hway$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x2C",
+          "evidence": "Both prototype maps put mGravity in the last word of .rdata after h/object.h. Removing the 12-byte string leaves the same -2 at retail +0x28. The update at +0xBD0 adds this constant directly to vertical velocity. Excludes four alignment bytes."
+        },
+        {
+          "section": "data",
+          "start": "0x18F0",
+          "end": "0x18F4",
+          "evidence": "Both prototype images initialize eight bytes immediately before their frame arrays in BSS. Retail +0x15F4 reads the first word at the end of code and +0x1824/+0x1838 advance or reset it. Only the four-byte index is claimed."
         }
       ]
     },
@@ -257,6 +287,12 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "airbasex$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x48",
+          "evidence": "Retail +0xEC and +0x118 each address a full four-word copy, including the fourth loads at +0x108 and +0x134."
         }
       ]
     },
@@ -271,6 +307,18 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "train$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x58",
+          "evidence": "TrainHeliSteer copies eight words from +0x8 at +0x18E0. TrainInit copies four shake words from +0x28 and TrainHeliUpdate copies two full vectors at +0x38 and +0x48."
+        },
+        {
+          "section": "data",
+          "start": "0x1BB0",
+          "end": "0x1BBC",
+          "evidence": "Both maps name windForParticles. Retail initialization loads exactly three words at +0x1D8, +0x1E0, +0x1E8. The following zero word is excluded."
         }
       ]
     },
@@ -285,6 +333,18 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "train2$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x38",
+          "evidence": "Train2Init forms the shake vector address at +0x1E4, copies all four words and passes the local copy to GameCameraShakeStart."
+        },
+        {
+          "section": "data",
+          "start": "0x2B8",
+          "end": "0x2C4",
+          "evidence": "Both maps name windForParticles. Retail initialization loads exactly three words at +0x24C, +0x254, +0x25C. The following zero word is excluded."
         }
       ]
     },
@@ -369,6 +429,18 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "garage$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x3C",
+          "evidence": "GarageFirstAction copies four words via +0x64, then a four-byte mode sequence by LWL/LWR at +0x94/+0x98. The four bytes before code are excluded."
+        },
+        {
+          "section": "data",
+          "start": "0xFB0",
+          "end": "0xFC8",
+          "evidence": "The maps bound slumsBossPath to 24 bytes. GarageReferenceAction writes two XYZ triples at +0xFB0 and +0xFBC and installs the object through npcChangePathData. The path graph has a twelve-byte record stride."
         }
       ]
     },
@@ -411,6 +483,12 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "disco$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x58",
+          "evidence": "Particle emitters copy four words apiece for two masks and their shared initial direction. The masks are addressed at +0x438 and +0x6D0."
         }
       ]
     },
@@ -507,6 +585,18 @@
           "start": "0x0",
           "end": "0x4",
           "evidence": "arena1$SN_OVL_title in both prototype maps. Only the identity word is included."
+        },
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x39",
+          "evidence": "MultiPlayerFindSpawnPoint passes this literal to printf via +0x428. Ends at the NUL, excluding three alignment bytes."
+        },
+        {
+          "section": "rdata",
+          "start": "0x3C",
+          "end": "0x3F",
+          "evidence": "MultiPlayerDoDeath passes this literal to sprintf via +0x7C8. Excludes the alignment byte before the switch table."
         },
         {
           "section": "data",
@@ -1872,6 +1962,223 @@
       "source_path": "src/data/overlay/arena1_quips.c",
       "symbols": {
         "mXAMultiPlayerQuips": "0x8014C938"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "AirbasexLeafVectors",
+      "file": "MISSION/AIRBASEX.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 32,
+      "target_sha256": "52f2830ef6fb5231f8b5d0ffbf5eaee30bc78b0800a18c9c027fb3c356ec3f01",
+      "source_path": "src/data/overlay/airbasex_leaf_vectors.c",
+      "symbols": {
+        "AirbasexLeafDirection": "0x8014B978",
+        "AirbasexLeafEmitterMask": "0x8014B988"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1DistanceFormat",
+      "file": "MISSION/ARENA1.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 17,
+      "target_sha256": "f2ef0f60ff6427e4273b573f319d21ac1ea087b66dbc39a5755872107086d0a2",
+      "source_path": "src/data/overlay/arena1_distance_format.c",
+      "symbols": {
+        "arenaDistanceFormat": "0x8014B978"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1ScoreFormat",
+      "file": "MISSION/ARENA1.OVL",
+      "section": "rdata",
+      "file_offset": "0x3C",
+      "address": "0x8014B98C",
+      "size": 3,
+      "target_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "source_path": "src/data/overlay/arena1_score_format.c",
+      "symbols": {
+        "arenaScoreFormat": "0x8014B98C"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ColoFireDirection",
+      "file": "MISSION/COLO.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 16,
+      "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_path": "src/data/overlay/colo_fire_direction.c",
+      "symbols": {
+        "sf_colo_fire_direction": "0x8014B978"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ColoShakeOne",
+      "file": "MISSION/COLO.OVL",
+      "section": "data",
+      "file_offset": "0xFA0",
+      "address": "0x8014C8F0",
+      "size": 16,
+      "target_sha256": "3c10fb3935e4c0b9333beabce1bb3445703edcffe3febeaaa85e9fb8b3bf0d44",
+      "source_path": "src/data/overlay/colo_shake_one.c",
+      "symbols": {
+        "mCaveinShakeVector1": "0x8014C8F0"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ColoShakeTwo",
+      "file": "MISSION/COLO.OVL",
+      "section": "data",
+      "file_offset": "0xFB0",
+      "address": "0x8014C900",
+      "size": 16,
+      "target_sha256": "4c7d62b4dac112460fa6bdaf14065db0e6ad867f19a99de7ebf985fb83514421",
+      "source_path": "src/data/overlay/colo_shake_two.c",
+      "symbols": {
+        "mCaveinShakeVector2": "0x8014C900"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "DiscoParticleVectors",
+      "file": "MISSION/DISCO.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 48,
+      "target_sha256": "945ad31dbd95b32ee90c6a451b392497bc28e47e0a40e10ae1a44361e4a46fbb",
+      "source_path": "src/data/overlay/disco_particle_vectors.c",
+      "symbols": {
+        "mDiscoParticleMask_28": "0x8014B978",
+        "mDiscoParticleDirection_38": "0x8014B988",
+        "mDiscoParticleMask_48": "0x8014B998"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "GarageActionConstants",
+      "file": "MISSION/GARAGE.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 20,
+      "target_sha256": "74493b7006a63443c15fc7751d0b36a60229d2746796c59519e5e8cd6d444c1b",
+      "source_path": "src/data/overlay/garage_action_constants.c",
+      "symbols": {
+        "garageDefaultVector": "0x8014B978",
+        "garageModeBytes": "0x8014B988"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "GarageBossPath",
+      "file": "MISSION/GARAGE.OVL",
+      "section": "data",
+      "file_offset": "0xFB0",
+      "address": "0x8014C900",
+      "size": 24,
+      "target_sha256": "e6be43e79a14a81b9bee49a491415bddb5ac91d65c09d90df48d8c31deab845c",
+      "source_path": "src/data/overlay/garage_boss_path.c",
+      "symbols": {
+        "slumsBossPath": "0x8014C900"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "TrainFlightConstants",
+      "file": "MISSION/TRAIN.OVL",
+      "section": "rdata",
+      "file_offset": "0x8",
+      "address": "0x8014B958",
+      "size": 80,
+      "target_sha256": "4a6c57f67fd985a79bb90eea91194218386291ca27e49268dad82643cfcd5714",
+      "source_path": "src/data/overlay/train_flight_constants.c",
+      "symbols": {
+        "trainZeroPlane": "0x8014B958",
+        "mTrainShakeParams_28": "0x8014B978",
+        "trainHeliBias": "0x8014B988",
+        "trainHeliFacing": "0x8014B998"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Train2CameraShake",
+      "file": "MISSION/TRAIN2.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 16,
+      "target_sha256": "fa7c63f601691b958793c6d5ebe2ec4456e1a35b2b448b4f3e55cd1f86787673",
+      "source_path": "src/data/overlay/train2_camera_shake.c",
+      "symbols": {
+        "train2ShakeInit": "0x8014B978"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "TrainParticleWind",
+      "file": "MISSION/TRAIN.OVL",
+      "section": "data",
+      "file_offset": "0x1BB0",
+      "address": "0x8014D500",
+      "size": 12,
+      "target_sha256": "0ce0f98eeba8957b8f0bd3b3e90ddab8de767a43795e3dde2a0dff821a153e97",
+      "source_path": "src/data/overlay/train_wind.c",
+      "symbols": {
+        "windForParticles": "0x8014D500"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Train2ParticleWind",
+      "file": "MISSION/TRAIN2.OVL",
+      "section": "data",
+      "file_offset": "0x2B8",
+      "address": "0x8014BC08",
+      "size": 12,
+      "target_sha256": "0ce0f98eeba8957b8f0bd3b3e90ddab8de767a43795e3dde2a0dff821a153e97",
+      "source_path": "src/data/overlay/train_wind.c",
+      "symbols": {
+        "windForParticles": "0x8014BC08"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "HwayGravity",
+      "file": "MISSION/HWAY.OVL",
+      "section": "rdata",
+      "file_offset": "0x28",
+      "address": "0x8014B978",
+      "size": 4,
+      "target_sha256": "b4248c210a2905b94345e1a8414d0e12efcfb2f4f0f2397159a71283397a0ccd",
+      "source_path": "src/data/overlay/hway_gravity.c",
+      "symbols": {
+        "mGravity": "0x8014B978"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "HwayIndex",
+      "file": "MISSION/HWAY.OVL",
+      "section": "data",
+      "file_offset": "0x18F0",
+      "address": "0x8014D240",
+      "size": 4,
+      "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source_path": "src/data/overlay/hway_index.c",
+      "symbols": {
+        "mHwayIndex_18F0": "0x8014D240"
       },
       "external_symbols": {}
     }

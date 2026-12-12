@@ -125,7 +125,7 @@ nor their range comparisons add or alter any regional ByteMatch credit.
 ## Matched regional mission and BNR code
 
 Each PAL build now has 289 exact routines covering 35,872 mission OVL
-bytes and 94,280 BNR bytes. The 9,608 reviewed overlay data bytes remain
+bytes and 94,280 BNR bytes. The 9,928 reviewed overlay data bytes remain
 target-only. The mission ledger in `regional/mission_matches.json` pins
 the US source body and manifest row, regional module hashes, link symbols
 and allocation hashes. Three sets of bindings cover the nine builds.
