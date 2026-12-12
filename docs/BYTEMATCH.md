@@ -31,17 +31,18 @@ are outside the allocation and receive no credit.
 
 The 22 mission categories contain **35,872 reviewed code bytes**
 and **35,872 matched bytes**.
-The overlay-data category covers the whole initialized `.rdata` and `.data`
-of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in
+The overlay-data category covers the reviewed initialized `.rdata` and `.data`
+of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,520 bytes**, ranges and evidence in
 `config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
-rebuilders and 12,508 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
+rebuilders and 12,488 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
 plus **88 source-built mission ID bytes** from the 22 enum-based identity objects.
 ARENA1 voice indices and the two Moscow fog meshes contribute another 5,216 source-built bytes.
 The ARENA1 MultiPlayerWpnSnd switch adds 80 bytes from the same linked
 function ELF. Its complete .rdata section and the function must both match.
 Another 320 bytes cover typed mission constants, vectors, strings and path data. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
-also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. The zero BSS suffix of each file (its length equals the
-January 2000 prototype MAP's BSS) is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
+also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. Each file excludes its BSS suffix.
+The first retail TITLE filename pointer places BSS at +0xB7C8, following
+four alignment bytes after the last initialized object. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.
 They do not count toward ByteMatch progress.

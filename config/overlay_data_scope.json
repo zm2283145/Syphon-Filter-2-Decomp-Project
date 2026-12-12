@@ -320,6 +320,12 @@
       "start": 21952,
       "end": 23024,
       "evidence": "0x430-byte zero suffix, equal to movie.bss in both prototype MAPs; excluded from data progress."
+    },
+    {
+      "file": "TITLE.OVL",
+      "start": 47048,
+      "end": 53032,
+      "evidence": "Both prototype maps place mFileList at the start of TITLE BSS. Retail +0xAD6C points to 0x80157118. The directory read at +0x3D10 uses that address for fifteen 40-byte records. The next counter starts at 0x80157370."
     }
   ],
   "unresolved": [
@@ -354,11 +360,10 @@
       "file": "TITLE.OVL",
       "sections": [
         "rdata",
-        "data",
-        "bss"
+        "data"
       ],
       "candidate_data_start": 44040,
-      "reason": "mModes [0xB2A4,0xB484) is confirmed initialized data; remaining rdata/data boundaries and BSS start are unresolved."
+      "reason": "The typed tables establish individual intervals. Review other initialized objects separately from padding and the mFileList BSS suffix."
     }
   ],
   "matched_data_bytes": 2032

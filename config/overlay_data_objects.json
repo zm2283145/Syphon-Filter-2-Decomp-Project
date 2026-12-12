@@ -78,7 +78,7 @@
       "sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
       "load_address": "0x8014B950",
       "load_address_evidence": "inferred runtime load address used by config/overlay_functions.json",
-      "bss_start": "0xb7d8",
+      "bss_start": "0xb7c8",
       "sections": [
         {
           "section": "data",
@@ -95,8 +95,8 @@
         {
           "section": "data",
           "start": "0xac08",
-          "end": "0xb7d8",
-          "evidence": "title.data: from code_end in config/overlay_code_scope.json to the zero BSS suffix; the suffix is 0x1750 bytes, equal to title.bss in the January 2000 prototype SYPHON.MAP, and the file ends with it."
+          "end": "0xb7c4",
+          "evidence": "mTitleCheatKeys ends at +0xB7C4. Exclude four bytes of alignment before mFileList at +0xB7C8, the first of fifteen 40-byte BSS records addressed by mFilenameArray."
         }
       ]
     },
@@ -1450,21 +1450,6 @@
       "source_path": "src/data/overlay/title_data_0B484.c",
       "symbols": {
         "D_80156DD4": "0x80156DD4"
-      },
-      "external_symbols": {}
-    },
-    {
-      "name": "TitleData_0B7C4",
-      "file": "BIN/TITLE.OVL",
-      "section": "data",
-      "file_offset": "0xB7C4",
-      "address": "0x80157114",
-      "size": 20,
-      "target_sha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90",
-      "source_path": "src/data/overlay/title_data_0B7C4.c",
-      "symbols": {
-        "D_80157114": "0x80157114",
-        "D_80157118": "0x80157118"
       },
       "external_symbols": {}
     },

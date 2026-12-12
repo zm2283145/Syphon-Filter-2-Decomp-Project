@@ -503,7 +503,7 @@ def provenance(build, manifest_bytes, report_bytes, manifest, *, include_overlay
         inventory = overlay_inventory(build)
         result["overlay_scope"] = overlay_report.provenance(inventory, build["version"])
         result["overlay_scope"]["mission_matches"] = mission_matches.binding(
-            build, inventory, mission_matches.expand(build, inventory))
+            build, inventory, mission_matches.full_rows(build, inventory))
     return result
 
 
@@ -523,7 +523,7 @@ def validate_report(report, build, manifest, *, include_overlay=True):
         ordinary = base_report(report)
         import mission_matches
         inventory = overlay_inventory(build)
-        matched = mission_matches.expected(mission_matches.expand(build, inventory))
+        matched = mission_matches.expected(mission_matches.full_rows(build, inventory))
         if report != overlay_report.project(ordinary, inventory, build["version"], matched):
             raise ValueError(f"{build['version']}: report differs from the reviewed overlay scope")
         report = ordinary

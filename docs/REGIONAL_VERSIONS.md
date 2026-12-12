@@ -137,11 +137,12 @@ python regional/overlay_inventory.py --verify --images local/build/pal-overlay-i
 Keep disc images and extracted data local and ignored. Neither inventory hashes
 nor their range comparisons add or alter any regional ByteMatch credit.
 
-## Matched regional mission and BNR code
+## Matched regional missions and BNR code
 
 Each PAL build now has 289 exact routines covering 35,872 mission OVL
-bytes and 94,280 BNR bytes. The 9,928 reviewed overlay data bytes remain
-target-only. The mission ledger in `regional/mission_matches.json` pins
+bytes and 94,280 BNR bytes. Of 9,928 reviewed overlay data bytes,
+5,704 mission bytes match C and 4,224 standalone bytes remain target-only.
+The mission ledger in `regional/mission_matches.json` pins
 the US source body and manifest row, regional module hashes, link symbols
 and allocation hashes. Three sets of bindings cover the nine builds.
 Every build is relinked separately. Each reviewed code byte must have
@@ -155,6 +156,14 @@ including the 96-byte runtime buffer, before projecting 2,020 instruction
 bytes. The verifier also checks external relocations, entry addresses,
 function sizes and any declared assembler alignment. The report accepts
 only a matching compiler receipt and the corresponding objdiff units.
+
+`regional/mission_data.py` verifies 40 initialized objects and one switch
+table per release. It compiles each distinct C source once per invocation
+and links each object at every distinct regional address. This resolves
+the six pointers in each MOSCOW mesh through the linker. The ARENA1 switch
+table comes from the same linked ELF as `MultiPlayerWpnSnd`. Every payload
+is checked against its own hashes and, in retail mode, its own bytes.
+The report excludes alignment tails and counts repeated placements once.
 
 Per-build provenance binds the reviewed ranges to the inventory and records
 the unclassified byte counts by standalone OVL, mission OVL and BNR.
@@ -240,7 +249,7 @@ constant per-run shifts from US (SCES_022.85: +0x8C, +0x1C8, +0xC4).
   and its binding to the manifest, scope and every credited source body.
 
 Reviewed mission and BNR code is rebuilt by `regional/mission_matches.py`.
-Regional data ranges remain target-only.
+The same command checks the reviewed mission data.
 Ranges without adequate boundary evidence remain outside the denominators.
 
 ## Commands

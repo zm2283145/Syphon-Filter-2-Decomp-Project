@@ -3,6 +3,7 @@
 import copy
 import json
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import unittest
@@ -21,6 +22,7 @@ class RegionalMissionTests(unittest.TestCase):
         cls.ledger = m.load(m.LEDGER)
         cls.us = m.mission_functions()
         cls.rows = m.expand(cls.build, cls.inv)
+        cls.full = m.full_rows(cls.build, cls.inv)
         cls.units = m.overlay_report.plan(cls.inv, cls.version)[0]
 
     def change_group(self, change):
@@ -34,14 +36,53 @@ class RegionalMissionTests(unittest.TestCase):
 
     def test_projection_counts_each_function_and_omits_inline_storage(self):
         report = m.overlay_report.project({"units": [], "categories": []}, self.inv,
-                                          self.version, m.expected(self.rows))
+                                          self.version, m.expected(self.full))
         self.assertEqual(report["measures"]["matched_code"], "130152")
         self.assertEqual(report["measures"]["matched_functions"], 289)
-        self.assertNotIn("matched_data", report["measures"])
+        self.assertEqual(report["measures"]["matched_data"], "5704")
+        self.assertEqual(report["categories"][2]["measures"]["matched_data"], "5704")
+        self.assertGreater(int(report["measures"]["total_data"]), 5704)
+        with self.assertRaises(ValueError):
+            m.overlay_report.project({"units": [], "categories": []}, self.inv,
+                                     self.version, m.expected(self.full[:-1]))
         self.assertEqual([u["measures"]["matched_code"] for u in report["categories"][:2]],
                          ["35872", "94280"])
         rain = next(row for row in self.rows if row["name"] == m.bnr_storage.OWNER)
         self.assertEqual(m.allocation(rain), [(0x3D4, 0x458), (0x4B8, 0xC18)])
+
+    def test_mission_data_bindings_and_unowned_targets(self):
+        data = self.full[len(self.rows):]
+        self.assertEqual(len(data), 41)
+        source = next(r for r in data if r["name"] == "Moscow3Fog")
+        address = int(source["address"], 16)
+        self.assertEqual(int(source["symbols"]["fogScrim"], 16), address + 0x9B0)
+        table, = [r for r in data if "owner" in r]
+        self.assertEqual((table["owner"], table["size"]), ("MultiPlayerWpnSnd", 80))
+        objects = m.load(m.ROOT / "config/overlay_data_objects.json")
+        key = ("mission", source["target_file_sha256"], "data", 0x730)
+        for extra in (False, True):
+            plan = self.units.copy()
+            if extra:
+                plan[key[:-1] + (0x731,)] = plan[key]
+            else:
+                del plan[key]
+            with self.assertRaises(ValueError):
+                m.mission_data.expand(self.rows, plan, objects)
+        source = next(o for o in objects["objects"] if o["name"] == "Moscow3Fog")
+        source["external_symbols"]["bad"] = "0x80140000"
+        with self.assertRaises(ValueError):
+            m.mission_data.expand(self.rows, self.units, objects)
+
+    def test_rejects_wrong_compiled_data_or_wrong_retail_allocation(self):
+        data = next(r for r in self.full if r["name"] == "TrainParticleWind")
+        payload = struct.pack("<iii", 3200, 0, 0)
+        m.mission_data.check(data, payload, None, None)
+        with self.assertRaises(ValueError):
+            m.mission_data.check(data, payload + bytes(4), None, None)
+        with self.assertRaises(ValueError):
+            m.mission_data.check(data, bytes(12), None, None)
+        with self.assertRaises(ValueError):
+            m.mission_data.check(data, payload, None, {data["target_file"]: payload})
 
     def test_overlap_and_missing_coverage(self):
         for rows in (self.rows[:-1], self.rows + self.rows[:1],
@@ -97,12 +138,12 @@ class RegionalMissionTests(unittest.TestCase):
 
     def test_missing_stale_or_wrong_mode_verification_blocks_staging(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(m, "OUTPUT", Path(tmp)), \
-                patch.object(m, "expand", return_value=self.rows):
+                patch.object(m, "full_rows", return_value=self.full):
             directory = Path(tmp) / self.version
             directory.mkdir()
             with self.assertRaises(ValueError):
                 m.accepted(self.build, self.inv, retail=False)
-            proof = m.binding(self.build, self.inv, self.rows)
+            proof = m.binding(self.build, self.inv, self.full)
             (directory / "verified.json").write_text(json.dumps(proof))
             with self.assertRaises(ValueError):
                 m.accepted(self.build, self.inv, retail=True)

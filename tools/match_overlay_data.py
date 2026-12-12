@@ -105,14 +105,23 @@ def parts_of(row: dict) -> list:
 
 def compile_object(row: dict) -> dict:
     """Compile one source file; return {unit name: bytes} for each section part."""
-    name, parts = row["name"], parts_of(row)
-    wanted = {part["section"]: part for part in parts}
+    assembly, obj = assemble_object(row, BUILD)
+    return link_object(row, BUILD, assembly, obj)
+
+
+def object_sections(row):
+    wanted = {part["section"]: part for part in parts_of(row)}
     if not set(wanted) <= set(SECTIONS):
-        raise ValueError(f"Unknown section for {name}")
-    work = BUILD / name
+        raise ValueError(f"Unknown section for {row['name']}")
+    return wanted
+
+
+def assemble_object(row, build):
+    """Produce assembly and a relocatable object, independent of its final load address."""
+    name, wanted = row["name"], object_sections(row)
+    work = build / name
     work.mkdir(parents=True, exist_ok=True)
-    preprocessed, assembly, obj, linked, script = (
-        work / f"{name}.{suffix}" for suffix in ("i", "s", "o", "elf", "ld"))
+    preprocessed, assembly, obj = (work / f"{name}.{suffix}" for suffix in ("i", "s", "o"))
     subprocess.run(
         ["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
          "-Iinclude", row["source_path"], "-o", relative(preprocessed)],
@@ -127,6 +136,15 @@ def compile_object(row: dict) -> dict:
             ["python3", "tools/maspsx_adapter.py", "--aspsx-version=2.77",
              "--run-assembler", "-o", relative(obj)],
             stdin=asm, cwd=ROOT, check=True)
+    return assembly, obj
+
+
+def link_object(row, build, assembly, obj):
+    """Bind a compiled object and validate its complete, unpadded sections and labels."""
+    name, wanted = row["name"], object_sections(row)
+    work = build / name
+    work.mkdir(parents=True, exist_ok=True)
+    linked, script = (work / f"{name}.{suffix}" for suffix in ("elf", "ld"))
     assignments = " ".join(f"{symbol} = {value};"
                            for symbol, value in row.get("external_symbols", {}).items())
     inputs = {"rdata": "*(.rdata) *(.rdata.*) *(.rodata) *(.rodata.*)",
@@ -167,7 +185,7 @@ def compile_object(row: dict) -> dict:
                              f"{output and output['size']})")
         ranges.append((elf["sections"].index(output), address, address + part["size"]))
         compiled = bytes(output["data"][:part["size"]])
-        (BUILD / f"{part['unit']}.bin").write_bytes(compiled)
+        (build / f"{part['unit']}.bin").write_bytes(compiled)
         result[part["unit"]] = compiled
     for symbol, value in row.get("symbols", {}).items():
         found = [entry for entry in elf["symbols"] if entry["name"] == symbol]

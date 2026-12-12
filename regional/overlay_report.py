@@ -7,7 +7,7 @@ import json
 CATEGORIES = [
     {"id": "mission_overlay_code", "name": "Reviewed mission OVL code"},
     {"id": "bnr_overlay_code", "name": "Reviewed BNR code"},
-    {"id": "regional_overlay_data", "name": "Reviewed regional overlay data (target only)"},
+    {"id": "regional_overlay_data", "name": "Reviewed regional overlay data"},
 ]
 PREFIX = "RegionalOverlayScope_"
 
@@ -122,8 +122,13 @@ def measures(units):
 def project(report, inventory, version, matched=None):
     units, _ = plan(inventory, version)
     projected = list(matched or [])
+    if matched is not None:
+        expected = sum(size for (kind, _, section, _), (size, _) in units.items()
+                       if kind == "mission" and section == "data")
+        if sum(int(unit["measures"].get("matched_data", 0)) for unit in projected) != expected:
+            raise ValueError(f"{version}: incomplete mission data projection")
     for (family, digest, section, start), (size, _) in sorted(units.items()):
-        if matched is not None and section == "code":
+        if matched is not None and (section == "code" or family == "mission"):
             continue
         category = f"{family}_overlay_code" if section == "code" else "regional_overlay_data"
         unit = {"name": f"{PREFIX}{family}_{digest}_{section}_{start:05X}",

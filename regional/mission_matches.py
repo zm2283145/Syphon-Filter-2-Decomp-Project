@@ -24,6 +24,7 @@ from match_shared import (alignment_pad_ok, compile_function, linker_script, rda
                           relative, sha, source_body, text_bytes)
 from overlay_progress import mission_functions
 import overlay_report
+import mission_data
 
 LEDGER = HERE / "mission_matches.json"
 OUTPUT = ROOT / "local/build/regional-mission"
@@ -168,6 +169,13 @@ def expand(build, inventory, ledger=None):
     return rows
 
 
+def full_rows(build, inventory):
+    code = expand(build, inventory)
+    plan, _ = overlay_report.plan(inventory, build["version"])
+    objects = load(ROOT / "config/overlay_data_objects.json")
+    return code + mission_data.expand(code, plan, objects)
+
+
 def retail_files(build, inventory, images):
     from overlay_inventory import disc_payloads, image_path
     version = build["version"]
@@ -197,8 +205,8 @@ def retail_files(build, inventory, images):
     units, _ = overlay_report.plan(inventory, version)
     by_hash = {sha(data): data for data in files.values()}
     for (kind, key, section, start), (size, pin) in units.items():
-        if section == "code" and sha(by_hash[key][start:start + size]) != pin:
-            raise ValueError(f"{version}: reviewed code hash differs: {key}")
+        if kind in ("mission", "bnr") and sha(by_hash[key][start:start + size]) != pin:
+            raise ValueError(f"{version}: reviewed {section} hash differs: {key}")
     return files
 
 
@@ -284,10 +292,14 @@ COMPILERS = {
 
 
 def binding(build, inventory, rows):
-    inputs = ("config/matching_toolchain.json", "tools/maspsx_adapter.py", "tools/match_shared.py",
+    inputs = ("src/data/overlay/mission_ids.h",
+              "config/matching_toolchain.json", "tools/maspsx_adapter.py", "tools/match_shared.py",
               "tools/bnr_storage.py", "tools/build_progress.py", "tools/elf32.py",
+              "config/mission_overlay_scope.json", "config/overlay_data_objects.json",
+              "tools/match_overlay_data.py", "tools/overlay_progress.py", "regional/mission_data.py",
               "include/sf/recovered.h", "include/sf/psx_inline.h", "regional/mission_matches.py")
     paths = [ROOT / path for path in inputs] + sorted((ROOT / "tools/ps1_compat").glob("*.h"))
+    paths.extend(ROOT / r["source_path"] for r in rows if "section" in r and "owner" not in r)
     return {"version": build["version"], "exe": build["executable_sha256"],
             "rows_sha256": digest(rows), "ledger_sha256": digest(load(LEDGER)),
             "inventory_sha256": digest(inventory),
@@ -296,13 +308,22 @@ def binding(build, inventory, rows):
 
 
 def metadata(row):
-    return {"source_path": row["source_path"], "progress_categories": [family(row) + "_overlay_code"]}
+    category = "regional_overlay_data" if "section" in row else family(row) + "_overlay_code"
+    return {"source_path": row["source_path"], "progress_categories": [category]}
 
 
 def expected(rows):
     """Validate all fields of the staged objdiff output without local retail bytes."""
     units = []
     for row in rows:
+        if "section" in row:
+            size = str(row["size"])
+            totals = {"total_data": size, "matched_data": size}
+            units.append({"name": overlay_report.PREFIX + row["name"], "metadata": metadata(row),
+                          "measures": overlay_report.measures([{"measures": totals}]),
+                          "sections": [{"name": ".data", "size": size, "fuzzy_match_percent": 100.0,
+                                        "metadata": {}}]})
+            continue
         size = str(sum(b - a for a, b in allocation(row)))
         section = {"name": ".text", "size": size, "fuzzy_match_percent": 100.0, "metadata": {}}
         totals = {"total_code": size, "matched_code": size, "total_functions": 1, "matched_functions": 1}
@@ -315,7 +336,7 @@ def expected(rows):
 
 def accepted(build, inventory, *, retail):
     """Require a current compiler receipt, plus actual objdiff rows for report staging."""
-    rows = expand(build, inventory)
+    rows = full_rows(build, inventory)
     directory = OUTPUT / build["version"]
     receipt = binding(build, inventory, rows)
     options = ["retail.json"] if retail else ["verified.json", "retail.json"]
@@ -334,7 +355,7 @@ def compare(directory, rows):
               "base_path": unit_dir(row["name"]) + "/base.elf",
               "target_path": unit_dir(row["name"]) + "/target.elf"} for row in rows]
     (directory / "objdiff.json").write_text(json.dumps({
-        "units": units, "progress_categories": overlay_report.CATEGORIES[:2]}), encoding="utf-8")
+        "units": units, "progress_categories": overlay_report.CATEGORIES}), encoding="utf-8")
     output = directory / "report.json"
     subprocess.run([ROOT / "local/toolchain/objdiff-cli", "report", "generate", "-p", directory,
                     "-o", output, "-f", "json-pretty"], cwd=ROOT, check=True)
@@ -343,7 +364,9 @@ def compare(directory, rows):
 
 def verify(builds, retail=False, images=ROOT / "local/build/pal-overlay-images"):
     inventory = load(HERE / "overlay_inventory.json")
-    selected = {b["version"]: expand(b, inventory) for b in builds}
+    selected = {b["version"]: full_rows(b, inventory) for b in builds}
+    code = {v: [r for r in rows if "section" not in r] for v, rows in selected.items()}
+    data = {v: [r for r in rows if "section" in r] for v, rows in selected.items()}
     if not selected or len(selected) != len(builds):
         raise ValueError("Expected distinct registered mission builds")
     for compiler in {row.get("compiler", "gcc-2.7.2-cdk") for row in next(iter(selected.values()))}:
@@ -353,9 +376,10 @@ def verify(builds, retail=False, images=ROOT / "local/build/pal-overlay-images")
             ROOT / "config/matching_toolchain.json")["objdiff"]["linux"]["sha256"]:
         raise ValueError("Unexpected regional objdiff tool")
     targets = {b["version"]: retail_files(b, inventory, images) for b in builds} if retail else {}
-    tasks = [(list(zip(selected, group)), targets) for group in zip(*selected.values(), strict=True)]
+    tasks = [(list(zip(selected, group)), targets) for group in zip(*code.values(), strict=True)]
     with ThreadPoolExecutor(int(os.environ.get("SF_REGIONAL_JOBS", "4"))) as pool:
         list(pool.map(link_task, tasks))
+        mission_data.verify(data, targets, OUTPUT, pool)
     for build in builds:
         version = build["version"]
         rows = selected[version]
@@ -367,7 +391,7 @@ def verify(builds, retail=False, images=ROOT / "local/build/pal-overlay-images")
                 raise ValueError(f"{version}: mission objdiff units differ")
         path = directory / ("retail.json" if retail else "verified.json")
         path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        print(f"{version}: {len(rows)} mission/BNR allocations verified")
+        print(f"{version}: {len(code[version])} code and {len(data[version])} data allocations verified")
 
 
 def main():

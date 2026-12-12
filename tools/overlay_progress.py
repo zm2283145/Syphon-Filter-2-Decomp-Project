@@ -392,6 +392,18 @@ def mission_data_units(overlay, objects):
     return units
 
 
+def check_title_storage(data, info):
+    """The directory buffer belongs to BSS, with one alignment word before it."""
+    storage = [(r["start"], r["end"]) for r in data["confirmed_bss"] if r["file"] == "TITLE.OVL"]
+    last = [r["end"] for r in data["confirmed_data"]
+            if r["file"] == "TITLE.OVL" and r.get("name") == "mTitleCheatKeys"]
+    bss = int(info["bss_start"], 16)
+    if (storage != [(0xB7C8, 0xCF28)] or bss != storage[0][0]
+            or int(info["load_address"], 16) + bss != 0x80157118
+            or last != [0xB7C4] or max(int(s["end"], 16) for s in info["sections"]) != last[0]):
+        raise ValueError("TITLE data must stop before alignment and mFileList BSS")
+
+
 def overlay_data_units(code, data, data_rebuilders, objects):
     """Partition standalone and BNR data. Mission ID ownership is checked separately."""
     missions = {row["file"] for row in mission_scopes() if row["data"]}
@@ -430,6 +442,8 @@ def overlay_data_units(code, data, data_rebuilders, objects):
     result, seen = [], set()
     for filename in sorted(overlay_files, key=lambda name: list(overlay_files).index(name)):
         info = objects["files"][filename]
+        if filename == "BIN/TITLE.OVL":
+            check_title_storage(data, info)
         if info["sha256"] != overlay_files[filename]["sha256"]:
             raise ValueError(f"Overlay data manifest targets another {filename}")
         code_start = int(overlay_files[filename]["code_start"], 16)

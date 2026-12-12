@@ -74,6 +74,16 @@ offsets (`0x459C` and `0x45B4`) independently gives `0x80142150` as a
 `0x80146710` agrees with `.data + 0x40`. This is a cross-checked static
 inference; a loader trace would establish the runtime mapping directly.
 
+## TITLE storage boundary
+
+Both prototype maps put `mFileList` at the start of TITLE BSS. The
+retail directory call at `+0x3D10` receives `0x80157118` as argument
+three and a limit of 15. Each record is 40 bytes. The first filename
+pointer at `+0xAD6C` has the same value, and the next counter starts
+at `0x80157370`, exactly 600 bytes later. With load base `0x8014B950`,
+BSS starts at `+0xB7C8`. The report excludes the four alignment bytes
+after `mTitleCheatKeys` and the entire `[0xB7C8, 0xCF28)` suffix.
+
 ## Still unresolved
 
 - `INIT.OVL`: disassembly locates a pointer table at `0xFEF8`, a candidate
@@ -84,7 +94,7 @@ inference; a loader trace would establish the runtime mapping directly.
 - `MOVIE.OVL`: `.rdata` still needs an independently established retail end.
 - `TITLE.OVL`: disassembly ends with a NOP at `0xAC04`; pointer-like words
   begin at `0xAC08`, a candidate `.data` start. The `mModes` subrange above is
-  established; the full retail `.data` end and BSS start remain unresolved.
+  established. The named tables above cover only part of the initialized data.
 
 The unresolved ranges are deliberately absent from the confirmed data scope.
 No zero-filled BSS or unverified region should increase a ByteMatch matched
