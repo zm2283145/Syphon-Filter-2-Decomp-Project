@@ -3,6 +3,200 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_VEH_0BBC",
+      "scope": "mission_overlay",
+      "address": "0x80180BBC",
+      "size": 1132,
+      "target_sha256": "732160a1a9c1e91c4e7ec51fa38c9b6984f9aade011d5db64c89c089c259bfc6",
+      "source_path": "src/recovered/bnr_obj_veh_crash.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0xBBC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_08C4,OBJ_VEH_24C4,OBJ_VEH_0B1C",
+        "--module-base-symbols=OBJ_VEH_D_2948,OBJ_VEH_09C8,OBJ_VEH_0A48,OBJ_VEH_0A68"
+      ],
+      "linker_symbols": {
+        "OBJ_VEH_D_2948": "0x80182948",
+        "OBJ_VEH_09C8": "0x801809C8",
+        "OBJ_VEH_0A48": "0x80180A48",
+        "OBJ_VEH_0A68": "0x80180A68",
+        "OBJ_VEH_08C4": "0x801808C4",
+        "OBJ_VEH_24C4": "0x801824C4",
+        "OBJ_VEH_0B1C": "0x80180B1C",
+        "_gp": "0x80180000",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gPlayerInfo": "0x8012A574",
+        "gPlayer2Info": "0x8012AAD0",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gGobjArray": "0x8011EEFC",
+        "sf2_level_index": "0x8012B02C",
+        "ObjectExplosion": "0x800463C0",
+        "ParticleFireShow": "0x80070A1C",
+        "SysPlaySong": "0x8008D21C",
+        "ObjectMedFireSndStart": "0x800474D4",
+        "ObjectHierarchialPartsProcessing": "0x80045850",
+        "ObjectVehiclePartsCheck": "0x80047D04",
+        "MovementAddGobj": "0x80066B54",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "MovementBasicInfoReset": "0x80066420",
+        "rand": "0x800F41F0",
+        "EGSMathFIXMul": "0x80010654",
+        "SysPostMessage": "0x8002AC88"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "Complete OBJ_VEH damage handler at +0xBBC, entered by BAL at +0x6D8. The s7-relative callbacks target +0xA68, +0x9C8 and +0xA48, and the 64-byte impulse table starts at +0x2948. No writes to the reserved module base.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary. The following retail instruction belongs to OBJ_VEH_1028."
+      }
+    },
+    {
+      "name": "OBJ_HELI_127C",
+      "scope": "mission_overlay",
+      "address": "0x8018127C",
+      "size": 1004,
+      "target_sha256": "652065d2d06e56cace83c12bf6e2fbbf12af58ab733a2147483e7b5ca2473349",
+      "source_path": "src/recovered/bnr_obj_heli_steer.c",
+      "target_file": "BNR/OBJ_HELI.BNR",
+      "target_file_sha256": "c69421f1ea8f5b46a9a464a395634e1832857a85c1e3a829f32ed0e93b5e8cf7",
+      "target_file_offset": "0x127C",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_HELI_0EA4",
+        "--module-base-symbols=OBJ_HELI_D_2010"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "OBJ_HELI_0EA4": "0x80180EA4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "PhysicsGobjTriggerRotation": "0x80039954",
+        "PhysicsGobjDampenRotation": "0x80039B24",
+        "EGSGeometryFIX_PointProjectOnPlaneAlongY": "0x80028660",
+        "OBJ_HELI_D_2010": "0x80182010",
+        "_gp": "0x80180000"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "Complete OBJ_HELI steering routine [0x127C,0x1668), entered by BAL at +0xF0. The only s7 read at +0x1574 addresses a 32-byte zero plane at module +0x2010. MAIN __relocDispatch passes the module base in s7. No s7 writes.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary. The following retail instruction belongs to OBJ_HELI_1668."
+      }
+    },
+    {
+      "name": "OBJ_GLSS_0534",
+      "scope": "mission_overlay",
+      "address": "0x80180534",
+      "size": 392,
+      "target_sha256": "7ef5734c2daa4cd7b6655b8a7cdefc711cd9fb227ee54f5871a867d1673e23f4",
+      "source_path": "src/recovered/bnr_obj_glss_impact.c",
+      "target_file": "BNR/OBJ_GLSS.BNR",
+      "target_file_sha256": "7ff20c881d32bf8449b3a3bad2e19d512ebd6602b7dbc7b6a5f169a3b09c946c",
+      "target_file_offset": "0x534",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps"
+      ],
+      "linker_symbols": {
+        "DamageGOBJ": "0x8008B484",
+        "gGobjArray": "0x8011EEFC"
+      },
+      "evidence": "OBJ_GLSS.BNR BAL at +0x264 targets this complete routine between +0x4B4 and +0x6BC. The only outbound call is the MAIN function DamageGOBJ. No references to s7.",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "The isolated .text rounds to 400 bytes. OBJ_GLSS_06BC starts at +0x6BC."
+      }
+    },
+    {
+      "name": "OBJ_SCEN_0390",
+      "scope": "mission_overlay",
+      "address": "0x80180390",
+      "size": 464,
+      "target_sha256": "f5e2c25c70aebb470ca6aa2730f2dc34e2d732b2ef46f789d2e92df001159fe2",
+      "source_path": "src/recovered/bnr_obj_scen_register.c",
+      "target_file": "BNR/OBJ_SCEN.BNR",
+      "target_file_sha256": "b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d",
+      "target_file_offset": "0x390",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--module-base-symbols=OBJ_SCEN_D_11D8,OBJ_SCEN_D_11DC,OBJ_SCEN_D_11DE,OBJ_SCEN_D_11E2,OBJ_SCEN_D_11DA,OBJ_SCEN_D_11D4,OBJ_SCEN_D_13D8,OBJ_SCEN_D_11FC,OBJ_SCEN_D_13A0,OBJ_SCEN_D_11EC"
+      ],
+      "linker_symbols": {
+        "OBJ_SCEN_D_11D8": "0x801811D8",
+        "OBJ_SCEN_D_11DC": "0x801811DC",
+        "OBJ_SCEN_D_11DE": "0x801811DE",
+        "OBJ_SCEN_D_11E2": "0x801811E2",
+        "OBJ_SCEN_D_11DA": "0x801811DA",
+        "OBJ_SCEN_D_11D4": "0x801811D4",
+        "OBJ_SCEN_D_13D8": "0x801813D8",
+        "OBJ_SCEN_D_11FC": "0x801811FC",
+        "OBJ_SCEN_D_13A0": "0x801813A0",
+        "OBJ_SCEN_D_11EC": "0x801811EC",
+        "D_801228C0": "0x801228C0",
+        "scenCallee_8002D9A4": "0x8002D9A4",
+        "scenCallee_80013640": "0x80013640",
+        "D_80122098": "0x80122098",
+        "_gp": "0x80180000"
+      },
+      "evidence": "BAL +0x1C0 reaches this whole routine after the dispatcher. It returns at +0x558 with delay slot +0x55C immediately before OBJ_SCEN_0560. The module references scenery state via s7 and uses different external addresses from MAIN RegisterScenery.",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ]
+    },
+    {
+      "name": "OBJ_VEH_10DC",
+      "scope": "mission_overlay",
+      "address": "0x801810DC",
+      "size": 372,
+      "target_sha256": "b91fe71be411a823436c2c8f7e5b24ae1673594bd118cb2428a292232bf925df",
+      "source_path": "src/recovered/bnr_obj_veh_path_update.c",
+      "target_file": "BNR/OBJ_VEH.BNR",
+      "target_file_sha256": "97a51655a549281ba5ac5c3fb764a18d4bfdb41cfb233c76f8df2bd086a311de",
+      "target_file_offset": "0x10DC",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_VEH_1358,OBJ_VEH_1070"
+      ],
+      "linker_symbols": {
+        "GameVelocityToMilesPerHour": "0x8002D0E8",
+        "MovementCalculateApproachSpeed": "0x80066038",
+        "OBJ_VEH_1070": "0x80181070",
+        "OBJ_VEH_1358": "0x80181358",
+        "gPathData_80114010": "0x80114010",
+        "gPlayerInfo": "0x8012A574",
+        "mSndBankList": "0x80134CF4",
+        "snd_GetDopplerPitchMod": "0x800F8744",
+        "snd_GetSoundPitch": "0x800FB824",
+        "snd_SetSoundPitch": "0x800FB730",
+        "snd_SetSoundPitchBend": "0x800FB8C8"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "Complete vehicle engine pitch and path update at OBJ_VEH +0x10DC, entered by BAL at +0xC4 and +0x1B4. The PC-relative calls at +0x11F8 and +0x1218 target module offsets +0x1358 and +0x1070. The routine leaves the reserved s7 module base untouched.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Per-function GNU as zero fill to a 16-byte .text boundary. The following retail instructions belong to OBJ_VEH_1250."
+      }
+    },
+    {
       "name": "SF2Mission_TrainHeliUpdate",
       "scope": "mission_overlay",
       "address": "0x8014BE78",

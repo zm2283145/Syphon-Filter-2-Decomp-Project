@@ -4,6 +4,26 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "InterfaceSetupGrid",
+      "scope": "main_core",
+      "address": "0x800623B8",
+      "size": 276,
+      "target_sha256": "2bed049160e26aa3df9eacc6fa7e043ba71f11c5661de4d4aa67ff744b123145",
+      "source_path": "src/recovered/sf2_interface_setup_grid.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildLineF": "0x80012C80"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Unowned GNU as zero fill to the 16-byte boundary beyond the return delay slot."
+      },
+      "sf2_prototype_address": "0x80061BC4",
+      "sf2_prototype_size": 276,
+      "evidence": "January SYPHON.MAP places InterfaceSetupGrid between InterfaceSetupBorder and InterfaceAnimateBorder. Both retail neighbors bound the same 276-byte size. MAIN JALs at 0x8005FBD8 and 0x8005FC14 reach this entry. Both loops call EGSDisplayBuildLineF."
+    },
+    {
       "name": "EGSDisplayStopLevel",
       "scope": "main_core",
       "address": "0x80016B24",
@@ -1120,7 +1140,7 @@
         "MainFunction_800C2350": "0x800C2350",
         "EGSDisplayBuildLineF": "0x80012C80"
       },
-      "evidence": "January SYPHON.MAP lists InterfaceSetupBorder at 0x800619D0 immediately before InterfaceSetupGrid at 0x80061BC4, a 500-byte difference. Retail [0x800621C4,0x800623B8) ends with its own return and calls MainFunction_800C2350 at 0x80062210. The separate InterfaceSetupGrid allocation remains target-only."
+      "evidence": "January SYPHON.MAP lists InterfaceSetupBorder at 0x800619D0 immediately before InterfaceSetupGrid at 0x80061BC4, a 500-byte difference. Retail [0x800621C4,0x800623B8) ends with its own return and calls MainFunction_800C2350 at 0x80062210."
     },
     {
       "name": "MainFunction_800C2350",
