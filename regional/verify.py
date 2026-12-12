@@ -53,6 +53,9 @@ def compile_object(row):
             os.replace(tmp, obj)
         return obj
     body = source_body(ROOT / row["source_path"], row["name"])
+    if "menu_language" in row:
+        from menu_variants import layout_prefix
+        body = layout_prefix(row) + body
     compiler = row.get("compiler", "gcc-2.7.2-cdk")
     pinned = json.loads((ROOT / "config/matching_toolchain.json").read_text(encoding="utf-8"))
     allowed = {pinned["gcc"]["version"],
@@ -170,26 +173,30 @@ def load_files(manifest, directory):
     return files
 
 
+def object_key(row):
+    return json.dumps([row["name"], row["source_path"], row.get("compiler"),
+                       row.get("assembler_flags", []), row.get("menu_language")])
+
+
 def run(jobs, retail):
     """jobs: list of (manifest dict, input directory or None, output version)."""
     rows = {}
     for manifest, _, _ in jobs:
+        from menu_variants import validate_manifest
+        validate_manifest(manifest)
         from overlay_rdata import FIELDS, LAYOUTS, validate_layout
         if any(r.get("scope", "main_core") != "main_core"
                and (r["name"] in LAYOUTS or FIELDS.intersection(r)) for r in manifest["functions"]):
             path = HERE / "scopes" / (manifest["version"] + ".json")
             validate_layout(manifest, json.loads(path.read_text(encoding="utf-8")))
         for row in manifest["functions"]:
-            rows.setdefault(json.dumps([row["name"], row["source_path"], row.get("compiler"),
-                                        row.get("assembler_flags", [])]), row)
+            rows.setdefault(object_key(row), row)
     with ThreadPoolExecutor(JOBS) as pool:
         objects = dict(zip(rows, pool.map(compile_object, rows.values())))
     results = {}
     for manifest, directory, version in jobs:
         files = load_files(manifest, directory) if retail else None
-        keyed = [(row, objects[json.dumps([row["name"], row["source_path"], row.get("compiler"),
-                                           row.get("assembler_flags", [])])])
-                 for row in manifest["functions"]]
+        keyed = [(row, objects[object_key(row)]) for row in manifest["functions"]]
         with ThreadPoolExecutor(JOBS) as pool:
             out = list(pool.map(lambda item: link(version, item[0], item[1], files), keyed))
         result = {"version": version, "target_executable_sha256": manifest["target_executable_sha256"],

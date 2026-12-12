@@ -175,6 +175,7 @@ def derive_rdata(row, us_words, us_addr, us_gp, rg_words, rg_addr, rg_gp, us_pay
 
 
 def derive(build, exe_override=None, only=None):
+    import menu_variants
     directory = input_dir(build, exe_override)
     rg_raw = (directory / build["executable"]).read_bytes()
     us_raw = US_EXE.read_bytes()
@@ -217,7 +218,11 @@ def derive(build, exe_override=None, only=None):
             us_file = (US_EXE.parent / file).read_bytes()
             offset = int(row["target_file_offset"], 16)
             pattern = words(us_file[offset:offset + size])
-            hit, count = locate(overlay_index[file], pattern, overlay_expected(file, offset), 0)
+            if scope == "menu_overlay" and name in menu_variants.OWNERS:
+                hit = menu_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
+                count = 1
+            else:
+                hit, count = locate(overlay_index[file], pattern, overlay_expected(file, offset), 0)
             if hit is not None:
                 us_base = address - offset
                 new_address = bases.get(file, us_base) + 4 * hit
@@ -248,6 +253,13 @@ def derive(build, exe_override=None, only=None):
                 missing.append({**miss, "status": problem})
                 continue
             new.update(tables)
+        if scope == "menu_overlay" and name in menu_variants.OWNERS:
+            new["address_role"] = (f"inferred_runtime_address_from_static_evidence; regional base "
+                                   f"0x{bases[file]:08X} from intra-function J/JAL targets; "
+                                   "retail identity is target_file plus offset and SHA-256")
+            if name in menu_variants.VARIANTS:
+                new.update(source_path=menu_variants.SOURCE, regional_variant=True,
+                           menu_language=menu_variants.LANGUAGES[build["executable"]])
         if count > 1:
             new["masked_candidates"] = count
         if scope != "main_core":
@@ -441,6 +453,8 @@ def planned_units(build, manifest):
     from overlay_rdata import validate_layout
     scope = build["scope"]
     validate_layout(manifest, scope)
+    from menu_variants import validate_manifest
+    validate_manifest(manifest)
     main = [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
              "source_path": r["source_path"]}
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
@@ -504,6 +518,9 @@ def provenance(build, manifest_bytes, report_bytes, manifest, *, include_overlay
             "scope_sha256": sha(json.dumps(build["scope"], sort_keys=True).encode()),
             "target_executable_sha256": build["executable_sha256"],
             "source_body_sha256": dict(sorted(bodies.items()))}
+    import menu_variants
+    if menu_variants.validate_manifest(manifest):
+        result["menu_layout_sha256"] = sha(menu_variants.HEADER.read_text(encoding="utf-8").encode("utf-8"))
     if include_overlay:
         import mission_matches
         inventory = overlay_inventory(build)

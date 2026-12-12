@@ -17,6 +17,7 @@ LAYOUTS = {
     "iExecuteOption": ("MENU", 40, ()),
     "iMenuSetController": ("MENU", 60, ()),
     "iMenuJoystickHandle": ("MENU", 76, (13,)),
+    "menu_0852C": ("MENU", 32, ()),
     "iModifyMpOptions": ("TITLE", 24, ()),
     "title_071D8": ("TITLE", 36, ()),
     "title_0342C": ("TITLE", 364, ()),
@@ -54,6 +55,10 @@ def validate_layout(manifest, scope):
         start = int(row["rdata_file_offset"], 16)
         code = int(row["target_file_offset"], 16)
         original = originals[name]
+        if name == "menu_0852C" and row.get("regional_variant"):
+            original = dict(original, source_path="regional/src/pal_menu.c")
+            if start + size != int(ov["code_start"], 16):
+                raise ValueError("Invalid MENU switch table boundary")
         if (row["scope"] != module.lower() + "_overlay"
                 or row["target_file"] != ov["file"] or row["target_file_sha256"] != ov["file_sha256"]
                 or any(row.get(k) != original.get(k) for k in ("size", "target_file", "source_path",

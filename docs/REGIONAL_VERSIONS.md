@@ -63,6 +63,14 @@ read-only tables against the retail prefixes, including jump destinations,
 separator words and the five TIM name pointers. The 840 table bytes and
 132 bytes of assembler alignment per build receive no credit.
 
+Round 152 adds 27 MENU functions and 12,588 code bytes to each PAL build.
+The language header selects the sprite list sizes and text layout for
+26 shared variants. The verifier binds the language to the executable,
+and records the header digest in provenance. This resolves iMenuSetMenu's
+literal at +0x64. The unchanged iChangeVertCentering stub also requires
+a unique callback pointer and matching neighbors. Neither the 32-byte
+menu_0852C table nor 164 bytes of assembler fill count toward progress.
+
 The [overlay inventory](../regional/overlay_inventory.json) tracks both discs
 of each of the nine registered PAL releases, with US retail as the baseline.
 Every PAL standalone OVL differs from the US counterpart, including within
