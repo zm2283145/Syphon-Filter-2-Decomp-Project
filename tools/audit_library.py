@@ -10,8 +10,9 @@ Local mode (PsyQ 4.4 LIB directory in SF_PSYQ_LIB or --lib, retail inputs under 
   * every whole PsyQ module .text of 64 bytes or more is placed byte-level in every target,
     relocation-aware (relocated words keep only their instruction bits, KEEP masks as in
     tools/match_sdk.py); a credited row overlapping a placement fails;
-  * the complete DecDCToutCallback symbol span is also placed in MOVIE, where
-    only the tail of the PsyQ 4.4 LIBPRESS module matches;
+  * MOVIE also carries the DecDCToutCallback and MemCardUnformat symbol spans,
+    including the private helpers after each final export and excluding the
+    two trailing alignment words of LIBMCRD;
   * a row whose retail body equals the start of a library routine of the same name fails;
   * a row of 32 bytes or more whose whole body equals a whole library routine of another name
     fails when every call in that library routine reaches the retail address of its callee in
@@ -215,10 +216,17 @@ def scan(lib_dir):
         raw = words(data)
         found = placements(raw, modules)
         if target == 'BIN/MOVIE.OVL':
-            # Includes private helpers after the last exported LIBPRESS symbol.
-            # The earlier part of this module differs in the retail overlay.
+            # The linker omitted earlier exports in both PsyQ modules. Their
+            # last exports still include the private helpers up to the next module.
             tail = [(label, w, mask) for label, _, w, mask, _ in routines
                     if label == 'LIBPRESS.LIB:LIBPRESS/DecDCToutCallback']
+            for label, _, w, mask, _ in routines:
+                if label == 'LIBMCRD.LIB:LIBMCRD/MemCardUnformat':
+                    # The 4.4 object ends in JR RA, its delay slot, then two
+                    # alignment words. Retail InitCARD immediately follows the slot.
+                    if len(w) != 134 or w[-4] != 0x03E00008 or w[-2:] != [0, 0]:
+                        raise ValueError('Unexpected PsyQ 4.4 MemCardUnformat span')
+                    tail.append((label, w[:-2], mask[:-2]))
             found = sorted(found + placements(raw, tail))
         record['targets'][target] = [{'module': m, 'start': f'0x{s + load_address:X}', 'end': f'0x{e + load_address:X}'}
                                      for s, e, m in found]
@@ -257,7 +265,7 @@ def main():
         if args.write:
             RECORD.write_text(json.dumps({
                 'schema_version': 1,
-                'method': 'tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback span in MOVIE; '
+                'method': 'tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback and LIBMCRD MemCardUnformat spans in MOVIE; '
                           'MAIN coordinates are RAM addresses, every other target uses file offsets',
                 'targets': record['targets']}, indent=2) + '\n', encoding='utf-8')
             errors = ci_errors(record)[0]

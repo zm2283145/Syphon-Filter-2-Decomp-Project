@@ -104,6 +104,10 @@ three distinct PAL payloads, adding 1,856 target-only bytes per build.
 Round 139 adds the last two ARENA1 windows (2,100 target-only bytes
 per build). All 20 copies per build have the same payload.
 
+Round 140 adds 3,600 target-only bytes per build. The HWAY update
+and SLUMS door dispatcher each have a unique match at the US offset
+in all PAL payloads after masking address fields.
+
 Reproduce the inventory from the same authorized retail BIN images (keeping
 their archive member names) and pinned standalone files (`--write` regenerates
 the JSON instead):
@@ -115,10 +119,10 @@ python regional/overlay_inventory.py --verify --images local/build/pal-overlay-i
 Keep disc images and extracted data local and ignored. Neither inventory hashes
 nor their range comparisons add or alter any regional ByteMatch credit.
 
-The canonical report for each PAL build now includes 32,272 bytes of reviewed
+The canonical report for each PAL build now includes 35,872 bytes of reviewed
 mission OVL code, 94,376 bytes of reviewed BNR code and 4,312 bytes of reviewed
 overlay data (standalone data and mission IDs), all target-only. These bytes are
-deduplicated by payload and range within each build. This adds 126,648 bytes
+deduplicated by payload and range within each build. This adds 130,248 bytes
 to the code denominator without changing a matched byte, matched routine, or
 function count. Verified padding and unclassified bytes are not counted.
 Per-build provenance binds the reviewed ranges to the inventory and records

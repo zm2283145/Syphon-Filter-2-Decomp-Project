@@ -3,6 +3,84 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "iHwayUpdate_8E0",
+      "scope": "mission_overlay",
+      "address": "0x8014C230",
+      "size": 2872,
+      "target_sha256": "528c8bdabc903db6381d8fd7f30828587d3eba00a50a7e743fcdcd094c90ac06",
+      "source_path": "src/recovered/mission_hway_update.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x8E0",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "mHwayPolys_2840": "0x8014E190",
+        "mHwayLightState_1F18": "0x8014D868",
+        "mHwayFlag_1EC4": "0x8014D814",
+        "rand": "0x800F41F0",
+        "gPlayerInfo": "0x8012A574",
+        "EGSDisplayPointSourceParams": "0x80017578",
+        "EGSFrameSetPosition": "0x80025130",
+        "mHwayFrames_18F8": "0x8014D248",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "mHwayPositions_23C0": "0x8014DD10",
+        "mHwayDirections_1F40": "0x8014D890",
+        "iHwayRandomColor_7EC": "0x8014C13C",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354",
+        "gGobjArray": "0x8011EEFC",
+        "npcGetActive": "0x80077DA4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "mHwayLights_1C58": "0x8014D5A8",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013938",
+        "NPCPutFireOnNPCMove": "0x80079780",
+        "EGSGeometry_VectorReflectAboutUnitNormal": "0x80027520",
+        "iHwayRemovePoly_678": "0x8014BFC8"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "evidence": "HWAY.OVL complete routine [0x8E0,0x1418) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0x1850 and callback pointer at +0x18B4.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "DOORSLUMSObjDispatch",
+      "scope": "mission_overlay",
+      "address": "0x8014B980",
+      "size": 728,
+      "target_sha256": "f0d6b072fa098ec6e8833b855193d033e3f7858cadde02158e73cb963a15cfa6",
+      "source_path": "src/recovered/mission_slums_door.c",
+      "target_file": "MISSION/SLUMS.OVL",
+      "target_file_sha256": "9a0074fb67fb558adee05b198fe51fe3de360c83ae0e5e19a06da92aaba33e99",
+      "target_file_offset": "0x30",
+      "address_role": "nominal_link_anchor_only; mission overlays assumed to share the GARAGE-qualified load base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "LevelCreateGOBJ": "0x8015BB50",
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002CED4",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "EGSDisplayRemoveDamage": "0x800171C0",
+        "ParticleSmoke": "0x800707D0",
+        "gExploDir": "0x80114030",
+        "SysPlaySong": "0x8008D21C"
+      },
+      "evidence": "SLUMS.OVL [0x30,0x308) immediately follows SlumsInit. Closed control flow, direct jumps to common epilogue at +0x2F4, JR RA and delay NOP immediately before CD filler. Disc 8 SYPHON.MAP names DOORSLUMSObjDispatch eight bytes after SlumsInit.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as zero fill to 16-byte .text alignment excluded at start of CD filler."
+      }
+    },
+    {
       "name": "MultiPlayerDoDeath",
       "scope": "mission_overlay",
       "address": "0x8014BFE4",

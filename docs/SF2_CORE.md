@@ -4926,3 +4926,15 @@ this span. The local audit now also places that symbol in MOVIE, and the
 recorded placement protects it in CI. The C reconstructions at 0x15E0,
 0x1670 and 0x183C remain historical references. They contribute no game
 credit, reducing the previous MOVIE total by 408 bytes.
+
+### Round 140 MOVIE library ownership
+
+The LIBMCRD.LIB module LIBMCRD exports MemCardUnformat at .text
+offset 0x1988. Relinking the final 528 bytes before the two trailing
+alignment words reproduces MOVIE [0x2DC8,0x2FD8) on both discs.
+Section bases F001, F002 and F006 are 0x801421D0, 0x80143590 and
+0x80147740. External targets are printf 0x800F41A0, _clr_card_event
+0x80145640, _new_card 0x80146460, _card_write 0x80146470,
+_get_card_event_x 0x80145820, UserFuncComplete 0x801452F8 and
+UserFuncExecute 0x8014528C. The two former C rows inside the span
+(84 and 92 bytes) no longer count as game code.

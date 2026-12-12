@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "method": "tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback span in MOVIE; MAIN coordinates are RAM addresses, every other target uses file offsets",
+  "method": "tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback and LIBMCRD MemCardUnformat spans in MOVIE; MAIN coordinates are RAM addresses, every other target uses file offsets",
   "targets": {
     "MAIN": [
       {
@@ -436,6 +436,11 @@
         "module": "LIBPRESS.LIB:LIBPRESS/DecDCToutCallback",
         "start": "0x14CC",
         "end": "0x18C0"
+      },
+      {
+        "module": "LIBMCRD.LIB:LIBMCRD/MemCardUnformat",
+        "start": "0x2DC8",
+        "end": "0x2FD8"
       },
       {
         "module": "LIBMCRD.LIB:USERFUNC",

@@ -21,6 +21,15 @@ class LibraryAuditTests(unittest.TestCase):
         helpers = [("a", 0x15E0, 144), ("b", 0x1670, 140), ("c", 0x183C, 124)]
         self.assertEqual(len(A.overlaps(helpers, placed)), 3)
 
+    def test_movie_memory_card_helpers_are_covered_by_libmcrd(self):
+        rows = A.load("library_placements.json")["targets"]["BIN/MOVIE.OVL"]
+        placed = [(int(p["start"], 16), int(p["end"], 16), p["module"])
+                  for p in rows if p["module"] == "LIBMCRD.LIB:LIBMCRD/MemCardUnformat"]
+        self.assertEqual([(s, e) for s, e, _ in placed], [(0x2DC8, 0x2FD8)])
+        helpers = [("movieCardResultCode", 0x2E7C, 84), ("movieCardMakeDeviceName", 0x2F7C, 92)]
+        self.assertEqual(len(A.overlaps(helpers, placed)), 2)
+        self.assertEqual(A.overlaps([("InitCARD", 0x2FD8, 144)], placed), [])
+
     def test_placement_is_relocation_aware(self):
         module = [0x27BDFFE8, 0xAFBF0010, 0x0C000000, 0x00000000, 0x8FBF0010, 0x27BD0018,
                   0x03E00008, 0x00000000] * 2

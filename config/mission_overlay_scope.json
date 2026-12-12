@@ -679,6 +679,12 @@
           "evidence": "HWAY.OVL complete routine [0x7EC,0x8E0) ending at JR RA and its delay slot. Descriptive name. Local JALs at +0x1384, +0x17F8 and +0x1894."
         },
         {
+          "start": "0x8E0",
+          "end": "0x1418",
+          "sha256": "528c8bdabc903db6381d8fd7f30828587d3eba00a50a7e743fcdcd094c90ac06",
+          "evidence": "HWAY.OVL complete routine [0x8E0,0x1418) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0x1850 and callback pointer at +0x18B4."
+        },
+        {
           "start": "0x1418",
           "end": "0x15C0",
           "sha256": "eae97ee8037e3b82aff21c3fd9b54884509c91a1694ef28a790b15a25e119ab5",
@@ -889,6 +895,14 @@
         "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
         "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
       },
+      "additional_code": [
+        {
+          "start": "0x30",
+          "end": "0x308",
+          "sha256": "f0d6b072fa098ec6e8833b855193d033e3f7858cadde02158e73cb963a15cfa6",
+          "evidence": "SLUMS.OVL [0x30,0x308) immediately follows SlumsInit. Closed control flow, direct jumps to common epilogue at +0x2F4, JR RA and delay NOP immediately before CD filler. Disc 8 SYPHON.MAP names DOORSLUMSObjDispatch eight bytes after SlumsInit."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
