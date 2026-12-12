@@ -237,9 +237,13 @@ def derive(build, exe_override=None, only=None):
                     "linker_symbols": symbols, "us_manifest": manifest,
                     "us_address": row["address"]})
         if "rdata_address" in row:
-            tables, problem = (derive_rdata(row, pattern, address, us_gp, words(target),
-                                            new_address, rg_gp, us_payload, rg_payload)
-                               if scope == "main_core" else (None, "overlay_rdata_unsupported"))
+            if scope == "main_core":
+                tables, problem = derive_rdata(row, pattern, address, us_gp, words(target),
+                                               new_address, rg_gp, us_payload, rg_payload)
+            else:
+                from overlay_rdata import derive as derive_overlay_table
+                tables, problem = derive_overlay_table(row, us_file, overlay_raw[file], new_address,
+                                                       new_address - 4 * hit, us_gp, rg_gp, symbols)
             if problem:
                 missing.append({**miss, "status": problem})
                 continue
@@ -434,7 +438,9 @@ def sdk_manifest(build):
 
 def planned_units(build, manifest):
     """Deterministic unit plan from tracked metadata only."""
+    from overlay_rdata import validate_layout
     scope = build["scope"]
+    validate_layout(manifest, scope)
     main = [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
              "source_path": r["source_path"]}
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
@@ -609,6 +615,11 @@ def cmd_report(args):
         run = run_match(path, directory, build["version"])
         if run["verification_mode"] != "retail_bytes" or not all(r["exact"] for r in run["functions"]):
             raise SystemExit("Regional manifest no longer rebuilds exactly")
+    from overlay_rdata import verify_link
+    for row in manifest["functions"]:
+        if row.get("scope", "main_core") != "main_core" and "rdata_address" in row:
+            elf = ROOT / "local/build" / build["version"] / unit_dir(row["name"]) / "function.elf"
+            verify_link(row, elf, overlays[Path(row["target_file"]).stem])
     objdiff = bootstrap()
     output = ROOT / "local/build/bytematch" / build["version"]
     if output.exists():

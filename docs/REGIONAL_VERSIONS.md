@@ -56,6 +56,13 @@ are outside the allocations. They contribute no matches. The 744-byte
 iMenuSetMenu remains held because the literal at +0x64 differs.
 All 217 existing SDK entries per release were independently relinked.
 
+Round 150 adds another 22 functions and 11,660 matched code bytes in
+each release. The totals are 367,152 in English, 363,764 in Spanish and
+363,648 in French, German and Italian. The linker checks all 13 associated
+read-only tables against the retail prefixes, including jump destinations,
+separator words and the five TIM name pointers. The 840 table bytes and
+132 bytes of assembler alignment per build receive no credit.
+
 The [overlay inventory](../regional/overlay_inventory.json) tracks both discs
 of each of the nine registered PAL releases, with US retail as the baseline.
 Every PAL standalone OVL differs from the US counterpart, including within

@@ -143,7 +143,11 @@ def link(version, row, obj, files):
     if exact and row.get("scope", "main_core") != "main_core":
         from match_shared import text_bytes
         exact = overlay_extent_matches(row, symbols[0], text_bytes(elf_path), compiled)
-    if tables_at is not None:
+    if tables_at is not None and row.get("scope", "main_core") != "main_core":
+        from overlay_rdata import verify_link
+        if exact:
+            verify_link(row, elf_path, files[row["target_file"]] if files else None)
+    elif tables_at is not None:
         tables = rdata_matches(rdata_bytes(elf_path), row["rdata_sha256"])
         retail_tables = (None if not files or not tables
                          or row.get("scope", "main_core") != "main_core"
@@ -170,6 +174,11 @@ def run(jobs, retail):
     """jobs: list of (manifest dict, input directory or None, output version)."""
     rows = {}
     for manifest, _, _ in jobs:
+        from overlay_rdata import FIELDS, LAYOUTS, validate_layout
+        if any(r.get("scope", "main_core") != "main_core"
+               and (r["name"] in LAYOUTS or FIELDS.intersection(r)) for r in manifest["functions"]):
+            path = HERE / "scopes" / (manifest["version"] + ".json")
+            validate_layout(manifest, json.loads(path.read_text(encoding="utf-8")))
         for row in manifest["functions"]:
             rows.setdefault(json.dumps([row["name"], row["source_path"], row.get("compiler"),
                                         row.get("assembler_flags", [])]), row)
