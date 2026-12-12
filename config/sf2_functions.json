@@ -42591,6 +42591,37 @@
       "evidence": "SYPHON.MAP name iJoystickUpdateStrafeState (prototype PSRM0135.10 body at 0x80050EA4 is the same code, masked). Fresh C (no peer source) rebuilds all 476 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (3/119)."
     },
     {
+      "name": "SniperCheckHits",
+      "scope": "main_core",
+      "address": "0x800490B8",
+      "size": 1776,
+      "target_sha256": "81eb5dacc5a526e407c801aab8feb21528496b0c30405620b38b63eff45a91b8",
+      "source_path": "src/recovered/sf2_sniper_check_hits.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losSortedCount": "0x8011F940",
+        "losHitsSorted": "0x801357FC",
+        "losBlocker": "0x8011F930",
+        "sniperObjects": "0x8011EEFC",
+        "sniperObjectInfo": "0x8011EEF8",
+        "sniperPlayerOne": "0x8012A574",
+        "sniperPlayerTwo": "0x8012AAD0",
+        "gDifficultyHard": "0x8011F638",
+        "gNPCNightVisionStringsOn": "0x8011F8D0",
+        "sniperWeaponInfo": "0x8012F630",
+        "sniperMultiplayerMode": "0x8012A544",
+        "gMultiPlayerFlag": "0x8011F624",
+        "sniperTargetLabel": "0x80138594",
+        "NPCGetSpecialString": "0x80077890",
+        "HMDLOSLoop": "0x80098408",
+        "TextIsStringShowing": "0x800A7258",
+        "TextChangeStringDuration": "0x800A78C0",
+        "InterfaceAddMarker": "0x80061464"
+      },
+      "evidence": "January SYPHON.MAP names SniperCheckHits at 0x80048D40. Retail has a single direct caller at 0x80049C68 in SniperCheckLOS, no incoming interior branch, and ends immediately before iSniperGetLOSPoint_800497A8. Equal-size PsyQ 4.4 bodies do not match under relocation masks. Independently authored C reproduces all 1776 retail bytes."
+    },
+    {
       "name": "iSniperGetLOSPoint_800497A8",
       "scope": "main_core",
       "address": "0x800497A8",
