@@ -4033,6 +4033,31 @@
       "evidence": "January SYPHON.MAP places iBonesModRotateArm between iBonesModRotateLeg and iBonesModRotateLegsAndArms. Retail starts at 0x800C0E34 after the preceding return and ends exactly at the next entry 0x800C1364; that routine calls it at 0x800C1B50 and 0x800C1B6C. Fresh C links all 1328 bytes exactly with gcc-2.7.2-psx. No whole PsyQ 4.4 routine matches after masking relocations."
     },
     {
+      "name": "iBonesModRotateLegsAndArms",
+      "scope": "main_core",
+      "address": "0x800C1364",
+      "size": 2112,
+      "target_sha256": "30b70f1dce6e0e6a714612f1836a6f1d04da92423883c3852be2a66f2d674bfa",
+      "source_path": "src/recovered/sf2_bones_mod_rotate_limbs.c",
+      "sf2_prototype_address": "0x800BF338",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iBonesModGetSkeletonType": "0x800BEF78",
+        "iBonesModGetSkeletonState": "0x800C06FC",
+        "iBonesModRotateLeg": "0x800C0754",
+        "iBonesModRotateArm": "0x800C0E34",
+        "mBonesModLegRotateAmount": "0x80116E00",
+        "mBonesModLegTwistAmount": "0x80116EA8",
+        "mBonesModArmRotateAmount": "0x80116EC0",
+        "bonesActorOne": "0x8012A574",
+        "bonesActorTwo": "0x8012AAD0",
+        "bonesObjectInfo": "0x8011EEF8",
+        "bonesWeaponTable": "0x8012F630"
+      },
+      "evidence": "January SYPHON.MAP places this dispatcher after iBonesModRotateArm. Retail MAIN has one direct call from 0x800BFBA0 to the entry and no external direct jump to the interior. All 2112 bytes match with gcc-2.7.2-psx, and no whole PsyQ 4.4 routine or section matches after relocation masking."
+    },
+    {
       "name": "GetTPage",
       "address": "0x800F4860",
       "size": 60,
