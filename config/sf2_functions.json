@@ -46153,6 +46153,32 @@
       "evidence": "January SYPHON.MAP iAnimateBinoculars at 0x8005ED34 through iAnimateMenu at 0x8005F2F8, both shifted by +0x770 in retail. US animation table D_8010A4A4[5] at 0x8010A4B8 points to the entry. Both boundaries follow jr ra/nop; no outside direct branches into the interior. Fresh C from SF2 retail control flow, with independent locals for the mirrored quad and triangle loops."
     },
     {
+      "name": "iAnimateMenu",
+      "scope": "main_core",
+      "address": "0x8005FA68",
+      "size": 2224,
+      "target_sha256": "44714ed1ad56a93695a640c5eb4680a8a84509044d477011052dad6d5b6f1b5d",
+      "source_path": "src/recovered/sf2_i_animate_menu.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "InterfaceSetupBorder": "0x800621C4",
+        "InterfaceSetupGrid": "0x800623B8",
+        "EGSDisplayBuildLineF": "0x80012C80",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "iInterfaceUpdateRadar": "0x8005937C",
+        "InterfaceAnimateBorder": "0x800624CC",
+        "InterfaceAnimateGrid": "0x800626AC",
+        "gTextCamera": "0x8011F9C4",
+        "MenuGlobal_80114920": "0x80114920",
+        "D_8010A4D0": "0x8010A4D0"
+      },
+      "rdata_address": "0x8010A670",
+      "rdata_sha256": "cfa8829d841de2659d4409174d64c95aaae5ee369ebfd762112dca994aba0b5c",
+      "evidence": "January SYPHON.MAP iAnimateMenu at 0x8005F2F8 through iAnimateLoading at 0x8005FBA4. US animation table D_8010A4A4[6] at 0x8010A4BC points to the complete allocation between the matched binoculars and loading callbacks. Both boundaries follow jr ra/nop, with no outside direct branch into the interior. Fresh SF2 C also reproduces the two existing 25-entry switch tables at 0x8010A670 and 0x8010A6D8 including the intervening alignment word; no new data credit."
+    },
+    {
       "name": "JoystickGobjTurn",
       "scope": "main_core",
       "address": "0x80055728",
