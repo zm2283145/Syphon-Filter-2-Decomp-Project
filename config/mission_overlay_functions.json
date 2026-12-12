@@ -3,6 +3,53 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "OBJ_PARA_08C0",
+      "scope": "mission_overlay",
+      "address": "0x801808C0",
+      "size": 4288,
+      "target_sha256": "962e8d6cd813f7aff5deecc2b9bcd539b81eaed572c0e6e4c80cf51aadc57c55",
+      "source_path": "src/recovered/bnr_obj_para_physics.c",
+      "target_file": "BNR/OBJ_PARA.BNR",
+      "target_file_sha256": "b0f199c0420d0ac342e0f6511d8888692b30448b88800375490f6fe60a459449",
+      "target_file_offset": "0x8C0",
+      "address_role": "nominal_link_anchor_only; BNR modules are position-independent heap-loaded code; retail identity is target_file plus offset and SHA-256",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--expand-div",
+        "--pic-local-calls=OBJ_PARA_1980",
+        "--module-base-symbols=OBJ_PARA_D_2A88,OBJ_PARA_D_2A98"
+      ],
+      "linker_symbols": {
+        "EGSQuatFromAngleAxis": "0x80028F40",
+        "gMissionFailed": "0x8011F640",
+        "EGSQuatToMatrixRot": "0x8002900C",
+        "ApplyMatrixLV": "0x800F0F4C",
+        "EGSMathFIX_VectorClipToLength": "0x80023010",
+        "memset": "0x800F4190",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIX_VectorScaleToLength": "0x80022F54",
+        "EGSGeometry_VectorRotateYXZ": "0x80027618",
+        "RotMatrixYXZ": "0x800F6B68",
+        "ratan2": "0x800F02AC",
+        "OuterProduct12": "0x800F10AC",
+        "gSysInfo": "0x8012B02C",
+        "EGSFrameTransformVector": "0x800256B0",
+        "CASRequestAction": "0x80042CF4",
+        "SquareRoot12": "0x800F6434",
+        "EGSMath_VectorGetModulusAndNormalize": "0x80022978",
+        "OBJ_PARA_1980": "0x80181980",
+        "OBJ_PARA_D_2A88": "0x80182A88",
+        "OBJ_PARA_D_2A98": "0x80182A98",
+        "_gp": "0x80180000"
+      },
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "evidence": "Parachute physics, BAL at +0x51C, ends with JR RA at +0x1978 and delay slot before +0x1980. Reads s7 to form module addresses at +0x904, +0x11B8, +0x11C4 and +0x1810."
+    },
+    {
       "name": "OBJ_INTR_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
