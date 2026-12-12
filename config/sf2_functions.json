@@ -24472,6 +24472,26 @@
       "source_provenance": "main-b SF2 reconstruction from retail asm (m2c-assisted); SYPHON.MAP names."
     },
     {
+      "name": "iCollisionWall_SeparatedOutToFitOnStack",
+      "scope": "main_core",
+      "address": "0x800B80F4",
+      "size": 1872,
+      "target_sha256": "afc7c79a2620a04aadf5224edcc2be1f72f5922f46feb3f38fe8b4a9bd8156cd",
+      "source_path": "src/recovered/collision_wall_contacts.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8012A574": "0x8012A574",
+        "D_8012AAD0": "0x8012AAD0",
+        "iCollisionZeroVector": "0x8010B4BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct0": "0x800F1104"
+      },
+      "sf2_prototype_address": "0x800B649C",
+      "sf2_prototype_size": 1868,
+      "evidence": "January SYPHON.MAP names the helper immediately before iCollisionWall (0x800B6BE8). Both US discs have a four-byte longer allocation bounded by jr ra/nop pairs, with the only incoming direct call from iCollisionWall at 0x800B887C and no interior entry. C uses fixed product registers and an empty scheduling constraint, with no emitted inline instructions."
+    },
+    {
       "name": "iCollisionWall",
       "scope": "main_core",
       "address": "0x800B8844",
