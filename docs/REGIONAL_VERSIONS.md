@@ -84,9 +84,11 @@ nor grant source credit. Missing range evidence means the payload remains
 unclassified, not that it contains no code. For example, disc 2 `SLUMS.OVL`
 has a different whole-file hash in all PAL builds but identical reviewed code,
 mission ID and verified sector padding. The remaining difference is unclassified.
-COLO's trigger callback adds a second reviewed code span at `[0xDAC,0xF20)`,
-authenticated separately in all three PAL COLO payload families. The gap
-between the two spans stays unclassified.
+COLO's reviewed code covers `[0x38,0xFA0)` in five independently
+fingerprinted ranges. The trigger callback, two object dispatchers and
+smoke helper each have a unique structurally matching window at the same
+offset in all three distinct PAL COLO payloads. These are target-only;
+neither the trailing bytes nor any other unclassified ranges earn credit.
 
 Reproduce the inventory from the same authorized retail BIN images (keeping
 their archive member names) and pinned standalone files (`--write` regenerates
@@ -99,10 +101,10 @@ python regional/overlay_inventory.py --verify --images local/build/pal-overlay-i
 Keep disc images and extracted data local and ignored. Neither inventory hashes
 nor their range comparisons add or alter any regional ByteMatch credit.
 
-The canonical report for each PAL build now includes 15,500 bytes of reviewed
+The canonical report for each PAL build now includes 18,356 bytes of reviewed
 mission OVL code, 94,376 bytes of reviewed BNR code and 4,312 bytes of reviewed
 overlay data (standalone data and mission IDs), all target-only. These bytes are
-deduplicated by payload and range within each build. This adds 109,876 bytes
+deduplicated by payload and range within each build. This adds 112,732 bytes
 to the code denominator without changing a matched byte, matched routine, or
 function count. Verified padding and unclassified bytes are not counted.
 Per-build provenance binds the reviewed ranges to the inventory and records

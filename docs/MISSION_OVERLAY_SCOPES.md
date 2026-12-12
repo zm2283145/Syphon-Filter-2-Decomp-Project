@@ -15,7 +15,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 60 | 20 |
 | `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0xC0)` | 152 | 152 | 1 |
 | `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xBC)` | 148 | 148 | 1 |
-| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x304)` | 716 | 716 | 1 |
+| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0xFA0)` (five separate ranges) | 3944 | 3944 | 1 |
 | `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x68C)` | 1588 | 1588 | 1 |
 | `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 3952 | 1 |
@@ -26,15 +26,15 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xCC)` | 164 | 164 | 1 |
 | `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 40 | 1 |
-| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 304 | 1 |
+| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 1560 | 1 |
 | `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 1232 | 1 |
 | `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x528)` | 1232 | 1232 | 1 |
 | `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 15,128 reviewed code bytes and 88 ID bytes across 22 categories;
-13,292 source-matched code bytes and zero matched ID bytes. Each category has
+**Total:** 18,356 reviewed code bytes and 88 ID bytes across 22 categories;
+18,120 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
 
