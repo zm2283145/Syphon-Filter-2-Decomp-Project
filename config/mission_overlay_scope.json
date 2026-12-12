@@ -80,6 +80,50 @@
         "sha256": "afe0ead33e11c122bfb11938a25c0f5fc2d783206d7a1b071ef5778080067ace",
         "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
       },
+      "additional_code": [
+        {
+          "start": "0xCC",
+          "end": "0x2DC",
+          "sha256": "09c7e5725c6d744dcee4f8cb3754537574d5a35323beb22fdb20f955595ac3e6",
+          "evidence": "ARENA1.OVL complete routine [0xCC,0x2DC) ending at JR RA and its delay slot. Local JAL at +0xAD8. Disc 4 SYPHON.MAP name and position after Arena1Init."
+        },
+        {
+          "start": "0x2DC",
+          "end": "0x4B0",
+          "sha256": "53e81260071179f7975224e32f8c01483914ef9c61df183b585b08db63ffbc59",
+          "evidence": "ARENA1.OVL complete routine [0x2DC,0x4B0) ending at JR RA and its delay slot. Local JAL at +0xACC. Disc 4 SYPHON.MAP name and position after MultiPlayerTrashTalk."
+        },
+        {
+          "start": "0x4B0",
+          "end": "0x594",
+          "sha256": "7a8721b5921abd413def4418c2c1cd865dd3111d9486812e65ddf2c535af136e",
+          "evidence": "ARENA1.OVL complete routine [0x4B0,0x594) ending at JR RA and its delay slot. Registered via InterfaceSetDoneCallback at +0x510 and +0x920."
+        },
+        {
+          "start": "0x594",
+          "end": "0x608",
+          "sha256": "7c5ec920a071757249817ffb675415b72247c142f3b2690bfb3d9e99f26abd0d",
+          "evidence": "ARENA1.OVL complete routine [0x594,0x608) ending at JR RA and its delay slot. Address formed at +0x820/+0x824 for EGSDisplayQueueInterrupt at +0x82C. Authored name."
+        },
+        {
+          "start": "0x608",
+          "end": "0x694",
+          "sha256": "d9253515bafe44e92e2ec4bbd01478c8fe0d66cc458d3cbf64446762a496789b",
+          "evidence": "ARENA1.OVL complete routine [0x608,0x694) ending at JR RA and its delay slot. JAL at +0xB18. Authored name."
+        },
+        {
+          "start": "0xB4C",
+          "end": "0xBD8",
+          "sha256": "a99139d5c57ee272049aa77139e97f883bce3c6f2415b6f1a72ed120f23e469f",
+          "evidence": "ARENA1.OVL complete routine [0xB4C,0xBD8) ending at JR RA and its delay slot. MAIN JAL at executable file offset 0x2B590."
+        },
+        {
+          "start": "0xF54",
+          "end": "0xFE8",
+          "sha256": "d803c4a53a8bd12f0b51827a74567c77e580014fc6632ca91116f6320ac3fec5",
+          "evidence": "ARENA1.OVL complete routine [0xF54,0xFE8) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. JALs at OBJ_INTR +0x6B4 and OBJ_FNPC +0xCBC. The 20-entry jump table at +0x40 is verified independently without credit."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
@@ -437,6 +481,32 @@
         "sha256": "12d00a73a72306538d4574be8bd9fec15fcaadce83e10a40be7556099379e4a4",
         "evidence": "Six adjacent complete native routines [0x58,0xCC), [0xCC,0x10C), [0x10C,0x168), [0x168,0x220), [0x220,0x404) and [0x404,0x68C); each closed-CFG with JR RA and real delay slot; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x68C",
+          "end": "0x81C",
+          "sha256": "40460e3111a2228632bf4e5b1c0303d3796c3e60c61bfbdb081ef95f3ab57e66",
+          "evidence": "DISCO.OVL complete routine [0x68C,0x81C) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Local JAL at +0x904."
+        },
+        {
+          "start": "0x81C",
+          "end": "0xC00",
+          "sha256": "be44158905d08e96fa725af8c24eba1bb2e6bd6a91e798003d95d58ba0405ebb",
+          "evidence": "DISCO.OVL complete routine [0x81C,0xC00) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Retail MAIN dispatch pointers at file offsets 0xFCBF4 and 0xFCDAC."
+        },
+        {
+          "start": "0xC00",
+          "end": "0xD04",
+          "sha256": "75c5a206291dc9e05ba9e63780c26f094ca64638dd0f67a819a33eb1c7a0a3d4",
+          "evidence": "DISCO.OVL complete routine [0xC00,0xD04) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. DiscoInit at +0xE4..0xF0 installs this callback in gLevelSpecificFinishGobjInitCallback."
+        },
+        {
+          "start": "0xD04",
+          "end": "0x1004",
+          "sha256": "8cf422f6b6364abefc586a4662a44856522b9f747c43a445d878708329e71f3b",
+          "evidence": "DISCO.OVL complete routine [0xD04,0x1004) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Retail MAIN dispatch pointers at file offsets 0xFCDA4 and 0xFCDA8."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",

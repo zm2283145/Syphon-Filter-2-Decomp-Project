@@ -12,12 +12,12 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | --- | --- | --- | ---: | ---: | ---: |
 | `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xD0)` | 168 | 168 | 1 |
 | `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2E8)` | 672 | 672 | 1 |
-| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 60 | 20 |
+| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0x694)`, `[0xB4C, 0xBD8)`, `[0xF54, 0xFE8)` | 1828 | 1828 | 20 |
 | `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0xC0)` | 152 | 152 | 1 |
 | `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xBC)` | 148 | 148 | 1 |
 | `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0xFA0)` (five separate ranges) | 3944 | 3944 | 1 |
 | `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
-| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x68C)` | 1588 | 1588 | 1 |
+| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x1004)` | 4012 | 4012 | 1 |
 | `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 3952 | 1 |
 | `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 3 |
 | `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
@@ -33,10 +33,14 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 24,124 reviewed code bytes and 88 ID bytes across 22 categories;
-24,124 source-matched code bytes and zero matched ID bytes. Each category has
+**Total:** 28,316 reviewed code bytes and 88 ID bytes across 22 categories;
+28,316 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
+
+Round 137 adds seven ARENA1 routines (1,768 bytes) and four DISCO
+routines (2,424 bytes). The 20 identical ARENA1 copies count once.
+The 80-byte jump table at +0x40 is checked without data credit.
 
 Round 129 adds 18 individually verified TRAIN routines. Seven follow the path
 logic also seen in OBJ_HELI, two read motion state and four apply periodic

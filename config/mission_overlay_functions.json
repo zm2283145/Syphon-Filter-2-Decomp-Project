@@ -3,6 +3,295 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "MultiPlayerTrashTalk",
+      "scope": "mission_overlay",
+      "address": "0x8014BA1C",
+      "size": 528,
+      "target_sha256": "09c7e5725c6d744dcee4f8cb3754537574d5a35323beb22fdb20f955595ac3e6",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0xCC",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gGameOptionFlags": "0x8012A4C0",
+        "arenaVoiceBase": "0x8014C938",
+        "arenaVoiceFlags": "0x8014C9A8",
+        "rand": "0x800F41F0",
+        "SysPlayXA": "0x8008DBE4"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0xCC,0x2DC) ending at JR RA and its delay slot. Local JAL at +0xAD8. Disc 4 SYPHON.MAP name and position after Arena1Init.",
+      "assembler_flags": [
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "MultiPlayerFindSpawnPoint",
+      "scope": "mission_overlay",
+      "address": "0x8014BC2C",
+      "size": 468,
+      "target_sha256": "53e81260071179f7975224e32f8c01483914ef9c61df183b585b08db63ffbc59",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0x2DC",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x8011F564",
+        "arenaPreviousSpawn": "0x8014C9B0",
+        "ObjectIDGetPosition": "0x80043F24",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027354",
+        "ObjectTeleportPlayer": "0x80047E3C",
+        "printf": "0x800F41A0",
+        "arenaDistanceFormat": "0x8014B978",
+        "gameObjectsInfo": "0x8011EEF8"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0x2DC,0x4B0) ending at JR RA and its delay slot. Local JAL at +0xACC. Disc 4 SYPHON.MAP name and position after MultiPlayerTrashTalk.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."
+      }
+    },
+    {
+      "name": "MultiPlayerCheckInterfacesOff",
+      "scope": "mission_overlay",
+      "address": "0x8014BE00",
+      "size": 228,
+      "target_sha256": "7a8721b5921abd413def4418c2c1cd865dd3111d9486812e65ddf2c535af136e",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0x4B0",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "gInterface": "0x80114704",
+        "GameSysEOL": "0x8002C95C",
+        "InterfaceSetMode": "0x800609A8",
+        "InterfaceSetDoneCallback": "0x80057D50"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0x4B0,0x594) ending at JR RA and its delay slot. Registered via InterfaceSetDoneCallback at +0x510 and +0x920.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."
+      }
+    },
+    {
+      "name": "SF2Mission_ArenaResetCamera",
+      "scope": "mission_overlay",
+      "address": "0x8014BEE4",
+      "size": 116,
+      "target_sha256": "7c5ec920a071757249817ffb675415b72247c142f3b2690bfb3d9e99f26abd0d",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0x594",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "EGSCameraSetReferenceAnim": "0x80015C8C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0x594,0x608) ending at JR RA and its delay slot. Address formed at +0x820/+0x824 for EGSDisplayQueueInterrupt at +0x82C. Authored name.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."
+      }
+    },
+    {
+      "name": "SF2Mission_ArenaRestoreSliding",
+      "scope": "mission_overlay",
+      "address": "0x8014BF58",
+      "size": 140,
+      "target_sha256": "d9253515bafe44e92e2ec4bbd01478c8fe0d66cc458d3cbf64446762a496789b",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0x608",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "CollisionGobjAllowSlidingFlag": "0x8008F898"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0x608,0x694) ending at JR RA and its delay slot. JAL at +0xB18. Authored name.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."
+      }
+    },
+    {
+      "name": "MultiPlayerHandleDeath",
+      "scope": "mission_overlay",
+      "address": "0x8014C49C",
+      "size": 140,
+      "target_sha256": "a99139d5c57ee272049aa77139e97f883bce3c6f2415b6f1a72ed120f23e469f",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0xB4C",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "InterfaceSetMode": "0x800609A8",
+        "InterfaceSetDoneCallback": "0x80057D50",
+        "arenaDeadActor": "0x8014C9AC",
+        "MultiPlayerDoDeath": "0x8014BFE4"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0xB4C,0xBD8) ending at JR RA and its delay slot. MAIN JAL at executable file offset 0x2B590.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."
+      }
+    },
+    {
+      "name": "MultiPlayerWpnSnd",
+      "scope": "mission_overlay",
+      "address": "0x8014C8A4",
+      "size": 148,
+      "target_sha256": "d803c4a53a8bd12f0b51827a74567c77e580014fc6632ca91116f6320ac3fec5",
+      "source_path": "src/recovered/mission_arena1_helpers.c",
+      "target_file": "MISSION/ARENA1.OVL",
+      "target_file_sha256": "cf754bca7722d7fad4535a9b61cec408fe531b6898dc4287fb92dd237ef6ca84",
+      "target_file_offset": "0xF54",
+      "address_role": "nominal_link_anchor_only; ARENA1 calls and callback pointers support base 0x8014B950; retail identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gWeaponPickupAmmo": "0x8012F630"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "ARENA1.OVL complete routine [0xF54,0xFE8) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. JALs at OBJ_INTR +0x6B4 and OBJ_FNPC +0xCBC. The 20-entry jump table at +0x40 is verified independently without credit.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment, excluded because the following ARENA1 allocation begins immediately."
+      },
+      "rdata_address": "0x8014B990",
+      "rdata_sha256": "534d722123091b096650e97cacf923be4ec3b12e02742db1ea1e1f2712ceb144"
+    },
+    {
+      "name": "ParticleMirrorBallShatter",
+      "scope": "mission_overlay",
+      "address": "0x8014BFDC",
+      "size": 400,
+      "target_sha256": "40460e3111a2228632bf4e5b1c0303d3796c3e60c61bfbdb081ef95f3ab57e66",
+      "source_path": "src/recovered/mission_disco_dispatch.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0x68C",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "ParticleInitDirection": "0x8006D6B4",
+        "particleInitFlag": "0x8011F7D8",
+        "ParticleStart": "0x8006D758",
+        "particleInitRadius": "0x8011F7CC",
+        "ParticleInitEmitterMask": "0x8006D284",
+        "ParticleInitAngle": "0x8006D4C0",
+        "mDiscoParticleDirection_38": "0x8014B988",
+        "ParticleInitLifeColorMask": "0x8006D544",
+        "ParticleInitLifeColorMaskFade": "0x8006D660",
+        "mDiscoParticleMask_48": "0x8014B998"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "DISCO.OVL complete routine [0x68C,0x81C) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Local JAL at +0x904."
+    },
+    {
+      "name": "TGTDISCOObjDispatch",
+      "scope": "mission_overlay",
+      "address": "0x8014C16C",
+      "size": 996,
+      "target_sha256": "be44158905d08e96fa725af8c24eba1bb2e6bd6a91e798003d95d58ba0405ebb",
+      "source_path": "src/recovered/mission_disco_dispatch.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0x81C",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "SysPostMessage": "0x8002ac88",
+        "TargetInitGobj": "0x8004CD34",
+        "SysPlaySong": "0x8008D21C",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "LevelCreateGOBJ": "0x8015BB50",
+        "gGobjArray": "0x8011eefc",
+        "gameObjectsInfo": "0x8011eef8",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "PathGetNumPoints": "0x80039C44",
+        "MovementAddGobj": "0x80066B54",
+        "MovementRemoveGobj": "0x80066BE0",
+        "PathSetupEX": "0x801631C0",
+        "PathGetPoint": "0x80039C7C",
+        "MovementGobjInit": "0x80066924",
+        "PhysicsGobjBasicInit": "0x80039750",
+        "CollisionGobjBasicInit": "0x8008FBA4",
+        "D_8012C7D8": "0x8012C7D8",
+        "iDiscoFallStart": "0x8014BAB8",
+        "iDiscoFallAction": "0x8014BB70",
+        "iDiscoSparks_404": "0x8014BD54",
+        "ParticleMirrorBallShatter": "0x8014BFDC"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "DISCO.OVL complete routine [0x81C,0xC00) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Retail MAIN dispatch pointers at file offsets 0xFCBF4 and 0xFCDAC.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "iDiscoFinishInit",
+      "scope": "mission_overlay",
+      "address": "0x8014C550",
+      "size": 260,
+      "target_sha256": "75c5a206291dc9e05ba9e63780c26f094ca64638dd0f67a819a33eb1c7a0a3d4",
+      "source_path": "src/recovered/mission_disco_dispatch.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0xC00",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x8011eef8"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "DISCO.OVL complete routine [0xC00,0xD04) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. DiscoInit at +0xE4..0xF0 installs this callback in gLevelSpecificFinishGobjInitCallback.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "SPEAKERObjDispatch",
+      "scope": "mission_overlay",
+      "address": "0x8014C654",
+      "size": 768,
+      "target_sha256": "8cf422f6b6364abefc586a4662a44856522b9f747c43a445d878708329e71f3b",
+      "source_path": "src/recovered/mission_disco_dispatch.c",
+      "target_file": "MISSION/DISCO.OVL",
+      "target_file_sha256": "a153adaa525bc52d584aba8fa29d42cbafeadc56f0a3426403d9edc051af7a5f",
+      "target_file_offset": "0xD04",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "SysPostMessage": "0x8002ac88",
+        "TargetInitGobj": "0x8004CD34",
+        "CobjAddBulletCollisionBoxGobj": "0x800974FC",
+        "CobjRemoveBulletCollisionBoxGobj": "0x8009761C",
+        "LevelCreateGOBJ": "0x8015BB50",
+        "gGobjArray": "0x8011eefc",
+        "gameObjectsInfo": "0x8011eef8",
+        "EGSAnimShowDetailDef": "0x80017F3C",
+        "ObjectElectronicDestruction": "0x80047360",
+        "CobjAddCollisionBoxGobj": "0x800975AC",
+        "CobjRemoveCollisionBoxGobj": "0x800975FC",
+        "ObjectRemoveAndIgnoreBulletHoles": "0x8004573C",
+        "D_8012C7D8": "0x8012C7D8"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "DISCO.OVL complete routine [0xD04,0x1004) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Retail MAIN dispatch pointers at file offsets 0xFCDA4 and 0xFCDA8."
+    },
+    {
       "name": "OBJ_FNPC_0000",
       "scope": "mission_overlay",
       "address": "0x80180000",
