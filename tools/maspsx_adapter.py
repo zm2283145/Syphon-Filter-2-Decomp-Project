@@ -84,7 +84,12 @@ def module_base_rewrite(line,res):
             if t==lui: continue
             if t==addu: out.append(f'addu\t$at,{base},{index}  # adapter: module base')
             elif t==access:
-                out+=[f'{op}\t{dest},%gp_rel({operand})($at)','nop  # adapter: module base (HI16 slot)']
+                out.append(f'{op}\t{dest},%gp_rel({operand})($at)')
+                # maspsx may already have inserted the load delay for a dependent
+                # instruction. Reuse that slot only when no label intervenes.
+                following = [x for x in stripped[stripped.index(access)+1:] if x and x != '.set\tat']
+                if op not in maspsx.load_mnemonics or following != ['nop']:
+                    out.append('nop  # adapter: module base (HI16 slot)')
             else: out.append(r)
         return out
     raise ValueError('Unsupported module-base symbol use: '+text)

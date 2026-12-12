@@ -54,6 +54,13 @@ class ModuleBaseSymbolTests(unittest.TestCase):
         self.assertEqual(code[i + 2], "nop")
         self.assertFalse(any(c.startswith("lui") for c in code))
 
+    def test_indexed_load_reuses_existing_load_delay(self):
+        out = run_adapter("\tlw\t$2,MOD_D_2160($6)\n\taddu\t$2,$2,$23\n", self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        code = instructions(out.stdout)
+        i = code.index("lw $2,%gp_rel(MOD_D_2160)($at)")
+        self.assertEqual(code[i + 1:i + 3], ["nop", "addu $2,$2,$23"])
+
     def test_indexed_store_uses_base_plus_index_then_nop(self):
         out = run_adapter("\tsw\t$16,MOD_D_2160($2)\n\taddu\t$4,$4,$5\n", self.FLAG)
         self.assertEqual(out.returncode, 0, out.stderr)
