@@ -4,6 +4,29 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "NPCCreateGenerator",
+      "scope": "main_core",
+      "address": "0x800805FC",
+      "size": 320,
+      "target_sha256": "e67718fa39118ef0dae38c3fed96aa0d525f34ff50168bc10fc9f4ac4e2c0247",
+      "source_path": "src/recovered/sf2_npc_create_generator.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gameObjectsInfo": "0x8011EEF8",
+        "gameObjectsModelInfo": "0x8011F59C",
+        "level": "0x8012B02C",
+        "levelGenHitpoints": "0x80114D80",
+        "EGSAnimHMDLinkModel": "0x80017FA4",
+        "sf_func_80078D5C": "0x80078D5C",
+        "GSActivateGameObject": "0x800A321C"
+      },
+      "sf2_prototype_address": "0x8007F2B8",
+      "sf2_prototype_size": 320,
+      "evidence": "Both January MAP and retail place this 320-byte routine immediately before NPCGenerate. NPCFindGeneratorPath ends at its entry. MAIN calls at 0x800809A0 and 0x80082BC8. SF1 has a different object lookup and additional variant selection. This body uses the separate gGobjArray, 76-byte records and levelGenHitpoints. Register constraints preserve the slot addresses without emitting instructions."
+    },
+    {
       "name": "InterfaceSetupGrid",
       "scope": "main_core",
       "address": "0x800623B8",
@@ -45261,7 +45284,7 @@
         "pcPos": "0x801340B4",
         "rand": "0x800F41F0"
       },
-      "evidence": "MAIN 0x8008073C, 804 bytes; SYPHON.MAP name NPCGenerate. Whole allocation: the previous routine NPCCreateGenerator (0x800805FC, 320 bytes, unmatched) ends with jr ra/nop just before the entry; the next routine NPCAbortGenerator at 0x80080A60 is owned, no pad; referenced once, no outside branches into its interior. Port of the matched SF3 routine (SF3 src/recovered/npc_generate.c, 808 bytes) re-targeted to SF2: player info offset +0xE0 (SF3 +0xF8), spawn vectors D_801333D4/D_801333E4, the variant is rand() % zone->b5 (SF3 masks it with & 3), and the callee is SF2's NPCCreateGenerator; asm-label aliases bind gGobjArray and EGSGeometry_GetFuzzyDistancePoint2Point. Exact under gcc-2.7.2-psx with gp-relative small data (--dont-force-G0 -G8; generatedIDTick, generatedID, generatorSlotID, NPCNumActive), gExeTick, gLevData, gPlayerInfo, generatorInfo and gGobjArray addressed absolutely, and --expand-div for the rand() modulo trap; no register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 4/201 words)."
+      "evidence": "MAIN 0x8008073C, 804 bytes; SYPHON.MAP name NPCGenerate. Whole allocation: the previous routine NPCCreateGenerator (0x800805FC, 320 bytes) ends with jr ra/nop just before the entry; the next routine NPCAbortGenerator at 0x80080A60 is owned, no pad; referenced once, no outside branches into its interior. Port of the matched SF3 routine (SF3 src/recovered/npc_generate.c, 808 bytes) re-targeted to SF2: player info offset +0xE0 (SF3 +0xF8), spawn vectors D_801333D4/D_801333E4, the variant is rand() % zone->b5 (SF3 masks it with & 3), and the callee is SF2's NPCCreateGenerator; asm-label aliases bind gGobjArray and EGSGeometry_GetFuzzyDistancePoint2Point. Exact under gcc-2.7.2-psx with gp-relative small data (--dont-force-G0 -G8; generatedIDTick, generatedID, generatorSlotID, NPCNumActive), gExeTick, gLevData, gPlayerInfo, generatorInfo and gGobjArray addressed absolutely, and --expand-div for the rand() modulo trap; no register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 4/201 words)."
     },
     {
       "name": "iCollisionGobjUpdateRotation",
