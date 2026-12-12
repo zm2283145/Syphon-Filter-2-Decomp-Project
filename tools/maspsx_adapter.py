@@ -186,6 +186,13 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
 
 def main():
     global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,MODULE_BASE_SYMBOLS
+    if '--unaligned-load-delay' in sys.argv:
+        # GCC 2.8.1 can emit ULW/USW for packed C fields. Their little-endian
+        # expansions end in LWR and start with SWL. Use the same load-delay
+        # analysis as the individual instructions, including a dependent store.
+        sys.argv.remove('--unaligned-load-delay')
+        maspsx.load_mnemonics.add('ulw')
+        maspsx.store_mnemonics.add('usw')
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True

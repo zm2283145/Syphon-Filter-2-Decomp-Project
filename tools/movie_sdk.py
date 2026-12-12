@@ -109,6 +109,11 @@ def text_address(module, offset):
     # callback from the public wrapper's match.
     if module == "LIBMCRD" and offset in (0x118, 0x480):
         return BASE + {0x118: 0x1A08, 0x480: 0x1D8C}[offset]
+    # C replacements share only the export address with these SDK builds.
+    # Interior references cannot use a fixed bias across differing bodies.
+    if module == "LIBMCRD" and offset in (0x151C, 0x18CC):
+        name = {0x151C: "MemCardCreateFile", 0x18CC: "MemCardFormat"}[offset]
+        return BASE + C_EXTENTS[name][0]
     raise ValueError(f"Unmapped {module} .text reference {offset:#x}")
 
 
@@ -219,8 +224,11 @@ def rebuild(payload, lib_dir=None, output=None):
 # InitCARD and StartCARD differ from LIBCARD 4.4 even before relocation.
 C_MANIFEST = "config/movie_sdk_c.json"
 C_EXTENTS = {
+    "MemCardCreateFile": (0x2C58, 0x2D54),
+    "MemCardFormat": (0x2D54, 0x2DC8),
     "InitCARD": (0x2FD8, 0x3068),
     "StartCARD": (0x3068, 0x30B0),
+    "_card_format2": (0x3880, 0x3C50),
 }
 
 
@@ -235,17 +243,25 @@ def c_entries(overlay):
         if name not in C_EXTENTS:
             raise ValueError(f"Unreviewed MOVIE SDK C entry: {name}")
         lo, hi = C_EXTENTS[name]
+        flags = ["--unaligned-load-delay"] if name == "_card_format2" else []
         if (row.get("scope") != "movie_overlay" or row["target_file"] != FILE
                 or row["target_file_sha256"] != overlay["sha256"]
                 or int(row["target_file_offset"], 16) != lo or row["size"] != hi - lo
                 or int(row["address"], 16) != BASE + lo
                 or not row["address_role"].startswith("inferred_runtime_address_from_static_evidence")
                 or not re.fullmatch(r"src/sdk/movie_\w+\.c", row["source_path"])
-                or row.get("assembler_flags") != []
-                or row.get("compiler") not in ("gcc-2.7.2-psx", "gcc-2.8.1-psx")
+                or row.get("assembler_flags") != flags
+                or row.get("compiler") != ("gcc-2.7.2-cdk" if name == "MemCardFormat" else "gcc-2.8.1-psx")
                 or not re.fullmatch("[a-f0-9]{64}", row["target_sha256"])
                 or any(lo < p + end - start and p < hi for _, _, p, start, end, _ in RANGES)):
             raise ValueError(f"Invalid MOVIE SDK C owner: {name}")
+        if name == "_card_format2":
+            if (row.get("compiler_extra_flags") != ["-mno-split-addresses"]
+                    or row["source_path"] != "src/sdk/movie_card_format.c"):
+                raise ValueError("Incorrect MOVIE format compiler variant")
+        if name in ("MemCardCreateFile", "MemCardFormat"):
+            if row.get("compiler_extra_flags") or row["source_path"] != "src/sdk/movie_libmcrd.c":
+                raise ValueError(f"Incorrect MOVIE LIBMCRD compiler variant: {name}")
         if name in ("InitCARD", "StartCARD"):
             flags = ["-fno-schedule-insns2"] if name == "StartCARD" else []
             if (row["compiler"] != "gcc-2.8.1-psx" or row.get("compiler_extra_flags", []) != flags

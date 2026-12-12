@@ -3,6 +3,60 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "MemCardCreateFile",
+      "scope": "movie_overlay",
+      "address": "0x80144DA8",
+      "size": 252,
+      "target_sha256": "40be08e7cce53b19560e675a53cfe8d4a8b80b7bc3130c712ec9a7425e3dfdb2",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2C58",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_libmcrd.c",
+      "compiler": "gcc-2.8.1-psx",
+      "linker_symbols": {
+        "mcState": "0x80147770",
+        "mcBusy": "0x80142374",
+        "_card_create2": "0x80145DA0",
+        "mcError": "0x80144FCC",
+        "mcPath": "0x801450CC",
+        "printf": "0x800F41A0",
+        "strcat": "0x800F8228"
+      },
+      "assembler_flags": [],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Full function ends with JR RA and its delay slot before MOVIE +0x2D54. GNU as rounds isolated .text to 16-byte alignment."
+      },
+      "evidence": "US MOVIE +0x2C58 to +0x2D54. PsyQ LIBMCRD variant matched independently from C. January SYPHON.MAP MemCardCreateFile at 0x80146368.",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MemCardFormat",
+      "scope": "movie_overlay",
+      "address": "0x80144EA4",
+      "size": 116,
+      "target_sha256": "bd331613d2ca054c0a0dd91fdc9c2fa7ec2d6defdd06e6feef0803a53c4231bf",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2D54",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_libmcrd.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "linker_symbols": {
+        "mcState": "0x80147770",
+        "mcBusy": "0x80142374",
+        "_card_format2": "0x801459D0",
+        "mcError": "0x80144FCC",
+        "printf": "0x800F41A0"
+      },
+      "assembler_flags": [],
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Full function ends with JR RA and its delay slot before MOVIE +0x2DC8. GNU as rounds isolated .text to 16-byte alignment."
+      },
+      "evidence": "US MOVIE +0x2D54 to +0x2DC8. PsyQ LIBMCRD variant matched independently from C. January SYPHON.MAP MemCardFormat at 0x80146464.",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
       "name": "InitCARD",
       "scope": "movie_overlay",
       "address": "0x80145128",
@@ -54,6 +108,38 @@
         "bytes": 8,
         "reason": "UserFuncInit begins immediately after the return delay slot."
       }
+    },
+    {
+      "name": "_card_format2",
+      "scope": "movie_overlay",
+      "target_file": "BIN/MOVIE.OVL",
+      "address": "0x801459D0",
+      "size": 976,
+      "target_file_offset": "0x3880",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_card_format.c",
+      "target_sha256": "2668f2a295d55f9d081bcbccb7334fd382d20ca5e9a71c17b00136277c3b7276",
+      "assembler_flags": [
+        "--unaligned-load-delay"
+      ],
+      "linker_symbols": {
+        "cardFrame": "0x80147AA0",
+        "cardDirectory": "0x80147860",
+        "cardBadSectors": "0x80147A40",
+        "bzero": "0x801023F8",
+        "_clr_card_event": "0x80145640",
+        "_get_card_event": "0x80145748",
+        "_get_card_event_x": "0x80145820",
+        "_card_write": "0x80146470",
+        "_card_clear": "0x80145980",
+        "_card_load": "0x801459C0"
+      },
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "January SYPHON.MAP _card_format2 and _card_create2 bound MOVIE [0x3880, 0x3C50). The packed 4-byte copy emits ULW followed by USW. The load delay after LWR is at file offset 0x3A6C."
     }
   ]
 }

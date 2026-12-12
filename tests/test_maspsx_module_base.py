@@ -96,5 +96,35 @@ class ModuleBaseSymbolTests(unittest.TestCase):
         self.assertNotEqual(out.returncode, 0)
 
 
+@unittest.skipUnless(MASPSX.exists(), "pinned maspsx checkout not present")
+class UnalignedLoadDelayTests(unittest.TestCase):
+    def adapt(self, lines, enabled=True):
+        flags = ["--unaligned-load-delay"] if enabled else []
+        out = run_adapter("".join("\t" + line + "\n" for line in lines), *flags)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return instructions(out.stdout)[:-2]  # omit the fixture's jr and delay slot
+
+    def test_real_gcc_packed_field_copy(self):
+        load, store = "ulw $2,0($19)", "usw $2,0($22)"
+        body = [load, "#nop", store]
+        self.assertEqual(self.adapt(body, enabled=False), [load, store])
+        self.assertEqual(self.adapt(body), [load, "nop", store])
+
+    def test_consumers_of_unaligned_loads_and_stores(self):
+        for load, use in (("ulw $5,8($8)", "addu $7,$5,$2"),
+                          ("ulw $5,8($8)", "usw $2,4($5)"),
+                          ("ulw $5,8($8)", "sw $5,0($9)"),
+                          ("lw $5,4($8)", "usw $5,4($9)")):
+            with self.subTest(load=load, use=use):
+                self.assertEqual(self.adapt([load, use]), [load, "nop", use])
+
+    def test_independent_or_already_scheduled_access(self):
+        for body in (["ulw $2,0($19)", "usw $3,0($22)"],
+                     ["ulw $2,0($19)", "ulw $3,4($19)", "usw $2,0($22)"],
+                     ["ulw $2,0($19)", "nop", "usw $2,0($22)"]):
+            with self.subTest(body=body):
+                self.assertEqual(self.adapt(body), body)
+
+
 if __name__ == "__main__":
     unittest.main()

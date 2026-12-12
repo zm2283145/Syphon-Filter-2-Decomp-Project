@@ -59,6 +59,11 @@ class MovieSDKTests(unittest.TestCase):
         self.assertEqual(sdk.text_address("LIBPRESS", 0x29C), sdk.BASE + 0x14CC)
         self.assertEqual(sdk.text_address("LIBMCRD", 0x480), sdk.BASE + 0x1D8C)
         self.assertEqual(sdk.text_address("LIBMCRD", 0x118), sdk.BASE + 0x1A08)
+        self.assertEqual(sdk.text_address("LIBMCRD", 0x151C), sdk.BASE + 0x2C58)
+        self.assertEqual(sdk.text_address("LIBMCRD", 0x18CC), sdk.BASE + 0x2D54)
+        for offset in (0x1520, 0x18D0):
+            with self.assertRaises(ValueError):
+                sdk.text_address("LIBMCRD", offset)
         for module, offset in (("LIBPRESS", 0x34), ("BIOS", 0xA0), ("LIBMCRD", 0x1B98)):
             with self.assertRaises(ValueError):
                 sdk.text_address(module, offset)
@@ -73,6 +78,17 @@ class MovieSDKTests(unittest.TestCase):
             next(r for r in changed["functions"] if r["name"] == "InitCARD").update(fields)
             with patch.object(sdk, "load", side_effect=[changed, original]), self.assertRaises(ValueError):
                 sdk.c_entries(self.overlay)
+
+    def test_movie_card_compiler_variants(self):
+        for name, fields in (("MemCardCreateFile", {"size": 248}),
+                             ("MemCardFormat", {"compiler": "gcc-2.8.1-psx"}),
+                             ("_card_format2", {"assembler_flags": []}),
+                             ("_card_format2", {"compiler_extra_flags": []})):
+            changed = sdk.load(sdk.C_MANIFEST)
+            next(r for r in changed["functions"] if r["name"] == name).update(fields)
+            with self.subTest(name=name, fields=fields), patch.object(sdk, "load", return_value=changed):
+                with self.assertRaises(ValueError):
+                    sdk.c_entries(self.overlay)
 
     def test_remap_cross_segment_calls(self):
         section = SimpleNamespace(id=2, name=".text", data=struct.pack("<I", 0x0C000000),
