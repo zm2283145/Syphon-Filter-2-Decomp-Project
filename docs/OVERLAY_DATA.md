@@ -74,6 +74,29 @@ offsets (`0x459C` and `0x45B4`) independently gives `0x80142150` as a
 `0x80146710` agrees with `.data + 0x40`. This is a cross-checked static
 inference; a loader trace would establish the runtime mapping directly.
 
+## Last initialized objects
+
+The offsets below are US retail file offsets. The maps and other releases
+corroborate the object identities. Only the directly supported bytes count.
+
+* INIT resets the camera ID with a halfword store at `+0xEC3C` and
+  increments it with a halfword load and store at `+0xED60` and `+0xED78`.
+  Both prototype maps place `gCameraAnimIds` immediately before the BSS
+  starting with `mModelAssociatedFireData`. The gap between their addresses
+  is four bytes in December and eight in January. The US counter ends
+  at `+0x1022A`, six bytes before BSS.
+* MENU uses the fifth consecutive halfword as the menu repeat step. The
+  loads at `+0x7484` and `+0x74A4` and stores at `+0x78C4` and `+0x78F8`
+  refer to `+0x8FD0`. The first BSS object, `mMenuString`, starts at
+  `+0x8FD8`. PAL English 1.0 places the corresponding halfword at
+  `+0x9020` and the first BSS reference at `+0x9024`.
+* TITLE has six switch destinations in `[+0x780, +0x798)`, then an empty
+  string. The call at `+0xA730` passes `0x8014C0E8` to `TextReplaceString`.
+  Its character counter at `0x800A6238` stops on the first NUL. PAL
+  English 1.0 shares this literal at `+0x6EC` with a second caller and
+  places the switch directly before code. The US string owns one byte,
+  leaving seven bytes before code at `+0x7A0`.
+
 ## TITLE storage boundary
 
 Both prototype maps put `mFileList` at the start of TITLE BSS. The

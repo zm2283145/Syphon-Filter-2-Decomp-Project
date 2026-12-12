@@ -16,8 +16,8 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 the 96-byte runtime-written particle code slot and 12 bytes of display globals. The main-code denominator is
-therefore **835,268 bytes**. Pinned builds reproduce **678,632 main-code bytes**
-(about **81.247%**), with authored C, original hand-written assembly, and
+therefore **835,268 bytes**. Pinned builds reproduce **680,652 main-code bytes**
+(about **81.489%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **287,536 bytes**,
 with **274,836 matched** across the shared overlays, partial mission scopes, and
@@ -32,15 +32,17 @@ are outside the allocation and receive no credit.
 The 22 mission categories contain **35,872 reviewed code bytes**
 and **35,872 matched bytes**.
 The overlay-data category covers the reviewed initialized `.rdata` and `.data`
-of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,520 bytes**, ranges and evidence in
+of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,501 bytes**, ranges and evidence in
 `config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
-rebuilders and 12,488 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
+rebuilders and 12,469 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
 plus **88 source-built mission ID bytes** from the 22 enum-based identity objects.
 ARENA1 voice indices and the two Moscow fog meshes contribute another 5,216 source-built bytes.
 The ARENA1 MultiPlayerWpnSnd switch adds 80 bytes from the same linked
 function ELF. Its complete .rdata section and the function must both match.
 Another 320 bytes cover typed mission constants, vectors, strings and path data. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
 also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. Each file excludes its BSS suffix.
+The INIT camera ID and MENU repeat step each leave six unowned bytes before BSS.
+TITLE excludes seven bytes between its final empty string and code.
 The first retail TITLE filename pointer places BSS at +0xB7C8, following
 four alignment bytes after the last initialized object. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163

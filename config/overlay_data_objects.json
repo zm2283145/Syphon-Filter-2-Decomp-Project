@@ -17,8 +17,8 @@
         {
           "section": "data",
           "start": "0xfef8",
-          "end": "0x10230",
-          "evidence": "init.data: from code_end in config/overlay_code_scope.json to the zero BSS suffix; the suffix is 0x1960 bytes, equal to init.bss in the January 2000 prototype SYPHON.MAP, and the file ends with it."
+          "end": "0x1022a",
+          "evidence": "The camera ID counter at +0x10228 uses sh at +0xEC3C and +0xED78 and lhu at +0xED60. Exclude six bytes before mModelAssociatedFireData at +0x10230."
         }
       ]
     },
@@ -43,8 +43,8 @@
         {
           "section": "data",
           "start": "0x8ae0",
-          "end": "0x8fd8",
-          "evidence": "menu.data: from code_end in config/overlay_code_scope.json to the zero BSS suffix; the suffix is 0x588 bytes, equal to menu.bss in the January 2000 prototype SYPHON.MAP, and the file ends with it."
+          "end": "0x8fd2",
+          "evidence": "The menu repeat step at +0x8FD0 uses lhu at +0x7484 and +0x74A4 and sh at +0x78C4 and +0x78F8. Exclude six bytes before mMenuString at +0x8FD8."
         }
       ]
     },
@@ -89,8 +89,8 @@
         {
           "section": "rdata",
           "start": "0x8",
-          "end": "0x7a0",
-          "evidence": "title.rdata: from the overlay start to code_start in config/overlay_code_scope.json."
+          "end": "0x799",
+          "evidence": "Immediately after six switch entries, +0x798 is the empty string passed to TextReplaceString at +0xA730. Exclude seven bytes before code at +0x7A0."
         },
         {
           "section": "data",
@@ -738,8 +738,8 @@
       "section": "data",
       "file_offset": "0xFEF8",
       "address": "0x80168770",
-      "size": 824,
-      "target_sha256": "3e4d9e8db2702cfb4b52514998b5aef008c32a1a188817e2f55698cbfb105110",
+      "size": 818,
+      "target_sha256": "9fc7dc6f0e5616b91edcdad36e927060dc6dd47ef3355c48f82b82d57d89c7e1",
       "source_path": "src/data/overlay/init_data_0FEF8.c",
       "symbols": {
         "gLevelOverlays": "0x80168770",
@@ -987,8 +987,8 @@
       "section": "data",
       "file_offset": "0x8AE0",
       "address": "0x8014AC30",
-      "size": 1272,
-      "target_sha256": "f80bf40de7c039b325ff3d504a7ed296929c571808ecccdaa8fe26fb6233ae55",
+      "size": 1266,
+      "target_sha256": "aa1e7f57469338f71bde0591b121f59a9df2f0d7ae5d23fbc6e71a909521004b",
       "source_path": "src/data/overlay/menu_data_08AE0.c",
       "symbols": {
         "mMenuWindow": "0x8014AC30",
@@ -1276,8 +1276,8 @@
       "section": "rdata",
       "file_offset": "0x8",
       "address": "0x8014B958",
-      "size": 1944,
-      "target_sha256": "011d313a14d5b05b58d124c65701c5b93c0b28f5dd72af4d7f02343908a24c5d",
+      "size": 1937,
+      "target_sha256": "7080c080259ac42f98490e538979d3b8a6e637b3cdb0cdb6557b89fdb3aadacf",
       "source_path": "src/data/overlay/title_rdata_00008.c",
       "symbols": {
         "D_8014B958": "0x8014B958",

@@ -1,4 +1,4 @@
-/* TITLE.OVL .rdata file offset 0x00008-0x007A0 (runtime 0x8014B958, 1944 bytes), 88 object(s).
+/* TITLE.OVL .rdata file offset 0x00008-0x00799 (runtime 0x8014B958, 1937 bytes), 88 object(s).
  * Split at the addresses the overlay code references and at string literals. D_<address> names are
  * placeholders; <overlay>_<offset> label code addresses inside the overlay. Element types are storage
  * widths; the original declarations are not reconstructed. */
@@ -223,6 +223,4 @@ const unsigned int D_8014C0CC = 0x00000000;
 const unsigned int D_8014C0D0[6] = {
     (unsigned int)title_09ADC, (unsigned int)title_09B10, (unsigned int)title_09B3C, (unsigned int)title_09B70, (unsigned int)title_09BA4, (unsigned int)title_09BD8,
 };
-const unsigned int D_8014C0E8[2] = {
-    0x00000000, 0x00000000,
-};
+const char D_8014C0E8[] = "";
