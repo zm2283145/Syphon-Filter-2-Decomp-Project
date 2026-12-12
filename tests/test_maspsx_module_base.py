@@ -1,4 +1,6 @@
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 import unittest
 
@@ -29,6 +31,22 @@ def instructions(output):
 @unittest.skipUnless(MASPSX.exists(), "pinned maspsx checkout not present")
 class ModuleBaseSymbolTests(unittest.TestCase):
     FLAG = "--module-base-symbols=MOD_D_11D8,MOD_D_2160,MOD_Func"
+
+    def test_gas_reorder_rejects_mixed_modes(self):
+        out = run_adapter("", "--gas-reorder", "--gas-indexed-loads")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("standalone assembler", out.stderr)
+
+    @unittest.skipUnless(shutil.which("mipsel-linux-gnu-as"), "MIPS assembler required")
+    def test_gas_reorder_move_and_delay_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            obj = Path(tmp) / "test.o"
+            out = run_adapter("\tmove\t$2,$4\n", "--run-assembler", "--gas-reorder", "-o", str(obj))
+            self.assertEqual(out.returncode, 0, out.stderr)
+            subprocess.run(["mipsel-linux-gnu-objcopy", "-O", "binary", "-j", ".text",
+                            str(obj), str(obj.with_suffix(".bin"))], check=True)
+            # jr ra followed by addu v0,a0,zero in the return delay slot.
+            self.assertEqual(obj.with_suffix(".bin").read_bytes()[:8], bytes.fromhex("0800e00321108000"))
 
     def test_without_flag_module_symbols_stay_absolute(self):
         out = run_adapter("\tsb\t$3,MOD_D_11D8\n")
@@ -124,6 +142,39 @@ class UnalignedLoadDelayTests(unittest.TestCase):
                      ["ulw $2,0($19)", "nop", "usw $2,0($22)"]):
             with self.subTest(body=body):
                 self.assertEqual(self.adapt(body), body)
+
+
+@unittest.skipUnless(MASPSX.exists(), "pinned maspsx checkout not present")
+class IndexedLoadTests(unittest.TestCase):
+    FLAG = "--gas-indexed-loads"
+
+    def test_indexed_loads_keep_delay_slots(self):
+        body = ("\tlw\t$2,Array($3)\n\taddu\t$4,$2,$5\n"
+                "\tlhu\t$3,Array+8($3)\n\taddu\t$5,$4,$6\n"
+                "\tlb\t$6,Flags($4)\n\tsb\t$6,0($3)\n")
+        out = run_adapter(body, self.FLAG)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(instructions(out.stdout)[:8], [
+            "lw $2,Array($3)", "nop", "addu $4,$2,$5",
+            "lhu $3,Array+8($3)", "addu $5,$4,$6",
+            "lb $6,Flags($4)", "nop", "sb $6,0($3)"])
+        default = run_adapter(body)
+        self.assertEqual(default.returncode, 0, default.stderr)
+        self.assertIn("lw $2,%lo(Array)($at)", instructions(default.stdout))
+
+    def test_other_memory_accesses_unchanged(self):
+        body = "\tlw\t$2,Array\n\tlb\t$3,8($4)\n\tsw\t$2,Other($6)\n"
+        default = run_adapter(body)
+        out = run_adapter(body, self.FLAG)
+        self.assertEqual(default.returncode, 0, default.stderr)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(instructions(default.stdout), instructions(out.stdout))
+
+    def test_module_relative_mode_rejected(self):
+        out = run_adapter("\tlw\t$2,Array($3)\n", self.FLAG, "--module-base-symbols=Array")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("conflict with module-base addressing", out.stderr)
+
 
 
 if __name__ == "__main__":

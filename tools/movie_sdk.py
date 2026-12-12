@@ -111,8 +111,8 @@ def text_address(module, offset):
         return BASE + {0x118: 0x1A08, 0x480: 0x1D8C}[offset]
     # C replacements share only the export address with these SDK builds.
     # Interior references cannot use a fixed bias across differing bodies.
-    if module == "LIBMCRD" and offset in (0x151C, 0x18CC):
-        name = {0x151C: "MemCardCreateFile", 0x18CC: "MemCardFormat"}[offset]
+    if module == "LIBMCRD" and offset in (0x118C, 0x151C, 0x18CC):
+        name = {0x118C: "MemCardGetDirentry", 0x151C: "MemCardCreateFile", 0x18CC: "MemCardFormat"}[offset]
         return BASE + C_EXTENTS[name][0]
     raise ValueError(f"Unmapped {module} .text reference {offset:#x}")
 
@@ -224,11 +224,13 @@ def rebuild(payload, lib_dir=None, output=None):
 # InitCARD and StartCARD differ from LIBCARD 4.4 even before relocation.
 C_MANIFEST = "config/movie_sdk_c.json"
 C_EXTENTS = {
+    "MemCardGetDirentry": (0x28CC, 0x2B28),
     "MemCardCreateFile": (0x2C58, 0x2D54),
     "MemCardFormat": (0x2D54, 0x2DC8),
     "InitCARD": (0x2FD8, 0x3068),
     "StartCARD": (0x3068, 0x30B0),
     "_card_format2": (0x3880, 0x3C50),
+    "_card_create2": (0x3C50, 0x4304),
 }
 
 
@@ -243,7 +245,9 @@ def c_entries(overlay):
         if name not in C_EXTENTS:
             raise ValueError(f"Unreviewed MOVIE SDK C entry: {name}")
         lo, hi = C_EXTENTS[name]
-        flags = ["--unaligned-load-delay"] if name == "_card_format2" else []
+        flags = {"MemCardGetDirentry": ["--gas-reorder"],
+                 "_card_format2": ["--unaligned-load-delay"],
+                 "_card_create2": ["--gas-indexed-loads"]}.get(name, [])
         if (row.get("scope") != "movie_overlay" or row["target_file"] != FILE
                 or row["target_file_sha256"] != overlay["sha256"]
                 or int(row["target_file_offset"], 16) != lo or row["size"] != hi - lo
@@ -255,6 +259,17 @@ def c_entries(overlay):
                 or not re.fullmatch("[a-f0-9]{64}", row["target_sha256"])
                 or any(lo < p + end - start and p < hi for _, _, p, start, end, _ in RANGES)):
             raise ValueError(f"Invalid MOVIE SDK C owner: {name}")
+        if name == "MemCardGetDirentry":
+            if (row.get("compiler_extra_flags") or row["source_path"] != "src/sdk/movie_getdirentry.c"
+                    or row.get("unowned_alignment_pad", {}).get("bytes") != 4
+                    or row["linker_symbols"].get("mcChannel") != "0x80147780"
+                    or row["linker_symbols"].get("mcState") != "0x80147770"):
+                raise ValueError("Incorrect MOVIE directory compiler variant")
+        if name == "_card_create2":
+            if (row.get("compiler_extra_flags") != ["-mno-split-addresses"]
+                    or row["source_path"] != "src/sdk/movie_card_create.c"
+                    or row.get("unowned_alignment_pad", {}).get("bytes") != 12):
+                raise ValueError("Incorrect MOVIE creation compiler variant")
         if name == "_card_format2":
             if (row.get("compiler_extra_flags") != ["-mno-split-addresses"]
                     or row["source_path"] != "src/sdk/movie_card_format.c"):

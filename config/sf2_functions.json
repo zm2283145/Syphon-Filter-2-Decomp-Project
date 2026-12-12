@@ -4,6 +4,54 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "CdBiosReadInterrupt",
+      "scope": "main_core",
+      "address": "0x80102EBC",
+      "size": 1380,
+      "target_sha256": "f3944d4108f4c876f89897043447d561ab2b2caf897a79ca2095ed1b891c9aca",
+      "source_path": "src/sdk/CdBiosReadInterrupt.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "linker_symbols": {
+        "reg0": "0x8011D480",
+        "reg1": "0x8011D484",
+        "reg2": "0x8011D488",
+        "reg3": "0x8011D48C",
+        "debugLevel": "0x8011D1C4",
+        "driveStatus": "0x8011D1C8",
+        "driveError": "0x8011D1CC",
+        "doorOpens": "0x8011D1D0",
+        "lastCommand": "0x8011D1D9",
+        "commandNames": "0x8011D1E0",
+        "asyncCommand": "0x8011D280",
+        "hasStatus": "0x8011D380",
+        "events": "0x8011D498",
+        "syncResult": "0x80141A10",
+        "readyResult": "0x80141A18",
+        "endResult": "0x80141A20",
+        "diskError": "0x8010C01C",
+        "errorFormat": "0x8010C028",
+        "unknownInterrupt": "0x8010C044",
+        "numberFormat": "0x8010C058",
+        "printf": "0x800F41A0",
+        "puts": "0x80100F80"
+      },
+      "rdata_address": "0x8010C064",
+      "rdata_sha256": "e3e1fb371d84092d215fab415fe754d7a13670a7ed9135187c12262b279af986",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Unowned GNU as fill after the complete allocation."
+      },
+      "compiler_extra_flags": [
+        "-mno-split-addresses",
+        "-fno-strength-reduce",
+        "-fno-cse-follow-jumps"
+      ],
+      "evidence": "Descriptive name for the US private LIBCD BIOS routine immediately before CD_sync. MAIN calls at 0x80103588, 0x80103808, 0x80103C64 and 0x80104534. Compiler switch table at 0x8010C064. LIBCD 4.4 has a different 1372-byte prefix."
+    },
+    {
       "name": "CdGetDiskType",
       "scope": "main_core",
       "address": "0x800FEF48",

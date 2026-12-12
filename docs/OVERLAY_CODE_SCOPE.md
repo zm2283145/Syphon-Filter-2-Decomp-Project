@@ -12,9 +12,9 @@ offsets differ from retail and are not copied into the retail scope.
 | --- | --- | ---: | ---: |
 | `INIT.OVL` | `[0x560, 0xFEF8)` | 63,896 | 63,896 |
 | `MENU.OVL` | `[0x458, 0x8AE0)` | 34,440 | 34,436 |
-| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 13,068 |
+| `MOVIE.OVL` | `[0x340, 0x4580)` | 16,960 | 15,388 |
 | `TITLE.OVL` | `[0x7A0, 0xAC08)` | 42,088 | 42,084 |
-| **Total** | | **157,384** | **153,484** |
+| **Total** | | **157,384** | **155,804** |
 
 At each start, the preceding bytes are a string or pointer table (plus any
 padding) and the first included bytes disassemble as MIPS instructions. The
@@ -47,8 +47,9 @@ The [SDK manifest](../config/movie_sdk.json) identifies the retained
 exports, including private code and the two omitted alignment words.
 The verifier remaps internal jumps across stripped exports and checks
 3,728 bytes of existing data for corroboration without additional credit.
-Another 1,560 MOVIE SDK bytes come from the C versions of InitCARD,
-StartCARD, MemCardCreateFile, MemCardFormat and _card_format2. The private callbacks after the two public card wrappers are
+Another 3,880 MOVIE SDK bytes come from the C versions of InitCARD,
+StartCARD, MemCardGetDirentry, MemCardCreateFile, MemCardFormat,
+_card_format2 and _card_create2. The private callbacks after the two public card wrappers are
 separate allocations. The original library versions of the callbacks
 differ. Only the two complete 104-byte wrappers count here.
 The movie_sdk category covers the 12,688-byte interval from 0x13F0 to

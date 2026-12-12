@@ -61,7 +61,8 @@ class MovieSDKTests(unittest.TestCase):
         self.assertEqual(sdk.text_address("LIBMCRD", 0x118), sdk.BASE + 0x1A08)
         self.assertEqual(sdk.text_address("LIBMCRD", 0x151C), sdk.BASE + 0x2C58)
         self.assertEqual(sdk.text_address("LIBMCRD", 0x18CC), sdk.BASE + 0x2D54)
-        for offset in (0x1520, 0x18D0):
+        self.assertEqual(sdk.text_address("LIBMCRD", 0x118C), sdk.BASE + 0x28CC)
+        for offset in (0x1190, 0x1520, 0x18D0):
             with self.assertRaises(ValueError):
                 sdk.text_address("LIBMCRD", offset)
         for module, offset in (("LIBPRESS", 0x34), ("BIOS", 0xA0), ("LIBMCRD", 0x1B98)):
@@ -80,8 +81,17 @@ class MovieSDKTests(unittest.TestCase):
                 sdk.c_entries(self.overlay)
 
     def test_movie_card_compiler_variants(self):
-        for name, fields in (("MemCardCreateFile", {"size": 248}),
+        for name, fields in (("MemCardGetDirentry", {"assembler_flags": []}),
+                             ("MemCardGetDirentry", {"size": 600}),
+                             ("MemCardGetDirentry", {"unowned_alignment_pad": {"bytes": 8}}),
+                             ("MemCardGetDirentry", {"source_path": "src/sdk/movie_libmcrd.c"}),
+                             ("MemCardGetDirentry", {"linker_symbols": {"mcState": "0x80147770"}}),
+                             ("MemCardCreateFile", {"size": 248}),
                              ("MemCardFormat", {"compiler": "gcc-2.8.1-psx"}),
+                             ("_card_create2", {"assembler_flags": []}),
+                             ("_card_create2", {"source_path": "src/sdk/movie_card_format.c"}),
+                             ("_card_create2", {"size": 1728}),
+                             ("_card_create2", {"unowned_alignment_pad": {"bytes": 4}}),
                              ("_card_format2", {"assembler_flags": []}),
                              ("_card_format2", {"compiler_extra_flags": []})):
             changed = sdk.load(sdk.C_MANIFEST)

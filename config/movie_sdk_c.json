@@ -3,6 +3,46 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "MemCardGetDirentry",
+      "scope": "movie_overlay",
+      "address": "0x80144A1C",
+      "size": 604,
+      "target_sha256": "755b5905247064f700100fe6b52882f035189198ff56b1e48799354fff7e5e72",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x28CC",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_getdirentry.c",
+      "compiler": "gcc-2.8.1-psx",
+      "linker_symbols": {
+        "mcState": "0x80147770",
+        "mcBusy": "0x80142374",
+        "mcAlreadyOpen": "0x801421D0",
+        "MemCardAcceptCallback": "0x80143EDC",
+        "UserFuncOpen": "0x80145210",
+        "mcError": "0x80144FCC",
+        "mcPath": "0x801450CC",
+        "_clr_card_event": "0x80145640",
+        "_get_card_event_x": "0x80145820",
+        "MemCardCallback": "0x80144C78",
+        "MemCardSync": "0x80144C8C",
+        "mcCallbackBackup": "0x801477C8",
+        "mcChannel": "0x80147780",
+        "printf": "0x800F41A0",
+        "strcat": "0x800F8228",
+        "firstfile": "0x801062DC",
+        "nextfile": "0x8010657C"
+      },
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "MemCardCallback starts immediately after the GetDirentry return delay slot. The final four isolated ELF alignment bytes are unowned."
+      },
+      "evidence": "US MOVIE +0x28CC..+0x2B28. January SYPHON.MAP MemCardGetDirentry 0x80145FDC. LIBMCRD variant stores the caller channel in the mask, unlike SDK 4.4. Compiler output and relocation-backed symbols match both US discs.",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
       "name": "MemCardCreateFile",
       "scope": "movie_overlay",
       "address": "0x80144DA8",
@@ -140,6 +180,47 @@
       ],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
       "evidence": "January SYPHON.MAP _card_format2 and _card_create2 bound MOVIE [0x3880, 0x3C50). The packed 4-byte copy emits ULW followed by USW. The load delay after LWR is at file offset 0x3A6C."
+    },
+    {
+      "name": "_card_create2",
+      "scope": "movie_overlay",
+      "target_file": "BIN/MOVIE.OVL",
+      "address": "0x80145DA0",
+      "size": 1716,
+      "target_file_offset": "0x3C50",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_card_create.c",
+      "target_sha256": "421e38c7be370b10296473b5d3d74382276c40c9e7a6130736163bd297824a6b",
+      "assembler_flags": [
+        "--gas-indexed-loads"
+      ],
+      "linker_symbols": {
+        "cardFrame": "0x80147AA0",
+        "cardDirectory": "0x80147860",
+        "cardExists": "0x80142480",
+        "cardSelection": "0x80147A90",
+        "strcmp": "0x800F8248",
+        "strncpy": "0x8010816C",
+        "printf": "0x800F41A0",
+        "_card_read": "0x801466C0",
+        "bzero": "0x801023F8",
+        "_clr_card_event": "0x80145640",
+        "_get_card_event": "0x80145748",
+        "_get_card_event_x": "0x80145820",
+        "_card_write": "0x80146470",
+        "_card_clear": "0x80145980",
+        "_card_load": "0x801459C0"
+      },
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256",
+      "evidence": "Both January SYPHON.MAP files identify _card_create2 and the following _new_card. The US MOVIE return and its delay slot are at 0x42FC and 0x4300. Indexed loads at 0x3E9C, 0x3EC0, 0x3EE0, 0x3F38 and 0x4138 use a destination distinct from the base.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Zero alignment [0x4304, 0x4310) separates the return delay slot from _new_card."
+      }
     }
   ]
 }

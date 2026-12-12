@@ -16,11 +16,11 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 the 96-byte runtime-written particle code slot and 12 bytes of display globals. The main-code denominator is
-therefore **835,268 bytes**. Pinned builds reproduce **683,972 main-code bytes**
-(about **81.887%**), with authored C, original hand-written assembly, and
+therefore **835,268 bytes**. Pinned builds reproduce **685,352 main-code bytes**
+(about **82.052%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. Overlay code covers **287,536 bytes**,
-with **283,636 matched** across the shared overlays, partial mission scopes, and
+with **285,956 matched** across the shared overlays, partial mission scopes, and
 BNR modules. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
 must reproduce the whole allocation including the 96-byte runtime transform
 buffer at +0x458. Its source declares a named assembly storage object.

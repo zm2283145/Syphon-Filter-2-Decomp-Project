@@ -102,3 +102,11 @@ inside the private block.
 Round 156 reconstructs CdGetDiskType at 0x800FEF48 from C. The US
 routine is 360 bytes, while the available LIBCD TYPE export is 340.
 The last 12 bytes before bcmp are alignment and remain uncredited.
+
+Round 160 reconstructs the private US LIBCD BIOS interrupt handler from
+C at 0x80102EBC. Its 1,380 bytes end at CD_sync. The linker places the
+five generated switch targets at 0x8010C064 for comparison, without
+extra code credit. The assembler schedules reorder regions directly
+after expanding MOVE as PsyQ ADDU. The same option reproduces MOVIE
+MemCardGetDirentry. MOVIE _card_create2 uses a separate option to
+let GNU as choose the address temporary for indexed loads.

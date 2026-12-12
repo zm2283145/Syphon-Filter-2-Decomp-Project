@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 86.17782,
+    "fuzzy_match_percent": 86.507355,
     "total_code": "1122804",
-    "matched_code": "967608",
-    "matched_code_percent": 86.17782,
+    "matched_code": "971308",
+    "matched_code_percent": 86.50735,
     "total_data": "212901",
     "matched_data": "212895",
     "matched_data_percent": 99.99718,
-    "total_functions": 3154,
-    "matched_functions": 3076,
-    "matched_functions_percent": 97.52695,
-    "total_units": 3434
+    "total_functions": 3155,
+    "matched_functions": 3079,
+    "matched_functions_percent": 97.591125,
+    "total_units": 3435
   },
   "units": [
     {
@@ -85697,11 +85697,16 @@
       }
     },
     {
-      "name": "Unrecovered_80102EBC_80103420",
+      "name": "CdBiosReadInterrupt",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1380",
+        "matched_code": "1380",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -85709,23 +85714,25 @@
         {
           "name": ".text",
           "size": "1380",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80102EBC",
+          "name": "CdBiosReadInterrupt",
           "size": "1380",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/sdk/CdBiosReadInterrupt.c",
         "progress_categories": [
           "main_code",
           "main_sdk"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -102571,11 +102578,16 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_MOVIE_028CC_02B28",
+      "name": "MemCardGetDirentry",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "604",
+        "matched_code": "604",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -102583,25 +102595,27 @@
         {
           "name": ".text",
           "size": "604",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_MOVIE_028CC_02B28",
+          "name": "MemCardGetDirentry",
           "size": "604",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/sdk/movie_getdirentry.c",
         "progress_categories": [
           "overlays",
           "overlay_movie",
           "overlay_code",
           "movie_sdk"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -103835,9 +103849,50 @@
       }
     },
     {
-      "name": "UnrecoveredOverlay_MOVIE_03C50_04310",
+      "name": "_card_create2",
       "measures": {
-        "total_code": "1728",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1716",
+        "matched_code": "1716",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1716",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_card_create2",
+          "size": "1716",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/movie_card_create.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_movie",
+          "overlay_code",
+          "movie_sdk"
+        ]
+      }
+    },
+    {
+      "name": "UnrecoveredOverlay_MOVIE_04304_04310",
+      "measures": {
+        "total_code": "12",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -103846,14 +103901,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1728",
+          "size": "12",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "UnrecoveredOverlay_MOVIE_03C50_04310",
-          "size": "1728",
+          "name": "UnrecoveredOverlay_MOVIE_04304_04310",
+          "size": "12",
           "metadata": {},
           "address": "0"
         }
@@ -129200,14 +129255,14 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 81.886536,
+        "fuzzy_match_percent": 82.05175,
         "total_code": "835268",
-        "matched_code": "683972",
-        "matched_code_percent": 81.88653,
+        "matched_code": "685352",
+        "matched_code_percent": 82.05175,
         "matched_data_percent": 100.0,
         "total_functions": 2373,
-        "matched_functions": 2304,
-        "matched_functions_percent": 97.092285,
+        "matched_functions": 2305,
+        "matched_functions_percent": 97.13443,
         "complete_data_percent": 100.0,
         "total_units": 2370
       }
@@ -129216,17 +129271,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 98.64365,
+        "fuzzy_match_percent": 99.4505,
         "total_code": "287536",
-        "matched_code": "283636",
-        "matched_code_percent": 98.64365,
+        "matched_code": "285956",
+        "matched_code_percent": 99.45051,
         "total_data": "22197",
         "matched_data": "22197",
         "matched_data_percent": 100.0,
-        "total_functions": 781,
-        "matched_functions": 772,
-        "matched_functions_percent": 98.84763,
-        "total_units": 860
+        "total_functions": 782,
+        "matched_functions": 774,
+        "matched_functions_percent": 98.97698,
+        "total_units": 861
       }
     },
     {
@@ -129267,17 +129322,17 @@
       "id": "overlay_movie",
       "name": "MOVIE.OVL",
       "measures": {
-        "fuzzy_match_percent": 77.05189,
+        "fuzzy_match_percent": 90.73113,
         "total_code": "16960",
-        "matched_code": "13068",
-        "matched_code_percent": 77.05189,
+        "matched_code": "15388",
+        "matched_code_percent": 90.73113,
         "total_data": "4988",
         "matched_data": "4988",
         "matched_data_percent": 100.0,
-        "total_functions": 78,
-        "matched_functions": 71,
-        "matched_functions_percent": 91.025635,
-        "total_units": 82
+        "total_functions": 79,
+        "matched_functions": 73,
+        "matched_functions_percent": 92.40506,
+        "total_units": 83
       }
     },
     {
@@ -130289,32 +130344,32 @@
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 98.64365,
+        "fuzzy_match_percent": 99.4505,
         "total_code": "287536",
-        "matched_code": "283636",
-        "matched_code_percent": 98.64365,
+        "matched_code": "285956",
+        "matched_code_percent": 99.45051,
         "matched_data_percent": 100.0,
-        "total_functions": 781,
-        "matched_functions": 772,
-        "matched_functions_percent": 98.84763,
+        "total_functions": 782,
+        "matched_functions": 774,
+        "matched_functions_percent": 98.97698,
         "complete_data_percent": 100.0,
-        "total_units": 781
+        "total_units": 782
       }
     },
     {
       "id": "movie_sdk",
       "name": "MOVIE overlay SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 69.35687,
+        "fuzzy_match_percent": 87.64187,
         "total_code": "12688",
-        "matched_code": "8800",
-        "matched_code_percent": 69.35687,
+        "matched_code": "11120",
+        "matched_code_percent": 87.64187,
         "matched_data_percent": 100.0,
-        "total_functions": 59,
-        "matched_functions": 53,
-        "matched_functions_percent": 89.830505,
+        "total_functions": 60,
+        "matched_functions": 55,
+        "matched_functions_percent": 91.66667,
         "complete_data_percent": 100.0,
-        "total_units": 59
+        "total_units": 60
       }
     },
     {
@@ -130391,14 +130446,14 @@
       "id": "main_sdk",
       "name": "Main executable SDK library code (Sony PsyQ)",
       "measures": {
-        "fuzzy_match_percent": 97.85762,
+        "fuzzy_match_percent": 99.78242,
         "total_code": "71696",
-        "matched_code": "70160",
-        "matched_code_percent": 97.85762,
+        "matched_code": "71540",
+        "matched_code_percent": 99.78241,
         "matched_data_percent": 100.0,
         "total_functions": 287,
-        "matched_functions": 268,
-        "matched_functions_percent": 93.37979,
+        "matched_functions": 269,
+        "matched_functions_percent": 93.72822,
         "complete_data_percent": 100.0,
         "total_units": 287
       }

@@ -16,12 +16,13 @@ two-word ASPSX expansions keep their size: `lw r,SYM` -> `nop; lw r,%gp_rel(SYM)
 base, so %gp_rel(SYM) is the module offset (ld checks the signed 16-bit range).
 """
 from pathlib import Path
-import re,runpy,sys
+import re,runpy,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 TOOL=ROOT/'local/toolchain/maspsx'
 sys.path.insert(0,str(TOOL))
 import maspsx
 
+GAS_INDEXED_LOADS=False
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
 ABSOLUTE_EXTERNS=()
@@ -94,9 +95,31 @@ def module_base_rewrite(line,res):
         return out
     raise ValueError('Unsupported module-base symbol use: '+text)
 
+def gas_indexed_load(line,res):
+    """Delegate symbolic indexed integer loads to GNU as, keeping load delays.
+
+    For lw $2,TABLE($3) the assembler uses $2 as the temporary, and for
+    lw $2,TABLE($2) it uses $at to preserve the source index. The default
+    maspsx expansion uses $at in both cases.
+    """
+    text=maspsx.strip_comments(line).strip()
+    m=re.fullmatch(r'(lb|lbu|lh|lhu|lw)\s+(\$\d+),([A-Za-z_.$][\w.$]*(?:\+-?\d+)?)\((\$\d+)\)',text)
+    if not m:
+        return res
+    op,dest,symbol,index=m.groups()
+    expansion=['# EXPAND_AT START','.set\tnoat',f'lui\t$at,%hi({symbol})',
+               f'addu\t$at,$at,{index}',f'{op}\t{dest},%lo({symbol})($at)',
+               '.set\tat','# EXPAND_AT END']
+    if res[:len(expansion)] != expansion:
+        raise ValueError('Unexpected indexed load expansion: '+text)
+    return [line]+res[len(expansion):]
+
+
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
+        if GAS_INDEXED_LOADS:
+            res=gas_indexed_load(line,res)
         if MODULE_BASE_SYMBOLS:
             text=maspsx.strip_comments(line).strip()
             if (text and not text.startswith('.') and not text.endswith(':') and re.search(
@@ -184,8 +207,28 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                 if suffix and not re.fullmatch(r'\+-?[0-9]+',suffix):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
+def gas_reorder(args):
+    # Some SDK objects use assembler scheduling in .set reorder regions.
+    # Keep the PsyQ MOVE expansion (GNU as would use OR), then let the
+    # assembler handle all other macros, hazards and delay slots.
+    if len(args) != 5 or args[:4] != [
+            '--aspsx-version=2.77', '--run-assembler', '--gas-reorder', '-o']:
+        raise ValueError("GNU reorder mode requires a standalone assembler invocation")
+    source = re.sub(
+        r'(?m)^([ \t]*)move[ \t]+(\$\w+),[ \t]*(\$\w+)(?=[ \t]*(?:#|$))',
+        r'\1addu\t\2,\3,$0', sys.stdin.read())
+    subprocess.run(['mipsel-linux-gnu-as', '-EL', '-G0', '-O2', '-march=r3000',
+                    '-mabi=32', '-o', args[-1]], input=source, text=True, check=True)
+
+
 def main():
+    if '--gas-reorder' in sys.argv:
+        return gas_reorder(sys.argv[1:])
     global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,MODULE_BASE_SYMBOLS
+    global GAS_INDEXED_LOADS
+    if '--gas-indexed-loads' in sys.argv:
+        sys.argv.remove('--gas-indexed-loads')
+        GAS_INDEXED_LOADS=True
     if '--unaligned-load-delay' in sys.argv:
         # GCC 2.8.1 can emit ULW/USW for packed C fields. Their little-endian
         # expansions end in LWR and start with SWL. Use the same load-delay
@@ -222,6 +265,8 @@ def main():
             if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
                 raise ValueError('Invalid --absolute-externs name list: '+arg)
             ABSOLUTE_EXTERNS=names
+    if GAS_INDEXED_LOADS and MODULE_BASE_SYMBOLS:
+        raise ValueError('Indexed absolute loads conflict with module-base addressing')
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 
