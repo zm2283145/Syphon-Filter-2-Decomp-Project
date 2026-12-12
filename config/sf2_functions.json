@@ -45993,6 +45993,29 @@
       "evidence": "MAIN 0x800BEB28, 1020 bytes; SYPHON.MAP name iEGSLensFlareCalculatePositionsAndRegisterInDisplay. Whole allocation: the previous routine iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses (0x800BE58C, 1436 bytes) ends with jr ra/nop just before the entry; the next routine EGSLensFlareUpdateCamera at 0x800BEF24 is owned, no pad; referenced once (EGSLensFlareUpdateCamera), no outside branches into its interior. Fresh C authored from the SF2 retail control flow (SF3 has only the caller). Exact under plain gcc-2.7.2-psx: no assembler flags, register hints or inline asm. Masked PsyQ 4.4 library scan: not SDK code (best 4/255 words, LIBHMD)."
     },
     {
+      "name": "iCollisionGobjUpdateModeGrab",
+      "scope": "main_core",
+      "address": "0x800902E8",
+      "size": 2052,
+      "target_sha256": "4320963579c9613c9f4867add353ee5377bb5da9a0231c8f4b54f41ca86e335c",
+      "source_path": "src/recovered/collision_gobj_update_mode_grab.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iCollisionGobjUpdateDetectorsInfo": "0x8008F238",
+        "iCollisionGobjUpdateStiffDetectorInfo": "0x8008F544",
+        "CollisionGobjSetPushDetector": "0x8008F178",
+        "CollisionGobjSetModeGrab": "0x80090204",
+        "MovementGobjUpdateVelocity": "0x800681F4",
+        "EGSFrameTransformPoint": "0x80025620",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800BE118",
+        "CollisionGobj2ConstrainingEdge": "0x8008FC1C",
+        "ratan2": "0x800F02AC",
+        "EGSMathINT_VectorClipToLength": "0x80023118",
+        "sf_grab_mode_zero": "0x8010AA60"
+      },
+      "evidence": "January SYPHON.MAP entry 0x8008E5FC; US MAIN allocation [0x800902E8,0x80090AEC) is bounded by the matched set-mode routine and edge-grab init callback. The direct call at 0x80093BD8 enters the allocation at its start; no outside direct branch enters the interior. Rebuilt C matches all 2,052 retail bytes."
+    },
+    {
       "name": "iCollisionGobjGrabEdgeInitCallback",
       "scope": "main_core",
       "address": "0x80090AEC",
