@@ -46128,6 +46128,29 @@
       "evidence": "MAIN 0x8005DEA4, 652 bytes; January SYPHON.MAP name iAnimateScopeNoZoom (same 0x28C-byte span at prototype 0x8005D734; the retail shift here is +0x770, which also puts the next routine at retail 0x8005E130 where the map places iAnimateIR). Whole allocation: the previous routine ends with jr ra/nop at 0x8005DEA0; the next routine starts at 0x8005E130 with no pad; the only branches into the interior are its own. Fresh C authored from the SF2 retail control flow (no SF1/SF3 matched body); the line colour is one local reused by both prim loops, with the fade colour or-ed in a separate statement, and the cross-arm pairs are computed into locals before their stores, all reproducing retail allocation and scheduling. Exact under plain gcc-2.7.2-psx; no inline asm."
     },
     {
+      "name": "iAnimateIR",
+      "scope": "main_core",
+      "address": "0x8005E130",
+      "size": 2140,
+      "target_sha256": "9d744ae69bc34c6e9c3427f81c198fe15df347d1be213468a784664fca14eea7",
+      "source_path": "src/recovered/sf2_i_animate_ir.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "iDeleteDoodads": "0x80057884",
+        "rsin": "0x800F6574",
+        "rcos": "0x800F64D4",
+        "InterfaceIRView": "0x8006212C",
+        "gInfraredMode": "0x8011ED98"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Isolated GNU as fill; the retail iAnimateSniffer callback begins immediately at 0x8005E98C."
+      },
+      "evidence": "January SYPHON.MAP iAnimateIR at 0x8005D9C0 through iAnimateSniffer at 0x8005E21C, both shifted by +0x770 in retail. On both US discs D_8010A4A4[2] points to the entry, both boundaries follow jr ra/nop and no external direct branch enters the interior. Fresh C from SF2 retail control flow, sharing the outer coordinates across loops and the fade accumulator across primitive types."
+    },
+    {
       "name": "iAnimateBinoculars",
       "scope": "main_core",
       "address": "0x8005F4A4",
