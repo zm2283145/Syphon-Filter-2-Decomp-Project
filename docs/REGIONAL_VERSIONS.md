@@ -41,6 +41,21 @@ are unchanged between v1.0 and v1.1. `MOVIE.OVL` is identical in PAL F/I/S.
 
 ## Overlay scope and inventory
 
+Round 148 relinked INIT, MENU, TITLE and MOVIE at each build's own
+addresses. The English releases gain 89,576 matched bytes each, reaching
+355,492. All other releases gain 86,580 each, reaching 352,104 in Spanish
+and 351,988 in French, German and Italian. Matched function counts rise
+by 196 and 193 respectively. Replacing coarse unknown ranges with full
+allocations also changes the total function count by 147 and 145.
+No code or data denominator changes.
+
+The standalone verifier compares the full function symbol and its linked
+text, including the size and contents of any alignment fill. Among the
+new routines 1,144 assembler fill bytes in English and 1,132 elsewhere
+are outside the allocations. They contribute no matches. The 744-byte
+iMenuSetMenu remains held because the literal at +0x64 differs.
+All 217 existing SDK entries per release were independently relinked.
+
 The [overlay inventory](../regional/overlay_inventory.json) tracks both discs
 of each of the nine registered PAL releases, with US retail as the baseline.
 Every PAL standalone OVL differs from the US counterpart, including within

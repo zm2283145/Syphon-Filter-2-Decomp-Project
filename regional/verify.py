@@ -103,6 +103,16 @@ def target_bytes(row, files):
     return data[offset:offset + row["size"]]
 
 
+def overlay_extent_matches(row, symbol, text, compiled):
+    """Require one complete allocation and only the expected assembler fill."""
+    from match_shared import alignment_pad_ok
+    size = row["size"]
+    return (symbol["size"] == size == len(compiled)
+            and text == compiled + bytes(-size % 16)
+            and ("unowned_alignment_pad" not in row
+                 or alignment_pad_ok(text, size, row["unowned_alignment_pad"])))
+
+
 def link(version, row, obj, files):
     from elf32 import function_bytes, read_elf, write_text_elf
     from match_shared import linker_script, rdata_address, rdata_bytes, rdata_matches, target_code
@@ -130,6 +140,9 @@ def link(version, row, obj, files):
     write_text_elf(directory / "base.elf", compiled, address, name)
     exact = (len(compiled) == row["size"] and sha(compiled) == row["target_sha256"]
              and (target is None or compiled == target))
+    if exact and row.get("scope", "main_core") != "main_core":
+        from match_shared import text_bytes
+        exact = overlay_extent_matches(row, symbols[0], text_bytes(elf_path), compiled)
     if tables_at is not None:
         tables = rdata_matches(rdata_bytes(elf_path), row["rdata_sha256"])
         retail_tables = (None if not files or not tables
