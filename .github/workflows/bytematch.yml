@@ -29,6 +29,7 @@ jobs:
         run: |
           python tools/match_shared.py --verify --manifest config/overlay_functions.json
           python tools/match_shared.py --verify --manifest config/movie_sdk_c.json
+          python tools/match_shared.py --verify --manifest config/movie_sdk_asm.json
           python tools/match_shared.py --verify --manifest config/mission_overlay_functions.json
       - name: Rebuild TITLE mode data from C
         run: python tools/match_title_modes.py --verify

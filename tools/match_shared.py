@@ -70,14 +70,19 @@ def is_asm(function):
     return function["source_path"].endswith(".s")
 
 
-def validate_asm_item(function):
+def validate_asm_item(function, manifest=None):
     """A hand-written assembly routine: one file under src/asm/, no compiler settings,
     the routine defined globally, and the evidence that the original was assembly."""
     path = function["source_path"]
     if not re.fullmatch(r"src/asm/[a-z0-9_]+\.s", path):
         raise ValueError(f"Assembly sources live directly under src/asm/: {path}")
     if function.get("scope", "main_core") != "main_core":
-        raise ValueError(f"Assembly routines are MAIN routines: {function['name']}")
+        import movie_sdk
+        if manifest != (ROOT / movie_sdk.ASM_MANIFEST).resolve():
+            raise ValueError("Unreviewed overlay assembly manifest")
+        overlay, = (o for o in movie_sdk.load("config/overlay_code_scope.json")["overlays"]
+                    if o["file"] == movie_sdk.FILE)
+        movie_sdk.validate_asm_owner(function, overlay)
     if any(key in function for key in ("compiler", "compiler_extra_flags", "assembler_flags")):
         raise ValueError(f"Assembly routines take no compiler settings: {function['name']}")
     if function.get("hand_written_assembly") is not True or len(
@@ -361,6 +366,13 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             tools / "match_shared.py", tools / "maspsx_adapter.py",
             tools.parent / "config/matching_toolchain.json")))
     config = json.loads(manifest.read_text(encoding="utf-8"))
+    if manifest.name == "movie_sdk_asm.json":
+        import movie_sdk
+        if manifest.resolve() != (ROOT / movie_sdk.ASM_MANIFEST).resolve():
+            raise ValueError("Wrong MOVIE assembly manifest path")
+        overlay, = (o for o in movie_sdk.load("config/overlay_code_scope.json")["overlays"]
+                    if o["file"] == movie_sdk.FILE)
+        movie_sdk.asm_entries(overlay)
     build_root = ROOT / "local/build" / manifest.stem
     image = None if verify_only else executable.read_bytes()
     if image is not None and (not image.startswith(b"PS-X EXE")
@@ -420,7 +432,7 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             for suffix in ("c", "i", "s", "o", "elf", "ld")
         )
         if is_asm(function):
-            validate_asm_item(function)
+            validate_asm_item(function, manifest)
             # The tracked assembly is both the "preprocessed" input (cache key) and
             # the assembler input.
             text = source_path.read_text(encoding="utf-8")
@@ -475,6 +487,11 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
         except ValueError:
             # Real content past the routine's end is never acceptable.
             exact = False
+        if is_asm(function) and scope_name != "main_core":
+            obj = read_elf(obj_path)
+            external = {s["name"] for s in obj["symbols"] if s["section"] == 0 and s["name"]}
+            exact = (exact and text_bytes(elf_path) == compiled and len(text_bytes(obj_path)) == size
+                     and external == set(function["linker_symbols"]))
         if "unowned_alignment_pad" in function:
             # Credit stays at the routine's own size; the zero fill past its end
             # belongs to whatever follows in retail (see docs/BYTEMATCH.md).
@@ -486,6 +503,11 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             tables = rdata_matches(rdata_bytes(elf_path), function["rdata_sha256"])
             retail_tables = (None if image is None or scope_name != "main_core" or not tables
                              else target_code(image, rdata_address(function), len(tables)))
+            if image is not None and scope_name == "movie_overlay" and tables:
+                table_start = offset + rdata_address(function) - address
+                if table_start < 0 or table_start + len(tables) > len(overlay):
+                    raise ValueError(f"Invalid MOVIE table interval: {name}")
+                retail_tables = overlay[table_start:table_start + len(tables)]
             exact = exact and bool(tables) and (
                 retail_tables is None or tables == retail_tables)
         row = {
@@ -520,14 +542,16 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
               "exact_overlay_code_bytes": sum(row.get("code_size", row["target_size"]) for row in rows
                                               if row["exact"] and row["scope"] != "main_core")}
     asm_names = {function["name"] for function in config["functions"] if is_asm(function)}
-    asm_bytes = sum(row["target_size"] for row in rows if row["exact"] and row["name"] in asm_names)
+    exact_asm = [row for row in rows if row["exact"] and row["name"] in asm_names]
+    asm_bytes = sum(row["target_size"] for row in exact_asm if row["scope"] == "main_core")
+    overlay_asm = sum(row["target_size"] for row in exact_asm if row["scope"] != "main_core")
     build_root.mkdir(parents=True, exist_ok=True)
     (build_root / "build.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     if asm_names:
-        print(f"Exact hand-written assembly (src/asm): {asm_bytes} main bytes in "
+        print(f"Exact hand-written assembly (src/asm): {asm_bytes} main bytes, {overlay_asm} overlay bytes in "
               f"{sum(row['exact'] for row in rows if row['name'] in asm_names)}/{len(asm_names)} routines.")
     print(f"Exact C: {result['exact_main_code_bytes'] - asm_bytes} main bytes, "
-          f"{result['exact_overlay_code_bytes']} overlay bytes in "
+          f"{result['exact_overlay_code_bytes'] - overlay_asm} overlay bytes in "
           f"{sum(row['exact'] for row in rows if row['name'] not in asm_names)}/"
           f"{len(rows) - len(asm_names)} routines.")
     if not all(row["exact"] for row in rows):

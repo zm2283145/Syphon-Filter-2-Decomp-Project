@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import movie_sdk as sdk
+from overlay_code_scope import alignment_fill
 from overlay_progress import expected_overlay_units, category_membership
 
 
@@ -26,19 +27,62 @@ class MovieSDKTests(unittest.TestCase):
         self.assertEqual(sum(r["size"] for r in rows), 7240)
         units = [u for u in expected_overlay_units() if u["file"] == sdk.FILE and u["kind"] == "code"]
         cursor = int(self.overlay["code_start"], 16)
+        gaps = dict(alignment_fill(self.overlay))
         for unit in units:
+            if cursor in gaps:
+                cursor = gaps.pop(cursor)
             self.assertEqual(unit["file_offset"], cursor)
             self.assertEqual("movie_sdk" in category_membership(unit), cursor >= 0x13F0)
             if unit["recovered"] and cursor >= 0x13F0:
                 if unit["manifest"] == "movie_sdk":
                     self.assertEqual(unit["source_path"], sdk.MANIFEST)
+                elif unit["manifest"] == "movie_sdk_asm":
+                    self.assertEqual(unit["source_path"], "src/asm/movie_patch_card_info.s")
+                    self.assertIn("movie_sdk_asm", category_membership(unit))
+                    self.assertNotIn("main_asm", category_membership(unit))
                 else:
                     self.assertEqual(unit["manifest"], "movie_sdk_c")
                     self.assertTrue(unit["source_path"].startswith("src/sdk/"))
                 self.assertTrue(unit["sdk"])
             cursor += unit["size"]
         self.assertEqual(cursor, int(self.overlay["code_end"], 16))
+        self.assertFalse(gaps)
         self.assertEqual(sum(u["size"] for u in units if u.get("manifest") == "movie_sdk"), 7240)
+
+        self.assertEqual(sum(u["size"] for u in units if u.get("manifest") == "movie_sdk_asm"), 68)
+
+    def test_only_reviewed_fill_after_complete_returns_is_excluded(self):
+        changed = deepcopy(self.overlay)
+        changed["alignment_fill"][1][0] = "0x4300"
+        with self.assertRaises(ValueError):
+            alignment_fill(changed)
+        raw = bytearray(0x4580)
+        for start, delay in ((0x13EC, 0x27BD0018), (0x4304, 0x27BD0048), (0x4554, 0)):
+            struct.pack_into("<II", raw, start - 8, 0x03E00008, delay)
+        alignment_fill(self.overlay, raw)
+        for pos in (0x13E4, 0x4300, 0x455C):
+            altered = raw.copy()
+            altered[pos] ^= 1
+            with self.assertRaises(ValueError):
+                alignment_fill(self.overlay, altered)
+
+    def test_bios_assembly_is_a_separate_owner(self):
+        import match_shared
+        row, = sdk.load(sdk.ASM_MANIFEST)["functions"]
+        match_shared.validate_asm_item(row, (ROOT / sdk.ASM_MANIFEST).resolve())
+        with self.assertRaises(ValueError):
+            match_shared.validate_asm_item(row, (ROOT / sdk.C_MANIFEST).resolve())
+        for rows in ([], [row, row]):
+            changed = {**sdk.load(sdk.ASM_MANIFEST), "functions": rows}
+            original = sdk.load("config/overlay_functions.json")
+            with patch.object(sdk, "load", side_effect=[changed, original]), self.assertRaises(ValueError):
+                sdk.asm_entries(self.overlay)
+        for fields in ({"target_file_offset": "0x4344"}, {"size": 72}, {"scope": "title_overlay"},
+                       {"compiler": "gcc-2.8.1-psx"}, {"assembler_flags": []}, {"linker_symbols": {}},
+                       {"hand_written_assembly": False}, {"hand_written_evidence": "short"},
+                       {"name": "unknown"}, {"target_file_sha256": "0" * 64}):
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                sdk.validate_asm_owner({**row, **fields}, self.overlay)
 
     def test_deletions_and_invented_symbols_fail(self):
         for change in ({"offset": "0x13EC"}, {"size": 48}, {"symbol": "DecDCTGetEnv"},
@@ -81,7 +125,16 @@ class MovieSDKTests(unittest.TestCase):
                 sdk.c_entries(self.overlay)
 
     def test_movie_card_compiler_variants(self):
-        for name, fields in (("MemCardGetDirentry", {"assembler_flags": []}),
+        for name, fields in (("MemCardExistCallback", {"compiler_extra_flags": []}),
+                             ("MemCardExistCallback", {"assembler_flags": []}),
+                             ("MemCardExistCallback", {"size": 768}),
+                             ("MemCardExistCallback", {"source_path": "src/sdk/movie_accept.c"}),
+                             ("MemCardExistCallback", {"unowned_alignment_pad": {"bytes": 8}}),
+                             ("MemCardAcceptCallback", {"compiler_extra_flags": []}),
+                             ("MemCardAcceptCallback", {"rdata_sha256": "0" * 64}),
+                             ("MemCardAcceptCallback", {"rdata_address": "0x80142204"}),
+                             ("MemCardAcceptCallback", {"unowned_alignment_pad": {"bytes": 4}}),
+                             ("MemCardGetDirentry", {"assembler_flags": []}),
                              ("MemCardGetDirentry", {"size": 600}),
                              ("MemCardGetDirentry", {"unowned_alignment_pad": {"bytes": 8}}),
                              ("MemCardGetDirentry", {"source_path": "src/sdk/movie_libmcrd.c"}),

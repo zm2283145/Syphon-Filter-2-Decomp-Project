@@ -3,6 +3,92 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "MemCardExistCallback",
+      "scope": "movie_overlay",
+      "address": "0x80143B58",
+      "size": 796,
+      "target_sha256": "04dd77eb5e55800084d3b8f9ed7bb358d8a4ca5aae464e3d703f6445a6b7fa54",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1A08",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_exist.c",
+      "compiler": "gcc-2.8.1-psx",
+      "linker_symbols": {
+        "mcState": "0x80147770",
+        "mcError": "0x80144FCC",
+        "_clr_card_event": "0x80145640",
+        "_get_card_event_x": "0x80145820",
+        "printf": "0x800F41A0",
+        "mcLastResult": "0x80147744",
+        "mcRetries": "0x80147740",
+        "mcPrevStatus": "0x801476D0",
+        "mcStatus": "0x801476D4",
+        "_card_info": "0x80145970",
+        "_card_clear": "0x80145980",
+        "_chk_card_event": "0x801458F8",
+        "_get_card_event": "0x80145748",
+        "_chk_card_event_x": "0x80145934",
+        "mcInvalid": "0x801421F8"
+      },
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "MemCardAccept starts immediately after the callback return delay slot. The final four isolated ELF alignment bytes are unowned."
+      },
+      "evidence": "US MOVIE +0x1A08..+0x1D24. MemCardExist (+0x19A0, January MAP 0x801450B0) passes this entry to UserFuncOpen at +0x19D8. Full private callback, also registered by MemCardAcceptCallback at +0x1E08. The following public routine starts at +0x1D24.",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
+      "name": "MemCardAcceptCallback",
+      "scope": "movie_overlay",
+      "address": "0x80143EDC",
+      "size": 680,
+      "target_sha256": "637df9e0cf1dd6385794c81ac339e7ff8526647173866068850a289e1999b0c8",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1D8C",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/sdk/movie_accept.c",
+      "compiler": "gcc-2.8.1-psx",
+      "linker_symbols": {
+        "mcState": "0x80147770",
+        "MemCardExistCallback": "0x80143B58",
+        "UserFuncOpen": "0x80145210",
+        "mcError": "0x80144FCC",
+        "_clr_card_event": "0x80145640",
+        "_get_card_event_x": "0x80145820",
+        "_card_info": "0x80145970",
+        "_card_clear": "0x80145980",
+        "_chk_card_event": "0x801458F8",
+        "_get_card_event": "0x80145748",
+        "_chk_card_event_x": "0x80145934",
+        "_card_load": "0x801459C0",
+        "mcAcceptRetry": "0x8014774C",
+        "mcAcceptUnknown": "0x80147750",
+        "mcAcceptCount": "0x80147748",
+        "mcNew": "0x80147758",
+        "mcAcceptEvent": "0x80147754"
+      },
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "rdata_address": "0x80142200",
+      "rdata_sha256": "4aa803d85e183834ebc07a3e5bd7d8e9979fa2cf30bf0ffacecb7465cc571dab",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "MemCardReadData starts immediately after the callback return delay slot. The final eight isolated ELF alignment bytes are unowned."
+      },
+      "evidence": "US MOVIE +0x1D8C..+0x2034. MemCardAccept (+0x1D24, January MAP 0x80145434) passes this entry to UserFuncOpen at +0x1D5C. Full callback including the 17-attempt limit at +0x1FA0. Its 51-entry jump table at +0xB0 is checked independently without data credit.",
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    },
+    {
       "name": "MemCardGetDirentry",
       "scope": "movie_overlay",
       "address": "0x80144A1C",

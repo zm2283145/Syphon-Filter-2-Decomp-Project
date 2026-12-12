@@ -224,6 +224,8 @@ def rebuild(payload, lib_dir=None, output=None):
 # InitCARD and StartCARD differ from LIBCARD 4.4 even before relocation.
 C_MANIFEST = "config/movie_sdk_c.json"
 C_EXTENTS = {
+    "MemCardExistCallback": (0x1A08, 0x1D24),
+    "MemCardAcceptCallback": (0x1D8C, 0x2034),
     "MemCardGetDirentry": (0x28CC, 0x2B28),
     "MemCardCreateFile": (0x2C58, 0x2D54),
     "MemCardFormat": (0x2D54, 0x2DC8),
@@ -245,7 +247,9 @@ def c_entries(overlay):
         if name not in C_EXTENTS:
             raise ValueError(f"Unreviewed MOVIE SDK C entry: {name}")
         lo, hi = C_EXTENTS[name]
-        flags = {"MemCardGetDirentry": ["--gas-reorder"],
+        flags = {"MemCardExistCallback": ["--gas-reorder"],
+                 "MemCardAcceptCallback": ["--gas-reorder"],
+                 "MemCardGetDirentry": ["--gas-reorder"],
                  "_card_format2": ["--unaligned-load-delay"],
                  "_card_create2": ["--gas-indexed-loads"]}.get(name, [])
         if (row.get("scope") != "movie_overlay" or row["target_file"] != FILE
@@ -259,6 +263,19 @@ def c_entries(overlay):
                 or not re.fullmatch("[a-f0-9]{64}", row["target_sha256"])
                 or any(lo < p + end - start and p < hi for _, _, p, start, end, _ in RANGES)):
             raise ValueError(f"Invalid MOVIE SDK C owner: {name}")
+        if name == "MemCardExistCallback":
+            if (row.get("compiler_extra_flags") != ["-mno-split-addresses"]
+                    or row["source_path"] != "src/sdk/movie_exist.c"
+                    or row.get("unowned_alignment_pad", {}).get("bytes") != 4):
+                raise ValueError("Incorrect MOVIE existence callback variant")
+        if name == "MemCardAcceptCallback":
+            if (row.get("compiler_extra_flags") != ["-mno-split-addresses"]
+                    or row["source_path"] != "src/sdk/movie_accept.c"
+                    or row.get("unowned_alignment_pad", {}).get("bytes") != 8
+                    or row.get("rdata_address") != "0x80142200"
+                    or row.get("rdata_sha256") !=
+                    "4aa803d85e183834ebc07a3e5bd7d8e9979fa2cf30bf0ffacecb7465cc571dab"):
+                raise ValueError("Incorrect MOVIE acceptance callback or switch table")
         if name == "MemCardGetDirentry":
             if (row.get("compiler_extra_flags") or row["source_path"] != "src/sdk/movie_getdirentry.c"
                     or row.get("unowned_alignment_pad", {}).get("bytes") != 4
@@ -288,3 +305,45 @@ def c_entries(overlay):
     if [r["name"] for r in entries] != list(C_EXTENTS):
         raise ValueError("Incomplete MOVIE SDK C manifest")
     return entries
+
+
+# The hand-written BIOS helper is absent from the supplied LIBCARD archives.
+# Its return delay slot ends exactly where PATCH's private payload begins.
+ASM_MANIFEST = "config/movie_sdk_asm.json"
+
+
+def validate_asm_owner(row, overlay):
+    lo, hi = 0x4340, 0x4384
+    address = BASE + lo
+    flush, = (f for f in load("config/sdk_functions.json")["functions"] if f["name"] == "FlushCache")
+    saved = BASE + SECTIONS["PATCH"][".bss"]
+    init, = (f for f in load(C_MANIFEST)["functions"] if f["name"] == "InitCARD")
+    if (row.get("name") != "_patch_card_info" or row.get("scope") != "movie_overlay"
+            or overlay["file"] != FILE or row.get("target_file") != FILE
+            or row.get("target_file_sha256") != overlay["sha256"]
+            or row.get("source_path") != "src/asm/movie_patch_card_info.s"
+            or row.get("target_file_offset") != f"0x{lo:X}" or row.get("size") != hi - lo
+            or row.get("address") != f"0x{address:X}"
+            or init["linker_symbols"]["_patch_card_info"] != row["address"]
+            or not row.get("address_role", "").startswith("inferred_runtime_address_from_static_evidence")
+            or not re.fullmatch("[a-f0-9]{64}", row.get("target_sha256", ""))
+            or row.get("hand_written_assembly") is not True
+            or len(row.get("hand_written_evidence", "").strip()) < 40
+            or row.get("linker_symbols") != {"cardPatchReturn": f"0x{saved:X}", "FlushCache": flush["address"]}
+            or any(k in row for k in ("compiler", "compiler_extra_flags", "assembler_flags",
+                                      "unowned_alignment_pad", "rdata_address", "absolute_symbols"))
+            or any(lo < pos + end - start and pos < hi for _, _, pos, start, end, _ in RANGES)
+            or any(lo < end and start < hi for start, end in C_EXTENTS.values())):
+        raise ValueError("Incorrect MOVIE BIOS assembly owner")
+
+
+def asm_entries(overlay):
+    manifest = load(ASM_MANIFEST)
+    original = load("config/overlay_functions.json")
+    if any(manifest[k] != original[k] for k in ("version", "target_executable_sha256")):
+        raise ValueError("Wrong US MOVIE assembly target")
+    row, = manifest["functions"]
+    validate_asm_owner(row, overlay)
+    return [{"name": row["name"], "file": FILE, "offset": row["target_file_offset"],
+             "size": row["size"], "sha256": row["target_sha256"],
+             "source_path": row["source_path"], "manifest": ASM_MANIFEST, "sdk": True}]

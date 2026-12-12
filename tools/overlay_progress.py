@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 import bnr_storage
+from overlay_code_scope import alignment_fill, sdk_entries
 from bytematch import CONFIG_PATH, ROOT, sha256
 from main_data_progress import main_data_categories, main_data_membership
 from level_script_progress import level_script_categories, level_script_membership
@@ -177,6 +178,7 @@ def progress_categories():
                for row in mission_scopes()]
             + [{"id": "overlay_code", "name": "Overlay code"},
                {"id": "movie_sdk", "name": "MOVIE overlay SDK library code (Sony PsyQ)"},
+               {"id": "movie_sdk_asm", "name": "MOVIE SDK hand-written assembly (src/asm)"},
                {"id": "overlay_data", "name": "Overlay data"}]
             + main_data_categories()
             + [{"id": "main_sdk", "name": "Main executable SDK library code (Sony PsyQ)"},
@@ -203,6 +205,8 @@ def category_membership(unit):
     categories = ["overlays", f"overlay_{name.lower()}", unit["category"]]
     if name == "MOVIE" and unit["category"] == "overlay_code" and unit["file_offset"] >= 0x13F0:
         categories.append("movie_sdk")
+        if unit.get("manifest") == "movie_sdk_asm":
+            categories.append("movie_sdk_asm")
     return categories
 
 
@@ -232,15 +236,16 @@ def expected_overlay_units():
         functions = sorted((row for row in credited if row["file"] == filename),
                            key=lambda row: int(row["offset"], 16))
         if name == "MOVIE":
-            import movie_sdk
             if any(int(row["offset"], 16) + row["size"] > 0x13F0 for row in functions):
                 raise ValueError("MOVIE game code overlaps the SDK allocation")
-            functions.extend(movie_sdk.entries(overlay))
-            functions.extend(movie_sdk.c_entries(overlay))
+            functions.extend(sdk_entries(overlay))
             functions.sort(key=lambda row: int(row["offset"], 16))
+        fill = dict(alignment_fill(overlay))
         cursor = start
         for function in functions + [None]:
             next_offset = int(function["offset"], 16) if function else end
+            if cursor in fill and fill[cursor] == next_offset:
+                cursor = fill.pop(cursor)
             if next_offset < cursor or next_offset > end:
                 raise ValueError("Overlay exact function lies outside code scope")
             if next_offset > cursor:
@@ -289,6 +294,8 @@ def expected_overlay_units():
                                "symbols": [{"name": function["name"], "offset": 0,
                                             "size": function["size"]}]})
                 cursor = next_offset + function["size"]
+        if fill:
+            raise ValueError(f"{name} alignment is not an exact gap between owners or at section end")
         if cursor != end:
             raise ValueError("Overlay code partition is incomplete")
     if names != {"INIT", "MENU", "MOVIE", "TITLE"}:
@@ -515,6 +522,7 @@ def verify_overlay_inputs(executable):
         start, end = int(overlay["code_start"], 16), int(overlay["code_end"], 16)
         if end > len(raw) or sha256(raw[start:end]) != overlay["code_sha256"]:
             raise ValueError(f"Retail overlay code fingerprint changed: {path}")
+        alignment_fill(overlay, raw)
         metadata = data["retail_files"][path.name]
         if len(raw) != metadata["size"] or sha256(raw) != metadata["sha256"]:
             raise ValueError(f"Overlay data inventory differs: {path}")

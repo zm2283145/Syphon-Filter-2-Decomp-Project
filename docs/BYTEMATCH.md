@@ -6,6 +6,7 @@ The version ID remains `SCUS_944.51_MAIN` to retain the existing ByteMatch
 history. Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
 `overlay_data` categories, plus one category for each supported overlay file:
 `overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`. The `movie_sdk` view isolates the PsyQ portion of MOVIE.
+The `movie_sdk_asm` subset identifies the hand-written BIOS helper separately.
 It also has one partial-scope category for each of 22 distinct mission
 `.OVL` files embedded in the retail `.FOG` archives.
 The scoped NTSC-U retail files are identical on
@@ -19,9 +20,10 @@ the 96-byte runtime-written particle code slot and 12 bytes of display globals. 
 therefore **835,268 bytes**. Pinned builds reproduce **697,152 main-code bytes**
 (about **83.464%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
-as unrecovered target-only objdiff units. Overlay code covers **287,536 bytes**,
-with **285,956 matched** across the shared overlays, partial mission scopes, and
-BNR modules. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
+as unrecovered target-only objdiff units. All **287,500 scoped overlay code bytes**
+match across the shared overlays, partial mission scopes and BNR modules.
+The [five unowned alignment gaps](OVERLAY_CODE_SCOPE.md) total 36 bytes;
+they are neither code nor matched data. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
 must reproduce the whole allocation including the 96-byte runtime transform
 buffer at +0x458. Its source declares a named assembly storage object.
 The verifier checks its type, extent, zero contents and the branch over it.

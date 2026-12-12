@@ -23,7 +23,7 @@ from match_shared import text_overrun  # noqa: E402
 
 MANIFESTS = ("config/sf2_functions.json", "config/shared_functions.json",
              "config/overlay_functions.json", "config/mission_overlay_functions.json",
-             "config/movie_sdk_c.json")
+             "config/movie_sdk_c.json", "config/movie_sdk_asm.json")
 
 
 def audit(manifest):
