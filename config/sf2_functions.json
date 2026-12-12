@@ -4,6 +4,29 @@
   "evidence": "Ninety-two January 17 SF2 prototype names are attributed to reviewed retail intervals. Eighty-two complete prototype intervals have unique aligned raw-identical retail hits; snd_CDPosToLong has two full hits and is attributed using mapped neighbors and retail callers. EGSDisplayAddMovie and EGSDisplayBuildPoly4FTrans have uniquely aligned matches after internal jump relocation. The three display-list add and three removal wrappers have uniquely aligned matches after their EGSListAdd and EGSListRemove call relocations. EGSDisplayInit has a uniquely aligned full 100-byte pattern after independently checked call, GP-data, and indexed-table relocations. EGSGeometry_VectorReflectAboutUnitNormal immediately follows the verified point-to-plane body in both builds; no in-scope direct caller or runtime use is claimed for it. Their reconstructed C compiles to exactly the corresponding NTSC-U retail bytes; partial layouts describe observed offsets only. GetTPage excludes one trailing padding nop; TransMatrix and CdPosToInt each exclude three.",
   "functions": [
     {
+      "name": "iFacelistTransformEmdGameObjectFaces",
+      "scope": "main_core",
+      "address": "0x800B9228",
+      "size": 1220,
+      "target_sha256": "7efd167c01c331c8aa6455fbee395d195dc1fdf5f025d0d771e5db84cab83742",
+      "source_path": "src/recovered/face_list_transform_emd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PushMatrix": "0x800F0DFC",
+        "PopMatrix": "0x800F0EA0",
+        "SetRotMatrix": "0x800FEF18",
+        "SetTransMatrix": "0x800FEEC8",
+        "RotTransSV": "0x80100270",
+        "ApplyRotMatrix": "0x800FEEE8"
+      },
+      "evidence": "Between iFaceListNegateY and iFaceListCollectGameObjectPolys. JALs from the latter at 0x800B9710 and 0x800B9734 select the direct and scratchpad-stack call paths. Whole MAIN allocation including jr ra and delay at 0x800B96E4 and 0x800B96E8.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as zero fill beyond the 1,220-byte symbol is excluded. The next retail function begins at 0x800B96EC."
+      }
+    },
+    {
       "name": "iTextAddStringCommon",
       "scope": "main_core",
       "address": "0x800A6350",

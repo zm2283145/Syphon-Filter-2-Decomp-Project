@@ -653,6 +653,38 @@
         "sha256": "a52658265f9629fc344512bf109f1121b33609b26b7e7f0964a3fc6f5ec5d7c9",
         "evidence": "Five adjacent complete native routines [0x30,0x250), [0x250,0x344), [0x344,0x384), [0x384,0x560) and [0x560,0x678); HwayInit registers both callbacks and calls [0x384,0x560) by exact entry address; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x678",
+          "end": "0x7EC",
+          "sha256": "1d1d3b3095b37f7ddd7a0a2b443f2e808fd1c6461e81177bcd5a61b87dbc7cc5",
+          "evidence": "HWAY.OVL complete routine [0x678,0x7EC) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0xC28."
+        },
+        {
+          "start": "0x7EC",
+          "end": "0x8E0",
+          "sha256": "4316dc612f5a00b0edcf198db2b9696681ba250cc6ad54263ad37c7604477e29",
+          "evidence": "HWAY.OVL complete routine [0x7EC,0x8E0) ending at JR RA and its delay slot. Descriptive name. Local JALs at +0x1384, +0x17F8 and +0x1894."
+        },
+        {
+          "start": "0x1418",
+          "end": "0x15C0",
+          "sha256": "eae97ee8037e3b82aff21c3fd9b54884509c91a1694ef28a790b15a25e119ab5",
+          "evidence": "HWAY.OVL complete routine [0x1418,0x15C0) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0x171C."
+        },
+        {
+          "start": "0x15C0",
+          "end": "0x15EC",
+          "sha256": "0b823ad47ea39bbcfc42d29bc9a22074ef4fa0057932b8d2821f064927c683e0",
+          "evidence": "HWAY.OVL complete routine [0x15C0,0x15EC) ending at JR RA and its delay slot. Descriptive name. Callback installed by iHwaySetAlarm_560 at +0x5AC..0x5B8."
+        },
+        {
+          "start": "0x15EC",
+          "end": "0x18F0",
+          "sha256": "783f178739c636eda7540d0d3ad0b3a3d0d520539b91416828e9f88dc1eb2124",
+          "evidence": "HWAY.OVL complete routine [0x15EC,0x18F0) ending at JR RA and its delay slot. Descriptive name. Callback installed by iHwaySetAlarm_560 at +0x59C..0x5A4 and requeued at +0x1858."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",

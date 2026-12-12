@@ -21,7 +21,7 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 3952 | 1 |
 | `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 3 |
 | `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
-| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x678)` | 1608 | 1608 | 1 |
+| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x8E0)`, `[0x1418, 0x18F0)` | 3464 | 3464 | 1 |
 | `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 560 | 1 |
 | `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xCC)` | 164 | 164 | 1 |
@@ -33,10 +33,14 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 28,316 reviewed code bytes and 88 ID bytes across 22 categories;
-28,316 source-matched code bytes and zero matched ID bytes. Each category has
+**Total:** 30,172 reviewed code bytes and 88 ID bytes across 22 categories;
+30,172 source-matched code bytes and zero matched ID bytes. Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
+
+Round 138 adds five HWAY routines (1,856 bytes). The two groups
+are bounded by local calls and callback registrations. The interval
+[0x8E0, 0x1418) remains outside the reviewed scope.
 
 Round 137 adds seven ARENA1 routines (1,768 bytes) and four DISCO
 routines (2,424 bytes). The 20 identical ARENA1 copies count once.

@@ -3,6 +3,148 @@
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "functions": [
     {
+      "name": "iHwayRemovePoly_678",
+      "scope": "mission_overlay",
+      "address": "0x8014BFC8",
+      "size": 372,
+      "target_sha256": "1d1d3b3095b37f7ddd7a0a2b443f2e808fd1c6461e81177bcd5a61b87dbc7cc5",
+      "source_path": "src/recovered/mission_hway_effects.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x678",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "SysPlaySong": "0x8008D21C",
+        "EGSDisplayPointSourceOff": "0x800175DC",
+        "SysStopSong": "0x8008D4B8",
+        "gExeTick": "0x8011F604",
+        "ParticleFireShow": "0x80070A1C",
+        "ParticleFireHide": "0x80070F80",
+        "mHwayPolys_2840": "0x8014E190",
+        "mHwayLights_1DE8": "0x8014D738",
+        "mHwayLightState_1F18": "0x8014D868",
+        "mHwayLightId_1EF0": "0x8014D840",
+        "mHwayFlag_1EC4": "0x8014D814",
+        "EGSDisplayDeletePoly": "0x800128D8"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "HWAY.OVL complete routine [0x678,0x7EC) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0xC28.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "iHwayRandomColor_7EC",
+      "scope": "mission_overlay",
+      "address": "0x8014C13C",
+      "size": 244,
+      "target_sha256": "4316dc612f5a00b0edcf198db2b9696681ba250cc6ad54263ad37c7604477e29",
+      "source_path": "src/recovered/mission_hway_effects.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x7EC",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "rand": "0x800F41F0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "HWAY.OVL complete routine [0x7EC,0x8E0) ending at JR RA and its delay slot. Descriptive name. Local JALs at +0x1384, +0x17F8 and +0x1894.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "iHwayVelocity_1418",
+      "scope": "mission_overlay",
+      "address": "0x8014CD68",
+      "size": 424,
+      "target_sha256": "eae97ee8037e3b82aff21c3fd9b54884509c91a1694ef28a790b15a25e119ab5",
+      "source_path": "src/recovered/mission_hway_effects.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x1418",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "ratan2": "0x800F02AC",
+        "EGSMath_VectorGetModulusAndNormalize": "0x80022978",
+        "rsin": "0x800F6574",
+        "EGSMathFIXDiv": "0x80010698",
+        "rcos": "0x800F64D4",
+        "SquareRoot0": "0x800F63A4"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "HWAY.OVL complete routine [0x1418,0x15C0) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0x171C.",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "iHwayInterruptB_15C0",
+      "scope": "mission_overlay",
+      "address": "0x8014CF10",
+      "size": 44,
+      "target_sha256": "0b823ad47ea39bbcfc42d29bc9a22074ef4fa0057932b8d2821f064927c683e0",
+      "source_path": "src/recovered/mission_hway_effects.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x15C0",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "SysPlaySong": "0x8008D21C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "HWAY.OVL complete routine [0x15C0,0x15EC) ending at JR RA and its delay slot. Descriptive name. Callback installed by iHwaySetAlarm_560 at +0x5AC..0x5B8.",
+      "unowned_alignment_pad": {
+        "bytes": 4,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
+      "name": "iHwayInterruptA_15EC",
+      "scope": "mission_overlay",
+      "address": "0x8014CF3C",
+      "size": 772,
+      "target_sha256": "783f178739c636eda7540d0d3ad0b3a3d0d520539b91416828e9f88dc1eb2124",
+      "source_path": "src/recovered/mission_hway_effects.c",
+      "target_file": "MISSION/HWAY.OVL",
+      "target_file_sha256": "be3e34e891881dda79a16097009002097649ecd786284ab3a014fb7af4399760",
+      "target_file_offset": "0x15EC",
+      "address_role": "nominal_link_anchor_only; linker copy view at the GARAGE-qualified INIT mission load destination 0x8014B950 plus file offset; module identity is target_file plus offset and SHA-256",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "rand": "0x800F41F0",
+        "EGSDisplayPointSourceParams": "0x80017578",
+        "EGSDisplayPointSourceOn": "0x80017584",
+        "EGSDisplayPointSourceOff": "0x800175DC",
+        "EGSFrameSetPosition": "0x80025130",
+        "mHwayPolys_2840": "0x8014E190",
+        "mHwayFrames_18F8": "0x8014D248",
+        "mHwayLights_1DE8": "0x8014D738",
+        "mHwayLight_1E98": "0x8014D7E8",
+        "mHwayFlag_1EC4": "0x8014D814",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "SniperGetTarget": "0x80048F30",
+        "WeaponGetTip": "0x80063564",
+        "mHwayIndex_18F0": "0x8014D240",
+        "mHwayPositions_23C0": "0x8014DD10",
+        "mHwayDirections_1F40": "0x8014D890",
+        "iHwayRandomColor_7EC": "0x8014C13C",
+        "iHwayUpdate_8E0": "0x8014C230",
+        "iHwayVelocity_1418": "0x8014CD68"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "evidence": "HWAY.OVL complete routine [0x15EC,0x18F0) ending at JR RA and its delay slot. Descriptive name. Callback installed by iHwaySetAlarm_560 at +0x59C..0x5A4 and requeued at +0x1858.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Isolated GNU as zero fill to 16-byte .text alignment outside the complete retail allocation."
+      }
+    },
+    {
       "name": "MultiPlayerTrashTalk",
       "scope": "mission_overlay",
       "address": "0x8014BA1C",
