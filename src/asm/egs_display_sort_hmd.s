@@ -1,14 +1,24 @@
-# EGSDisplaySortHMD - SF2 retail SCUS_944.51 0x8001ADA4, 1500 bytes.
+# EGSDisplaySortHMD - SF2 retail SCUS_944.51 0x8001ADA4, 1428 bytes [0x8001ADA4, 0x8001B338).
 #
-# SYPHON.MAP name by neighbour anchors (EGSDisplaySortHMD). Same routine as SF1 src/asm/egs_display_sort_hmd.s (1416 bytes)
-# and SF3 src/asm/egs_display_sort_hmd.s (2184 bytes), both hand-written assembly matches. Lies between
-# EGSDisplaySetupGTE_SP (0x8001AAE8, 700), which it calls, and iegsSetupGTE_800D2168 (0x8001B380).
+# SYPHON.MAP (January 17 prototype) names EGSDisplaySortHMD at 0x8001A8E8 and EGSDisplayFixupMPC at 0x8001AE7C:
+# exactly 1,428 bytes, the same size as this retail allocation. The following 72 bytes are the separately credited
+# C routine EGSDisplayFixupMPC (0x8001B338). Same routine as SF1 and SF3 src/asm/egs_display_sort_hmd.s, both
+# hand-written assembly matches. Called from DoSortHMD; calls EGSDisplaySetupGTE_SP (0x8001AAE8).
 #
-# Judged hand-written assembly. SF2 evidence (retail bytes): trap=14@0x8001AECC,0x8001B074,0x8001B0AC,0x8001B0F4|at_arith=14@0x8001AF50,0x8001AFB4,0x8001B13C,0x8001B140|gte=56|addi_sp=0|frame=-80|first=addiu $29,$29,-80
-# Calibration (SF1/SF3 integrator): trapping add/addi/sub/neg occur in 0 of the C-matched SF1/SF3 functions.
-# Converted from the SF2 retail disassembly with dis2s.py (branch labels, ABI register names, GTE command names,
-# named call targets); verified byte-exact with GNU as -march=r3000 -mabi=32 -EL -no-pad-sections.
-# Matched as an assembly source file (user decision 2026-12-03 10:44, second).
+# Hand-written assembly evidence (SF2 retail bytes, local/claude/asmev.py):
+# - 13 trapping add/addi/sub instructions (gcc 2.7.2 emits addu/addiu/subu for C int arithmetic):
+#   0x8001AECC 0x8001B074 0x8001B0AC 0x8001B0F4 0x8001B0FC 0x8001B104 0x8001B120 0x8001B128 0x8001B150
+#   0x8001B154 0x8001B15C and two `neg` (sub rd,$zero,rs) at 0x8001B194 0x8001B1B0.
+# - $at used as a working register: srl $at,$t3,24 + beq $at (0x8001B1D4); slti/slt $at + branch macros
+#   (0x8001B13C 0x8001B170 0x8001B198 0x8001B1B4 0x8001B2F8); lui $at,0x1F80 scratchpad macros
+#   (0x8001B010 0x8001B038 0x8001B05C) and lui $at,0x8014 (0x8001B24C). gcc never allocates $at.
+# - 56 GTE transfers/commands (22 cop2, 34 lwc2/swc2); scratchpad buffers at 0x1F8000xx.
+# - Code after the return: the only jr $ra is at 0x8001B298 and 152 bytes of loop/branch targets follow it
+#   (gcc 2.7.2 places a single epilogue at the end of the function).
+# Hold history: closed HMD hold (HMD188, a 1,500-byte row that intersected EGSDisplayFixupMPC); reopened by the
+# owner 2026-12-13 for hand-written assembly credit, trimmed to the 1,428-byte allocation.
+# Converted from the SF2 retail disassembly (Claude MAIN matcher round 3, claude/sf2-match-main 6499940e);
+# verified byte-exact with GNU as -march=r3000 -mabi=32 -EL -no-pad-sections.
 # SYMS: EGSDisplaySetupGTE_SP=0x8001AAE8
 	.set	noreorder
 	.set	noat
@@ -390,23 +400,4 @@ EGSDisplaySortHMD:
 	sb	$zero, 3($t7)
 	j	.LEGSDisplaySortHMD_B240
 	addiu	$s4, $s4, 24
-	addiu	$t4, $a0, 36
-	lw	$t5, 8($a0)
-	sll	$a2, $a2, 0x6
-	srl	$t5, $t5, 0x2
-	addi	$t5, $t5, -1
-.LEGSDisplaySortHMD_B34C:
-	lhu	$t0, 2($t4)
-	lhu	$t1, 6($t4)
-	andi	$t0, $t0, 0x3f
-	or	$t0, $t0, $a2
-	andi	$t1, $t1, 0xffe0
-	or	$t1, $t1, $a1
-	sh	$t0, 2($t4)
-	sh	$t1, 6($t4)
-	addiu	$t4, $t4, 16
-	bne	$t5, $zero, .LEGSDisplaySortHMD_B34C
-	addiu	$t5, $t5, -1
-	jr	$ra
-	nop
 	.end	EGSDisplaySortHMD
