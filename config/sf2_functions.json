@@ -47083,6 +47083,55 @@
         "duplicate_extern_alias"
       ],
       "evidence": "SYPHON.MAP (PSRM0135.10) name DamageGobjCAS in the Damage family order (prototype 0x80088F14, 2148 B); SF1 calls it DamageGobjCAS. Fresh C rebuilds all 2288 retail bytes with gcc-2.7.2-psx (default flags). FORCED (flagged forced_match): one duplicate extern alias of the hit point used as one call argument; natural form 570/572 words. Keys: gGobjArray[id], full BIT_ARRAY_TEST statement-expression, per-arm hit stores (retail's shared store block is cross-jumping), from declared before aimed (spill slots 0x30/0x38), aimed = 0 after the iDamageGetDir call."
+    },
+    {
+      "name": "ParticleUpdateTaser",
+      "scope": "main_core",
+      "address": "0x8006E548",
+      "size": 2712,
+      "target_sha256": "97311e04e3f7d3680c0536cad8e977ed45c8bf4e196c7ad2132962b7a8061d02",
+      "source_path": "src/recovered/sf2_particle_update_taser.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gTaserGobjID,gGobjArray,gSystemTick,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "D_8011F72C": "0x8011F72C",
+        "D_8011F730": "0x8011F730",
+        "D_8011F734": "0x8011F734",
+        "D_8011F794": "0x8011F794",
+        "D_8011F79C": "0x8011F79C",
+        "D_8011F79E": "0x8011F79E",
+        "D_8011F7A0": "0x8011F7A0",
+        "D_8011F7A3": "0x8011F7A3",
+        "D_8012FC2C": "0x8012FC2C",
+        "D_8012FC3C": "0x8012FC3C",
+        "D_8012FC4C": "0x8012FC4C",
+        "D_80133350": "0x80133350",
+        "EGSDisplayPointSourceParams": "0x80017578",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "NPCSoundGobj": "0x80078AC8",
+        "ParticleFree": "0x8006CB4C",
+        "ParticleHitWall": "0x80071AA4",
+        "ParticleTaserGetDestination": "0x8006E0CC",
+        "gGobjArray": "0x8011EEFC",
+        "gPlayerInfo": "0x8012A574",
+        "gSystemTick": "0x8011F668",
+        "gTaserGobjID": "0x8011F71C",
+        "numActiveParticles": "0x8011F808",
+        "particleTaserState": "0x8011F7C4",
+        "rand": "0x800F41F0",
+        "rcos": "0x800F64D4",
+        "rsin": "0x800F6574",
+        "taserShooter": "0x8011F798",
+        "_gp": "0x8011EC64"
+      },
+      "sf2_prototype_address": "0x8006d8ec",
+      "sf2_prototype_size": 2704,
+      "evidence": "PSRM0135.10 SYPHON.MAP name ParticleUpdateTaser (prototype 0x8006D8EC, 2704 B) between its credited neighbours ParticleTaser and ParticleTracer; SF3's ParticleUpdateTaser (0x80070938) is a same-size twin (2712 B). Port of the SF3 C with SF2 symbols rebuilds all 2712 retail bytes with gcc-2.7.2-psx (--dont-force-G0 --expand-div, absolute externs gTaserGobjID/gGobjArray/gSystemTick/gPlayerInfo). No register hints, no inline asm, no volatile. Global names: MAP names where main already has them, D_ addresses otherwise."
     }
   ]
 }
