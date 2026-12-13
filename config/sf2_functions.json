@@ -35468,6 +35468,38 @@
       "evidence": "January SYPHON.MAP names NPCFlashlightToggle; its 8-byte empty body occurs many times in retail, so this copy is placed by position: in the gap between the resolved MAP neighbours npcCrouchRelease and NPCRadio the MAP order is NPCFlashlightToggle then NPCKillParachuter, and retail 0x800877E4 is the 8-byte empty routine that starts the gap. Function name is the MAP's original name. Authored C rebuilds all 8 retail bytes."
     },
     {
+      "name": "iGameSysGobjForceFemaleSkeletonHackStep2",
+      "scope": "main_core",
+      "address": "0x800BF24C",
+      "size": 2432,
+      "target_sha256": "c29d07c1ff1adeb9744a26d2e9a64c1cb44b2b8a4f1118842ccc954021af2208",
+      "source_path": "src/recovered/game_sys_force_female_skeleton_step2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mBonesModArmLength": "0x80116ED8",
+        "mBonesModButtSwayClamp": "0x80116ECC",
+        "bonesTilt": "0x8010B60C",
+        "bonesTurn": "0x8010B61C",
+        "bonesUndoTilt": "0x8010B62C",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iBonesModGetSkeletonType": "0x800BEF78",
+        "EGSFrameTransformVector": "0x800256B0",
+        "EGSGeometry_VectorRotateYXZ": "0x80027618",
+        "EGSQuatFromYXZ": "0x80028D20",
+        "EGSQuatToMatrixRot": "0x8002900C",
+        "sf_func_80029194": "0x80029194",
+        "EGSQuatSlerp": "0x800293D0",
+        "iBonesModRotateLegsAndArms": "0x800C1364",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "MulMatrix0": "0x800F6DF8"
+      },
+      "sf2_prototype_address": "0x800BD238",
+      "sf2_prototype_size": 2412,
+      "evidence": "January SYPHON.MAP places Step2 between Step1 and iShrinkPlayerWhenCrawling. BonesModScalesAndAngles calls the start at retail 0x800BFF58 on both discs, with no external direct entries into the interior. C uses five compiler-addressed inline stack address reloads and empty constraints for register lifetimes, the incoming flags word and discarded interpolation reads."
+    },
+    {
       "name": "iShrinkPlayerWhenCrawling",
       "scope": "main_core",
       "address": "0x800BFBCC",
