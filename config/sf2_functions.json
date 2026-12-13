@@ -46949,6 +46949,35 @@
         "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function."
       },
       "evidence": "MAIN 0x80047650, 852 bytes. SF2 prototype SYPHON.MAP attests ObjectSetLightState; owned caller and neighboring ObjectSetSectorLighting corroborate placement. Whole-allocation gate passes with one retail reference and no interior entry. SF1-authored, SF3-adapted object lighting control flow matches SF2 retail after mapping calls and globals and using the SF2 player render pointer at +0xE0 instead of SF3 +0xF8. Exact SF2 retail match under gcc-2.7.2-psx with listed flags."
+    },
+    {
+      "name": "SniperCheckLOS",
+      "scope": "main_core",
+      "address": "0x80049940",
+      "size": 1808,
+      "target_sha256": "d0fa64c597f586a8f81da326c20d7d92924be327505b9c71aafa183a231e3c14",
+      "source_path": "src/recovered/sf2_claude_main_r29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AnimateGobjRequestAim": "0x800A0768",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "SniperCheckHits": "0x800490B8",
+        "SniperModeHasScope": "0x8004AB8C",
+        "TextIsStringShowing": "0x800A7258",
+        "TextRemoveString": "0x800A716C",
+        "_LOSPointAlongAngleDirectionYXZ": "0x80057540",
+        "_LOSPointAlongDirection": "0x80057480",
+        "camera": "0x8011F770",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iSniperGetLOSPoint_800497A8": "0x800497A8",
+        "losBlocker": "0x8011F930",
+        "losWindowArray": "0x801360C0",
+        "losWindowCount": "0x8011F938",
+        "losWindowHits": "0x80135FCC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name SniperCheckLOS (masked-body similarity 0.707, prototype 0x80049428, 1924 B); SF1 and SF3 call it SniperCheckLOS; main's SniperCheckHits row records its single caller at 0x80049C68 inside this routine. Fresh C rebuilds all 1808 retail bytes with gcc-2.7.2-psx (default flags); gate PASS (refs=1); not SDK (4/452 LIBHMD); not held. No register hints, no inline asm, no volatile. File-scope inline helpers SlIsObj/SlId and local typedefs sit on the function's header line."
     }
   ]
 }
