@@ -4372,6 +4372,56 @@
       "assembler_flags": []
     },
     {
+      "name": "GobjCollideLoop",
+      "scope": "main_core",
+      "address": "0x8009C044",
+      "size": 1864,
+      "target_sha256": "7b288a64243ddbf15248cbf3b1a627227c7e1205116d001fae67014d1c5a982f",
+      "source_path": "src/recovered/gobj_collide_loop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=contactList,specialModel,specialContact,contactMode,contactScratch,contactModeBase,contactRayX,contactRayY,contactRayZ,contactDirX,contactDirY,contactDirZ,gGobjArray,contactObjectInfo"
+      ],
+      "linker_symbols": {
+        "GsSetProjection": "0x800F042C",
+        "EGSDisplaySetAlternateViewpoint": "0x80017330",
+        "InitBxv": "0x80098C44",
+        "GetFuzzyDistancePoint2Point": "0x8009BFB8",
+        "UpdateContact": "0x8009B180",
+        "ParticleFireGetRadius": "0x800709A0",
+        "CollisionHumanSphere2Cylinder": "0x8009C908",
+        "CollisionHumanSphere2Box": "0x8009CA4C",
+        "SysPostMessage": "0x8002AC88",
+        "gGobjArray": "0x8011EEFC",
+        "contactList": "0x8012098C",
+        "specialModel": "0x8012099C",
+        "specialContact": "0x80120AA2",
+        "contactFrame": "0x8013603C",
+        "contactMode": "0x80136100",
+        "contactScratch": "0x8011F948",
+        "contactScratchBase": "0x8013619C",
+        "contactModeBase": "0x801360F4",
+        "contactRayX": "0x8013613C",
+        "contactRayY": "0x80136140",
+        "contactRayZ": "0x80136144",
+        "contactDirX": "0x8013614C",
+        "contactDirY": "0x80136150",
+        "contactDirZ": "0x80136154",
+        "contactObjectInfo": "0x8011EEF8",
+        "contactClassParams": "0x8012F628",
+        "contactReplacementBounds": "0x8010AB00",
+        "_gp": "0x8011EC64",
+        "D_8011F1DC": "0x8011F1DC"
+      },
+      "sf2_prototype_address": "0x8009A2AC",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "GNU as pads the standalone .text to 16 bytes. The eight trailing zero bytes are outside the retail function."
+      },
+      "evidence": "January SYPHON.MAP names GobjCollideLoop. Both retail copies have one direct caller at 0x800B9758 and no interior entries. GetFuzzyDistancePoint2Point and CollisionGetHumanSphereCenter bound the retail allocation. D_8011F1DC is the two-word small-data object at GP+1400."
+    },
+    {
       "name": "CollisionGetHumanSphereCenter",
       "address": "0x8009C78C",
       "size": 56,
@@ -32596,6 +32646,26 @@
       "source_provenance": "main-b SF2 port of SF3 main-b source; SYPHON.MAP names (types/helpers in sf/recovered.h, authored)."
     },
     {
+      "name": "iEdgeFind",
+      "scope": "main_core",
+      "address": "0x800BBABC",
+      "size": 2944,
+      "target_sha256": "fece51c4eff62f409a1aff2cf98d72d29745893f8fa3f00671114ede92cc0664",
+      "source_path": "src/recovered/i_edge_find.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "iFriendlySolveForYOn2dLine": "0x800BBA5C",
+        "iEdgeINT_IsIntersectXZLine2LineSegment": "0x800BB8BC"
+      },
+      "sf2_prototype_address": "0x800B9B5C",
+      "sf2_prototype_size": 2944,
+      "evidence": "January map gives the same size between iFriendlySolveForYOn2dLine and iEdgeCheckYRange. Sole direct entry from iFriendlyGobjHandleEdges at 0x800BC808 on both US discs; no interior entries. The result endpoint copies preserve their incoming fourth stack words."
+    },
+    {
       "name": "iEdgeCheckYRange",
       "scope": "main_core",
       "address": "0x800BC63C",
@@ -33071,6 +33141,52 @@
       "sf2_prototype_address": "0x80014d60",
       "sf2_prototype_size": 176,
       "evidence": "January SYPHON.MAP names EGSDisplayFlush at 0x80014d60; relocation-masked prototype body maps uniquely to retail 0x80014E40. Function and referenced global names are the MAP's original names. Authored C rebuilds all 184 retail bytes."
+    },
+    {
+      "name": "iEGSDisplaySort",
+      "scope": "main_core",
+      "address": "0x80013040",
+      "size": 1488,
+      "target_sha256": "447f59d265503505c1143ba724bd99cdc5a89c295ad0c188145ba670719ff80d",
+      "source_path": "src/recovered/i_egs_display_sort.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gOtbl": "0x80120510",
+        "GsOUT_PACKET_P": "0x8013E6DC",
+        "gOutPacket": "0x8011F4A0",
+        "bufferIndex": "0x8011EC8C",
+        "tableIndex": "0x8011EC8E",
+        "gPacketAreaSize": "0x8011ECD0",
+        "counter1": "0x8011F4C0",
+        "counter2": "0x8011F4AC",
+        "reserveMore": "0x8011EC9A",
+        "packetLimit": "0x8011ECCC",
+        "packetOverflow": "0x8011ECC8",
+        "upVector": "0x8010881C",
+        "lightVector": "0x80121330",
+        "lightDefault": "0x8010C204",
+        "page": "0x8011ED10",
+        "badPacket": "0x8011ED14",
+        "lastMessage": "0x8011F4CC",
+        "OuterProduct12": "0x800F10AC",
+        "GsSetFlatLight": "0x800EFD3C",
+        "sortSprite": "0x800F39A8",
+        "sortFast": "0x800F4360",
+        "a_prim": "0x80013000",
+        "sortAlternate": "0x8001984C",
+        "InitPointSources": "0x800164F8",
+        "initLighting": "0x80016778",
+        "sortScene": "0x8001C828",
+        "sortScratch": "0x80011438",
+        "EGSMiscMemcpy": "0x80010750",
+        "setPage": "0x800F4160"
+      },
+      "sf2_prototype_address": "0x80012FE0",
+      "evidence": "January SYPHON.MAP places iEGSDisplaySort after a_prim. Both US copies have a single direct caller at 0x80014868 and no interior entries. Retail ends at EGSDisplayQueueInterrupt. The matching build switches stacks around the scratchpad call and preserves the scene pointer."
     },
     {
       "name": "EGSDisplayQueueInterrupt",
@@ -46490,6 +46606,39 @@
         "reason": "Isolated GNU as fill; the retail iAnimateSniffer callback begins immediately at 0x8005E98C."
       },
       "evidence": "January SYPHON.MAP iAnimateIR at 0x8005D9C0 through iAnimateSniffer at 0x8005E21C, both shifted by +0x770 in retail. On both US discs D_8010A4A4[2] points to the entry, both boundaries follow jr ra/nop and no external direct branch enters the interior. Fresh C from SF2 retail control flow, sharing the outer coordinates across loops and the fade accumulator across primitive types."
+    },
+    {
+      "name": "iAnimateScope",
+      "scope": "main_core",
+      "address": "0x8005E994",
+      "size": 2832,
+      "target_sha256": "b7b313bab3ffa43f15ff6efdfb5ec3ac16a2fced5d892aee5e984959454eb61f",
+      "source_path": "src/recovered/i_animate_scope.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "SysPlaySong": "0x8008D21C",
+        "EGSDisplayAddPoly": "0x800128A4",
+        "iDeleteDoodads": "0x80057884",
+        "iInterpColor": "0x800576A8",
+        "iInterfaceHUDColor": "0x80057FB0",
+        "rsin": "0x800F6574",
+        "rcos": "0x800F64D4",
+        "iCreateLines": "0x80057780",
+        "TextAddWindow": "0x800A5B48",
+        "TextRemoveWindowNow": "0x800A5DCC",
+        "TextSetWindowMini": "0x800A5F34",
+        "TextSetWindowColor": "0x800A5F90",
+        "TextAddString": "0x800A6B7C",
+        "scopeWindows": "0x80114710",
+        "scopeMessages": "0x80138598"
+      },
+      "sf2_prototype_address": "0x8005E224",
+      "sf2_prototype_size": 2832,
+      "evidence": "January SYPHON.MAP gives the same span. The animation table entry at 0x8010A4B0 selects this callback between the return-zero stub and iAnimateBinoculars on both US discs. No direct or interior entries."
     },
     {
       "name": "iAnimateBinoculars",
