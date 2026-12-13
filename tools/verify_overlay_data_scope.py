@@ -402,6 +402,19 @@ def verify_title_query_namer_state(section: dict, region: bytes, prototype: byte
             raise ValueError(f"TITLE query/namer word changed at {offset:#x}")
 
 
+def verify_title_storage(data: bytes) -> None:
+    """Check the retail directory-call destination, count, record stride and next counter."""
+    # +3CF8 forms s0 = mFileList. The call consumes a2 = s0 and stack argument 15.
+    instructions = {0x3CB8: 0x3C018015, 0x3CBC: 0xA0207370, 0x3CF4: 0x2402000F,
+                    0x3CF8: 0x3C108015, 0x3CFC: 0x26107118, 0x3D00: 0x02003021,
+                    0x3D10: 0x0C051287, 0x3D14: 0xAFA20014, 0x3E18: 0x26520028,
+                    0x3E48: 0x26100028}
+    if (len(data) != 0xCF28 or any(data[0xB7C4:])
+            or any(int.from_bytes(data[i:i + 4], "little") != w for i, w in instructions.items())
+            or int.from_bytes(data[0xAD6C:0xAD70], "little") != 0x80157118):
+        raise ValueError("TITLE mFileList directory buffer evidence changed")
+
+
 def verify(root: Path, scope: dict) -> dict:
     retail: dict[str, bytes] = {}
     for disc in scope["retail_discs"]:
@@ -418,6 +431,10 @@ def verify(root: Path, scope: dict) -> dict:
 
     for key in ("dec_21_1999_disc1_map", "jan_2000_map"):
         map_text = references[key].decode("ascii")
+        names = map_symbol_addresses(references[key])
+        if not any({"mFileList", "_title_bss_obj", "_title_data_objend"} <= labels
+                   for labels in names.values()):
+            raise ValueError(f"{key}: TITLE mFileList no longer starts BSS")
         for section, expected_length in (("data", 0x1040), ("bss", 0x430)):
             pattern = rf"^\s*[0-9A-F]{{8}}\s+[0-9A-F]{{8}}\s+([0-9A-F]{{8}})\s+.*\bmovie\.{section}\s*$"
             matches = re.findall(pattern, map_text, flags=re.MULTILINE)
@@ -512,6 +529,7 @@ def verify(root: Path, scope: dict) -> dict:
             raise ValueError(f"{section['file']}: unknown data validation method")
         confirmed_bytes += len(region)
 
+    verify_title_storage(retail["TITLE.OVL"])
     for section in scope["confirmed_bss"]:
         data = retail[section["file"]]
         start, end = section["start"], section["end"]

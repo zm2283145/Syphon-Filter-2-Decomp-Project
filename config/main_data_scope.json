@@ -3,6 +3,15 @@
   "version": "SCUS_944.51_MAIN",
   "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
   "coordinate_system": "retail RAM addresses in SCUS_944.51 (PS-X EXE load address 0x80010000, payload at file offset 0x800); half-open intervals",
+  "embedded_data": [
+    {
+      "name": "data",
+      "start": "0x8001D170",
+      "end": "0x8001D17C",
+      "sha256": "a87766fdf41017cd1520286626051e0bdedbe1b988a10a2a0643f1e8dbf728f1",
+      "evidence": "After jr ra and its delay slot at 0x8001D168/16C, before EGSDisplaySetupGTENoLight. Both prototype maps name three consecutive globals at 0x8001C9EC and 0x8001CC1C. The 24-byte windows including return, delay slot, all three words and the next prologue match both prototypes. Retail stores at 0x80016A00 and 0x800AE1DC, loads at 0x8001E3A4 and 0x800ADF10. No direct jump or call enters these words."
+    }
+  ],
   "sections": [
     {
       "name": "rdata",

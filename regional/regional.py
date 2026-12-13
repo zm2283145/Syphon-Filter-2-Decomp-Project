@@ -175,6 +175,7 @@ def derive_rdata(row, us_words, us_addr, us_gp, rg_words, rg_addr, rg_gp, us_pay
 
 
 def derive(build, exe_override=None, only=None):
+    import menu_variants, title_variants
     directory = input_dir(build, exe_override)
     rg_raw = (directory / build["executable"]).read_bytes()
     us_raw = US_EXE.read_bytes()
@@ -217,7 +218,16 @@ def derive(build, exe_override=None, only=None):
             us_file = (US_EXE.parent / file).read_bytes()
             offset = int(row["target_file_offset"], 16)
             pattern = words(us_file[offset:offset + size])
-            hit, count = locate(overlay_index[file], pattern, overlay_expected(file, offset), 0)
+            title = title_variants.fields(name, build["executable"]) if scope == "title_overlay" else {}
+            if title:
+                hit = title_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
+                lo, hi = title_variants.SPANS[name]
+                size, count = hi - lo, 1
+            elif scope == "menu_overlay" and name in menu_variants.OWNERS:
+                hit = menu_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
+                count = 1
+            else:
+                hit, count = locate(overlay_index[file], pattern, overlay_expected(file, offset), 0)
             if hit is not None:
                 us_base = address - offset
                 new_address = bases.get(file, us_base) + 4 * hit
@@ -225,8 +235,12 @@ def derive(build, exe_override=None, only=None):
         if hit is None:
             missing.append({**miss, "status": "not_found_relocation_masked"})
             continue
-        symbols, problems = derive_symbols(pattern, address, us_gp, words(target),
-                                           new_address, rg_gp, row.get("linker_symbols", {}))
+        if scope == "title_overlay" and name in title_variants.PLAYER:
+            symbols = title_variants.player_symbols(name, words(target), new_address, rg_gp)
+            problems = []
+        else:
+            symbols, problems = derive_symbols(pattern, address, us_gp, words(target),
+                                               new_address, rg_gp, row.get("linker_symbols", {}))
         if problems:
             missing.append({**miss, "status": "symbol_not_derived", "symbols": problems})
             continue
@@ -237,13 +251,27 @@ def derive(build, exe_override=None, only=None):
                     "linker_symbols": symbols, "us_manifest": manifest,
                     "us_address": row["address"]})
         if "rdata_address" in row:
-            tables, problem = (derive_rdata(row, pattern, address, us_gp, words(target),
-                                            new_address, rg_gp, us_payload, rg_payload)
-                               if scope == "main_core" else (None, "overlay_rdata_unsupported"))
+            if scope == "main_core":
+                tables, problem = derive_rdata(row, pattern, address, us_gp, words(target),
+                                               new_address, rg_gp, us_payload, rg_payload)
+            else:
+                from overlay_rdata import derive as derive_overlay_table
+                tables, problem = derive_overlay_table(row, us_file, overlay_raw[file], new_address,
+                                                       new_address - 4 * hit, us_gp, rg_gp, symbols)
             if problem:
                 missing.append({**miss, "status": problem})
                 continue
             new.update(tables)
+        if ((scope == "menu_overlay" and name in menu_variants.OWNERS)
+                or (scope == "title_overlay" and title)):
+            new["address_role"] = (f"inferred_runtime_address_from_static_evidence; regional base "
+                                   f"0x{bases[file]:08X} from intra-function J/JAL targets; "
+                                   "retail identity is target_file plus offset and SHA-256")
+            if scope == "title_overlay":
+                new.update(size=size, **title)
+            elif name in menu_variants.VARIANTS:
+                new.update(source_path=menu_variants.SOURCE, regional_variant=True,
+                           menu_language=menu_variants.LANGUAGES[build["executable"]])
         if count > 1:
             new["masked_candidates"] = count
         if scope != "main_core":
@@ -434,7 +462,13 @@ def sdk_manifest(build):
 
 def planned_units(build, manifest):
     """Deterministic unit plan from tracked metadata only."""
+    from overlay_rdata import validate_layout
     scope = build["scope"]
+    validate_layout(manifest, scope)
+    from menu_variants import validate_manifest
+    validate_manifest(manifest)
+    import title_variants
+    title_variants.validate_manifest(manifest)
     main = [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
              "source_path": r["source_path"]}
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
@@ -470,20 +504,66 @@ def membership(unit):
     return ["overlay_code", unit["category"]]
 
 
-def provenance(build, manifest_bytes, report_bytes, manifest):
+def overlay_inventory(build):
+    inventory = load_json(HERE / "overlay_inventory.json")
+    if inventory["schema_version"] != 1:
+        raise ValueError("Unsupported regional overlay inventory")
+    for row in build["scope"]["overlays"].values():
+        group = inventory["standalone"][row["file"]]
+        digest = group["builds"][build["version"]]
+        payload = group["payloads"][digest]
+        start, end = int(row["code_start"], 16), int(row["code_end"], 16)
+        if (digest != row["file_sha256"] or payload["size"] != row["file_size"]
+                or payload["code"] != {"start": start, "size": end - start, "sha256": row["code_sha256"]}):
+            raise ValueError(f"{build['version']}: {row['file']} inventory differs from the original proof")
+    return inventory
+
+
+def provenance(build, manifest_bytes, report_bytes, manifest, *, include_overlay=True):
+    import overlay_report
+
     bodies = {row["name"]: source_body_sha(row["source_path"], row["name"])
               for row in manifest["functions"]}
     sdk = sdk_path(build)
-    return {"report_sha256": sha(report_bytes),
+    result = {"report_sha256": sha(report_bytes),
             "manifest_sha256": sha(manifest_bytes.replace(b"\r\n", b"\n")),
             "sdk_manifest_sha256": (sha(sdk.read_bytes().replace(b"\r\n", b"\n"))
                                     if sdk.exists() else None),
             "scope_sha256": sha(json.dumps(build["scope"], sort_keys=True).encode()),
             "target_executable_sha256": build["executable_sha256"],
             "source_body_sha256": dict(sorted(bodies.items()))}
+    import menu_variants
+    if menu_variants.validate_manifest(manifest):
+        result["menu_layout_sha256"] = sha(menu_variants.HEADER.read_text(encoding="utf-8").encode("utf-8"))
+    if include_overlay:
+        import mission_matches
+        inventory = overlay_inventory(build)
+        result["overlay_scope"] = overlay_report.provenance(inventory, build["version"])
+        result["overlay_scope"]["mission_matches"] = mission_matches.binding(
+            build, inventory, mission_matches.full_rows(build, inventory))
+    return result
 
 
-def validate_report(report, build, manifest):
+def base_report(report):
+    import overlay_report
+
+    scope_ids = {row["id"] for row in overlay_report.CATEGORIES}
+    units = [u for u in report["units"] if not u["name"].startswith(overlay_report.PREFIX)]
+    categories = [c for c in report["categories"] if c["id"] not in scope_ids]
+    return {**report, "units": units, "categories": categories, "measures": overlay_report.measures(units)}
+
+
+def validate_report(report, build, manifest, *, include_overlay=True):
+    import overlay_report
+
+    if include_overlay:
+        ordinary = base_report(report)
+        import mission_matches
+        inventory = overlay_inventory(build)
+        matched = mission_matches.expected(mission_matches.full_rows(build, inventory))
+        if report != overlay_report.project(ordinary, inventory, build["version"], matched):
+            raise ValueError(f"{build['version']}: report differs from the reviewed overlay scope")
+        report = ordinary
     plan = planned_units(build, manifest)
     units = report.get("units", [])
     version = build["version"]
@@ -526,6 +606,15 @@ def cmd_report(args):
     directory = input_dir(build, args.input)
     path = manifest_path(build)
     manifest = load_json(path)
+    if args.extend_scope:
+        folder = HERE / "progress" / build["version"]
+        report_bytes = (folder / "report.json").read_bytes().replace(b"\r\n", b"\n")
+        actual = load_json(folder / "provenance.json")
+        actual.pop("overlay_scope", None)
+        if actual != provenance(build, path.read_bytes(), report_bytes, manifest, include_overlay=False):
+            raise SystemExit(f"{build['version']}: existing report provenance differs; run report --rebuild")
+        write_report(base_report(json.loads(report_bytes)), build, path, manifest)
+        return
     exe = directory / build["executable"]
     raw = exe.read_bytes()
     if sha(raw) != build["executable_sha256"]:
@@ -557,6 +646,11 @@ def cmd_report(args):
         run = run_match(path, directory, build["version"])
         if run["verification_mode"] != "retail_bytes" or not all(r["exact"] for r in run["functions"]):
             raise SystemExit("Regional manifest no longer rebuilds exactly")
+    from overlay_rdata import verify_link
+    for row in manifest["functions"]:
+        if row.get("scope", "main_core") != "main_core" and "rdata_address" in row:
+            elf = ROOT / "local/build" / build["version"] / unit_dir(row["name"]) / "function.elf"
+            verify_link(row, elf, overlays[Path(row["target_file"]).stem])
     objdiff = bootstrap()
     output = ROOT / "local/build/bytematch" / build["version"]
     if output.exists():
@@ -592,15 +686,34 @@ def cmd_report(args):
     subprocess.run([str(objdiff), "report", "generate", "-p", str(output), "-o",
                     str(report_path), "-f", "json-pretty"], cwd=ROOT, check=True)
     report = load_json(report_path)
+    write_report(report, build, path, manifest)
+
+
+def write_report(report, build, path, manifest):
+    import overlay_report
+
+    validate_report(report, build, manifest, include_overlay=False)
+    import mission_matches
+    inventory = overlay_inventory(build)
+    matched = mission_matches.accepted(build, inventory, retail=True)
+    report = overlay_report.project(report, inventory, build["version"], matched)
     validate_report(report, build, manifest)
     report_bytes = (json.dumps(report, indent=2) + "\n").encode("utf-8")
     folder = HERE / "progress" / build["version"]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "report.json").write_bytes(report_bytes)
-    dump_json(folder / "provenance.json",
-              provenance(build, path.read_bytes(), report_bytes, manifest))
+    binding = provenance(build, path.read_bytes(), report_bytes, manifest)
+    dump_json(folder / "provenance.json", binding)
+    emit_report(build["version"], report_bytes, binding)
     m = report["measures"]
     print(f"{build['version']}: {m.get('matched_code', 0)}/{m['total_code']} code bytes")
+
+
+def emit_report(version, report_bytes, binding):
+    out = ROOT / "local/build/bytematch" / version
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.json").write_bytes(report_bytes)
+    dump_json(out / "overlay_scope.json", binding["overlay_scope"])
 
 
 def cmd_sdk(args):
@@ -765,9 +878,9 @@ def cmd_ci(args):
             raise SystemExit(f"{build['version']}: stale provenance ({', '.join(stale)}); "
                              "rerun regional.py report with the local inputs")
         validate_report(json.loads(report_bytes), build, manifest)
-        out = ROOT / "local/build/bytematch" / build["version"]
-        out.mkdir(parents=True, exist_ok=True)
-        (out / "report.json").write_bytes(report_bytes)
+        import mission_matches
+        mission_matches.accepted(build, overlay_inventory(build), retail=False)
+        emit_report(build["version"], report_bytes, expected)
         m = json.loads(report_bytes)["measures"]
         print(f"{build['version']}: {m.get('matched_code', 0)}/{m['total_code']} code bytes ready")
         ready.append(build["version"])
@@ -798,8 +911,11 @@ def main():
         p.add_argument("--build", required=True)
         p.add_argument("--input", help="extracted directory (default: registry default_input)")
         if name == "report":
-            p.add_argument("--rebuild", action="store_true",
-                           help="relink even if the last local build already proves every row")
+            report_mode = p.add_mutually_exclusive_group()
+            report_mode.add_argument("--rebuild", action="store_true",
+                                     help="relink even if the last local build already proves every row")
+            report_mode.add_argument("--extend-scope", action="store_true",
+                                     help="apply the authenticated overlay inventory to a proven report")
         if name == "derive":
             p.add_argument("--only", action="append",
                            help="re-check only these US function names (incremental)")

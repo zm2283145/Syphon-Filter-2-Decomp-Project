@@ -20,6 +20,7 @@ import struct
 from bootstrap_matching import ROOT, unit_dir
 from elf32 import write_text_elf
 import psyq_lib
+from sdk_private import link_cdread, link_padif, validate_cdread, validate_padif
 
 MANIFEST = ROOT / "config/sdk_functions.json"
 BUILD = ROOT / "local/build/sdk_functions"
@@ -42,6 +43,10 @@ def load_manifest():
                 or not any(low <= address and address + size <= high for low, high in ranges)
                 or len(row["target_sha256"]) != 64):
             raise ValueError(f"Invalid SDK routine entry: {row['name']}")
+        if row["module"] == "PADIF" or row["symbol"] == ".text":
+            validate_padif(row, manifest["functions"])
+        if row["symbol"] == ".text.prefix" or row["name"] == "LIBCD_CDREAD_private":
+            validate_cdread(row, manifest["functions"])
         names.add(row["name"])
         cursor = address + size
     return manifest
@@ -110,7 +115,12 @@ def main():
     failures, total = [], 0
     for row in manifest["functions"]:
         try:
-            linked = link(row, table[(row["library"], row["module"], row["symbol"])], image, addresses)
+            if row["module"] == "PADIF":
+                linked = link_padif(row, lib_dir, image, addresses)
+            elif row["symbol"] == ".text.prefix":
+                linked = link_cdread(row, lib_dir, image, addresses)
+            else:
+                linked = link(row, table[(row["library"], row["module"], row["symbol"])], image, addresses)
             if hashlib.sha256(linked).hexdigest() != row["target_sha256"]:
                 raise ValueError("linked bytes differ from retail")
         except (KeyError, ValueError) as error:

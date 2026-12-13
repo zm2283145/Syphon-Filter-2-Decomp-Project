@@ -376,7 +376,7 @@ void GameCameraSetMode(uint8_t *ctx, int32_t idx, int32_t a2, int32_t a3, int32_
     extern uint8_t iGameCameraSetModeParams(uint8_t *ctx, int32_t idx, int32_t a2, int32_t a3, SfMat *mtx, uint8_t a8);
     extern uint8_t SetOrClearState(uint8_t *state, int32_t kind, int32_t idx, uint8_t flag, int32_t *out);
     extern void EGSFrameSetMatrix(SfMat *dst, int32_t a1, SfMat *src);
-    extern void sf_func_80031A78(uint8_t *ctx, int32_t mode, uint8_t flag, uint8_t a8);
+    extern int iGameCameraSetMode(uint8_t *ctx, int32_t mode, uint8_t flag, uint8_t a8);
 #define CTX ((SfCam *)ctx)
 #define POS ((SfVec *)pos)
 #define MTX ((SfMat *)mtx)
@@ -472,7 +472,7 @@ void GameCameraSetMode(uint8_t *ctx, int32_t idx, int32_t a2, int32_t a3, int32_
     }
     CTX->f220 = CTX->ent[out].f16;
     CTX->f224 = CTX->ent[out].f20;
-    sf_func_80031A78(ctx, out, flag, a8);
+    iGameCameraSetMode(ctx, out, flag, a8);
 #undef CTX
 #undef POS
 #undef MTX

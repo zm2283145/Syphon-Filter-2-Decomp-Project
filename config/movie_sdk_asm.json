@@ -1,0 +1,24 @@
+{
+  "version": "SCUS_944.51_MAIN",
+  "target_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+  "functions": [
+    {
+      "name": "_patch_card_info",
+      "scope": "movie_overlay",
+      "target_file": "BIN/MOVIE.OVL",
+      "address": "0x80146490",
+      "size": 68,
+      "target_file_offset": "0x4340",
+      "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
+      "source_path": "src/asm/movie_patch_card_info.s",
+      "target_sha256": "16f70b04c5c0b8eea8a68f85d51bdefe8dc652b898f88fd22f7eb8880427f60e",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Both January SYPHON.MAP files identify _patch_card_info at +0x4340. No ABI frame, global $ra save in PATCH BSS, BIOS B0:57 via jalr $t2, trapping addi, and a store in the FlushCache delay slot. The return delay slot ends immediately before the proven PATCH private prefix at +0x4384.",
+      "linker_symbols": {
+        "cardPatchReturn": "0x80147B20",
+        "FlushCache": "0x801087CC"
+      },
+      "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
+    }
+  ]
+}

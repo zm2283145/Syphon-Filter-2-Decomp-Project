@@ -12,6 +12,14 @@
       "evidence": "_Patch1 (0x8001125C) addresses it as data (lui t1,0x8001 / addiu t1,t1,0x122C, then indexed stores); all 48 retail bytes are zero; EGSDeviceProtectReturn ends with jr ra and its delay slot at 0x80011224/0x80011228; no J/JAL target lies inside. Same buffer SF3 excludes at 0x800112FC."
     },
     {
+      "start": "0x8001D170",
+      "end": "0x8001D17C",
+      "size": 12,
+      "sha256": "a87766fdf41017cd1520286626051e0bdedbe1b988a10a2a0643f1e8dbf728f1",
+      "content": "Initialized display globals gFlashIntensity, gAmbientLight and gCollidePolys. Counted once as MAIN data.",
+      "evidence": "After jr ra and its delay slot at 0x8001D168/16C, before EGSDisplaySetupGTENoLight. Both prototype maps name three consecutive globals at 0x8001C9EC and 0x8001CC1C. The 24-byte windows including return, delay slot, all three words and the next prologue match both prototypes. Retail stores at 0x80016A00 and 0x800AE1DC, loads at 0x8001E3A4 and 0x800ADF10. No direct jump or call enters these words."
+    },
+    {
       "start": "0x80076044",
       "end": "0x800760A4",
       "size": 96,

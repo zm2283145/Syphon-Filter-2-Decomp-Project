@@ -123,7 +123,7 @@ void iFinishElevatorDoorsInit(uint8_t *obj) {
 
 /* ELEVATORObjInit: January SYPHON.MAP name. Sets object type 0xC, initialises the model and path when present, and
  * records the path point count in byte +1. */
-void ELEVATORObjInit(uint8_t *obj) {
+void ELEVATORObjInit(uint8_t *obj, int32_t unusedKind) {
     extern uint8_t *gameObjectsModelInfo;
     extern void InitCallee_8015BB50(int32_t, int32_t);
     extern void GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX(uint8_t *, int32_t);
@@ -131,6 +131,7 @@ void ELEVATORObjInit(uint8_t *obj) {
     extern void PathSetPositionToPoint(uint8_t *, int32_t);
     extern int32_t PathGetNumPoints(uint8_t *);
     
+    (void)unusedKind;
     obj[0x26] = 0xC;
     if (**(uint8_t **)(gameObjectsModelInfo + *(int32_t *)(gameObjectsInfo + *(int16_t *)(obj + 2) * 0x4C) * 0x14 + 4) != 0) {
         InitCallee_8015BB50(*(int16_t *)(obj + 2), 0);

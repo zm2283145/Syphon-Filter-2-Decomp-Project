@@ -6,22 +6,126 @@ position-independent DLF.RFF modules (OBJ_*.BNR) encode unconditional local
 jumps as PC-relative BGEZ $0 branches, so `j $Lnn` becomes `bgez $0,$Lnn`.
 The opt-in --pic-local-calls=NAME[,NAME...] flag likewise turns `jal NAME`
 into the PC-relative `bal NAME` for calls to routines inside the same module.
+The opt-in --module-base-symbols=NAME[,NAME...] flag models how those modules
+reach their own data and take their own routines' addresses: the module base is
+held in the reserved register $s7 ($23; no BNR routine ever writes it) and every
+absolute HI16/LO16 pair against a module symbol becomes base-relative. The
+two-word ASPSX expansions keep their size: `lw r,SYM` -> `nop; lw r,%gp_rel(SYM)($23)`,
+`lw r,SYM($b)` -> `addu $at,$23,$b; lw r,%gp_rel(SYM)($at); nop` and `la r,SYM` ->
+`move r,$23; addiu r,r,%gp_rel(SYM)`. The row links `_gp` at the nominal module
+base, so %gp_rel(SYM) is the module offset (ld checks the signed 16-bit range).
 """
 from pathlib import Path
-import re,runpy,sys
+import re,runpy,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 TOOL=ROOT/'local/toolchain/maspsx'
 sys.path.insert(0,str(TOOL))
 import maspsx
 
+GAS_INDEXED_LOADS=False
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
 ABSOLUTE_EXTERNS=()
 MFHI_LOAD_HAZARD=False
+MODULE_BASE_SYMBOLS=()
+MODULE_BASE_REGISTER='$23'
+
+def module_base_rewrite(line,res):
+    """Rewrite maspsx's output for one gcc line that references a module symbol."""
+    text=maspsx.strip_comments(line).strip()
+    pieces=text.split(None,1)
+    op=pieces[0] if pieces else ''
+    operand_re=r'(?:'+'|'.join(map(re.escape,MODULE_BASE_SYMBOLS))+r')(?:\+[0-9]+)?'
+    base=MODULE_BASE_REGISTER
+    if op=='la':
+        m=re.fullmatch(r'(\$\w+),('+operand_re+r')',pieces[1])
+        if not m or [maspsx.strip_comments(r).strip() for r in res].count(text)!=1:
+            raise ValueError('Unsupported module-base address form: '+text)
+        out=[]
+        for r in res:
+            if maspsx.strip_comments(r).strip()==text:
+                out+=[f'addu\t{m[1]},{base},$0  # adapter: module base',
+                      f'addiu\t{m[1]},{m[1]},%gp_rel({m[2]})']
+            else: out.append(r)
+        return out
+    if op in maspsx.load_mnemonics or op in maspsx.store_mnemonics:
+        m=re.fullmatch(r'(\$\w+),('+operand_re+r')(?:\((\$\w+)\))?',pieces[1])
+        if not m:
+            raise ValueError('Unsupported module-base access form: '+text)
+        dest,operand,index=m[1],m[2],m[3]
+        stripped=[maspsx.strip_comments(r).strip() for r in res]
+        if index is None:
+            if stripped.count(text)!=1:
+                raise ValueError('Unexpected maspsx output for: '+text)
+            out=[]
+            for r,t in zip(res,stripped):
+                if t==text:
+                    out+=['nop  # adapter: module base (HI16 slot)',
+                          f'{op}\t{dest},%gp_rel({operand})({base})']
+                else: out.append(r)
+            return out
+        if op in maspsx.store_mnemonics and stripped.count(text)==1:
+            # maspsx passes indexed stores through unexpanded; give them the load path's form.
+            out=[]
+            for r,t in zip(res,stripped):
+                if t==text:
+                    out+=['.set\tnoat',
+                          f'addu\t$at,{base},{index}  # adapter: module base',
+                          f'{op}\t{dest},%gp_rel({operand})($at)',
+                          'nop  # adapter: module base (HI16 slot)',
+                          '.set\tat']
+                else: out.append(r)
+            return out
+        lui=f'lui\t$at,%hi({operand})'; addu=f'addu\t$at,$at,{index}'
+        access=f'{op}\t{dest},%lo({operand})($at)'
+        if stripped.count(lui)!=1 or stripped.count(addu)!=1 or stripped.count(access)!=1:
+            raise ValueError('Unexpected maspsx expansion for: '+text)
+        out=[]
+        for r,t in zip(res,stripped):
+            if t==lui: continue
+            if t==addu: out.append(f'addu\t$at,{base},{index}  # adapter: module base')
+            elif t==access:
+                out.append(f'{op}\t{dest},%gp_rel({operand})($at)')
+                # maspsx may already have inserted the load delay for a dependent
+                # instruction. Reuse that slot only when no label intervenes.
+                following = [x for x in stripped[stripped.index(access)+1:] if x and x != '.set\tat']
+                if op not in maspsx.load_mnemonics or following != ['nop']:
+                    out.append('nop  # adapter: module base (HI16 slot)')
+            else: out.append(r)
+        return out
+    raise ValueError('Unsupported module-base symbol use: '+text)
+
+def gas_indexed_load(line,res):
+    """Delegate symbolic indexed integer loads to GNU as, keeping load delays.
+
+    For lw $2,TABLE($3) the assembler uses $2 as the temporary, and for
+    lw $2,TABLE($2) it uses $at to preserve the source index. The default
+    maspsx expansion uses $at in both cases.
+    """
+    text=maspsx.strip_comments(line).strip()
+    m=re.fullmatch(r'(lb|lbu|lh|lhu|lw)\s+(\$\d+),([A-Za-z_.$][\w.$]*(?:\+-?\d+)?)\((\$\d+)\)',text)
+    if not m:
+        return res
+    op,dest,symbol,index=m.groups()
+    expansion=['# EXPAND_AT START','.set\tnoat',f'lui\t$at,%hi({symbol})',
+               f'addu\t$at,$at,{index}',f'{op}\t{dest},%lo({symbol})($at)',
+               '.set\tat','# EXPAND_AT END']
+    if res[:len(expansion)] != expansion:
+        raise ValueError('Unexpected indexed load expansion: '+text)
+    return [line]+res[len(expansion):]
+
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
+        if GAS_INDEXED_LOADS:
+            res=gas_indexed_load(line,res)
+        if MODULE_BASE_SYMBOLS:
+            text=maspsx.strip_comments(line).strip()
+            if (text and not text.startswith('.') and not text.endswith(':') and re.search(
+                    r'(?<![A-Za-z_0-9.$])(?:'+'|'.join(map(re.escape,MODULE_BASE_SYMBOLS))
+                    +r')(?![A-Za-z_0-9.$])',text)):
+                res=module_base_rewrite(line,res)
         if not MFHI_LOAD_HAZARD:
             return res
         text=maspsx.strip_comments(line).strip()
@@ -103,8 +207,35 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                 if suffix and not re.fullmatch(r'\+-?[0-9]+',suffix):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
+def gas_reorder(args):
+    # Some SDK objects use assembler scheduling in .set reorder regions.
+    # Keep the PsyQ MOVE expansion (GNU as would use OR), then let the
+    # assembler handle all other macros, hazards and delay slots.
+    if len(args) != 5 or args[:4] != [
+            '--aspsx-version=2.77', '--run-assembler', '--gas-reorder', '-o']:
+        raise ValueError("GNU reorder mode requires a standalone assembler invocation")
+    source = re.sub(
+        r'(?m)^([ \t]*)move[ \t]+(\$\w+),[ \t]*(\$\w+)(?=[ \t]*(?:#|$))',
+        r'\1addu\t\2,\3,$0', sys.stdin.read())
+    subprocess.run(['mipsel-linux-gnu-as', '-EL', '-G0', '-O2', '-march=r3000',
+                    '-mabi=32', '-o', args[-1]], input=source, text=True, check=True)
+
+
 def main():
-    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD
+    if '--gas-reorder' in sys.argv:
+        return gas_reorder(sys.argv[1:])
+    global PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,MODULE_BASE_SYMBOLS
+    global GAS_INDEXED_LOADS
+    if '--gas-indexed-loads' in sys.argv:
+        sys.argv.remove('--gas-indexed-loads')
+        GAS_INDEXED_LOADS=True
+    if '--unaligned-load-delay' in sys.argv:
+        # GCC 2.8.1 can emit ULW/USW for packed C fields. Their little-endian
+        # expansions end in LWR and start with SWL. Use the same load-delay
+        # analysis as the individual instructions, including a dependent store.
+        sys.argv.remove('--unaligned-load-delay')
+        maspsx.load_mnemonics.add('ulw')
+        maspsx.store_mnemonics.add('usw')
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
@@ -122,12 +253,20 @@ def main():
             # give it the same reorder-mode delay-slot NOP (without this an unfilled
             # BAL slot silently takes the next instruction, e.g. a following branch).
             maspsx.jump_mnemonics.add('bal')
+        if arg.startswith('--module-base-symbols='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --module-base-symbols name list: '+arg)
+            MODULE_BASE_SYMBOLS=names
         if arg.startswith('--absolute-externs='):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))
             if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
                 raise ValueError('Invalid --absolute-externs name list: '+arg)
             ABSOLUTE_EXTERNS=names
+    if GAS_INDEXED_LOADS and MODULE_BASE_SYMBOLS:
+        raise ValueError('Indexed absolute loads conflict with module-base addressing')
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 

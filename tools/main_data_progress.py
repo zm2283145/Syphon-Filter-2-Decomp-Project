@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import PurePosixPath
 import re
 
-from bytematch import CONFIG_PATH, ROOT, sha256
+from bytematch import CONFIG_PATH, ROOT, main_code_exclusions, sha256
 
 
 MAIN_DATA_SCOPE = ROOT / "config/main_data_scope.json"
@@ -45,7 +45,22 @@ def main_data_sections():
         sections.append({"name": row["name"], "start": start, "end": end,
                          "sha256": row["sha256"]})
         cursor = end
+    # Only the mapped display globals are eligible inside the code interval.
+    # A buffer, archive or arbitrary gap cannot become initialized data here.
+    sections.extend(embedded_sections(scope, main_code_exclusions(config)))
     return tuple(sections)
+
+
+def embedded_sections(scope, exclusions):
+    rows = scope.get("embedded_data", [])
+    if len(rows) != 1:
+        raise ValueError("Expected one embedded display data interval")
+    row = rows[0]
+    start, end = int(row["start"], 16), int(row["end"], 16)
+    if (row["name"] != "data" or (start, end) != (0x8001D170, 0x8001D17C)
+            or (start, end, row["sha256"]) not in exclusions):
+        raise ValueError("Display globals must coincide with the exact code exclusion")
+    return [{**row, "start": start, "end": end}]
 
 
 def object_parts(row):
@@ -65,14 +80,14 @@ def object_parts(row):
 def main_data_objects():
     manifest = json.loads(MAIN_DATA_OBJECTS.read_text(encoding="utf-8"))
     _identity(manifest, "Main data object manifest")
-    sections = {row["name"]: row for row in main_data_sections()}
+    sections = main_data_sections()
     names, result = set(), []
     for row in [part for entry in manifest["objects"] for part in object_parts(entry)]:
-        section = sections.get(row.get("section"))
         address, size = int(row["address"], 16), row["size"]
         source = PurePosixPath(row["source_path"])
-        if (section is None or type(size) is not int or size <= 0
-                or not section["start"] <= address < address + size <= section["end"]
+        if (type(size) is not int or size <= 0
+                or not any(s["name"] == row.get("section")
+                           and s["start"] <= address < address + size <= s["end"] for s in sections)
                 or not re.fullmatch(r"[0-9a-f]{64}", row["target_sha256"])
                 or source.is_absolute() or ".." in source.parts
                 or source.parts[:2] != ("src", "data")
@@ -95,7 +110,8 @@ def expected_main_data_units():
     units = []
     for section in main_data_sections():
         cursor, end = section["start"], section["end"]
-        inside = [row for row in objects if row["section"] == section["name"]]
+        inside = [row for row in objects if row["section"] == section["name"]
+                  and cursor <= int(row["address"], 16) < end]
         for row in inside + [None]:
             next_address = int(row["address"], 16) if row else end
             if cursor < next_address:

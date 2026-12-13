@@ -1,4 +1,4 @@
-/* INIT.OVL .data file offset 0x0FEF8-0x10230 (runtime 0x80168770, 824 bytes), 16 object(s).
+/* INIT.OVL .data file offset 0x0FEF8-0x1022A (runtime 0x80168770, 818 bytes), 16 object(s).
  * Split at the addresses the overlay code references and at string literals. D_<address> names are
  * placeholders; <overlay>_<offset> label code addresses inside the overlay. Element types are storage
  * widths; the original declarations are not reconstructed. */
@@ -127,6 +127,4 @@ unsigned int D_80168A8C = (unsigned int)init_00494;
 unsigned int gLensFlareTextureFnames[4] = {
     (unsigned int)init_004D0, (unsigned int)init_004C4, (unsigned int)init_004B8, (unsigned int)init_004AC,
 };
-unsigned int gCameraAnimIds[2] = {
-    0x00000000, 0x00000000,
-};
+unsigned short gCameraAnimIds = 0;

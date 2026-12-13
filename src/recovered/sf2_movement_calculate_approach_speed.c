@@ -5,7 +5,7 @@
 /* MovementCalculateApproachSpeed: SYPHON.MAP name. Closing speed of 'gobj' toward 'target': the relative velocity
  * projected on the unit vector from gobj to target. With 'useTracker' set and a player target, the player's camera
  * tracker supplies the target position (y negated) and velocity. */
-int MovementCalculateApproachSpeed(uint8_t *gobj, uint8_t *target, uint8_t useTracker)
+int MovementCalculateApproachSpeed(uint8_t *gobj, uint8_t *target, uint32_t useTracker)
 {
     typedef struct { int x; int y; int z; int w; } Vec4;
     extern uint8_t *gPlayerInfo[];
@@ -19,7 +19,7 @@ int MovementCalculateApproachSpeed(uint8_t *gobj, uint8_t *target, uint8_t useTr
     uint8_t *tracker;
     uint8_t *m;
 
-    if (useTracker && (target == gPlayerInfo[0] || target == sf_gPlayer2Info)) {
+    if ((uint8_t)useTracker && (target == gPlayerInfo[0] || target == sf_gPlayer2Info)) {
         tracker = *(uint8_t **)(*(uint8_t **)(target + 32) + 224);
     } else {
         tracker = 0;

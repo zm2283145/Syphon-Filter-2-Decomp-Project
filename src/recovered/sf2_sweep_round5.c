@@ -433,7 +433,7 @@ void sf_func_8007CAD0(uint8_t *gobj, uint32_t *target) {
  * trigger list and runs the first matching handler. gcc-2.7.2-psx, --dont-force-G0. */
 void sf_func_800B36A0(uint8_t *script, int32_t event, uint32_t data) {
     extern uint8_t *ssLevelScript;
-    extern void func_800B2A6C(uint8_t *, int32_t);
+    extern void PushScriptState(uint8_t *, int32_t);
     extern void iScriptEvent(uint32_t);
     extern uint8_t evgobjCheck(uint32_t, uint32_t);
     extern uint8_t evgenCheck(uint32_t, uint32_t);
@@ -451,7 +451,7 @@ void sf_func_800B36A0(uint8_t *script, int32_t event, uint32_t data) {
 
     p = *(uint16_t **)(script + 8);
     kind = event & 0xFFFF;
-    func_800B2A6C(script, event);
+    PushScriptState(script, event);
 
     if (kind == 5 && script == ssLevelScript) {
         iScriptEvent(data);

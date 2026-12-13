@@ -1,0 +1,1 @@
+int mCaveinShakeVector2[4] = {2, 8, 2, 0};

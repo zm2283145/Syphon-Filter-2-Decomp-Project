@@ -21,7 +21,7 @@ void DiscoInit(void)
 {
     extern SfAddress gLevelSpecificFinishGobjInitCallback;
     extern int32_t mDiscoState_1008;
-    extern void iDiscoFinishInit(void);
+    extern void iDiscoFinishInit(SF2MissionActor *, int32_t);
     DamageSetDestroyedCallback((uint32_t)iDiscoDamageDestroyedCallback);
     gLevelSpecificFinishGobjInitCallback = (SfAddress)iDiscoFinishInit;
     mDiscoState_1008 = 0;

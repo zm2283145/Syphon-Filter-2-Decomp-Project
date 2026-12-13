@@ -6,15 +6,23 @@ The handoff below records the external `7aedd467` publication. It is retained
 as history, not blanket current qualification. The user explicitly restarted
 the continuation; its original stop note describes that earlier chat only.
 
-Independent unchanged-source verification reproduced the selected native
-bytes, but complete emitted allocations exclude eight mission entries from
-current coverage: the six GARAGE proposals, the TRAIN2 destroyed callback,
-and the SLUMS2 particle callback. Their 4,568 bytes are uncredited and their
-original source files remain tracked, unchanged, and unregistered. They must
-not regain coverage through another manifest, a cropped function symbol, or
-a retry. In particular, GARAGE remains 116/3,952 reviewed bytes, TRAIN2
-292/636, SLUMS2 844/1,232, and all 22 mission categories total 8,600/15,128.
+At the December 4 snapshot, independent unchanged-source verification
+reproduced the selected native bytes, but complete emitted allocations excluded
+eight mission entries: the six GARAGE proposals, the TRAIN2 destroyed callback,
+and the SLUMS2 particle callback. Their 4,568 bytes were uncredited and their
+original source files remained tracked, unchanged, and unregistered. That
+snapshot did not confer coverage through another manifest, a cropped function
+symbol, or a retry. At that snapshot, GARAGE had 116/3,952 reviewed bytes, TRAIN2
+292/636, SLUMS2 844/1,232, and all 22 mission categories totaled 8,600/15,128.
 MOSCOW3's complete 240-byte callback and six assembly entries remain admitted.
+
+December 10 follow-up: the unchanged TRAIN2 and SLUMS2 callback sources passed
+complete exact 344-byte and 388-byte retail checks with the pinned PSX compiler
+and were registered. The six GARAGE proposals subsequently passed complete
+exact checks for their owned 3,836 bytes under the December 6 unowned zero
+alignment-fill policy; five carry explicit flags. Current reviewed mission
+code is 13,292/15,128 bytes; GARAGE, TRAIN2, and SLUMS2 are each complete
+within their reviewed code scopes. The four-byte mission IDs remain uncredited.
 
 The continuation also qualifies eleven additional MAIN entries: seven C
 routines/2,852 bytes and four GP/SP assembly leaves/72 bytes. Together with
@@ -141,10 +149,9 @@ ByteMatch ingestion after pushing verified commits with Git CLI.
   bytes because of vector-register and color-mask scheduling. Evidence:
   ignored `local/investigation/labs1_nonmatch_ledger_agent.md` and
   `local/investigation/labs1_train2/nonmatch_ledger.md`.
-- `MOSCOW3.OVL` has three uncredited complete routines: `[0x118,0x3A0)`
-  648 bytes (five differing instruction words in the nearest-index restore),
-  `[0x3A0,0x600)` 608 bytes (register allocation differs through the loop),
-  and `[0x600,0x6EC)` 236 bytes (first branch delay slot differs). Evidence:
+- `MOSCOW3.OVL` has one uncredited complete routine: `[0x600,0x6EC)`,
+  236 bytes (first branch delay slot differs). Rounds 63 and 64 matched
+  `[0x3A0,0x600)` and `[0x118,0x3A0)` in full. Earlier candidate evidence:
   ignored `local/investigation/moscow3/*variants.md` and companion candidates.
 - The other 20 mission categories, including GARAGE, fully match their
   **reviewed code intervals**. Review code/data boundaries before expanding

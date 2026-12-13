@@ -64,6 +64,15 @@
           "sector_count": 1,
           "input": "analysis/mission_overlays/disc1/AIRBASEX/AIRBASEX.OVL"
         }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x48",
+          "evidence": "Retail +0xEC and +0x118 each address a full four-word copy, including the fourth loads at +0x108 and +0x134.",
+          "sha256": "52f2830ef6fb5231f8b5d0ffbf5eaee30bc78b0800a18c9c027fb3c356ec3f01"
+        }
       ]
     },
     {
@@ -80,6 +89,62 @@
         "sha256": "afe0ead33e11c122bfb11938a25c0f5fc2d783206d7a1b071ef5778080067ace",
         "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
       },
+      "additional_code": [
+        {
+          "start": "0xCC",
+          "end": "0x2DC",
+          "sha256": "09c7e5725c6d744dcee4f8cb3754537574d5a35323beb22fdb20f955595ac3e6",
+          "evidence": "ARENA1.OVL complete routine [0xCC,0x2DC) ending at JR RA and its delay slot. Local JAL at +0xAD8. Disc 4 SYPHON.MAP name and position after Arena1Init."
+        },
+        {
+          "start": "0x2DC",
+          "end": "0x4B0",
+          "sha256": "53e81260071179f7975224e32f8c01483914ef9c61df183b585b08db63ffbc59",
+          "evidence": "ARENA1.OVL complete routine [0x2DC,0x4B0) ending at JR RA and its delay slot. Local JAL at +0xACC. Disc 4 SYPHON.MAP name and position after MultiPlayerTrashTalk."
+        },
+        {
+          "start": "0x4B0",
+          "end": "0x594",
+          "sha256": "7a8721b5921abd413def4418c2c1cd865dd3111d9486812e65ddf2c535af136e",
+          "evidence": "ARENA1.OVL complete routine [0x4B0,0x594) ending at JR RA and its delay slot. Registered via InterfaceSetDoneCallback at +0x510 and +0x920."
+        },
+        {
+          "start": "0x594",
+          "end": "0x608",
+          "sha256": "7c5ec920a071757249817ffb675415b72247c142f3b2690bfb3d9e99f26abd0d",
+          "evidence": "ARENA1.OVL complete routine [0x594,0x608) ending at JR RA and its delay slot. Address formed at +0x820/+0x824 for EGSDisplayQueueInterrupt at +0x82C. Authored name."
+        },
+        {
+          "start": "0x608",
+          "end": "0x694",
+          "sha256": "d9253515bafe44e92e2ec4bbd01478c8fe0d66cc458d3cbf64446762a496789b",
+          "evidence": "ARENA1.OVL complete routine [0x608,0x694) ending at JR RA and its delay slot. JAL at +0xB18. Authored name."
+        },
+        {
+          "start": "0x694",
+          "end": "0xB4C",
+          "sha256": "9cfe33d2abb1a6ddc897f26de2cdf1a9759e52c3fbdf2a82052838098d7ddc40",
+          "evidence": "ARENA1.OVL complete routine [0x694,0xB4C) ending at JR RA and its delay slot. Installed by MultiPlayerHandleDeath at +0xBA4. Disc 8 SYPHON.MAP name."
+        },
+        {
+          "start": "0xB4C",
+          "end": "0xBD8",
+          "sha256": "a99139d5c57ee272049aa77139e97f883bce3c6f2415b6f1a72ed120f23e469f",
+          "evidence": "ARENA1.OVL complete routine [0xB4C,0xBD8) ending at JR RA and its delay slot. MAIN JAL at executable file offset 0x2B590."
+        },
+        {
+          "start": "0xBD8",
+          "end": "0xF54",
+          "sha256": "7432746aef6d98f19d0446bbaf6b72a69300c8c6e06c0b810e414d2899bdf38f",
+          "evidence": "ARENA1.OVL complete routine [0xBD8,0xF54) ending at JR RA and its delay slot. MAIN JAL at executable file offset 0x7CDDC from DamageExplosion. Disc 8 SYPHON.MAP name."
+        },
+        {
+          "start": "0xF54",
+          "end": "0xFE8",
+          "sha256": "d803c4a53a8bd12f0b51827a74567c77e580014fc6632ca91116f6320ac3fec5",
+          "evidence": "ARENA1.OVL complete routine [0xF54,0xFE8) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. JALs at OBJ_INTR +0x6B4 and OBJ_FNPC +0xCBC. The 20-entry jump table at +0x40 is verified independently without credit."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
@@ -267,7 +332,36 @@
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc1/ARENA20/ARENA1.OVL"
         }
-      ]
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x39",
+          "evidence": "MultiPlayerFindSpawnPoint passes this literal to printf via +0x428. Ends at the NUL, excluding three alignment bytes.",
+          "sha256": "f2ef0f60ff6427e4273b573f319d21ac1ea087b66dbc39a5755872107086d0a2"
+        },
+        {
+          "section": "rdata",
+          "start": "0x3C",
+          "end": "0x3F",
+          "evidence": "MultiPlayerDoDeath passes this literal to sprintf via +0x7C8. Excludes the alignment byte before the switch table.",
+          "sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f"
+        },
+        {
+          "start": "0xFE8",
+          "end": "0x1058",
+          "sha256": "71afc87e2c24f3a8b6ec7e9388e783c9a5d03353bd6deac559a2381c3da819b6",
+          "evidence": "Both prototype maps bound mXAMultiPlayerQuips as the full 0x70-byte .data section. MultiPlayerTrashTalk reads a signed 32-bit entry at this base indexed by the selected model."
+        }
+      ],
+      "compiler_rdata": {
+        "start": "0x40",
+        "end": "0x90",
+        "sha256": "534d722123091b096650e97cacf923be4ec3b12e02742db1ea1e1f2712ceb144",
+        "owner": "MultiPlayerWpnSnd",
+        "evidence": "MultiPlayerWpnSnd checks a 20-entry switch index at +0xF58. Its LUI at +0xF68 and LW at +0xF70 address this complete 80-byte table. All targets are within the owning function. The linked .rdata ends at the Arena1Init entry."
+      }
     },
     {
       "id": "BRIDGE",
@@ -347,6 +441,32 @@
         "sha256": "2d245b55308d1c131ae7aa88d25e2218e52dcfa485d4dce83eff58ee763ff3c1",
         "evidence": "Four adjacent complete native routines [0x38,0x174), [0x174,0x204), [0x204,0x280) and [0x280,0x304); each closed-CFG with JR RA and real delay slot; ColoInit registers the two callbacks by exact entry address. No data claim; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x304",
+          "end": "0x7F0",
+          "sha256": "3eb2061a7f08f59f5455c8d6a67e9cfeccaea33815239dab90ed015c0d91a6b9",
+          "evidence": "Complete native dispatcher for COLO model class 109; pinned MAIN gDispatchFunctions[109] binds 0x8014BC54. The three distinct PAL COLO allocations have one full structurally matching window at the same bounds."
+        },
+        {
+          "start": "0x7F0",
+          "end": "0xDAC",
+          "sha256": "c58c29d00e7231e54cf1b6f3f07f525b803ea0cdfc2fc0087622f140a369099c",
+          "evidence": "Complete native dispatcher for COLO model class 112; pinned MAIN gDispatchFunctions[112] binds 0x8014C140. The three distinct PAL COLO allocations have one full structurally matching window at the same bounds."
+        },
+        {
+          "start": "0xDAC",
+          "end": "0xF20",
+          "sha256": "35ec8a69e9d992aed8a3c4423539f76230e81dd0e23090c6da7af6737590def7",
+          "evidence": "One complete linked-trigger callback. The LUI/ADDIU at file +0xBFC/+0xC00 passes its entry to the MAIN scheduler at +0xC08."
+        },
+        {
+          "start": "0xF20",
+          "end": "0xFA0",
+          "sha256": "43fad62c03ee9c7ee66711f877bdad551133853c6e43cea3bf58f06449680e49",
+          "evidence": "Complete smoke helper, entered by the native COLO JAL at file +0x9C0. All three distinct PAL COLO allocations have one full structurally matching window at the same bounds. The trailing data and padding are not code."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
@@ -362,6 +482,29 @@
           "start_sector": 1902,
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc1/COLO/COLO.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x38",
+          "evidence": "SF2Mission_ColoFireDispatch copies a full direction vector from +0x28 via +0x43C, including the fourth load at +0x458.",
+          "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "section": "data",
+          "start": "0xFA0",
+          "end": "0xFB0",
+          "evidence": "Both prototype maps bound mCaveinShakeVector1 between the start of .data and mCaveinShakeVector2. Both prototype modules match the complete 32-byte retail pair. No independent retail reference to the first vector was found.",
+          "sha256": "3c10fb3935e4c0b9333beabce1bb3445703edcffe3febeaaa85e9fb8b3bf0d44"
+        },
+        {
+          "section": "data",
+          "start": "0xFB0",
+          "end": "0xFC0",
+          "evidence": "Both prototype maps name mCaveinShakeVector2. Retail +0xB88 forms this address for GameCameraShakeStart, which copies four words. Ends before mCaveinShakePos.",
+          "sha256": "4c7d62b4dac112460fa6bdaf14065db0e6ad867f19a99de7ebf985fb83514421"
         }
       ]
     },
@@ -411,6 +554,32 @@
         "sha256": "12d00a73a72306538d4574be8bd9fec15fcaadce83e10a40be7556099379e4a4",
         "evidence": "Six adjacent complete native routines [0x58,0xCC), [0xCC,0x10C), [0x10C,0x168), [0x168,0x220), [0x220,0x404) and [0x404,0x68C); each closed-CFG with JR RA and real delay slot; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x68C",
+          "end": "0x81C",
+          "sha256": "40460e3111a2228632bf4e5b1c0303d3796c3e60c61bfbdb081ef95f3ab57e66",
+          "evidence": "DISCO.OVL complete routine [0x68C,0x81C) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Local JAL at +0x904."
+        },
+        {
+          "start": "0x81C",
+          "end": "0xC00",
+          "sha256": "be44158905d08e96fa725af8c24eba1bb2e6bd6a91e798003d95d58ba0405ebb",
+          "evidence": "DISCO.OVL complete routine [0x81C,0xC00) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Retail MAIN dispatch pointers at file offsets 0xFCBF4 and 0xFCDAC."
+        },
+        {
+          "start": "0xC00",
+          "end": "0xD04",
+          "sha256": "75c5a206291dc9e05ba9e63780c26f094ca64638dd0f67a819a33eb1c7a0a3d4",
+          "evidence": "DISCO.OVL complete routine [0xC00,0xD04) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. DiscoInit at +0xE4..0xF0 installs this callback in gLevelSpecificFinishGobjInitCallback."
+        },
+        {
+          "start": "0xD04",
+          "end": "0x1004",
+          "sha256": "8cf422f6b6364abefc586a4662a44856522b9f747c43a445d878708329e71f3b",
+          "evidence": "DISCO.OVL complete routine [0xD04,0x1004) ending at JR RA and its delay slot. Disc 8 SYPHON.MAP name. Retail MAIN dispatch pointers at file offsets 0xFCDA4 and 0xFCDA8."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
@@ -426,6 +595,15 @@
           "start_sector": 1875,
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc3/DISCO/DISCO.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x58",
+          "evidence": "Particle emitters copy four words apiece for two masks and their shared initial direction. The masks are addressed at +0x438 and +0x6D0.",
+          "sha256": "945ad31dbd95b32ee90c6a451b392497bc28e47e0a40e10ae1a44361e4a46fbb"
         }
       ]
     },
@@ -458,6 +636,22 @@
           "start_sector": 1765,
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc3/GARAGE/GARAGE.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x3C",
+          "evidence": "GarageFirstAction copies four words via +0x64, then a four-byte mode sequence by LWL/LWR at +0x94/+0x98. The four bytes before code are excluded.",
+          "sha256": "74493b7006a63443c15fc7751d0b36a60229d2746796c59519e5e8cd6d444c1b"
+        },
+        {
+          "section": "data",
+          "start": "0xFB0",
+          "end": "0xFC8",
+          "evidence": "The maps bound slumsBossPath to 24 bytes. GarageReferenceAction writes two XYZ triples at +0xFB0 and +0xFBC and installs the object through npcChangePathData. The path graph has a twelve-byte record stride.",
+          "sha256": "e6be43e79a14a81b9bee49a491415bddb5ac91d65c09d90df48d8c31deab845c"
         }
       ]
     },
@@ -557,6 +751,44 @@
         "sha256": "a52658265f9629fc344512bf109f1121b33609b26b7e7f0964a3fc6f5ec5d7c9",
         "evidence": "Five adjacent complete native routines [0x30,0x250), [0x250,0x344), [0x344,0x384), [0x384,0x560) and [0x560,0x678); HwayInit registers both callbacks and calls [0x384,0x560) by exact entry address; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x678",
+          "end": "0x7EC",
+          "sha256": "1d1d3b3095b37f7ddd7a0a2b443f2e808fd1c6461e81177bcd5a61b87dbc7cc5",
+          "evidence": "HWAY.OVL complete routine [0x678,0x7EC) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0xC28."
+        },
+        {
+          "start": "0x7EC",
+          "end": "0x8E0",
+          "sha256": "4316dc612f5a00b0edcf198db2b9696681ba250cc6ad54263ad37c7604477e29",
+          "evidence": "HWAY.OVL complete routine [0x7EC,0x8E0) ending at JR RA and its delay slot. Descriptive name. Local JALs at +0x1384, +0x17F8 and +0x1894."
+        },
+        {
+          "start": "0x8E0",
+          "end": "0x1418",
+          "sha256": "528c8bdabc903db6381d8fd7f30828587d3eba00a50a7e743fcdcd094c90ac06",
+          "evidence": "HWAY.OVL complete routine [0x8E0,0x1418) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0x1850 and callback pointer at +0x18B4."
+        },
+        {
+          "start": "0x1418",
+          "end": "0x15C0",
+          "sha256": "eae97ee8037e3b82aff21c3fd9b54884509c91a1694ef28a790b15a25e119ab5",
+          "evidence": "HWAY.OVL complete routine [0x1418,0x15C0) ending at JR RA and its delay slot. Descriptive name. Local JAL at +0x171C."
+        },
+        {
+          "start": "0x15C0",
+          "end": "0x15EC",
+          "sha256": "0b823ad47ea39bbcfc42d29bc9a22074ef4fa0057932b8d2821f064927c683e0",
+          "evidence": "HWAY.OVL complete routine [0x15C0,0x15EC) ending at JR RA and its delay slot. Descriptive name. Callback installed by iHwaySetAlarm_560 at +0x5AC..0x5B8."
+        },
+        {
+          "start": "0x15EC",
+          "end": "0x18F0",
+          "sha256": "783f178739c636eda7540d0d3ad0b3a3d0d520539b91416828e9f88dc1eb2124",
+          "evidence": "HWAY.OVL complete routine [0x15EC,0x18F0) ending at JR RA and its delay slot. Descriptive name. Callback installed by iHwaySetAlarm_560 at +0x59C..0x5A4 and requeued at +0x1858."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
@@ -572,6 +804,22 @@
           "start_sector": 1955,
           "sector_count": 7,
           "input": "analysis/mission_overlays/disc1/HWAY/HWAY.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x2C",
+          "evidence": "Both prototype maps put mGravity in the last word of .rdata after h/object.h. Removing the 12-byte string leaves the same -2 at retail +0x28. The update at +0xBD0 adds this constant directly to vertical velocity. Excludes four alignment bytes.",
+          "sha256": "b4248c210a2905b94345e1a8414d0e12efcfb2f4f0f2397159a71283397a0ccd"
+        },
+        {
+          "section": "data",
+          "start": "0x18F0",
+          "end": "0x18F4",
+          "evidence": "Both prototype images initialize eight bytes immediately before their frame arrays in BSS. Retail +0x15F4 reads the first word at the end of code and +0x1824/+0x1838 advance or reset it. Only the four-byte index is claimed.",
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
         }
       ]
     },
@@ -701,6 +949,14 @@
           "sector_count": 2,
           "input": "analysis/mission_overlays/disc3/MOSCOW2/MOSCOW2.OVL"
         }
+      ],
+      "additional_data": [
+        {
+          "start": "0x50",
+          "end": "0xA48",
+          "sha256": "b6ad100ab6046ca1fe673a38344c310fd1cbe7673c272bd0a703be1e1067eaa2",
+          "evidence": "Both prototype maps place fogVertices, fogColors, fogIrColors, fogFaces and fogScrim at +0, +0x3C8, +0x5AC, +0x790 and +0x9B0 in 0x9F8 bytes of .data. The initializer registers the descriptor at +0x9B0. Only six internal pointers change between the two retail placements."
+        }
       ]
     },
     {
@@ -733,6 +989,14 @@
           "sector_count": 3,
           "input": "analysis/mission_overlays/disc3/MOSCOW3/MOSCOW3.OVL"
         }
+      ],
+      "additional_data": [
+        {
+          "start": "0x730",
+          "end": "0x1128",
+          "sha256": "36136974964f421167641c69169d29e7e311d8a7e7f4248058c7bc8ed2e73361",
+          "evidence": "Both prototype maps place fogVertices, fogColors, fogIrColors, fogFaces and fogScrim at +0, +0x3C8, +0x5AC, +0x790 and +0x9B0 in 0x9F8 bytes of .data. The initializer registers the descriptor at +0x9B0. Only six internal pointers change between the two retail placements."
+        }
       ]
     },
     {
@@ -749,6 +1013,14 @@
         "sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
         "evidence": "Complete contiguous MIPS routine ending JR RA plus delay NOP; no 0xCD filler"
       },
+      "additional_code": [
+        {
+          "start": "0x30",
+          "end": "0x308",
+          "sha256": "f0d6b072fa098ec6e8833b855193d033e3f7858cadde02158e73cb963a15cfa6",
+          "evidence": "SLUMS.OVL [0x30,0x308) immediately follows SlumsInit. Closed control flow, direct jumps to common epilogue at +0x2F4, JR RA and delay NOP immediately before CD filler. Disc 8 SYPHON.MAP names DOORSLUMSObjDispatch eight bytes after SlumsInit."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
@@ -813,11 +1085,121 @@
         "sha256": "625d6d6ff09b9fa788eb3650814314322b12ebaa7ab6ba20adf38dd819ffe7dd",
         "evidence": "Four adjacent complete native routines [0x58,0x15C), [0x15C,0x258), [0x258,0x300) and [0x300,0x528); each closed-CFG with JR RA and real delay slot; no CD padding."
       },
+      "additional_code": [
+        {
+          "start": "0x528",
+          "end": "0x7D0",
+          "sha256": "4061e18898e3c06f73275ffe91cef1e4fb0aba4d39bfef443d86b72d2c4b0a8b",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x9AC."
+        },
+        {
+          "start": "0x7D0",
+          "end": "0x954",
+          "sha256": "eb23c2d971ac2fbf99493931c7e5ba4c9c02e87712f21c84ec5b3d435d063a76",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xB10."
+        },
+        {
+          "start": "0x954",
+          "end": "0xB38",
+          "sha256": "4662b81dd093b2507709ca6be356487602ab9541006d0634ad57176ec4915f24",
+          "evidence": "Complete TRAIN helicopter dispatcher ending JR RA and delay slot; MAIN gDispatchFunctions[106] at 0x8010C57C binds 0x8014C2A4."
+        },
+        {
+          "start": "0xB38",
+          "end": "0xBD4",
+          "sha256": "b5c047cdf4758fbb39c26fd407abcb8451c4bd9d66175e986dc8bcca4af17d1d",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xF04, +0xF18, +0x107C."
+        },
+        {
+          "start": "0xBD4",
+          "end": "0xC30",
+          "sha256": "7ced6a5dcbf8c2344de449ac65300118c421dc24ff999a79ed1f6b352052f2b6",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xEE0."
+        },
+        {
+          "start": "0xC30",
+          "end": "0xCE8",
+          "sha256": "2eced2d453a9778f6bcf10fce9b0c6b2bf8bad1c193ebc741534ba6ac7a07f96",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1164, +0x1570."
+        },
+        {
+          "start": "0xCE8",
+          "end": "0xE84",
+          "sha256": "fb4a97c55e89665550c12c7e16abea035a5908694062fc9c10b08aab2f7b08d5",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x80C."
+        },
+        {
+          "start": "0xE84",
+          "end": "0xFD4",
+          "sha256": "c4f71e372db6f33ab9fce9e8abb71c32a85638749810806381f52f950f2a1cd5",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD08, +0x117C."
+        },
+        {
+          "start": "0xFD4",
+          "end": "0x10F0",
+          "sha256": "1927d61756794a1a557c9b5a790f3ef9510fe42578d05ebcc0fd847871b32b7a",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1190."
+        },
+        {
+          "start": "0x10F0",
+          "end": "0x11B8",
+          "sha256": "b0dea72f7b7e6ede96afb946d93a32d9cf6eceac32ba6a297551871f93ff2798",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD28, +0x1274."
+        },
+        {
+          "start": "0x11B8",
+          "end": "0x11E8",
+          "sha256": "52d0bf50214c9e8091149527c50b98cfb5588545c49346acff2bafb10cc7902a",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0xD5C, +0x1284."
+        },
+        {
+          "start": "0x11E8",
+          "end": "0x1208",
+          "sha256": "4c48da605104c68a46126cf9addf5e75b8a309f003cfd03a52d846e8e546e45f",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x158C."
+        },
+        {
+          "start": "0x1208",
+          "end": "0x15E0",
+          "sha256": "94f14f0f7ec5583112d0fa0ccdee442b31df6f432d7838afa5b7cbd73e4560a5",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1738."
+        },
+        {
+          "start": "0x15E0",
+          "end": "0x19D4",
+          "sha256": "3f005838a9ce941772cfc7834e2df39cec017ffc9857fdb1f4078acdd0e1d4ee",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x628, +0x68C, +0x730."
+        },
+        {
+          "start": "0x19D4",
+          "end": "0x1A3C",
+          "sha256": "50af5849529d0ace74a25a0b99a034dfed912d41eca8112e18dcc2a3fcc12585",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1A6C."
+        },
+        {
+          "start": "0x1A3C",
+          "end": "0x1A58",
+          "sha256": "1af124a0ba722356a0e8bf1b3403558f628f42bc02cdf063d81c703884636b6b",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1A80."
+        },
+        {
+          "start": "0x1A58",
+          "end": "0x1A9C",
+          "sha256": "e9fe9380883f2f6a90b5ebc62ba5ad8fbb55bd25bdaeb30f1c3440c40e6dc337",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x1AE8, +0x1B00, +0x1B18."
+        },
+        {
+          "start": "0x1A9C",
+          "end": "0x1BB0",
+          "sha256": "2f1a3d4e90e2ad1a9552431a2e10985c51a8041808e809e081ba9de51407b870",
+          "evidence": "Complete TRAIN routine ending in JR RA and delay slot, referenced by TRAIN JAL at +0x6A8."
+        }
+      ],
       "data": {
         "start": "0x0",
         "end": "0x4",
         "sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
-        "evidence": "Nonzero mission identity word in 40-byte OVL header; zero header bytes and CD sector slack excluded."
+        "evidence": "Nonzero mission identity word. The next four bytes remain excluded. TrainHeliSteer separately uses the plane at +0x8."
       },
       "instances": [
         {
@@ -828,6 +1210,22 @@
           "start_sector": 1354,
           "sector_count": 4,
           "input": "analysis/mission_overlays/disc1/TRAIN/TRAIN.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x58",
+          "evidence": "TrainHeliSteer copies eight words from +0x8 at +0x18E0. TrainInit copies four shake words from +0x28 and TrainHeliUpdate copies two full vectors at +0x38 and +0x48.",
+          "sha256": "4a6c57f67fd985a79bb90eea91194218386291ca27e49268dad82643cfcd5714"
+        },
+        {
+          "section": "data",
+          "start": "0x1BB0",
+          "end": "0x1BBC",
+          "evidence": "Both maps name windForParticles. Retail initialization loads exactly three words at +0x1D8, +0x1E0, +0x1E8. The following zero word is excluded.",
+          "sha256": "0ce0f98eeba8957b8f0bd3b3e90ddab8de767a43795e3dde2a0dff821a153e97"
         }
       ]
     },
@@ -860,6 +1258,22 @@
           "start_sector": 1861,
           "sector_count": 1,
           "input": "analysis/mission_overlays/disc1/TRAIN2/TRAIN2.OVL"
+        }
+      ],
+      "additional_data": [
+        {
+          "section": "rdata",
+          "start": "0x28",
+          "end": "0x38",
+          "evidence": "Train2Init forms the shake vector address at +0x1E4, copies all four words and passes the local copy to GameCameraShakeStart.",
+          "sha256": "fa7c63f601691b958793c6d5ebe2ec4456e1a35b2b448b4f3e55cd1f86787673"
+        },
+        {
+          "section": "data",
+          "start": "0x2B8",
+          "end": "0x2C4",
+          "evidence": "Both maps name windForParticles. Retail initialization loads exactly three words at +0x24C, +0x254, +0x25C. The following zero word is excluded.",
+          "sha256": "0ce0f98eeba8957b8f0bd3b3e90ddab8de767a43795e3dde2a0dff821a153e97"
         }
       ]
     },

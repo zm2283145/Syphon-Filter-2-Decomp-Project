@@ -5,7 +5,8 @@ The project was confirmed in ByteMatch's project list on November 30, 2026.
 The version ID remains `SCUS_944.51_MAIN` to retain the existing ByteMatch
 history. Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
 `overlay_data` categories, plus one category for each supported overlay file:
-`overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`.
+`overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`. The `movie_sdk` view isolates the PsyQ portion of MOVIE.
+The `movie_sdk_asm` subset identifies the hand-written BIOS helper separately.
 It also has one partial-scope category for each of 22 distinct mission
 `.OVL` files embedded in the retail `.FOG` archives.
 The scoped NTSC-U retail files are identical on
@@ -15,21 +16,37 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 (`0x80010000`-`0x801087DC`, 1,017,820 bytes) minus the non-code ranges of
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
-and the 96-byte runtime-written particle code slot. The main-code denominator is
-therefore **835,280 bytes**. Pinned builds reproduce **517,396 main-code bytes**
-(about **61.943%**), with authored C, original hand-written assembly, and
+the 96-byte runtime-written particle code slot and 12 bytes of display globals. The main-code denominator is
+therefore **835,268 bytes**. Pinned builds reproduce **728,532 main-code bytes**
+(about **87.221%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
-as unrecovered target-only objdiff units. Overlay code covers **266,888 bytes**,
-with **129,208 matched** across the shared overlays, partial mission scopes, and
-BNR modules. The 22 mission categories contain **15,128 reviewed code bytes**
-and **8,600 matched bytes**, including the new 240-byte MOSCOW3 callback.
-The overlay-data category covers the whole initialized `.rdata` and `.data`
-of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,540 bytes**, ranges and evidence in
+as unrecovered target-only objdiff units. All **287,500 scoped overlay code bytes**
+match across the shared overlays, partial mission scopes and BNR modules.
+The [five unowned alignment gaps](OVERLAY_CODE_SCOPE.md) total 36 bytes;
+they are neither code nor matched data. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
+must reproduce the whole allocation including the 96-byte runtime transform
+buffer at +0x458. Its source declares a named assembly storage object.
+The verifier checks its type, extent, zero contents and the branch over it.
+Only after full comparison does the report concatenate the two instruction
+spans for 2,020 bytes of code credit. The 12 trailing assembler fill bytes
+are outside the allocation and receive no credit.
+
+The 22 mission categories contain **35,872 reviewed code bytes**
+and **35,872 matched bytes**.
+The overlay-data category covers the reviewed initialized `.rdata` and `.data`
+of `INIT`, `MENU`, `MOVIE` and `TITLE` (**14,501 bytes**, ranges and evidence in
 `config/overlay_data_objects.json`), all rebuilt from C: 2,032 bytes by the typed TITLE/MOVIE
-rebuilders and 12,508 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
-plus **88 uncredited mission ID bytes**. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
-also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. The zero BSS suffix of each file (its length equals the
-January 2000 prototype MAP's BSS) is excluded. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
+rebuilders and 12,469 bytes by `tools/match_overlay_data.py` from `src/data/overlay/*.c`,
+plus **88 source-built mission ID bytes** from the 22 enum-based identity objects.
+ARENA1 voice indices and the two Moscow fog meshes contribute another 5,216 source-built bytes.
+The ARENA1 MultiPlayerWpnSnd switch adds 80 bytes from the same linked
+function ELF. Its complete .rdata section and the function must both match.
+Another 320 bytes cover typed mission constants, vectors, strings and path data. Six OBJ_*.BNR modules (PARA, RAIN, SCEN, SNKF, SNOW, VEH)
+also carry **1,992 bytes** of initialized data after their code, rebuilt the same way. Each file excludes its BSS suffix.
+The INIT camera ID and MENU repeat step each leave six unowned bytes before BSS.
+TITLE excludes seven bytes between its final empty string and code.
+The first retail TITLE filename pointer places BSS at +0xB7C8, following
+four alignment bytes after the last initialized object. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
 [overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.
 They do not count toward ByteMatch progress.
@@ -41,12 +58,12 @@ interval and the repeated-file accounting.
 
 ## Main data and SDK views
 
-The `main_data` category covers all **93,360** initialized bytes of the main executable's
-`.rdata`, `.data` and `.sdata` (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
+The `main_data` category covers all **93,372** initialized bytes of the main executable's
+`.rdata`, `.data` and `.sdata`, including the separately linked display globals (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
 credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.py`; see
 [main data](MAIN_DATA.md). The `main_sdk` category is a view of the main-code units that lie in
 the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
-Neither changes the main-code denominator.
+Each display global is counted once as data.
 
 ## Hand-written assembly (`main_asm`)
 
@@ -112,14 +129,15 @@ authored retail-zero instructions.
 | Range | Bytes | SHA-256 | Content |
 | --- | ---: | --- | --- |
 | `0x8001122C`-`0x8001125C` | 48 | `17b0761f...10dcbcd1` | `_patch1Array`: zero data buffer addressed and indexed-written by `_Patch1` |
+| `0x8001D170`-`0x8001D17C` | 12 | `a87766fd...dbf728f1` | Initialized display globals reported as MAIN data |
 | `0x80076044`-`0x800760A4` | 96 | `2ea9ab91...ac6452d4` | Zero slot populated at runtime from the existing 24-word particle/GTE template; its separate 16-byte epilogue remains code |
 | `0x800C33F0`-`0x800EFC6C` | 182,396 | `b3aa5c58...e9dd248f` | Player-animation HOG: header stamp `0x3888AF5B`, 166 blocks `CLIMBA.HAN` ... `WKRHL2.UPR` (`.HAN`/`.UPR`/`.LWR`), names at +0x2B0, data at +0x9B4, data ends `0x800EFC50`, then 28 zero bytes |
 
 Evidence: the function before the header ends with `jr ra` + delay slot at `0x800C33E8`;
 the first PsyQ routine (`Gssub_make_matrix`) starts at `0x800EFC6C`. The header layout and
 stamp equal SF3's animation HOG (`0x800C6168`-`0x800F2980`, excluded the same way).
-Main-code denominator: **1,017,820 -> 835,424 -> 835,280 bytes**. None
-of these exclusions adds matched code or data credit.
+Main-code denominator: **1,017,820 -> 835,424 -> 835,280 -> 835,268 bytes**.
+Only the three display globals have matched data credit.
 
 The other embedded HOG archives in the executable (`AMGA.TIM` ... at `0x8016A408`,
 `90SIDE.TIM` ... at `0x80190418`, `BEEPSX.VB` ... at `0x801B92A8`, `LOAD.TIM` ... at

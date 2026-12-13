@@ -1,6 +1,6 @@
 #include "sf/recovered.h"
 
-void ObjectElectronicDestruction(uint8_t *obj)
+void ObjectElectronicDestruction(uint8_t *obj, int32_t unusedSource)
 {
     struct vec4 { int x, y, z, w; };
     extern struct vec4 gExploDir;
@@ -11,6 +11,7 @@ void ObjectElectronicDestruction(uint8_t *obj)
     struct vec4 v;
     struct vec4 *p = &v;
     int *m = *(int **)(*(uint8_t **)(obj + 8) + 12);
+    (void)unusedSource;
     v.x = m[5];
     v.y = m[6];
     v.z = m[7];

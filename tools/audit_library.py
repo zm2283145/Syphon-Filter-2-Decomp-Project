@@ -10,6 +10,9 @@ Local mode (PsyQ 4.4 LIB directory in SF_PSYQ_LIB or --lib, retail inputs under 
   * every whole PsyQ module .text of 64 bytes or more is placed byte-level in every target,
     relocation-aware (relocated words keep only their instruction bits, KEEP masks as in
     tools/match_sdk.py); a credited row overlapping a placement fails;
+  * MOVIE also carries the DecDCToutCallback and MemCardUnformat symbol spans,
+    including the private helpers after each final export and excluding the
+    two trailing alignment words of LIBMCRD;
   * a row whose retail body equals the start of a library routine of the same name fails;
   * a row of 32 bytes or more whose whole body equals a whole library routine of another name
     fails when every call in that library routine reaches the retail address of its callee in
@@ -126,8 +129,10 @@ def targets():
     for o in load('overlay_code_scope.json')['overlays']:
         inputs[o['file']] = 'analysis/disc1/extracted/' + o['file']
     rows = {}
-    for manifest in ('overlay_functions.json', 'mission_overlay_functions.json'):
-        for r in load(manifest)['functions']:
+    # Check storage ownership but retain full allocations for overlap tests.
+    from overlay_progress import mission_functions
+    for functions in (load('overlay_functions.json')['functions'], mission_functions()):
+        for r in functions:
             rows.setdefault(r['target_file'], []).append((r['name'], int(r['target_file_offset'], 16), r['size']))
     for f in sorted(inputs):
         out.append((f, inputs[f], 0, 0, rows.get(f, [])))
@@ -177,6 +182,13 @@ def ci_errors(record=None):
         placed = [(int(p['start'], 16), int(p['end'], 16), p['module']) for p in record['targets'].get(target, [])]
         game = [r for r in rows if not exempt(target, r[0], r[1], r[2], ranges)]
         errors += [f'{target}: {e}' for e in overlaps(game, placed)]
+        if target == 'BIN/MOVIE.OVL':
+            import movie_sdk
+            overlay, = (o for o in load('overlay_code_scope.json')['overlays'] if o['file'] == target)
+            movie_sdk.entries(overlay)
+            movie_sdk.c_entries(overlay)
+            movie_sdk.asm_entries(overlay)
+            errors += [f'{target}: {e}' for e in overlaps(game, [(0x13F0, 0x4580, "MOVIE SDK")])]
         if target != 'MAIN':
             continue
         for name, a, size in rows:
@@ -212,6 +224,19 @@ def scan(lib_dir):
         data = (ROOT / path).read_bytes()[base:]
         raw = words(data)
         found = placements(raw, modules)
+        if target == 'BIN/MOVIE.OVL':
+            # The linker omitted earlier exports in both PsyQ modules. Their
+            # last exports still include the private helpers up to the next module.
+            tail = [(label, w, mask) for label, _, w, mask, _ in routines
+                    if label == 'LIBPRESS.LIB:LIBPRESS/DecDCToutCallback']
+            for label, _, w, mask, _ in routines:
+                if label == 'LIBMCRD.LIB:LIBMCRD/MemCardUnformat':
+                    # The 4.4 object ends in JR RA, its delay slot, then two
+                    # alignment words. Retail InitCARD immediately follows the slot.
+                    if len(w) != 134 or w[-4] != 0x03E00008 or w[-2:] != [0, 0]:
+                        raise ValueError('Unexpected PsyQ 4.4 MemCardUnformat span')
+                    tail.append((label, w[:-2], mask[:-2]))
+            found = sorted(found + placements(raw, tail))
         record['targets'][target] = [{'module': m, 'start': f'0x{s + load_address:X}', 'end': f'0x{e + load_address:X}'}
                                      for s, e, m in found]
         checked += len(rows)
@@ -241,6 +266,8 @@ def main():
     if not args.verify:
         if not args.lib or not Path(args.lib).is_dir():
             sys.exit('SF_PSYQ_LIB (or --lib) must name the PsyQ 4.4 LIB directory; use --verify without it')
+        import movie_sdk
+        movie_sdk.rebuild((ROOT / "analysis/disc1/extracted" / movie_sdk.FILE).read_bytes(), Path(args.lib))
         record, more, checked = scan(args.lib)
         placed = sum(len(v) for v in record['targets'].values())
         for target, found in record['targets'].items():
@@ -249,7 +276,7 @@ def main():
         if args.write:
             RECORD.write_text(json.dumps({
                 'schema_version': 1,
-                'method': 'tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware; '
+                'method': 'tools/audit_library.py: whole PsyQ 4.4 module .text (>= 64 B) placed byte-level, relocation-aware, plus the LIBPRESS DecDCToutCallback and LIBMCRD MemCardUnformat spans in MOVIE; '
                           'MAIN coordinates are RAM addresses, every other target uses file offsets',
                 'targets': record['targets']}, indent=2) + '\n', encoding='utf-8')
             errors = ci_errors(record)[0]

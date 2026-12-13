@@ -23,6 +23,36 @@ def offset(value):
     return int(value, 0)
 
 
+def alignment_fill(overlay, raw=None):
+    """Only reviewed, unowned retail gaps, never NOPs within a linked object."""
+    # File offsets and the preceding JR RA delay slots (see OVERLAY_CODE_SCOPE.md).
+    reviewed = {
+        "MENU": [(0x8ADC, 0x8AE0, 0)],
+        "MOVIE": [(0x13EC, 0x13F0, 0x27BD0018), (0x4304, 0x4310, 0x27BD0048),
+                  (0x4554, 0x4560, 0)],
+        "TITLE": [(0xAC04, 0xAC08, 0)],
+    }.get(overlay["name"], [])
+    spans = [(offset(a), offset(b)) for a, b in overlay.get("alignment_fill", [])]
+    if spans != [(a, b) for a, b, _ in reviewed]:
+        raise ValueError(f"Unreviewed alignment inventory for {overlay['name']}")
+    for start, end, delay in reviewed:
+        if not offset(overlay["code_start"]) < start < end <= offset(overlay["code_end"]):
+            raise ValueError("Alignment lies outside overlay code")
+        if raw is not None:
+            expected = bytes.fromhex("0800e003") + delay.to_bytes(4, "little") + bytes(end - start)
+            if raw[start - 8:end] != expected:
+                raise ValueError(f"Invalid {overlay['name']} return or alignment at {start:#x}")
+    return spans
+
+
+def sdk_entries(overlay):
+    if overlay["name"] != "MOVIE":
+        return []
+    import movie_sdk
+    return (movie_sdk.entries(overlay) + movie_sdk.c_entries(overlay)
+            + movie_sdk.asm_entries(overlay))
+
+
 def report(scope):
     rows = []
     for overlay in scope["overlays"]:
@@ -34,14 +64,19 @@ def report(scope):
             "file": overlay["file"],
             "code_start": overlay["code_start"],
             "code_end": overlay["code_end"],
-            "code_bytes": end - start,
+            "code_bytes": end - start - sum(b - a for a, b in alignment_fill(overlay)),
             "credited_c_bytes": 0,
+            "sdk_object_bytes": 0,
+            "sdk_asm_bytes": 0,
         })
     by_file = {row["file"]: row for row in rows}
     if len(by_file) != len(rows):
         raise ValueError("Duplicate overlay file")
-    spans = {name: [] for name in by_file}
-    for function in scope["credited_exact_c"]:
+    spans = {overlay["file"]: alignment_fill(overlay) for overlay in scope["overlays"]}
+    functions = list(scope["credited_exact_c"])
+    for overlay in scope["overlays"]:
+        functions.extend(sdk_entries(overlay))
+    for function in functions:
         name = function["file"]
         if name not in by_file:
             raise ValueError(f"Credit references unknown overlay: {name}")
@@ -52,15 +87,22 @@ def report(scope):
             raise ValueError(f"Credit falls outside code: {function['name']}")
         for other_begin, other_end in spans[name]:
             if begin < other_end and other_begin < end:
-                raise ValueError(f"Overlapping C credit: {function['name']}")
+                raise ValueError(f"Overlapping overlay credit: {function['name']}")
         spans[name].append((begin, end))
-        row["credited_c_bytes"] += function["size"]
+        field = {"config/movie_sdk.json": "sdk_object_bytes",
+                 "config/movie_sdk_asm.json": "sdk_asm_bytes"}.get(function["manifest"], "credited_c_bytes")
+        row[field] += function["size"]
+    for row in rows:
+        row["target_only_bytes"] = (row["code_bytes"] - row["credited_c_bytes"]
+                                    - row["sdk_object_bytes"] - row["sdk_asm_bytes"])
     return {
         "coordinate_system": "retail overlay file offset, end exclusive",
         "overlays": rows,
         "code_bytes": sum(row["code_bytes"] for row in rows),
         "credited_c_bytes": sum(row["credited_c_bytes"] for row in rows),
-        "target_only_bytes": sum(row["code_bytes"] - row["credited_c_bytes"] for row in rows),
+        "sdk_object_bytes": sum(row["sdk_object_bytes"] for row in rows),
+        "sdk_asm_bytes": sum(row["sdk_asm_bytes"] for row in rows),
+        "target_only_bytes": sum(row["target_only_bytes"] for row in rows),
     }
 
 
@@ -74,6 +116,11 @@ def verify(scope, disc_dirs, root):
                 raise ValueError(f"Whole-file SHA-256 differs: {path}")
             if len(data) < end or digest(data[start:end]) != overlay["code_sha256"]:
                 raise ValueError(f"Code-region SHA-256 differs: {path}")
+            alignment_fill(overlay, data)
+            for entry in sdk_entries(overlay):
+                begin = offset(entry["offset"])
+                if digest(data[begin:begin + entry["size"]]) != entry["sha256"]:
+                    raise ValueError(f"SDK target bytes differ: {entry['name']}")
     manifests = {}
     for function in scope["credited_exact_c"]:
         manifest_path = root / function["manifest"]

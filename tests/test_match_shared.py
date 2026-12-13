@@ -147,6 +147,26 @@ class MissionScopeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Overlapping mission"):
                 validate_mission_functions([first, dict(second, target_file=first["target_file"])])
 
+    def test_disjoint_code_scope_admits_only_wholly_contained_functions(self):
+        overlay, function, _ = mission_fixture()
+        overlay["file_size"] = 32
+        overlay["additional_code"] = [dict(overlay["code"], start="0x14", end="0x20")]
+        second = dict(function, name="second", target_file_offset="0x18")
+        with patch("overlay_progress.mission_scopes", return_value=(overlay,)), \
+                patch("overlay_progress.overlay_data_units", return_value=[]), \
+                patch("overlay_progress.mission_functions", return_value=[second]):
+            self.assertEqual(mission_function_scope(second), overlay)
+            for start, size in (("0xc", 4), ("0x8", 16), ("0x1c", 8)):
+                with self.subTest(start=start, size=size), self.assertRaises(ValueError):
+                    mission_function_scope(dict(second, target_file_offset=start, size=size))
+            code = [row for row in expected_overlay_units() if row["file"] == overlay["file"]
+                    and row["kind"] == "code"]
+            self.assertEqual([(row["file_offset"], row["size"], row["recovered"]) for row in code],
+                             [(4, 8, False), (20, 4, False), (24, 4, True), (28, 4, False)])
+            overlay["additional_code"][0]["start"] = "0x8"
+            with self.assertRaisesRegex(ValueError, "Invalid mission code interval"):
+                mission_function_scope(function)
+
     def test_report_partitions_once_per_module_without_crediting_gaps_or_ids(self):
         overlay, function, _ = mission_fixture()
         with patch("overlay_progress.mission_scopes", return_value=(overlay,)), \

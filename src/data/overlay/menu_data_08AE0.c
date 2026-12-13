@@ -1,4 +1,4 @@
-/* MENU.OVL .data file offset 0x08AE0-0x08FD8 (runtime 0x8014AC30, 1272 bytes), 67 object(s).
+/* MENU.OVL .data file offset 0x08AE0-0x08FD2 (runtime 0x8014AC30, 1266 bytes), 67 object(s).
  * Split at the addresses the overlay code references and at string literals. D_<address> names are
  * placeholders; <overlay>_<offset> label code addresses inside the overlay. Element types are storage
  * widths; the original declarations are not reconstructed. */
@@ -241,6 +241,4 @@ unsigned short D_8014B118 = 0x0840;
 unsigned short D_8014B11A = 0x0000;
 unsigned short D_8014B11C = 0x0000;
 unsigned short D_8014B11E = 0x0004;
-unsigned int D_8014B120[2] = {
-    0x00000001, 0x00000000,
-};
+unsigned short D_8014B120 = 1;

@@ -12,31 +12,64 @@ header bytes, and `0xCD` sector slack are excluded. The 20 arena archives share
 | --- | --- | --- | ---: | ---: | ---: |
 | `overlay_airbase` | `FOG/AIRBASE.FOG` | `[0x28, 0xD0)` | 168 | 168 | 1 |
 | `overlay_airbasex` | `FOG/AIRBASEX.FOG` | `[0x48, 0x2E8)` | 672 | 672 | 1 |
-| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xCC)` | 60 | 60 | 20 |
+| `overlay_arena1` | `FOG/ARENA01.FOG` | `[0x90, 0xFE8)` | 3928 | 3928 | 20 |
 | `overlay_bridge` | `FOG/BRIDGE.FOG` | `[0x28, 0xC0)` | 152 | 152 | 1 |
 | `overlay_chinboss` | `FOG/CHINBOSS.FOG` | `[0x28, 0xBC)` | 148 | 148 | 1 |
-| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0x304)` | 716 | 716 | 1 |
+| `overlay_colo` | `FOG/COLO.FOG` | `[0x38, 0xFA0)` (five separate ranges) | 3944 | 3944 | 1 |
 | `overlay_darkmuse` | `FOG/DARKMUSE.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
-| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x68C)` | 1588 | 1588 | 1 |
-| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 116 | 1 |
+| `overlay_disco` | `FOG/DISCO.FOG` | `[0x58, 0x1004)` | 4012 | 4012 | 1 |
+| `overlay_garage` | `FOG/GARAGE.FOG` | `[0x40, 0xFB0)` | 3952 | 3952 | 1 |
 | `overlay_gulag` | `FOG/MOVIE1.FOG` | `[0x28, 0x30)` | 8 | 8 | 3 |
 | `overlay_gulag2` | `FOG/GULAG2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
-| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x678)` | 1608 | 1608 | 1 |
-| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 92 | 1 |
+| `overlay_hway` | `FOG/HWAY.FOG` | `[0x30, 0x18F0)` | 6336 | 6336 | 1 |
+| `overlay_labs1` | `FOG/LABS1.FOG` | `[0x28, 0x258)` | 560 | 560 | 1 |
 | `overlay_labs2` | `FOG/LABS2.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
 | `overlay_moscow` | `FOG/MOSCOW.FOG` | `[0x28, 0xCC)` | 164 | 164 | 1 |
 | `overlay_moscow2` | `FOG/MOSCOW2.FOG` | `[0x28, 0x50)` | 40 | 40 | 1 |
-| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 304 | 1 |
-| `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x30)` | 8 | 8 | 1 |
-| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 844 | 1 |
-| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x528)` | 1232 | 1232 | 1 |
-| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 292 | 1 |
+| `overlay_moscow3` | `FOG/MOSCOW3.FOG` | `[0x28, 0x72C)` | 1796 | 1796 | 1 |
+| `overlay_slums` | `FOG/SLUMS.FOG` | `[0x28, 0x308)` | 736 | 736 | 1 |
+| `overlay_slums2` | `FOG/SLUMS2.FOG` | `[0x28, 0x4F8)` | 1232 | 1232 | 1 |
+| `overlay_train` | `FOG/TRAIN.FOG` | `[0x58, 0x1BB0)` | 7000 | 7000 | 1 |
+| `overlay_train2` | `FOG/TRAIN2.FOG` | `[0x38, 0x2B4)` | 636 | 636 | 1 |
 | `overlay_wreck` | `FOG/WRECK.FOG` | `[0x28, 0x194)` | 364 | 364 | 1 |
 
-**Total:** 15,128 reviewed code bytes and 88 ID bytes across 22 categories;
-8,600 source-matched code bytes and zero matched ID bytes. Each category has
+**Total:** 35,872 reviewed code bytes and 88 ID bytes across 22 categories;
+35,872 source-matched code bytes and 88 matched ID bytes. Three more
+initialized sections contribute 5,216 matched bytes. ARENA1 has 28 signed
+voice indices at +0xFE8. MOSCOW2 and MOSCOW3 share the C definition of
+a 121-vertex, 136-face fog mesh. Each complete 0x9F8-byte section has
+six independently linked pointers. The two prototype maps agree on all
+five symbol offsets. The mesh descriptor is referenced at +0x30 in
+MOSCOW2 and +0x6F8 in MOSCOW3. BSS and alignment remain excluded.
+ Each category has
 one four-byte identity word. Reviewed routines are partitioned separately;
 the remaining portions of these files are not included in the denominator.
+
+Round 140 closes the 2,872-byte gap in HWAY between +0x8E0 and
++0x1418 and adds the 728-byte door dispatcher in SLUMS.
+
+Round 139 fills both ARENA1 gaps with MultiPlayerDoDeath and
+MultiPlayerDamageRadius (2,100 bytes). The ten contiguous routines
+end at +0xFE8, immediately before the voice data.
+
+Round 138 adds five HWAY routines (1,856 bytes). The two groups
+are bounded by local calls and callback registrations.
+
+Round 137 adds seven ARENA1 routines (1,768 bytes) and four DISCO
+routines (2,424 bytes). The 20 identical ARENA1 copies count once.
+The 80-byte jump table at +0x40 comes from the linked read-only section
+of MultiPlayerWpnSnd. The build checks all 20 destinations against the
+function extent and compares the complete table to the retail bytes.
+This data unit has the same C owner as the code.
+
+Round 129 adds 18 individually verified TRAIN routines. Seven follow the path
+logic also seen in OBJ_HELI, two read motion state and four apply periodic
+offsets. Five handle helicopter movement and dispatch. MAIN class 106 binds
+the dispatcher at +0x954. Direct calls in TRAIN reach the other entries.
+
+Round 128 closes the last gap in the reviewed MOSCOW3 code. At +0x6EC,
+Moscow3Init registers the +0x600 callback that installs two NPC hooks and
+records light positions. Its 236 bytes exclude four bytes of assembler fill.
 
 The full file and interval SHA-256 hashes, sector positions, and all repeated
 instances are pinned in [`config/mission_overlay_scope.json`](../config/mission_overlay_scope.json).
@@ -61,9 +94,14 @@ boundaries need separate review before their bytes enter the denominator.
 `config/mission_overlay_functions.json` is the C ledger for these modules. The
 first source match was independently authored `SF2Mission_GarageSetFlagIfZero`,
 the complete 40-byte routine at GARAGE `[0x58C, 0x5B4)`. It extends that module's
-reviewed code scope by exactly 40 bytes. Its preceding 1,356 bytes still remain
-target-only. Other modules now have their own registered source matches;
-every mission ID remains uncredited.
+reviewed code scope by exactly 40 bytes. Later rounds matched the preceding 1,356 bytes as well.
+
+The four-byte identity at offset zero is registered separately in
+`config/overlay_data_objects.json`. Both prototype maps order the
+`$SN_OVL_title` sections identically. The retail TITLE word anchors
+`src/data/overlay/mission_ids.h` at 10. Each mission builds one enum-based
+word, checked against its canonical file and all repeated placements.
+The nominal link anchor does not establish a runtime address.
 
 A future row uses `scope: "mission_overlay"`, the canonical `MISSION/<ID>.OVL`
 `target_file`, complete `target_file_sha256`, file offset, size, target hash,
@@ -82,7 +120,20 @@ bytes and target hash checks remain unchanged. Actual-input matching additionall
 checks the complete module size/hash at its canonical extracted input path.
 `build_progress.py` still verifies both archives and all placements before matching
 and report generation. Only an exact source-built unit gets report credit; gaps
-and mission IDs remain target-only. Missions are never passed off as TITLE.
+remain target-only. Missions are never passed off as TITLE.
+
+## Additional initialized objects in round 146
+
+Fifteen source-built objects add 320 bytes across AIRBASEX, ARENA1,
+COLO, DISCO, GARAGE, HWAY, TRAIN and TRAIN2. The scope pins each range,
+its retail references and the matching prototype evidence. The two COLO
+shake vectors have separate names and extents in both maps. Both complete
+prototype pairs match the 32 retail bytes. The first has a prototype
+reference but no known surviving retail reference. Retail +0xB88 selects
+the second vector. HWAY's index is read at +0x15F4 before increment or
+reset. Its four-byte successor and the trailing words after both wind
+vectors remain unclaimed. The GARAGE path has two 12-byte records with
+internal padding. ARENA1 format strings end at their terminators.
 
 ## GARAGE zero-gated flag setter
 
@@ -124,6 +175,23 @@ Mode2/directory/full-file/interval checks and all existing report/compiler
 guards remain mandatory. No bytes from SF2's distinct native 140-byte
 gated-vector routine or its callee enter this scope or matched credit.
 
+## Sweep rounds 63–64
+
+Sweep round 63 adds 608 exact bytes for `SF2Mission_Moscow3ChooseLight`,
+`MOSCOW3.OVL` `[0x3A0,0x600)`. The same-module finish-init code constructs
+its address at offsets `0x618` and `0x61C` before calling `npcSetupHooks`
+at `0x634`. This is a static hook reference, not a recovered original
+symbol or ABI. The routine compares XZ distances to the four light records
+and conditionally retargets the actor and updates its flags. This does not
+change the mission scope or credit surrounding code or data.
+
+Round 64 adds `SF2Mission_Moscow3RestoreLightTarget`, MOSCOW3
+`[0x118,0x3A0)`. Finish-init loads its address into A1 at `0x610` and
+`0x614` for the same `npcSetupHooks` call. It handles timed actor-state
+updates, registers the light-destroyed callback, and restores the saved XZ
+target when the nearest-light hook moved it. The isolated object has eight
+zero alignment bytes after the routine; only the 648 retail bytes count.
+
 ## December 4 handoff integration
 
 Only `iMoscow3DamageDestroyedCallback`, MOSCOW3 `[0x28,0x118)`, adds mission
@@ -133,14 +201,44 @@ routine hashes are pinned in the function ledger and checked against the
 authenticated archive extraction. The routine's minimum pointer views are
 matching interfaces, not an original type, ownership, or callback-ABI claim.
 
-The other eight proposed mission routines remain unregistered and uncredited
-because complete emissions intersect retained allocations. Their source was
-published separately by `7aedd467` during verification and is retained unchanged;
-its presence in `src/recovered/` does not confer coverage. For example,
-GARAGE FirstAction emits 1,360 bytes for a 1,356-byte function, reaching four
-bytes into the existing flag setter. GARAGE ReferenceAction emits 1,504 bytes
-for 1,496 native bytes, overlapping the proposed destroyed callback; TRAIN2's
-344-byte callback emits 352 bytes into its existing initializer. These are
-not compiler nonmatches: their selected native bytes matched unchanged.
-Nevertheless no padding crop, source/profile retry, paired-function waiver,
-extra data credit, or whole-module completion is accepted.
+At that December 4 snapshot, six GARAGE routines remained unregistered and
+uncredited because their per-function linked `.text` extended into the next
+retail allocation. Their source was published by `7aedd467` but its presence
+in `src/recovered/` did not confer coverage. Subsequent verification under
+the December 6 unowned alignment-fill rule is recorded below.
+
+## December 10 TRAIN2 verification
+
+`iTrain2DamageDestroyedCallback` is now credited for the complete
+`TRAIN2.OVL` interval `[0x7C,0x1D4)` (344 bytes). The authored source from
+`7aedd467` emits exactly 344 bytes and matches every retail byte with the
+pinned `gcc-2.7.2-psx` profile. The earlier 352-byte trial emission reached
+into `Train2Init`; the verified PSX profile has no overlap. The matcher's
+default CDK profile also differs at one instruction. `Train2Init` references
+the callback at its nominal
+`0x8014B9CC` link anchor. The module hash and exact interval hash are pinned
+in the function ledger; the anchor remains an inferred address, not a runtime
+invocation claim.
+
+## December 10 SLUMS2 verification
+
+`iSlums2ParticleTimerCallback` is credited for the complete `SLUMS2.OVL`
+interval `[0x28,0x1AC)` (388 bytes). The unchanged authored source emits
+exactly 388 bytes with `gcc-2.7.2-psx` and matches every retail byte. The
+following `iSlums2FinishInit` begins exactly at `0x1AC`; no emitted bytes
+overlap it. The nominal link anchor is `0x8014B978`, qualified by the pinned
+module and interval hashes rather than a runtime callback-ABI claim.
+
+## December 10 GARAGE verification
+
+The six previously held GARAGE routines now reproduce all 3,836 retail bytes
+in their six complete code intervals. Together with the previously credited
+flag setter and initializer, this completes the reviewed `[0x40,0xFB0)` code
+scope at 3,952/3,952 bytes. Five isolated routine builds have 4, 8, 8, 12,
+and 4 bytes of zero-only GNU assembler alignment fill after their owned
+function sizes; the sixth has none. Each formerly held row carries an explicit
+`unowned_alignment_pad` declaration, verified by the matcher and audit per
+[`docs/BYTEMATCH.md`](BYTEMATCH.md). The fill bytes are not credited, and the
+native intervals, module hash, compiler profile, and link anchors are pinned
+in `config/mission_overlay_functions.json`. GARAGE's four-byte header ID
+is tracked separately as data.

@@ -53,6 +53,11 @@ def compile_object(row):
             os.replace(tmp, obj)
         return obj
     body = source_body(ROOT / row["source_path"], row["name"])
+    if "menu_language" in row:
+        from menu_variants import layout_prefix
+        body = layout_prefix(row) + body
+    if "title_line_offset" in row:
+        body = f"#define TITLE_LINE_OFFSET {row['title_line_offset']}\n" + body
     compiler = row.get("compiler", "gcc-2.7.2-cdk")
     pinned = json.loads((ROOT / "config/matching_toolchain.json").read_text(encoding="utf-8"))
     allowed = {pinned["gcc"]["version"],
@@ -103,6 +108,16 @@ def target_bytes(row, files):
     return data[offset:offset + row["size"]]
 
 
+def overlay_extent_matches(row, symbol, text, compiled):
+    """Require one complete allocation and only the expected assembler fill."""
+    from match_shared import alignment_pad_ok
+    size = row["size"]
+    return (symbol["size"] == size == len(compiled)
+            and text == compiled + bytes(-size % 16)
+            and ("unowned_alignment_pad" not in row
+                 or alignment_pad_ok(text, size, row["unowned_alignment_pad"])))
+
+
 def link(version, row, obj, files):
     from elf32 import function_bytes, read_elf, write_text_elf
     from match_shared import linker_script, rdata_address, rdata_bytes, rdata_matches, target_code
@@ -130,7 +145,14 @@ def link(version, row, obj, files):
     write_text_elf(directory / "base.elf", compiled, address, name)
     exact = (len(compiled) == row["size"] and sha(compiled) == row["target_sha256"]
              and (target is None or compiled == target))
-    if tables_at is not None:
+    if exact and row.get("scope", "main_core") != "main_core":
+        from match_shared import text_bytes
+        exact = overlay_extent_matches(row, symbols[0], text_bytes(elf_path), compiled)
+    if tables_at is not None and row.get("scope", "main_core") != "main_core":
+        from overlay_rdata import verify_link
+        if exact:
+            verify_link(row, elf_path, files[row["target_file"]] if files else None)
+    elif tables_at is not None:
         tables = rdata_matches(rdata_bytes(elf_path), row["rdata_sha256"])
         retail_tables = (None if not files or not tables
                          or row.get("scope", "main_core") != "main_core"
@@ -153,21 +175,33 @@ def load_files(manifest, directory):
     return files
 
 
+def object_key(row):
+    return json.dumps([row["name"], row["source_path"], row.get("compiler"),
+                       row.get("assembler_flags", []), row.get("menu_language"),
+                       row.get("title_line_offset")])
+
+
 def run(jobs, retail):
     """jobs: list of (manifest dict, input directory or None, output version)."""
     rows = {}
     for manifest, _, _ in jobs:
+        from menu_variants import validate_manifest
+        validate_manifest(manifest)
+        import title_variants
+        title_variants.validate_manifest(manifest)
+        from overlay_rdata import FIELDS, LAYOUTS, validate_layout
+        if any(r.get("scope", "main_core") != "main_core"
+               and (r["name"] in LAYOUTS or FIELDS.intersection(r)) for r in manifest["functions"]):
+            path = HERE / "scopes" / (manifest["version"] + ".json")
+            validate_layout(manifest, json.loads(path.read_text(encoding="utf-8")))
         for row in manifest["functions"]:
-            rows.setdefault(json.dumps([row["name"], row["source_path"], row.get("compiler"),
-                                        row.get("assembler_flags", [])]), row)
+            rows.setdefault(object_key(row), row)
     with ThreadPoolExecutor(JOBS) as pool:
         objects = dict(zip(rows, pool.map(compile_object, rows.values())))
     results = {}
     for manifest, directory, version in jobs:
         files = load_files(manifest, directory) if retail else None
-        keyed = [(row, objects[json.dumps([row["name"], row["source_path"], row.get("compiler"),
-                                           row.get("assembler_flags", [])])])
-                 for row in manifest["functions"]]
+        keyed = [(row, objects[object_key(row)]) for row in manifest["functions"]]
         with ThreadPoolExecutor(JOBS) as pool:
             out = list(pool.map(lambda item: link(version, item[0], item[1], files), keyed))
         result = {"version": version, "target_executable_sha256": manifest["target_executable_sha256"],
@@ -193,6 +227,8 @@ def main():
     parser.add_argument("--build", action="append", help="registry id or version (repeatable)")
     parser.add_argument("--manifest", help="explicit manifest (with --input and --version)")
     parser.add_argument("--input")
+    parser.add_argument("--images", type=Path, default=Path("local/build/pal-overlay-images"),
+                        help="directory of both BINs for each selected retail mission build")
     parser.add_argument("--version")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -217,6 +253,9 @@ def main():
     results = run(jobs, args.retail)
     if not args.manifest and not all(r["exact"] for res in results.values() for r in res["functions"]):
         raise SystemExit(1)
+    if not args.manifest:
+        from mission_matches import verify
+        verify([b for b in registry["builds"] if b["version"] in results], args.retail, ROOT / args.images)
 
 
 if __name__ == "__main__":

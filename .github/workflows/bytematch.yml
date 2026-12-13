@@ -14,7 +14,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PS1 assembler and linker
-        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+        # The runner's Microsoft package source can return 403; these packages
+        # come from Ubuntu, so update only the stock Ubuntu source.
+        run: |
+          sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          sudo apt-get install -y -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- cpp binutils-mipsel-linux-gnu
       - name: Validate matching tool guards
         run: python -m unittest discover -s tests
       - name: Rebuild shared SF1/SF2 routines from C
@@ -24,6 +28,8 @@ jobs:
       - name: Rebuild SF2 overlay routines from C
         run: |
           python tools/match_shared.py --verify --manifest config/overlay_functions.json
+          python tools/match_shared.py --verify --manifest config/movie_sdk_c.json
+          python tools/match_shared.py --verify --manifest config/movie_sdk_asm.json
           python tools/match_shared.py --verify --manifest config/mission_overlay_functions.json
       - name: Rebuild TITLE mode data from C
         run: python tools/match_title_modes.py --verify
@@ -109,7 +115,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PS1 assembler and linker
-        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+        run: |
+          sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          sudo apt-get install -y -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- cpp binutils-mipsel-linux-gnu
       - name: Rebuild ${{ matrix.version }} routines from C at regional addresses
         run: python regional/verify.py --build ${{ matrix.version }}
       - name: Validate ${{ matrix.version }} report and provenance
@@ -119,4 +127,10 @@ jobs:
         with:
           name: ${{ matrix.version }}_report
           path: local/build/bytematch/${{ matrix.version }}/report.json
+          if-no-files-found: error
+      - name: Upload overlay scope provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_overlay_scope
+          path: local/build/bytematch/${{ matrix.version }}/overlay_scope.json
           if-no-files-found: error
