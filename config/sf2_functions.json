@@ -47013,6 +47013,38 @@
         "bytes": 12,
         "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function (the former layout hold on this address)."
       }
+    },
+    {
+      "name": "DamageGobjCAS",
+      "scope": "main_core",
+      "address": "0x8008A5FC",
+      "size": 2288,
+      "target_sha256": "aee602c1c027ee98e22f81f0fbbc2e8c593a7e54f602ab006f642af3c90544da",
+      "source_path": "src/recovered/sf2_claude_main_forced_r30.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80134AC0": "0x80134AC0",
+        "DamageGobjCAS2": "0x800894A4",
+        "ParticleDamageDelay": "0x8006DE84",
+        "ParticleTracer": "0x8006EFE0",
+        "SniperGetTarget": "0x80048F30",
+        "SniperGetTargetHighVelocity": "0x80049020",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iDamageGetDir": "0x80087D70",
+        "iDamagePacketAlloc": "0x80087A58",
+        "particleTaserState": "0x8011F7C4",
+        "rand": "0x800F41F0",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "duplicate_extern_alias"
+      ],
+      "evidence": "SYPHON.MAP (PSRM0135.10) name DamageGobjCAS in the Damage family order (prototype 0x80088F14, 2148 B); SF1 calls it DamageGobjCAS. Fresh C rebuilds all 2288 retail bytes with gcc-2.7.2-psx (default flags). FORCED (flagged forced_match): one duplicate extern alias of the hit point used as one call argument; natural form 570/572 words. Keys: gGobjArray[id], full BIT_ARRAY_TEST statement-expression, per-arm hit stores (retail's shared store block is cross-jumping), from declared before aimed (spill slots 0x30/0x38), aimed = 0 after the iDamageGetDir call."
     }
   ]
 }
