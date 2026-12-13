@@ -29856,6 +29856,33 @@
       "evidence": "January SYPHON.MAP names EGSGeometry_GetBoundingBox at 0x80028858; relocation-masked prototype body maps uniquely to retail 0x80028864. Function and referenced global names are the MAP's original names. Authored C rebuilds all 404 retail bytes."
     },
     {
+      "name": "iGameCameraSetMode",
+      "scope": "main_core",
+      "address": "0x80031A78",
+      "size": 2816,
+      "target_sha256": "0650df7845229179e8cd2c7d5a9952197c956adf4ae878f65c38d13214d97970",
+      "source_path": "src/recovered/game_camera_set_mode_internal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "rdata_address": "0x8010942C",
+      "rdata_sha256": "b7cac22d464143a939b4ce17312cad216cc27fa7bd8850f0c851992c0a8bcd80",
+      "linker_symbols": {
+        "cameraZero": "0x8010940C",
+        "CameraSetMoveValue": "0x8002F0F8",
+        "iGameCameraGetAdditionalYOffsetDuringHang": "0x800319E8",
+        "EGSFrameSetPosition": "0x80025130",
+        "CameraSetTarget": "0x8002F208",
+        "iGameCameraResetFrameInfo": "0x8003191C",
+        "gameCameraSetFollowSpringiness": "0x800360C8",
+        "gameCameraSetFollowMaxAcceleration": "0x80036358",
+        "gameCameraSetFollowMaxVelocity": "0x80036524",
+        "GameCameraRequestCut": "0x8003584C"
+      },
+      "sf2_prototype_address": "0x80031D78",
+      "sf2_prototype_size": 2816,
+      "evidence": "January SYPHON.MAP places this same-sized allocation after iGameCameraGetAdditionalYOffsetDuringHang and before iGameCameraSetModeParams. GameCameraSetMode calls the start at 0x80032AEC on both US discs; no external direct entries into the interior. C with one inline stack address reload; the 15-entry switch table matches independently without additional data credit."
+    },
+    {
       "name": "iGameCameraSetModeParams",
       "scope": "main_core",
       "address": "0x80032578",
@@ -41727,7 +41754,7 @@
         "iGameCameraFindFirstFixedCamWithMatchingCameraMode": "0x80036C40",
         "iGameCameraHandleFixedCam": "0x80036D24",
         "iGameCameraSetModeParams": "0x80032578",
-        "sf_func_80031A78": "0x80031A78",
+        "iGameCameraSetMode": "0x80031A78",
         "_gp": "0x8011EC64"
       },
       "evidence": "Existing SF2 rows already link GameCameraSetMode at 0x8003270C. Bulk sweep twin stage: seeded from the SF1 GameCameraSetMode area and rewritten against the SF2 body. Plain gcc-2.7.2-psx. The allocation gate passes. Masked PsyQ 4.4 library scan: not SDK code."
