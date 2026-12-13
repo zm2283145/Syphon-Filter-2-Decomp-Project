@@ -36237,6 +36237,30 @@
       "source_provenance": "main-b SF2 round 8; SYPHON.MAP name"
     },
     {
+      "name": "iCollisionGetNormalAndTangentForces",
+      "scope": "main_core",
+      "address": "0x80094E7C",
+      "size": 3288,
+      "target_sha256": "63e8a4cb4814baf9f8394960fbbe96fdad9da4a320786fb927e824b33707e81c",
+      "source_path": "src/recovered/collision_normal_and_tangent_forces.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "forceBasis": "0x80134EA8",
+        "forceWeights": "0x80134EE8",
+        "OuterProduct12": "0x800F10AC",
+        "EGSMathFIXDiv": "0x80010698",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "EGSMathINT_SolveLinear2VectorEquationForParameters": "0x80023CF0",
+        "EGSMathINT_SolveLinear3VectorEquationForParameters": "0x80023E34"
+      },
+      "sf2_prototype_address": "0x80093168",
+      "sf2_prototype_size": 3288,
+      "evidence": "January SYPHON.MAP names this same-sized interval between CollisionGobjRegisterShake and iCollisionGobjGetRelativeVelocityAndRelativeForce. Both US discs have a single direct call from CollisionPhysicsGobj_DetectorMotion at 0x80096E70 and no interior entries. C uses fixed register lifetimes and an empty constraint for the loop-carried stack slots."
+    },
+    {
       "name": "iCollisionGobjGetRelativeVelocityAndRelativeForce",
       "scope": "main_core",
       "address": "0x80095B54",

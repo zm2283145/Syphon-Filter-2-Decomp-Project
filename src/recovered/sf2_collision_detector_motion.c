@@ -5,7 +5,7 @@ int32_t CollisionPhysicsGobj_DetectorMotion(uint8_t *gobj, int32_t unused,
 {
     extern int32_t iCollisionGobjGetRelativeVelocityAndRelativeForce(uint8_t *, uint8_t *, int32_t *, int32_t *);
     extern void iCollisionPhysicsGobjGetPush(uint8_t *, uint8_t *, int32_t *, int32_t *);
-    extern void iCollisionGetNormalAndTangentForces(int32_t *, int32_t *, SfLosVector *, int32_t *, uint8_t **, int32_t *);
+    extern int iCollisionGetNormalAndTangentForces(int32_t *, int32_t *, SfLosVector *, int32_t *, uint8_t **, int32_t *);
     extern void iCollisionPhysicsVectorProjectOnFaces(int32_t *, uint8_t **, int32_t, SfLosVector *, int32_t *, int32_t *);
     extern int32_t iCollisionPhysicsFaceGetFrictionForceValue(uint8_t *, int32_t *);
     extern int32_t iCollisionPhysicsGetKineticFrictionForce(int32_t *, int32_t, int32_t *);
