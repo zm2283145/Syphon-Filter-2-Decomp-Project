@@ -47013,6 +47013,44 @@
         "bytes": 12,
         "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function (the former layout hold on this address)."
       }
+    },
+    {
+      "name": "DamageRadius",
+      "scope": "main_core",
+      "address": "0x8008BC60",
+      "size": 2072,
+      "target_sha256": "9c90d3367234b8766c42c8328ba2fb820b6625fc2e2a50f54fda77d1d7f40bd3",
+      "source_path": "src/recovered/sf2_claude_main_b_forced_r2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "D_8011F68C": "0x8011F68C",
+        "D_8011FA4C": "0x8011FA4C",
+        "D_801348D8": "0x801348D8",
+        "DamageGOBJ": "0x8008B484",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "NPCPutFireOnNPCMove": "0x80079780",
+        "_LOSPoint2Point": "0x800570A0",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "losEndPointZ": "0x8011F960",
+        "losHitsSorted": "0x801357FC",
+        "losSortedCount": "0x8011F940",
+        "mLosOverride": "0x801348CC",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "register_hint",
+        "empty_asm_keep_live",
+        "shaping_local"
+      ],
+      "evidence": "SYPHON.MAP (two prototypes) name DamageRadius at the same position in the Damage family; callers in main already link 0x8008BC60 as DamageRadius. Fresh C (guide: the overlay MultiPlayerDamageRadius in mission_arena1_death.c) rebuilds all 2072 retail bytes with gcc-2.7.2-psx and --expand-div. FORCED (flagged forced_match): one register hint ($2 on a block-local index offset), one empty volatile asm with that offset as input, and the offset as a shaping local; natural form 2068 B / 0.999 (only stop = 0 scheduled into the gGobjArray load delay). Key natural findings: the blocking-gobj test as a file-scope inline (raises the loop insn count so loop.c leaves lui 0x80000 inside the LOS loop as retail), ppt = &pt after the if/else."
     }
   ]
 }
