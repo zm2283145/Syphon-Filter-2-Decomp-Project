@@ -17,8 +17,8 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the embedded player-animation HOG archive at
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
 the 96-byte runtime-written particle code slot and 12 bytes of display globals. The main-code denominator is
-therefore **835,268 bytes**. Pinned builds reproduce **728,532 main-code bytes**
-(about **87.221%**), with authored C, original hand-written assembly, and
+therefore **835,268 bytes**. Pinned builds reproduce **736,740 main-code bytes**
+(about **88.204%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. All **287,500 scoped overlay code bytes**
 match across the shared overlays, partial mission scopes and BNR modules.
@@ -73,7 +73,7 @@ matched as assembly sources under `src/asm/` (one routine per file, with labels,
 SYPHON.MAP names). Their ledger rows carry `hand_written_assembly: true` and a per-routine
 `hand_written_evidence`, take no compiler or assembler settings, and are assembled with GNU as
 (`-march=r3000 -mabi=32 -EL -no-pad-sections`), then linked and verified exactly like C. They
-count in `main_code` and also form the `main_asm` view (**34,620 bytes**).
+count in `main_code` and also form the `main_asm` view (**36,048 bytes**).
 Subtracting this view from `main_code` leaves non-assembly matches, including
 the separately identified SDK-library credit; it is not an authored-C-only
 total. Anything that looks compiled must be matched in C instead.
@@ -115,6 +115,24 @@ follows. The flag does not relax SDK exclusion, the no-forcing rule, identity or
 ownership disputes, or holds recorded for any other reason. If a whole-allocation
 exact grouping is found later, it replaces the flag. Rows without the flag are
 built and checked as before.
+
+## Forced matches (flagged rows)
+
+By the owner's decision of 2026-12-13, a routine that matches only with a
+last-resort construct (an extra register hint, an empty asm barrier, a shaping
+or dummy local, `volatile`, a duplicate extern or alias, hand-computed offset
+arithmetic, or a dummy call argument) may be credited when its row carries
+
+```json
+"forced_match": ["register hint", "..."]
+```
+
+and its source has a `/* FORCED: ... */` comment. The bytes stay in their
+normal categories; `python tools/forced_matches.py` sums the flagged rows so
+progress reports state clean C and forced C separately. Inline asm that emits
+real instructions, data blobs, and anything that breaks whole-allocation
+exactness, library containment or a hold remain excluded. Rows credited before
+this decision are not relabelled.
 
 ## Main-code exclusions
 

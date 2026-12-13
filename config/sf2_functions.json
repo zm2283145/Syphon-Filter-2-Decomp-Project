@@ -46951,6 +46951,70 @@
       "evidence": "MAIN 0x80047650, 852 bytes. SF2 prototype SYPHON.MAP attests ObjectSetLightState; owned caller and neighboring ObjectSetSectorLighting corroborate placement. Whole-allocation gate passes with one retail reference and no interior entry. SF1-authored, SF3-adapted object lighting control flow matches SF2 retail after mapping calls and globals and using the SF2 player render pointer at +0xE0 instead of SF3 +0xF8. Exact SF2 retail match under gcc-2.7.2-psx with listed flags."
     },
     {
+      "name": "SniperCheckLOS",
+      "scope": "main_core",
+      "address": "0x80049940",
+      "size": 1808,
+      "target_sha256": "d0fa64c597f586a8f81da326c20d7d92924be327505b9c71aafa183a231e3c14",
+      "source_path": "src/recovered/sf2_claude_main_r29.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AnimateGobjRequestAim": "0x800A0768",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "SniperCheckHits": "0x800490B8",
+        "SniperModeHasScope": "0x8004AB8C",
+        "TextIsStringShowing": "0x800A7258",
+        "TextRemoveString": "0x800A716C",
+        "_LOSPointAlongAngleDirectionYXZ": "0x80057540",
+        "_LOSPointAlongDirection": "0x80057480",
+        "camera": "0x8011F770",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iSniperGetLOSPoint_800497A8": "0x800497A8",
+        "losBlocker": "0x8011F930",
+        "losWindowArray": "0x801360C0",
+        "losWindowCount": "0x8011F938",
+        "losWindowHits": "0x80135FCC",
+        "_gp": "0x8011EC64"
+      },
+      "evidence": "PSRM0135.10 SYPHON.MAP name SniperCheckLOS (masked-body similarity 0.707, prototype 0x80049428, 1924 B); SF1 and SF3 call it SniperCheckLOS; main's SniperCheckHits row records its single caller at 0x80049C68 inside this routine. Fresh C rebuilds all 1808 retail bytes with gcc-2.7.2-psx (default flags); gate PASS (refs=1); not SDK (4/452 LIBHMD); not held. No register hints, no inline asm, no volatile. File-scope inline helpers SlIsObj/SlId and local typedefs sit on the function's header line."
+    },
+    {
+      "name": "EGSDisplaySortHMD",
+      "scope": "main_core",
+      "address": "0x8001ADA4",
+      "size": 1428,
+      "target_sha256": "4db384d840d5297dd78ca9d9e3c76e1108145fb36a69454080ce443be1a8b0cf",
+      "source_path": "src/asm/egs_display_sort_hmd.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE_SP": "0x8001AAE8"
+      },
+      "map_name": "EGSDisplaySortHMD",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "SF2 retail [0x8001ADA4,0x8001B338) (1,428 B) assembles and links byte-exact at the SF2 address from src/asm/egs_display_sort_hmd.s. Retail bytes carry 13 trapping add/addi/sub (incl. two neg) that gcc 2.7.2 never emits for C, $at used as a working register (srl $at at 0x8001B1D4; slti/slt $at branch macros; lui $at scratchpad macros), 56 GTE transfers/commands, and 152 bytes of branch targets placed after the only jr $ra (0x8001B298). SF1 and SF3 match the same routine as hand-written assembly.",
+      "source_provenance": "SYPHON.MAP (January 17) EGSDisplaySortHMD 0x8001A8E8 to EGSDisplayFixupMPC 0x8001AE7C = 1,428 bytes, equal to the retail allocation; the following 72 bytes are the separately credited C routine EGSDisplayFixupMPC (0x8001B338). Converted from the retail disassembly by the Claude MAIN matcher (claude/sf2-match-main 6499940e, 1,500-byte form) and trimmed to the routine's own allocation. Formerly the closed HMD hold (HMD188, intersection with EGSDisplayFixupMPC); reopened by the owner 2026-12-13 for hand-written assembly credit. Assembly credit only."
+    },
+    {
+      "name": "iMovementGobjUpdateCollisionLowestFrame",
+      "scope": "main_core",
+      "address": "0x80066CD4",
+      "size": 612,
+      "target_sha256": "ff4f0c3cb53c4ddc777d4c2caf1194419caef607042fd7b1a21c40405c4bbe2b",
+      "source_path": "src/recovered/sf2_i_movement_gobj_update_collision_lowest_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_ValueLimitMagnitude": "0x80023E8C"
+      },
+      "sf2_prototype_address": "0x800663f4",
+      "sf2_prototype_size": 612,
+      "evidence": "January SYPHON.MAP names iMovementGobjUpdateCollisionLowestFrame at 0x800663f4 (612 bytes); relocation-masked prototype body maps uniquely to retail 0x80066CD4. Whole allocation [0x80066CD4,0x80066F38): iMovementFindGobjOnList (0x80066C90, 68) ends at its entry and iMovementGobjUpdateExtendedBodyInfo (0x80066F38) begins at its end; called by iMovementGobjUpdateExtendedBodyInfo. Plain gcc-2.7.2-psx C with no flags or hints rebuilds all 612 retail bytes. The bone loop copies each bone matrix translation (+20/+24/+28) into the stack vector, as retail does at 0x80066D68-0x80066D94 and 0x80066DB4-0x80066DE0 (lw/sw of all three words to 16/20/24(sp)), before mirroring Y. Formerly a closed layout hold (older padded allocations reached into its prologue); reopened by the owner 2026-12-13 after the production build stopped section padding. Authored by the Claude main-a matcher (9104bea9), EGSMath_ValueLimitMagnitude declared plainly.",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "GNU as pads standalone .text to 16 bytes; twelve zero bytes are outside the credited retail function (the former layout hold on this address)."
+      }
+    },
+    {
       "name": "DamageRadius",
       "scope": "main_core",
       "address": "0x8008BC60",
@@ -46987,6 +47051,38 @@
         "shaping_local"
       ],
       "evidence": "SYPHON.MAP (two prototypes) name DamageRadius at the same position in the Damage family; callers in main already link 0x8008BC60 as DamageRadius. Fresh C (guide: the overlay MultiPlayerDamageRadius in mission_arena1_death.c) rebuilds all 2072 retail bytes with gcc-2.7.2-psx and --expand-div. FORCED (flagged forced_match): one register hint ($2 on a block-local index offset), one empty volatile asm with that offset as input, and the offset as a shaping local; natural form 2068 B / 0.999 (only stop = 0 scheduled into the gGobjArray load delay). Key natural findings: the blocking-gobj test as a file-scope inline (raises the loop insn count so loop.c leaves lui 0x80000 inside the LOS loop as retail), ppt = &pt after the if/else."
+    },
+    {
+      "name": "DamageGobjCAS",
+      "scope": "main_core",
+      "address": "0x8008A5FC",
+      "size": 2288,
+      "target_sha256": "aee602c1c027ee98e22f81f0fbbc2e8c593a7e54f602ab006f642af3c90544da",
+      "source_path": "src/recovered/sf2_claude_main_forced_r30.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80134AC0": "0x80134AC0",
+        "DamageGobjCAS2": "0x800894A4",
+        "ParticleDamageDelay": "0x8006DE84",
+        "ParticleTracer": "0x8006EFE0",
+        "SniperGetTarget": "0x80048F30",
+        "SniperGetTargetHighVelocity": "0x80049020",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iDamageGetDir": "0x80087D70",
+        "iDamagePacketAlloc": "0x80087A58",
+        "particleTaserState": "0x8011F7C4",
+        "rand": "0x800F41F0",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "duplicate_extern_alias"
+      ],
+      "evidence": "SYPHON.MAP (PSRM0135.10) name DamageGobjCAS in the Damage family order (prototype 0x80088F14, 2148 B); SF1 calls it DamageGobjCAS. Fresh C rebuilds all 2288 retail bytes with gcc-2.7.2-psx (default flags). FORCED (flagged forced_match): one duplicate extern alias of the hit point used as one call argument; natural form 570/572 words. Keys: gGobjArray[id], full BIT_ARRAY_TEST statement-expression, per-arm hit stores (retail's shared store block is cross-jumping), from declared before aimed (spill slots 0x30/0x38), aimed = 0 after the iDamageGetDir call."
     }
   ]
 }
