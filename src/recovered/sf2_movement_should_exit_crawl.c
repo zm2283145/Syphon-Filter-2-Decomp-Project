@@ -1,6 +1,6 @@
 #include "sf/recovered.h"
 
-int32_t iMovementGobjShouldExitCrawl(uint8_t *gobj)
+int32_t iMovementGobjShouldExitCrawl(uint8_t *gobj, uint8_t *movement)
 {
     typedef struct {
         int32_t x, y, z, pad;
@@ -33,6 +33,7 @@ int32_t iMovementGobjShouldExitCrawl(uint8_t *gobj)
     register FaceNode *node __asm__("$16");
     register Point *vertices __asm__("$17");
 #define READ_PTR(ptr, off) (*(uint8_t **)((ptr) + (off)))
+    (void)movement;
     __asm__ ("" : "=r"(object) : "0"(object));
     flags = *(uintptr_t *)(object + 16);
     tag = flags & 3;

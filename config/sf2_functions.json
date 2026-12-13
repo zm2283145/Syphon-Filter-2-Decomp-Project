@@ -1251,7 +1251,35 @@
         "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028380"
       },
       "sf2_prototype_address": "0x800692DC",
-      "evidence": "January SYPHON.MAP places this function 736 bytes before iMovementGobjUpdateCASAfterDisplay, whose retail call at 0x8006A4D4 targets 0x80069BD4. Independently authored C relinks all 736 bytes; the following update through 0x8006A7E4 remains target-only."
+      "evidence": "January SYPHON.MAP places this function 736 bytes before iMovementGobjUpdateCASAfterDisplay, whose retail call at 0x8006A4D4 targets 0x80069BD4. The caller passes the movement pointer in a1; the callee ignores it. Independently authored C relinks all 736 bytes."
+    },
+    {
+      "name": "iMovementGobjUpdateCASAfterDisplay",
+      "scope": "main_core",
+      "address": "0x80069EB4",
+      "size": 2352,
+      "target_sha256": "b68123c7b11ce087742a395b587d5b8c56eec69e8c1599c64c682e8c42343051",
+      "source_path": "src/recovered/sf2_movement_update_cas_after_display.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8012A574": "0x8012A574",
+        "D_8012AAD0": "0x8012AAD0",
+        "D_8011F658": "0x8011F658",
+        "particleTaserState": "0x8011F7C4",
+        "PlayerResetWeaponMode": "0x80041C60",
+        "PlayerCleanupBeforeNastiness": "0x8003A44C",
+        "LevelGameOverMsg": "0x8002D964",
+        "CASRequestAction": "0x80042CF4",
+        "FriendlyGobjEdgeProcess": "0x800BDD58",
+        "iMovementGobjShouldExitCrawl": "0x80069BD4",
+        "ParticleFire": "0x80070804",
+        "EGSDisplayQueueInterrupt": "0x80013610",
+        "imovementGobjIsFrozen": "0x800685B0"
+      },
+      "sf2_prototype_address": "0x800695BC",
+      "sf2_prototype_size": 2176,
+      "evidence": "January SYPHON.MAP places this update between iMovementGobjShouldExitCrawl and iMovementGobjUpdateCASBeforeDisplay. Both retail discs have the same longer allocation with a single direct call from iMovementUpdateLoop0_1 at 0x800689BC and no interior entry. The inline tagged-bit helper uses an empty input constraint, not emitted assembly."
     },
     {
       "name": "playerWeaponActionUpdate",
