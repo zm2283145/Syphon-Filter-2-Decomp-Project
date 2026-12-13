@@ -1028,7 +1028,7 @@
         "joyUpdateRetreat": "0x80054464",
         "joyUpdate51B04": "0x80051B04",
         "joyUpdate523F4": "0x800523F4",
-        "joyUpdate54624": "0x80054624",
+        "iJoystickUpdateMovementDirection": "0x80054624",
         "joyUpdateFlight": "0x80054188",
         "joyLongJump": "0x80054F4C",
         "joyWallCollision": "0x800B8910",
@@ -44358,6 +44358,36 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "PSRM0135.10 SYPHON.MAP name iTargetGobjGetRandomNearbyPoint (prototype 0x8004e210, exact masked-body match). Rebuilds all 932 retail bytes with gcc-2.7.2-psx --expand-div; gate PASS; not SDK (6/233); not held."
+    },
+    {
+      "name": "iJoystickUpdateMovementDirection",
+      "scope": "main_core",
+      "address": "0x80054624",
+      "size": 2344,
+      "target_sha256": "8c58eadbdb8e569435e117d73338ff13ec3cdd0999da8a7fbfb19a83f527374b",
+      "source_path": "src/recovered/sf2_joystick_update_movement_direction.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012A574",
+        "gOtherPlayerInfo": "0x8012AAD0",
+        "statusTable": "0x8012F630",
+        "gameObjectsInfo": "0x8011EEF8",
+        "D_8010A400": "0x8010A400",
+        "memset": "0x800F4190",
+        "RotMatrixYXZ": "0x800F6B68",
+        "iJoystickGobjShouldAllowTurning": "0x80050B90",
+        "GameCameraGetDirectionToTarget": "0x800332A8",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F10AC",
+        "ApplyMatrixLV": "0x800F0F4C",
+        "JoystickIsDirInputDeactivated": "0x8005019C",
+        "EGSGeometry_VectorProjectOnPlane": "0x80027E9C"
+      },
+      "sf2_prototype_address": "0x80053EEC",
+      "sf2_prototype_size": 2344,
+      "evidence": "January SYPHON.MAP places this interval between iJoystickUpdateRetreatState and iJoystickHandleLongJump. The sole direct caller is iJoystickHandleDirectionalInput at retail 0x800556D8 on both discs; no interior entries. C uses a compiler-addressed inline matrix address reload and an empty constraint for the dot-product spill."
     },
     {
       "name": "iJoystickHandleLongJump",

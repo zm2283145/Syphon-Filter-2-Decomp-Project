@@ -37,7 +37,7 @@ void iJoystickHandleDirectionalInput(uint8_t *object, const uint8_t *input)
     extern void joyUpdateRetreat(uint8_t *);
     extern void joyUpdate51B04(uint8_t *);
     extern void joyUpdate523F4(uint8_t *);
-    extern void joyUpdate54624(uint8_t *);
+    extern void iJoystickUpdateMovementDirection(uint8_t *);
     extern void joyUpdateFlight(uint8_t *);
     extern void joyLongJump(uint8_t *);
     extern void joyWallCollision(uint8_t *);
@@ -336,7 +336,7 @@ select_z:
     joyUpdateRetreat(gobj);
     joyUpdate51B04(gobj);
     joyUpdate523F4(gobj);
-    joyUpdate54624(gobj);
+    iJoystickUpdateMovementDirection(gobj);
     joyUpdateFlight(gobj);
     joyLongJump(gobj);
     joyWallCollision(gobj);
