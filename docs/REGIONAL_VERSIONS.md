@@ -1,5 +1,10 @@
 # Regional SF2 builds
 
+> **Regional CI paused (2026-12-13).** By the owner's decision the nine regional jobs in
+> `.github/workflows/bytematch.yml` run only on manual dispatch (`workflow_dispatch`) while
+> matching focuses on the US version. Regional code, configs and committed reports are
+> unchanged; re-enable by restoring the push trigger (remove the job's `if:`).
+
 The US retail build (`SCUS_944.51_MAIN`, see [BYTEMATCH.md](BYTEMATCH.md)) remains
 the matching target for new work. Every other retail release is tracked as its
 own ByteMatch version under `regional/`, kept outside the US report's source
