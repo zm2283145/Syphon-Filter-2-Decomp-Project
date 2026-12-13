@@ -56,7 +56,7 @@ void func_8003F190(int32_t p);
 void func_800B5AF8(void);
 void func_800B6AE0(int32_t a, int32_t b);
 void func_8005DC60(void);
-void func_800357D4(int32_t p);
+void GameCameraUpdateShakeBeforeDisplay(uint8_t *camera);
 void func_80031A48(void);
 void func_800B1F94(void);
 
@@ -143,9 +143,9 @@ void func_800B1F94(void);
     }
     SF_SCRATCHPAD_CALL(func_8005DC60());
     SF_SCRATCHPAD_ENTER();
-    func_800357D4(D_8012D894[0]);
+    GameCameraUpdateShakeBeforeDisplay((uint8_t *)D_8012D894[0]);
     if (D_80122374 != 0)
-        func_800357D4(D_8012DE28[0]);
+        GameCameraUpdateShakeBeforeDisplay((uint8_t *)D_8012DE28[0]);
     SF_SCRATCHPAD_LEAVE();
     SF_SCRATCHPAD_CALL(func_80031A48());
     SF_SCRATCHPAD_CALL(func_800B1F94());
