@@ -47083,6 +47083,57 @@
         "duplicate_extern_alias"
       ],
       "evidence": "SYPHON.MAP (PSRM0135.10) name DamageGobjCAS in the Damage family order (prototype 0x80088F14, 2148 B); SF1 calls it DamageGobjCAS. Fresh C rebuilds all 2288 retail bytes with gcc-2.7.2-psx (default flags). FORCED (flagged forced_match): one duplicate extern alias of the hit point used as one call argument; natural form 570/572 words. Keys: gGobjArray[id], full BIT_ARRAY_TEST statement-expression, per-arm hit stores (retail's shared store block is cross-jumping), from declared before aimed (spill slots 0x30/0x38), aimed = 0 after the iDamageGetDir call."
+    },
+    {
+      "name": "iDamageShowParticle",
+      "scope": "main_core",
+      "address": "0x80088130",
+      "size": 4456,
+      "target_sha256": "19abea74e188a0d8ba3c795604084309086920020b69587eb1d4a41a2a6ecc69",
+      "source_path": "src/recovered/sf2_claude_main_b_r3.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,gMultiPlayerFlag,D_8011F68C,gSysInfo,D_8010A964"
+      ],
+      "linker_symbols": {
+        "D_8010A964": "0x8010A964",
+        "D_8011F19C": "0x8011F19C",
+        "D_8011F68C": "0x8011F68C",
+        "D_8011F8EC": "0x8011F8EC",
+        "EGSCollideGetTransformedBox": "0x8008EE30",
+        "EGSGeometry_GetBoundingBox": "0x80028864",
+        "NPCSoundGobj": "0x80078AC8",
+        "ObjectGetTransformedBoundingBox": "0x800441B0",
+        "ParticleGlassPaneCeiling": "0x80073C54",
+        "ParticleGlassPaneWall": "0x80073430",
+        "ParticleGlassPoint": "0x80072478",
+        "ParticleHitDirt": "0x80071D94",
+        "ParticleHitFlakJacket": "0x8006FC54",
+        "ParticleHitSnow": "0x80071C6C",
+        "ParticleHitWall": "0x80071AA4",
+        "ParticleSparkShowerTime": "0x800720FC",
+        "ParticleSparkSphere": "0x800721E4",
+        "ParticleSplash": "0x800722C0",
+        "ParticleWood": "0x80072370",
+        "SysPlaySong": "0x8008D21C",
+        "WhichBoneIsHit": "0x80087DEC",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iDamageShowParticleGlassSpark": "0x800880C8",
+        "particleMakeMask": "0x80072DA0",
+        "rand": "0x800F41F0",
+        "sf_func_800162A8": "0x800162A8",
+        "sf_func_8006F870": "0x8006F870",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "rdata_address": "0x8010A9A4",
+      "rdata_sha256": "b33d1e7f9ad8b5e4a0d39bccf4310d8d63d0a94def7c4f39ee7ba0ac4ed18bb1",
+      "evidence": "SYPHON.MAP (disc8_1 prototype) name at the same position in the Damage family (prototype 0x80086AC0, 4,420 B); main rows already link iDamageShowParticleGlassSpark 0x800880C8 just before it and the 0x80089298 setter row right after it. Fresh C rebuilds all 4,456 retail bytes and the 96-byte jump table at 0x8010A9A4 with gcc-2.7.2-psx, --dont-force-G0 and --absolute-externs for the lui-addressed small globals. No forcing constructs."
     }
   ]
 }
