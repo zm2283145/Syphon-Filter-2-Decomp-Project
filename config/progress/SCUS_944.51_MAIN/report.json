@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 91.22455,
+    "fuzzy_match_percent": 91.8822,
     "total_code": "1122768",
-    "matched_code": "1024240",
-    "matched_code_percent": 91.22455,
+    "matched_code": "1031624",
+    "matched_code_percent": 91.8822,
     "total_data": "212901",
     "matched_data": "212895",
     "matched_data_percent": 99.99718,
     "total_functions": 3152,
-    "matched_functions": 3106,
-    "matched_functions_percent": 98.54061,
-    "total_units": 3433
+    "matched_functions": 3109,
+    "matched_functions_percent": 98.63579,
+    "total_units": 3435
   },
   "units": [
     {
@@ -13531,11 +13531,16 @@
       }
     },
     {
-      "name": "Unrecovered_80029700_8002A050",
+      "name": "MainLoop",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2384",
+        "matched_code": "2384",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -13543,22 +13548,24 @@
         {
           "name": ".text",
           "size": "2384",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80029700",
+          "name": "MainLoop",
           "size": "2384",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "source_path": "src/recovered/sf2_main_loop.c",
         "progress_categories": [
           "main_code"
-        ],
-        "auto_generated": true
+        ]
       }
     },
     {
@@ -30900,33 +30907,65 @@
       }
     },
     {
-      "name": "Unrecovered_80051B04_80053598",
+      "name": "iJoystickUpdateMovement",
       "measures": {
-        "total_code": "6804",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "2288",
+        "matched_code": "2288",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "6804",
+          "size": "2288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_80051B04",
+          "name": "iJoystickUpdateMovement",
           "size": "2288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf2_i_joystick_update_movement.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_800523F4_80053598",
+      "measures": {
+        "total_code": "4516",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "4516",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_800523F4",
           "size": "4516",
           "metadata": {},
-          "address": "2288"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -41335,33 +41374,65 @@
       }
     },
     {
-      "name": "Unrecovered_8006E548_8006F870",
+      "name": "ParticleUpdateTaser",
       "measures": {
-        "total_code": "4904",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "2712",
+        "matched_code": "2712",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4904",
+          "size": "2712",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_8006E548",
+          "name": "ParticleUpdateTaser",
           "size": "2712",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "source_path": "src/recovered/sf2_particle_update_taser.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "Unrecovered_8006EFE0_8006F870",
+      "measures": {
+        "total_code": "2192",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2192",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "Unknown_8006EFE0",
           "size": "2192",
           "metadata": {},
-          "address": "2712"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -129366,16 +129437,16 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 88.204025,
+        "fuzzy_match_percent": 89.08805,
         "total_code": "835268",
-        "matched_code": "736740",
-        "matched_code_percent": 88.204025,
+        "matched_code": "744124",
+        "matched_code_percent": 89.08805,
         "matched_data_percent": 100.0,
         "total_functions": 2375,
-        "matched_functions": 2329,
-        "matched_functions_percent": 98.063156,
+        "matched_functions": 2332,
+        "matched_functions_percent": 98.189476,
         "complete_data_percent": 100.0,
-        "total_units": 2373
+        "total_units": 2375
       }
     },
     {

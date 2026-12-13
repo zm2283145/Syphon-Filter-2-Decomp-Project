@@ -47222,6 +47222,38 @@
       "rdata_sha256": "8c731ede38dcaf4bcad0adcf5de33ddd569054db46e77b1bc1c13805d00ca429",
       "original_inline_asm": "debug_break",
       "evidence": "PSRM0135.10 SYPHON.MAP name MainLoop (prototype 0x800296F4, 2168 B) between its credited neighbours; SF1 and SF3 MainLoop are the same frame loop (SF3 0x80029FB8 2588 B with more states). Port of the SF3 C rebuilds all 2384 retail bytes and the 80-byte .rdata (format string + 14-entry switch table) at 0x80108AA0 with gcc-2.7.2-psx (--dont-force-G0 with absolute externs; D_8011EE7C/D_8011EE80 are gp-relative). One original inline asm statement: the lone debug 'break 0' at 0x800298E4 (original_inline_asm: debug_break), no other asm, no register hints, no volatile beyond the asm statement. Overlay callees named by their overlay rows (menu_08980 = MENU 0x8014AAD0, sf_func_80153E24 = TITLE 0x80153E24); EGSDisplaySort (0x8001413C, still uncredited) by its SYPHON.MAP name."
+    },
+    {
+      "name": "iJoystickUpdateMovement",
+      "scope": "main_core",
+      "address": "0x80051B04",
+      "size": 2288,
+      "target_sha256": "e1dafe17805f50e13ebd1bffc0be8bf9c98434852673dd57e3cb993739c23a1e",
+      "source_path": "src/recovered/sf2_i_joystick_update_movement.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "JoystickIsDirInputDeactivated": "0x8005019C",
+        "MovementGobjRegisterCharacterMovement": "0x800695CC",
+        "RotMatrixYXZ": "0x800F6B68",
+        "camera": "0x8011F770",
+        "iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector": "0x8005174C",
+        "iJoystickGobjIsInRegularOrFallingRunAnimation": "0x80051A94",
+        "memset": "0x800F4190",
+        "read": "0x801062BC",
+        "sf_joystick_climb_dir_default_8010a3d0": "0x8010A3D0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "address_taken_local",
+        "duplicate_access_form"
+      ],
+      "sf2_prototype_address": "0x8005144c",
+      "sf2_prototype_size": 2196,
+      "evidence": "PSRM0135.10 SYPHON.MAP name iJoystickUpdateMovement (prototype 0x8005144C, 2196 B) between its credited neighbours; SF3's iJoystickUpdateMovement (0x80053064) is a same-size twin (2288 B) with the same callees. Port of the SF3 C (player-record offsets +220/+224 instead of +244/+248) rebuilds all 2288 retail bytes with gcc-2.7.2-psx (default flags). FORCED (flagged forced_match, both constructs inherited from SF3): address of the dot local taken by the JmFlip helper, and the JmJoy struct view as a second access form of joy+492; natural forms give 2296 B. The helper and type names are SF3's authored names; sf_joystick_climb_dir_default_8010a3d0 is main's existing name for the default move vector."
     }
   ]
 }
