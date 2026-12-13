@@ -47622,6 +47622,48 @@
         "single_use_temporary"
       ],
       "evidence": "PSRM0135.10 SYPHON.MAP name iFaceListAddCollisionBox (prototype 0x80099450); retail MAIN 0x8009B180, 3640 bytes, whole allocation 0x8009B180-0x8009BFB8. Fresh C from the retail disassembly. Exact under gcc-2.7.2-psx with --expand-div; no register hints or inline asm. FORCED MATCH: one single-use pointer local (forced_match single_use_temporary)."
+    },
+    {
+      "name": "iJoystickUpdateCamera",
+      "scope": "main_core",
+      "address": "0x800523F4",
+      "size": 4516,
+      "target_sha256": "4ecb56c7315b3fb1ac05c312c25cb023307504da49b8920ad376f8168ef3a868",
+      "source_path": "src/recovered/sf2_i_joystick_update_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "CameraSetTarget": "0x8002F208",
+        "CameraShiftTarget": "0x8002F284",
+        "EGSDeviceControllerRead": "0x800222BC",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "LOSGetGobjLOSTestPoint": "0x80056FC4",
+        "LOSOverride": "0x80083540",
+        "SniperModeHasScope": "0x8004AB8C",
+        "SniperModeHasZoomScope": "0x8004AB70",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iJoystickAdjustCameraLag": "0x80053CE0",
+        "iJoystickAdjustCameraPitchAndDistance": "0x80053BA8",
+        "iJoystickHandleTransitionToCameraBehindTheBack": "0x80053598",
+        "iJoystickUpdateTargetAngle": "0x80053664",
+        "ratan2": "0x800F02AC",
+        "read": "0x801062BC",
+        "sf_joystick_climb_dir_default_8010a3d0": "0x8010A3D0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "unused_frame_padding_local",
+        "address_taken_local",
+        "register_hint",
+        "empty_asm_barrier",
+        "single_use_temporary"
+      ],
+      "evidence": "SYPHON.MAP name iJoystickUpdateCamera (PSRM0135.10 prototype) at the retail position between iJoystickUpdateMovement 0x80051B04 and iJoystickHandleTransitionToCameraBehindTheBack 0x80053598, whose callees it calls in order (SniperModeHasZoomScope, CameraShiftTarget, LOSOverride, CameraSetTarget, iJoystickUpdateTargetAngle, iJoystickAdjustCameraPitchAndDistance, iJoystickAdjustCameraLag). Fresh C rebuilds all 4,516 retail bytes with gcc-2.7.2-psx, --dont-force-G0 and --absolute-externs=gMultiPlayerFlag. Joystick record typed as a struct (JcJoy/JcTrack/JcStick) for retail's alias-driven scheduling. FORCED (8 constructs, marked in the source): unused address-taken frame local (sp+104); dist, along, across kept in the frame by address-taking helpers JcScaleBy/JcDot; $3 register hint + empty asm barrier for retail's dead lbu of state[12]; single-use temporaries zoom and f (reordering only); $22 register hint on kind (s6/s7 global-alloc priority tie 143 vs 142). Same source with the 8 constructs written the plain way: 4,448 B, 60 identical words."
     }
   ]
 }
