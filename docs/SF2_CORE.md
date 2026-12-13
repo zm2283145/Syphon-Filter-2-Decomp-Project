@@ -4202,6 +4202,8 @@ recorded is now zero fill only (**3,460 C bytes**):
   Its closure was layout-only: the production build has no section padding and
   `SysStartLevel` (0x8002BE3C, 44 bytes) and `SysPlayMovieCB` (0x8002C0BC)
   abut it exactly. `EGSDisplaySortHMD` and 0x80066CD4 stay closed.
+  Later note (round 178): both were reopened by the owner on 2026-12-13 and are
+  now matched; see "Round 178 reopened holds" below.
 
 MAIN authored C from `claude/sf2-match-main` (**4,600 bytes**,
 `src/recovered/sf2_claude_main_r9.c` and `_r10.c`): `GameSysMoveOther`
@@ -4938,3 +4940,31 @@ Section bases F001, F002 and F006 are 0x801421D0, 0x80143590 and
 _get_card_event_x 0x80145820, UserFuncComplete 0x801452F8 and
 UserFuncExecute 0x8014528C. The two former C rows inside the span
 (84 and 92 bytes) no longer count as game code.
+
+### Round 178 reopened holds and SniperCheckLOS
+
+The owner reopened the two remaining closed MAIN holds on 2026-12-13.
+
+- `EGSDisplaySortHMD` (`0x8001ADA4`, 1,428 bytes): reopened by the owner
+  2026-12-13, matched as hand-written asm (`src/asm/egs_display_sort_hmd.s`,
+  `main_asm` credit only). The earlier 1,500-byte candidate ran through
+  `0x8001B380` and intersected `EGSDisplayFixupMPC` (`0x8001B338`, credited C).
+  The January map spans exactly 1,428 bytes from `EGSDisplaySortHMD` to
+  `EGSDisplayFixupMPC`, so the row now ends at `0x8001B338`. Evidence in the
+  retail bytes: 13 trapping `add`/`addi`/`sub` (two of them `neg`), `$at`
+  as a working register (`srl $at` at `0x8001B1D4`, `slti`/`slt $at` branch
+  macros, `lui $at` scratchpad macros), 56 GTE transfers and commands, and
+  152 bytes of branch targets after the only `jr $ra` (`0x8001B298`). SF1 and
+  SF3 match the same routine as hand-written assembly.
+- `iMovementGobjUpdateCollisionLowestFrame` (`0x80066CD4`, 612 bytes):
+  reopened by the owner 2026-12-13; layout closure resolved; matched. Plain
+  gcc-2.7.2-psx C without flags rebuilds the allocation between
+  `iMovementFindGobjOnList` (ends at `0x80066CD4`) and
+  `iMovementGobjUpdateExtendedBodyInfo` (`0x80066F38`). The row carries the
+  `unowned_alignment_pad` flag (12 bytes). Retail stores all three words of
+  each bone translation to the stack vector (`0x80066D68`-`0x80066D94`), which
+  the source reproduces with plain field copies.
+- `SniperCheckLOS` (`0x80049940`, 1,808 bytes, `src/recovered/sf2_claude_main_r29.c`)
+  is fresh C from the Claude MAIN matcher, named by `SYPHON.MAP` order.
+- The main-code total is **732,380** bytes (about 87.682%), with **36,048**
+  hand-written-assembly bytes.
