@@ -47664,6 +47664,35 @@
         "single_use_temporary"
       ],
       "evidence": "SYPHON.MAP name iJoystickUpdateCamera (PSRM0135.10 prototype) at the retail position between iJoystickUpdateMovement 0x80051B04 and iJoystickHandleTransitionToCameraBehindTheBack 0x80053598, whose callees it calls in order (SniperModeHasZoomScope, CameraShiftTarget, LOSOverride, CameraSetTarget, iJoystickUpdateTargetAngle, iJoystickAdjustCameraPitchAndDistance, iJoystickAdjustCameraLag). Fresh C rebuilds all 4,516 retail bytes with gcc-2.7.2-psx, --dont-force-G0 and --absolute-externs=gMultiPlayerFlag. Joystick record typed as a struct (JcJoy/JcTrack/JcStick) for retail's alias-driven scheduling. FORCED (8 constructs, marked in the source): unused address-taken frame local (sp+104); dist, along, across kept in the frame by address-taking helpers JcScaleBy/JcDot; $3 register hint + empty asm barrier for retail's dead lbu of state[12]; single-use temporaries zoom and f (reordering only); $22 register hint on kind (s6/s7 global-alloc priority tie 143 vs 142). Same source with the 8 constructs written the plain way: 4,448 B, 60 identical words."
+    },
+    {
+      "name": "CollisionGobjStiffDetector2Faces",
+      "scope": "main_core",
+      "address": "0x800B5C30",
+      "size": 3624,
+      "target_sha256": "399b3370f292c8837971e69394a643dc578fc3e7c0339094fa5a2b0a980ed3ce",
+      "source_path": "src/recovered/sf2_collision_gobj_stiff_detector_2faces.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gSysInfo": "0x8012B02C",
+        "iCollisionAddFaceToList": "0x800B783C",
+        "iCollisionGetIntersectSphere2Face": "0x800B5BB4",
+        "iCollisionSendMessages": "0x800B7CC8",
+        "iCollisionSetUpBox": "0x800B3E1C",
+        "iCollisionTallyUpPositionAdjustments": "0x800B8CB0",
+        "iCollisionZeroVector": "0x8010B4BC",
+        "iFaceCollisionClearOutTempProximityBits": "0x800B4000",
+        "iFaceCollisionFirstPass_Human": "0x800B6F08",
+        "sf_func_800B6A58": "0x800B6A58",
+        "sf_func_800B8A64": "0x800B8A64",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "single_use_temporary"
+      ],
+      "evidence": "PSRM0135.10 SYPHON.MAP name CollisionGobjStiffDetector2Faces (prototype 0x800B4098); retail MAIN 0x800B5C30, 3624 bytes, whole allocation 0x800B5C30-0x800B6A58 (next: sf_func_800B6A58). Fresh C from the retail disassembly. Exact under plain gcc-2.7.2-psx; no register hints or inline asm. FORCED MATCH: two single-use locals (forced_match single_use_temporary)."
     }
   ]
 }
