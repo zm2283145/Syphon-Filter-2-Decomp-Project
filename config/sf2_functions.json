@@ -47599,6 +47599,29 @@
         "_gp": "0x8011EC64"
       },
       "evidence": "SYPHON.MAP (disc8_1 prototype) name at the same position in the Damage family (prototype 0x80087DF0, 4,388 B); callers in main (DamageGobjCAS) already link 0x800894A4 as DamageGobjCAS2. Fresh C rebuilds all 4,440 retail bytes with gcc-2.7.2-psx, --dont-force-G0, --absolute-externs for the lui-addressed small globals and --expand-div. Two file-scope static inline helpers (tagged bit-array test, armoured-object test returning uint8_t). No forcing constructs."
+    },
+    {
+      "name": "iFaceListAddCollisionBox",
+      "scope": "main_core",
+      "address": "0x8009B180",
+      "size": 3640,
+      "target_sha256": "8767770c9e96c4d765029ff04327e6f16803bb4cf42f45dfc8c1ad0a2d4952b9",
+      "source_path": "src/recovered/sf2_face_list_add_collision_box.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "AddFaceToFaceList": "0x8009AF88",
+        "AnimFaceCalculateUnitNormal": "0x8009AE80",
+        "EGSMathFIXMul": "0x80010654",
+        "iFaceListCalculateHumanBox": "0x8009AFC8",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "single_use_temporary"
+      ],
+      "evidence": "PSRM0135.10 SYPHON.MAP name iFaceListAddCollisionBox (prototype 0x80099450); retail MAIN 0x8009B180, 3640 bytes, whole allocation 0x8009B180-0x8009BFB8. Fresh C from the retail disassembly. Exact under gcc-2.7.2-psx with --expand-div; no register hints or inline asm. FORCED MATCH: one single-use pointer local (forced_match single_use_temporary)."
     }
   ]
 }
