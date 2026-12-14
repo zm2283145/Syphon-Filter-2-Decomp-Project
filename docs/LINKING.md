@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 501,808 / 834,720 | 95,194 / 106,598 |
+| MAIN | 504,532 / 834,720 | 95,194 / 106,598 |
 | Overlays | 34,212 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,146 of 3,422 report units) | 536,020 / 1,122,220 | 101,586 / 226,127 |
+| Overall (2,159 of 3,422 report units) | 538,744 / 1,122,220 | 101,586 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,23 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,916/2,500 objects (76.6%)** form a self-contained fixed-address link.
-The linked sections match 597,566 bytes on both discs: 501,904 `.text`,
-80,096 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**1,929/2,508 objects (76.9%)** form a self-contained fixed-address link.
+The linked sections match 600,322 bytes on both discs: 504,628 `.text`,
+80,128 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,722 (74.7%) link: 1,582 functions
-and 140 data objects. All 76 relocation-free and 118 relocated PsyQ objects
-in the inventory link. The remaining 32 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,727 (74.9%) link: 1,587 functions
+and 140 data objects. All 76 relocation-free and 126 relocated PsyQ objects
+in the inventory link. The remaining 24 SDK manifest entries are outside
 this object count.
 
-Since `8305c483`, 17 existing MAIN objects and 16 new SDK exports link.
+Since `be6a8ef2`, five existing MAIN functions and eight new SDK exports
+link, including graphics initialization, display swaps and `BreakDraw`.
+The original GS_001 BSS fills the 32 bytes between the GPU queue and
+`GsORGOFSX`. The display and clipping fields follow the GS_001 and GS_104
+common declarations. `GsIDMATRIX2` shares the 32-byte camera default record.
+
+At `be6a8ef2`, 17 existing MAIN objects and 16 new SDK exports joined.
 The GPU driver resolves all 15 dispatch targets inside `SetDrawEnv` and
 its calls to and from `_GPU_ResetCallback`. The original 336-byte scratch
 area and 6,144-byte queue follow the light matrix, leaving 32 bytes before
@@ -180,8 +186,8 @@ At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
 the module's offset-zero `ratan_tbl` export. The closed link still recompiles
 four ranges in `MainData_8011BD98` separately from unresolved tables:
-144 bytes containing video mode, 16 for the volume table, 240 containing
-the `CheckCallback` halfword and 64 of interrupt tables. These 464 support
+144 bytes containing video mode, 48 for BREAK and the volume table, 240 containing
+the `CheckCallback` halfword and 64 of interrupt tables. These 496 support
 bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
@@ -194,7 +200,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 673 unresolved names,
+There are no duplicate global definitions. Of the 667 unresolved names,
 251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -292,7 +298,7 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2500 | 1916 | 597566 | 673 | 0 | 41 |
+| MAIN | 2508 | 1929 | 600322 | 667 | 0 | 41 |
 | INIT | 175 | 90 | 22260 | 195 | 1 | 1 |
 | MENU | 109 | 29 | 3484 | 184 | 0 | 7 |
 | MOVIE | 63 | 43 | 8596 | 36 | 0 | 1 |

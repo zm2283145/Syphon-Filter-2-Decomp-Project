@@ -807,11 +807,18 @@ def sdk_objects(directory, units):
     for module, layout in {
             "GS_107": {"_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)},
             "GS_123": {"GsWSMATRIX": (world, 32), "GsWSMATRIX_ORG": (world - 96, 32),
-                       "GsIDMATRIX": (world - 64, 32)},
+                       "GsIDMATRIX": (world - 64, 32), "GsIDMATRIX2": (world - 32, 32)},
             "GS_001": {"GsORGOFSX": (draw - 36, 2), "GsORGOFSY": (draw - 32, 2),
-                       "PSDCNT": (draw - 20, 4)},
+                       "CLIP2": (draw - 28, 8), "PSDCNT": (draw - 20, 4),
+                       "PSDGPU": (draw - 16, 2), "PSDIDX": (draw - 12, 2),
+                       "PSDBASEX": (draw - 8, 4), "PSDBASEY": (draw - 4, 4),
+                       "GsDRAWENV": (draw, 92), "PSDOFSX": (draw + 92, 4),
+                       "PSDOFSY": (draw + 96, 4), "POSITION": (draw + 100, 4),
+                       "GsDISPENV": (draw + 104, 20)},
             "MATRIX": {"DSTACK": (packet + 16, 128)},
-            "GS_104": {"GsLIGHT_MODE": (packet + 0x308, 4)}}.items():
+            "GS_104": {"HWD0": (packet + 0x300, 4), "VWD0": (packet + 0x304, 4),
+                       "GsLIGHT_MODE": (packet + 0x308, 4), "GsCLIP3far": (packet + 0x30C, 4),
+                       "GsCLIP3near": (packet + 0x310, 4)}}.items():
         definitions.update(common_bindings(graphics, gs[module].xdefs, layout))
     # The prototype's CD globals keep their offsets from both adjacent
     # sound pools. Unused words remain gaps, not inferred definitions.
@@ -876,6 +883,7 @@ def sdk_objects(directory, units):
             ("LIBETC.LIB", "INTR_VB", "gRevRamUse", 40, 48),
             ("LIBETC.LIB", "INTR_DMA", "gRevRamUse", 88, 48),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
+            ("LIBGPU.LIB", "BREAK", "D_8011CFBC", 0, 32),
             # The two register ranges straddle six relocated driver pointers.
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32),
@@ -905,6 +913,7 @@ def sdk_objects(directory, units):
         raise ValueError("Inconsistent controller interrupt layout")
     for library, module, symbol, address, size, offsets in (
             ("LIBGPU.LIB", "SYS", "gpuScratch", scratch, 336, (0, 40, 72)),
+            ("LIBGS.LIB", "GS_001", "gsClearState", definitions["GsORGOFSX"] - 32, 32, (0,)),
             ("LIBPAD.LIB", "PADMAIN", "padInterrupts", definitions["StStartFrame"] + 4, 32, (0, 4, 16, 20)),
             ("LIBGTE.LIB", "PATCHGTE", "gtePatchState", definitions["_spu_RQ"] + 20, 16, (0,)),
             ("LIBAPI.LIB", "FIRST", "firstFileState", definitions["_waitTime"] - 12 - 48, 48, (0, 8))):
@@ -918,6 +927,8 @@ def sdk_objects(directory, units):
             if offset:
                 expr = (("op", 44), ("const", offset), expr)
             section_refs.setdefault((library, module), {})[expr] = (symbol, offset, original + offset)
+    section_refs["LIBGS.LIB", "GS_001"][(("op", 44), ("const", 504), ("secbase", 0xF002))] = (
+        "GsInitGraph2", 104, 504)
     spu_refs = section_refs["LIBSPU.LIB", "SPU"]
     for symbol, section, offset in modules["SPU"].xdefs.values():
         if section == 0xF003 and definitions[symbol] != definitions["_spu_RXX"] + offset:
@@ -949,7 +960,8 @@ def sdk_objects(directory, units):
             if row["name"] == "SetDrawEnv":
                 labels = gpu_labels
             if row["name"] in ("GsSetFlatLight", "Gssub_make_matrix", "StSetStream", "StSetRing",
-                               "setRC2wait", "chkRC2wait", "_spu_init", "SetDrawEnv"):
+                               "setRC2wait", "chkRC2wait", "_spu_init", "SetDrawEnv",
+                               "GsInitGraph", "GsInitGraph2", "GsInit3D"):
                 code, patches, imports, exports = routine
                 common = {i: n for i, (n, sec, off) in exports.items()
                           if sec == 0xF006 and off is None and n in definitions}
@@ -1513,7 +1525,7 @@ def run(target, main_link=None):
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
                                        ("D_8011CEB8", "D_8011CF48"),
-                                       ("D_8011CFDC", "D_8011CFEC")],
+                                       ("D_8011CFBC", "D_8011CFEC")],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
         candidates = []
