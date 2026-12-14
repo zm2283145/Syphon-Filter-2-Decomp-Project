@@ -54,15 +54,20 @@ def shared_level_references(directory, uses):
     fields = {"D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
               "D_8011F674", "D_8011F688", "InitBytes_8012B0BC", "D_8012B0BC",
               "InitArray_80138304", "D_80138554", "D_80127CB8", "mLevelObjectives",
-              "gTextureAnimations", "D_801282CC", "lensFlareResults_8013C9B0", "initResult_8011F6DC"}
+              "gTextureAnimations", "D_801282CC", "lensFlareResults_8013C9B0", "initResult_8011F6DC",
+              "InitArray_8013BB10", "InitArray_8013BB40", "npcData_8013490C", "npcSlots_801340D4",
+              "animationResources", "initBuffer_8012A1D4", "InitGlobal_8012A1D4", "alternateOptions"}
+    title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
-    init_base = int(files["BIN/INIT.OVL"]["load_address"], 16)
     for row in config("overlay_functions")["functions"]:
-        if row["target_file"] != "BIN/INIT.OVL" or not fields.intersection(row.get("linker_symbols", {})):
+        target = row["target_file"]
+        wanted = {"BIN/INIT.OVL": fields, "BIN/TITLE.OVL": title_fields}.get(target)
+        if not wanted or not wanted.intersection(row.get("linker_symbols", {})):
             continue
+        base = int(files[target]["load_address"], 16)
         path = BUILD / "overlay_functions" / unit_dir(row["name"]) / "function.o"
-        unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), init_base)
-        for symbol in fields.intersection(unit.references):
+        unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), base)
+        for symbol in wanted.intersection(unit.references):
             uses[symbol].add(unit.references[symbol])
     setup = config("title_mp_setup_globals_data")
     path = BUILD / "title_mp_setup_globals_data" / "movies.o"
@@ -95,6 +100,21 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             uses[symbol].add(address)
     if target == "MAIN":
         shared_level_references(directory, uses)
+        # LevelLoadHMD loads 165 names at index 0 and 20 more at index 165.
+        names, = [u for u in units if u.name == "MainDataAnimFiles"]
+        sections = read_elf(names.path)["sections"]
+        pointers, = [s["data"] for s in sections if s["name"] == ".data"]
+        relocs, = [s["data"] for s in sections if s["name"] == ".rel.data"]
+        resources, = uses["animationResources"]
+        if (names.definitions["gGabeAnimFiles"] != names.parts[".data"][0]
+                or names.definitions["gAddlLevelAnimFiles"] != names.definitions["gGabeAnimFiles"] + 166 * 4
+                or len(pointers) != 187 * 4 or len(relocs) != 185 * 8
+                or pointers[660:664] != bytes(4) or pointers[-4:] != bytes(4)
+                or sorted(off for off, info in struct.iter_unpack("<II", relocs) if info & 255 == 2)
+                != [i * 4 for i in range(187) if i not in (165, 186)]
+                or uses["initBuffer_8012A1D4"] != {resources} or uses["InitGlobal_8012A1D4"] != {resources}
+                or uses["gMpGameInfo"] != {resources + 185 * 4}):
+            raise ValueError("Inconsistent animation resource layout")
         queue, = uses["mMovementTeleportRequestList"]
         if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
             raise ValueError("Unexpected item table views")

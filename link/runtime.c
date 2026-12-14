@@ -48,6 +48,7 @@ struct {
 _Static_assert(sizeof(gMpGameInfo) == 144, "main clears two players and eight settings bytes");
 __asm__(".globl gGameOptionFlags\n.set gGameOptionFlags, gMpGameInfo + 8\n.size gGameOptionFlags, 4");
 int32_t npcPos[4], sf_npc_face_direction_delta_801333b4[4];
+uint32_t npcSlots_801340D4[5];
 int16_t aimID, npcGenSlotInc, losEndPointZ;
 uint8_t npcDeathfallScreamFlag;
 uint32_t losSortedCount, losHitCount, losSectorHitCount, losWindowCount;
@@ -141,6 +142,11 @@ int8_t InitBytes_8012B0BC[2][43];
 #define WORD_VIEW(name, table, offset) \
     __asm__(".globl " #name "\n.set " #name ", " #table " + " #offset "\n.size " #name ", 4")
 WORD_VIEW(D_80138558, gStringTable, 4);
+WORD_VIEW(InitArray_8013BB10, mShadowPool, 4);
+WORD_VIEW(InitArray_8013BB40, mShadowPool, 52);
+WORD_VIEW(D_8012A504, gMpGameInfo, 76);
+WORD_VIEW(mpOptionIndex_8012A544, gMpGameInfo, 140);
+__asm__(".globl tallyArena\n.set tallyArena, gMpGameInfo + 136\n.size tallyArena, 1");
 WORD_VIEW(gLevelCheckpointText, gStringTable, 8);
 WORD_VIEW(D_80138578, gStringTable, 36);
 WORD_VIEW(D_8013857C, gStringTable, 40);
@@ -172,6 +178,8 @@ struct {
     uint8_t flags[8];
     char *text[6];
 } gSpecialNPCTable;
+__asm__(".globl npcData_8013490C\n.set npcData_8013490C, gSpecialNPCTable + 4\n"
+        ".size npcData_8013490C, 56");
 
 uint32_t ssThis;
 uint32_t gCheatInfo;
@@ -416,10 +424,15 @@ __asm__(".globl scrimProjection\n.set scrimProjection, scrimViewSlot + 4\n.size 
         ".size sf_level_serial_8012099c, 4");
 
 uint8_t *sf_npc_generator_table_8011f5b8;
-struct {
-    int32_t count;
-    int16_t object[8], message[8];
-} sf_use_item_list_npc;
+/* The fallback addresses are one player or option record before the
+ * corresponding real array. They land inside the HMD block vector. */
+SfAddress animationResources[185];
+__asm__(".globl sf_use_item_list_npc\n.set sf_use_item_list_npc, animationResources + 480\n"
+        ".size sf_use_item_list_npc, 36\n"
+        ".globl sf_use_string_list_npc\n.set sf_use_string_list_npc, animationResources + 516\n"
+        ".size sf_use_string_list_npc, 100\n"
+        ".globl pickupNpcQueue\n.set pickupNpcQueue, animationResources + 616\n.size pickupNpcQueue, 76\n"
+        ".globl alternateOptions\n.set alternateOptions, animationResources + 672\n.size alternateOptions, 68");
 
 /* CobjInit wires the two face records and builds the 115-slot free list. */
 struct Sector {
@@ -479,11 +492,6 @@ int32_t gPointSourceHMD;
 uint8_t gGabeInCamera, gUsingSndBigFire;
 SfAddress gCASActionData;
 
-struct {
-    int32_t count;
-    SfAddress entries[8];
-    int16_t object[8], pending[8], hotbox[8], string[8];
-} sf_use_string_list_npc;
 uint32_t mMovementTeleportRequestCount;
 int32_t mMovementTeleportRequestList[4][15];
 

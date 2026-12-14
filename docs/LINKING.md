@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 474,104 / 834,720 | 90,230 / 106,598 |
-| Overlays | 31,516 / 287,500 | 6,392 / 22,197 |
+| Overlays | 33,072 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,057 of 3,422 report units) | 505,620 / 1,122,220 | 96,622 / 226,127 |
+| Overall (2,063 of 3,422 report units) | 507,176 / 1,122,220 | 96,622 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -162,8 +162,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 735 unresolved names,
-254 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 732 unresolved names,
+251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -198,8 +198,15 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**198/502 objects (39.4%)** link across four independent shared-overlay
-subsets. TITLE's `iSetTextRect` now shares MAIN's text rectangle.
+**204/502 objects (40.6%)** link across four independent shared-overlay
+subsets. Since `23a7ef23`, INIT gained three functions using MAIN's NPC,
+shadow and animation storage. `LevelLoadHMD` writes 165 base and 20
+additional block pointers, ending exactly at `gMpGameInfo`. The fallback
+list addresses inside that array are views, not separate storage.
+TITLE gained `iLoadSettingsComplete`, `iRunSelection` and `iKillCursor`
+with shared multiplayer fields and two 32-byte cursor records.
+
+TITLE's `iSetTextRect` shares MAIN's text rectangle.
 `MoviePause` joined with the CD command dependencies.
 At `09824a62`, ten INIT functions and one MENU function joined.
 The level loaders address an 844-byte objective record, eight 92-byte
@@ -250,11 +257,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2459 | 1840 | 568726 | 735 | 0 | 41 |
-| INIT | 175 | 86 | 21268 | 213 | 1 | 1 |
+| MAIN | 2459 | 1840 | 568726 | 732 | 0 | 41 |
+| INIT | 175 | 89 | 21608 | 205 | 1 | 1 |
 | MENU | 109 | 29 | 3484 | 194 | 0 | 7 |
 | MOVIE | 62 | 42 | 8532 | 40 | 0 | 1 |
-| TITLE | 156 | 41 | 5004 | 177 | 0 | 6 |
+| TITLE | 156 | 44 | 6220 | 158 | 0 | 6 |
 
 ## Reproduce the audit
 

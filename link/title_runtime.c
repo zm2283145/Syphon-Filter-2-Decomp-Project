@@ -5,6 +5,22 @@ uint8_t mFilenameLetters[8][4];
 int32_t mNewMenu;
 struct { int16_t item, mode; } mTitleModeStack[10];
 struct { int16_t x, y, w, h; } mTitleSelection[6];
+struct { uint32_t header[4], xy[4]; } mCursorPoly[2];
+#define WORD_VIEW(name, table, offset) \
+    __asm__(".globl " #name "\n.set " #name ", " #table " + " #offset "\n.size " #name ", 4")
+WORD_VIEW(D_801584D8, mCursorPoly, 16);
+WORD_VIEW(D_801584DC, mCursorPoly, 20);
+WORD_VIEW(D_801584E0, mCursorPoly, 24);
+WORD_VIEW(D_801584E4, mCursorPoly, 28);
+WORD_VIEW(D_801584F8, mCursorPoly, 48);
+WORD_VIEW(D_801584FC, mCursorPoly, 52);
+WORD_VIEW(D_80158500, mCursorPoly, 56);
+WORD_VIEW(D_80158504, mCursorPoly, 60);
+WORD_VIEW(D_80158558, mTitleSelection, 32);
+WORD_VIEW(D_8015855C, mTitleSelection, 36);
+WORD_VIEW(D_80158560, mTitleSelection, 40);
+WORD_VIEW(D_80158564, mTitleSelection, 44);
+#undef WORD_VIEW
 uint8_t *mData;
 char mMpScoreString[32], mMpTimeString[32], mMpSfxString[32];
 char mMpMusicString[32], mMpVoiceString[32], mMpPlayerHandicapString[2][20];
