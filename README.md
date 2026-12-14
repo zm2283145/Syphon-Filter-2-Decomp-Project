@@ -9,11 +9,12 @@ Linking puts those pieces together into an executable and the modules it loads.
 
 ## US linking
 
-[![Main link: 689/2382 objects (28.9%)](https://img.shields.io/badge/Main%20link-689%2F2382%20objects%20%2828.9%25%29-blue)](docs/LINKING.md#main)
-[![Overlay links: 45/452 objects (10.0%)](https://img.shields.io/badge/Overlay%20links-45%2F452%20objects%20%2810.0%25%29-blue)](docs/LINKING.md#overlays)
+[![Main link: 732/2382 objects (30.7%)](https://img.shields.io/badge/Main%20link-732%2F2382%20objects%20%2830.7%25%29-blue)](docs/LINKING.md#main)
+[![Overlay links: 58/452 objects (12.8%)](https://img.shields.io/badge/Overlay%20links-58%2F452%20objects%20%2812.8%25%29-blue)](docs/LINKING.md#overlays)
 
-These count compiled pieces that link together and match both discs, not
-how much of the game is playable. The full executable isn't linked yet.
+These counts are compiled pieces, not playability. In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
+striped bytes match individually and solid bytes also link together and
+match both discs. The full executable isn't linked yet.
 
 ## Code matching by release
 

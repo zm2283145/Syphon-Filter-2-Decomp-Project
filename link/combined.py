@@ -1,7 +1,7 @@
 """Audit and link US source objects without per-function address assignments."""
 import argparse
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import os
@@ -24,6 +24,8 @@ BSS = (0x8011F48C, 0x80142150)
 TARGETS = ("MAIN", "INIT", "MENU", "MOVIE", "TITLE")
 LD = ([str(Path(os.environ["SF_LINK_ZIG"]).resolve()), "ld.lld"]
       if "SF_LINK_ZIG" in os.environ else ["ld.lld"]) + ["-m", "elf32ltsmip"]
+CC = ([LD[0], "cc", "-target", "mipsel-freestanding-none"] if "SF_LINK_ZIG" in os.environ
+      else ["clang", "-target", "mipsel-none-elf"])
 
 
 def config(name):
@@ -42,6 +44,50 @@ class Unit:
     definitions: dict
     references: dict
     padding: int
+
+
+def runtime_storage(directory, units):
+    """Place source-defined storage only where the active US references agree."""
+    path = directory / "runtime.o"
+    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-ffreestanding",
+                    "-g0", "-fno-common", "-fdata-sections", "-I", ROOT / "include",
+                    "-c", ROOT / "link/runtime.c", "-o", path], check=True)
+    elf = read_elf(path)
+    uses = defaultdict(set)
+    for unit in units:
+        for name, address in unit.references.items():
+            uses[name].add(address)
+    parts, symbols = {}, {}
+    for i, sec in enumerate(elf["sections"]):
+        key = sec["name"]
+        if not sec["size"] or key in (".reginfo", ".MIPS.abiflags"):
+            continue
+        if sec["type"] in (4, 9):
+            raise ValueError(f"Unexpected runtime relocation: {key}")
+        if not sec["flags"] & 2:
+            continue
+        owner = key.removeprefix(".bss.")
+        size = sec["size"]
+        if (elf["type"] != 1 or sec["type"] != 8 or not key.startswith(".bss.")
+                or len(uses[owner]) != 1 or None in uses[owner]):
+            raise ValueError(f"Unsupported runtime section: {key}")
+        address, = uses[owner]
+        if not BSS[0] <= address < address + size <= BSS[1]:
+            raise ValueError(f"Outside startup-cleared BSS: {owner}")
+        parts[key] = (address, size, None)
+        for sym in elf["symbols"]:
+            if sym["section"] == i and sym["binding"]:
+                name = sym["name"]
+                value = address + sym["value"]
+                if uses[name] != {value} or sym["value"] + sym["size"] > size:
+                    raise ValueError(f"Unverified storage symbol: {name}")
+                symbols[name] = value
+        if symbols.get(owner) != address:
+            raise ValueError(f"Missing storage definition: {owner}")
+    unit = Unit("runtime", path, parts, symbols, {}, 0)
+    if not parts or layout_overlaps([unit]):
+        raise ValueError("Invalid runtime storage layout")
+    return unit
 
 
 def inputs(target):
@@ -138,7 +184,7 @@ def disambiguate(units, conflicts):
     renamed = {}
     for u in units:
         changes = {}
-        for name in conflicts.keys() & u.references.keys():
+        for name in sorted(conflicts.keys() & u.references.keys()):
             address = u.references[name]
             candidates = by_address[address]
             if len(candidates) == 1 and candidates[0] != name:
@@ -293,7 +339,7 @@ def link(directory, units, aliases, label):
     return status, expected
 
 
-def check_link(path, expected, images, base):
+def check_link(path, expected, images, base, support=None):
     elf = read_elf(path)
     if elf["type"] != 2 or len(images) != 2:
         raise ValueError("Expected a final link")
@@ -305,16 +351,48 @@ def check_link(path, expected, images, base):
     counts = defaultdict(int)
     for section, (name, (address, size, fingerprint)) in expected.items():
         sec = sections[section]
-        offset = address - base
+        if fingerprint is None:
+            if (not section.startswith(".bss.") or sec["type"] != 8 or sec["flags"] & 3 != 3
+                    or sec["address"] != address or sec["size"] != size
+                    or not BSS[0] <= address < address + size <= BSS[1]):
+                raise ValueError(f"Invalid linked BSS: {section}")
+            continue
+        imported = support is not None and name in support[0]
+        sources, origin = support[1:] if imported else (images, base)
+        offset = address - origin
         if (sec["type"] != 1 or sec["address"] != address or sec["size"] != size
                 or digest(sec["data"]) != fingerprint
-                or offset < 0 or any(img[offset:offset + size] != sec["data"] for img in images)):
+                or len(sources) != 2 or offset < 0
+                or any(img[offset:offset + size] != sec["data"] for img in sources)):
             raise ValueError(f"Linked bytes or address differ: {name} {section}")
-        counts[section.rsplit(".", 1)[0]] += size
+        if not imported:
+            counts[section.rsplit(".", 1)[0]] += size
     return dict(counts)
 
 
-def run(target):
+def main_dependencies(directory, overlay, linked):
+    """Bring real MAIN objects and their transitive dependencies into each overlay link."""
+    owners, _, _, aliases, _ = resolve(linked)
+    destinations = {a for u in overlay for a in u.references.values()}
+    required = {u.name for u in linked if destinations.intersection(u.definitions.values())}
+    by_name = {u.name: u for u in linked}
+    queue = sorted(required)
+    while queue:
+        for symbol in by_name[queue.pop()].references:
+            owner, = owners[aliases.get(symbol, symbol)]
+            if owner not in required:
+                required.add(owner)
+                queue.append(owner)
+    result = []
+    for u in linked:
+        if u.name in required:
+            path = directory / ("main_" + u.path.name)
+            path.write_bytes(u.path.read_bytes())
+            result.append(replace(u, path=path, references=u.references.copy()))
+    return result
+
+
+def run(target, main_link=None):
     directory = BUILD / "combined" / target
     directory.mkdir(parents=True, exist_ok=True)
     for artifact in ("audit.json", "closed.elf", "all.elf", "combined.o"):
@@ -336,13 +414,22 @@ def run(target):
              for i, (row, path, parts) in enumerate(inputs(target))]
     sdk, pending = sdk_objects(directory) if main else ([], [])
     units.extend(sdk)
+    measured = {u.name for u in units}
+    support = None
+    if main:
+        units.append(runtime_storage(directory, units))
+    else:
+        linked, main_images, main_base = main_link
+        imports = main_dependencies(directory, units, linked)
+        support = ({u.name for u in imports}, main_images, main_base)
+        units.extend(imports)
     if not units or len({u.name for u in units}) != len(units):
         raise ValueError("Missing or duplicate unit names")
     initial = resolve(units)[2]
     renamed = disambiguate(units, initial)
     owners, duplicates, conflicts, aliases, missing = resolve(units)
     overlaps = layout_overlaps(units)
-    audit = dict(target=target, objects=len(units), gp=GP, bss=BSS if main else None,
+    audit = dict(target=target, objects=len(measured), gp=GP, bss=BSS if main else None,
                  linker=subprocess.check_output([*LD, "--version"], text=True).strip(),
                  retail_sha256=sha, image_base=base,
                  sdk_objects=len(sdk), sdk_pending=pending,
@@ -353,7 +440,7 @@ def run(target):
                      definitions=u.definitions, references=u.references, fill=u.padding) for u in units})
     report = directory / "audit.json"
     report.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
-    print(target, len(units), "objects;", len(duplicates), "duplicates;", len(conflicts),
+    print(target, len(measured), "measured objects;", len(duplicates), "duplicates;", len(conflicts),
           "conflicts;", len(aliases), "aliases;", len(missing), "missing;", len(overlaps), "overlaps", flush=True)
     subprocess.run([*LD, "-EL", "-r", "-o", "combined.o",
                     *[u.path.name for u in units]], cwd=directory, check=True)
@@ -362,19 +449,22 @@ def run(target):
     if status and "undefined symbol:" not in (directory / "all.log").read_text():
         raise ValueError(f"Unexpected all-object link failure: {directory / 'all.log'}")
     if status == 0:
-        audit["all_sections"] = check_link(directory / "all.elf", expected, images, base)
+        audit["all_sections"] = check_link(directory / "all.elf", expected, images, base, support)
     selected = select_group(units, owners, conflicts, aliases, missing)
     if not selected or layout_overlaps(selected):
         raise ValueError("No unambiguous closed group")
     status, expected = link(directory, selected, aliases, "closed")
     if status:
         raise ValueError(f"Closed link failed: {directory / 'closed.log'}")
-    audit["closed_sections"] = check_link(directory / "closed.elf", expected, images, base)
-    audit["closed_objects"] = [u.name for u in selected]
+    audit["closed_sections"] = check_link(directory / "closed.elf", expected, images, base, support)
+    audit["closed_objects"] = [u.name for u in selected if u.name in measured]
+    if not audit["closed_objects"]:
+        raise ValueError(f"No linked {target} objects")
+    audit["support_objects"] = [u.name for u in selected if u.name not in measured]
     report.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
     print(target, "all-object link exit:", audit["all_link_exit"], "closed subset:",
-          len(selected), "objects verified on both discs", audit["closed_sections"])
-    return audit
+          len(audit["closed_objects"]), "objects verified on both discs", audit["closed_sections"])
+    return audit, (selected, images, base)
 
 
 def check_status(results):
@@ -404,11 +494,28 @@ if __name__ == "__main__":
     parser.add_argument("--partial", action="store_true",
                         help="require the verified closed subset, not a successful all-object link")
     parser.add_argument("--check-status", action="store_true", help="compare ALL results with published labels")
+    parser.add_argument("--stage-report", action="store_true", help="refresh US objdiff linked measures from ALL")
     args = parser.parse_args()
-    if args.check_status and args.target != "ALL":
-        parser.error("--check-status requires ALL")
-    results = [run(target) for target in (TARGETS if args.target == "ALL" else [args.target])]
+    if (args.check_status or args.stage_report) and args.target != "ALL":
+        parser.error("reporting requires ALL")
+    main_result, main_link = run("MAIN")
+    results = [main_result] if args.target in ("MAIN", "ALL") else []
+    if args.stage_report:
+        import completion
+        config_data = config("bytematch")
+        names = completion.linked_units(main_result, main_link[1][0], config_data)
+    for target in TARGETS[1:]:
+        if args.target in ("ALL", target):
+            result, linked = run(target, main_link)
+            results.append(result)
+            if args.stage_report:
+                additions = completion.linked_units(result, linked[1][0], config_data)
+                if additions & names:
+                    raise ValueError(f"Duplicate link credit: {additions & names}")
+                names.update(additions)
     if args.check_status:
         check_status(results)
     if not args.partial and any(r["all_link_exit"] for r in results):
         raise SystemExit("All-object link failed; see all.log and audit.json. No complete rebuild.")
+    if args.stage_report:
+        completion.stage(names)

@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
 import combined
+import completion
 
 
 def unit(name, address, refs, section=".text"):
@@ -13,6 +14,29 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_only_whole_units_of_the_correct_kind_count(self):
+        image = b"abcdefgh"
+        plan = [dict(address=100 + i, name=str(i), kind="data", size=4,
+                     recovered=True, target_sha256=combined.digest(image[i:i + 4])) for i in (0, 4)]
+        spans = [(100, 106, "data"), (106, 108, "code")]
+        self.assertEqual(completion.covered(plan, spans, image, 100), {"0"})
+        with self.assertRaisesRegex(ValueError, "allocation"):
+            completion.covered(plan, spans, b"mismatch", 100)
+
+    def test_category_membership_does_not_multiply_link_credit(self):
+        def row(name):
+            return dict(name=name, measures=dict(total_code="8", matched_code="8"),
+                        metadata=dict(progress_categories=["main", "sdk"]))
+
+        report = dict(units=[row("a"), row("b")], categories=[dict(row(k), id=k) for k in ("main", "sdk")],
+                      measures=dict(total_code="16", matched_code="16"))
+        completion.apply(report, {"a"})
+        self.assertEqual(report["measures"]["complete_code_percent"], 50)
+        self.assertEqual([c["measures"]["complete_code"] for c in report["categories"]], ["8", "8"])
+        completion.apply(report, {"b"})
+        self.assertNotIn("complete", report["units"][0]["metadata"])
+        self.assertEqual(report["measures"]["complete_units"], 1)
+
     def test_dependency_closure_preserves_cycles_but_not_external_addresses(self):
         units = [unit("a", 4, {"b": 8}), unit("b", 8, {"alias_a": 4}),
                  unit("c", 12, {"missing": 20}), unit("d", 16, {"c": 12})]

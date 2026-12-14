@@ -205,8 +205,17 @@ With the supplied retail executable kept under ignored `analysis/` or `local/`:
 
 ```sh
 python tools/build_progress.py --target-exe analysis/disc1/extracted/SCUS_944.51
+python link/combined.py ALL --partial --check-status --stage-report
+python link/completion.py
 python tools/bytematch.py --ci
 ```
+
+The [combined link](LINKING.md) sets objdiff `metadata.complete` and
+`complete_units`, `complete_code` and `complete_data` with percentages
+from whole units in verified fixed-address sections on both US discs.
+The relocatable output, BSS, unlinked matches and partial units do not
+qualify. CI checks consistency against the committed unit flags; it
+does not have the private discs to repeat the link.
 
 Commit the regenerated `config/progress/SCUS_944.51_MAIN/report.json` and
 `provenance.json` with the new matching C and function manifest. CI verifies
