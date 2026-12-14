@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 523,536 / 834,720 | 100,078 / 106,598 |
-| Overlays | 46,060 / 287,500 | 7,216 / 22,197 |
+| MAIN | 544,376 / 834,720 | 100,078 / 106,598 |
+| Overlays | 46,156 / 287,500 | 7,216 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,237 of 3,422 report units) | 569,596 / 1,122,220 | 107,294 / 226,127 |
+| Overall (2,269 of 3,422 report units) | 590,532 / 1,122,220 | 107,294 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,23 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,971/2,530 objects (77.9%)** form a self-contained fixed-address link.
-The linked sections match 623,714 bytes on both discs: 523,632 `.text`,
+**2,002/2,530 objects (79.1%)** form a self-contained fixed-address link.
+The linked sections match 644,554 bytes on both discs: 544,472 `.text`,
 84,516 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,747 (75.8%) link: 1,606 functions
+Of the original 2,306 object slots, 1,778 (77.1%) link: 1,637 functions
 and 141 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-Since `85f6246d`, `levelLoadHeader` links `__relocDispatch` and `__reloc`.
+Since `25d77d90`, 31 existing MAIN functions and MENU's `MenuFunction_01F44`
+joined. The save routines use 30 frames of 36 bytes and two parallel
+30-word arrays. The common loader initializes up to 34 next/previous
+indices. The animation and interface views at offsets 4, 8, 12 and 20
+share the original item table, not separate allocations.
+
+At `25d77d90`, `levelLoadHeader` linked `__relocDispatch` and `__reloc`.
 The 16-byte position vector immediately after `gUserXACallbackFrame`
 also anchors the startup record: `0x8011FA4C + 0x22704 = 0x80142150`.
 The entire 4,884-byte `MainData_8011BD98` now links, replacing 804 bytes
@@ -228,8 +234,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 651 unresolved names,
-245 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 636 unresolved names,
+230 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -264,8 +270,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**243/520 objects (46.7%)** link across four independent shared-overlay
-subsets. Since `d0a4ca93`, MOVIE gained six existing functions and all
+**244/520 objects (46.9%)** link across four independent shared-overlay
+subsets. At `85f6246d`, MOVIE gained six existing functions and all
 eight remaining SDK exports. `mcError` and `mcPath` are instruction labels
 inside `MemCardUnformat`. The two file switches point to verified labels
 inside `MemCardReadFile` and `MemCardWriteFile`.
@@ -343,9 +349,9 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 1971 | 623714 | 651 | 0 | 40 |
-| INIT | 175 | 90 | 22260 | 184 | 0 | 1 |
-| MENU | 109 | 29 | 3484 | 183 | 0 | 7 |
+| MAIN | 2530 | 2002 | 644554 | 636 | 0 | 40 |
+| INIT | 175 | 90 | 22260 | 178 | 0 | 1 |
+| MENU | 109 | 30 | 3580 | 180 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
 

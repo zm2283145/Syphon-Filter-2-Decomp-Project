@@ -126,6 +126,11 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             raise ValueError("Unexpected item table views")
         uses["npcItemView"] = {queue - 0x4B8}
         uses["gWeaponInfo"] -= uses["npcItemView"]
+        items = queue - 0x4C8
+        if (uses["mWeaponUsed"] != {items - 120} or uses["mWeaponAnimPool"] != {items - 240}
+                or uses["mWeaponPrev"] != {items - 276} or uses["mWeaponNext"] != {items - 324}
+                or uses["mWeaponFramePool"] != {items - 324 - 1088}):
+            raise ValueError("Unexpected pickup array layout")
         consumers = {u.name for u in units if "_spu_RQ" in u.references}
         if not {"SpuSetKey", "_SpuSetAnyVoice"} <= consumers:
             raise ValueError("Missing SPU request consumers")

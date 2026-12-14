@@ -515,6 +515,15 @@ SfAddress gCASActionData;
 uint32_t mMovementTeleportRequestCount;
 int32_t mMovementTeleportRequestList[4][15];
 
+struct {
+    int16_t matrix[3][3], pad;
+    int32_t position[3], extra;
+} mWeaponFramePool[30];
+_Static_assert(sizeof(mWeaponFramePool[0]) == 36, "pickup save frame stride");
+uint8_t mWeaponNext[34], mWeaponPrev[34];
+SfAddress mWeaponAnimPool[30];
+uint32_t mWeaponUsed[30];
+
 /* iCmnFileWeaponTable caps the game item table at 34 records. */
 struct {
     SfAddress name;
@@ -523,5 +532,8 @@ struct {
     uint8_t fields[24];
 } gWeaponInfo[34];
 _Static_assert(sizeof(gWeaponInfo) == 0x4c8, "item table ends at teleport queue");
-__asm__(".globl npcItemView\n.set npcItemView, gWeaponInfo + 16\n"
-        ".size npcItemView, 4");
+__asm__(".globl contactClassParams\n.set contactClassParams, gWeaponInfo + 4\n.size contactClassParams, 4\n"
+        ".globl gWeaponSpriteInfo\n.set gWeaponSpriteInfo, gWeaponInfo + 8\n.size gWeaponSpriteInfo, 4\n"
+        ".globl D_8012F630\n.set D_8012F630, gWeaponInfo + 12\n.size D_8012F630, 4\n"
+        ".globl npcItemView\n.set npcItemView, gWeaponInfo + 16\n.size npcItemView, 4\n"
+        ".globl npcWeaponInfo\n.set npcWeaponInfo, gWeaponInfo + 20\n.size npcWeaponInfo, 4");
