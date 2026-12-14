@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 485,944 / 834,720 | 90,674 / 106,598 |
-| Overlays | 34,148 / 287,500 | 6,392 / 22,197 |
+| MAIN | 488,656 / 834,720 | 90,674 / 106,598 |
+| Overlays | 34,212 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,100 of 3,422 report units) | 520,092 / 1,122,220 | 97,066 / 226,127 |
+| Overall (2,113 of 3,422 report units) | 522,868 / 1,122,220 | 97,066 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,23 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,871/2,480 objects (75.4%)** form a self-contained fixed-address link.
-The linked sections match 580,854 bytes on both discs: 486,040 `.text`,
-79,248 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**1,883/2,484 objects (75.8%)** form a self-contained fixed-address link.
+The linked sections match 583,630 bytes on both discs: 488,752 `.text`,
+79,312 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,697 (73.6%) link: 1,558 functions
-and 139 data objects. All 76 relocation-free and 98 relocated PsyQ objects
-in the inventory link. The remaining 52 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,705 (73.9%) link: 1,566 functions
+and 139 data objects. All 76 relocation-free and 102 relocated PsyQ objects
+in the inventory link. The remaining 48 SDK manifest entries are outside
 this object count.
 
-Since `18704a9d`, `gte_init` and six new SDK objects link. PADMAIN's
+Since `4c9d9f90`, eight existing MAIN objects and four new SDK exports
+link. The four private LIBETC handlers are instructions inside `SetIntrMask`.
+All seven original INTR data relocations agree with the C callback table.
+The linker resolves those pointers, including a cycle through `InterruptCallback`,
+`startIntrVSync` and `startIntrDMA`. This also links the CD and SPU DMA callbacks.
+
+At `4c9d9f90`, `gte_init` and six new SDK objects joined. PADMAIN's
 32-byte interrupt records follow `StStartFrame`, leaving 16 bytes before
 `syncResult` unassigned. FIRST's 48 bytes end 12 bytes before `_waitTime`;
 PATCHGTE's 16 bytes follow `_spu_RQ`. These are uninitialized storage.
@@ -169,8 +175,8 @@ the original C declarations separately from adjacent unresolved tables:
 2,872 bytes from `ratan_tbl` through the matrix diagnostics, 296 for
 `GEnv`, 144 containing video mode and 16 for the volume table.
 With 528 bytes of lens flare parameters and the 40-byte C allocation
-containing `Hcount` and 240 bytes containing the `CheckCallback` halfword,
-these 4,136 verified support
+containing `Hcount`, 240 bytes containing the `CheckCallback` halfword
+and 64 bytes of interrupt tables, these 4,200 verified support
 bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
@@ -183,7 +189,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 706 unresolved names,
+There are no duplicate global definitions. Of the 700 unresolved names,
 251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -219,8 +225,9 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**207/502 objects (41.2%)** link across four independent shared-overlay
-subsets. `RestoreSubobjectives`, `iSetupMpMain` and `iSetupMpOptions`
+**208/503 objects (41.4%)** link across four independent shared-overlay
+subsets. MOVIE's `MemCardStop` joined with MAIN's interrupt callbacks.
+`RestoreSubobjectives`, `iSetupMpMain` and `iSetupMpOptions`
 joined with the formatter and controller dependencies.
 At `0bd58d9a`, INIT gained three functions using MAIN's NPC,
 shadow and animation storage. `LevelLoadHMD` writes 165 base and 20
@@ -258,7 +265,7 @@ At `7de42294`, 14 existing TITLE objects and two existing
 MOVIE objects joined the link, plus eight newly measured relocation-free
 MOVIE SDK exports (124 bytes). `StartCARD` now calls the original
 `StartCARD2`; `_patch_card_info` saves its return address in MOVIE BSS.
-There are now 18 MOVIE SDK exports outside the object count.
+There are now 17 MOVIE SDK exports outside the object count.
 
 MOVIE and TITLE each compile their own runtime storage. Both discs must
 have the zero suffix recorded in `overlay_data_scope.json`. This storage
@@ -273,17 +280,17 @@ The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
 against MAIN on both discs but never counted again.
-The inventory uses 470 distinct function objects and 32 data objects.
+The inventory uses 471 distinct function objects and 32 data objects.
 The historical shared INIT trial for `EGSFrameLinkParent` duplicates
 the same file offset and is not included twice. Mission overlays, BNR
 modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2480 | 1871 | 580854 | 706 | 0 | 41 |
+| MAIN | 2484 | 1883 | 583630 | 700 | 0 | 41 |
 | INIT | 175 | 90 | 22260 | 202 | 1 | 1 |
 | MENU | 109 | 29 | 3484 | 192 | 0 | 7 |
-| MOVIE | 62 | 42 | 8532 | 38 | 0 | 1 |
+| MOVIE | 63 | 43 | 8596 | 38 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 156 | 0 | 6 |
 
 ## Reproduce the audit

@@ -647,6 +647,47 @@ def padif_assembly(row, module, units, definitions):
     return sdk_assembly(row["name"], routine, definitions, section_refs=refs, labels=labels)
 
 
+def interrupt_refs(modules, units, row, refs):
+    """Verify the original INTR table against the C relocations and SetIntrMask body."""
+    module = modules["INTR"]
+    data = module.sections[0xF003]
+    owner, = [u for u in units if "D_8011BD98" in u.definitions]
+    entries = switch_entries(owner, ".data")
+    source, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".data"]
+    origin, = [o for n, sec, o in module.xdefs.values() if n == row["name"] and sec == 0xF002]
+    targets = {4288: (0xF001, 0, "D_8010BA7C"), 4316: (0xF003, 88, "D_8011BDF0"),
+               4320: (0xF003, 4288, "P_8011CE58")}
+    labels = {}
+    expected = bytearray(data.data)
+    if (len(expected) != 4352 or origin + row["size"] != len(module.sections[0xF002].data)
+            or sorted(o for o, _, _ in data.patches) != [4288, 4296, 4300, 4304, 4312, 4316, 4320]):
+        raise ValueError("Unexpected INTR layout")
+    for off, kind, expr in data.patches:
+        field, = struct.unpack_from("<I", expected, off)
+        if off in targets:
+            section, delta, name = targets[off]
+        else:
+            section, delta = 0xF002, field
+            name = f"L_{int(row['address'], 16) + delta - origin:08X}"
+            labels[delta - origin] = name
+        base = {0xF001: 1728, 0xF002: 0, 0xF003: 1840}[section]
+        target = ("secbase", section)
+        if delta:
+            target = (("op", 44), ("const", delta), target)
+        if kind != 16 or expr != target or field != base + delta or entries.get(off) != name:
+            raise ValueError("Invalid interrupt callback relocation")
+        struct.pack_into("<I", expected, off, 0)
+    if source[:len(expected)] != expected:
+        raise ValueError("Unexpected compiled interrupt data")
+    for off in (88, 90, 92, 136, 148, 4320, 4324, 4328, 4332, 4336):
+        name = "D_8011BD98" if off < 240 else f"D_{owner.parts['.data'][0] + off:08X}"
+        if owner.definitions[name] != owner.parts[".data"][0] + (0 if off < 240 else off):
+            raise ValueError("Unexpected INTR field")
+        expr = (("op", 44), ("const", off), ("secbase", 0xF003))
+        refs[expr] = (name, off if off < 240 else 0, 1840 + off)
+    return labels
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -732,6 +773,8 @@ def sdk_objects(directory, units):
     for library, module, ranges in (
             ("LIBGS.LIB", "GS_108", [("D_8010BA1C", 32)]),
             ("LIBETC.LIB", "VSYNC", [("D_8010BA6C", 16)]),
+            ("LIBETC.LIB", "INTR", [("D_8010BA7C", 52), ("D_8010BAB0", 56), ("D_8010BAE8", 4)]),
+            ("LIBETC.LIB", "INTR_DMA", [("D_8010BE84", 44), ("D_8010BEB0", 4)]),
             ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
             ("LIBSPU.LIB", "SPU", [("D_8010C194", 72), ("D_8010C1DC", 8)])):
         sections = archives[library][module].sections
@@ -743,6 +786,11 @@ def sdk_objects(directory, units):
         for symbol, size in ranges:
             owner, = [u for u in units if symbol in u.definitions]
             expected = digest(diagnostic.data[offset:offset + size])
+            if size == 4 and module in ("INTR", "INTR_DMA"):
+                tail, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".rodata"]
+                if owner.parts[".rodata"][0] != base + offset or digest(tail[:4]) != expected:
+                    raise ValueError(f"Unexpected {module} diagnostic tail")
+                continue
             if owner.parts[".rodata"] != (base + offset, size, expected):
                 raise ValueError(f"Unexpected {module} diagnostic contents")
             for label, address in owner.definitions.items():
@@ -755,6 +803,8 @@ def sdk_objects(directory, units):
     for library, module, symbol, displacement, size in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
             ("LIBGTE.LIB", "MSC00", "gPanTable", 736, 16),
+            ("LIBETC.LIB", "INTR_VB", "gRevRamUse", 40, 48),
+            ("LIBETC.LIB", "INTR_DMA", "gRevRamUse", 88, 48),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
             # The two register ranges straddle six relocated driver pointers.
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
@@ -772,6 +822,8 @@ def sdk_objects(directory, units):
             sdk_data_refs(original, owner, symbol, displacement, size))
 
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
+    intr, = [r for r in rows if r["name"] == "SetIntrMask"]
+    intr_labels = interrupt_refs(archives["LIBETC.LIB"], units, intr, section_refs["LIBETC.LIB", "INTR"])
     if definitions["StStartFrame"] + 36 != definitions["syncResult"] - 16:
         raise ValueError("Inconsistent controller interrupt layout")
     for library, module, symbol, address, size, offsets in (
@@ -814,6 +866,8 @@ def sdk_objects(directory, units):
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = section_refs.get((row["library"], row["module"]), {}), {}
+            if row["name"] == "SetIntrMask":
+                labels = intr_labels
             if row["name"] in ("GsSetFlatLight", "Gssub_make_matrix", "StSetStream", "StSetRing",
                                "setRC2wait", "chkRC2wait", "_spu_init"):
                 code, patches, imports, exports = routine
@@ -1232,6 +1286,29 @@ def main_dependencies(directory, overlay, linked):
     return result
 
 
+def declaration_fingerprint(unit, original, section, first, end):
+    base = unit.parts[section][0]
+    start = unit.definitions[first]
+    source, = [s["data"] for s in original["sections"] if s["name"] == section]
+    expected = bytearray(source[start-base:end-base])
+    relocations = {}
+    for sec in original["sections"]:
+        if sec["name"] != ".rel" + section:
+            continue
+        for off, info in struct.iter_unpack("<II", sec["data"]):
+            pos = base + off - start
+            if pos >= len(expected) or pos + 4 <= 0:
+                continue
+            name = original["symbols"][info >> 8]["name"]
+            if (first != "D_8011CE58" or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
+                    or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
+                raise ValueError(f"Unsupported relocated declaration in {first}")
+            relocations[pos] = name
+            # Fingerprint only: LLD must resolve the original C pointers itself.
+            struct.pack_into("<I", expected, pos, unit.references[name])
+    return digest(expected), relocations
+
+
 def independent_data(directory, unit, row, first, stop):
     """Compile adjacent complete C declarations without the blocked tables beside them."""
     section = ".rodata" if row["section"] == "rdata" else ".data"
@@ -1239,13 +1316,7 @@ def independent_data(directory, unit, row, first, stop):
     start = unit.definitions[first]
     end = unit.definitions[stop] if stop else base + length
     symbols = {n: a for n, a in unit.definitions.items() if start <= a < end}
-    original = read_elf(unit.path)
-    source, = [s["data"] for s in original["sections"] if s["name"] == section]
-    for sec in original["sections"]:
-        if sec["name"] == ".rel" + section and any(
-                base + off < end and start < base + off + 4
-                for off, _ in struct.iter_unpack("<II", sec["data"])):
-            raise ValueError(f"Relocated declaration in {first}")
+    fingerprint, relocations = declaration_fingerprint(unit, read_elf(unit.path), section, first, end)
     path = directory / f"part_{first}_{unit.path.name}"
     obj = directory / f"split_{unit.path.name}"
     view = ["-include", ROOT / "link/callback_view.c"] if first == "D_8011BD98" else []
@@ -1256,15 +1327,19 @@ def independent_data(directory, unit, row, first, stop):
     inputs = " ".join(f"*({section}.{n})" for n in sorted(symbols, key=symbols.get))
     script.write_text(f"SECTIONS {{ {section} : {{ {inputs} }} /DISCARD/ : {{ *({section}.*) }} }}\n")
     subprocess.run([*LD, "-EL", "-r", "-T", script, "-o", path, obj], check=True)
-    part = dict(address=hex(start), size=end-start, target_sha256=digest(source[start-base:end-base]))
-    fragment = prepare(dict(name=f"{unit.name}.{first}"), path, {section: part}, path, 0)
+    part = dict(address=hex(start), size=end-start, target_sha256=fingerprint)
+    bindings = {n: hex(unit.references[n]) for n in relocations.values()}
+    fragment = prepare(dict(name=f"{unit.name}.{first}", linker_symbols=bindings), path, {section: part}, path, 0)
+    if relocations and switch_entries(fragment, section) != relocations:
+        raise ValueError(f"Changed source relocations for {first}")
     emitted = read_elf(path)
     widths = {s["name"]: s["size"] for s in emitted["symbols"] if s["name"] in symbols and s["section"]}
     if view and (symbols["sf_main_half_8011bdf2"] != start + 90 or widths.pop("sf_main_half_8011bdf2") != 2
+                 or symbols["callbackStateWord"] != start + 88 or widths.pop("callbackStateWord") != 4
                  or widths[first] != 240):
         raise ValueError("Unexpected callback state field")
     sizes = sum(widths.values())
-    if fragment.definitions != symbols or fragment.references or sizes != end - start:
+    if fragment.definitions != symbols or set(fragment.references) != set(bindings) or sizes != end - start:
         raise ValueError(f"Incomplete source declarations for {first}")
     return fragment
 
@@ -1346,7 +1421,8 @@ def run(target, main_link=None):
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
                                        ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin"), ("D_80117D70", None)],
-                  "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CEB8", "D_8011CF48"),
+                  "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
+                                       ("D_8011CEB8", "D_8011CF48"),
                                        ("D_8011CFDC", "D_8011CFEC")],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
@@ -1356,7 +1432,7 @@ def run(target, main_link=None):
                 for first, stop in ranges[u.name]:
                     part = independent_data(directory, u, rows[u.name], first, stop)
                     audit["objects_by_name"][part.name] = dict(object=part.path.name, parts=part.parts,
-                        definitions=part.definitions, references={}, fill=part.padding)
+                        definitions=part.definitions, references=part.references, fill=part.padding)
                     candidates.append(part)
             else:
                 candidates.append(u)

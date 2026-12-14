@@ -16,6 +16,21 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_callback_fingerprint_requires_aligned_unmodified_pointer(self):
+        owner = unit("D_8011CE58", 100, {"handler": 200}, ".data")
+        data = dict(name=".data", data=bytes(4))
+        rel = dict(name=".rel.data", data=struct.pack("<II", 0, 2))
+        elf = dict(sections=[data, rel], symbols=[dict(name="handler")])
+        args = owner, elf, ".data", owner.name, 104
+        self.assertEqual(combined.declaration_fingerprint(*args),
+                         (combined.digest(struct.pack("<I", 200)), {0: "handler"}))
+        self.assertEqual(data["data"], bytes(4))
+        for offset, kind, addend in [(1, 2, 0), (0, 4, 0), (0, 2, 4)]:
+            rel["data"] = struct.pack("<II", offset, kind)
+            data["data"] = struct.pack("<I", addend)
+            with self.assertRaisesRegex(ValueError, "relocated declaration"):
+                combined.declaration_fingerprint(*args)
+
     def test_internal_helper_must_stay_within_export(self):
         expr = (("op", 44), ("const", 128), ("secbase", 2))
         exports = {1: ("caller", 2, 0), 2: ("owner", 2, 100), 3: ("next", 2, 140)}
