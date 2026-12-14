@@ -9,28 +9,38 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 267,768 / 834,720 | 86,450 / 106,598 |
-| Overlays | 12,976 / 287,500 | 5,144 / 22,197 |
+| MAIN | 303,660 / 834,720 | 87,742 / 106,598 |
+| Overlays | 14,140 / 287,500 | 5,544 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,353 of 3,422 report units) | 280,744 / 1,122,220 | 91,594 / 226,127 |
+| Overall (1,426 of 3,422 report units) | 317,800 / 1,122,220 | 93,286 / 226,127 |
 
-Only whole report units within verified sections count. A single object
-can cover several units. The 96-byte ParticleUpdateGlass storage slot
+Only whole report units within verified sections count. Three adjacent
+text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
+`MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
+breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. A 24-byte compiler table covers a complete 20-byte MAIN
 unit but only four bytes of its neighbor. Those four bytes and the
 16 and 364 bytes inside larger INIT and TITLE tables get no credit.
 
 ## MAIN
 
-**1,257/2,402 objects (52.3%)** form a self-contained fixed-address link.
-The linked sections match 355,590 bytes on both discs: 267,864 `.text`,
-73,248 `.data`, 12,393 `.rodata` and 2,085 `.sdata`. These are physical
+**1,314/2,403 objects (54.7%)** form a self-contained fixed-address link.
+The linked sections match 393,874 bytes on both discs: 303,756 `.text`,
+75,620 `.data`, 12,413 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 source objects, 1,167 (50.6%) link: 1,038 functions
-and 129 data objects. The inventory also includes 96 PsyQ exports.
-All 76 relocation-free exports and 14 of 20 translated exports link.
-The remaining 130 SDK manifest entries are outside this object count.
+Of the original 2,306 source objects, 1,217 (52.8%) link: 1,088 functions
+and 129 data objects. All 76 relocation-free and 21 translated PsyQ exports
+in the inventory link. The remaining 129 SDK manifest entries are outside
+this object count.
+
+Since `c4ca8abb`, 56 previously measured objects and the newly measured
+`ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
+the module's offset-zero `ratan_tbl` export. The closed link recompiles
+the original C declarations for that table, the controller globals and
+the SPU globals separately from adjacent unresolved jump tables. These
+2,372 verified support bytes earn no partial data or object credit.
+The full link still includes each original unsplit object.
 
 The SDK importer translates original
 PsyQ jumps and supported high/low address pairs into MIPS relocations.
@@ -41,7 +51,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 1,169 unresolved names,
+There are no duplicate global definitions. Of the 1,168 unresolved names,
 604 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -53,11 +63,11 @@ camera pool holds five 480-byte records before the display callbacks;
 `EGSDisplaySortFogScrim` independently names the mode field at +24
 used as an alternate base by `HMDInitOT`. `iCmnFileWeaponTable` limits
 the item table to 34 records of 36 bytes, ending at the teleport queue.
-`NPCKill` uses the +16 view. There are also 43
-overlapping read-only section pairs, including 16 identical table ranges
+`NPCKill` uses the +16 view. There are also 42
+overlapping read-only section pairs, including 17 identical table ranges
 emitted by both a function and a separate data object.
 
-Since `a8da31f7`, 80 more MAIN objects link on the same inventory.
+The `c4ca8abb` update linked 80 more MAIN objects on the same inventory.
 `CobjInit` establishes the collision pool and sector layouts. `ParticleInit`
 and `ParticleFree` agree on 120 records of 116 bytes. `ParticleUpdateTracer`
 now resolves its transform entry to the assembly owner's existing storage
@@ -77,23 +87,26 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**85/452 objects (18.8%)** link across four independent shared-overlay
-subsets. MOVIE's two linked objects are data only. The overlays reuse
+**99/472 objects (21.0%)** link across four independent shared-overlay
+subsets. Since `c4ca8abb`, six INIT and three MOVIE functions from the
+existing inventory joined the link. Five of 20 newly measured data
+objects link: MOVIE globals and four TITLE allocations. MOVIE now has
+180 verified code bytes alongside 4,164 data bytes. The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
 against MAIN on both discs but never counted again.
-The inventory uses 440 distinct function objects and 12 data objects.
+The inventory uses 440 distinct function objects and 32 data objects.
 The historical shared INIT trial for `EGSFrameLinkParent` duplicates
 the same file offset and is not included twice. Mission overlays, BNR
 modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2402 | 1257 | 355590 | 1169 | 0 | 43 |
-| INIT | 175 | 43 | 8824 | 363 | 1 | 1 |
-| MENU | 109 | 27 | 3184 | 237 | 0 | 7 |
-| MOVIE | 31 | 2 | 4080 | 125 | 0 | 1 |
-| TITLE | 137 | 13 | 2412 | 265 | 1 | 6 |
+| MAIN | 2403 | 1314 | 393874 | 1168 | 0 | 42 |
+| INIT | 175 | 49 | 9808 | 358 | 1 | 1 |
+| MENU | 109 | 27 | 3184 | 236 | 0 | 7 |
+| MOVIE | 32 | 6 | 4344 | 90 | 0 | 1 |
+| TITLE | 156 | 17 | 2728 | 231 | 2 | 6 |
 
 ## Reproduce the audit
 

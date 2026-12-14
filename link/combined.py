@@ -114,8 +114,16 @@ def inputs(target):
                 table = rdata_matches(rdata_bytes(path.with_suffix(".elf")), row["rdata_sha256"])
                 if not table:
                     raise ValueError(f"Stale switch table: {row['name']}")
+                if row["name"] == "MovementGobjReset":
+                    owner, = [o for o in config("main_data_objects")["objects"]
+                              if o["name"] == "MainRdataJtbl_8010A7DC"]
+                    if (owner["address"] != row["rdata_address"] or len(table) != 24
+                            or owner["size"] != 20 or table[20:] != bytes(4)
+                            or digest(table[:20]) != owner["target_sha256"]):
+                        raise ValueError("Unexpected MovementGobjReset switch extent")
+                    table = table[:20]
                 parts[".rodata"] = dict(address=row["rdata_address"], size=len(table),
-                                        target_sha256=row["rdata_sha256"])
+                                        target_sha256=digest(table))
             yield row, path, parts
     group = "main_data" if main else "overlay_data"
     for row in config(group + "_objects")["objects"]:
@@ -123,6 +131,26 @@ def inputs(target):
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in row.get("parts", [row])}
             yield row, BUILD / group / row["name"] / (row["name"] + ".o"), parts
+    if target in ("MOVIE", "TITLE"):
+        pattern = "movie_data_globals.json" if target == "MOVIE" else "title_*_data.json"
+        for manifest in sorted((ROOT / "config").glob(pattern)):
+            row = config(manifest.stem)
+            path = BUILD / manifest.stem / ("mModes.o" if row["name"] == "mModes" else "movies.o")
+            if row["name"] == "mTitleModeMovies":
+                # One tracked allocation: descriptors and startup pointers,
+                # then the two small-data pointers in the same object.
+                script = BUILD / "combined" / target / "movies.ld"
+                script.write_text("SECTIONS { .data : { *(.data) *(.sdata) } }\n")
+                merged = script.with_suffix(".o")
+                subprocess.run([*LD, "-EL", "-r", "-T", script, "-o", merged, path], check=True)
+                path = merged
+            section, = [s["name"] for s in read_elf(path)["sections"]
+                        if s["size"] and s["name"] in (".data", ".sdata")]
+            file = config("overlay_data_objects")["files"][filename]
+            if (row["file"] != filename or row["target_file_sha256"] != file["sha256"]
+                    or int(row["link_address"], 16) != int(file["load_address"], 16) + int(row["file_offset"], 16)):
+                raise ValueError(f"Wrong overlay placement for {row['name']}")
+            yield row, path, {section: dict(row, address=row["link_address"])}
 
 
 def sdk_assembly(name, routine, definitions):
@@ -146,6 +174,13 @@ def sdk_assembly(name, routine, definitions):
             if not 0 <= delta < len(code) or (word & 0x3FFFFFF) * 4 != expr[1][1]:
                 return None
             target = f"{name}+{delta}"
+        elif name == "ratan2" and expr[0] == "secbase" and kind in (0x52, 0x54):
+            # RATAN's LNK expression replaces the field, not an implicit ELF addend.
+            target = "ratan_tbl"
+            if ((target, expr[1], 0) not in exports.values() or target not in definitions
+                    or expr[1] == section or word & 0xFFFF != (0 if kind == 0x52 else 0x180)):
+                return None
+            bindings[target] = hex(definitions[target])
         else:
             addend = 0
             if expr[0] == ("op", 46) and expr[1][0] == "const":
@@ -578,6 +613,37 @@ def main_dependencies(directory, overlay, linked):
     return result
 
 
+def independent_data(directory, unit, row, first, stop):
+    """Compile adjacent complete C declarations without the blocked tables beside them."""
+    base, length, _ = unit.parts[".data"]
+    start = unit.definitions[first]
+    end = unit.definitions[stop] if stop else base + length
+    symbols = {n: a for n, a in unit.definitions.items() if start <= a < end}
+    original = read_elf(unit.path)
+    source, = [s["data"] for s in original["sections"] if s["name"] == ".data"]
+    for sec in original["sections"]:
+        if sec["name"] == ".rel.data" and any(
+                base + off < end and start < base + off + 4
+                for off, _ in struct.iter_unpack("<II", sec["data"])):
+            raise ValueError(f"Relocated declaration in {first}")
+    path = directory / f"part_{unit.path.name}"
+    obj = directory / f"split_{unit.path.name}"
+    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                    "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
+                    "-c", ROOT / row["source_path"], "-o", obj], check=True)
+    script = obj.with_suffix(".ld")
+    inputs = " ".join(f"*(.data.{n})" for n in sorted(symbols, key=symbols.get))
+    script.write_text(f"SECTIONS {{ .data : {{ {inputs} }} /DISCARD/ : {{ *(.data.*) }} }}\n")
+    subprocess.run([*LD, "-EL", "-r", "-T", script, "-o", path, obj], check=True)
+    part = dict(address=hex(start), size=end-start, target_sha256=digest(source[start-base:end-base]))
+    fragment = prepare(dict(name=f"{unit.name}.{first}"), path, {".data": part}, path, 0)
+    emitted = read_elf(path)
+    sizes = sum(s["size"] for s in emitted["symbols"] if s["name"] in symbols and s["section"])
+    if fragment.definitions != symbols or fragment.references or sizes != end - start:
+        raise ValueError(f"Incomplete source declarations for {first}")
+    return fragment
+
+
 def run(target, main_link=None):
     directory = BUILD / "combined" / target
     directory.mkdir(parents=True, exist_ok=True)
@@ -638,6 +704,26 @@ def run(target, main_link=None):
     if status == 0:
         audit["all_sections"] = check_link(directory / "all.elf", expected, images, base, support)
     selected = select_group(units, owners, conflicts, aliases, missing)
+    if main:
+        # Only the closed subset uses fragments. Keep the full link and measured
+        # inventory intact; never credit a fragment as its whole parent object.
+        ranges = {"MainData_80116BF0": ("ratan_tbl", "D_8011788C"),
+                  "MainData_8011D13C": ("_padFuncNextPort", "CD_comstr"),
+                  "MainData_8011E344": ("_spu_RXX", None)}
+        rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
+        candidates = []
+        for u in units:
+            if u.name in ranges and u not in selected:
+                part = independent_data(directory, u, rows[u.name], *ranges[u.name])
+                audit["objects_by_name"][part.name] = dict(object=part.path.name, parts=part.parts,
+                    definitions=part.definitions, references={}, fill=part.padding)
+                candidates.append(part)
+            else:
+                candidates.append(u)
+        owners, duplicates, conflicts, aliases, missing = resolve(candidates)
+        if duplicates:
+            raise ValueError("Duplicate partial data definitions")
+        selected = select_group(candidates, owners, conflicts, aliases, missing)
     if not selected or layout_overlaps(selected):
         raise ValueError("No unambiguous closed group")
     status, expected = link(directory, selected, aliases, "closed")

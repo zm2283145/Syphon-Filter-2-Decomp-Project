@@ -12,13 +12,21 @@ from overlay_progress import expected_overlay_units
 
 def covered(plan, spans, image, base):
     """Only whole tracked units count, even when the linker emits a larger table."""
+    runs = []
+    for a, b, kind in sorted(spans):
+        if runs and a < runs[-1][1]:
+            raise ValueError("Overlapping linked sections")
+        if runs and (a, kind) == runs[-1][1:]:
+            runs[-1] = (runs[-1][0], b, kind)
+        else:
+            runs.append((a, b, kind))
     result = set()
     for unit in plan:
         start = base + unit["file_offset"] if "file_offset" in unit else unit["address"]
         length = unit.get("allocation_size", unit["size"])
         end = start + length
         kind = unit["kind"]
-        if not any(a <= start and end <= b and kind == k for a, b, k in spans):
+        if not any(a <= start and end <= b and kind == k for a, b, k in runs):
             continue
         offset = start - base
         if (not unit["recovered"] or offset < 0 or end > base + len(image)

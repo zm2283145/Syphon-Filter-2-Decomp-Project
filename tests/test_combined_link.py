@@ -39,12 +39,29 @@ class CombinedLinkTests(unittest.TestCase):
             else:
                 self.assertIsNone(result)
 
+    def test_sdk_section_base_requires_the_export_at_zero(self):
+        expr = ("secbase", 3)
+        exports = {1: ("ratan2", 2, 0), 2: ("ratan_tbl", 3, 0)}
+        routine = (struct.pack("<II", 0x3C030000, 0x84630180),
+                   [(0, 0x52, expr), (4, 0x54, expr)], {}, exports)
+        definitions = {"ratan_tbl": 100}
+        asm, bindings = combined.sdk_assembly("ratan2", routine, definitions)
+        self.assertIn("lh $3, %lo(ratan_tbl)($3)", asm)
+        self.assertEqual(bindings, {"ratan_tbl": "0x64"})
+        exports[2] = ("ratan_tbl", 3, 4)
+        self.assertIsNone(combined.sdk_assembly("ratan2", routine, definitions))
+
     def test_only_whole_units_of_the_correct_kind_count(self):
         image = b"abcdefgh"
         plan = [dict(address=100 + i, name=str(i), kind="data", size=4,
                      recovered=True, target_sha256=combined.digest(image[i:i + 4])) for i in (0, 4)]
         spans = [(100, 106, "data"), (106, 108, "code")]
         self.assertEqual(completion.covered(plan, spans, image, 100), {"0"})
+        adjacent = [(104, 106, "data"), (106, 108, "data")]
+        self.assertEqual(completion.covered(plan, adjacent, image, 100), {"4"})
+        self.assertFalse(completion.covered(plan, [(104, 105, "data"), adjacent[1]], image, 100))
+        with self.assertRaisesRegex(ValueError, "Overlapping"):
+            completion.covered(plan, spans + adjacent, image, 100)
         with self.assertRaisesRegex(ValueError, "allocation"):
             completion.covered(plan, spans, b"mismatch", 100)
 
