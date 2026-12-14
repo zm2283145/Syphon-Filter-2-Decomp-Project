@@ -1,6 +1,19 @@
 #include "sf/recovered.h"
 
 uint32_t ssThis;
+uint16_t ssCurrentEvent, ssEventStack[10];
+SfListNode tempList[880];
+SfFileSlot gFileArray[5];
+int16_t generatorSlotID;
+uint32_t genData[5];
+struct { int16_t id; uint8_t hold, pad; } gSHArray[125];
+uint8_t gTexturePageMap[2][32], gVRAMMap[2][33][16];
+struct {
+    int32_t count;
+    int16_t category[8], subtype[8], song[8];
+    uint8_t flag[8];
+    int32_t type[8];
+} gObjectSoundTable;
 uint8_t gPlayerRadioFlag;
 SfAddress gMoveRequests[30], gPrevMoveRequests[30];
 uint8_t gControllerInfo[8][60], gControllerSendBuf[2][2];
@@ -18,6 +31,7 @@ uint32_t gCallbackArray[5][4];
 
 uint8_t GsDRAWENV[92] __attribute__((aligned(4)));
 SfGsMatrixWords32 GsIDMATRIX, GsLIGHTWSMATRIX;
+SfGsMatrixWords32 cameraDefaultParameters, D_8013CC50, _LC;
 SfAddress gCameraList[2], gOutPacket[2];
 __asm__(".globl sf2_packet_area_current\n.set sf2_packet_area_current, gOutPacket + 4\n"
         ".size sf2_packet_area_current, 4");

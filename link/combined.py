@@ -248,8 +248,8 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
             line = f"lui ${rt}, %hi({target})"
         elif kind == 0x54 and op == 9:
             line = f"addiu ${rt}, ${rs}, %lo({target})"
-        elif kind == 0x54 and op in (33, 35, 37, 43):
-            mnemonic = {33: "lh", 35: "lw", 37: "lhu", 43: "sw"}[op]
+        elif kind == 0x54 and op in (33, 35, 37, 41, 43):
+            mnemonic = {33: "lh", 35: "lw", 37: "lhu", 41: "sh", 43: "sw"}[op]
             line = f"{mnemonic} ${rt}, %lo({target})(${rs})"
         else:
             return None
@@ -452,26 +452,49 @@ def sdk_objects(directory, units):
     if spu.count(struct.pack("<BHHIB", 48, *common, 20, 7) + b"_spu_RQ") != 1:
         raise ValueError("Unexpected SPU request storage")
     definitions["_spu_RQ"] = 0x8014210C  # expected input binding; runtime.c supplies the definition
+    for symbol in ("GsOUT_PACKET_P", "GsLIGHTWSMATRIX"):
+        address, = {u.references[symbol] for u in units if symbol in u.references}
+        definitions[symbol] = address
+    # LIBGS places the 32-byte light color matrix between the world and light matrices.
+    world, = {u.references["D_8013CC50"] for u in units if "D_8013CC50" in u.references}
+    if world + 64 != definitions["GsLIGHTWSMATRIX"]:
+        raise ValueError("Unexpected graphics matrix layout")
+    definitions["_LC"] = world + 32
     normal_offset = normal_table_offset(lib, units)
-    # Translate the shared normalization and pitch helpers before their callers.
-    pending.sort(key=lambda row: row["name"] in ("VectorNormal", "SpuSetVoiceAttr"))
-    unsupported = []
-    for row in pending:
+
+    def translate(row):
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = {}, {}
+            if row["name"] == "GsSetFlatLight":
+                code, patches, imports, exports = routine
+                common = {i: n for i, (n, sec, off) in exports.items() if sec == 0xF006 and off is None}
+                if set(common.values()) != {"GsLIGHTWSMATRIX", "_LC"} or imports.keys() & common.keys():
+                    raise ValueError("Unexpected GS_107 common symbols")
+                routine = code, patches, imports | common, exports
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
                     "_spu_FsetRXXa", "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)
             asm = sdk_assembly(row["name"], routine, definitions,
                                normal_offset if row["module"] == "MSC02" else None, refs, labels)
-        if not asm:
-            unsupported.append(row["name"])
-            continue
-        result.append(translated_export(directory, len(result), row, asm))
-        definitions.update(result[-1].definitions)
-    return result, unsupported
+        return asm
+
+    # A later export can supply dependencies of earlier callers. Stop when
+    # a complete pass adds no definitions, leaving unsupported cycles out.
+    while pending:
+        retry = []
+        for row in pending:
+            asm = translate(row)
+            if not asm:
+                retry.append(row)
+                continue
+            result.append(translated_export(directory, len(result), row, asm))
+            definitions.update(result[-1].definitions)
+        if len(retry) == len(pending):
+            break
+        pending = retry
+    return result, [row["name"] for row in pending]
 
 
 def trim_fill(data, index, size):

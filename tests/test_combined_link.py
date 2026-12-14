@@ -75,11 +75,11 @@ class CombinedLinkTests(unittest.TestCase):
 
     def test_positive_sdk_offset_is_preserved_on_address_and_store(self):
         expr = (("op", 44), ("const", 8), ("sym", 1))
-        routine = (struct.pack("<III", 0x3C020000, 0x24420008, 0xAC430008),
-                   [(0, 0x52, expr), (4, 0x54, expr), (8, 0x54, expr)],
+        routine = (struct.pack("<IIII", 0x3C020000, 0x24420008, 0xAC430008, 0xA4430008),
+                   [(0, 0x52, expr), (4, 0x54, expr), (8, 0x54, expr), (12, 0x54, expr)],
                    {1: "state"}, {2: ("entry", 2, 0)})
         asm, _ = combined.sdk_assembly("entry", routine, {"state": 80})
-        self.assertIn("addiu $2, $2, %lo(state+8)\nsw $3, %lo(state+8)($2)", asm)
+        self.assertIn("addiu $2, $2, %lo(state+8)\nsw $3, %lo(state+8)($2)\nsh $3, %lo(state+8)($2)", asm)
 
     def test_sdk_switch_labels_must_land_on_real_instructions(self):
         routine = (bytes(8), [], {}, {1: ("entry", 2, 0)})
