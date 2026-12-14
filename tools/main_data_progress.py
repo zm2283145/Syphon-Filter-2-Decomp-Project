@@ -9,6 +9,7 @@ import json
 from functools import lru_cache
 from pathlib import PurePosixPath
 import re
+import struct
 
 from bytematch import CONFIG_PATH, ROOT, main_code_exclusions, sha256
 
@@ -45,7 +46,7 @@ def main_data_sections():
         sections.append({"name": row["name"], "start": start, "end": end,
                          "sha256": row["sha256"]})
         cursor = end
-    # Only the mapped display and LOS globals are eligible inside the code interval.
+    # Only mapped globals and individually verified tables are eligible inside .text.
     # A buffer, archive or arbitrary gap cannot become initialized data here.
     sections.extend(embedded_sections(scope, main_code_exclusions(config)))
     return tuple(sections)
@@ -53,9 +54,14 @@ def main_data_sections():
 
 def embedded_sections(scope, exclusions):
     rows = scope.get("embedded_data", [])
-    expected = [(0x8001D170, 0x8001D17C), (0x80099780, 0x80099788)]
+    expected = [
+        (0x8001D170, 0x8001D17C), (0x80099780, 0x80099788),
+        (0x800ECA5C, 0x800EE64C), (0x800EE64C, 0x800EE740),
+        (0x800EE740, 0x800EE860), (0x800EE860, 0x800EE92C),
+        (0x800EE92C, 0x800EFC6C),
+    ]
     if len(rows) != len(expected):
-        raise ValueError("Expected embedded display and LOS data intervals")
+        raise ValueError("Unexpected number of embedded MAIN data intervals")
     sections = []
     for row, bounds in zip(rows, expected):
         start, end = int(row["start"], 16), int(row["end"], 16)
@@ -165,7 +171,22 @@ def retail_slice(image, address, size):
     return payload
 
 
+def verify_player_archive(image):
+    """The last player-animation offset ends at the first CAS action."""
+    start = 0x800C33F0
+    header = retail_slice(image, start, 0x9B4)
+    if struct.unpack_from("<5I", header) != (0x3888AF5B, 166, 0x14, 0x2B0, 0x9B4):
+        raise ValueError("Unexpected player animation archive header")
+    offsets = struct.unpack_from("<167I", header, 0x14)
+    names = header[0x2B0:].rstrip(b"\0").split(b"\0")
+    if (len(names) != 166 or names[0] != b"CLIMBA.HAN" or names[-1] != b"WKRHL2.UPR"
+            or offsets[0] or any(a >= b for a, b in zip(offsets, offsets[1:]))
+            or start + len(header) + offsets[-1] != 0x800ECA5C):
+        raise ValueError("Player animation directory does not end at gCASDat")
+
+
 def verify_main_data_inputs(image):
+    verify_player_archive(image)
     for section in main_data_sections():
         payload = retail_slice(image, section["start"], section["end"] - section["start"])
         if sha256(payload) != section["sha256"]:

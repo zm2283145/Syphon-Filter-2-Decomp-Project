@@ -12,7 +12,32 @@ code units. The scope is pinned in `config/main_data_scope.json`.
 | `.sdata` | `0x8011EC64`-`0x8011F48C` | 2,088 | Ends where the entry routine (`0x800F8598`) starts clearing BSS. |
 | Display globals | `0x8001D170`-`0x8001D17C` | 12 | Three initialized words embedded in the display module. |
 | LOS globals | `0x80099780`-`0x80099788` | 8 | Two writable pointers between `gLOSFace` and `LOSRotBoxV`. |
-| **Total** | | **93,380** | |
+| `gCASDat` | `0x800ECA5C`-`0x800EE64C` | 7,152 | 149 action records of 48 bytes |
+| `gXAScenes1` | `0x800EE64C`-`0x800EE740` | 244 | 377 streams, 25 offsets |
+| `gXAScenes2` | `0x800EE740`-`0x800EE860` | 288 | 544 streams, 36 offsets |
+| `gXATrash` | `0x800EE860`-`0x800EE92C` | 204 | 240 streams, 15 offsets |
+| `gCASAnimDat` | `0x800EE92C`-`0x800EFC6C` | 4,928 | 153 animation records and a 32-byte sentinel |
+| **Total** | | **106,196** | |
+
+The five tables after the [player archive](BYTEMATCH.md#main-code-exclusions)
+are individually built and linked. `CASInitOnceOnly` binds `casActions`
+and `casAnimations` at the two CAS addresses. All 149 action IDs occur
+exactly once; the animation scan preserves repeated IDs 38, 175 and 177.
+`iCASIsActionValid` tests the action masks, and `iCASUpdateAnimData` reads
+the two state sets and flag masks at offsets 8, 16, 24 and 28.
+
+The January map spans exactly 154 animation records from `gCASAnimDat`
+to `Gssub_make_matrix`, as does retail. The last record starts with
+`id = -1, events = -1`. Its remaining 28 zero bytes occupy the event and
+mask fields of that record, not a separate alignment interval. The next
+SDK export starts immediately at the next record boundary.
+
+`iSndRegisterXA` selects the three XA blocks. Each has a four-byte tag,
+128-byte file name, writable sector base at +0x84, stream count and
+streams per chunk. `snd_PlayXAStream` uses the base for chunk zero and
+indexes subsequent chunks at +0x90. The resulting offset counts consume
+the exact intervals to the next mapped symbols. No assembler fill beyond
+the declared objects receives credit.
 
 `src/data/los_globals.c` rebuilds `gTestHit` and `gTestRay` at the two
 addresses checked by the linker. The January map places them at offsets

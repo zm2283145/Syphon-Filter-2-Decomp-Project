@@ -20,10 +20,10 @@ linker map are committed.
 
 After the independently pinned non-code exclusions in
 `config/main_code_exclusions.json`, the code denominator is **835,128 bytes**.
-The exclusions are the inherited [player-animation and CAS/XA interval](BYTEMATCH.md#main-code-exclusions), `_patch1Array`,
+The exclusions are the [player-animation archive and five CAS/XA tables](BYTEMATCH.md#main-code-exclusions), `_patch1Array`,
 the retail-zero particle slot populated at runtime, 132 bytes of SDK alignment,
 12 bytes of display globals at 0x8001D170 and eight bytes of LOS globals at
-0x80099780. Only the globals have separate [MAIN data](MAIN_DATA.md) owners.
+0x80099780. Only the globals and tables have separate [MAIN data](MAIN_DATA.md) owners.
 The particle slot's existing direct-call target is retained as
 runtime-entry evidence, not as a recovered retail-zero function.
 

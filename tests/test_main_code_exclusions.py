@@ -1,4 +1,5 @@
 import json
+import struct
 import sys
 from pathlib import Path
 import unittest
@@ -17,7 +18,10 @@ class MainCodeExclusionTests(unittest.TestCase):
         self.assertEqual([(low, high) for low, high, _ in ranges], [
             (0x8001122C, 0x8001125C), (0x8001D170, 0x8001D17C),
             (0x80076044, 0x800760A4), (0x80099780, 0x80099788),
-            (0x800C33F0, 0x800EFC6C), (0x800F0D10, 0x800F0D1C),
+            (0x800C33F0, 0x800ECA5C), (0x800ECA5C, 0x800EE64C),
+            (0x800EE64C, 0x800EE740), (0x800EE740, 0x800EE860),
+            (0x800EE860, 0x800EE92C), (0x800EE92C, 0x800EFC6C),
+            (0x800F0D10, 0x800F0D1C),
             (0x800F41EC, 0x800F41F0), (0x800F489C, 0x800F48A0),
             (0x800F6210, 0x800F6214), (0x800F6238, 0x800F6244),
             (0x800F83EC, 0x800F83F8), (0x800FF0B0, 0x800FF0BC),
@@ -42,6 +46,34 @@ class MainCodeExclusionTests(unittest.TestCase):
                   if u["address"] < 0x80099788 and u["address"] + u["size"] > 0x80099780]
         self.assertEqual([(u["name"], u["address"], u["size"]) for u in owners],
                          [("MainLOSGlobals", 0x80099780, 8)])
+
+    def test_player_archive_stops_before_five_source_owned_tables(self):
+        from main_data_progress import expected_main_data_units
+        owners = [u for u in expected_main_data_units()
+                  if u["address"] < 0x800EFC6C and u["address"] + u["size"] > 0x800C33F0]
+        self.assertEqual([(u["name"], u["address"], u["size"]) for u in owners], [
+            ("gCASDat", 0x800ECA5C, 149 * 48),
+            ("gXAScenes1", 0x800EE64C, 144 + 25 * 4),
+            ("gXAScenes2", 0x800EE740, 144 + 36 * 4),
+            ("gXATrash", 0x800EE860, 144 + 15 * 4),
+            ("gCASAnimDat", 0x800EE92C, 154 * 32),
+        ])
+        self.assertTrue(all(u["recovered"] for u in owners))
+
+    def test_player_archive_rejects_table_overlap_and_nonmonotone_offsets(self):
+        from main_data_progress import verify_player_archive
+        start = 0x800C33F0 - 0x80010000 + 0x800
+        image = bytearray(start + 0x9B4)
+        struct.pack_into("<5I", image, start, 0x3888AF5B, 166, 0x14, 0x2B0, 0x9B4)
+        struct.pack_into("<167I", image, start + 0x14, *range(166), 0x28CB8)
+        names = b"CLIMBA.HAN\0" + b"TEST.UPR\0" * 164 + b"WKRHL2.UPR\0"
+        image[start + 0x2B0:start + 0x2B0 + len(names)] = names
+        verify_player_archive(image)
+        for offset, value in ((0x2AC, 0x28CBC), (0x18, 0)):
+            changed = image.copy()
+            struct.pack_into("<I", changed, start + offset, value)
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                verify_player_archive(changed)
 
     def test_embedded_globals_require_exact_exclusion(self):
         from main_data_progress import embedded_sections, MAIN_DATA_SCOPE

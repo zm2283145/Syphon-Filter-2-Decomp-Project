@@ -17,6 +17,41 @@
       "end": "0x80099788",
       "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "evidence": "SYPHON.MAP places gTestHit and gTestRay between gLOSFace and LOSRotBoxV. The latter stores two pointers to these words; the former loads them."
+    },
+    {
+      "name": "data",
+      "start": "0x800ECA5C",
+      "end": "0x800EE64C",
+      "sha256": "72bd8cb2a8affcef0d2277310605e3d8f75f868c2af4b730d8cc40e6c5ab7d8e",
+      "evidence": "CASInitOnceOnly binds casActions and indexes 149 action records of 48 bytes; IDs cover 0 through 148 exactly once."
+    },
+    {
+      "name": "data",
+      "start": "0x800EE64C",
+      "end": "0x800EE740",
+      "sha256": "1059f421e1c69d07e6cf38a1683beae60ae5e87e256a296bf5f3817d14ac1994",
+      "evidence": "iSndRegisterXA binds this block. A 144-byte header plus 25 chunk offsets agrees with the next mapped symbol."
+    },
+    {
+      "name": "data",
+      "start": "0x800EE740",
+      "end": "0x800EE860",
+      "sha256": "8ff8179ad791b589324647e4dfb27a8fdb5ba2d946f5c6d2738e20e72917e90c",
+      "evidence": "iSndRegisterXA binds this block. A 144-byte header plus 36 chunk offsets agrees with the next mapped symbol."
+    },
+    {
+      "name": "data",
+      "start": "0x800EE860",
+      "end": "0x800EE92C",
+      "sha256": "03208f6b0c8caa86bb7325b7390e1f8183f4a9021870a05d0becb8fa970676d9",
+      "evidence": "iSndRegisterXA binds this block. A 144-byte header plus 15 chunk offsets agrees with the next mapped symbol."
+    },
+    {
+      "name": "data",
+      "start": "0x800EE92C",
+      "end": "0x800EFC6C",
+      "sha256": "ef5b3253dae6ab540a11dd0de4d696671caa2b77881567b067d1802b88a5c501",
+      "evidence": "CASInitOnceOnly binds casAnimations and scans 32-byte records to the negative ID. The 154th record is the sentinel. Both the prototype and retail intervals to Gssub_make_matrix are exactly 4928 bytes."
     }
   ],
   "sections": [
