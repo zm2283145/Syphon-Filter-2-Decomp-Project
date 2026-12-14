@@ -474,6 +474,18 @@ def sdk_data_refs(module, owner, symbol, displacement, size):
         origin = exports["GEnv"]
         if exports["_qin"] != origin + size:
             raise ValueError("Unexpected graphics environment extent")
+    elif symbol == "CD_intstr":
+        base, = [off for n, sec, off in module.xdefs.values() if n == symbol and sec == 0xF003]
+        origin = base + displacement
+        address, length, _ = owner.parts[".data"]
+        if base != 172 or len(data.data) != 800 or owner.definitions[symbol] + 628 != address + length:
+            raise ValueError("Unexpected CD driver layout")
+    elif symbol == "D_80117D70":
+        # VSYNC's first eight bytes are a version tag, not a relocation target.
+        origin = 8
+        if (len(data.data) != 32 or ("Hcount", 0xF003, 16) not in module.xdefs.values()
+                or owner.definitions["Hcount"] != owner.definitions[symbol] + displacement + 8):
+            raise ValueError("Unexpected VSYNC counter layout")
     elif len(data.data) != size:
         raise ValueError(f"Unexpected SDK section size at {symbol}")
     start = owner.definitions[symbol] - owner.parts[".data"][0] + displacement
@@ -572,21 +584,32 @@ def sdk_objects(directory, units):
         "_waitTime": (definitions["_spu_RQ"] - 24, 4), "_startTime": (definitions["_spu_RQ"] - 20, 4)}))
     normal_offset = normal_table_offset(lib, units)
     section_refs = {}
-    light = gs["GS_108"].sections[0xF001]
-    light_text = gs["GS_108"].sections[0xF002]
-    strings, = [u for u in units if "D_8010BA1C" in u.definitions]
-    if (light.patches or len(light.data) != 32
-            or strings.parts[".rodata"] != (definitions["D_8010BA1C"], 32, digest(light.data))):
-        raise ValueError("Unexpected light mode diagnostic")
-    section_refs["LIBGS.LIB", "GS_108"] = {("secbase", 0xF001): ("D_8010BA1C", 0, len(light_text.data))}
+    archives = {"LIBGS.LIB": gs}
+    for library in ("LIBCD.LIB", "LIBAPI.LIB", "LIBGTE.LIB", "LIBGPU.LIB", "LIBETC.LIB"):
+        raw = cd if library == "LIBCD.LIB" else (lib / library).read_bytes()
+        archives[library] = {m.name: m.obj for m in psyq_lib.parse_lib(raw)}
+    for library, module, symbol, size in (("LIBGS.LIB", "GS_108", "D_8010BA1C", 32),
+                                          ("LIBETC.LIB", "VSYNC", "D_8010BA6C", 16)):
+        sections = archives[library][module].sections
+        diagnostic = sections[0xF001]
+        strings, = [u for u in units if symbol in u.definitions]
+        if (diagnostic.patches or len(diagnostic.data) != size
+                or strings.parts[".rodata"] != (definitions[symbol], size, digest(diagnostic.data))):
+            raise ValueError(f"Unexpected {module} diagnostic")
+        section_refs[library, module] = {("secbase", 0xF001): (symbol, 0, len(sections[0xF002].data))}
     for library, module, symbol, displacement, size in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
+            # The two register ranges straddle six relocated driver pointers.
+            ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
+            ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32),
             ("LIBAPI.LIB", "COUNTER", "_ramsize", 4, 32),
+            ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
             ("LIBETC.LIB", "VMODE", "D_8011CEB8", 128, 16)):
-        original, = [m.obj for m in psyq_lib.parse_lib((lib / library).read_bytes()) if m.name == module]
+        original = archives[library][module]
         owner, = [u for u in units if symbol in u.definitions]
-        section_refs[library, module] = sdk_data_refs(original, owner, symbol, displacement, size)
+        section_refs.setdefault((library, module), {}).update(
+            sdk_data_refs(original, owner, symbol, displacement, size))
 
     def translate(row):
         routine = table.get((row["library"], row["module"], row["symbol"]))
@@ -1091,7 +1114,7 @@ def run(target, main_link=None):
         # Only the closed subset uses fragments. Keep the full link and measured
         # inventory intact; never credit a fragment as its whole parent object.
         ranges = {"MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
-                                       ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin")],
+                                       ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin"), ("D_80117D70", None)],
                   "MainData_8011BD98": [("D_8011CEB8", "D_8011CF48"), ("D_8011CFDC", "D_8011CFEC")],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}

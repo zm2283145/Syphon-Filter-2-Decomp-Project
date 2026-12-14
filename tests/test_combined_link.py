@@ -16,6 +16,26 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_vsync_binds_counter_fields_but_not_archive_version_tag(self):
+        owner = unit("D_80117D70", 100, {}, ".data")
+        owner.parts[".data"] = (100, 40, "")
+        owner.definitions["Hcount"] = 124
+        counter = (("op", 44), ("const", 16), ("secbase", 0xF003))
+        data = SimpleNamespace(name=".data", data=b"archivet" + bytes(24), patches=[])
+        module = SimpleNamespace(
+            xdefs={1: ("Hcount", 0xF003, 16)},
+            sections={0xF001: SimpleNamespace(data=bytes(16)),
+                      0xF002: SimpleNamespace(data=bytes(528), patches=[
+                          (0, 82, ("secbase", 0xF003)), (4, 84, counter)]),
+                      0xF003: data})
+        sections = [{"name": ".data", "data": bytes(40)}]
+        with patch.object(combined, "read_elf", return_value={"sections": sections}):
+            self.assertEqual(combined.sdk_data_refs(module, owner, "D_80117D70", 16, 24),
+                             {counter: ("D_80117D70", 24, 560)})
+            data.data = data.data[:16] + b"\x01" + data.data[17:]
+            with self.assertRaisesRegex(ValueError, "Unverified SDK data"):
+                combined.sdk_data_refs(module, owner, "D_80117D70", 16, 24)
+
     def test_sdk_data_view_excludes_neighbors_and_relocated_storage(self):
         owner = unit("GEnv", 100, {}, ".data")
         expr = (("op", 44), ("const", 6), ("secbase", 0xF003))
