@@ -1670,7 +1670,8 @@ def declaration_fingerprint(unit, original, section, first, end):
             if pos >= len(expected) or pos + 4 <= 0:
                 continue
             name = original["symbols"][info >> 8]["name"]
-            if (first not in ("D_8011CE58", "D_801422CC") or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
+            if (first not in ("D_8011CE58", "D_801422CC", "gLevelOverlays", "mBorderPaletteColors")
+                    or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
                 raise ValueError(f"Unsupported relocated declaration in {first}")
             relocations[pos] = name
@@ -1787,17 +1788,26 @@ def run(target, main_link=None):
     if status == 0:
         audit["all_sections"] = check_link(directory / "all.elf", expected, images, base, support, overlay_bss)
     selected = select_group(units, owners, conflicts, aliases, missing)
-    if main or target == "MOVIE":
-        # Only the closed subset uses fragments. Keep the full link and measured
-        # inventory intact; never credit a fragment as its whole parent object.
-        ranges = {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
+    # Only the closed subset uses fragments. Keep the full link and measured
+    # inventory intact; never credit a fragment as its whole parent object.
+    ranges = {
+        "MAIN": {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
                                        ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"),
                                        ("D_8011CFBC", None)],
-                  "MainData_8011E344": [("_spu_RXX", None)]}
-        if not main:
-            ranges = {"MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)]}
+                  "MainData_8011E344": [("_spu_RXX", None)]},
+        "MOVIE": {"MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)]},
+        "INIT": {"InitRdata_00000": [("D_80158878", "D_80158954"), ("D_80158A00", "D_80158BEC"),
+                                     ("D_80158BFC", None)],
+                 "InitData_0FEF8": [("gLevelOverlays", "LoadLevFileBlock"), ("mBorderPaletteColors", None)]},
+        "MENU": {"MenuRdata_00008": [("D_80142158", "D_80142284"), ("D_801424E4", "D_80142510"),
+                                     ("D_8014255C", "D_80142588")],
+                 "MenuData_08AE0": [("mMenuWindow", "mMainMenuEntries"), ("mMenuCheatKeys", "strbufPtr")]},
+        "TITLE": {"TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
+                                       ("D_8014BFD4", "D_8014C078"), ("D_8014C0C4", "D_8014C0D0")]},
+    }[target]
+    if ranges:
         rows = {row["name"]: row for row in config("main_data_objects" if main else "overlay_data_objects")["objects"]}
         candidates = []
         for u in units:

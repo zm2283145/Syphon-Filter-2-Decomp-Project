@@ -10,17 +10,18 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 564,884 / 834,720 | 100,126 / 106,598 |
-| Overlays | 46,156 / 287,500 | 7,216 / 22,197 |
+| Overlays | 56,132 / 287,500 | 7,328 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,301 of 3,422 report units) | 611,040 / 1,122,220 | 107,342 / 226,127 |
+| Overall (2,331 of 3,422 report units) | 621,016 / 1,122,220 | 107,454 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. A 24-byte compiler table covers a complete 20-byte MAIN
-unit but only four bytes of its neighbor. Those four bytes, 16 bytes of
-INIT and 364 bytes of TITLE within larger tables get no credit.
+unit but only four bytes of its neighbor. Those four bytes and incomplete
+data units in INIT (1,930 bytes), MENU (680 bytes) and TITLE (1,712 bytes)
+get no credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
 with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
@@ -276,8 +277,15 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**244/520 objects (46.9%)** link across four independent shared-overlay
-subsets. At `85f6246d`, MOVIE gained six existing functions and all
+**274/520 objects (52.7%)** link across four independent shared-overlay
+subsets. Compiling complete declarations separately added 22 INIT functions,
+four MENU functions and three TITLE functions plus TITLE's 112-byte
+`mMpModelFilenames` table. INIT's level and texture names resolve through
+original pointer relocations to compiled strings. The 92-byte
+`LoadLevFileBlock` callback table remains unresolved; neither surrounding
+fragment counts as the complete 818-byte object.
+
+At `85f6246d`, MOVIE gained six existing functions and all
 eight remaining SDK exports. `mcError` and `mcPath` are instruction labels
 inside `MemCardUnformat`. The two file switches point to verified labels
 inside `MemCardReadFile` and `MemCardWriteFile`.
@@ -356,10 +364,10 @@ modules and non-object report units are not part of these links.
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MAIN | 2530 | 2034 | 665110 | 581 | 0 | 40 |
-| INIT | 175 | 90 | 22260 | 173 | 0 | 1 |
-| MENU | 109 | 30 | 3580 | 180 | 0 | 7 |
+| INIT | 175 | 112 | 32854 | 173 | 0 | 1 |
+| MENU | 109 | 34 | 4728 | 180 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
-| TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
+| TITLE | 156 | 50 | 8932 | 146 | 0 | 6 |
 
 ## Reproduce the audit
 
