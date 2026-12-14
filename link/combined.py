@@ -19,6 +19,7 @@ from match_sdk import library_routines, load_manifest
 from match_shared import rdata_bytes, rdata_matches, text_overrun
 import particle_storage
 import psyq_lib
+import movie_sdk
 
 BUILD = ROOT / "local/build"
 GP = 0x8011EC64
@@ -48,27 +49,33 @@ class Unit:
     padding: int
 
 
-def runtime_storage(directory, units):
+def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     """Place source-defined storage only where the active US references agree."""
-    path = directory / "runtime.o"
+    name = "runtime" if target == "MAIN" else target.lower() + "_runtime"
+    path = directory / (name + ".o")
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-ffreestanding",
                     "-g0", "-fno-common", "-fdata-sections", "-I", ROOT / "include",
-                    "-c", ROOT / "link/runtime.c", "-o", path], check=True)
+                    "-c", ROOT / "link" / (name + ".c"), "-o", path], check=True)
     elf = read_elf(path)
     uses = defaultdict(set)
     for unit in units:
-        for name, address in unit.references.items():
-            uses[name].add(address)
-    # NPCKill's record view starts 16 bytes into the table. Independently
-    # check the base against the following four-entry teleport queue.
-    queue, = uses["mMovementTeleportRequestList"]
-    if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
-        raise ValueError("Unexpected item table views")
-    uses["npcItemView"] = {queue - 0x4B8}
-    uses["gWeaponInfo"] -= uses["npcItemView"]
-    consumers = {u.name for u in units if "_spu_RQ" in u.references}
-    if not {"SpuSetKey", "_SpuSetAnyVoice"} <= consumers:
-        raise ValueError("Missing SPU request consumers")
+        for symbol, address in unit.references.items():
+            uses[symbol].add(address)
+    if target == "MAIN":
+        queue, = uses["mMovementTeleportRequestList"]
+        if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
+            raise ValueError("Unexpected item table views")
+        uses["npcItemView"] = {queue - 0x4B8}
+        uses["gWeaponInfo"] -= uses["npcItemView"]
+        consumers = {u.name for u in units if "_spu_RQ" in u.references}
+        if not {"SpuSetKey", "_SpuSetAnyVoice"} <= consumers:
+            raise ValueError("Missing SPU request consumers")
+    elif target == "TITLE":
+        strings, = uses["mStrings"]
+        if strings + 0x108 not in uses["mMpPlayerHStrings"]:
+            raise ValueError("Missing player name string view")
+        uses["playerNameString"] = {strings + 0x108}
+        uses["mMpPlayerHStrings"] -= uses["playerNameString"]
     parts, symbols = {}, {}
     for i, sec in enumerate(elf["sections"]):
         key = sec["name"]
@@ -84,19 +91,19 @@ def runtime_storage(directory, units):
                 or len(uses[owner]) != 1 or None in uses[owner]):
             raise ValueError(f"Unsupported runtime section: {key}")
         address, = uses[owner]
-        if not BSS[0] <= address < address + size <= BSS[1]:
-            raise ValueError(f"Outside startup-cleared BSS: {owner}")
+        if not bounds[0] <= address < address + size <= bounds[1]:
+            raise ValueError(f"Outside confirmed {target} BSS: {owner}")
         parts[key] = (address, size, None)
         for sym in elf["symbols"]:
             if sym["section"] == i and sym["binding"]:
-                name = sym["name"]
+                symbol = sym["name"]
                 value = address + sym["value"]
-                if uses[name] != {value} or sym["value"] + sym["size"] > size:
-                    raise ValueError(f"Unverified storage symbol: {name}")
-                symbols[name] = value
+                if uses[symbol] != {value} or sym["value"] + sym["size"] > size:
+                    raise ValueError(f"Unverified storage symbol: {symbol}")
+                symbols[symbol] = value
         if symbols.get(owner) != address:
             raise ValueError(f"Missing storage definition: {owner}")
-    unit = Unit("runtime", path, parts, symbols, {}, 0)
+    unit = Unit(name, path, parts, symbols, {}, 0)
     if not parts or layout_overlaps([unit]):
         raise ValueError("Invalid runtime storage layout")
     return unit
@@ -145,6 +152,11 @@ def inputs(target):
         for manifest in sorted((ROOT / "config").glob(pattern)):
             row = config(manifest.stem)
             path = BUILD / manifest.stem / ("mModes.o" if row["name"] == "mModes" else "movies.o")
+            if row["name"] == "mMpPlayerEntries":
+                path = BUILD / "combined" / target / "player.o"
+                subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                                "-ffreestanding", "-I", ROOT / "include", "-include", ROOT / row["source_path"],
+                                "-c", ROOT / "link/title_player_view.c", "-o", path], check=True)
             if row["name"] == "mTitleModeMovies":
                 # One tracked allocation: descriptors and startup pointers,
                 # then the two small-data pointers in the same object.
@@ -312,12 +324,48 @@ def spu_relocations(row, module, switches):
     return refs, labels
 
 
+def plain_export(directory, index, row, code):
+    if digest(code) != row["target_sha256"] or row["name"] != row["symbol"]:
+        raise ValueError(f"Unverified SDK export: {row['name']}")
+    # For a zero-VMA symbol at offset zero only the wrapper's e_type differs.
+    path = directory / f"sdk{index}.o"
+    write_text_elf(path, code, 0, row["symbol"])
+    data = bytearray(path.read_bytes())
+    struct.pack_into("<H", data, 16, 1)
+    path.write_bytes(data)
+    return prepare(row, path, {".text": row}, path, 0)
+
+
+def movie_exports(directory, lib, table):
+    manifest = config("movie_sdk")
+    overlay, = [o for o in config("overlay_code_scope")["overlays"] if o["name"] == "MOVIE"]
+    rows = movie_sdk.validate(manifest, overlay)
+    for archive, expected in manifest["archives"].items():
+        if digest((lib / archive).read_bytes()) != expected:
+            raise ValueError(f"Wrong MOVIE SDK archive: {archive}")
+    result, pending = [], []
+    for row in rows:
+        name, offset = row["symbol"], int(row["offset"], 16)
+        archive, module, pos, lo, _, _ = next(r for r in movie_sdk.RANGES if name in r[5].split())
+        routine = table.get((archive, module, name))
+        if not routine or routine[1] or len(routine[0]) != row["size"]:
+            pending.append(name)
+            continue
+        if not any(n == name and off == lo + offset - pos for n, _, off in routine[3].values()):
+            raise ValueError(f"Unexpected MOVIE SDK offset: {name}")
+        entry = dict(row, name=name, address=hex(movie_sdk.BASE + offset))
+        result.append(plain_export(directory, len(result), entry, routine[0]))
+    return result, pending
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
     table = library_routines(lib)
     if not table:
         raise ValueError("Set SF_PSYQ_LIB to the supplied PsyQ 4.4 LIB directory")
+    if directory.name == "MOVIE":
+        return movie_exports(directory, lib, table)
     result, pending = [], []
     rows = load_manifest()["functions"]
     for row in rows:
@@ -326,17 +374,7 @@ def sdk_objects(directory, units):
         if not routine or routine[1] or len(routine[0]) != row["size"]:
             pending.append(row)
             continue
-        code = routine[0]
-        if digest(code) != row["target_sha256"] or row["name"] != row["symbol"]:
-            raise ValueError(f"Unverified SDK export: {key}")
-        # With section VMA, entry and symbol value all zero, only e_type
-        # differs between the existing ELF wrapper and a relocatable object.
-        path = directory / f"sdk{len(result)}.o"
-        write_text_elf(path, code, 0, row["symbol"])
-        data = bytearray(path.read_bytes())
-        struct.pack_into("<H", data, 16, 1)
-        path.write_bytes(data)
-        result.append(prepare(row, path, {".text": row}, path, 0))
+        result.append(plain_export(directory, len(result), row, routine[0]))
     spu = (lib / "LIBSPU.LIB").read_bytes()
     modules = {m.name: m.obj for m in psyq_lib.parse_lib(spu)}
     spu_data(directory, units, modules)
@@ -561,7 +599,7 @@ def prepare(row, path, parts, output, base):
     if layout.keys() != parts.keys():
         raise ValueError(f"{name}: missing allocated section")
     definitions, refs = {}, {}
-    bindings = row.get("linker_symbols", row.get("external_symbols", {}))
+    bindings = row.get("linker_symbols", row.get("external_symbols", {})) | row.get("external_bss_symbols", {})
     if "_gp" in bindings and int(bindings["_gp"], 16) != GP:
         raise ValueError(f"{name}: unexpected GP")
     for sym in elf["symbols"]:
@@ -675,7 +713,7 @@ def link(directory, units, aliases, label):
     return status, expected
 
 
-def check_link(path, expected, images, base, support=None):
+def check_link(path, expected, images, base, support=None, overlay_bss=None):
     elf = read_elf(path)
     if elf["type"] != 2 or len(images) != 2:
         raise ValueError("Expected a final link")
@@ -689,13 +727,14 @@ def check_link(path, expected, images, base, support=None):
     for section, (name, (address, size, fingerprint)) in expected.items():
         sec = sections[section]
         if fingerprint is None:
+            bounds = BSS if name == "runtime" else overlay_bss
             owner = section.rsplit(".", 1)[0].removeprefix(".bss.")
             symbol = globals_by_name.get(owner)
             if (not section.startswith(".bss.") or sec["type"] != 8 or sec["flags"] & 3 != 3
                     or sec["address"] != address or sec["size"] != size
                     or not symbol or symbol["value"] != address or symbol["size"] != size
                     or elf["sections"][symbol["section"]] != sec
-                    or not BSS[0] <= address < address + size <= BSS[1]):
+                    or not bounds or not bounds[0] <= address < address + size <= bounds[1]):
                 raise ValueError(f"Invalid linked BSS: {section}")
             continue
         if name == particle_storage.OWNER:
@@ -789,13 +828,21 @@ def run(target, main_link=None):
         raise ValueError(f"Wrong retail inputs for {target}")
     units = [prepare(row, path, parts, directory / f"u{i}.o", base)
              for i, (row, path, parts) in enumerate(inputs(target))]
-    sdk, pending = sdk_objects(directory, units) if main else ([], [])
+    sdk, pending = sdk_objects(directory, units) if main or target == "MOVIE" else ([], [])
     units.extend(sdk)
     measured = {u.name for u in units}
     support = None
+    overlay_bss = None
     if main:
         units.append(runtime_storage(directory, units))
     else:
+        for region in config("overlay_data_scope")["confirmed_bss"]:
+            if region["file"] == target + ".OVL":
+                lo, hi = region["start"], region["end"]
+                if any(len(img) != hi or any(img[lo:hi]) for img in images):
+                    raise ValueError(f"Invalid {target} zero suffix")
+                overlay_bss = (base + lo, base + hi)
+                units.append(runtime_storage(directory, units, target, overlay_bss))
         linked, main_images, main_base = main_link
         imports = main_dependencies(directory, units, linked)
         support = ({u.name for u in imports}, main_images, main_base)
@@ -807,7 +854,7 @@ def run(target, main_link=None):
     renamed = disambiguate(units, initial)
     owners, duplicates, conflicts, aliases, missing = resolve(units)
     overlaps = layout_overlaps(units)
-    audit = dict(target=target, objects=len(measured), gp=GP, bss=BSS if main else None,
+    audit = dict(target=target, objects=len(measured), gp=GP, bss=BSS if main else overlay_bss,
                  linker=subprocess.check_output([*LD, "--version"], text=True).strip(),
                  retail_sha256=sha, image_base=base,
                  sdk_objects=len(sdk), sdk_pending=pending,
@@ -827,7 +874,7 @@ def run(target, main_link=None):
     if status and "undefined symbol:" not in (directory / "all.log").read_text():
         raise ValueError(f"Unexpected all-object link failure: {directory / 'all.log'}")
     if status == 0:
-        audit["all_sections"] = check_link(directory / "all.elf", expected, images, base, support)
+        audit["all_sections"] = check_link(directory / "all.elf", expected, images, base, support, overlay_bss)
     selected = select_group(units, owners, conflicts, aliases, missing)
     if main:
         # Only the closed subset uses fragments. Keep the full link and measured
@@ -855,7 +902,7 @@ def run(target, main_link=None):
     status, expected = link(directory, selected, aliases, "closed")
     if status:
         raise ValueError(f"Closed link failed: {directory / 'closed.log'}")
-    audit["closed_sections"] = check_link(directory / "closed.elf", expected, images, base, support)
+    audit["closed_sections"] = check_link(directory / "closed.elf", expected, images, base, support, overlay_bss)
     audit["closed_objects"] = [u.name for u in selected if u.name in measured]
     if not audit["closed_objects"]:
         raise ValueError(f"No linked {target} objects")

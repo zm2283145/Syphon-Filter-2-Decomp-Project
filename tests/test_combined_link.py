@@ -152,3 +152,19 @@ class CombinedLinkTests(unittest.TestCase):
             owner["section"] = 0
             with self.assertRaisesRegex(ValueError, "BSS"):
                 combined.check_link(None, expected, [b"", b""], 0)
+
+    def test_overlay_bss_cannot_use_main_or_cross_its_own_boundary(self):
+        start = 0x80147710
+        section = dict(name=".bss.state.movie_runtime", address=start, size=4, type=8, flags=3)
+        expected = {section["name"]: ("movie_runtime", (start, 4, None))}
+        owner = dict(name="state", value=start, size=4, binding=1, section=1)
+        elf = dict(type=2, symbols=[owner], sections=[dict(type=0, flags=0), section])
+        with patch.object(combined, "read_elf", return_value=elf):
+            args = (None, expected, [b"", b""], 0)
+            self.assertEqual(combined.check_link(*args, overlay_bss=(start, start + 4)), {})
+            for bounds in (None, combined.BSS, (start, start + 3)):
+                with self.assertRaisesRegex(ValueError, "BSS"):
+                    combined.check_link(*args, overlay_bss=bounds)
+            expected[section["name"]] = ("runtime", (start, 4, None))
+            with self.assertRaisesRegex(ValueError, "BSS"):
+                combined.check_link(*args, overlay_bss=(start, start + 4))
