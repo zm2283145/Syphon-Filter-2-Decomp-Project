@@ -200,6 +200,68 @@ def disambiguate(units, conflicts):
     return renamed
 
 
+def share_constants(units):
+    """Resolve local section references to identical named constants in larger data objects."""
+    by_name = {u.name: u for u in units}
+    shared = {}
+    for pair in layout_overlaps(units):
+        left, right = (by_name[p[2]] for p in pair)
+        if ".text" in left.parts:
+            left, right = right, left
+        if (right.name in shared or ".text" in left.parts or ".text" not in right.parts or left.references
+                or any(p[3] != ".rodata" for p in pair)):
+            continue
+        base, length, _ = left.parts[".rodata"]
+        address, size, fingerprint = right.parts[".rodata"]
+        if not base <= address < address + size <= base + length or size == length:
+            continue
+        symbols = [n for n, a in left.definitions.items() if a == address]
+        if len(symbols) != 1:
+            continue
+        name, = symbols
+        owner, = [s for s in read_elf(left.path)["sections"] if s["name"] == ".rodata"]
+        if digest(owner["data"][address - base:address - base + size]) != fingerprint:
+            continue
+        elf = read_elf(right.path)
+        sections = elf["sections"]
+        index, = [i for i, s in enumerate(sections) if s["name"] == ".rodata"]
+        local = [(i, s) for i, s in enumerate(elf["symbols"]) if s["section"] == index]
+        if (len(local) != 1 or local[0][1]["type"] != 3 or local[0][1]["value"] or local[0][1]["binding"]
+                or any(s["name"] in (".rel.rodata", ".rela.rodata") for s in sections)
+                or any(s["name"] == name for s in elf["symbols"])
+                or digest(sections[index]["data"]) != fingerprint):
+            continue
+        # Append an undefined global and redirect only references to the
+        # local section symbol. Keep the original HI/LO addends and code.
+        data = bytearray(right.path.read_bytes())
+        shoff, = struct.unpack_from("<I", data, 32)
+        stride, = struct.unpack_from("<H", data, 46)
+        symidx, = [i for i, s in enumerate(sections) if s["type"] == 2]
+        table = sections[symidx]
+        strings = sections[table["link"]]["data"]
+        refs = 0
+        for i, sec in enumerate(sections):
+            if sec["type"] != 9:
+                continue
+            start, = struct.unpack_from("<I", data, shoff + i * stride + 16)
+            for j, (_, info) in enumerate(struct.iter_unpack("<II", sec["data"])):
+                if info >> 8 == local[0][0]:
+                    refs += 1
+                    struct.pack_into("<I", data, start + j * 8 + 4, len(elf["symbols"]) << 8 | (info & 255))
+        if not refs:
+            continue
+        sym = struct.pack("<IIIBBH", len(strings), 0, 0, 0x10, 0, 0)
+        for i, payload in [(symidx, table["data"] + sym), (table["link"], strings + name.encode() + b"\0")]:
+            struct.pack_into("<II", data, shoff + i * stride + 16, len(data), len(payload))
+            data.extend(payload)
+        trim_fill(data, index, 0)
+        right.path.write_bytes(data)
+        del right.parts[".rodata"]
+        right.references[name] = address
+        shared[right.name] = name
+    return shared
+
+
 def prepare(row, path, parts, output, base):
     elf = read_elf(path)
     if elf["type"] != 1:
@@ -388,7 +450,7 @@ def main_dependencies(directory, overlay, linked):
         if u.name in required:
             path = directory / ("main_" + u.path.name)
             path.write_bytes(u.path.read_bytes())
-            result.append(replace(u, path=path, references=u.references.copy()))
+            result.append(replace(u, path=path, parts=u.parts.copy(), references=u.references.copy()))
     return result
 
 
@@ -425,6 +487,7 @@ def run(target, main_link=None):
         units.extend(imports)
     if not units or len({u.name for u in units}) != len(units):
         raise ValueError("Missing or duplicate unit names")
+    shared = share_constants(units)
     initial = resolve(units)[2]
     renamed = disambiguate(units, initial)
     owners, duplicates, conflicts, aliases, missing = resolve(units)
@@ -434,7 +497,7 @@ def run(target, main_link=None):
                  retail_sha256=sha, image_base=base,
                  sdk_objects=len(sdk), sdk_pending=pending,
                  bss_references={s: a for s, a in missing.items() if a and BSS[0] <= a < BSS[1]},
-                 duplicates=duplicates, original_conflicts=initial, renamed=renamed,
+                 duplicates=duplicates, original_conflicts=initial, renamed=renamed, shared_constants=shared,
                  conflicts=conflicts, aliases=aliases, unresolved=missing,
                  overlaps=overlaps, objects_by_name={u.name: dict(object=u.path.name, parts=u.parts,
                      definitions=u.definitions, references=u.references, fill=u.padding) for u in units})
