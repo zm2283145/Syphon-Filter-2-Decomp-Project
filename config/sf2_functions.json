@@ -48337,6 +48337,72 @@
         "reason": "Standalone assembler fill after the symbol overlaps the next retail routine, iEdgeIsIntersectXZPointToFace at 0x800BB76C."
       },
       "evidence": "SYPHON.MAP places iEdgeValidate before iEdgeIsIntersectXZPointToFace. Both US discs have a direct call at 0x800BC820 in iFriendlyGobjHandleEdges and no interior direct entry. The two vectors at 0x8010B50C already belong to rdata_8010B49C; only the function is credited."
+    },
+    {
+      "name": "SortGs",
+      "scope": "main_core",
+      "address": "0x80011438",
+      "size": 4800,
+      "target_sha256": "8d8c9a79036af84114f89e83c227662b26079b40f58ccd7a3ad87d812b4444a5",
+      "source_path": "src/recovered/sf2_sort_gs.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--expand-div",
+        "--dont-force-G0",
+        "--absolute-externs=gTerrainFog,gFogFlag,gGameTick,D_801205E0,D_8011F4B0,D_8011F4E4,D_8011F4EC,D_801212F0,D_8011EDA4,D_80122C60,D_80122C78,D_80122E80,contactList,gSysInfo,dTicks,gGobjArray,gOtbl,gameObjectsInfo,gCameraArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "ratan2": "0x800F02AC",
+        "gCameraArray": "0x80120900",
+        "EGSDisplayHMDSortOffset": "0x800197D0",
+        "gTerrainFog": "0x8011EC84",
+        "gFogFlag": "0x8011EC78",
+        "gGameTick": "0x8011EC6C",
+        "D_801205E0": "0x801205E0",
+        "D_8011F4B0": "0x8011F4B0",
+        "D_8011EC64": "0x8011EC64",
+        "D_8011F4E4": "0x8011F4E4",
+        "D_8011F4EC": "0x8011F4EC",
+        "D_801212F0": "0x801212F0",
+        "D_8011EDA4": "0x8011EDA4",
+        "D_80122C60": "0x80122C60",
+        "D_80122C78": "0x80122C78",
+        "D_80122E80": "0x80122E80",
+        "contactList": "0x8012098C",
+        "gSysInfo": "0x8012B02C",
+        "dTicks": "0x8011ECB4",
+        "gGobjArray": "0x8011EEFC",
+        "gOtbl": "0x80120510",
+        "gameObjectsInfo": "0x8011EEF8",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSDisplayGetPointSector": "0x80016cac",
+        "EGSDisplayAnimateHMD": "0x8001A7BC",
+        "EGSMath_RotationMatrixOrthonormalizeYXZ": "0x8002330C",
+        "EGSGeometry_UnitVectorToRotationMatrix": "0x80027B40",
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "FuzzyXZDistancePoint2Point": "0x800113B4",
+        "EGSDisplayTMDSetupGTE": "0x800185A0",
+        "EGSDisplayTMDOnScreen": "0x80018868",
+        "EGSDisplayCalculateHMDTerrainLighting": "0x80019060",
+        "BillboardAnimate": "0x800112B4",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "DoSortHMD": "0x8001960C",
+        "EGSDisplaySortGMD": "0x800188E0"
+      },
+      "forced_match": [
+        "register_hint",
+        "empty_asm_barrier",
+        "empty_asm_use",
+        "stack_shaping_union",
+        "dummy_local",
+        "single_use_temporary",
+        "hand_computed_offset",
+        "duplicate_extern_alias"
+      ],
+      "sf2_prototype_address": "0x80011454",
+      "evidence": "SYPHON.MAP places SortGs after FuzzyXZDistancePoint2Point and before EGSDisplayRegisterLevel. Both US discs have one direct call from iEGSDisplaySort at 0x80013344 (sortScratch) and no direct interior entry. The full 4800-byte symbol occupies the entire linked text section."
     }
   ]
 }
