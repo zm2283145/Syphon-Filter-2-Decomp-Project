@@ -47695,6 +47695,34 @@
         "single_use_temporary"
       ],
       "evidence": "PSRM0135.10 SYPHON.MAP name CollisionGobjStiffDetector2Faces (prototype 0x800B4098); retail MAIN 0x800B5C30, 3624 bytes, whole allocation 0x800B5C30-0x800B6A58 (next: sf_func_800B6A58). Fresh C from the retail disassembly. Exact under plain gcc-2.7.2-psx; no register hints or inline asm. FORCED MATCH: two single-use locals (forced_match single_use_temporary)."
+    },
+    {
+      "name": "iAnimateRegular",
+      "scope": "main_core",
+      "address": "0x8005D748",
+      "size": 1884,
+      "target_sha256": "16947deeab9180ba882b8ec5f91ceaafdcfe898f99416eb9e30aaef771e8ce5a",
+      "source_path": "src/recovered/sf2_i_animate_regular.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "InterfaceWeaponSelect": "0x8005D244",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iCreateLines": "0x80057780",
+        "iDeleteTargetCursor": "0x8005A850",
+        "iInterfaceCountdownPlace": "0x8005C8E4",
+        "iInterfaceRadarActivate": "0x80059168",
+        "iInterfaceRadarDeactivate": "0x80059038",
+        "iInterfaceWeaponPlace": "0x8005CD94",
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "goto_loop",
+        "split_arithmetic"
+      ],
+      "evidence": "MAIN 0x8005D748, 1884 bytes; SYPHON.MAP (disc4 prototype) names iAnimateRegular at 0x8005B19C, 0x50 after iModifyAnimateFactor (0x8005B14C), the same 0x50 gap as retail iModifyAnimateFactor 0x8005D6F8 -> 0x8005D748; the next routine is iAnimateScopeNoZoom at retail 0x8005DEA4 (previous routine ends with jr ra/nop at 0x8005DEA0). Callees iDeleteTargetCursor, iModifyAnimateFactor, InterfaceWeaponSelect, iInterfaceRadarActivate/Deactivate, EGSDisplayDeletePoly, iCreateLines, iInterfaceWeaponPlace, iInterfaceCountdownPlace by MAP name. C authored from the SF2 retail code following SF1's matched func_8004146C structure and SF3 iAnimateRegular keys; rebuilds all 1884 bytes."
     }
   ]
 }
