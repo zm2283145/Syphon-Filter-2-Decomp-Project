@@ -16,6 +16,25 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_joint_cycle_requires_real_callback_and_every_dependency(self):
+        table = unit("table", 100, {"callback": 200}, ".data")
+        post = unit("post", 104, {"table": 100})
+        callback = unit("init", 200, {"post": 104})
+        selected, aliases = combined.joint_group([table, post], [callback])
+        self.assertEqual(selected, [table, post, callback])
+        self.assertEqual(aliases, {"callback": "init"})
+        callback.references["missing"] = 300
+        independent = unit("other", 108, {})
+        selected, _ = combined.joint_group([table, post, independent], [callback])
+        self.assertEqual(selected, [independent])
+
+    def test_joint_group_rejects_coincident_overlay_data_address(self):
+        heap = unit("heap", 100, {"heapStart": 200})
+        strings = unit("strings", 200, {}, ".rodata")
+        selected, aliases = combined.joint_group([heap], [strings])
+        self.assertEqual(selected, [strings])
+        self.assertNotIn("heapStart", aliases)
+
     def test_movie_keeps_its_local_card_callback(self):
         card = unit("MemCardCallback", 100, {})
         stream = unit("StUnSetRing", 200, {"DsReadyCallback": 100})

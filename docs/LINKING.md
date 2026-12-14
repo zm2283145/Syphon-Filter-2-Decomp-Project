@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 577,692 / 834,720 | 100,126 / 106,598 |
+| MAIN | 579,596 / 834,720 | 100,126 / 106,598 |
 | Overlays | 58,056 / 287,500 | 7,328 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,356 of 3,422 report units) | 635,748 / 1,122,220 | 107,454 / 226,127 |
+| Overall (2,363 of 3,422 report units) | 637,652 / 1,122,220 | 107,454 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -30,17 +30,27 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,055/2,530 objects (81.2%)** form a self-contained fixed-address link.
-The linked sections match 677,918 bytes on both discs: 577,788 `.text`,
+**2,062/2,530 objects (81.5%)** link at fixed addresses with INIT present.
+The MAIN sections match 679,822 bytes on both discs: 579,692 `.text`,
 84,564 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,831 (79.4%) link: 1,689 functions
+Of the original 2,306 object slots, 1,838 (79.7%) link: 1,696 functions
 and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-Since `a43fafab`, seven MAIN functions and INIT's `SysInitSound` joined.
+MAIN alone links 2,055 objects. Seven more functions (1,904 bytes)
+link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
+and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
+qualify as a reference to that string.
+
+`gameSysTable[1]` points to INIT's `InitFunction_0A790`, which calls
+`SysPostMessage`. The joint link can resolve circular references, but
+the dispatcher still needs the complete `gDispatchFunctions` table,
+including callbacks outside MAIN and INIT. The cycle earns no credit.
+
+At `aeb274be`, seven MAIN functions and INIT's `SysInitSound` joined.
 The controller, animation, particle and volume fields share existing
 compiled allocations. `WhichBoneIsHit` also needs four runtime cosine
 words. The edge workspace now has storage, but `iEdgeValidate` still
@@ -371,6 +381,10 @@ the caller adds 28 bytes to reach entry 5's label. The string table
 models the 126-pointer prototype prefix only, not the remaining retail
 suffix. INIT and MENU have no assumed BSS ranges.
 
+Missing names, conflicts and overlaps below refer to the original
+per-image attempts. Linked objects and bytes include the joint MAIN/INIT
+subset, partitioned by each section's source image.
+
 The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
@@ -382,7 +396,7 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2055 | 677918 | 530 | 0 | 40 |
+| MAIN | 2530 | 2062 | 679822 | 530 | 0 | 40 |
 | INIT | 175 | 113 | 33798 | 167 | 0 | 1 |
 | MENU | 109 | 37 | 5708 | 175 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
@@ -408,6 +422,12 @@ Run it before publishing any change to the counts. Replace `ALL` with an
 individual target and omit both reporting options for a diagnostic run.
 An overlay invocation first links MAIN. `--stage-report` updates only
 US completion metadata and the report digest, not the matched inventory.
+
+`INIT` and `ALL` additionally build `local/build/combined/MAIN_INIT/closed.elf`
+from both sets of original relocatable inputs. The two audits retain
+`standalone_objects` and `standalone_sections`. The joint image is checked
+against each disc's executable and INIT separately. Other overlays still
+import only standalone MAIN dependencies.
 
 Each run writes `audit.json`, `combined.o`, linker scripts, maps, logs
 and `closed.elf` under ignored `local/build/combined/<target>/`. The audit

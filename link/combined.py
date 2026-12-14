@@ -10,6 +10,7 @@ import re
 import struct
 import subprocess
 import sys
+from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -1821,6 +1822,7 @@ def run(target, main_link=None):
         "TITLE": {"TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
                                        ("D_8014BFD4", "D_8014C078"), ("D_8014C0C4", "D_8014C0D0")]},
     }[target]
+    candidates = units
     if ranges:
         rows = {row["name"]: row for row in config("main_data_objects" if main else "overlay_data_objects")["objects"]}
         candidates = []
@@ -1850,7 +1852,66 @@ def run(target, main_link=None):
     report.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
     print(target, "all-object link exit:", audit["all_link_exit"], "closed subset:",
           len(audit["closed_objects"]), "objects verified on both discs", audit["closed_sections"])
-    return audit, (selected, images, base)
+    local = [u for u in candidates if not support or u.name not in support[0]]
+    return audit, (selected, images, base), local, measured
+
+
+def joint_group(main, init):
+    units = main + init
+    owners, duplicates, conflicts, aliases, missing = resolve(units)
+    if duplicates or len(set(u.name for u in units)) != len(units):
+        raise ValueError("Duplicate MAIN/INIT definitions")
+    # A shared load address is not evidence that heap or loader markers
+    # refer to INIT data. Only import actual INIT function entries.
+    functions = {u.name for u in init if ".text" in u.parts}
+    local = {u.name for u in init}
+    for u in main:
+        for symbol, address in u.references.items():
+            dest = aliases.get(symbol, symbol)
+            if local.intersection(owners.get(dest, ())) and dest not in functions:
+                missing[symbol] = address
+                aliases.pop(symbol, None)
+    selected = select_group(units, owners, conflicts, aliases, missing)
+    if not selected or layout_overlaps(selected):
+        raise ValueError("Invalid joint MAIN/INIT closure")
+    return selected, aliases
+
+
+def joint_link(main_run, init_run):
+    directory = BUILD / "combined" / "MAIN_INIT"
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "closed.elf").unlink(missing_ok=True)
+    main, init = main_run[2], init_run[2]
+    selected, aliases = joint_group(main, init)
+    copies = []
+    for i, u in enumerate(selected):
+        path = directory / f"j{i}.o"
+        path.write_bytes(u.path.read_bytes())
+        copies.append(replace(u, path=path))
+    status, expected = link(directory, copies, aliases, "closed")
+    if status:
+        raise ValueError(f"Joint link failed: {directory / 'closed.log'}")
+    linked = {u.name for u in selected}
+    for (audit, (_, images, base), candidates, measured), other in ((main_run, init_run), (init_run, main_run)):
+        local = linked.intersection(u.name for u in candidates)
+        if not set(audit["closed_objects"]) <= local:
+            raise ValueError("Joint link lost previously verified objects")
+        support = (linked - local, other[1][1], other[1][2])
+        sections = check_link(directory / "closed.elf", expected, images, base, support)
+        audit["standalone_objects"] = audit["closed_objects"]
+        audit["standalone_sections"] = audit["closed_sections"]
+        audit["standalone_support"] = audit["support_objects"]
+        audit["closed_sections"] = sections
+        audit["closed_objects"] = sorted(local & measured)
+        audit["support_objects"] = sorted(local - measured)
+        audit["joint_imports"] = sorted({aliases.get(s, s) for u in candidates if u.name in local
+                                         for s in u.references} & {
+            s for u in selected if u.name not in local for s in u.definitions})
+        audit["joint_image"] = "MAIN_INIT/closed.elf"
+        audit["joint_aliases"] = {s: aliases[s] for u in candidates for s in u.references if s in aliases}
+        report = directory.parent / audit["target"] / "audit.json"
+        report.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
+        print(audit["target"], "joint MAIN/INIT subset:", len(audit["closed_objects"]), sections)
 
 
 def check_status(results):
@@ -1884,24 +1945,38 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if (args.check_status or args.stage_report) and args.target != "ALL":
         parser.error("reporting requires ALL")
-    main_result, main_link = run("MAIN")
+    start = perf_counter()
+    main_run = run("MAIN")
+    print(f"MAIN: {perf_counter() - start:.1f}s", flush=True)
+    main_result, main_link = main_run[:2]
     results = [main_result] if args.target in ("MAIN", "ALL") else []
-    if args.stage_report:
-        import completion
-        config_data = config("bytematch")
-        names = completion.linked_units(main_result, main_link[1][0], config_data)
+    images = {"MAIN": main_link[1][0]}
     for target in TARGETS[1:]:
         if args.target in ("ALL", target):
-            result, linked = run(target, main_link)
+            phase = perf_counter()
+            overlay_run = run(target, main_link)
+            print(f"{target}: {perf_counter() - phase:.1f}s", flush=True)
+            result, linked = overlay_run[:2]
+            if target == "INIT":
+                phase = perf_counter()
+                joint_link(main_run, overlay_run)
+                print(f"MAIN_INIT: {perf_counter() - phase:.1f}s", flush=True)
             results.append(result)
-            if args.stage_report:
-                additions = completion.linked_units(result, linked[1][0], config_data)
-                if additions & names:
-                    raise ValueError(f"Duplicate link credit: {additions & names}")
-                names.update(additions)
+            images[target] = linked[1][0]
     if args.check_status:
         check_status(results)
     if not args.partial and any(r["all_link_exit"] for r in results):
         raise SystemExit("All-object link failed; see all.log and audit.json. No complete rebuild.")
     if args.stage_report:
+        phase = perf_counter()
+        import completion
+        config_data = config("bytematch")
+        names = set()
+        for result in results:
+            additions = completion.linked_units(result, images[result["target"]], config_data)
+            if additions & names:
+                raise ValueError(f"Duplicate link credit: {additions & names}")
+            names.update(additions)
         completion.stage(names)
+        print(f"Report: {perf_counter() - phase:.1f}s", flush=True)
+    print(f"Total: {perf_counter() - start:.1f}s")
