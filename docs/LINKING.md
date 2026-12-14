@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 612,464 / 834,720 | 100,270 / 106,598 |
-| Overlays | 58,632 / 287,500 | 7,328 / 22,197 |
+| Overlays | 83,524 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,400 of 3,422 report units) | 671,096 / 1,122,220 | 107,598 / 226,127 |
+| Overall (2,575 of 3,422 report units) | 695,988 / 1,122,220 | 115,294 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -315,6 +315,22 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
+**453/855 objects (53.0%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory still has 279 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) add 174 of 335 objects,
+not 174 additional links on the original denominator.
+
+| Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MISSION | 22/22 | 43 | 87/145 | 9260 | 5704 |
+| BNR | 20/38 | 38 | 87/190 | 15632 | 1992 |
+
+One object also supplies a complete switch table, giving 175 distinct
+report units. Each module has its own link. Repeated placements, imported
+MAIN and INIT sections, and unowned fill add no credit. BNRs use a
+nominal base to check position-independent bytes, not a claimed heap
+address. These are partial links, not 42 complete modules.
+
 **279/520 objects (53.7%)** link across four independent shared-overlay
 subsets. At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
@@ -398,10 +414,10 @@ The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
 against MAIN on both discs but never counted again.
-The inventory uses 488 distinct function objects and 32 data objects.
+The shared inventory uses 488 distinct function objects and 32 data objects.
 The historical shared INIT trial for `EGSFrameLinkParent` duplicates
-the same file offset and is not included twice. Mission overlays, BNR
-modules and non-object report units are not part of these links.
+the same file offset and is not included twice. The rows below describe
+the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -431,6 +447,12 @@ Run it before publishing any change to the counts. Replace `ALL` with an
 individual target and omit both reporting options for a diagnostic run.
 An overlay invocation first links MAIN. `--stage-report` updates only
 US completion metadata and the report digest, not the matched inventory.
+
+Both reporting options require the original US disc ZIPs for the embedded
+links. Place `Syphon Filter 2 (USA) (Disc 1).zip` and
+`Syphon Filter 2 (USA) (Disc 2).zip` in `local/inputs/` or pass
+`--disc1-archive PATH --disc2-archive PATH`. Without reporting options,
+pass both paths to include embedded modules in an `ALL` diagnostic.
 
 For exploration, `--incremental` reuses SDK assembler output keyed by
 compiler binary, flags and exact assembly input. All links and both-disc

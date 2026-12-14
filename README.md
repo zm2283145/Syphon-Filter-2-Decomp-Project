@@ -10,11 +10,11 @@ Linking puts those pieces together into an executable and the modules it loads.
 ## US linking
 
 [![Main link: 2097/2530 objects (82.9%)](https://img.shields.io/badge/Main%20link-2097%2F2530%20objects%20%2882.9%25%29-blue)](docs/LINKING.md#main)
-[![Overlay links: 279/520 objects (53.7%)](https://img.shields.io/badge/Overlay%20links-279%2F520%20objects%20%2853.7%25%29-blue)](docs/LINKING.md#overlays)
+[![Overlay links: 453/855 objects (53.0%)](https://img.shields.io/badge/Overlay%20links-453%2F855%20objects%20%2853.0%25%29-blue)](docs/LINKING.md#overlays)
 
 These counts are compiled pieces, not playability. In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
 striped bytes match individually and solid bytes also link together and
-match both discs. The full executable isn't linked yet.
+match every tracked placement on the US discs. The full executable isn't linked yet.
 
 ## Code matching by release
 

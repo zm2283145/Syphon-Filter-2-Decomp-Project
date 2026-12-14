@@ -55,7 +55,7 @@ def function_storage(overlay, function):
     return None
 
 
-def verify_object(elf, allocation):
+def verify_object(elf, allocation, *, section_name=".text"):
     """Check the nested STT_OBJECT in the original linked ELF, before projection."""
     symbols = elf["symbols"]
     owners = [s for s in symbols if s["name"] == OWNER]
@@ -73,7 +73,7 @@ def verify_object(elf, allocation):
     text = elf["sections"][fn["section"]]
     # BGEZ $zero from two words before the reservation, with an empty delay slot.
     jump = START - 0x3D4 - 8
-    if (text["name"] != ".text" or text["address"] != fn["value"]
+    if (text["name"] != section_name or text["address"] != fn["value"]
             or len(allocation) != fn["size"] or text["data"][:fn["size"]] != allocation
             or any(allocation[START - 0x3D4:END - 0x3D4])
             or int.from_bytes(allocation[jump:jump + 8], "little") != 0x04010000 + 1 + (END - START) // 4):

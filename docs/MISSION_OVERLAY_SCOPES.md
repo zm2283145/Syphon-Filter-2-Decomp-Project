@@ -122,6 +122,19 @@ checks the complete module size/hash at its canonical extracted input path.
 and report generation. Only an exact source-built unit gets report credit; gaps
 remain target-only. Missions are never passed off as TITLE.
 
+After the ordinary matching build, run `python link/embedded.py --disc1-archive
+<disc1.zip> --disc2-archive <disc2.zip>` to link the dependency-closed subset of
+each mission and BNR independently. Use `--module MISSION/MOSCOW2.OVL` to check
+one module. The audit and final ELF, when a module has a closed subset, stay in
+ignored `local/build/embedded`. MAIN and INIT imports must have real linked
+sections, verified against their own retail bytes; imports, linker padding
+and repeated FOG placements earn no additional module credit. A BNR's nominal
+address is not a retail heap address; its local PC-relative calls and GP-relative
+references must still reproduce the original bytes. Each ELF uses one GP domain.
+When both the MAIN and module-local domains are available, the audit selects the
+larger closed subset without mixing incompatible relocations. An empty subset or
+an unresolved dependency is not a complete rebuild.
+
 ## Additional initialized objects in round 146
 
 Fifteen source-built objects add 320 bytes across AIRBASEX, ARENA1,

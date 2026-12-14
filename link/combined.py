@@ -1482,7 +1482,7 @@ def export_particle_slot(data, elf, layout):
     return start
 
 
-def prepare(row, path, parts, output, base):
+def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0):
     elf = read_elf(path)
     if elf["type"] != 1:
         raise ValueError(f"Expected a relocatable object: {path}")
@@ -1510,7 +1510,7 @@ def prepare(row, path, parts, output, base):
         raise ValueError(f"{name}: missing allocated section")
     definitions, refs = {}, {}
     bindings = row.get("linker_symbols", row.get("external_symbols", {})) | row.get("external_bss_symbols", {})
-    if "_gp" in bindings and int(bindings["_gp"], 16) != GP:
+    if "_gp" in bindings and int(bindings["_gp"], 16) != gp:
         raise ValueError(f"{name}: unexpected GP")
     for sym in elf["symbols"]:
         if not sym["section"] or not sym["binding"]:
@@ -1524,11 +1524,18 @@ def prepare(row, path, parts, output, base):
             continue
         key = sec["name"].removeprefix(".rel")
         for offset, info in struct.iter_unpack("<II", sec["data"]):
-            if info & 255 not in (2, 4, 5, 6, 7):
-                raise ValueError(f"{name}: unsupported MIPS relocation {info & 255}")
-            if offset + 4 > layout[key][1]:
+            kind = info & 255
+            if offset & 3 or key not in layout or offset + 4 > layout[key][1]:
                 raise ValueError(f"{name}: relocation outside {key}")
             sym = elf["symbols"][info >> 8]
+            if kind == 10 and pic_size and key == ".text":
+                text, = [s for s in sections if s["name"] == key]
+                word, = struct.unpack_from("<I", text["data"], offset)
+                address = int(bindings.get(sym["name"], "0"), 16)
+                if sym["section"] or word >> 16 != 0x0411 or not base <= address < base + pic_size:
+                    raise ValueError(f"{name}: PC-relative call is not a same-module BNR BAL")
+            elif kind not in (2, 4, 5, 6, 7):
+                raise ValueError(f"{name}: unsupported MIPS relocation {kind}")
             if sym["section"] == 0 and sym["name"]:
                 symbol = sym["name"]
                 refs[symbol] = int(bindings[symbol], 16) if symbol in bindings else None
@@ -1602,8 +1609,8 @@ def select_group(units, owners, conflicts, aliases, missing):
     return closed_group(group, owners, blocked, aliases, excluded)
 
 
-def link(directory, units, aliases, label):
-    lines = [f"_gp = {GP:#x};", "SECTIONS {"]
+def link(directory, units, aliases, label, *, gp=GP):
+    lines = [f"_gp = {gp:#x};", "SECTIONS {"]
     used = {s for u in units for s in u.references}
     lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
     expected = {}
@@ -1624,8 +1631,21 @@ def link(directory, units, aliases, label):
 
 
 def check_link(path, expected, images, base, support=None, overlay_bss=None):
+    if len(images) != 2 or (support is not None and len(support[1]) != 2):
+        raise ValueError("Expected both US disc images")
+
+    def input_for(name):
+        imported = support is not None and name in support[0]
+        sources, origin = support[1:] if imported else (images, base)
+        bounds = BSS if name == "runtime" else overlay_bss
+        return sources, origin, bounds, not imported
+
+    return verify_sections(path, expected, input_for)
+
+
+def verify_sections(path, expected, input_for):
     elf = read_elf(path)
-    if elf["type"] != 2 or len(images) != 2:
+    if elf["type"] != 2:
         raise ValueError("Expected a final link")
     if any(s["type"] in (4, 9) and s["size"] for s in elf["sections"]):
         raise ValueError("Unexpected relocations after static link")
@@ -1636,8 +1656,8 @@ def check_link(path, expected, images, base, support=None, overlay_bss=None):
     counts = defaultdict(int)
     for section, (name, (address, size, fingerprint)) in expected.items():
         sec = sections[section]
+        sources, origin, bounds, measured = input_for(name)
         if fingerprint is None:
-            bounds = BSS if name == "runtime" else overlay_bss
             owner = section.rsplit(".", 1)[0].removeprefix(".bss.")
             symbol = globals_by_name.get(owner)
             if (not section.startswith(".bss.") or sec["type"] != 8 or sec["flags"] & 3 != 3
@@ -1652,15 +1672,13 @@ def check_link(path, expected, images, base, support=None, overlay_bss=None):
             if (not slot or slot["type"] != 1 or slot["value"] != particle_storage.SLOT[0]
                     or slot["size"] != 96 or elf["sections"][slot["section"]] != sec):
                 raise ValueError("Misplaced particle storage")
-        imported = support is not None and name in support[0]
-        sources, origin = support[1:] if imported else (images, base)
         offset = address - origin
         if (sec["type"] != 1 or sec["address"] != address or sec["size"] != size
                 or digest(sec["data"]) != fingerprint
-                or len(sources) != 2 or offset < 0
+                or not sources or offset < 0
                 or any(img[offset:offset + size] != sec["data"] for img in sources)):
             raise ValueError(f"Linked bytes or address differ: {name} {section}")
-        if not imported:
+        if measured:
             counts[section.rsplit(".", 1)[0]] += size
     return dict(counts)
 
@@ -1915,8 +1933,10 @@ def joint_link(main_run, init_run):
     if status:
         raise ValueError(f"Joint link failed: {directory / 'closed.log'}")
     linked = {u.name for u in selected}
+    providers = []
     for (audit, (_, images, base), candidates, measured), other in ((main_run, init_run), (init_run, main_run)):
         local = linked.intersection(u.name for u in candidates)
+        providers.append(([u for u in selected if u.name in local], images, base))
         if not set(audit["closed_objects"]) <= local:
             raise ValueError("Joint link lost previously verified objects")
         support = (linked - local, other[1][1], other[1][2])
@@ -1935,14 +1955,15 @@ def joint_link(main_run, init_run):
         report = directory.parent / audit["target"] / "audit.json"
         report.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
         print(audit["target"], "joint MAIN/INIT subset:", len(audit["closed_objects"]), sections)
+    return providers
 
 
-def check_status(results):
+def check_status(results, modules=()):
     """Require the public status labels and evidence to agree with fresh local links."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     evidence = (ROOT / "docs/LINKING.md").read_text(encoding="utf-8")
     main, *overlays = results
-    for label, rows in [("Main link", [main]), ("Overlay links", overlays)]:
+    for label, rows in [("Main link", [main]), ("Overlay links", overlays + [r for r, _ in modules])]:
         count = sum(len(r["closed_objects"]) for r in rows)
         total = sum(r["objects"] for r in rows)
         percent = f"{100 * count / total:.1f}"
@@ -1956,6 +1977,17 @@ def check_status(results):
         line = "| " + " | ".join(map(str, fields)) + " |"
         if not r["all_link_exit"] or line not in evidence.splitlines():
             raise ValueError(f"Update docs/LINKING.md: {line}")
+    for kind in ("MISSION", "BNR"):
+        rows = [r for r, _ in modules if r["file"].startswith(kind + "/")]
+        active = sum(bool(r["closed_objects"]) for r in rows)
+        placements = sum(r["placements"] for r in rows)
+        linked = sum(len(r["closed_objects"]) for r in rows)
+        total = sum(r["objects"] for r in rows)
+        code = sum(r["closed_sections"].get(".text", 0) for r in rows)
+        data = sum(sum(r["closed_sections"].values()) for r in rows) - code
+        line = f"| {kind} | {active}/{len(rows)} | {placements} | {linked}/{total} | {code} | {data} |"
+        if not rows or line not in evidence.splitlines():
+            raise ValueError(f"Update docs/LINKING.md: {line}")
 
 
 if __name__ == "__main__":
@@ -1966,6 +1998,8 @@ if __name__ == "__main__":
     parser.add_argument("--check-status", action="store_true", help="compare ALL results with published labels")
     parser.add_argument("--stage-report", action="store_true", help="refresh US objdiff linked measures from ALL")
     parser.add_argument("--incremental", action="store_true", help="reuse identical SDK assembler inputs for exploration")
+    parser.add_argument("--disc1-archive", type=Path)
+    parser.add_argument("--disc2-archive", type=Path)
     args = parser.parse_args()
     if args.incremental:
         if args.stage_report or args.check_status:
@@ -1974,6 +2008,13 @@ if __name__ == "__main__":
         assembler_key = hashlib.sha256(compiler.read_bytes()).digest() + json.dumps(ASSEMBLER).encode()
     if (args.check_status or args.stage_report) and args.target != "ALL":
         parser.error("reporting requires ALL")
+    if bool(args.disc1_archive) != bool(args.disc2_archive) or (args.disc1_archive and args.target != "ALL"):
+        parser.error("embedded linking requires ALL and both retail archive paths")
+    if args.stage_report or args.check_status:
+        args.disc1_archive = args.disc1_archive or ROOT / "local/inputs/Syphon Filter 2 (USA) (Disc 1).zip"
+        args.disc2_archive = args.disc2_archive or ROOT / "local/inputs/Syphon Filter 2 (USA) (Disc 2).zip"
+        if not args.disc1_archive.is_file() or not args.disc2_archive.is_file():
+            parser.error("reporting requires --disc1-archive and --disc2-archive or the default US archives")
     start = perf_counter()
     main_run = run("MAIN")
     print(f"MAIN: {perf_counter() - start:.1f}s", flush=True)
@@ -1988,12 +2029,18 @@ if __name__ == "__main__":
             result, linked = overlay_run[:2]
             if target == "INIT":
                 phase = perf_counter()
-                joint_link(main_run, overlay_run)
+                shared = joint_link(main_run, overlay_run)
                 print(f"MAIN_INIT: {perf_counter() - phase:.1f}s", flush=True)
             results.append(result)
             images[target] = linked[1][0]
+    modules = []
+    if args.disc1_archive:
+        phase = perf_counter()
+        import embedded
+        modules = embedded.run(args.disc1_archive, args.disc2_archive, shared=shared)
+        print(f"Embedded: {perf_counter() - phase:.1f}s", flush=True)
     if args.check_status:
-        check_status(results)
+        check_status(results, modules)
     if not args.partial and any(r["all_link_exit"] for r in results):
         raise SystemExit("All-object link failed; see all.log and audit.json. No complete rebuild.")
     if args.stage_report:
@@ -2001,8 +2048,8 @@ if __name__ == "__main__":
         import completion
         config_data = config("bytematch")
         names = set()
-        for result in results:
-            additions = completion.linked_units(result, images[result["target"]], config_data)
+        for result, image in [(r, images[r["target"]]) for r in results] + modules:
+            additions = completion.linked_units(result, image, config_data)
             if additions & names:
                 raise ValueError(f"Duplicate link credit: {additions & names}")
             names.update(additions)

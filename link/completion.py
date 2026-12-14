@@ -37,12 +37,13 @@ def covered(plan, spans, image, base):
 
 
 def linked_units(audit, image, config):
-    target = audit["target"]
+    target = audit.get("target")
     if target == "MAIN":
         plan = [dict(u, kind="code") for u in bytematch.expected_units(config)]
         plan.extend(expected_main_data_units())
     else:
-        plan = [u for u in expected_overlay_units() if u["file"] == f"BIN/{target}.OVL"]
+        filename = audit.get("file", f"BIN/{target}.OVL")
+        plan = [u for u in expected_overlay_units() if u["file"] == filename]
     spans = []
     for name in audit["closed_objects"]:
         for key, (address, size, _) in audit["objects_by_name"][name]["parts"].items():
