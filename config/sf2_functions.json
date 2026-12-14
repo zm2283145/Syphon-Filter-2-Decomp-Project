@@ -47546,6 +47546,7 @@
       },
       "rdata_address": "0x8010A9A4",
       "rdata_sha256": "b33d1e7f9ad8b5e4a0d39bccf4310d8d63d0a94def7c4f39ee7ba0ac4ed18bb1",
+      "forced_match": ["duplicate_alias_local", "recomputed_held_value"],
       "evidence": "SYPHON.MAP (disc8_1 prototype) name at the same position in the Damage family (prototype 0x80086AC0, 4,420 B); main rows already link iDamageShowParticleGlassSpark 0x800880C8 just before it and the 0x80089298 setter row right after it. Fresh C rebuilds all 4,456 retail bytes and the 96-byte jump table at 0x8010A9A4 with gcc-2.7.2-psx, --dont-force-G0 and --absolute-externs for the lui-addressed small globals. No forcing constructs."
     },
     {
@@ -47598,6 +47599,7 @@
         "sf_gPlayer2Info": "0x8012AAD0",
         "_gp": "0x8011EC64"
       },
+      "forced_match": ["duplicate_alias_local", "spelled_out_boolean"],
       "evidence": "SYPHON.MAP (disc8_1 prototype) name at the same position in the Damage family (prototype 0x80087DF0, 4,388 B); callers in main (DamageGobjCAS) already link 0x800894A4 as DamageGobjCAS2. Fresh C rebuilds all 4,440 retail bytes with gcc-2.7.2-psx, --dont-force-G0, --absolute-externs for the lui-addressed small globals and --expand-div. Two file-scope static inline helpers (tagged bit-array test, armoured-object test returning uint8_t). No forcing constructs."
     },
     {
