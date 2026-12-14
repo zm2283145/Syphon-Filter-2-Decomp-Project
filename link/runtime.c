@@ -73,7 +73,27 @@ uint8_t sf2_movie_status_bytes[4];
 struct { int32_t count; int16_t ids[8]; uint8_t banks[8]; } gLevelEOLMSounds;
 struct { int32_t count; int16_t ids[8]; uint8_t banks[8], periodic[8]; } gLevelSOLMSounds;
 
+/* CASGetHipMotion writes fourteen rows starting at base + 4. */
+int8_t D_8012C110[15][4];
+uint8_t mActFlagList[149];
 SfAddress gCASActionDataList[149], gCASAnimDataList[185];
+int32_t npcCluelessVisibilityOverride, npcCombatVisibilityOverride, npcVisibilityDistance;
+int16_t bossSafeThreshold;
+uint8_t npcReturnEnemyNPCIDIndex;
+struct { int32_t x, y, z, time; } npcGrenadeDestinationPos[3];
+SfAddress sf_npc_hook_first, sf_npc_hook_second, sf_npc_hook_third;
+struct {
+    int32_t x, z;
+    int16_t y, dir[3], target, part, owner, type;
+    int32_t damage;
+    uint8_t timer, next;
+    uint16_t flags;
+} damagePacketList[16];
+uint8_t damagePacketListStart, damagePacketListAllocIndex;
+int32_t forceBasis[4][4], forceWeights[3][2];
+struct { SfAddress gobj; uint8_t rest[56]; } mShadowPool[6];
+int16_t D_8011F9B0[4];
+uint8_t gControllerBufSlot[2][34];
 SfAddress objActivationList, gLevData2;
 int16_t pointActionMoveMode;
 uint8_t npcGrenadeLandedCheck, NPCNumActive;
@@ -87,6 +107,23 @@ SfGsMatrixWords32 gCameraOriginalMatrices[5];
 struct { int32_t type, port, value, count; } mVibInstr[6];
 struct { uint32_t words[10]; int32_t used; } mSpareSprite[42];
 int32_t mSpareUsed[42];
+SfAddress mMMD, mSndMMD;
+struct { uint8_t count, reg, channel[16], lo[16], hi[16], pad[2]; } gAMEGroups[16];
+uint8_t gAMERegisters[16], *gAMEMacros[16];
+struct {
+    uint8_t *stream;
+    uint32_t start;
+    int32_t offset, user, volume, pan, group, reverb;
+} TheCue[8], *CueNextRead, *CueNextWrite;
+uint32_t gUserXACallbackData;
+int32_t gUserXACallbackFrame;
+struct SfRuntimeEvent {
+    struct SfRuntimeEvent *prev, *next;
+    uint32_t handle, sound;
+    int32_t value;
+    int16_t kind, reload, delta, countdown, repeat, pad;
+    int32_t (*proc)(struct SfRuntimeEvent *, int32_t);
+} gEventList[32];
 struct { uint32_t address, size, used, links[3]; } gSRAMFreeNodeStorage[17];
 
 SfAddress gTerrainCache, gTextureCache[1], gHogHeader;

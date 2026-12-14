@@ -1100,14 +1100,15 @@ def main_dependencies(directory, overlay, linked):
 
 def independent_data(directory, unit, row, first, stop):
     """Compile adjacent complete C declarations without the blocked tables beside them."""
-    base, length, _ = unit.parts[".data"]
+    section = ".rodata" if row["section"] == "rdata" else ".data"
+    base, length, _ = unit.parts[section]
     start = unit.definitions[first]
     end = unit.definitions[stop] if stop else base + length
     symbols = {n: a for n, a in unit.definitions.items() if start <= a < end}
     original = read_elf(unit.path)
-    source, = [s["data"] for s in original["sections"] if s["name"] == ".data"]
+    source, = [s["data"] for s in original["sections"] if s["name"] == section]
     for sec in original["sections"]:
-        if sec["name"] == ".rel.data" and any(
+        if sec["name"] == ".rel" + section and any(
                 base + off < end and start < base + off + 4
                 for off, _ in struct.iter_unpack("<II", sec["data"])):
             raise ValueError(f"Relocated declaration in {first}")
@@ -1118,11 +1119,11 @@ def independent_data(directory, unit, row, first, stop):
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
                     "-c", ROOT / row["source_path"], "-o", obj], check=True)
     script = obj.with_suffix(".ld")
-    inputs = " ".join(f"*(.data.{n})" for n in sorted(symbols, key=symbols.get))
-    script.write_text(f"SECTIONS {{ .data : {{ {inputs} }} /DISCARD/ : {{ *(.data.*) }} }}\n")
+    inputs = " ".join(f"*({section}.{n})" for n in sorted(symbols, key=symbols.get))
+    script.write_text(f"SECTIONS {{ {section} : {{ {inputs} }} /DISCARD/ : {{ *({section}.*) }} }}\n")
     subprocess.run([*LD, "-EL", "-r", "-T", script, "-o", path, obj], check=True)
     part = dict(address=hex(start), size=end-start, target_sha256=digest(source[start-base:end-base]))
-    fragment = prepare(dict(name=f"{unit.name}.{first}"), path, {".data": part}, path, 0)
+    fragment = prepare(dict(name=f"{unit.name}.{first}"), path, {section: part}, path, 0)
     emitted = read_elf(path)
     widths = {s["name"]: s["size"] for s in emitted["symbols"] if s["name"] in symbols and s["section"]}
     if view and (symbols["sf_main_half_8011bdf2"] != start + 90 or widths.pop("sf_main_half_8011bdf2") != 2
@@ -1207,7 +1208,9 @@ def run(target, main_link=None):
     if main:
         # Only the closed subset uses fragments. Keep the full link and measured
         # inventory intact; never credit a fragment as its whole parent object.
-        ranges = {"MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
+        ranges = {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
+                  "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
+                  "MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
                                        ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin"), ("D_80117D70", None)],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CEB8", "D_8011CF48"),
                                        ("D_8011CFDC", "D_8011CFEC")],

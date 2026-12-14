@@ -47,6 +47,13 @@ def linked_units(audit, image, config):
     for name in audit["closed_objects"]:
         for key, (address, size, _) in audit["objects_by_name"][name]["parts"].items():
             spans.append((address, address + size, "code" if key == ".text" else "data"))
+    # Only MAIN owns the independently compiled declarations. Overlay support
+    # imports those same bytes and must not earn credit for them again.
+    if target == "MAIN":
+        for name in audit["support_objects"]:
+            for key, (address, size, _) in audit["objects_by_name"][name]["parts"].items():
+                if key in (".data", ".rodata"):
+                    spans.append((address, address + size, "data"))
     return covered(plan, spans, image, audit["image_base"])
 
 

@@ -9,34 +9,43 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 450,988 / 834,720 | 90,050 / 106,598 |
-| Overlays | 31,340 / 287,500 | 6,392 / 22,197 |
+| MAIN | 474,104 / 834,720 | 90,230 / 106,598 |
+| Overlays | 31,516 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,005 of 3,422 report units) | 482,328 / 1,122,220 | 96,442 / 226,127 |
+| Overall (2,057 of 3,422 report units) | 505,620 / 1,122,220 | 96,622 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. A 24-byte compiler table covers a complete 20-byte MAIN
-unit but only four bytes of its neighbor. Those four bytes,
-60 bytes of `MainRdata_8010BD78`, 20 bytes of `MainRdata_8010C060`,
-16 bytes of INIT and 364 bytes of
-TITLE within larger tables get no credit.
+unit but only four bytes of its neighbor. Those four bytes, 16 bytes of
+INIT and 364 bytes of TITLE within larger tables get no credit.
+
+Two complete MAIN units combine separately compiled four-byte declarations
+with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
+`MainRdata_8010C060` (4 + 20 bytes). The leading words come from the C
+sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,791/2,459 objects (72.8%)** form a self-contained fixed-address link.
-The linked sections match 545,510 bytes on both discs: 451,084 `.text`,
-79,200 `.data`, 13,141 `.rodata` and 2,085 `.sdata`. These are physical
+**1,840/2,459 objects (74.8%)** form a self-contained fixed-address link.
+The linked sections match 568,726 bytes on both discs: 474,200 `.text`,
+79,200 `.data`, 13,241 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,638 (71.0%) link: 1,502 functions
+Of the original 2,306 object slots, 1,687 (73.2%) link: 1,551 functions
 and 136 data objects. All 76 relocation-free and 77 translated PsyQ exports
 in the inventory link. The remaining 73 SDK manifest entries are outside
 this object count.
 
-Since `5f053b00`, `ReadController`, the 140-byte matrix switch and six
+Since `4870d51a`, 49 existing MAIN functions link with the shared audio,
+animation, NPC, controller, shadow and collision state. The event engine
+initializes 32 records of 36 bytes. The XA queue wraps after eight
+32-byte entries. Retail shadow processing uses six 60-byte slots rather
+than the smaller prototype allocation.
+
+At `4870d51a`, `ReadController`, the 140-byte matrix switch and six
 new SDK exports link. All 35 switch relocations target instructions in
 `Gssub_make_matrix`. `_make_packet` uses a 44-byte diagnostic followed
 by a separately owned zero word. `_padSetActAlign` takes two callback
@@ -153,8 +162,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 772 unresolved names,
-291 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 735 unresolved names,
+254 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -189,8 +198,9 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**197/502 objects (39.2%)** link across four independent shared-overlay
-subsets. `MoviePause` joined with the CD command dependencies.
+**198/502 objects (39.4%)** link across four independent shared-overlay
+subsets. TITLE's `iSetTextRect` now shares MAIN's text rectangle.
+`MoviePause` joined with the CD command dependencies.
 At `09824a62`, ten INIT functions and one MENU function joined.
 The level loaders address an 844-byte objective record, eight 92-byte
 texture animations and two 24-byte briefings in MAIN, not INIT BSS.
@@ -240,11 +250,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2459 | 1791 | 545510 | 772 | 0 | 41 |
-| INIT | 175 | 86 | 21268 | 219 | 1 | 1 |
-| MENU | 109 | 29 | 3484 | 195 | 0 | 7 |
+| MAIN | 2459 | 1840 | 568726 | 735 | 0 | 41 |
+| INIT | 175 | 86 | 21268 | 213 | 1 | 1 |
+| MENU | 109 | 29 | 3484 | 194 | 0 | 7 |
 | MOVIE | 62 | 42 | 8532 | 40 | 0 | 1 |
-| TITLE | 156 | 40 | 4828 | 178 | 0 | 6 |
+| TITLE | 156 | 41 | 5004 | 177 | 0 | 6 |
 
 ## Reproduce the audit
 

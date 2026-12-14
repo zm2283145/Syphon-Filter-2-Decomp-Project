@@ -189,6 +189,20 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "allocation"):
             completion.covered(plan, spans, b"mismatch", 100)
 
+    def test_verified_main_declaration_can_complete_but_not_replace_a_switch(self):
+        image = b"abcdefgh"
+        plan = [dict(address=100, name="switch", kind="data", size=8,
+                     recovered=True, target_sha256=combined.digest(image))]
+        audit = dict(target="MAIN", image_base=100, closed_objects=["function"],
+                     support_objects=["word"], objects_by_name={
+                         "function": dict(parts={".rodata": (104, 4, "")}),
+                         "word": dict(parts={".rodata": (100, 4, "")})})
+        with patch.object(completion.bytematch, "expected_units", return_value=[]), \
+                patch.object(completion, "expected_main_data_units", return_value=plan):
+            self.assertEqual(completion.linked_units(audit, image, {}), {"switch"})
+            audit["objects_by_name"]["word"]["parts"] = {".bss.word": (100, 4, "")}
+            self.assertFalse(completion.linked_units(audit, image, {}))
+
     def test_category_membership_does_not_multiply_link_credit(self):
         def row(name):
             return dict(name=name, measures=dict(total_code="8", matched_code="8"),
