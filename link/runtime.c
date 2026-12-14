@@ -69,7 +69,8 @@ SfAddress sf_level_menu_hog_header_word, sf_level_permanent_hog_word, mShadowReq
 int32_t gTrackBase, gNumSectors;
 int16_t gNightVisionGobjID;
 uint32_t gNextTickAllowMsgLongText;
-uint8_t sf3_player_no_fall_flag, gDeviceDetonated, gStallLoaded, gInEOLState;
+uint8_t sf3_player_no_fall_flag, gDeviceDetonated, gStallFaded, gStallLoaded, gInEOLState;
+int32_t gMovieStartSector[27], gMovieEndSector[27];
 uint8_t sf2_movie_status_bytes[4];
 struct { int32_t count; int16_t ids[8]; uint8_t banks[8]; } gLevelEOLMSounds;
 struct { int32_t count; int16_t ids[8]; uint8_t banks[8], periodic[8]; } gLevelSOLMSounds;
@@ -117,6 +118,9 @@ struct {
     uint32_t start;
     int32_t offset, user, volume, pan, group, reverb;
 } TheCue[8], *CueNextRead, *CueNextWrite;
+uint16_t sf_xa_sector_header[32];
+uint32_t gStartPos, gEndPos;
+int32_t gIndex;
 uint32_t gUserXACallbackData;
 int32_t gUserXACallbackFrame;
 struct { int32_t x, y, z, pad; } D_8011FA4C;

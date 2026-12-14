@@ -106,6 +106,11 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         if (uses["objActivationList"] != {header - 8} or uses["gameObjectsModelInfo"] != {header + 4}
                 or uses["gUserXACallbackFrame"] != {origin - 4} or origin + 0x22704 != BSS[1]):
             raise ValueError("Unexpected MAIN loader or BSS layout")
+        movies, = uses["gMovieStartSector"]
+        cue, = uses["TheCue"]
+        if (uses["gMovieEndSector"] != {movies + 27 * 4} or uses["gMoveRequests"] != {movies + 54 * 4}
+                or uses["sf_xa_sector_header"] != {cue + 256} or uses["gChannelStatus"] != {cue + 320}):
+            raise ValueError("Unexpected movie sector or XA buffer layout")
         # LevelLoadHMD loads 165 names at index 0 and 20 more at index 165.
         names, = [u for u in units if u.name == "MainDataAnimFiles"]
         sections = read_elf(names.path)["sections"]
@@ -206,7 +211,7 @@ def inputs(target):
                      for p in row.get("parts", [row])}
             path = BUILD / group / row["name"] / (row["name"] + ".o")
             view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
-                    "MainData_8011BD98": "callback_view"}.get(row["name"])
+                    "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view"}.get(row["name"])
             if view:
                 path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",

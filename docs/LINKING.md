@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 564,884 / 834,720 | 100,126 / 106,598 |
-| Overlays | 56,132 / 287,500 | 7,328 / 22,197 |
+| MAIN | 569,040 / 834,720 | 100,126 / 106,598 |
+| Overlays | 57,112 / 287,500 | 7,328 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,331 of 3,422 report units) | 621,016 / 1,122,220 | 107,454 / 226,127 |
+| Overall (2,343 of 3,422 report units) | 626,152 / 1,122,220 | 107,454 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -30,17 +30,24 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,034/2,530 objects (80.4%)** form a self-contained fixed-address link.
-The linked sections match 665,110 bytes on both discs: 564,980 `.text`,
+**2,043/2,530 objects (80.8%)** form a self-contained fixed-address link.
+The linked sections match 669,266 bytes on both discs: 569,136 `.text`,
 84,564 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,810 (78.5%) link: 1,668 functions
+Of the original 2,306 object slots, 1,819 (78.9%) link: 1,677 functions
 and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-Since `cec7e71a`, 31 existing functions and the complete 48-byte
+Since `5041fc39`, nine MAIN functions and three MENU functions joined.
+Radar scales, the multiplayer coordinate tables and MENU's heap pointer
+share the existing `gInterface` allocation. `SysMovieInit` caps each
+sector array at 27 entries. The XA callback reads 16 words into the
+64-byte buffer between `TheCue` and `gChannelStatus`. These views and
+runtime buffers add no initialized bytes.
+
+At `358a40e8`, 31 existing functions and the complete 48-byte
 `MainDataParticleFuncs` table joined. `ParticleInit` creates two light
 records at a 52-byte stride. The second light starts at offset 56 and
 its frame pointer is at offset 100 in the 104-byte pool. Glass texture
@@ -241,8 +248,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 581 unresolved names,
-175 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 563 unresolved names,
+168 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -277,8 +284,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**274/520 objects (52.7%)** link across four independent shared-overlay
-subsets. Compiling complete declarations separately added 22 INIT functions,
+**277/520 objects (53.3%)** link across four independent shared-overlay
+subsets. At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
 `mMpModelFilenames` table. INIT's level and texture names resolve through
 original pointer relocations to compiled strings. The 92-byte
@@ -363,11 +370,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2034 | 665110 | 581 | 0 | 40 |
-| INIT | 175 | 112 | 32854 | 173 | 0 | 1 |
-| MENU | 109 | 34 | 4728 | 180 | 0 | 7 |
+| MAIN | 2530 | 2043 | 669266 | 563 | 0 | 40 |
+| INIT | 175 | 112 | 32854 | 168 | 0 | 1 |
+| MENU | 109 | 37 | 5708 | 175 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
-| TITLE | 156 | 50 | 8932 | 146 | 0 | 6 |
+| TITLE | 156 | 50 | 8932 | 145 | 0 | 6 |
 
 ## Reproduce the audit
 
