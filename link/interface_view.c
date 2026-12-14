@@ -1,7 +1,6 @@
 /* MAIN, MENU, INIT and TITLE share fields in interface_tables.c's gInterface. */
-#define FIELD(name, offset, bytes) \
-    _Static_assert(offset + bytes <= sizeof(gInterface), #name); \
-    __asm__(".globl " #name "\n.set " #name ", gInterface + " #offset "\n.size " #name ", " #bytes)
+#include "field_view.h"
+#define FIELD(name, offset, bytes) FIELD_VIEW(name, gInterface, offset, bytes)
 
 FIELD(D_80114708, 4, 4);
 FIELD(sf2_radar_scales, 8, 4);

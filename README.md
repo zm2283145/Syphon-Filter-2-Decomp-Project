@@ -9,8 +9,8 @@ Linking puts those pieces together into an executable and the modules it loads.
 
 ## US linking
 
-[![Main link: 2048/2530 objects (80.9%)](https://img.shields.io/badge/Main%20link-2048%2F2530%20objects%20%2880.9%25%29-blue)](docs/LINKING.md#main)
-[![Overlay links: 277/520 objects (53.3%)](https://img.shields.io/badge/Overlay%20links-277%2F520%20objects%20%2853.3%25%29-blue)](docs/LINKING.md#overlays)
+[![Main link: 2055/2530 objects (81.2%)](https://img.shields.io/badge/Main%20link-2055%2F2530%20objects%20%2881.2%25%29-blue)](docs/LINKING.md#main)
+[![Overlay links: 278/520 objects (53.5%)](https://img.shields.io/badge/Overlay%20links-278%2F520%20objects%20%2853.5%25%29-blue)](docs/LINKING.md#overlays)
 
 These counts are compiled pieces, not playability. In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
 striped bytes match individually and solid bytes also link together and

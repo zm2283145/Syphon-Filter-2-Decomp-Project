@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 573,648 / 834,720 | 100,126 / 106,598 |
-| Overlays | 57,112 / 287,500 | 7,328 / 22,197 |
+| MAIN | 577,692 / 834,720 | 100,126 / 106,598 |
+| Overlays | 58,056 / 287,500 | 7,328 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,348 of 3,422 report units) | 630,760 / 1,122,220 | 107,454 / 226,127 |
+| Overall (2,356 of 3,422 report units) | 635,748 / 1,122,220 | 107,454 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -30,17 +30,23 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,048/2,530 objects (80.9%)** form a self-contained fixed-address link.
-The linked sections match 673,874 bytes on both discs: 573,744 `.text`,
+**2,055/2,530 objects (81.2%)** form a self-contained fixed-address link.
+The linked sections match 677,918 bytes on both discs: 577,788 `.text`,
 84,564 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,824 (79.1%) link: 1,682 functions
+Of the original 2,306 object slots, 1,831 (79.4%) link: 1,689 functions
 and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-Since `cd703eea`, five MAIN functions joined. `SortEMDs` uses the frame
+Since `a43fafab`, seven MAIN functions and INIT's `SysInitSound` joined.
+The controller, animation, particle and volume fields share existing
+compiled allocations. `WhichBoneIsHit` also needs four runtime cosine
+words. The edge workspace now has storage, but `iEdgeValidate` still
+depends on `GobjCollideLoop` through the face-list collector.
+
+At `a43fafab`, five MAIN functions joined. `SortEMDs` uses the frame
 and position fields of the first two point sources. `EGSDisplayStopLevel`
 clears fields in camera 3. `EGSFileOpenFog` copies 144 **words** (576 bytes),
 ending at `exeTickTimerArray`. The remaining two functions use six
@@ -254,8 +260,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 548 unresolved names,
-153 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 530 unresolved names,
+146 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -290,7 +296,7 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**277/520 objects (53.3%)** link across four independent shared-overlay
+**278/520 objects (53.5%)** link across four independent shared-overlay
 subsets. At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
 `mMpModelFilenames` table. INIT's level and texture names resolve through
@@ -376,8 +382,8 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2048 | 673874 | 548 | 0 | 40 |
-| INIT | 175 | 112 | 32854 | 168 | 0 | 1 |
+| MAIN | 2530 | 2055 | 677918 | 530 | 0 | 40 |
+| INIT | 175 | 113 | 33798 | 167 | 0 | 1 |
 | MENU | 109 | 37 | 5708 | 175 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 50 | 8932 | 145 | 0 | 6 |

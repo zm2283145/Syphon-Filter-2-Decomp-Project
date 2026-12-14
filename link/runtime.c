@@ -52,6 +52,7 @@ int32_t D_801333D4[4], D_801333E4[4];
 uint32_t npcSlots_801340D4[5];
 int16_t aimID, npcGenSlotInc, losEndPointZ;
 uint8_t npcDeathfallScreamFlag;
+int32_t rightHitMinCos, leftHitMinCos, frontHitMinCos, backHitMinCos;
 uint32_t losSortedCount, losHitCount, losSectorHitCount, losWindowCount;
 SfLosHitRec losHitArray[20], *losHitsSorted[20], *losBlocker, *losWindowHits[7];
 SfLosWindow losSectorHitArray[20];
@@ -64,6 +65,14 @@ __asm__(".globl D_80135E94\n.set D_80135E94, losSectorHitArray + 8\n.size D_8013
         ".globl contactDirY\n.set contactDirY, losRay + 20\n.size contactDirY, 4\n"
         ".globl contactDirZ\n.set contactDirZ, losRay + 24\n.size contactDirZ, 4");
 SfMatrixRotation32View losMatrix, inverseLosMatrix;
+
+/* iEdgeValidate uses four sets of five vectors followed by validity flags. */
+struct EdgeVector { int32_t x, y, z, pad; };
+struct { struct EdgeVector points[4][5]; uint8_t valid[16]; } D_8013C7E8;
+SfLosMatrix D_8013C938;
+struct { int32_t count; struct EdgeVector vertices[4], normal; } D_8013C958;
+_Static_assert(sizeof(D_8013C7E8) == 336 && sizeof(D_8013C938) == 32 && sizeof(D_8013C958) == 84,
+               "edge workspace extents");
 
 SfAddress masterAnimTMDs, masterAnims, gHanHogFile, gHanLvlHogFile;
 SfAddress sf_level_menu_hog_header_word, sf_level_permanent_hog_word, mShadowRequestList;

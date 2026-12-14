@@ -114,6 +114,10 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         fog, = uses["fogHeader"]
         if uses["exeTickTimerArray"] != {fog + 144 * 4}:
             raise ValueError("Unexpected fog header extent")
+        edge, = uses["D_8013C7E8"]
+        if (uses["negatedList"] != {edge - 1600} or uses["D_8013C938"] != {edge + 336}
+                or uses["D_8013C958"] != {edge + 368}):
+            raise ValueError("Unexpected edge validation workspace")
         # LevelLoadHMD loads 165 names at index 0 and 20 more at index 165.
         names, = [u for u in units if u.name == "MainDataAnimFiles"]
         sections = read_elf(names.path)["sections"]
@@ -214,6 +218,8 @@ def inputs(target):
                      for p in row.get("parts", [row])}
             path = BUILD / group / row["name"] / (row["name"] + ".o")
             view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
+                    "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
+                    "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",
                     "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view"}.get(row["name"])
             if view:
                 path = BUILD / "combined" / target / (view + ".o")
