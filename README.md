@@ -39,13 +39,61 @@ The [accounting rules](docs/BYTEMATCH.md) exclude verified alignment rather
 than awarding match credit: 36 overlay bytes, 132 MAIN code-section bytes and
 six MAIN data-section bytes. BSS and untracked assets are outside the totals.
 
-## Research history
+## Verifying the results
+
+### Check the published report without game files
+
+From the repository root, run these checks with Python 3.11+ and Git:
+
+```sh
+python3 tools/bytematch.py --ci
+python3 tools/forced_matches.py
+```
+
+The first command checks the committed report against the manifests, source
+digest and scope. The second lists forced C matches. Neither compares files
+against a disc. The [US workflow](.github/workflows/bytematch.yml) also runs
+the regression tests and rebuilds source against pinned fingerprints.
+
+### Rebuild the report against both US discs
+
+Use a Linux checkout (Ubuntu 24.04 with Python 3.12, Git, `cpp` and
+`binutils-mipsel-linux-gnu` matches CI). The build bootstraps the pinned
+compiler and objdiff tools. Supply your own [PsyQ libraries](docs/SDK_LIBRARIES.md)
+and both US retail images. Each ZIP below must contain one `.bin` image.
+Extract those images privately as `local/images/disc1.bin` and `disc2.bin`
+for the inspection commands. The `disc3` output directory is the project's
+historical label for **US Disc 2**, not a third US disc.
+
+```sh
+set -e
+export SF_PSYQ_LIB="$PWD/local/inputs/psyq44/LIB"
+export SF_PSYQ45_LIB="$PWD/local/inputs/psyq45/LIB"
+python3 tools/inspect_psx_disc.py local/images/disc1.bin --out analysis/disc1
+python3 tools/inspect_psx_disc.py local/images/disc2.bin --out analysis/disc3
+cmp analysis/disc1/extracted/SCUS_944.51 analysis/disc3/extracted/SCUS_944.92
+for file in INIT MENU MOVIE TITLE; do
+  cmp "analysis/disc1/extracted/BIN/$file.OVL" "analysis/disc3/extracted/BIN/$file.OVL"
+done
+python3 tools/build_progress.py \
+  --target-exe analysis/disc1/extracted/SCUS_944.51 \
+  --disc1-archive "local/inputs/Syphon Filter 2 (USA) (Disc 1).zip" \
+  --disc2-archive "local/inputs/Syphon Filter 2 (USA) (Disc 2).zip"
+python3 tools/bytematch.py --ci
+```
+
+The main executable is shared, but both archives are needed for the
+mission overlays, BNR modules and [level scripts](docs/LEVEL_SCRIPTS.md).
+The build regenerates the report and provenance in `config/progress/SCUS_944.51_MAIN/`.
+It does not produce a bootable disc. See [tracker setup](docs/BYTEMATCH.md)
+for the matching and publication rules.
+
+## Research history and references
 
 - Disc 1 `SCUS_944.51` and Disc 2 `SCUS_944.92` are byte-identical executables (SHA-256
   `75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33`).
   Their four common overlays, `INIT`, `MENU`, `MOVIE`, and `TITLE`, are also
-  byte identical. Disc-specific content can be inventoried separately while
-  using one core code target.
+  byte identical. Mission content differs between the discs.
 - The December 21 and January 17 NTSC-U Disc 1 prototypes contain
   `SYPHON.MAP`, a Psy-Q linker map with named core and overlay sections. The
   other inspected images contain no named `.map` or `.sym` file.
@@ -58,13 +106,9 @@ six MAIN data-section bytes. BSS and untracked assets are outside the totals.
   at least 32 bytes yielded 163 unique exact-byte candidates. Forty-eight of
   these also match an SF1 mapped interval byte for byte. These early leads
   alone did not establish retail function names or boundaries.
-- An early batch of twenty-six SF1 reconstructed C routines was compiled for SF2 with the
-  pinned PS1 toolchain and checked against SF2 retail bytes: **1,416 exact main
-  executable bytes** in twenty-five routines and **52 exact `INIT.OVL` bytes** in one.
-  See [the shared-code batch](docs/SHARED_CODE.md).
-- An early batch of eighty-four SF3 reconstructed C routines was independently compiled at their SF2
-  retail addresses and matched both discs exactly, adding **5,504 main-code
-  bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
+- The [shared-code batch](docs/SHARED_CODE.md) and [SF3 reuse check](docs/SF3_CHECKS.md)
+  describe how routines from related projects were compiled at SF2 addresses
+  and checked independently against retail bytes.
 - The [initial investigation](docs/INITIAL_FINDINGS.md), [SF1 reuse check](docs/SF1_CHECKS.md),
   [SF2 core batches](docs/SF2_CORE.md) and [shared-overlay matches](docs/OVERLAY_MATCHES.md)
   document how candidate routines were identified and verified.
@@ -83,32 +127,29 @@ are not tracked in this repository.
 
 ## Repository policy
 
-Only authored source, documentation, tools, and report metadata are tracked. The source archives, disc
-images, extracted game files, linker maps, assets, and generated analysis remain
-local and ignored by Git. Nothing from the game discs is needed to clone this
-repository.
+Only authored source, documentation, tools and report metadata are tracked.
+Keep disc images, SDK libraries, extracted files, prototype maps, assets and
+generated build outputs outside Git. Use the ignored `local/` and `analysis/`
+directories for private inputs and local results.
 
-## Reproducing the local checks
+### Optional prototype comparisons
 
-Python 3.11+ and the standard library are sufficient for the inspection commands below.
-For the full matching toolchain and private inputs, see [tracker setup](docs/BYTEMATCH.md)
-and [SDK requirements](docs/SDK_LIBRARIES.md). Supply your own raw
-BIN/CUE images and keep them outside Git or under ignored `local/`.
+These historical research commands use a separate prototype image and
+SF1 reference files. Neither is required for the US report rebuild.
 
 ```sh
-python tools/inspect_psx_disc.py "local/images/prototype-disc1.bin" --out analysis/prototype-disc1
-python tools/inspect_psx_disc.py "local/images/retail-disc1.bin" --out analysis/retail-disc1
+python3 tools/inspect_psx_disc.py "local/images/prototype-disc1.bin" --out analysis/prototype-disc1
 
-python tools/compare_sf1_maps.py \
+python3 tools/compare_sf1_maps.py \
   "path/to/SF1/SIPHON.MAP" "path/to/SF1/SCUS_942.40" \
   "analysis/prototype-disc1/extracted/SYPHON.MAP" \
   "analysis/prototype-disc1/extracted/PSRM0135.10" \
   --out analysis/sf1_vs_sf2.json
 
-python tools/scan_retail_intervals.py \
+python3 tools/scan_retail_intervals.py \
   "analysis/prototype-disc1/extracted/SYPHON.MAP" \
   "analysis/prototype-disc1/extracted/PSRM0135.10" \
-  "analysis/retail-disc1/extracted/SCUS_944.51" \
+  "analysis/disc1/extracted/SCUS_944.51" \
   --out analysis/prototype_vs_retail.json
 ```
 
