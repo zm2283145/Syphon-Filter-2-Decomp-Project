@@ -47814,6 +47814,51 @@
         "shared_steering_variable"
       ],
       "evidence": "SYPHON.MAP name iPlayerShoot (PSRM0135.10 prototype 0x8003E87C, between PlayerShootCASAnimCB and the weapon helpers; calls SniperShoot / TargetShoot / DamageGOBJ like the prototype). Fresh C rebuilds all 2,896 retail bytes with gcc-2.7.2-psx, -G8 --dont-force-G0 and absolute externs. FORCED (5 constructs, marked in the source, all in the near/far damage block): $2 register hint on r, empty asm use of d after an explicit int16 temporary ext, two (int16_t) casts on the damage bitfield loads. Reason: gcc 2.7.2 global.c expand_preferences hands damage's a3 preference (from the DamageGOBJ argument sign-extension temp) to any pseudo that dies in 'damage = d', so the near damage value lands in a3 (retail v1); no natural form tried avoids it (see source header). Borderline but natural-looking: one d for both arms, far test written '!=', near 'goto unhurt' into the far arm's -2 block. Best natural variant: exact size, 3 differing lines. Publisher screen: the single d shared by the near and far arms is also steering (two locals give 2,904 bytes), flagged shared_steering_variable."
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_LOS",
+      "scope": "main_core",
+      "address": "0x80093CB4",
+      "size": 3952,
+      "target_sha256": "aa272e540c81cd61831edd08d73d4a9c5cf247f1ea7af8f278c460f29df92765",
+      "source_path": "src/recovered/sf2_collision_gobj_basic_update_los.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_8012A58C": "0x8012A58C",
+        "DamageGOBJ": "0x8008B484",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "MovementGobjUpdatePosition": "0x80067830",
+        "MovementGobjUpdateVelocity": "0x800681F4",
+        "ShadowCalculateProjectionMatrix": "0x800AF4DC",
+        "SysPostMessage": "0x8002AC88",
+        "_LOSPoint2Point": "0x800570A0",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "gTrainSpeed": "0x8011F36C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iCollisionGobjBasicUpdateInAir": "0x8009153C",
+        "iCollisionGobjUpdateFallState": "0x80091240",
+        "iCollisionGobjUpdateRotation": "0x80091610",
+        "losHitsSorted": "0x801357FC",
+        "npcGrenadeThrowerID": "0x8011F8C8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "stack_shaping_union",
+        "stack_shaping_struct",
+        "shared_steering_variable",
+        "single_use_temporary"
+      ],
+      "evidence": "SYPHON.MAP name CollisionGobjBasicUpdate_LOS; main links 0x80093CB4 under this name (collision_init.c caller). Fresh C rebuilds all 3,952 retail bytes with gcc-2.7.2-psx and --expand-div. Retail reuses one 56-byte frame slot (sp+208) for the LOS ray, the flat-case vector/length, the normal and other-velocity copies, the modulus outputs and the final floor pos/normal; the two modulus calls go through a static inline helper taking the output pointer (fixes cse's hoisted sp+208 pseudo). FORCED: union as shared frame scratch (separate locals 3,888 B), result struct for the memory-resident hit/dot/proj/along/ratio (scalars 3,900 B), dot sum reused as its sign (3,948 B), single-use block temporary for the hit gobj index (3,944 B)."
     }
   ]
 }
