@@ -198,6 +198,7 @@ uint32_t _waitTime, _startTime;
 struct { uint32_t words[4]; } padInterrupts[2];
 struct { uint32_t savedReturn, reserved[3]; } gtePatchState;
 struct { SfAddress pattern; uint32_t reserved; char buffer[40]; } firstFileState;
+SfAddress mainCardCallback;
 uint16_t ssCurrentEvent, ssEventStack[10];
 SfListNode tempList[880];
 SfFileSlot gFileArray[5];

@@ -532,6 +532,10 @@ def sdk_data_refs(module, owner, symbol, displacement, size):
         origin = exports["GEnv"]
         if exports["_qin"] != origin + size:
             raise ValueError("Unexpected graphics environment extent")
+    elif symbol in ("_spu_EVdma", "_spu_voice_centerNote", "_spu_isCalled"):
+        origin, = [off for n, sec, off in module.xdefs.values() if n == symbol and sec == 0xF003]
+        if len(data.data) != 128 or (origin, size) not in ((8, 52), (60, 52), (112, 16)):
+            raise ValueError("Unexpected SPU initialization data")
     elif symbol == "_padFuncNextPort":
         origin = 8
         if len(data.data) != origin + size or ("_padFuncNextPort", 0xF003, origin) not in module.xdefs.values():
@@ -843,7 +847,7 @@ def sdk_objects(directory, units):
     section_refs = {}
     archives = {"LIBGS.LIB": gs, "LIBSPU.LIB": modules}
     for library in ("LIBCD.LIB", "LIBAPI.LIB", "LIBGTE.LIB", "LIBGPU.LIB", "LIBETC.LIB",
-                    "LIBC.LIB", "LIBPAD.LIB"):
+                    "LIBC.LIB", "LIBPAD.LIB", "LIBMCRD.LIB"):
         raw = cd if library == "LIBCD.LIB" else (lib / library).read_bytes()
         archives[library] = {m.name: m.obj for m in psyq_lib.parse_lib(raw)}
     archives["LIBGTE.LIB"]["MSC00"] = tags["InitGeom"][1]
@@ -891,6 +895,10 @@ def sdk_objects(directory, units):
             ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
             ("LIBPAD.LIB", "PADMAIN", "_padFuncNextPort", 0, 120),
             ("LIBSPU.LIB", "SPU", "_spu_RXX", 0, 96),
+            ("LIBSPU.LIB", "S_M", "D_8011EC54", 0, 16),
+            ("LIBSPU.LIB", "S_INI", "_spu_EVdma", 0, 52),
+            ("LIBSPU.LIB", "S_INI", "_spu_voice_centerNote", 0, 52),
+            ("LIBSPU.LIB", "S_INI", "_spu_isCalled", 0, 16),
             ("LIBAPI.LIB", "COUNTER", "_ramsize", 4, 32),
             ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
             ("LIBETC.LIB", "VMODE", "D_8011CEB8", 128, 16)):
@@ -929,6 +937,25 @@ def sdk_objects(directory, units):
             section_refs.setdefault((library, module), {})[expr] = (symbol, offset, original + offset)
     section_refs["LIBGS.LIB", "GS_001"][(("op", 44), ("const", 504), ("secbase", 0xF002))] = (
         "GsInitGraph2", 104, 504)
+    # MAIN retains the callback word, not MOVIE's complete card manager.
+    card = archives["LIBMCRD.LIB"]["LIBMCRD"].sections
+    if card[0xF006].bss != 144 or card[0xF006].data:
+        raise ValueError("Unexpected memory-card state")
+    card_base = sum(len(card[k].data) for k in (0xF001, 0xF002, 0xF003))
+    definitions["mainCardCallback"] = definitions["_waitTime"] - 8
+    section_refs["LIBMCRD.LIB", "LIBMCRD"] = {
+        (("op", 44), ("const", 116), ("secbase", 0xF006)): ("mainCardCallback", 0, card_base + 116)}
+    for name, offset in (("_spu_AllocBlockNum", 0), ("_spu_AllocLastNum", 4), ("_spu_memList", 8)):
+        address = definitions["D_8011EC54"] + offset
+        if ((name, 0xF003, offset) not in modules["S_M"].xdefs.values()
+                or definitions[f"D_{address:08X}"] != address):
+            raise ValueError(f"Unexpected SPU allocator field: {name}")
+        definitions[name] = address
+    for symbol, section, offset in modules["S_INI"].xdefs.values():
+        if section == 0xF003 and definitions[symbol] != definitions["_spu_EVdma"] + offset - 8:
+            raise ValueError(f"Unexpected SPU initialization field: {symbol}")
+    section_refs["LIBSPU.LIB", "S_INI"][(("op", 44), ("const", 232), ("secbase", 0xF002))] = (
+        "SpuStart", 0, 232)
     spu_refs = section_refs["LIBSPU.LIB", "SPU"]
     for symbol, section, offset in modules["SPU"].xdefs.values():
         if section == 0xF003 and definitions[symbol] != definitions["_spu_RXX"] + offset:
