@@ -37,6 +37,26 @@ not in the map fall inside their module's run.
 The library-to-name assignment is by exported function name and is indicative;
 exact module boundaries inside a run come from the library archive itself.
 
+## Retail alignment
+
+The gross ranges above include 132 bytes of non-code alignment. The SDK
+code view covers 71,564 bytes after those exclusions. The [manifest](../config/main_code_exclusions.json)
+pins the 15 intervals and their SHA-256 values. Each follows `jr ra` and
+its delay slot on both US discs. No direct branch, jump or aligned literal
+pointer targets the fill. No alignment bytes receive code or data credit.
+
+Eleven original PsyQ exports link through the complete module end,
+including 96 trailing zero bytes in total. The remaining four intervals
+are at the two retained LIBCD SYS boundaries, the end of LIBCD BIOS and
+the end of the longer retail `CdGetDiskType` body. Their surrounding
+symbol distances also match the January map; see each entry for the
+retained exports, sizes and module layout.
+
+The eight-byte prefixes before `puts`, `_96_remove` and `InitGeom` are
+**not** alignment. LIBC A63, LIBAPI C114 and LIBGTE MSC00 export at +8.
+The following code links exactly, but byte 6 of each prefix differs
+between the supplied library and retail. All 24 bytes stay unmatched.
+
 ## SDK version evidence
 
 Version strings linked into the retail executable:

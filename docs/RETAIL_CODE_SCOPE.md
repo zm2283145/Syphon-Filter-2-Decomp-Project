@@ -19,11 +19,12 @@ checks use the locally supplied retail and prototype files; no game bytes or
 linker map are committed.
 
 After the independently pinned non-code exclusions in
-`config/main_code_exclusions.json`, the code denominator is **835,268 bytes**.
-The exclusions are the embedded player-animation archive, `_patch1Array`,
-the retail-zero particle slot populated at runtime and 12 bytes of initialized
-display globals at 0x8001D170. Only the last range has a separate
-[MAIN data](MAIN_DATA.md) owner. The particle slot's existing direct-call target is retained as
+`config/main_code_exclusions.json`, the code denominator is **835,128 bytes**.
+The exclusions are the inherited [player-animation and CAS/XA interval](BYTEMATCH.md#main-code-exclusions), `_patch1Array`,
+the retail-zero particle slot populated at runtime, 132 bytes of SDK alignment,
+12 bytes of display globals at 0x8001D170 and eight bytes of LOS globals at
+0x80099780. Only the globals have separate [MAIN data](MAIN_DATA.md) owners.
+The particle slot's existing direct-call target is retained as
 runtime-entry evidence, not as a recovered retail-zero function.
 
 `tools/build_progress.py` partitions the remaining bytes into exact

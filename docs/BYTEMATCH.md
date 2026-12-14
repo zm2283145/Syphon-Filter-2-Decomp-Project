@@ -14,11 +14,12 @@ Disc 1 and Disc 2.
 
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
 (`0x80010000`-`0x801087DC`, 1,017,820 bytes) minus the non-code ranges of
-`config/main_code_exclusions.json`: the embedded player-animation HOG archive at
+`config/main_code_exclusions.json`: the inherited [player-animation and table interval](#main-code-exclusions)
 `0x800C33F0`-`0x800EFC6C` (182,396 bytes), the 48-byte `_patch1Array` data buffer,
-the 96-byte runtime-written particle code slot and 12 bytes of display globals. The main-code denominator is
-therefore **835,268 bytes**. Pinned builds reproduce **834,704 main-code bytes**
-(about **99.932%**), with authored C, original hand-written assembly, and
+the 96-byte runtime-written particle code slot, 20 bytes of display and LOS globals
+and 132 bytes of SDK alignment. The main-code denominator is
+therefore **835,128 bytes**. Pinned builds reproduce **834,704 main-code bytes**
+(about **99.949%**), with authored C, original hand-written assembly, and
 SDK-library matches identified separately. The remaining code bytes are present
 as unrecovered target-only objdiff units. All **287,500 scoped overlay code bytes**
 match across the shared overlays, partial mission scopes and BNR modules.
@@ -58,12 +59,12 @@ interval and the repeated-file accounting.
 
 ## Main data and SDK views
 
-The `main_data` category covers all **93,372** initialized bytes of the main executable's
-`.rdata`, `.data` and `.sdata`, including the separately linked display globals (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
+The `main_data` category covers all **93,380** initialized bytes of the main executable's
+`.rdata`, `.data` and `.sdata`, including the separately linked display and LOS globals (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
 credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.py`; see
 [main data](MAIN_DATA.md). The `main_sdk` category is a view of the main-code units that lie in
 the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
-Each display global is counted once as data.
+Each embedded global is counted once as data.
 
 ## Hand-written assembly (`main_asm`)
 
@@ -149,20 +150,34 @@ authored retail-zero instructions.
 | `0x8001122C`-`0x8001125C` | 48 | `17b0761f...10dcbcd1` | `_patch1Array`: zero data buffer addressed and indexed-written by `_Patch1` |
 | `0x8001D170`-`0x8001D17C` | 12 | `a87766fd...dbf728f1` | Initialized display globals reported as MAIN data |
 | `0x80076044`-`0x800760A4` | 96 | `2ea9ab91...ac6452d4` | Zero slot populated at runtime from the existing 24-word particle/GTE template; its separate 16-byte epilogue remains code |
-| `0x800C33F0`-`0x800EFC6C` | 182,396 | `b3aa5c58...e9dd248f` | Player-animation HOG: header stamp `0x3888AF5B`, 166 blocks `CLIMBA.HAN` ... `WKRHL2.UPR` (`.HAN`/`.UPR`/`.LWR`), names at +0x2B0, data at +0x9B4, data ends `0x800EFC50`, then 28 zero bytes |
+| `0x80099780`-`0x80099788` | 8 | `af5570f5...e0e83dfc` | Writable `gTestHit` and `gTestRay` reported as MAIN data |
+| `0x800C33F0`-`0x800EFC6C` | 182,396 | `b3aa5c58...e9dd248f` | Inherited exclusion: player-animation HOG followed by CAS/XA tables. See scope discrepancy below. |
 
 Evidence: the function before the header ends with `jr ra` + delay slot at `0x800C33E8`;
 the first PsyQ routine (`Gssub_make_matrix`) starts at `0x800EFC6C`. The header layout and
 stamp equal SF3's animation HOG (`0x800C6168`-`0x800F2980`, excluded the same way).
-Main-code denominator: **1,017,820 -> 835,424 -> 835,280 -> 835,268 bytes**.
-Only the three display globals have matched data credit.
+An additional 15 [SDK alignment intervals](SDK_LIBRARIES.md#retail-alignment)
+total 132 bytes. Each range and hash is pinned separately in the exclusions
+manifest. Main-code denominator: **1,017,820 -> 835,424 -> 835,280 -> 835,268 -> 835,128 bytes**.
+Only the three display and two LOS globals have matched data credit.
 
 The other embedded HOG archives in the executable (`AMGA.TIM` ... at `0x8016A408`,
 `90SIDE.TIM` ... at `0x80190418`, `BEEPSX.VB` ... at `0x801B92A8`, `LOAD.TIM` ... at
 `0x801D3B10`) all lie in `0x8016A408`-`0x801EC800`, which `config/main_data_scope.json`
 already excludes from the data denominator (`embedded_hogs`); a scan of the whole
-executable finds no other HOG header. Compiled data tables inside `.text` (`gCASDat`,
-`gXAScenes1/2`, `gXATrash`, `gCASAnimDat`) are not archives and stay counted.
+executable finds no other HOG header.
+
+**Open scope discrepancy:** The policy says compiled tables inside `.text`
+stay counted. The inherited exclusion actually extends 12,816 bytes beyond
+the archive. On both US discs, the 166 names end with `WKRHL2.UPR` and
+the terminal offset at +0x2AC is 0x28CB8. Adding it to the data base
+(+0x9B4) puts the archive end at `0x800ECA5C`, exactly where `CASInitOnceOnly`
+binds `casActions`. Its 149 records of 48 bytes have distinct IDs 0–148
+and end at `gXAScenes1` (`0x800EE64C`). `gXAScenes2`, `gXATrash` and
+`casAnimations` follow at `0x800EE740`, `0x800EE860` and `0x800EE92C`.
+These tables have no separate data units. Round 191 preserves that existing
+boundary pending a separate ownership review; the percentages above describe
+the configured scope, not completion of those tables.
 
 ## Repository wiring
 

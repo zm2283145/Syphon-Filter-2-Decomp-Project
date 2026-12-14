@@ -11,7 +11,16 @@ code units. The scope is pinned in `config/main_data_scope.json`.
 | `.data` | `0x8010C1E4`-`0x8011EC64` | 76,416 | Ends at the retail GP base (`lui/addiu gp` at `0x800F8614`); the prototype MAP has `__data_orgend = __sdata_org = __SN_GP_BASE`. |
 | `.sdata` | `0x8011EC64`-`0x8011F48C` | 2,088 | Ends where the entry routine (`0x800F8598`) starts clearing BSS. |
 | Display globals | `0x8001D170`-`0x8001D17C` | 12 | Three initialized words embedded in the display module. |
-| **Total** | | **93,372** | |
+| LOS globals | `0x80099780`-`0x80099788` | 8 | Two writable pointers between `gLOSFace` and `LOSRotBoxV`. |
+| **Total** | | **93,380** | |
+
+`src/data/los_globals.c` rebuilds `gTestHit` and `gTestRay` at the two
+addresses checked by the linker. The January map places them at offsets
+380 and 384 from `gLOSFace`, before `LOSRotBoxV` at offset 388. Both US
+images have the same layout: a return and delay slot, two zero words,
+then `LOSRotBoxV`. Stores at 0x800997B4 and 0x800997BC save its third and
+fourth arguments. Loads at 0x80099704, 0x80099744 and 0x8009974C use the
+same words. Neither word is a direct control-flow target.
 
 The display globals have one data owner in `src/data/display_globals.c`.
 The linker checks all three symbols. The matching interval must appear in

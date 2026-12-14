@@ -45,7 +45,7 @@ def main_data_sections():
         sections.append({"name": row["name"], "start": start, "end": end,
                          "sha256": row["sha256"]})
         cursor = end
-    # Only the mapped display globals are eligible inside the code interval.
+    # Only the mapped display and LOS globals are eligible inside the code interval.
     # A buffer, archive or arbitrary gap cannot become initialized data here.
     sections.extend(embedded_sections(scope, main_code_exclusions(config)))
     return tuple(sections)
@@ -53,14 +53,17 @@ def main_data_sections():
 
 def embedded_sections(scope, exclusions):
     rows = scope.get("embedded_data", [])
-    if len(rows) != 1:
-        raise ValueError("Expected one embedded display data interval")
-    row = rows[0]
-    start, end = int(row["start"], 16), int(row["end"], 16)
-    if (row["name"] != "data" or (start, end) != (0x8001D170, 0x8001D17C)
-            or (start, end, row["sha256"]) not in exclusions):
-        raise ValueError("Display globals must coincide with the exact code exclusion")
-    return [{**row, "start": start, "end": end}]
+    expected = [(0x8001D170, 0x8001D17C), (0x80099780, 0x80099788)]
+    if len(rows) != len(expected):
+        raise ValueError("Expected embedded display and LOS data intervals")
+    sections = []
+    for row, bounds in zip(rows, expected):
+        start, end = int(row["start"], 16), int(row["end"], 16)
+        if (row["name"] != "data" or (start, end) != bounds
+                or (start, end, row["sha256"]) not in exclusions):
+            raise ValueError("Embedded globals must coincide with the exact code exclusion")
+        sections.append({**row, "start": start, "end": end})
+    return sections
 
 
 def object_parts(row):

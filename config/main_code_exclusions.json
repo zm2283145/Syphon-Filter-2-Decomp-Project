@@ -28,12 +28,140 @@
       "evidence": "All 96 retail bytes are zero. ParticleUpdateGlass (0x80075FF4, hand-written, src/asm) calls 0x80010750 with a0=0x80076044, a1=0x800107B4, a2=24 to copy the 24-word GTE template routine at 0x800107B4 (ends jr ra at 0x80010808) into this slot, then tail-jumps to the epilogue at 0x800760A4. The 11 J/JAL words that target 0x80076044 run the copied code; the retail bytes themselves are not code, so they are credited neither as C nor as assembly."
     },
     {
+      "start": "0x80099780",
+      "end": "0x80099788",
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "content": "Writable LOS globals gTestHit and gTestRay. Counted once as MAIN data.",
+      "evidence": "The prototype maps gLOSFace, gTestHit, gTestRay and LOSRotBoxV at 0x800978F0, 0x80097A6C, 0x80097A70 and 0x80097A74. Retail has the same 380-byte function followed by two zero words. LOSRotBoxV stores both at 0x800997B4/BC; gLOSFace loads them at 0x80099704/44/4C. No direct control flow enters the words."
+    },
+    {
       "start": "0x800C33F0",
       "end": "0x800EFC6C",
       "size": 182396,
       "sha256": "b3aa5c587ae6b62e5fe9e1957d8f545f9ded5d56b46f0297b527ad0de9dd248f",
       "content": "Embedded HOG archive of the player animations (166 blocks, CLIMBA.HAN ... WKRHL2.UPR; data 0x800C33F0-0x800EFC50) followed by 28 zero bytes of alignment.",
       "evidence": "HOG header at 0x800C33F0 (stamp 0x3888AF5B, count 166, offsets table at +0x14, names at +0x2B0, data at +0x9B4; the same stamp and layout as SF3's animation HOG at 0x800C6168). The last game-code instruction is the jr ra (with its delay slot) at 0x800C33E8 ending the function before it; the first SDK library function (Gssub_make_matrix) starts at 0x800EFC6C (config/sdk_ranges.json). No JAL target in config/retail_call_targets.json and no recovered function lies inside the range; the only J/JAL-shaped word in the whole executable that points into it (0x801BA2B8) is asset data inside the already-excluded embedded HOGs at 0x8016A408-0x801EC800."
+    },
+    {
+      "start": "0x800F0D10",
+      "end": "0x800F0D1C",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after GsDrawOt, before GsSortBoxFill. No code or data credit.",
+      "evidence": "LIBGS.LIB:GS_111 places GsDrawOt at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x800F41EC",
+      "end": "0x800F41F0",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "SDK alignment after AddPrim, before rand. No code or data credit.",
+      "evidence": "LIBGPU.LIB:P06 places AddPrim at +0. The complete 64-byte export links exactly, including 4 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x800F489C",
+      "end": "0x800F48A0",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "SDK alignment after GetTPage, before GsSetFogParam. No code or data credit.",
+      "evidence": "LIBGPU.LIB:P00 places GetTPage at +0. The complete 64-byte export links exactly, including 4 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x800F6210",
+      "end": "0x800F6214",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "SDK alignment after CdDataSync, before SetVideoMode. No code or data credit.",
+      "evidence": "LIBCD SYS ends this retained run at CdDataSync (+0x5EC, 32 bytes); the following SYS exports CdIntToPos and CdPosToInt link separately at 0x800F8268. The 4-byte gap rounds the 0x514-byte CdStatus run to 8 bytes before LIBETC VMODE. Prototype CdDataSync to SetVideoMode is also 36 bytes. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x800F6238",
+      "end": "0x800F6244",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after GetVideoMode, before GsInit3D. No code or data credit.",
+      "evidence": "LIBETC.LIB:VMODE places GetVideoMode at +20. The complete 28-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x800F83EC",
+      "end": "0x800F83F8",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after CdPosToInt, before ApplyMatrixSV. No code or data credit.",
+      "evidence": "The separately placed LIBCD SYS suffix CdIntToPos (260 bytes) and CdPosToInt (128) ends at the module boundary. Twelve bytes round 388 to 400 before LIBGTE MTX_06. The prototype interval from CdIntToPos to ApplyMatrixSV is also 400 bytes. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x800FF0B0",
+      "end": "0x800FF0BC",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after CdGetDiskType, before bcmp. No code or data credit.",
+      "evidence": "LIBCD TYPE ends in 12 zero bytes after the return and delay slot. The retail C body is 360 bytes instead of the SDK body of 328; both have the same 12-byte tail. Prototype CdGetDiskType to memcmp spans the same 372 bytes as retail to LIBC BCMP (bcmp). See SDK_LIBRARIES.md round 156. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80100D94",
+      "end": "0x80100DA0",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after TransMatrix, before RotTransPers4. No code or data credit.",
+      "evidence": "LIBGTE.LIB:MTX_07 places TransMatrix at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x801045D8",
+      "end": "0x801045E0",
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "content": "SDK alignment after CD_set_test_parmnum, before DeliverEvent. No code or data credit.",
+      "evidence": "The final LIBCD BIOS export ends at module offset 5984; its full 228 bytes link exactly. Eight zero bytes separate it from LIBAPI A07 (DeliverEvent). The same prototype symbols span 236 bytes (0x801020F4 to 0x801021E0). Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80104E04",
+      "end": "0x80104E0C",
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "content": "SDK alignment after SpuSetCommonCDVolume, before snd_InitEventEngine. No code or data credit.",
+      "evidence": "LIBSPU.LIB:S_SCCV places SpuSetCommonCDVolume at +0. The complete 32-byte export links exactly, including 8 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80105978",
+      "end": "0x8010597C",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "SDK alignment after SpuSetCommonMasterVolume, before SpuSetTransferStartAddr. No code or data credit.",
+      "evidence": "LIBSPU.LIB:S_SCMV places SpuSetCommonMasterVolume at +0. The complete 32-byte export links exactly, including 4 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80105A00",
+      "end": "0x80105A0C",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after SpuSetTransferCallback, before SpuWritePartly. No code or data credit.",
+      "evidence": "LIBSPU.LIB:S_STC places SpuSetTransferCallback at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80105C80",
+      "end": "0x80105C8C",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after SpuSetReverbVoice, before SpuSetVoiceAttr. No code or data credit.",
+      "evidence": "LIBSPU.LIB:S_SRV places SpuSetReverbVoice at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80107C28",
+      "end": "0x80107C2C",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "SDK alignment after SpuGetVoiceEnvelope, before _SpuInit. No code or data credit.",
+      "evidence": "LIBSPU.LIB:S_GVEX places SpuGetVoiceEnvelope at +0. The complete 32-byte export links exactly, including 4 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80107DB0",
+      "end": "0x80107DBC",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "content": "SDK alignment after _SpuDataCallback, before _spu_note2pitch. No code or data credit.",
+      "evidence": "LIBSPU.LIB:S_DCB places _SpuDataCallback at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
     }
   ]
 }
