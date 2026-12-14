@@ -3,14 +3,45 @@
 [![Main code ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCUS_944.51_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=main_code)
 [![Overlay code ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCUS_944.51_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=overlay_code)
 
-An early, source-only research project for decompiling the **NTSC-U retail**
-Syphon Filter 2 PlayStation release. The two retail discs are separate input and
-asset sets for one shared main executable. Prototype builds supply linker maps
-and comparison evidence; the retail game remains the target.
+## US retail decompilation complete — 100% of tracked code and data
 
-## Initial findings
+Every tracked byte matches the **NTSC-U retail PlayStation release on both US discs**.
+The [verified report](config/progress/SCUS_944.51_MAIN/report.json) records
+**1,122,220 / 1,122,220 code bytes**, **226,127 / 226,127 data bytes** and
+**3,131 / 3,131 tracked functions**.
 
-- Both supplied retail discs contain the same `SCUS_944.51` executable (SHA-256
+Completion covers the shared executable, supported overlay and mission ranges,
+and tracked level scripts. It does **not** cover every disc asset, unreviewed
+regions of mission files, or other releases. This is a source-only project,
+not a full disc rebuild.
+
+## ByteMatch tracker
+
+The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
+tracks both discs under `SCUS_944.51_MAIN`. All figures below are exact byte counts.
+
+| Verified scope | Matched code | Matched data |
+| --- | ---: | ---: |
+| [Main executable](docs/RETAIL_CODE_SCOPE.md) and [initialized data](docs/MAIN_DATA.md) | 834,720 | 106,598 |
+| [Supported overlays](docs/OVERLAY_CODE_SCOPE.md) | 287,500 | 22,197 |
+| [Level scripts](docs/LEVEL_SCRIPTS.md) | — | 97,332 |
+| **Total** | **1,122,220** | **226,127** |
+
+Overlay coverage includes `INIT`, `MENU`, `MOVIE`, `TITLE`, reviewed ranges
+of 22 [mission overlays](docs/MISSION_OVERLAY_SCOPES.md) and separately scoped
+BNR modules. The totals count each byte once. MAIN includes **71,540 bytes of
+[SDK code](docs/SDK_LIBRARIES.md)**, **36,064 bytes of hand-written assembly**
+and **25 forced C matches (97,228 bytes)** that use compiler-specific techniques
+to reproduce the retail instructions. A 100% byte match does not mean every
+routine is portable C.
+
+The [accounting rules](docs/BYTEMATCH.md) exclude verified alignment rather
+than awarding match credit: 36 overlay bytes, 132 MAIN code-section bytes and
+six MAIN data-section bytes. BSS and untracked assets are outside the totals.
+
+## Research history
+
+- Disc 1 `SCUS_944.51` and Disc 2 `SCUS_944.92` are byte-identical executables (SHA-256
   `75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33`).
   Their four common overlays, `INIT`, `MENU`, `MOVIE`, and `TITLE`, are also
   byte identical. Disc-specific content can be inventoried separately while
@@ -25,9 +56,8 @@ and comparison evidence; the retail game remains the target.
   math, and SDK routines. It is not a game-wide similarity percentage.
 - Searching the NTSC-U retail executable for January 17 mapped intervals of
   at least 32 bytes yielded 163 unique exact-byte candidates. Forty-eight of
-  these also match an SF1 mapped interval byte for byte. These are research
-  leads requiring code-boundary and caller validation before naming retail
-  functions.
+  these also match an SF1 mapped interval byte for byte. These early leads
+  alone did not establish retail function names or boundaries.
 - An early batch of twenty-six SF1 reconstructed C routines was compiled for SF2 with the
   pinned PS1 toolchain and checked against SF2 retail bytes: **1,416 exact main
   executable bytes** in twenty-five routines and **52 exact `INIT.OVL` bytes** in one.
@@ -35,56 +65,11 @@ and comparison evidence; the retail game remains the target.
 - An early batch of eighty-four SF3 reconstructed C routines was independently compiled at their SF2
   retail addresses and matched both discs exactly, adding **5,504 main-code
   bytes**. See [the SF3 reuse check](docs/SF3_CHECKS.md).
-- For current retail totals, see the [ByteMatch tracker](#bytematch-tracker).
-  The December 4 integration adds **3,092
-  authored C bytes and 2,600 authored assembly bytes**, not new data credit.
-  A subsequent independently reconstructed sound-loop stop adds **208 C bytes**;
-  two independently reconstructed sector-depth GTE leaves add **604 assembly bytes**;
-  eight SF3 hand-written-assembly routines, assembled exactly at their SF2
-  addresses, add **2,196 assembly bytes**, and three SF1 ones add **1,748**;
-  eight relocation-masked SF3 C functions, rebuilt exactly at SF2 addresses, add
-  **3,680 C bytes**; a ninth adds **592**, and three original C routines
-  named from the January `SYPHON.MAP` add **1,320**; three SF3 `TITLE2` overlay routines,
-  rebuilt exactly at their SF2 `TITLE.OVL` offsets, add **1,332 overlay C bytes**; five more
-  independently reconstructed `TITLE.OVL` routines add **1,092**. The first bulk-sweep
-  round adds **3,752 main C bytes** and **96 overlay C bytes**. Six `MOVIE.OVL`
-  routines (**260 bytes**) that are PsyQ `LIBPRESS` library code are no longer
-  credited as authored C. The second round adds **2,796 main C bytes** and
-  **1,916 overlay C bytes**; the third adds **3,416 main C bytes** and
-  **2,476 overlay C bytes**; the fourth adds **3,980 main C bytes** and
-  **872 overlay C bytes**; the fifth adds **4,648 main C bytes**; the sixth adds **3,664 main C
-  bytes** and **1,532 overlay C bytes**; the seventh adds **3,312 main C bytes** and
-  **316 overlay C bytes**; the eighth adds **4,236 overlay C bytes**; the
-  ninth adds **792 main C bytes** and **3,080 overlay C bytes**; the tenth adds
-  **7,400 main C bytes** and **1,496 overlay C bytes**; the eleventh adds
-  **6,800 main C bytes** and **1,388 overlay C bytes**; the twelfth adds
-  **4,496 main C bytes** and **1,388 overlay C bytes**.
-  See [the SF2 core batch](docs/SF2_CORE.md), [the shared-overlay matches](docs/OVERLAY_MATCHES.md)
-  and [the mission match](docs/MISSION_OVERLAY_SCOPES.md).
+- The [initial investigation](docs/INITIAL_FINDINGS.md), [SF1 reuse check](docs/SF1_CHECKS.md),
+  [SF2 core batches](docs/SF2_CORE.md) and [shared-overlay matches](docs/OVERLAY_MATCHES.md)
+  document how candidate routines were identified and verified.
 
-After each matching round, run the [SF1 reuse check](docs/SF1_CHECKS.md) and
-[SF3 reuse check](docs/SF3_CHECKS.md) to identify newly shared retail bytes.
-
-See [the initial investigation](docs/INITIAL_FINDINGS.md) for disc-by-disc
-results, evidence levels, and next steps.
-
-## ByteMatch tracker
-
-The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project)
-tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
-categories, four shared-overlay file categories, 22 partial mission-overlay
-file categories, and separately scoped BNR modules. After the pinned non-code
-exclusions, all **834,720 MAIN code bytes** and **106,598 MAIN data bytes** match. See the
-[current MAIN totals](docs/BYTEMATCH.md) for progress. All **287,500 scoped
-overlay code bytes** and **22,197 scoped overlay data bytes** match. The SDK
-and assembly categories are separate views, not additional credit. The 36
-overlay, 132 MAIN code-section and six MAIN data-section alignment bytes are excluded, not matched. These remain partial
-module scopes, not whole missions or whole-game completion.
-Unrecovered bytes remain in each denominator; unresolved data and BSS are
-excluded. Main-code function entries are an estimate from
-direct-call targets and exact matches. See [tracker setup](docs/BYTEMATCH.md),
-[main-code evidence](docs/RETAIL_CODE_SCOPE.md), and [overlay boundaries](docs/OVERLAY_CODE_SCOPE.md).
-See [mission scopes](docs/MISSION_OVERLAY_SCOPES.md) and the
+See the [latest handoff](docs/HANDOFF_2026-12-10.md) for the final US rounds and the
 [earlier AI handoff](docs/HANDOFF_2026-12-02.md) for the extracted FOG modules
 and verification commands. The [GitHub Copilot handoff](docs/GITHUB_COPILOT_HANDOFF.md)
 records the incoming batch; its qualification addendum distinguishes retained
@@ -105,7 +90,9 @@ repository.
 
 ## Reproducing the local checks
 
-Python 3.11+ and the standard library are sufficient. Supply your own raw
+Python 3.11+ and the standard library are sufficient for the inspection commands below.
+For the full matching toolchain and private inputs, see [tracker setup](docs/BYTEMATCH.md)
+and [SDK requirements](docs/SDK_LIBRARIES.md). Supply your own raw
 BIN/CUE images and keep them outside Git or under ignored `local/`.
 
 ```sh
