@@ -47816,6 +47816,35 @@
       "evidence": "SYPHON.MAP name iPlayerShoot (PSRM0135.10 prototype 0x8003E87C, between PlayerShootCASAnimCB and the weapon helpers; calls SniperShoot / TargetShoot / DamageGOBJ like the prototype). Fresh C rebuilds all 2,896 retail bytes with gcc-2.7.2-psx, -G8 --dont-force-G0 and absolute externs. FORCED (5 constructs, marked in the source, all in the near/far damage block): $2 register hint on r, empty asm use of d after an explicit int16 temporary ext, two (int16_t) casts on the damage bitfield loads. Reason: gcc 2.7.2 global.c expand_preferences hands damage's a3 preference (from the DamageGOBJ argument sign-extension temp) to any pseudo that dies in 'damage = d', so the near damage value lands in a3 (retail v1); no natural form tried avoids it (see source header). Borderline but natural-looking: one d for both arms, far test written '!=', near 'goto unhurt' into the far arm's -2 block. Best natural variant: exact size, 3 differing lines. Publisher screen: the single d shared by the near and far arms is also steering (two locals give 2,904 bytes), flagged shared_steering_variable."
     },
     {
+      "name": "iAnimateRegular",
+      "scope": "main_core",
+      "address": "0x8005D748",
+      "size": 1884,
+      "target_sha256": "16947deeab9180ba882b8ec5f91ceaafdcfe898f99416eb9e30aaef771e8ce5a",
+      "source_path": "src/recovered/sf2_i_animate_regular.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800128D8",
+        "InterfaceWeaponSelect": "0x8005D244",
+        "gMultiPlayerFlag": "0x8011F624",
+        "iCreateLines": "0x80057780",
+        "iDeleteTargetCursor": "0x8005A850",
+        "iInterfaceCountdownPlace": "0x8005C8E4",
+        "iInterfaceRadarActivate": "0x80059168",
+        "iInterfaceRadarDeactivate": "0x80059038",
+        "iInterfaceWeaponPlace": "0x8005CD94",
+        "iModifyAnimateFactor": "0x8005D6F8",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "goto_loop",
+        "split_arithmetic",
+        "address_taken_param_view"
+      ],
+      "evidence": "MAIN 0x8005D748, 1884 bytes; SYPHON.MAP (disc4 prototype) names iAnimateRegular at 0x8005B19C, 0x50 after iModifyAnimateFactor (0x8005B14C), the same 0x50 gap as retail iModifyAnimateFactor 0x8005D6F8 -> 0x8005D748; the next routine is iAnimateScopeNoZoom at retail 0x8005DEA4 (previous routine ends with jr ra/nop at 0x8005DEA0). Callees iDeleteTargetCursor, iModifyAnimateFactor, InterfaceWeaponSelect, iInterfaceRadarActivate/Deactivate, EGSDisplayDeletePoly, iCreateLines, iInterfaceWeaponPlace, iInterfaceCountdownPlace by MAP name. C authored from the SF2 retail code following SF1's matched func_8004146C structure and SF3 iAnimateRegular keys; rebuilds all 1884 bytes. Publisher screen: the AddXY (int16_t *) views of its by-value params are steering too (the struct view gives 19 differing lines), flagged address_taken_param_view."
+    },
+    {
       "name": "CollisionGobjBasicUpdate_LOS",
       "scope": "main_core",
       "address": "0x80093CB4",
