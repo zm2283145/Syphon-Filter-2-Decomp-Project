@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 355,892 / 834,720 | 88,498 / 106,598 |
-| Overlays | 16,240 / 287,500 | 6,112 / 22,197 |
+| Overlays | 19,364 / 287,500 | 6,112 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,617 of 3,422 report units) | 372,132 / 1,122,220 | 94,610 / 226,127 |
+| Overall (1,639 of 3,422 report units) | 375,256 / 1,122,220 | 94,610 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -113,12 +113,20 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**127/480 objects (26.5%)** link across four independent shared-overlay
-subsets. Since `686a67bf`, 14 existing TITLE objects and two existing
+**149/502 objects (29.7%)** link across four independent shared-overlay
+subsets. Since `7de42294`, `_card_format2` and 21 of 22 newly measured
+MOVIE exports joined the link. `MemCardInit` still needs `InitCARD`.
+The original BIOS module supplies the relocation offsets for eight
+event handlers and the call from `_card_start` to `_clr_card_event`.
+The BIOS and USERFUNC BSS sections are 64 and 80 bytes respectively;
+`mcChannel` is a field of the 88-byte `mcState`. These definitions
+support the card routines without adding initialized bytes.
+
+At `7de42294`, 14 existing TITLE objects and two existing
 MOVIE objects joined the link, plus eight newly measured relocation-free
 MOVIE SDK exports (124 bytes). `StartCARD` now calls the original
 `StartCARD2`; `_patch_card_info` saves its return address in MOVIE BSS.
-The other 40 MOVIE SDK exports remain outside the object count.
+There are now 18 MOVIE SDK exports outside the object count.
 
 MOVIE and TITLE each compile their own runtime storage. Both discs must
 have the zero suffix recorded in `overlay_data_scope.json`. This storage
@@ -133,7 +141,7 @@ The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
 against MAIN on both discs but never counted again.
-The inventory uses 448 distinct function objects and 32 data objects.
+The inventory uses 470 distinct function objects and 32 data objects.
 The historical shared INIT trial for `EGSFrameLinkParent` duplicates
 the same file offset and is not included twice. Mission overlays, BNR
 modules and non-object report units are not part of these links.
@@ -143,7 +151,7 @@ modules and non-object report units are not part of these links.
 | MAIN | 2414 | 1476 | 446938 | 1062 | 0 | 41 |
 | INIT | 175 | 53 | 10836 | 325 | 1 | 1 |
 | MENU | 109 | 27 | 3184 | 218 | 0 | 7 |
-| MOVIE | 40 | 16 | 4608 | 64 | 0 | 1 |
+| MOVIE | 62 | 38 | 7732 | 55 | 0 | 1 |
 | TITLE | 156 | 31 | 4104 | 202 | 0 | 6 |
 
 ## Reproduce the audit

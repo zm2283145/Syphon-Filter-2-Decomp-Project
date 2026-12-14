@@ -15,6 +15,19 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_cross_export_jump_needs_original_section_and_exact_export_offset(self):
+        expr = (("op", 44), ("const", 896), ("secbase", 2))
+        exports = {1: ("start", 2, 208), 2: ("clear", 2, 896)}
+        routine = (struct.pack("<I", 0x0C0000E0), [(0, 0x4A, expr)], {}, exports)
+        refs = {expr: ("clear", 0, 896)}
+        args = ("start", routine, {"clear": 100})
+        asm, bindings = combined.sdk_assembly(*args, section_refs=refs)
+        self.assertIn("jal clear\n", asm)
+        self.assertEqual(bindings, {"clear": "0x64"})
+        for invalid in [("clear", 2, 900), ("clear", 3, 896), ("other", 2, 896)]:
+            exports[2] = invalid
+            self.assertIsNone(combined.sdk_assembly(*args, section_refs=refs))
+
     def test_sdk_jump_uses_symbol_or_local_offset_not_retail_bits(self):
         patches = [(0, 0x4A, ("sym", 1)),
                    (4, 0x4A, (("op", 44), ("const", 16), ("secbase", 2)))]

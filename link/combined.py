@@ -196,6 +196,11 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
                 return None
             if 0 <= delta < len(code):
                 target = f"{name}+{delta}"
+            elif (section_refs and expr in section_refs and section_refs[expr][1:] == (0, expr[1][1])
+                  and (section_refs[expr][0], section, expr[1][1]) in exports.values()
+                  and section_refs[expr][0] in definitions):
+                target = section_refs[expr][0]
+                bindings[target] = hex(definitions[target])
             elif (name == "VectorNormal" and start == 160 and expr[1][1] == 256 and "VectorNormalSS" in definitions
                   and ("VectorNormalSS", section, 208) in exports.values()):
                 target = "VectorNormalSS+48"
@@ -336,25 +341,81 @@ def plain_export(directory, index, row, code):
     return prepare(row, path, {".text": row}, path, 0)
 
 
-def movie_exports(directory, lib, table):
+def translated_export(directory, index, row, asm):
+    text, bindings = asm
+    path = directory / f"sdk{index}.o"
+    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                    "-x", "assembler", "-c", "-", "-o", path], input=text.encode(), check=True)
+    return prepare(dict(row, linker_symbols=bindings), path, {".text": row}, path, 0)
+
+
+def movie_card_refs(module, obj, definitions):
+    """Map LNK section offsets to real BSS, initialized data and callback owners."""
+    refs = {}
+
+    def bind(section, offset, symbol, addend, original):
+        sec, = [s for s in obj.sections.values() if s.name == section]
+        if offset < 0 or offset + 4 > len(sec.data) + sec.bss:
+            raise ValueError(f"Invalid {module} {section} reference")
+        expr = ("secbase", sec.id)
+        if offset:
+            expr = (("op", 44), ("const", offset), expr)
+        refs[expr] = symbol, addend, original
+        if section != ".text":
+            address = movie_sdk.BASE + movie_sdk.SECTIONS[module][section] + offset - addend
+            if definitions.setdefault(symbol, address) != address:
+                raise ValueError(f"Conflicting {module} owner: {symbol}")
+
+    size, original = {"BIOS": (64, 0x6B0), "USERFUNC": (80, 0x140), "LIBMCRD": (144, 0x1E50)}[module]
+    bss, = [s for s in obj.sections.values() if s.name == ".bss"]
+    if bss.bss != size or bss.data:
+        raise ValueError(f"Unexpected {module} BSS")
+    if module == "LIBMCRD":
+        for offset, symbol, addend in [(32, "mcSyncCommand", 0), (36, "mcSyncResult", 0),
+                                       (48, "mcState", 0), (116, "mcState", 68)]:
+            bind(".bss", offset, symbol, addend, original + offset)
+    else:
+        for offset in range(0, size, 4):
+            bind(".bss", offset, "cardEvents" if module == "BIOS" else "cardUserState", offset, original + offset)
+        if module == "BIOS":
+            for symbol, sid, offset in obj.xdefs.values():
+                if obj.sections[sid].name == ".text" and symbol in definitions:
+                    bind(".text", offset, symbol, 0, offset)
+        else:
+            bind(".data", 0, "D_80147700", 0, 0x130)
+    return refs
+
+
+def movie_exports(directory, lib, table, units):
     manifest = config("movie_sdk")
     overlay, = [o for o in config("overlay_code_scope")["overlays"] if o["name"] == "MOVIE"]
     rows = movie_sdk.validate(manifest, overlay)
     for archive, expected in manifest["archives"].items():
         if digest((lib / archive).read_bytes()) != expected:
             raise ValueError(f"Wrong MOVIE SDK archive: {archive}")
+    modules = {m.name: m.obj for m in psyq_lib.parse_lib((lib / "LIBMCRD.LIB").read_bytes())}
+    definitions = {n: a for u in units for n, a in u.definitions.items()}
+    definitions.update({r["symbol"]: movie_sdk.BASE + int(r["offset"], 16) for r in rows})
+    refs = {m: movie_card_refs(m, modules[m], definitions) for m in ("BIOS", "USERFUNC", "LIBMCRD")}
     result, pending = [], []
     for row in rows:
         name, offset = row["symbol"], int(row["offset"], 16)
         archive, module, pos, lo, _, _ = next(r for r in movie_sdk.RANGES if name in r[5].split())
         routine = table.get((archive, module, name))
-        if not routine or routine[1] or len(routine[0]) != row["size"]:
+        if not routine or len(routine[0]) != row["size"]:
             pending.append(name)
             continue
         if not any(n == name and off == lo + offset - pos for n, _, off in routine[3].values()):
             raise ValueError(f"Unexpected MOVIE SDK offset: {name}")
         entry = dict(row, name=name, address=hex(movie_sdk.BASE + offset))
-        result.append(plain_export(directory, len(result), entry, routine[0]))
+        if not routine[1]:
+            result.append(plain_export(directory, len(result), entry, routine[0]))
+            continue
+        asm = sdk_assembly(name, routine, definitions, section_refs=refs.get(module))
+        if not asm:
+            pending.append(name)
+            continue
+        result.append(translated_export(directory, len(result), entry, asm))
     return result, pending
 
 
@@ -365,7 +426,7 @@ def sdk_objects(directory, units):
     if not table:
         raise ValueError("Set SF_PSYQ_LIB to the supplied PsyQ 4.4 LIB directory")
     if directory.name == "MOVIE":
-        return movie_exports(directory, lib, table)
+        return movie_exports(directory, lib, table, units)
     result, pending = [], []
     rows = load_manifest()["functions"]
     for row in rows:
@@ -408,11 +469,7 @@ def sdk_objects(directory, units):
         if not asm:
             unsupported.append(row["name"])
             continue
-        text, bindings = asm
-        path = directory / f"sdk{len(result)}.o"
-        subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
-                        "-x", "assembler", "-c", "-", "-o", path], input=text.encode(), check=True)
-        result.append(prepare(dict(row, linker_symbols=bindings), path, {".text": row}, path, 0))
+        result.append(translated_export(directory, len(result), row, asm))
         definitions.update(result[-1].definitions)
     return result, unsupported
 
@@ -828,7 +885,9 @@ def run(target, main_link=None):
         raise ValueError(f"Wrong retail inputs for {target}")
     units = [prepare(row, path, parts, directory / f"u{i}.o", base)
              for i, (row, path, parts) in enumerate(inputs(target))]
-    sdk, pending = sdk_objects(directory, units) if main or target == "MOVIE" else ([], [])
+    sdk, pending = [], []
+    if main or target == "MOVIE":
+        sdk, pending = sdk_objects(directory, units if main else units + main_link[0])
     units.extend(sdk)
     measured = {u.name for u in units}
     support = None
