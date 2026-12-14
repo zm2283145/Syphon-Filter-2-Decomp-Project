@@ -242,6 +242,13 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
                 bindings["VectorNormalSS"] = hex(definitions["VectorNormalSS"])
             else:
                 return None
+        elif (kind in (0x52, 0x54) and expr[0] == ("op", 44) and expr[1][0] == "const"
+              and expr[2] == ("secbase", section) and not (section_refs and expr in section_refs)):
+            delta = expr[1][1] - start
+            if (delta & 3 or not 0 <= delta < len(code)
+                    or word & 0xFFFF != (0 if kind == 0x52 else expr[1][1])):
+                return None
+            target = f"{name}+{delta}"
         elif (kind == 0x4A and expr == ("secbase", section) and section_refs
               and section_refs.get(expr) == ("CdBiosReadInterrupt", 0, 0)
               and "CdBiosReadInterrupt" in definitions and word == 0x0C000000):
@@ -334,6 +341,25 @@ def spu_data(directory, units, modules):
     units[units.index(owner)] = prepare(row, owner.path, {".data": row}, owner.path, 0)
 
 
+def switch_entries(owner):
+    elf = read_elf(owner.path)
+    reloc, = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
+    return {off: elf["symbols"][info >> 8]["name"]
+            for off, info in struct.iter_unpack("<II", reloc["data"]) if info & 255 == 2}
+
+
+def switch_labels(row, table, switches, base):
+    labels = {}
+    for offset, kind, expr in table.patches:
+        delta, = struct.unpack_from("<I", table.data, offset)
+        label = f"L_{int(row['address'], 16) + delta:08X}"
+        if (kind != 0x10 or expr != (("op", 44), ("const", delta), ("secbase", 0xF002))
+                or switches.get(base + offset) != label):
+            raise ValueError(f"Unexpected {row['module']} jump table destination")
+        labels[delta] = label
+    return labels
+
+
 def spu_relocations(row, module, switches):
     """Map section expressions and jump targets using the original LIBSPU records."""
     refs, labels = {}, {}
@@ -359,13 +385,7 @@ def spu_relocations(row, module, switches):
             raise ValueError(f"Invalid switch extent: {name}")
         for offset in (0, 32):
             bind(0xF001, offset, "jtbl_8010C114", bias + offset, row["size"] + offset)
-        for offset, kind, expr in table.patches:
-            delta, = struct.unpack_from("<I", table.data, offset)
-            label = f"L_{int(row['address'], 16) + delta:08X}"
-            if (kind != 0x10 or expr != (("op", 44), ("const", delta), ("secbase", 0xF002))
-                    or switches.get(12 + bias + offset) != label):
-                raise ValueError(f"Unexpected {name} jump table destination")
-            labels[delta] = label
+        labels = switch_labels(row, table, switches, 12 + bias)
     return refs, labels
 
 
@@ -583,10 +603,7 @@ def sdk_objects(directory, units):
     modules = {m.name: m.obj for m in psyq_lib.parse_lib(spu)}
     spu_data(directory, units, modules)
     switch_owner, = [u for u in units if u.name == "MainRdata_8010C108"]
-    elf = read_elf(switch_owner.path)
-    reloc, = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
-    switches = {off: elf["symbols"][info >> 8]["name"]
-                for off, info in struct.iter_unpack("<II", reloc["data"]) if info & 255 == 2}
+    switches = switch_entries(switch_owner)
     definitions = {n: a for u in units + result for n, a in u.definitions.items()}
     # The SPU module's common declaration is a 20-byte NOBITS object.
     # SpuSetKey references the base; _SpuSetAnyVoice uses the base - 392.
@@ -606,7 +623,8 @@ def sdk_objects(directory, units):
         raise ValueError("Unexpected LIBGS display layout")
     for module, layout in {
             "GS_107": {"_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)},
-            "GS_123": {"GsWSMATRIX": (world, 32), "GsWSMATRIX_ORG": (world - 96, 32)},
+            "GS_123": {"GsWSMATRIX": (world, 32), "GsWSMATRIX_ORG": (world - 96, 32),
+                       "GsIDMATRIX": (world - 64, 32)},
             "GS_001": {"GsORGOFSX": (draw - 36, 2), "GsORGOFSY": (draw - 32, 2),
                        "PSDCNT": (draw - 20, 4)},
             "MATRIX": {"DSTACK": (packet + 16, 128)},
@@ -662,13 +680,24 @@ def sdk_objects(directory, units):
             sdk_data_refs(original, owner, symbol, displacement, size))
 
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
+    diagnostic = gs["2D_COM1"].sections[0xF001]
+    if diagnostic.patches or len(diagnostic.data) != 48:
+        raise ValueError("Unexpected packet diagnostic layout")
+    for symbol, offset, size in (("D_8010BE54", 0, 44), ("D_8010BE80", 44, 4)):
+        owner, = [u for u in units if symbol in u.definitions]
+        if owner.parts[".rodata"] != (definitions["D_8010BE54"] + offset, size,
+                                     digest(diagnostic.data[offset:offset + size])):
+            raise ValueError("Unexpected packet diagnostic contents")
+    section_refs["LIBGS.LIB", "2D_COM1"] = {
+        ("secbase", 0xF001): ("D_8010BE54", 0, len(gs["2D_COM1"].sections[0xF002].data))}
 
     def translate(row):
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = section_refs.get((row["library"], row["module"]), {}), {}
-            if row["name"] in ("GsSetFlatLight", "StSetStream", "StSetRing", "setRC2wait", "chkRC2wait"):
+            if row["name"] in ("GsSetFlatLight", "Gssub_make_matrix", "StSetStream", "StSetRing",
+                               "setRC2wait", "chkRC2wait"):
                 code, patches, imports, exports = routine
                 common = {i: n for i, (n, sec, off) in exports.items()
                           if sec == 0xF006 and off is None and n in definitions}
@@ -677,6 +706,14 @@ def sdk_objects(directory, units):
                 if row["name"] == "GsSetFlatLight" and set(common.values()) != {"GsLIGHTWSMATRIX", "_LC"}:
                     raise ValueError("Unexpected GS_107 common symbols")
                 routine = code, patches, imports | common, exports
+            if row["name"] == "Gssub_make_matrix":
+                matrix = gs["GS_123"].sections[0xF001]
+                owner, = [u for u in units if "jtbl_8010B68C" in u.definitions]
+                if (owner.parts[".rodata"][1] != 140 or len(matrix.data) != 144 or any(matrix.data[140:])
+                        or sorted(off for off, _, _ in matrix.patches) != list(range(0, 140, 4))):
+                    raise ValueError("Unexpected GS matrix switch extent")
+                refs = {("secbase", 0xF001): ("jtbl_8010B68C", 0, len(code))}
+                labels = switch_labels(row, matrix, switch_entries(owner), 0)
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
                     "_spu_FsetRXXa", "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)

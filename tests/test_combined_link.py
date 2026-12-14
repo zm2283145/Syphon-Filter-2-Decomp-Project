@@ -16,6 +16,22 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_local_callback_address_stays_inside_original_export(self):
+        def translate(offset, field, external=False):
+            expr = (("op", 44), ("const", offset), ("secbase", 2))
+            code = struct.pack("<II", 0x3C030000, 0x24630000 | field)
+            routine = code, [(0, 0x52, expr), (4, 0x54, expr)], {}, {1: ("entry", 2, 100)}
+            refs = {expr: ("callback", 0, offset)} if external else {}
+            return combined.sdk_assembly("entry", routine, {"callback": 200}, section_refs=refs)
+
+        asm, bindings = translate(104, 104)
+        self.assertIn("%hi(entry+4)", asm)
+        self.assertIn("%lo(entry+4)", asm)
+        self.assertEqual(bindings, {})
+        self.assertEqual(translate(108, 108, external=True)[1], {"callback": "0xc8"})
+        for offset, field in [(96, 96), (102, 102), (108, 108), (104, 100)]:
+            self.assertIsNone(translate(offset, field))
+
     def test_cd_prefix_requires_unmodified_jal_and_interrupt_owner(self):
         expr = ("secbase", 0xF002)
         exports = {1: ("CD_sync", 0xF002, 1372)}
