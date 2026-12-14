@@ -80,6 +80,7 @@ def inputs(scope, plan, functions, data, directory, retail):
 def providers(main, init):
     main_units, main_images, main_base = main
     _, init_images, init_base = init
+    init_bss = combined.overlay_storage("INIT", init_images, init_base)
     pool = {u.name: (u, Retail(tuple(main_images), main_base, combined.BSS))
             for u in main_units}
     for u in init[0]:
@@ -90,7 +91,7 @@ def providers(main, init):
         elif any(a < init_base for a, _, _ in u.parts.values()):
             raise ValueError(f"Unverified MAIN dependency in INIT: {u.name}")
         else:
-            pool[u.name] = (u, Retail(tuple(init_images), init_base))
+            pool[u.name] = (u, Retail(tuple(init_images), init_base, init_bss))
     return pool
 
 

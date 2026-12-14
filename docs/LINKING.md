@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 612,880 / 834,720 | 100,270 / 106,598 |
-| Overlays | 84,540 / 287,500 | 15,024 / 22,197 |
+| Overlays | 88,672 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,581 of 3,422 report units) | 697,420 / 1,122,220 | 115,294 / 226,127 |
+| Overall (2,596 of 3,422 report units) | 701,552 / 1,122,220 | 115,294 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -333,8 +333,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**456/855 objects (53.3%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 282 linked objects. The
+**471/855 objects (55.1%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 297 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) add 174 of 335 objects,
 not 174 additional links on the original denominator.
 
@@ -349,7 +349,7 @@ MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 42 complete modules.
 
-**282/520 objects (54.2%)** link across four independent shared-overlay
+**297/520 objects (57.1%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
@@ -419,14 +419,16 @@ MOVIE objects joined the link, plus eight newly measured relocation-free
 MOVIE SDK exports (124 bytes). `StartCARD` now calls the original
 `StartCARD2`; `_patch_card_info` saves its return address in MOVIE BSS.
 
-MOVIE and TITLE each compile their own runtime storage. Both discs must
+Each shared overlay compiles its own runtime storage. Both discs must
 have the zero suffix recorded in `overlay_data_scope.json`. This storage
 earns no data credit. TITLE's 15 file records, menu stack, selection
 rectangles and string buffers support the initialized pointers and menu
 operations. The player settings view starts at entry 3's setting field;
 the caller adds 28 bytes to reach entry 5's label. The string table
 models the 126-pointer prototype prefix only, not the remaining retail
-suffix. INIT and MENU have no assumed BSS ranges.
+suffix. [INIT and MENU storage](OVERLAY_DATA.md#init-and-menu-storage-boundaries)
+supports twelve INIT functions (3,056 bytes) and three MENU functions
+(1,076 bytes). Only the functions count, not the BSS or preceding alignment.
 
 Missing names, conflicts and overlaps below refer to the original
 per-image attempts. Linked objects and bytes include MAIN/INIT and the
@@ -444,8 +446,8 @@ the core and shared images only.
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MAIN | 2530 | 2100 | 713682 | 440 | 0 | 39 |
-| INIT | 175 | 114 | 34374 | 157 | 0 | 1 |
-| MENU | 109 | 37 | 5708 | 173 | 0 | 7 |
+| INIT | 175 | 126 | 37430 | 152 | 0 | 1 |
+| MENU | 109 | 40 | 6784 | 166 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 53 | 9948 | 117 | 0 | 6 |
 

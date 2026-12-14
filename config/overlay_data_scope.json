@@ -316,6 +316,18 @@
   ],
   "confirmed_bss": [
     {
+      "file": "INIT.OVL",
+      "start": 66096,
+      "end": 72592,
+      "evidence": "Retail fire-table reset and seven key/list pairs at 0x80168AA8 precede the IR filename pointer at +0x3C. Loading buffers, shadow texture, level sounds and ambient sounds follow at Jan MAP offsets +0x40, +0xCF0, +0x10F0 and +0x1928. The 0x1960-byte suffix ends at gINTRFACEHog, not including that symbol."
+    },
+    {
+      "file": "MENU.OVL",
+      "start": 36824,
+      "end": 38240,
+      "evidence": "Retail mMenuString at 0x8014B128, selection rectangle +0x90, previous modes +0x260 and 118 string pointers +0x3B0 agree with January menu.bss. The pointer table ends exactly at the end of the 0x588-byte suffix."
+    },
+    {
       "file": "MOVIE.OVL",
       "start": 21952,
       "end": 23024,
@@ -333,21 +345,19 @@
       "file": "INIT.OVL",
       "sections": [
         "rdata",
-        "data",
-        "bss"
+        "data"
       ],
       "candidate_data_start": 65272,
-      "reason": "Disassembly identifies a pointer table after code at 0xFEF8; the retail data end and BSS start are not proven, and prototype section sizes differ."
+      "reason": "The final camera counter ends at 0x1022A. The six bytes before BSS are not initialized data credit."
     },
     {
       "file": "MENU.OVL",
       "sections": [
         "rdata",
-        "data",
-        "bss"
+        "data"
       ],
       "candidate_data_start": 35552,
-      "reason": "Disassembly ends with a NOP at 0x8ADC, suggesting data starts at 0x8AE0; no independent retail section table confirms its end."
+      "reason": "The final repeat step ends at 0x8FD2. The six bytes before BSS are not initialized data credit."
     },
     {
       "file": "MOVIE.OVL",

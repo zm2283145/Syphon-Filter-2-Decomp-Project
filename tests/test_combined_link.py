@@ -17,6 +17,18 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_menu_storage_requires_active_internal_anchors_and_both_suffixes(self):
+        uses = {"MenuSource_8014B128": {0}, "mSelectionRect": {0x90},
+                "mPrevMenuModes": {0x260}, "mMenuStringTable": {0x3b0}}
+        combined.verify_storage_anchors("MENU", uses, (0, 0x588))
+        uses["mSelectionRect"].add(0x94)
+        with self.assertRaisesRegex(ValueError, "storage anchors"):
+            combined.verify_storage_anchors("MENU", uses, (0, 0x588))
+        scope = {"confirmed_bss": [dict(file="MENU.OVL", start=1, end=3)]}
+        with patch.object(combined, "config", return_value=scope):
+            with self.assertRaisesRegex(ValueError, "zero suffix"):
+                combined.overlay_storage("MENU", [bytes(3), b"\0\0x"], 0)
+
     def test_pickup_retarget_requires_both_original_pairs(self):
         text = bytearray(256)
         rels = bytearray()

@@ -170,6 +170,8 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         consumers = {u.name for u in units if "_spu_RQ" in u.references}
         if not {"SpuSetKey", "_SpuSetAnyVoice"} <= consumers:
             raise ValueError("Missing SPU request consumers")
+    elif target in ("INIT", "MENU"):
+        verify_storage_anchors(target, uses, bounds)
     elif target == "TITLE":
         strings, = uses["mStrings"]
         if strings + 0x108 not in uses["mMpPlayerHStrings"]:
@@ -207,6 +209,29 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     if not parts or layout_overlaps([unit]):
         raise ValueError("Invalid runtime storage layout")
     return unit
+
+
+def verify_storage_anchors(target, uses, bounds):
+    start, end = bounds
+    if target == "INIT":
+        size = 0x1960
+        anchors = {"D_80168AA8": 0, "InitGlobal_80168AE4": 0x3C, "InitGlobal_80168AE8": 0x40,
+                   "shadowTexture_80169798": 0xCF0, "mLevelInitSounds": 0x10F0,
+                   "D_80169BC0": 0x1118, "D_8016A3D0": 0x1928, "gINTRFACEHog": size}
+    else:
+        size = 0x588
+        anchors = {"MenuSource_8014B128": 0, "mSelectionRect": 0x90, "mPrevMenuModes": 0x260,
+                   "mMenuStringTable": size - 118 * 4}
+    if end - start != size or any(uses.get(s) != {start + off} for s, off in anchors.items()):
+        raise ValueError(f"Inconsistent {target} storage anchors")
+
+
+def overlay_storage(target, images, base):
+    region, = [r for r in config("overlay_data_scope")["confirmed_bss"] if r["file"] == target + ".OVL"]
+    lo, hi = region["start"], region["end"]
+    if len(images) != 2 or not 0 <= lo < hi or any(len(img) != hi or any(img[lo:]) for img in images):
+        raise ValueError(f"Invalid {target} zero suffix")
+    return base + lo, base + hi
 
 
 def dispatch_views(data, modules):
@@ -1896,13 +1921,8 @@ def run(target, main_link=None, reverse=()):
         units.append(patch_storage(directory, units))
         normalize_pickup_queue(units)
     else:
-        for region in config("overlay_data_scope")["confirmed_bss"]:
-            if region["file"] == target + ".OVL":
-                lo, hi = region["start"], region["end"]
-                if any(len(img) != hi or any(img[lo:hi]) for img in images):
-                    raise ValueError(f"Invalid {target} zero suffix")
-                overlay_bss = (base + lo, base + hi)
-                units.append(runtime_storage(directory, units, target, overlay_bss))
+        overlay_bss = overlay_storage(target, images, base)
+        units.append(runtime_storage(directory, units, target, overlay_bss))
         linked, main_images, main_base = main_link
         for unit in reverse:
             path = directory / ("reverse_" + unit.path.name)
@@ -2040,7 +2060,7 @@ def joint_link(main_run, init_run):
         if not set(audit["closed_objects"]) <= local:
             raise ValueError("Joint link lost previously verified objects")
         support = (linked - local, other[1][1], other[1][2])
-        sections = check_link(directory / "closed.elf", expected, images, base, support)
+        sections = check_link(directory / "closed.elf", expected, images, base, support, init_run[0]["bss"])
         audit["standalone_objects"] = audit["closed_objects"]
         audit["standalone_sections"] = audit["closed_sections"]
         audit["standalone_support"] = audit["support_objects"]

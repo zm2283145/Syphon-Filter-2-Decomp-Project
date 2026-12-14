@@ -97,6 +97,23 @@ corroborate the object identities. Only the directly supported bytes count.
   places the switch directly before code. The US string owns one byte,
   leaving seven bytes before code at `+0x7A0`.
 
+## INIT and MENU storage boundaries
+
+The January map's section sizes agree with both retail files and the
+active retail references below. The linker checks those references as
+well as the zero suffixes. Neither six-byte gap above belongs to BSS.
+
+* INIT `[+0x10230, +0x11B90)` starts at `0x80168AA8`. The fire table
+  has a count, padding, seven keys and seven list heads. Its reset and
+  bounded loops place the next pointer at `+0x3C` relative to BSS.
+  Loading polygons start at `+0x40`, the 16 by 32 halfword shadow texture
+  at `+0xCF0`, level sounds at `+0x10F0`, plasma at `+0x1118` and ambient
+  sounds at `+0x1928`. `gINTRFACEHog` is at the exclusive end, not inside.
+* MENU `[+0x8FD8, +0x9560)` starts at `0x8014B128`. The menu string
+  reference, selection rectangle at `+0x90`, previous modes at `+0x260`
+  and string table at `+0x3B0` agree with the map. `iMenuTextFinallyHere`
+  populates 118 pointers, ending exactly at `+0x588` relative to BSS.
+
 ## TITLE storage boundary
 
 Both prototype maps put `mFileList` at the start of TITLE BSS. The
@@ -109,11 +126,8 @@ after `mTitleCheatKeys` and the entire `[0xB7C8, 0xCF28)` suffix.
 
 ## Still unresolved
 
-- `INIT.OVL`: disassembly locates a pointer table at `0xFEF8`, a candidate
-  `.data` start. Its retail end and BSS start are not yet established. The two
-  prototypes' section sizes differ.
-- `MENU.OVL`: disassembly ends with a NOP at file offset `0x8ADC`, suggesting
-  `.data` starts at `0x8AE0`. The retail data end is not independently confirmed.
+- `INIT.OVL` and `MENU.OVL`: the six bytes before each BSS start remain
+  unowned. No initialized data coverage follows from the storage boundaries.
 - `MOVIE.OVL`: `.rdata` still needs an independently established retail end.
 - `TITLE.OVL`: disassembly ends with a NOP at `0xAC04`; pointer-like words
   begin at `0xAC08`, a candidate `.data` start. The `mModes` subrange above is
