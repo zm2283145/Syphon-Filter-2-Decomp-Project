@@ -2,6 +2,7 @@ import sys
 import struct
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
@@ -15,6 +16,28 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_sdk_data_view_excludes_neighbors_and_relocated_storage(self):
+        owner = unit("GEnv", 100, {}, ".data")
+        expr = (("op", 44), ("const", 6), ("secbase", 0xF003))
+        data = SimpleNamespace(name=".data", data=b"skipview", patches=[(0, 16, ())])
+        module = SimpleNamespace(
+            xdefs={1: ("GEnv", 0xF003, 4), 2: ("_qin", 0xF003, 8)},
+            sections={0xF001: SimpleNamespace(data=bytes(12)),
+                      0xF002: SimpleNamespace(data=bytes(8), patches=[
+                          (0, 82, ("secbase", 0xF003)), (4, 84, expr)]),
+                      0xF003: data})
+        sections = [{"name": ".data", "data": b"view"}]
+        with patch.object(combined, "read_elf", return_value={"sections": sections}):
+            self.assertEqual(combined.sdk_data_refs(module, owner, "GEnv", 0, 4),
+                             {expr: ("GEnv", 2, 26)})
+            data.patches.append((4, 16, ()))
+            with self.assertRaisesRegex(ValueError, "Unverified SDK data"):
+                combined.sdk_data_refs(module, owner, "GEnv", 0, 4)
+            data.patches.pop()
+            sections.append({"name": ".rel.data", "data": struct.pack("<II", 0, 2)})
+            with self.assertRaisesRegex(ValueError, "Unverified SDK data"):
+                combined.sdk_data_refs(module, owner, "GEnv", 0, 4)
+
     def test_common_binding_requires_unique_archive_record_with_expected_width(self):
         exports = {4: ("state", 0xF006, None)}
         layout = {"state": (100, 2)}

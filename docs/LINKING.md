@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 406,664 / 834,720 | 89,894 / 106,598 |
+| MAIN | 408,808 / 834,720 | 89,894 / 106,598 |
 | Overlays | 23,744 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,843 of 3,422 report units) | 430,408 / 1,122,220 | 96,286 / 226,127 |
+| Overall (1,852 of 3,422 report units) | 432,552 / 1,122,220 | 96,286 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -26,17 +26,24 @@ TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,655/2,428 objects (68.2%)** form a self-contained fixed-address link.
-The linked sections match 498,962 bytes on both discs: 406,760 `.text`,
-77,116 `.data`, 13,001 `.rodata` and 2,085 `.sdata`. These are physical
+**1,664/2,435 objects (68.3%)** form a self-contained fixed-address link.
+The linked sections match 502,366 bytes on both discs: 408,904 `.text`,
+78,376 `.data`, 13,001 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,533 (66.5%) link: 1,399 functions
-and 134 data objects. All 76 relocation-free and 46 translated PsyQ exports
-in the inventory link. The remaining 104 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,535 (66.6%) link: 1,401 functions
+and 134 data objects. All 76 relocation-free and 53 translated PsyQ exports
+in the inventory link. The remaining 97 SDK manifest entries are outside
 this object count.
 
-Since `53af5224`, 56 existing MAIN functions link with terrain, streaming,
+Since `eab0046c`, seven newly measured SDK exports link against the matrix
+stack, root counter, video mode and GPU environment declarations. This
+also brings in `iFacelistTransformEmdGameObjectFaces` and `snd_InstallSoundTick`.
+The importer checks the original module data against compiled C before
+translating references. For LIBGPU it accepts only `GEnv` through the
+byte before `_qin`, excluding the neighboring relocated function pointers.
+
+At `eab0046c`, 56 existing MAIN functions joined with terrain, streaming,
 camera, controller and string storage. The vibration switch covers all
 20 bytes of `MainRdataJtbl_801088AC`. Runtime storage earns no data credit.
 
@@ -94,9 +101,10 @@ same runtime definition, enabling the sound tick and voice allocator.
 At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
 the module's offset-zero `ratan_tbl` export. The closed link recompiles
-the original C declarations for that table, the SPU globals and the
-volume table separately from adjacent unresolved tables.
-These 2,224 verified support bytes earn no partial data or object credit.
+the original C declarations separately from adjacent unresolved tables:
+2,872 bytes from `ratan_tbl` through the matrix diagnostics, 296 for
+`GEnv`, 144 containing video mode, 16 for the volume table and 156 for SPU.
+These 3,484 verified support bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
 The SDK importer translates original
@@ -108,7 +116,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 896 unresolved names,
+There are no duplicate global definitions. Of the 889 unresolved names,
 386 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -187,7 +195,7 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2428 | 1655 | 498962 | 896 | 0 | 41 |
+| MAIN | 2435 | 1664 | 502366 | 889 | 0 | 41 |
 | INIT | 175 | 63 | 13948 | 268 | 1 | 1 |
 | MENU | 109 | 28 | 3388 | 205 | 0 | 7 |
 | MOVIE | 62 | 41 | 8416 | 44 | 0 | 1 |

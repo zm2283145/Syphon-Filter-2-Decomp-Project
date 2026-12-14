@@ -459,6 +459,42 @@ def common_bindings(archive, exports, layout):
     return result
 
 
+def sdk_data_refs(module, owner, symbol, displacement, size):
+    """Map offsets only inside a verified, relocation-free SDK data allocation."""
+    text, data = module.sections[0xF002], module.sections[0xF003]
+    origin = 0
+    if symbol == "GEnv":
+        exports = {n: off for n, sec, off in module.xdefs.values() if sec == 0xF003}
+        origin = exports["GEnv"]
+        if exports["_qin"] != origin + size:
+            raise ValueError("Unexpected graphics environment extent")
+    elif len(data.data) != size:
+        raise ValueError(f"Unexpected SDK section size at {symbol}")
+    start = owner.definitions[symbol] - owner.parts[".data"][0] + displacement
+    elf = read_elf(owner.path)
+    source, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
+    if (data.name != ".data" or start < 0 or origin + size > len(data.data)
+            or any(off < origin + size and origin < off + 4 for off, _, _ in data.patches)
+            or source[start:start + size] != data.data[origin:origin + size]
+            or any(off < start + size and start < off + 4 for sec in elf["sections"]
+                   if sec["name"] == ".rel.data" for off, _ in struct.iter_unpack("<II", sec["data"]))):
+        raise ValueError(f"Unverified SDK data at {symbol}")
+    refs = {}
+    for _, kind, expr in text.patches:
+        if kind not in (0x52, 0x54):
+            continue
+        if expr == ("secbase", 0xF003):
+            offset = 0
+        elif expr[0] == ("op", 44) and expr[1][0] == "const" and expr[2] == ("secbase", 0xF003):
+            offset = expr[1][1]
+        else:
+            continue
+        if origin <= offset < origin + size:
+            field = len(module.sections[0xF001].data) + len(text.data) + offset
+            refs[expr] = (symbol, displacement + offset - origin, field)
+    return refs
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -518,12 +554,21 @@ def sdk_objects(directory, units):
     definitions.update(common_bindings((lib / "LIBPAD.LIB").read_bytes(), wait, {
         "_waitTime": (definitions["_spu_RQ"] - 24, 4), "_startTime": (definitions["_spu_RQ"] - 20, 4)}))
     normal_offset = normal_table_offset(lib, units)
+    section_refs = {}
+    for library, module, symbol, displacement, size in (
+            ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
+            ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
+            ("LIBAPI.LIB", "COUNTER", "_ramsize", 4, 32),
+            ("LIBETC.LIB", "VMODE", "D_8011CEB8", 128, 16)):
+        original, = [m.obj for m in psyq_lib.parse_lib((lib / library).read_bytes()) if m.name == module]
+        owner, = [u for u in units if symbol in u.definitions]
+        section_refs[library, module] = sdk_data_refs(original, owner, symbol, displacement, size)
 
     def translate(row):
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
-            refs, labels = {}, {}
+            refs, labels = section_refs.get((row["library"], row["module"]), {}), {}
             if row["name"] in ("GsSetFlatLight", "StSetStream", "StSetRing", "setRC2wait", "chkRC2wait"):
                 code, patches, imports, exports = routine
                 common = {i: n for i, (n, sec, off) in exports.items()
@@ -930,7 +975,7 @@ def independent_data(directory, unit, row, first, stop):
                 base + off < end and start < base + off + 4
                 for off, _ in struct.iter_unpack("<II", sec["data"])):
             raise ValueError(f"Relocated declaration in {first}")
-    path = directory / f"part_{unit.path.name}"
+    path = directory / f"part_{first}_{unit.path.name}"
     obj = directory / f"split_{unit.path.name}"
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
@@ -1021,17 +1066,18 @@ def run(target, main_link=None):
     if main:
         # Only the closed subset uses fragments. Keep the full link and measured
         # inventory intact; never credit a fragment as its whole parent object.
-        ranges = {"MainData_80116BF0": ("ratan_tbl", "D_8011788C"),
-                  "MainData_8011BD98": ("D_8011CFDC", "D_8011CFEC"),
-                  "MainData_8011E344": ("_spu_RXX", None)}
+        ranges = {"MainData_80116BF0": [("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin")],
+                  "MainData_8011BD98": [("D_8011CEB8", "D_8011CF48"), ("D_8011CFDC", "D_8011CFEC")],
+                  "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
         candidates = []
         for u in units:
             if u.name in ranges and u not in selected:
-                part = independent_data(directory, u, rows[u.name], *ranges[u.name])
-                audit["objects_by_name"][part.name] = dict(object=part.path.name, parts=part.parts,
-                    definitions=part.definitions, references={}, fill=part.padding)
-                candidates.append(part)
+                for first, stop in ranges[u.name]:
+                    part = independent_data(directory, u, rows[u.name], first, stop)
+                    audit["objects_by_name"][part.name] = dict(object=part.path.name, parts=part.parts,
+                        definitions=part.definitions, references={}, fill=part.padding)
+                    candidates.append(part)
             else:
                 candidates.append(u)
         owners, duplicates, conflicts, aliases, missing = resolve(candidates)
