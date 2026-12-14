@@ -15,6 +15,9 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "docs/formats/tools"))
+import hog
+import psximg
 from bootstrap_matching import unit_dir
 from elf32 import read_elf, write_text_elf
 from match_sdk import library_routines, load_manifest
@@ -136,8 +139,37 @@ LOAD_EXPRESSIONS = {
     "_SN_OVL_tcache_size": "_SN_OVL_title_org - _SN_OVL_tcache_org",
     "sf2_static_chunk_start": "_SN_OVL_title_org + 0xcf28",
     "sf2_change_overlay_destination": "sf2_static_chunk_start",
+    "gINTRFACEHog": "sf2_change_overlay_destination + 0x11b90",
+    "D_80190418": "gINTRFACEHog + 0x26010",
+    "D_801B92A8": "ALIGN(D_80190418 + 0x28e8c, 8)",
     "D_00011B90": "ALIGN(D_8016A3D0 + 52, 8) - (D_80168AA8 - 0x10230)",
 }
+
+
+def archive_origins(image, base, start):
+    """Walk excluded load-group directories without importing any payload."""
+    origins = {}
+    for symbol, count, first in (("gINTRFACEHog", 87, "AMGA.TIM"), ("D_80190418", 97, "90SIDE.TIM")):
+        origins[symbol] = start
+        data = image[start - base:]
+        _, blocks = hog.parse(data)
+        if len(blocks) != count or blocks[0][0] != first:
+            raise ValueError("Unexpected texture archive directory")
+        for index, (name, offset, span) in enumerate(blocks):
+            size = psximg.parse_tim(data, offset)["size"]
+            if not name.endswith(".TIM") or size > span or (index < count - 1 and size != span):
+                raise ValueError("Invalid embedded TIM extent")
+        end = offset + size
+        aligned = (end + 7) & ~7
+        if any(data[end:aligned]):
+            raise ValueError("Nonzero archive alignment")
+        start += aligned
+    _, blocks = hog.parse(image[start - base:])
+    if [name for name, _, _ in blocks] != ["BEEPSX.VB", "BEEPSX.VH", "GLOBAL.DAT", "INIT.OVL",
+                                           "MOVIE.OVL", "TITLE.HOG", "TITLE.OVL", "ZZZZLOAD.TXT"]:
+        raise ValueError("Unexpected XLOAD directory")
+    origins["D_801B92A8"] = start
+    return origins
 
 
 def loader_symbols(target, uses, bounds):
@@ -1992,7 +2024,17 @@ def run(target, main_link=None, reverse=()):
     support = None
     overlay_bss = None
     if main:
-        units.append(runtime_storage(directory, units))
+        runtime = runtime_storage(directory, units)
+        region, = [r for r in config("main_data_scope")["excluded"] if r["name"] == "embedded_hogs"]
+        start = runtime.definitions["sf2_change_overlay_destination"] + config(
+            "overlay_data_scope")["retail_files"]["INIT.OVL"]["size"]
+        if start != int(region["start"], 16) or any(base + len(img) != int(region["end"], 16) for img in images):
+            raise ValueError("Unexpected excluded load group")
+        first, second = [archive_origins(img, base, start) for img in images]
+        if first != second:
+            raise ValueError("Inconsistent load group directories")
+        runtime.definitions.update(first)
+        units.append(runtime)
         units.append(patch_storage(directory, units))
         normalize_pickup_queue(units)
     else:

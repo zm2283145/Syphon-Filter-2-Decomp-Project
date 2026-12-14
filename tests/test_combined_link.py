@@ -17,6 +17,16 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_archive_origins_reject_gaps_and_nonzero_alignment(self):
+        blocks = [("AMGA.TIM", i * 20, 20) for i in range(87)]
+        with patch.object(combined.hog, "parse", return_value=(0, blocks)), \
+                patch.object(combined.psximg, "parse_tim", return_value={"size": 20}):
+            with self.assertRaisesRegex(ValueError, "archive alignment"):
+                combined.archive_origins(bytes(1740) + b"\1\0\0\0", 0, 0)
+            blocks[0] = ("AMGA.TIM", 0, 24)
+            with self.assertRaisesRegex(ValueError, "TIM extent"):
+                combined.archive_origins(bytes(1744), 0, 0)
+
     def test_loader_names_require_their_own_verified_origin(self):
         strings = unit("strings", 0x80158878, {}, ".rodata")
         heap = unit("heap", 100, {"sf2_static_chunk_start": 0x80158878})

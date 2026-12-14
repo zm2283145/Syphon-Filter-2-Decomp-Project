@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 613,788 / 834,720 | 100,270 / 106,598 |
-| Overlays | 100,036 / 287,500 | 15,024 / 22,197 |
+| MAIN | 614,136 / 834,720 | 100,270 / 106,598 |
+| Overlays | 100,312 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,629 of 3,422 report units) | 713,824 / 1,122,220 | 115,294 / 226,127 |
+| Overall (2,631 of 3,422 report units) | 714,448 / 1,122,220 | 115,294 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,15 +33,15 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,105/2,530 objects (83.2%)** link across separate fixed-address images.
-The distinct MAIN sections match 714,590 bytes on both discs: 613,884 `.text`,
+**2,106/2,530 objects (83.2%)** link across separate fixed-address images.
+The distinct MAIN sections match 714,938 bytes on both discs: 614,232 `.text`,
 85,000 `.data`, 13,621 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 1,881 (81.6%) link: 1,738 functions
+Of the original 2,306 object slots, 1,882 (81.6%) link: 1,739 functions
 and 143 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
@@ -52,7 +52,7 @@ directly with zero addend, after checking both pairs, `PickupObjectTake`'s
 independent reference and the second player's queue 2,744 bytes later.
 The original base label does not establish camera storage.
 
-MAIN alone links 2,097 objects. Seven more functions (1,904 bytes)
+MAIN alone links 2,098 objects. Seven more functions (1,904 bytes)
 link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
 and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
 qualify as a reference to that string.
@@ -65,6 +65,13 @@ The linker checks these expressions against the retail layout and
 relocations. The symbols cannot alias unrelated objects by address and
 add no storage credit. Five MAIN functions (908 bytes) and one INIT
 function (104 bytes) link through these boundaries.
+
+`EGSDisplayCameraMalloc` and INIT's `SetupTextures` use the excluded
+[load group](formats/MISC.md#embedded-hogs-in-the-main-executable).
+The interface archive begins at INIT's exclusive end. Both discs' HOG
+directories and TIM lengths establish the next two origins: 87 interface
+images, then 97 effects images and four alignment bytes before XLOAD.
+LLD checks the calculated origins without linking or counting asset bytes.
 
 The remaining 72 bytes are `EGSDeviceControllerInit`, linked in the
 MOVIE image with its actual `MemCardInit` provider and MAIN dependencies.
@@ -306,7 +313,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 406 unresolved names,
+There are no duplicate global definitions. Of the 404 unresolved names,
 71 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -342,8 +349,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**499/855 objects (58.4%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 320 linked objects. The
+**500/855 objects (58.5%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 321 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) add 179 of 335 objects,
 not 179 additional links on the original denominator.
 
@@ -358,7 +365,7 @@ MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 43 complete modules.
 
-**320/520 objects (61.5%)** link across four independent shared-overlay
+**321/520 objects (61.7%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
@@ -476,8 +483,8 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2105 | 714590 | 406 | 0 | 39 |
-| INIT | 175 | 146 | 46522 | 106 | 0 | 0 |
+| MAIN | 2530 | 2106 | 714938 | 404 | 0 | 39 |
+| INIT | 175 | 147 | 46798 | 103 | 0 | 0 |
 | MENU | 109 | 43 | 7644 | 134 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 53 | 9948 | 116 | 0 | 6 |
