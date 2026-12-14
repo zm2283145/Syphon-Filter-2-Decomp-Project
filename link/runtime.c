@@ -1,5 +1,69 @@
 #include "sf/recovered.h"
 
+SfAddress gCASActionDataList[149], gCASAnimDataList[185];
+SfAddress objActivationList, gLevData2;
+int16_t pointActionMoveMode;
+uint8_t npcGrenadeLandedCheck, NPCNumActive;
+int16_t npcGrenadeThrowerID[4], generatedID;
+uint32_t generatedIDTick;
+int32_t mLosOverride[4], pcPos[4];
+SfNegFace *negatedList[400];
+int32_t lensFlareLimitX[4], lensFlareLimitY[4];
+int32_t gCameraOriginalProjections[5];
+SfGsMatrixWords32 gCameraOriginalMatrices[5];
+struct { int32_t type, port, value, count; } mVibInstr[6];
+struct { uint32_t words[10]; int32_t used; } mSpareSprite[42];
+int32_t mSpareUsed[42];
+struct { uint32_t address, size, used, links[3]; } gSRAMFreeNodeStorage[17];
+
+SfAddress gTerrainCache, gTextureCache[1], gHogHeader;
+uint32_t gHogPos, streamCdPosition;
+int32_t gSectorsPerBlock, gNumTerrainDataBlocks, gTerrainCacheFreeBlocks, gTerrainCacheInactiveBlocks;
+SfAddress gStreamReqListRun, gStreamReqListPause;
+SfStreamPoolSlotView gStreamReqs[30];
+uint8_t cdResult[8];
+int16_t sf_text_window_rect[4];
+
+char *gStringTable[32], *gUseMsgs[36][4];
+int32_t D_8011F674;
+char *D_8011F688, *D_801385D4[43];
+int8_t InitBytes_8012B0BC[2][43];
+#define STRING_SLOT(name, table, offset) \
+    __asm__(".globl " #name "\n.set " #name ", " #table " + " #offset "\n.size " #name ", 4")
+STRING_SLOT(D_80138558, gStringTable, 4);
+STRING_SLOT(gLevelCheckpointText, gStringTable, 8);
+STRING_SLOT(D_80138578, gStringTable, 36);
+STRING_SLOT(D_8013857C, gStringTable, 40);
+STRING_SLOT(D_80138580, gStringTable, 44);
+STRING_SLOT(D_80138584, gStringTable, 48);
+STRING_SLOT(D_80138590, gStringTable, 60);
+STRING_SLOT(sniperTargetLabel, gStringTable, 64);
+STRING_SLOT(scopeMessages, gStringTable, 68);
+STRING_SLOT(InitArray_801385D0, gStringTable, 124);
+STRING_SLOT(mMpArenaNamesSource, D_801385D4, 92);
+STRING_SLOT(InitArray_8013867C, D_801385D4, 168);
+#undef STRING_SLOT
+uint8_t mSolData[43][152];
+struct { int32_t count, ids[3]; } mObjectTargetableList;
+struct { int32_t count, first[4], second[4]; } mHStringObjectInfo;
+struct { int32_t id, time; } mStringSubObjectiveInfo[2];
+struct {
+    int32_t count;
+    int16_t object[4], string[4];
+    char *text[4];
+} gLockedStringTable, gObjectStringTable;
+struct {
+    int32_t count;
+    int16_t object[25], string[25], message[25];
+    char *first[25], *second[25];
+} gUseStringTable;
+struct {
+    int32_t count;
+    int16_t ids[6], secondary[6];
+    uint8_t flags[8];
+    char *text[6];
+} gSpecialNPCTable;
+
 uint32_t ssThis;
 uint32_t gCheatInfo;
 uint8_t gDifficultyHard, mStereoModeFlag;

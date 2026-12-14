@@ -49,6 +49,32 @@ class Unit:
     padding: int
 
 
+def shared_string_references(directory, uses):
+    """Only active INIT and TITLE relocations can anchor these MAIN fields."""
+    fields = {"D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
+              "D_8011F674", "D_8011F688", "InitBytes_8012B0BC", "D_8012B0BC",
+              "InitArray_80138304", "D_80138554"}
+    files = config("overlay_data_objects")["files"]
+    init_base = int(files["BIN/INIT.OVL"]["load_address"], 16)
+    for row in config("overlay_functions")["functions"]:
+        if row["target_file"] != "BIN/INIT.OVL" or not fields.intersection(row.get("linker_symbols", {})):
+            continue
+        path = BUILD / "overlay_functions" / unit_dir(row["name"]) / "function.o"
+        unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), init_base)
+        for symbol in fields.intersection(unit.references):
+            uses[symbol].add(unit.references[symbol])
+    setup = config("title_mp_setup_globals_data")
+    path = BUILD / "title_mp_setup_globals_data" / "movies.o"
+    unit = prepare(setup, path, {".data": dict(setup, address=setup["link_address"])},
+                   directory / "setup.evidence.o", int(files["BIN/TITLE.OVL"]["load_address"], 16))
+    uses["mMpArenaNamesSource"].add(unit.references["mMpArenaNamesSource"])
+    levels, = uses["D_801385D4"]
+    if (uses["gStringTable"] != uses["D_80138554"] or uses["gStringTable"] != {levels - 32 * 4}
+            or uses["gLockedStringTable"] != {levels + 43 * 4}
+            or uses["InitArray_80138304"] != uses["gUseMsgs"] or uses["InitBytes_8012B0BC"] != uses["D_8012B0BC"]):
+        raise ValueError("Inconsistent shared string layout")
+
+
 def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     """Place source-defined storage only where the active US references agree."""
     name = "runtime" if target == "MAIN" else target.lower() + "_runtime"
@@ -62,6 +88,7 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         for symbol, address in unit.references.items():
             uses[symbol].add(address)
     if target == "MAIN":
+        shared_string_references(directory, uses)
         queue, = uses["mMovementTeleportRequestList"]
         if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
             raise ValueError("Unexpected item table views")

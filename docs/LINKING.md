@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 388,640 / 834,720 | 89,874 / 106,598 |
-| Overlays | 21,140 / 287,500 | 6,368 / 22,197 |
+| MAIN | 406,664 / 834,720 | 89,894 / 106,598 |
+| Overlays | 23,744 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,777 of 3,422 report units) | 409,780 / 1,122,220 | 96,242 / 226,127 |
+| Overall (1,843 of 3,422 report units) | 430,408 / 1,122,220 | 96,286 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -26,17 +26,21 @@ TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,599/2,428 objects (65.9%)** form a self-contained fixed-address link.
-The linked sections match 480,918 bytes on both discs: 388,736 `.text`,
-77,116 `.data`, 12,981 `.rodata` and 2,085 `.sdata`. These are physical
+**1,655/2,428 objects (68.2%)** form a self-contained fixed-address link.
+The linked sections match 498,962 bytes on both discs: 406,760 `.text`,
+77,116 `.data`, 13,001 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,477 (64.1%) link: 1,343 functions
+Of the original 2,306 object slots, 1,533 (66.5%) link: 1,399 functions
 and 134 data objects. All 76 relocation-free and 46 translated PsyQ exports
 in the inventory link. The remaining 104 SDK manifest entries are outside
 this object count.
 
-Since `b643fd2c`, nine newly measured SDK exports link: seven LIBCD
+Since `53af5224`, 56 existing MAIN functions link with terrain, streaming,
+camera, controller and string storage. The vibration switch covers all
+20 bytes of `MainRdataJtbl_801088AC`. Runtime storage earns no data credit.
+
+At `53af5224`, nine newly measured SDK exports joined: seven LIBCD
 streaming functions and two LIBPAD timers. The original common records
 give the storage widths, including the two-byte `Stsector_offset`.
 The streaming globals retain their prototype offsets from both
@@ -104,8 +108,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 957 unresolved names,
-447 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 896 unresolved names,
+386 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -140,8 +144,12 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**162/502 objects (32.3%)** link across four independent shared-overlay
-subsets. The MAIN streaming routines unlock three existing MOVIE objects:
+**171/502 objects (34.1%)** link across four independent shared-overlay
+subsets. Eight INIT functions and TITLE's 24-byte `mMpSetupGlobals`
+joined since `53af5224`. INIT clears 32 common and 43 level-name pointers;
+TITLE points to level-name index 23. Active relocations in both overlays
+anchor these shared MAIN arrays, so even a MAIN audit needs those inputs.
+The MAIN streaming routines unlock three existing MOVIE objects:
 `MovieResync`, `movieGetFrameFromStream` and `movieVLCDecodeFrame`.
 TITLE's filename letters and prompt slots now support 256
 additional initialized bytes, including the query and namer entries.
@@ -179,11 +187,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2428 | 1599 | 480918 | 957 | 0 | 41 |
-| INIT | 175 | 55 | 11344 | 304 | 1 | 1 |
-| MENU | 109 | 28 | 3388 | 210 | 0 | 7 |
+| MAIN | 2428 | 1655 | 498962 | 896 | 0 | 41 |
+| INIT | 175 | 63 | 13948 | 268 | 1 | 1 |
+| MENU | 109 | 28 | 3388 | 205 | 0 | 7 |
 | MOVIE | 62 | 41 | 8416 | 44 | 0 | 1 |
-| TITLE | 156 | 38 | 4740 | 192 | 0 | 6 |
+| TITLE | 156 | 39 | 4764 | 190 | 0 | 6 |
 
 ## Reproduce the audit
 
