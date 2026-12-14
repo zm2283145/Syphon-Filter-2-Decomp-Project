@@ -8,7 +8,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
 import combined
 import completion
+import efx_banks
 import embedded
+import mission_storage
 
 
 class EmbeddedLinkTests(unittest.TestCase):
@@ -99,6 +101,52 @@ class EmbeddedLinkTests(unittest.TestCase):
         roots, selected, *_ = embedded.compatible_group(*args, base)
         self.assertEqual(roots, [bnr_unit])
         self.assertEqual(selected, [bnr_unit])
+
+    def test_mission_storage_view_must_stay_inside_its_owner_and_match_relocations(self):
+        filename, base = "MISSION/EXAMPLE.OVL", 0x8014B950
+        owner_words = (0x3C018015, 0xAC20B960)
+        view_words = (0x3C018015, 0xAC20B964)
+        image = struct.pack("<IIII", *owner_words, *view_words) + bytes(8)
+        unit = combined.Unit("setup", None, {".text": (base, 16, "")},
+                             {}, {"owner": base + 16, "view": base + 20}, 0)
+        accesses = (mission_storage.Access("setup", "owner", 0, owner_words),
+                    mission_storage.Access("setup", "view", 8, view_words))
+        elf = {"sections": [{"name": ".rel.text", "data": struct.pack("<IIIIIIII",
+                0, (1 << 8) | 5, 4, (1 << 8) | 6, 8, (2 << 8) | 5, 12, (2 << 8) | 6)}],
+               "symbols": [{}, {"name": "owner"}, {"name": "view"}]}
+        layout = {filename: ("EXAMPLE", {"owner": (16, 8)}, accesses)}
+        views = {"view": ("owner", 4, 4)}
+        with patch.object(mission_storage, "LAYOUTS", layout), \
+                patch.object(mission_storage, "VIEWS", {filename: views}), \
+                patch.object(combined, "read_elf", return_value=elf):
+            self.assertEqual(mission_storage.verify(filename, (image,), base, [unit])[1],
+                             {"owner": (base + 16, 8)})
+            views["view"] = ("owner", 5, 3)
+            with self.assertRaisesRegex(ValueError, "storage reference leaves its owner"):
+                mission_storage.verify(filename, (image,), base, [unit])
+            views["view"] = ("owner", 5, 4)
+            with self.assertRaisesRegex(ValueError, "view leaves its storage owner"):
+                mission_storage.verify(filename, (image,), base, [unit])
+
+    def test_efx_fog_requires_embedded_mission_and_placed_variant(self):
+        bank = efx_banks.BANKS[0]
+        fog = bytearray(6144)
+        dlf = memoryview(fog)[4096:]
+        struct.pack_into("<I", dlf, 0, 0x200)
+        struct.pack_into("<I4xII", dlf, 0x0C, 0x100, 0xB8, 0x40)
+        world = dlf[0x100:0x200]
+        struct.pack_into("<I4xII", world, 0, 0x00990318, 1, 1)
+        struct.pack_into("<III", world, 0x1C, 0x30, 0x44, 0x90)
+        struct.pack_into("<H", world, 0x30, 79)
+        entries = {b"LABS1.OVL": (1, 1), b"DLF.RFF": (2, 1)}
+        with patch.object(efx_banks, "fog_entry", side_effect=lambda _, name: entries[name]):
+            self.assertEqual(efx_banks.verify_fog(bank, fog), 1)
+            struct.pack_into("<H", world, 0x30, 78)
+            with self.assertRaisesRegex(ValueError, "no placed class-79 object"):
+                efx_banks.verify_fog(bank, fog)
+            dlf[0xB8] = 1
+            with self.assertRaisesRegex(ValueError, "differs from the FOG member"):
+                efx_banks.verify_fog(bank, fog)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 #include "field_view.h"
 
 int32_t mLastTickAddedObjectives, mNextTickAllowMsgIncompleteObjectives;
+uint32_t D_8011F580;
 uint8_t gLevelAlerted, gAddingObjectiveViaQuip;
 int16_t gSneakFailObjID, msggameDamageSenderID;
 uint8_t gNotKilledByMovingObject, NPCEndActivationFlag;
@@ -12,6 +13,8 @@ int16_t gStallTicks;
 char gStallName[16];
 int32_t D_8011F560, D_8011F568;
 SfAddress D_8011F5A4, gLevelSpecificFinishGobjInitCallback;
+int32_t D_8011F70C;
+SfAddress extraObject, skinResources[2];
 
 struct {
     int32_t count, state[8], subCount, indices[10];
@@ -73,17 +76,23 @@ struct {
 _Static_assert(sizeof(gMpGameInfo) == 144, "main clears two players and eight settings bytes");
 __asm__(".globl gGameOptionFlags\n.set gGameOptionFlags, gMpGameInfo + 8\n.size gGameOptionFlags, 4");
 int32_t npcPos[4], sf_npc_face_direction_delta_801333b4[4];
-int32_t D_801333D4[4], D_801333E4[4];
+int32_t D_801333C4[4], D_801333D4[4], D_801333E4[4];
 uint32_t npcSlots_801340D4[5];
 int16_t aimID, npcGenSlotInc, losEndPointZ;
 uint8_t npcDeathfallScreamFlag;
 int16_t NPCPopAddID, NPCPopRemoveID;
+uint32_t deactivatedIDTick;
 uint8_t D_8011F8A4;
 SfAddress D_8011F58C;
 uint8_t D_8011F68C, gSuperAmmo;
 int32_t playerWeaponActionPending, sf_mTargetLastMoving;
+int32_t D_8011F5F4;
+uint32_t D_8011F5FC;
+SfAddress D_8011F600, D_8011F610;
+uint8_t D_8011F6CC;
 uint8_t (*volatile targetFilter)(int16_t);
 struct { int16_t id, pad; uint32_t time; } mTargetTimerList[8];
+uint32_t mFlashlightData[17];
 int32_t rightHitMinCos, leftHitMinCos, frontHitMinCos, backHitMinCos;
 uint32_t losSortedCount, losHitCount, losSectorHitCount, losWindowCount;
 SfLosHitRec losHitArray[20], *losHitsSorted[20], *losBlocker, *losWindowHits[7];
@@ -142,6 +151,13 @@ struct {
     uint16_t flags;
 } damagePacketList[16];
 uint8_t damagePacketListStart, damagePacketListAllocIndex;
+int32_t D_80134AC0[4];
+struct {
+    int32_t position[3], pad0c, owner;
+    uint32_t time;
+    int32_t damage, poison;
+    uint8_t landed;
+} mGasDamageInfo;
 int32_t forceBasis[4][4], forceWeights[3][2];
 struct { SfAddress gobj; uint8_t rest[56]; } mShadowPool[6];
 int16_t D_8011F9B0[4];
@@ -152,7 +168,12 @@ int16_t pointActionMoveMode;
 uint8_t npcGrenadeLandedCheck, NPCNumActive;
 int16_t npcGrenadeThrowerID[4], generatedID;
 uint32_t generatedIDTick;
+uint8_t D_8011F845, D_8011F8D4;
+int16_t D_8011F846, D_8011F860, D_8011F8B4, D_8011F8D8;
+/* NPCListAdd selects one of five slots; NPCInitSlot uses three distinct strides. */
+_Alignas(4) uint8_t D_801333F4[5][236], D_80133894[5][416], D_801340E8[5][400];
 int32_t mLosOverride[4], pcPos[4];
+FIELD_VIEW(D_801348D8, mLosOverride, 12, 4);
 SfNegFace *negatedList[400];
 int32_t lensFlareLimitX[4], lensFlareLimitY[4];
 int32_t gCameraOriginalProjections[5];
@@ -189,6 +210,8 @@ struct SfRuntimeEvent {
 struct { uint32_t address, size, used, links[3]; } gSRAMFreeNodeStorage[17];
 
 SfAddress gTerrainCache, gTextureCache[1], gHogHeader;
+SfAddress gSectorMap;
+SfSwapState mSwapState;
 uint32_t gHogPos, streamCdPosition;
 int32_t gSectorsPerBlock, gNumTerrainDataBlocks, gTerrainCacheFreeBlocks, gTerrainCacheInactiveBlocks;
 SfAddress gStreamReqListRun, gStreamReqListPause;
@@ -266,7 +289,14 @@ struct { uint32_t savedReturn, reserved[3]; } gtePatchState;
 struct { SfAddress pattern; uint32_t reserved; char buffer[40]; } firstFileState;
 SfAddress GlobalCallback[3];
 uint16_t ssCurrentEvent, ssEventStack[10];
+int32_t ssSubtitleFrames;
+char ssSubtitleText[256];
+uint32_t ssSubtitlePacket[8];
 SfHog D_8011F9E8;
+SfHog gStreamingHog;
+int16_t gStreamingModelSlot, gStreamingModelGobjID;
+char *gStreamingModelName;
+uint8_t *gStreamingModel;
 SfAddress gModelHogs[2];
 uint32_t gModelHeaders[2][10];
 struct {
@@ -278,6 +308,10 @@ struct {
     SfAddress frameData;
 } D_8013BF04;
 FIELD_VIEW(D_8013BF10, D_8013BF04, 12, 4);
+/* Retail references preserve the prototype's dummy movement and scenery array bounds. */
+_Alignas(4) uint8_t dummyMoveInfo[400];
+SfAddress gSceneryAnims[12], gSceneryMasterAnims[12];
+SfAddress D_8013CBD0[8];
 SfListNode tempList[880];
 SfFileSlot gFileArray[5];
 int16_t generatorSlotID;
@@ -294,6 +328,7 @@ struct {
 uint32_t InitGlobal_8012C7D8[236 / 4];
 uint8_t gPlayerRadioFlag;
 SfAddress gMoveRequests[30], gPrevMoveRequests[30];
+char D_80127BA0[256];
 uint8_t gControllerInfo[8][60], gControllerSendBuf[2][2];
 SfGraphicsDimensionsView sf2_graphics_dimensions;
 _Static_assert(__builtin_offsetof(SfGraphicsDimensionsView, width) == 2 &&
@@ -365,6 +400,7 @@ int32_t gNPCGeneratorCount;
 uint32_t gSystemTick[1];
 int16_t mCASDelayGobjID;
 uint32_t mCASDelayTime, mCASDelayStartTime;
+int32_t D_8011F6EC;
 uint32_t particleInitFlag;
 int32_t *D_8011F904;
 SfAddress gTextCamera;
@@ -387,8 +423,10 @@ int16_t ssScriptCount;
 uint8_t *gameObjectsModelInfo;
 uint8_t gMissionFailed;
 int32_t npcGetActiveIndex, npcList[11];
+uint8_t D_8011F844, D_8011F880;
 uint8_t npcActiveIQ[5][64];
 SfAddress gNPCGrenadeGobj[3];
+SfAddress gNPCGrenadeFrame[3];
 
 struct {
     int16_t level, unknown02;
@@ -413,6 +451,7 @@ struct TextureRecord gBulletTextureList[6], D_8012E29C[4], D_8012E34C[4];
 
 uint8_t mSndListenAtCamera, mSndFarSoundsEnabled;
 int32_t mScriptedCamInUse;
+void (*gGameCamScriptEndCallback)(void);
 int32_t mPeriodicSndBankIndex, mPeriodicSongIndex;
 uint8_t mPeriodicSongFlag;
 SfAddress mSndBankList[10];
@@ -480,6 +519,7 @@ struct {
 SfFrame D_8013603C;
 
 SfTextWindowView mWindowList[8];
+char mContactLianXingMsg[64];
 struct {
     uint8_t slot, active, pad[66];
     uint8_t request, pad45[3];
@@ -605,6 +645,11 @@ uint8_t *particleGroupPool, *groupUpdateList;
 uint8_t *camera, *camera2;
 uint8_t D_8011F8EC;
 int16_t D_8011F7C0, D_8011F800;
+uint32_t D_8011F7D4;
+uint8_t D_8011F7E0, D_8011F7E8;
+uint8_t D_8011F828;
+SfAddress D_8011F804;
+int16_t D_8011F83C;
 /* ParticleFree indexes full records; ParticleInit starts at flags (+32). */
 struct ParticleRecord {
     uint8_t pad00[32];

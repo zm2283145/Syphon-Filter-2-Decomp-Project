@@ -2,7 +2,6 @@
 
 void iSysStartMovie(void)
 {
-    extern char mStrings[];
     extern int32_t gSystemStateWord __asm__("gSystemState");
     extern struct {
         uint8_t index;
@@ -21,9 +20,9 @@ void iSysStartMovie(void)
     extern void MovieSetStreamBufferNumSectors(int32_t sectors);
     extern void MovieSetDoubleDecodeBuffers(int32_t enable);
     extern int32_t MovieOpen(int32_t start, int32_t end, int32_t width, int32_t height,
-                             int32_t loops, void (*done)(void), char *name, int32_t frame_size);
+                             int32_t loops, void (*done)(void), uint8_t *buffer, int32_t frame_size);
     extern void SysPlayMovieCB(void);
-    char *name = mStrings + 0x1f8;
+    uint8_t *buffer = sf2_change_overlay_destination;
     int32_t result;
 
     if (gSystemStateWord == 9)
@@ -40,7 +39,7 @@ void iSysStartMovie(void)
         result = 5;
     else
         result = MovieOpen(gMovieStartSector[gMovieInfo.index], gMovieEndSector[gMovieInfo.index],
-                           gMovieInfo.width, gMovieInfo.height, -1, SysStopMovie, name,
+                           gMovieInfo.width, gMovieInfo.height, -1, SysStopMovie, buffer,
                            gMovieInfo.frame_size);
     if (result == 0) {
         SysPlayMovieCB();

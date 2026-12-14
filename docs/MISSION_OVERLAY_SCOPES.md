@@ -171,6 +171,50 @@ COLO's smoke effect uses a private state word and a 68-byte camera shake
 slot, sized by the camera shake provider's record stride. Neither slot
 adds initialized-data credit or establishes closure for the COLO dispatcher.
 
+All twenty retail arena placements share the same `Arena1Init` code and
+three private initialization words. The linked initializer counts once;
+the words and the larger arena callback graphs do not receive credit from it.
+
+HWAY's polygon removal helper and initializer use checked private
+zero-initialized storage. The standalone light and player-frame names are
+views into the fifth light record, not separate allocations. The polygon
+array ends at the DLF-declared overlay boundary (`+0x35C0`), before sector
+padding. The removal helper and initializer contribute 848 linked code bytes,
+with no data credit.
+
+### OBJ_EFX bank-specific calls
+
+The two `R_MIPS_26` calls in `OBJ_EFX_0000` target the same virtual address
+(`0x8014B978`), but select different providers. The case is gated on message
+type 9, an active object of variant 79, and an individual current-level check.
+The MAIN level-name table and the INIT loader's overlay-name table agree on
+both US discs. INIT's `iLevelLoadDatFile` reads the same level index and
+passes the resulting `%s.OVL` name and `0x8014B950` destination to
+`SysLoadOverlay`.
+
+| BNR call offset | Level index | Retail FOG | Closed mission function at OVL `+0x28` |
+|---|---:|---|---|
+| `0x1F4` | 16 | `LABS1.FOG` | `LABS1DelouseSmokeAction` (468 bytes) |
+| `0x20C` | 19 | `SLUMS2.FOG` | `iSlums2ParticleTimerCallback` (388 bytes) |
+
+Both relevant FOGs are on the second physical US disc. Each contains the
+authenticated EFX member and a DLF-embedded copy of its named mission;
+the DLF-declared mission bytes agree with the corresponding FOG directory
+entry. The world model records also place variant 79 in both banks. EFX's
+other ten authenticated placements do not select either guarded call.
+Do not use either function as a global provider for the slot. The two
+mission functions close independently. Three word loads, two stores and
+two clears with active HI16/LO16 pairs establish the four-byte shared MAIN
+counter at `0x8011F70C`. It adds no initialized data credit.
+The embedded linker keeps separate LABS1 and SLUMS2 audits and ELFs under
+`BNR/OBJ_EFX.BNR`. It credits the BNR's text once, and only if both links
+verify with their named mission provider and the checked MAIN counter.
+
+`OBJ_SND` (`+0x204`) and `OBJ_SNKF` (`+0x1AC`) instead call the resident
+INIT overlay: their source relocations name `SOUNDObjInit` and
+`SNEAKFAILObjInit` respectively. Both INIT bodies themselves require
+`SysPostMessage`, so identifying these providers does not close either BNR.
+
 ## Additional initialized objects in round 146
 
 Fifteen source-built objects add 320 bytes across AIRBASEX, ARENA1,

@@ -27000,7 +27000,7 @@
         "--dont-force-G0"
       ],
       "linker_symbols": {
-        "mStrings": "0x80158680",
+        "sf2_change_overlay_destination": "0x80158878",
         "gSystemState": "0x8011EE90",
         "SysStatePop": "0x8002BC80",
         "MovieSetStreamBufferNumSectors": "0x80142E50",
@@ -27017,7 +27017,7 @@
       },
       "sf2_prototype_address": "0x8002c36c",
       "sf2_prototype_size": 324,
-      "evidence": "January SYPHON.MAP names iSysStartMovie at 0x8002c36c; relocation-masked prototype body maps uniquely to retail 0x8002C188. Function and referenced global names are the MAP's original names. Authored C rebuilds all 324 retail bytes."
+      "evidence": "January SYPHON.MAP names iSysStartMovie at 0x8002c36c; relocation-masked prototype body maps uniquely to retail 0x8002C188. The HI/LO at +8/+12 loads the buffer also used by SysPlayMovieCB. MovieOpen uses argument seven for the ring buffer, not TITLE strings. Authored C rebuilds all 324 retail bytes."
     },
     {
       "name": "NPCFindGeneratorPath",
@@ -35747,12 +35747,12 @@
         "TextChangeStringDuration": "0x800A78C0",
         "TextRemoveString": "0x800A716C",
         "InterfaceMessage": "0x800613D4",
-        "sf_player_info_npc": "0x8012A018"
+        "pickupNpcQueue": "0x8012A43C"
       },
       "sf2_prototype_address": "0x800A9EE4",
       "sf2_prototype_size": 336,
       "map_name": "iPickupObjectTakenMsg",
-      "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name; sf_player_info_npc authored (0x8012A018)"
+      "source_provenance": "main-b SF2 round 7: port of the SF3 main-b match (claude/sf3-main-b); SYPHON.MAP name. The shared base is pickupNpcQueue minus the player queue offset 0x424, not separate storage. Adding two player strides gives player two; +0x470 starts immediately after the 76-byte queue."
     },
     {
       "name": "iCollisionGobjHandleLowCeiling",

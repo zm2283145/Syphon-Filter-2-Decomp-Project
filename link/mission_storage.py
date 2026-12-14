@@ -24,7 +24,25 @@ class GpAccess:
     word: int
 
 
+VIEWS = {
+    "MISSION/HWAY.OVL": {
+        "mHwayLight_1E98": ("mHwayLights_1DE8", 176, 44),
+        "mHwayPlayerFrame_1E9C": ("mHwayLights_1DE8", 180, 4),
+    },
+}
+
+
 LAYOUTS = {
+    "MISSION/ARENA1.OVL": (
+        "ARENA1", {"arena1Word_8014C9A8": (0x1058, 4), "mRandXAFlags": (0x105C, 4),
+                   "mDeadGobj": (0x1060, 4)},
+        (Access("Arena1Init", "arena1Word_8014C9A8", 0x9C, (0x3C018015, 0xAC20C9A8)),
+         Access("Arena1Init", "mRandXAFlags", 0xA4, (0x3C018015, 0xAC20C9AC)),
+         Access("Arena1Init", "mDeadGobj", 0xAC, (0x3C018015, 0xAC22C9B0)),
+         Access("MultiPlayerTrashTalk", "arenaVoiceFlags", 0x1D0, (0x3C038015, 0x8C63C9A8)),
+         Access("MultiPlayerFindSpawnPoint", "arenaPreviousSpawn", 0x3E8, (0x3C038015, 0x8C63C9B0)),
+         Access("MultiPlayerDoDeath", "arenaDeadActor", 0x694, (0x3C048015, 0x8C84C9AC)),
+         Access("MultiPlayerHandleDeath", "arenaDeadActor", 0xB4C, (0x3C028015, 0x8C42C9AC)))),
     "MISSION/TRAIN.OVL": (
         "TRAIN", {"mTrainDropRetries_1C04": (0x1C04, 4)},
         (Access("SF2Mission_TrainHeliInit", "mTrainDropRetries_1C04", 0x8A0, (0x3C018015, 0xAC20D554)),
@@ -60,6 +78,28 @@ LAYOUTS = {
          Access("SF2Mission_GarageFirstAction", "SF2Mission_GarageFlag", 0x2D4, (0x3C028015, 0x9042C948)),
          Access("SF2Mission_GarageSetFlagIfZero", "SF2Mission_GarageFlag", 0x5A4, (0x3C018015, 0xA022C948)),
          Access("SF2Mission_GarageReferenceAction", "SF2Mission_GarageFlag", 0x74C, (0x3C018015, 0xA020C948)))),
+    "MISSION/HWAY.OVL": (
+        "HWAY", {"mHwayFrames_18F8": (0x18F8, 864), "mHwayLights_1C58": (0x1C58, 396),
+                 "mHwayLights_1DE8": (0x1DE8, 220), "mHwayFlag_1EC4": (0x1EC4, 1),
+                 "mHwayFlag_1EC5": (0x1EC5, 1), "mHwayFrames_1EC8": (0x1EC8, 36),
+                 "mHwayLightId_1EF0": (0x1EF0, 36), "mHwayLightState_1F18": (0x1F18, 36),
+                 "mHwayPolys_2840": (0x2840, 3456)},
+        (Access("iHwaySetup_384", "mHwayPolys_2840", 0x38C, (0x3C108015, 0x2610E190)),
+         Access("iHwaySetup_384", "mHwayLightState_1F18", 0x410, (0x3C138015, 0x2673D868)),
+         Access("iHwaySetup_384", "mHwayFrames_18F8", 0x41C, (0x3C048015, 0x2484D248)),
+         Access("iHwaySetup_384", "mHwayLights_1DE8", 0x45C, (0x3C028015, 0x2442D738)),
+         Access("iHwaySetup_384", "mHwayLightId_1EF0", 0x478, (0x3C018015, 0xAC22D840), gap=8),
+         Access("iHwaySetup_384", "mHwayLights_1C58", 0x4B4, (0x3C138015, 0x2673D5A8)),
+         Access("iHwaySetup_384", "mHwayFrames_1EC8", 0x4BC, (0x3C108015, 0x2610D818)),
+         Access("iHwaySetup_384", "mHwayLight_1E98", 0x500, (0x3C048015, 0x2484D7E8)),
+         Access("iHwaySetup_384", "mHwayFlag_1EC4", 0x528, (0x3C018015, 0xA020D814)),
+         Access("iHwaySetup_384", "mHwayFlag_1EC5", 0x530, (0x3C018015, 0xA020D815)),
+         Access("iHwaySetup_384", "mHwayPlayerFrame_1E9C", 0x538, (0x3C018015, 0xAC22D7EC)),
+         Access("iHwayRemovePoly_678", "mHwayFlag_1EC4", 0x678, (0x3C028015, 0x9042D814)),
+         Access("iHwayRemovePoly_678", "mHwayLightState_1F18", 0x6B8, (0x3C028015, 0x2442D868)),
+         Access("iHwayRemovePoly_678", "mHwayLightId_1EF0", 0x6E0, (0x3C018015, 0x8C25D840), gap=8),
+         Access("iHwayRemovePoly_678", "mHwayLights_1DE8", 0x770, (0x3C028015, 0x2442D738)),
+         Access("iHwayRemovePoly_678", "mHwayPolys_2840", 0x7B8, (0x3C028015, 0x2442E190)))),
     "MISSION/LABS1.OVL": (
         "LABS1", {"mLabs1Tick_258": (0x258, 4), "mLabs1Speed_25C": (0x25C, 2),
                   "mLabs1Size_25E": (0x25E, 2), "mLabs1Shade_260": (0x260, 2), "mLabs1Value_262": (0x262, 2)},
@@ -134,12 +174,19 @@ def verify(filename, images, base, units):
     if not images or any(img[start:start + size] != bytes(size)
                          for img in images for start, size in fields.values()):
         raise ValueError(f"{filename}: changed mission storage extent")
-    verify_accesses(filename, images, base, units, fields, accesses)
+    views = {}
+    for symbol, (owner, offset, size) in VIEWS.get(filename, {}).items():
+        start, extent = fields[owner]
+        if symbol in fields or not 0 <= offset < offset + size <= extent:
+            raise ValueError(f"{filename}: view leaves its storage owner")
+        views[symbol] = (start + offset, size)
+    verify_accesses(filename, images, base, units, fields | views, accesses)
     return family, {symbol: (base + pos, size) for symbol, (pos, size) in fields.items()}
 
 
 def build(filename, images, base, units, directory):
     family, fields = verify(filename, images, base, units)
+    views = VIEWS.get(filename, {})
     name = f"{family.lower()}_storage"
     path = directory / (name + ".o")
     subprocess.run([*combined.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-ffreestanding",
@@ -154,8 +201,11 @@ def build(filename, images, base, units, directory):
         if not section["flags"] & 2 or not section["size"] or key in (".reginfo", ".MIPS.abiflags"):
             continue
         symbol = key.removeprefix(".bss.")
-        owner, = [s for s in elf["symbols"] if s["binding"] and s["section"] == i]
-        if (key == symbol or symbol not in fields or key in parts or section["type"] != 8
+        symbols = {s["name"]: s for s in elf["symbols"] if s["binding"] and s["section"] == i}
+        section_views = {n: (off, size) for n, (parent, off, size) in views.items() if parent == symbol}
+        owner = symbols.get(symbol)
+        if (not owner or symbols.keys() != {symbol, *section_views}
+                or key == symbol or symbol not in fields or key in parts or section["type"] != 8
                 or section["flags"] & 3 != 3 or section["size"] != fields[symbol][1]
                 or owner["name"] != symbol or owner["type"] != 1 or owner["value"]
                 or owner["size"] != section["size"]):
@@ -163,7 +213,12 @@ def build(filename, images, base, units, directory):
         pos, size = fields[symbol]
         parts[key] = (pos, size, None)
         definitions[symbol] = pos
-    if definitions.keys() != fields.keys():
+        for n, (offset, extent) in section_views.items():
+            view = symbols[n]
+            if view["type"] != 1 or view["value"] != offset or view["size"] != extent:
+                raise ValueError(f"{filename}: invalid source view {n}")
+            definitions[n] = pos + offset
+    if definitions.keys() != fields.keys() | views.keys():
         raise ValueError(f"{filename}: missing source storage")
     return (combined.Unit(name, path, parts, definitions, {}, 0),
             (min(pos for pos, _ in fields.values()), max(pos + size for pos, size in fields.values())))

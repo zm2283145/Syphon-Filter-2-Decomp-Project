@@ -7,7 +7,7 @@ void iPickupObjectTakenMsg(int32_t id, const uint8_t *msg, int32_t slot)
     extern uint8_t gMultiPlayerFlag;
     extern uint8_t *gPlayerInfo;
     extern uint8_t *gPlayer2Gobj[] __asm__("gPlayerInfo+0x55C");
-    extern uint8_t gOtherPlayerInfo[] __asm__("sf_player_info_npc");
+    extern uint8_t gOtherPlayerInfo[] __asm__("pickupNpcQueue-0x424");
     extern int32_t TextIsStringShowing(int32_t string);
     extern void TextChangeStringDuration(int32_t string, int32_t duration);
     extern void TextRemoveString(int32_t string);

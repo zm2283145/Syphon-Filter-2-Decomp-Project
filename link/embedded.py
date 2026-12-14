@@ -8,6 +8,7 @@ import struct
 import subprocess
 
 import combined
+import efx_banks
 import mission_storage
 from bnr_storage import OWNER as RAIN_OWNER, verify_object
 from extract_mission_overlays import extract_verified
@@ -42,6 +43,24 @@ def read_module(scope):
            for img in images):
         raise ValueError(f"{scope['file']}: wrong retail archive payload")
     return Retail(images, BNR_BASE if bnr else MISSION_BASE)
+
+
+def efx_counter_reference(directory):
+    scope, = [s for s in mission_scopes() if s["file"] == efx_banks.MODULE]
+    retail = read_module(scope)
+    row, = [r for r in combined.config("mission_overlay_functions")["functions"]
+            if r["target_file"] == scope["file"]]
+    (unit, _), = inputs(scope, [], [row], [], directory, retail)
+    load = (0x3C028012, 0x8C42F70C)
+    store = (0x3C018012, 0xAC22F70C)
+    clear = (0x3C018012, 0xAC20F70C)
+    accesses = [mission_storage.Access(efx_banks.ROOT, efx_banks.COUNTER, offset, words)
+                for offset, words in ((0x108, load), (0x128, load), (0x138, store),
+                                      (0x180, load), (0x190, store), (0x1A8, clear), (0x22C, clear))]
+    mission_storage.verify_accesses(scope["file"], retail.images, retail.base, [unit],
+                                    {efx_banks.COUNTER: (efx_banks.COUNTER_ADDRESS - retail.base, 4)},
+                                    accesses)
+    return efx_banks.COUNTER, unit.references[efx_banks.COUNTER]
 
 
 def relocation_kinds(path):
@@ -161,14 +180,22 @@ def compatible_group(local, domains, support, support_gp, base, size, gp, *, ren
     return roots, selected, conflicts, aliases, missing
 
 
-def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placements=None):
+def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placements=None,
+               bank=None, exports=None):
     filename = scope["file"]
     retail = read_module(scope)
     directory = combined.BUILD / "embedded" / filename
+    if bank:
+        directory /= bank.name
     directory.mkdir(parents=True, exist_ok=True)
     for path in ("audit.json", "closed.elf"):
         (directory / path).unlink(missing_ok=True)
     prepared = list(inputs(scope, plan, functions, data, directory, retail))
+    if bank:
+        if filename != efx_banks.MODULE or len(prepared) != 1 or prepared[0][0].name != efx_banks.ROOT:
+            raise ValueError(f"{filename}: unexpected EFX bank allocation")
+        u, gp = prepared[0]
+        prepared = [(efx_banks.qualify(u, retail.images[0], bank, support), gp)]
     local = [u for u, _ in prepared]
     local_names = {u.name for u in local}
     if not local or len(local_names) != len(local) or combined.layout_overlaps(local):
@@ -199,6 +226,14 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
     if storage and not any(aliases.get(s, s) in storage.definitions for u in roots for s in u.references):
         selected = [u for u in selected if u is not storage]
     imports = [u for u in selected if u.name not in local_names]
+    if bank and roots:
+        if not any(u.name == bank.export for u in imports):
+            raise ValueError(f"{bank.name}: EFX link did not import its named callback")
+        if not any(u.name == "runtime" and u.definitions.get(efx_banks.COUNTER) == efx_banks.COUNTER_ADDRESS
+                   and tuple(u.parts.get(f".bss.{efx_banks.COUNTER}", ())) ==
+                   (efx_banks.COUNTER_ADDRESS, 4, None)
+                   for u in imports):
+            raise ValueError("OBJ_EFX: expected the named, checked MAIN counter")
     report = dict(file=filename, image_base=retail.base, gp=gp, objects=len(local),
                   retail_sha256=scope["file_sha256"],
                   placements=len(retail.images) if bnr_placements is None else len(bnr_placements),
@@ -236,6 +271,10 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
 
         path = directory / "closed.elf"
         report["closed_sections"] = combined.verify_sections(path, expected, input_for)
+        if exports is not None:
+            exports.update((u.name, (u, retail)) for u in roots)
+            if storage and storage in selected:
+                exports[storage.name] = (storage, Retail(retail.images, retail.base, bounds))
         if RAIN_OWNER in report["closed_objects"]:
             rain = next(u for u in roots if u.name == RAIN_OWNER)
             addr, size, _ = rain.parts[".text"]
@@ -250,7 +289,15 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
 
 
 def run(disc1_archive, disc2_archive, target=None, shared=None):
-    bnr_placements = extract_verified(disc1_archive, disc2_archive)
+    banks = {b.fog: b for b in efx_banks.BANKS} if target in (None, efx_banks.MODULE) else {}
+    witnessed = {}
+
+    def observe_fog(disc, fog_name, fog):
+        if disc == 3 and fog_name in banks:
+            witnessed[fog_name] = efx_banks.verify_fog(banks[fog_name], fog)
+
+    bnr_placements = extract_verified(disc1_archive, disc2_archive,
+                                      observe_fog=observe_fog if banks else None)
     scopes = {row["file"]: row for row in mission_scopes()}
     if target is not None and target not in scopes:
         raise ValueError(f"Unknown embedded module: {target}")
@@ -270,8 +317,49 @@ def run(disc1_archive, disc2_archive, target=None, shared=None):
     for row in combined.config("overlay_data_objects")["objects"]:
         if row["file"] in scopes:
             data[row["file"]].append(row)
-    return [run_module(scopes[f], plans[f], functions[f], data[f], support, support_gp,
-                       bnr_placements=bnr_placements.get(f))
+    if banks:
+        efx_banks.verify_tables(main, init)
+        placements = bnr_placements[efx_banks.MODULE]
+        if witnessed.keys() != banks.keys() or not banks.keys() <= {
+                row["fog"] for row in placements if row["disc"] == 3}:
+            raise ValueError("OBJ_EFX: missing authenticated callback bank context")
+
+    results, exports_by_file = {}, {}
+
+    def link_module(f):
+        if f not in results:
+            exports = exports_by_file.setdefault(f, {}) if any(b.file == f for b in banks.values()) else None
+            results[f] = run_module(scopes[f], plans[f], functions[f], data[f], support, support_gp,
+                                    bnr_placements=bnr_placements.get(f), exports=exports)
+        return results[f]
+
+    def link_efx(f):
+        directory = combined.BUILD / "embedded" / f
+        directory.mkdir(parents=True, exist_ok=True)
+        for path in ("closed.elf", "audit.json"):
+            (directory / path).unlink(missing_ok=True)
+        proofs = []
+        for bank in banks.values():
+            link_module(bank.file)
+            exports = exports_by_file[bank.file]
+            if bank.export not in exports or exports.keys() & support.keys():
+                raise ValueError(f"{bank.name}: missing or ambiguous closed EFX provider")
+            context, image = run_module(
+                scopes[f], plans[f], functions[f], data[f], support | exports,
+                support_gp | {name: 7 in relocation_kinds(u.path)
+                              for name, (u, _) in exports.items()},
+                bnr_placements=placements, bank=bank)
+            proofs.append(dict(level=bank.level, file=bank.file, fog=bank.fog, call=bank.call,
+                               export=bank.export, placed_class79=witnessed[bank.fog],
+                               linked=efx_banks.ROOT in context["closed_objects"],
+                               unresolved=context["unresolved"]))
+        report = dict(context, bank_proofs=proofs)
+        if not all(proof["linked"] for proof in proofs):
+            report.update(closed_objects=[], closed_sections={}, closed_relocations={})
+        (directory / "audit.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        return report, image
+
+    return [link_efx(f) if f == efx_banks.MODULE else link_module(f)
             for f in ([target] if target else scopes)]
 
 

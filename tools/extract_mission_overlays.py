@@ -75,7 +75,7 @@ def write_extracted(relative, payload, output_dir):
     output.write_bytes(payload)
 
 
-def extract_verified(disc1_archive=None, disc2_archive=None):
+def extract_verified(disc1_archive=None, disc2_archive=None, *, observe_fog=None):
     if (disc1_archive is None) != (disc2_archive is None):
         raise ValueError("Specify both retail mission archives or neither")
     archives = ARCHIVES if disc1_archive is None else {
@@ -117,6 +117,8 @@ def extract_verified(disc1_archive=None, disc2_archive=None):
                         raise ValueError(f"Unexpected Mode 2 sectors for {fog_name}")
                     fog = b"".join(sectors[pos + 24:pos + 2072]
                                    for pos in range(0, len(sectors), 2352))[:fog_size]
+                    if observe_fog is not None:
+                        observe_fog(disc, fog_name, fog)
                     for overlay, row in entries:
                         if overlay is None:
                             continue

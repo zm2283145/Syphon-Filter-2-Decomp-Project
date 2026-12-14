@@ -15,7 +15,7 @@ void OBJ_SND_0000(uint8_t *msg)
     extern void sf_func_8008EAB8(int32_t a, int32_t b, int32_t c, int32_t *pos);
     extern void sf_func_8008D4B8(int32_t a, int32_t b);
     extern void sf_func_8008EAE8(int32_t a, int32_t b);
-    extern void sf_func_80161850(uint8_t *info, int32_t value, int32_t kind);
+    extern void SOUNDObjInit(uint8_t *info, int32_t value, int32_t kind);
     auto inline uint8_t *ObjInfo(int16_t id)
     {
         return gameObjectsInfo + id * 76;
@@ -61,5 +61,5 @@ void OBJ_SND_0000(uint8_t *msg)
             SysPostMessage(!(info[0x24] & 2) ? 0x10 : 0x11, 5, value, value, 0, 0, 0, 0);
         }
     } else if (type == 2)
-        sf_func_80161850(info, value, kind);
+        SOUNDObjInit(info, value, kind);
 }

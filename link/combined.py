@@ -88,7 +88,8 @@ def shared_level_references(directory, uses):
               "CameraBuffer0", "CameraBuffer1", "CameraBuffer2", "CameraGlobal1", "CameraGlobal2",
               "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8", "flightState",
               "D_8011F560", "D_8011F568", "D_8011F5A4", "gLevelSpecificFinishGobjInitCallback",
-              "D_8012A16C", "D_8011F9E8", "gModelHogs", "gModelHeaders", "D_8013BF04", "D_8013BF10"}
+              "D_8012A16C", "D_8011F9E8", "gModelHogs", "gModelHeaders", "D_8013BF04", "D_8013BF10",
+              "gNPCGrenadeFrame", "gNPCGrenadeGobj", "extraObject", "skinResources"}
     title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
     for row in config("overlay_functions")["functions"]:
@@ -101,6 +102,11 @@ def shared_level_references(directory, uses):
         unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), base)
         for symbol in wanted.intersection(unit.references):
             uses[symbol].add(unit.references[symbol])
+    grenades, = uses["gNPCGrenadeGobj"]
+    skins, = uses["skinResources"]
+    if (uses["gNPCGrenadeFrame"] != {grenades + 0x78} or uses["InitBytes_8012B0BC"] != {grenades + 0x84}
+            or uses["gLevData2"] != {skins + 8}):
+        raise ValueError("Inconsistent PlayerInit storage")
     model_hog, = uses["D_8011F9E8"]
     model_anim, = uses["D_8013BF04"]
     if uses["gModelHogs"] != {model_hog + 16} or uses["D_8013BF10"] != {model_anim + 12}:
@@ -212,6 +218,9 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             uses[symbol].add(address)
     if target == "MAIN":
         shared_level_references(directory, uses)
+        import embedded
+        counter, address = embedded.efx_counter_reference(directory)
+        uses[counter].add(address)
         header, = uses["levelLoadHeader"]
         origin, = uses["D_8011FA4C"]
         if (uses["objActivationList"] != {header - 8} or uses["gameObjectsModelInfo"] != {header + 4}
@@ -1969,6 +1978,8 @@ def normalize_pickup_queue(units):
     queue = by_name["PickupObjectTake"].references["pickupNpcQueue"]
     if (setter.references["gPlayerCameraArray"] + 0x3974 != queue
             or by_name["runtime"].definitions["pickupNpcQueue"] != queue
+            or by_name["iPickupObjectTakenMsg"].references["pickupNpcQueue"] != queue
+            or by_name["runtime"].definitions["sf_gPlayer2Info"] != queue - 0x424 + 2744
             or setter.references["gPlayerInfo"] + 0x55c + 0x424 != queue + 2744):
         raise ValueError("Inconsistent pickup queue owners")
     elf = read_elf(setter.path)

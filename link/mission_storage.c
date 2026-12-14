@@ -1,13 +1,24 @@
 /* Image-specific zero-initialized mission slots; never shared across OVLs. */
 #include <stdint.h>
 
-#if defined(SF_MISSION_COLO)
+#if defined(SF_MISSION_ARENA1)
+int32_t arena1Word_8014C9A8, mRandXAFlags, mDeadGobj;
+#elif defined(SF_MISSION_COLO)
 uint32_t mColoShake[17];
 uint32_t mColoSmokeState;
 #elif defined(SF_MISSION_DISCO)
 uint32_t mDiscoState_1008;
 #elif defined(SF_MISSION_GARAGE)
 uint8_t SF2Mission_GarageFlag;
+#elif defined(SF_MISSION_HWAY)
+uint32_t mHwayLights_1DE8[5][11], mHwayPolys_2840[72][12];
+uint32_t mHwayFrames_18F8[72][3], mHwayLights_1C58[9][11], mHwayFrames_1EC8[9];
+int32_t mHwayLightId_1EF0[9], mHwayLightState_1F18[9];
+uint8_t mHwayFlag_1EC4, mHwayFlag_1EC5;
+__asm__(".globl mHwayLight_1E98\n.set mHwayLight_1E98, mHwayLights_1DE8 + 176\n"
+        ".size mHwayLight_1E98, 44\n"
+        ".globl mHwayPlayerFrame_1E9C\n.set mHwayPlayerFrame_1E9C, mHwayLights_1DE8 + 180\n"
+        ".size mHwayPlayerFrame_1E9C, 4");
 #elif defined(SF_MISSION_LABS1)
 uint32_t mLabs1Tick_258;
 int16_t mLabs1Speed_25C, mLabs1Size_25E, mLabs1Shade_260, mLabs1Value_262;
