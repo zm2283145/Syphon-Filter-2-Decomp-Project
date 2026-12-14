@@ -1804,6 +1804,27 @@ def independent_data(directory, unit, row, first, stop):
     return fragment
 
 
+def patch_storage(directory, units):
+    """Provide the excluded in-text buffer, not an additional measured unit."""
+    patch, = [u for u in units if u.name == "_Patch1"]
+    start = patch.references["_patch1Array"]
+    region, = [r for r in config("main_code_exclusions")["ranges"] if int(r["start"], 16) == start]
+    if (region["size"] != 48 or start + 48 != int(region["end"], 16)
+            or start + 48 != patch.parts[".text"][0] or region["sha256"] != digest(bytes(48))):
+        raise ValueError("Invalid _patch1Array extent")
+    source = directory / "patch_storage.o"
+    subprocess.run([*ASSEMBLER, "-o", source], check=True, input=b"""
+.data
+.globl _patch1Array
+.type _patch1Array, @object
+_patch1Array:
+    .zero 48
+.size _patch1Array, . - _patch1Array
+""")
+    part = dict(address=region["start"], size=48, target_sha256=region["sha256"])
+    return prepare({"name": "_patch1Array"}, source, {".data": part}, directory / "patch.o", start)
+
+
 def run(target, main_link=None, reverse=()):
     directory = BUILD / "combined" / target
     directory.mkdir(parents=True, exist_ok=True)
@@ -1833,6 +1854,7 @@ def run(target, main_link=None, reverse=()):
     overlay_bss = None
     if main:
         units.append(runtime_storage(directory, units))
+        units.append(patch_storage(directory, units))
     else:
         for region in config("overlay_data_scope")["confirmed_bss"]:
             if region["file"] == target + ".OVL":

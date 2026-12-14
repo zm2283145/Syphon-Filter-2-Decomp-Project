@@ -17,6 +17,13 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_patch_storage_must_end_at_patch_entry(self):
+        patch_unit = unit("_Patch1", 152, {"_patch1Array": 100})
+        region = dict(start="0x64", end="0x94", size=48, sha256=combined.digest(bytes(48)))
+        with patch.object(combined, "config", return_value={"ranges": [region]}):
+            with self.assertRaisesRegex(ValueError, "Invalid _patch1Array"):
+                combined.patch_storage(Path("."), [patch_unit])
+
     def test_dispatch_descriptors_follow_padded_names_and_exclude_scenery(self):
         header = struct.pack("<6I", 0x3C088001, 0x35080000, 0x01002809, 0, 0, 0)
         first = header + b"OBJ_GEN\0"
