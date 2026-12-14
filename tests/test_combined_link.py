@@ -16,6 +16,18 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_internal_helper_must_stay_within_export(self):
+        expr = (("op", 44), ("const", 128), ("secbase", 2))
+        exports = {1: ("caller", 2, 0), 2: ("owner", 2, 100), 3: ("next", 2, 140)}
+        routine = struct.pack("<I", 0x0C000020), [(0, 0x4A, expr)], {}, exports
+        args = "caller", routine, {"owner": 200}
+        refs = {expr: ("owner", 28, 128)}
+        self.assertIn("jal owner+28\n", combined.sdk_assembly(*args, section_refs=refs)[0])
+        exports[3] = ("next", 2, 128)
+        self.assertIsNone(combined.sdk_assembly(*args, section_refs=refs))
+        del exports[3]
+        self.assertIsNone(combined.sdk_assembly(*args, section_refs=refs))
+
     def test_switch_offsets_use_module_origin_and_compiled_table_position(self):
         row = dict(address="0x80010000", module="PADENTRY")
         table = SimpleNamespace(data=struct.pack("<I", 752),

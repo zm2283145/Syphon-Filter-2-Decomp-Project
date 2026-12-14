@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 481,320 / 834,720 | 90,650 / 106,598 |
+| MAIN | 484,048 / 834,720 | 90,650 / 106,598 |
 | Overlays | 34,148 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,082 of 3,422 report units) | 515,468 / 1,122,220 | 97,042 / 226,127 |
+| Overall (2,090 of 3,422 report units) | 518,196 / 1,122,220 | 97,042 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,22 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,856/2,467 objects (75.2%)** form a self-contained fixed-address link.
-The linked sections match 576,206 bytes on both discs: 481,416 `.text`,
+**1,864/2,474 objects (75.3%)** form a self-contained fixed-address link.
+The linked sections match 578,934 bytes on both discs: 484,144 `.text`,
 79,248 `.data`, 13,457 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,695 (73.5%) link: 1,556 functions
-and 139 data objects. All 76 relocation-free and 85 translated PsyQ objects
-in the inventory link. The remaining 65 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,696 (73.5%) link: 1,557 functions
+and 139 data objects. All 76 relocation-free and 92 translated PsyQ objects
+in the inventory link. The remaining 58 SDK manifest entries are outside
 this object count.
 
-Since `0bd58d9a`, eight existing objects and eight new SDK objects link.
+Since `2a6b83f7`, `snd_BankTransfer` and seven new SDK objects link.
+The SPU module's 96 data bytes and 80 diagnostic bytes agree with the
+compiled declarations. Calls into `_spu_init` and `_spu_FsetPCR` retain
+the original offsets within each export, not a shared module address.
+
+At `2a6b83f7`, eight existing objects and eight new SDK objects joined.
 `sprintf` and `PadInfoAct` resolve 45 and five switch entries respectively.
 The 1,584-byte private PADIF module counts once. Its original 48-byte
 data section straddles the last 16 bytes of `gPanTable` and the first
@@ -169,7 +174,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 708 unresolved names,
+There are no duplicate global definitions. Of the 707 unresolved names,
 251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -266,8 +271,8 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2467 | 1856 | 576206 | 708 | 0 | 41 |
-| INIT | 175 | 90 | 22260 | 203 | 1 | 1 |
+| MAIN | 2474 | 1864 | 578934 | 707 | 0 | 41 |
+| INIT | 175 | 90 | 22260 | 202 | 1 | 1 |
 | MENU | 109 | 29 | 3484 | 192 | 0 | 7 |
 | MOVIE | 62 | 42 | 8532 | 39 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 156 | 0 | 6 |

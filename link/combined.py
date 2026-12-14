@@ -253,11 +253,17 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
                 return None
             if 0 <= delta < len(code):
                 target = f"{name}+{delta}"
-            elif (section_refs and expr in section_refs and section_refs[expr][1:] == (0, expr[1][1])
-                  and (section_refs[expr][0], section, expr[1][1]) in exports.values()
-                  and section_refs[expr][0] in definitions):
-                target = section_refs[expr][0]
-                bindings[target] = hex(definitions[target])
+            elif section_refs and expr in section_refs:
+                symbol, addend, field = section_refs[expr]
+                if (field != expr[1][1] or symbol not in definitions or addend < 0
+                        or (symbol, section, field - addend) not in exports.values()
+                        or (addend and not any(sec == section and off is not None and off > field
+                                               for _, sec, off in exports.values()))
+                        or any(sec == section and off is not None and field - addend < off <= field
+                               for _, sec, off in exports.values())):
+                    return None
+                target = f"{symbol}+{addend}" if addend else symbol
+                bindings[symbol] = hex(definitions[symbol])
             elif (name == "VectorNormal" and start == 160 and expr[1][1] == 256 and "VectorNormalSS" in definitions
                   and ("VectorNormalSS", section, 208) in exports.values()):
                 target = "VectorNormalSS+48"
@@ -394,11 +400,7 @@ def spu_relocations(row, module, switches):
             expr = (("op", 44), ("const", offset), expr)
         refs[expr] = symbol, addend, field
 
-    if name == "SPU":
-        for symbol, section, offset in module.xdefs.values():
-            if section == 0xF003 and offset is not None:
-                bind(section, offset, symbol, 0, 0xB90 + offset)
-    elif name == "S_N2P":
+    if name == "S_N2P":
         for offset in (0, 24):
             bind(0xF003, offset, "_spu_isCalled", 16 + offset, 512 + offset)
     elif name in ("S_SCA", "S_SVA"):
@@ -708,20 +710,34 @@ def sdk_objects(directory, units):
         "_waitTime": (definitions["_spu_RQ"] - 24, 4), "_startTime": (definitions["_spu_RQ"] - 20, 4)}))
     normal_offset = normal_table_offset(lib, units)
     section_refs = {}
-    archives = {"LIBGS.LIB": gs}
+    archives = {"LIBGS.LIB": gs, "LIBSPU.LIB": modules}
     for library in ("LIBCD.LIB", "LIBAPI.LIB", "LIBGTE.LIB", "LIBGPU.LIB", "LIBETC.LIB",
                     "LIBC.LIB", "LIBPAD.LIB"):
         raw = cd if library == "LIBCD.LIB" else (lib / library).read_bytes()
         archives[library] = {m.name: m.obj for m in psyq_lib.parse_lib(raw)}
-    for library, module, symbol, size in (("LIBGS.LIB", "GS_108", "D_8010BA1C", 32),
-                                          ("LIBETC.LIB", "VSYNC", "D_8010BA6C", 16)):
+    for library, module, ranges in (
+            ("LIBGS.LIB", "GS_108", [("D_8010BA1C", 32)]),
+            ("LIBETC.LIB", "VSYNC", [("D_8010BA6C", 16)]),
+            ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
+            ("LIBSPU.LIB", "SPU", [("D_8010C194", 72), ("D_8010C1DC", 8)])):
         sections = archives[library][module].sections
         diagnostic = sections[0xF001]
-        strings, = [u for u in units if symbol in u.definitions]
-        if (diagnostic.patches or len(diagnostic.data) != size
-                or strings.parts[".rodata"] != (definitions[symbol], size, digest(diagnostic.data))):
-            raise ValueError(f"Unexpected {module} diagnostic")
-        section_refs[library, module] = {("secbase", 0xF001): (symbol, 0, len(sections[0xF002].data))}
+        if diagnostic.patches or len(diagnostic.data) != sum(size for _, size in ranges):
+            raise ValueError(f"Unexpected {module} diagnostic layout")
+        base, offset = definitions[ranges[0][0]], 0
+        refs = section_refs[library, module] = {}
+        for symbol, size in ranges:
+            owner, = [u for u in units if symbol in u.definitions]
+            expected = digest(diagnostic.data[offset:offset + size])
+            if owner.parts[".rodata"] != (base + offset, size, expected):
+                raise ValueError(f"Unexpected {module} diagnostic contents")
+            for label, address in owner.definitions.items():
+                pos = address - base
+                expr = ("secbase", 0xF001)
+                if pos:
+                    expr = (("op", 44), ("const", pos), expr)
+                refs[expr] = (label, 0, len(sections[0xF002].data) + pos)
+            offset += size
     for library, module, symbol, displacement, size in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
@@ -731,6 +747,7 @@ def sdk_objects(directory, units):
             ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
             ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
             ("LIBPAD.LIB", "PADMAIN", "_padFuncNextPort", 0, 120),
+            ("LIBSPU.LIB", "SPU", "_spu_RXX", 0, 96),
             ("LIBAPI.LIB", "COUNTER", "_ramsize", 4, 32),
             ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
             ("LIBETC.LIB", "VMODE", "D_8011CEB8", 128, 16)):
@@ -740,20 +757,18 @@ def sdk_objects(directory, units):
             sdk_data_refs(original, owner, symbol, displacement, size))
 
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
+    spu_refs = section_refs["LIBSPU.LIB", "SPU"]
+    for symbol, section, offset in modules["SPU"].xdefs.values():
+        if section == 0xF003 and definitions[symbol] != definitions["_spu_RXX"] + offset:
+            raise ValueError(f"Unexpected SPU driver field: {symbol}")
+    for offset, symbol, addend in ((640, "_spu_init", 640), (1444, "_spu_t", 0),
+                                   (2696, "_spu_FsetPCR", 88), (2736, "_spu_FsetPCR", 128),
+                                   (2776, "_spu_Fw1ts", 0)):
+        spu_refs[(("op", 44), ("const", offset), ("secbase", 0xF002))] = (symbol, addend, offset)
     for symbol, section, offset in archives["LIBPAD.LIB"]["PADMAIN"].xdefs.values():
         if section == 0xF002 and symbol in ("_padWaitRXready", "_padClrIntSio0", "_padInitSioMode"):
             expr = (("op", 44), ("const", offset), ("secbase", section))
             section_refs["LIBPAD.LIB", "PADMAIN"][expr] = (symbol, 0, offset)
-    diagnostic = gs["2D_COM1"].sections[0xF001]
-    if diagnostic.patches or len(diagnostic.data) != 48:
-        raise ValueError("Unexpected packet diagnostic layout")
-    for symbol, offset, size in (("D_8010BE54", 0, 44), ("D_8010BE80", 44, 4)):
-        owner, = [u for u in units if symbol in u.definitions]
-        if owner.parts[".rodata"] != (definitions["D_8010BE54"] + offset, size,
-                                     digest(diagnostic.data[offset:offset + size])):
-            raise ValueError("Unexpected packet diagnostic contents")
-    section_refs["LIBGS.LIB", "2D_COM1"] = {
-        ("secbase", 0xF001): ("D_8010BE54", 0, len(gs["2D_COM1"].sections[0xF002].data))}
 
     switches_by_name = {"Gssub_make_matrix": ("jtbl_8010B68C", 0, 140, 144),
                         "sprintf": ("jtbl_8010B744", 40, 180, 224),
@@ -767,7 +782,7 @@ def sdk_objects(directory, units):
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = section_refs.get((row["library"], row["module"]), {}), {}
             if row["name"] in ("GsSetFlatLight", "Gssub_make_matrix", "StSetStream", "StSetRing",
-                               "setRC2wait", "chkRC2wait"):
+                               "setRC2wait", "chkRC2wait", "_spu_init"):
                 code, patches, imports, exports = routine
                 common = {i: n for i, (n, sec, off) in exports.items()
                           if sec == 0xF006 and off is None and n in definitions}
@@ -800,7 +815,7 @@ def sdk_objects(directory, units):
                 refs = {**refs, expr: (symbol, 0, text_size + first)}
                 labels = switch_labels(row, rodata, switch_entries(owner), bias - first, origin)
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
-                    "_spu_FsetRXXa", "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
+                    "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)
             asm = sdk_assembly(row["name"], routine, definitions,
                                normal_offset if row["module"] == "MSC02" else None, refs, labels)
