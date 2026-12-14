@@ -1,5 +1,40 @@
 #include "sf/recovered.h"
 
+uint32_t mPlayerData[38], mLevelData[1589], sf_save_word_f9cc;
+uint32_t gContinueLevel[1], gLevelIsGabe[1], gLevelIsCarryover[1];
+int32_t mSaveEOLLock;
+struct {
+    struct { char name[5]; uint8_t pad[3]; uint32_t options; uint8_t rest[56]; } player[2];
+    uint8_t a, b, pad[2], flags, tail[3];
+} gMpGameInfo;
+_Static_assert(sizeof(gMpGameInfo) == 144, "main clears two players and eight settings bytes");
+__asm__(".globl gGameOptionFlags\n.set gGameOptionFlags, gMpGameInfo + 8\n.size gGameOptionFlags, 4");
+int32_t npcPos[4], sf_npc_face_direction_delta_801333b4[4];
+int16_t aimID, npcGenSlotInc, losEndPointZ;
+uint8_t npcDeathfallScreamFlag;
+uint32_t losSortedCount, losHitCount, losSectorHitCount, losWindowCount;
+SfLosHitRec losHitArray[20], *losHitsSorted[20], *losBlocker, *losWindowHits[7];
+SfLosWindow losSectorHitArray[20];
+uint8_t *losWindowArray[7];
+int32_t D_801360DC[3], losRay[2][4];
+__asm__(".globl D_80135E94\n.set D_80135E94, losSectorHitArray + 8\n.size D_80135E94, 4\n"
+        ".globl contactRayY\n.set contactRayY, losRay + 4\n.size contactRayY, 4\n"
+        ".globl contactRayZ\n.set contactRayZ, losRay + 8\n.size contactRayZ, 4\n"
+        ".globl contactDirX\n.set contactDirX, losRay + 16\n.size contactDirX, 4\n"
+        ".globl contactDirY\n.set contactDirY, losRay + 20\n.size contactDirY, 4\n"
+        ".globl contactDirZ\n.set contactDirZ, losRay + 24\n.size contactDirZ, 4");
+SfMatrixRotation32View losMatrix, inverseLosMatrix;
+
+SfAddress masterAnimTMDs, masterAnims, gHanHogFile, gHanLvlHogFile;
+SfAddress sf_level_menu_hog_header_word, sf_level_permanent_hog_word, mShadowRequestList;
+int32_t gTrackBase, gNumSectors;
+int16_t gNightVisionGobjID;
+uint32_t gNextTickAllowMsgLongText;
+uint8_t sf3_player_no_fall_flag, gDeviceDetonated, gStallLoaded, gInEOLState;
+uint8_t sf2_movie_status_bytes[4];
+struct { int32_t count; int16_t ids[8]; uint8_t banks[8]; } gLevelEOLMSounds;
+struct { int32_t count; int16_t ids[8]; uint8_t banks[8], periodic[8]; } gLevelSOLMSounds;
+
 SfAddress gCASActionDataList[149], gCASAnimDataList[185];
 SfAddress objActivationList, gLevData2;
 int16_t pointActionMoveMode;
