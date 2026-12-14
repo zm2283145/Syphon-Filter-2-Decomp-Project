@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 619,580 / 834,720 | 100,390 / 106,598 |
-| Overlays | 106,536 / 287,500 | 15,024 / 22,197 |
+| MAIN | 619,892 / 834,720 | 100,390 / 106,598 |
+| Overlays | 108,008 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,652 of 3,422 report units) | 726,116 / 1,122,220 | 115,414 / 226,127 |
+| Overall (2,657 of 3,422 report units) | 727,900 / 1,122,220 | 115,414 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -23,7 +23,7 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. The camera switch owns 20 bytes, not the following zero word.
 The 388-byte `gCASAnimSeqList` declaration and incomplete
-data units in INIT (1,930 bytes), MENU (1,168 bytes) and TITLE (1,712 bytes)
+data units in INIT (1,930 bytes), MENU (1,168 bytes) and TITLE (1,752 bytes)
 get no credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
@@ -33,15 +33,15 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,110/2,530 objects (83.4%)** link across separate fixed-address images.
-The distinct MAIN sections match 720,894 bytes on both discs: 619,676 `.text`,
+**2,111/2,530 objects (83.4%)** link across separate fixed-address images.
+The distinct MAIN sections match 721,206 bytes on both discs: 619,988 `.text`,
 85,000 `.data`, 14,133 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 1,886 (81.8%) link: 1,744 functions
+Of the original 2,306 object slots, 1,887 (81.8%) link: 1,745 functions
 and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
@@ -52,7 +52,11 @@ directly with zero addend, after checking both pairs, `PickupObjectTake`'s
 independent reference and the second player's queue 2,744 bytes later.
 The original base label does not establish camera storage.
 
-MAIN alone links 2,101 objects. Seven more functions (1,904 bytes)
+`EGSDisplayMalloc` stores its pointer in `gSortInfo`, the word after the
+return delay slot of `iEGSDisplayAnimateFromStream`. The symbol at +608
+leaves the 612-byte allocation unchanged and adds no data credit.
+
+MAIN alone links 2,102 objects. Seven more functions (1,904 bytes)
 link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
 and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
 qualify as a reference to that string.
@@ -79,7 +83,9 @@ receives credit for the callers. Neither callers nor their overlay exports
 become providers for other overlays.
 
 The 292 bytes of menu coordinates and vectors starting at `0x8010A4D0`
-link independently of the blocked interface callback table. The parent
+link independently of the blocked interface callback table. Its null
+head stays with all eleven pointers because `InterfaceAnimate` indexes
+slots 1 through 11 from that base. The parent
 gets no credit. `iAnimateMenu`'s 204-byte compiler section replaces the
 standalone four-byte `MainRdata_8010A6D4` object at offset 100, preserving
 that unit once. Its final 100 bytes and `iPlaceTargetCursor`'s 20-byte
@@ -320,8 +326,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 400 unresolved names,
-67 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 395 unresolved names,
+63 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The display uses ten draw-area packets, ten offsets and ten centers for
 five cameras across two buffers. The two eight-byte gaps remain unclaimed.
 `EGSDeviceRender` wraps the frame tick index at 100.
@@ -359,17 +365,17 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**514/855 objects (60.1%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 328 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) add 186 of 335 objects,
-not 186 additional links on the original denominator.
+**518/855 objects (60.6%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 329 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) add 189 of 335 objects,
+not 189 additional links on the original denominator.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MISSION | 22/22 | 43 | 95/145 | 11224 | 5704 |
+| MISSION | 22/22 | 43 | 98/145 | 12292 | 5704 |
 | BNR | 21/38 | 219 | 91/190 | 17488 | 1992 |
 
-One object also supplies a complete switch table, giving 187 distinct
+One object also supplies a complete switch table, giving 190 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
@@ -379,7 +385,12 @@ MENU's two compiled objective records retain 64 bytes of callbacks.
 They support `menu_05C94` and `iSetupParameters` (1,252 code bytes)
 without completing the parent data object.
 
-**328/520 objects (63.1%)** link across four independent shared-overlay
+`ModelStreamInit` uses two MAIN model headers and two HOG pointers.
+The animation root at +12 belongs to the same 40-byte record. TITLE's
+21 level entries share storage with the tally labels, and the tally
+declaration retains six relocations, including the arena name table.
+
+**329/520 objects (63.3%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
@@ -502,11 +513,11 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2110 | 720894 | 400 | 0 | 39 |
-| INIT | 175 | 147 | 46798 | 103 | 0 | 0 |
+| MAIN | 2530 | 2111 | 721206 | 395 | 0 | 39 |
+| INIT | 175 | 148 | 47202 | 97 | 0 | 0 |
 | MENU | 109 | 45 | 8960 | 128 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
-| TITLE | 156 | 58 | 12936 | 91 | 0 | 6 |
+| TITLE | 156 | 58 | 12976 | 87 | 0 | 6 |
 
 ## Reproduce the audit
 

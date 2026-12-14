@@ -25,12 +25,27 @@ class GpAccess:
 
 
 LAYOUTS = {
+    "MISSION/TRAIN.OVL": (
+        "TRAIN", {"mTrainDropRetries_1C04": (0x1C04, 4)},
+        (Access("SF2Mission_TrainHeliInit", "mTrainDropRetries_1C04", 0x8A0, (0x3C018015, 0xAC20D554)),
+         Access("iTrainHelicopterDrop_300", "mTrainDropRetries_1C04", 0x4A4, (0x3C028015, 0x8C42D554)),
+         Access("iTrainHelicopterDrop_300", "mTrainDropRetries_1C04", 0x4B4, (0x3C018015, 0xAC22D554)),
+         Access("iTrainHelicopterDrop_300", "mTrainDropRetries_1C04", 0x4E8, (0x3C018015, 0xAC20D554)))),
     "BNR/OBJ_RAIN.BNR": (
         "RAIN", {"OBJ_RAIN_D_0F80": (0xF80, 2), "OBJ_RAIN_D_0F88": (0xF88, 2)},
         (GpAccess("OBJ_RAIN_0140", "OBJ_RAIN_D_0F80", 0x144, 0x86E20F80),
          GpAccess("OBJ_RAIN_0140", "OBJ_RAIN_D_0F80", 0x160, 0xA6E30F80),
          GpAccess("OBJ_RAIN_0140", "OBJ_RAIN_D_0F88", 0x168, 0x86E30F88),
          GpAccess("OBJ_RAIN_0140", "OBJ_RAIN_D_0F88", 0x190, 0xA6E20F88))),
+    "MISSION/COLO.OVL": (
+        "COLO", {"mColoShake": (0xFD0, 68), "mColoSmokeState": (0x1018, 4)},
+        (Access("ColoInit", "mColoState_C968", 0x298, (0x3C018015, 0xAC20C968)),
+         Access("SF2Mission_ColoSmokeEffect", "mColoSmokeState", 0xF50, (0x3C018015, 0xAC20C968)),
+         Access("SF2Mission_ColoSmokeEffect", "mColoShake", 0xF74, (0x3C048015, 0x2484C920)),
+         Access("SF2Mission_ColoScheduleDispatch", "mColoShake", 0xB70, (0x3C138015, 0x2673C920)),
+         Access("SF2Mission_ColoScheduleDispatch", "mColoSmokeState", 0x90C, (0x3C028015, 0x8C42C968)),
+         Access("SF2Mission_ColoScheduleDispatch", "mColoSmokeState", 0x91C, (0x3C018015, 0xAC22C968)),
+         Access("SF2Mission_ColoScheduleDispatch", "mColoSmokeState", 0x9AC, (0x3C028015, 0x8C42C968)))),
     "MISSION/DISCO.OVL": (
         "DISCO", {"mDiscoState_1008": (0x1008, 4)},
         (Access("DiscoInit", "iDiscoFinishInit", 0xE4, (0x3C028015, 0x2442C550), local_callback=True),

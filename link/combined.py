@@ -88,7 +88,7 @@ def shared_level_references(directory, uses):
               "CameraBuffer0", "CameraBuffer1", "CameraBuffer2", "CameraGlobal1", "CameraGlobal2",
               "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8", "flightState",
               "D_8011F560", "D_8011F568", "D_8011F5A4", "gLevelSpecificFinishGobjInitCallback",
-              "D_8012A16C"}
+              "D_8012A16C", "D_8011F9E8", "gModelHogs", "gModelHeaders", "D_8013BF04", "D_8013BF10"}
     title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
     for row in config("overlay_functions")["functions"]:
@@ -101,6 +101,10 @@ def shared_level_references(directory, uses):
         unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), base)
         for symbol in wanted.intersection(unit.references):
             uses[symbol].add(unit.references[symbol])
+    model_hog, = uses["D_8011F9E8"]
+    model_anim, = uses["D_8013BF04"]
+    if uses["gModelHogs"] != {model_hog + 16} or uses["D_8013BF10"] != {model_anim + 12}:
+        raise ValueError("Inconsistent INIT model streaming storage")
     setup = config("title_mp_setup_globals_data")
     path = BUILD / "title_mp_setup_globals_data" / "movies.o"
     unit = prepare(setup, path, {".data": dict(setup, address=setup["link_address"])},
@@ -1892,13 +1896,17 @@ def declaration_fingerprint(unit, original, section, first, end):
                 continue
             name = original["symbols"][info >> 8]["name"]
             if (first not in ("D_8011CE58", "D_801422CC", "D_8014AFFC", "gCASAnimSeqList", "gLevelOverlays",
-                              "mBorderPaletteColors", "mControllerMenuEntries", "mOptionMenuEntries")
+                              "mBorderPaletteColors", "mControllerMenuEntries", "mOptionMenuEntries",
+                              "D_8014C09C", "D_8010A4A0")
                     or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
                 raise ValueError(f"Unsupported relocated declaration in {first}")
             relocations[pos] = name
             # Fingerprint only: LLD must resolve the original C pointers itself.
             struct.pack_into("<I", expected, pos, unit.references[name])
+    if first == "D_8010A4A0" and (len(expected) != 48 or expected[:4] != bytes(4)
+                                  or set(relocations) != set(range(4, 48, 4))):
+        raise ValueError("Incomplete interface callback table")
     return digest(expected), relocations
 
 
@@ -2085,7 +2093,7 @@ def run(target, main_link=None, reverse=()):
     # Only the closed subset uses fragments. Keep the full link and measured
     # inventory intact; never credit a fragment as its whole parent object.
     ranges = {
-        "MAIN": {"MainRdata_8010A4A0": [("D_8010A4D0", None)],
+        "MAIN": {"MainRdata_8010A4A0": [("D_8010A4A0", "D_8010A4D0"), ("D_8010A4D0", None)],
                   "MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainDataCASLists": [("gCASAnimSeqList", "gCASFuncList")],
@@ -2104,7 +2112,8 @@ def run(target, main_link=None, reverse=()):
                                     ("D_8014AFFC", "D_8014B03C"),
                                     ("mMenuCheatKeys", "strbufPtr")]},
         "TITLE": {"TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
-                                       ("D_8014BFD4", "D_8014C078"), ("D_8014C0C4", "D_8014C0D0")]},
+                                       ("D_8014BFD4", "D_8014C078"), ("D_8014C09C", "D_8014C0C4"),
+                                       ("D_8014C0C4", "D_8014C0D0")]},
     }[target]
     candidates = units
     if ranges:

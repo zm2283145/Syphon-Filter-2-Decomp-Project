@@ -200,6 +200,29 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "relocated declaration"):
             combined.declaration_fingerprint(owner, original, ".data", "gCASAnimSeqList", 108)
 
+    def test_title_tally_fingerprint_keeps_main_and_title_relocations(self):
+        names = ("arenaLoaded", "format", "arenaNames", "playerLoaded", "modelNames")
+        words = (0, 0, 0, 0, 20, 0, 0, 0, 40, 28)
+        destinations = (0x801565D4, 0x8014C0C4, 0x8010C8D0, 0x801565DC, 0x8015655C)
+        slots = {0: 0, 4: 1, 8: 2, 20: 3, 24: 1, 28: 4}
+        start = 0x8014C09C
+        owner = combined.Unit("TitleRdata_00008", Path("title.o"),
+                              {".rodata": (start - 4, 48, "")},
+                              {"D_8014C09C": start}, dict(zip(names, destinations)), 0)
+        original = {
+            "sections": [
+                dict(name=".rodata", data=struct.pack("<12I", 0, *words, 0)),
+                dict(name=".rel.rodata", data=b"".join(
+                    struct.pack("<II", 4 + off, index << 8 | 2) for off, index in slots.items())),
+            ],
+            "symbols": [dict(name=name) for name in names],
+        }
+        linked = tuple(destinations[slots[i * 4]] if i * 4 in slots else word
+                       for i, word in enumerate(words))
+        self.assertEqual(combined.declaration_fingerprint(
+            owner, original, ".rodata", "D_8014C09C", start + 40),
+            (combined.digest(struct.pack("<10I", *linked)), {off: names[i] for off, i in slots.items()}))
+
     def test_internal_helper_must_stay_within_export(self):
         expr = (("op", 44), ("const", 128), ("secbase", 2))
         exports = {1: ("caller", 2, 0), 2: ("owner", 2, 100), 3: ("next", 2, 140)}

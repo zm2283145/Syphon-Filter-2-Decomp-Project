@@ -103,6 +103,8 @@ __asm__(".globl D_80135E94\n.set D_80135E94, losSectorHitArray + 8\n.size D_8013
         ".globl contactDirY\n.set contactDirY, losRay + 20\n.size contactDirY, 4\n"
         ".globl contactDirZ\n.set contactDirZ, losRay + 24\n.size contactDirZ, 4");
 SfMatrixRotation32View losMatrix, inverseLosMatrix;
+/* losRevMatrix in the prototype, between the inverse and saved matrices. */
+SfMatrixRotation32View contactScratchBase;
 
 /* iEdgeValidate uses four sets of five vectors followed by validity flags. */
 struct EdgeVector { int32_t x, y, z, pad; };
@@ -264,6 +266,18 @@ struct { uint32_t savedReturn, reserved[3]; } gtePatchState;
 struct { SfAddress pattern; uint32_t reserved; char buffer[40]; } firstFileState;
 SfAddress GlobalCallback[3];
 uint16_t ssCurrentEvent, ssEventStack[10];
+SfHog D_8011F9E8;
+SfAddress gModelHogs[2];
+uint32_t gModelHeaders[2][10];
+struct {
+    uint8_t pad00[12];
+    SfAddress root;
+    uint8_t pad10[8];
+    SfAddress frames;
+    uint8_t pad1c[8];
+    SfAddress frameData;
+} D_8013BF04;
+FIELD_VIEW(D_8013BF10, D_8013BF04, 12, 4);
 SfListNode tempList[880];
 SfFileSlot gFileArray[5];
 int16_t generatorSlotID;
@@ -570,6 +584,7 @@ struct {
     int32_t count;
     int16_t *vertices[4];
 } losAnimFace, tempAnimFace;
+FIELD_VIEW(contactModeBase, losAnimFace, 8, 4);
 __asm__(".globl D_80136100\n.set D_80136100, losAnimFace + 20\n.size D_80136100, 4");
 int16_t tempAnimFaceVertices[4][4];
 uint8_t D_8011FA20[1];

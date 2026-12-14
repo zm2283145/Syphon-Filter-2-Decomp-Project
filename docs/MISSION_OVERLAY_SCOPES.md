@@ -164,6 +164,13 @@ OBJ_SCEN's two module-relative halfwords are views into the already tracked
 initialized data, not separate zero-initialized slots. Their link preserves
 the complete original data allocation and counts it once.
 
+TRAIN's helicopter initializer and drop handler share one private retry
+counter. Its checked four-byte storage is excluded from progress credit.
+
+COLO's smoke effect uses a private state word and a 68-byte camera shake
+slot, sized by the camera shake provider's record stride. Neither slot
+adds initialized-data credit or establishes closure for the COLO dispatcher.
+
 ## Additional initialized objects in round 146
 
 Fifteen source-built objects add 320 bytes across AIRBASEX, ARENA1,

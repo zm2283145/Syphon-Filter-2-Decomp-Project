@@ -1,6 +1,10 @@
 /* Level name table. Names from the prototype SYPHON.MAP; the string literals are the retail bytes, and
  * GCC places them in .rdata (or .sdata when 8 bytes or shorter) exactly as in retail. */
 
+/* TITLE's tally loader starts at the first arena name. */
+__asm__(".globl D_8010C8D0\n.set D_8010C8D0, gLevelNames + 92\n"
+        ".size D_8010C8D0, 80");
+
 char *gLevelNames[43] = {
     "COLO",
     "AIRBASE",

@@ -177,5 +177,9 @@ iEGSDisplayAnimateFromStream:
 	lw	$s0, 24($sp)
 	jr	$ra
 	addi	$sp, $sp, 44
-	nop
+	.globl	gSortInfo
+	.type	gSortInfo, @object
+gSortInfo:
+	.word	0
+	.size	gSortInfo, 4
 	.end	iEGSDisplayAnimateFromStream
