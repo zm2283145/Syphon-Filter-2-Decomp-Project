@@ -47913,6 +47913,48 @@
         "duplicate_extern_alias"
       ],
       "evidence": "SYPHON.MAP name SniperShoot (called by iPlayerShoot 0x8003EC88 in sniper mode; uses the sniper window/bone-hit records, DamageGOBJ, ParticleTracer and the weapon damage table like the PSRM prototype). Fresh C rebuilds all 2,268 retail bytes with gcc-2.7.2-psx. FORCED (3 constructs, marked in the source): an empty asm after r = -2 in the damage remap helper (keeps gcc 2.7.2 jump.c from if-converting the 1022 arm, so jump2 cross-jumps the remap sites in retail's direction: site 2 keeps its -2 and its copy joins the final site's copy, the bones-far and distance-near sites merge into site 2), an a1 register hint on the bones-hit word, a0-a2 argument hints with an empty asm use in the tracer call. Borderline natural construct: the remap test written '!=' with the -2 in the else arm. Without the remap asm: 3 differing words at 0x8004A6E8. Publisher screen: the __asm__ alias names (sfSs*) for externs that recovered.h declares with other types (e.g. gGobjArray) are flagged duplicate_extern_alias, as for NPCIQEveryFrame; the a1 bones-hit hint and the tracer argument hints were each retested and are still needed."
+    },
+    {
+      "name": "TargetShoot",
+      "scope": "main_core",
+      "address": "0x8004DDE0",
+      "size": 2808,
+      "target_sha256": "2d7ee32243804dd85142fa1296e691c3b421a423db23cadc571acb06dd3bceec",
+      "source_path": "src/recovered/sf2_target_shoot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AnimateGobjRequestShotRecoil": "0x800A09EC",
+        "CASRequestAction": "0x80042CF4",
+        "DamageGOBJ": "0x8008B484",
+        "DamageTerrain": "0x8008B140",
+        "DamageTerrainWithBulletHole": "0x8008B2A8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "NPCDoNoDamage": "0x8007BA00",
+        "TargetViewConeCheck": "0x8004EC7C",
+        "gGobjArray": "0x8011EEFC",
+        "gLevData2": "0x8011F6C4",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "gWeaponInfo": "0x8012F624",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iPlayerShoot": "0x8003EC88",
+        "iTargetGobjGetRandomNearbyPoint": "0x8004E8D8",
+        "playerWeaponActionPending": "0x8011F5F8",
+        "rand": "0x800F41F0",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "empty_asm_barrier",
+        "register_hint",
+        "no_op_cast",
+        "single_use_temporary",
+        "empty_asm_use",
+        "duplicate_extern_alias"
+      ],
+      "evidence": "SYPHON.MAP name TargetShoot (called by iPlayerShoot 0x8003EC88 and other shot handlers; same structure as SF1/SF3 TargetShoot: recoil, weapon lookup, TargetViewConeCheck, blocker damage, distance damage with 1022 = -2, hit roll against rand, shot streak). Fresh C rebuilds all 2,808 retail bytes with gcc-2.7.2-psx. FORCED (marked in the source): an empty asm in the near-damage remap helper of the first distance site; at the second distance site the iPlayerShoot recipe ($2 register hint on r, two (int16_t) casts on the damage loads, an explicit int16 temporary and an empty asm use of d); a second extern alias of playerWeaponActionPending for the last streak update (gcc 2.7.2 jump2 would cross-jump the two identical streak updates). Borderline natural constructs: every zero return except the state-15 one written 'goto done' (keeps the state-15 return block as the only v0 = 0 block, as in retail), the near arm's 'goto unhurt' into the far arm's -2 block, the far test written '!='. Dropping the alias: 9 differing lines; dropping the $2 hint: 8."
     }
   ]
 }
