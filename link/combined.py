@@ -83,7 +83,9 @@ def shared_level_references(directory, uses):
               "InitArray_8013BB10", "InitArray_8013BB40", "npcData_8013490C", "npcSlots_801340D4",
               "animationResources", "initBuffer_8012A1D4", "InitGlobal_8012A1D4", "alternateOptions",
               "CameraBuffer0", "CameraBuffer1", "CameraBuffer2", "CameraGlobal1", "CameraGlobal2",
-              "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8"}
+              "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8", "flightState",
+              "D_8011F560", "D_8011F568", "D_8011F5A4", "gLevelSpecificFinishGobjInitCallback",
+              "D_8012A16C"}
     title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
     for row in config("overlay_functions")["functions"]:
@@ -111,6 +113,9 @@ def shared_level_references(directory, uses):
     sounds, = uses["gObjectSoundTable"]
     if uses["InitGlobal_8012C7D8"] != {sounds + 92} or uses["D_8012C7D8"] != {sounds + 92}:
         raise ValueError("Inconsistent shared target record")
+    packets, = uses["scrimPackets"]
+    if uses["D_8012A16C"] != {packets + 13 * 32} or uses["animationResources"] != {packets + 13 * 40}:
+        raise ValueError("Inconsistent scrim packet and rectangle pools")
     objectives, = uses["mLevelObjectives"]
     if (uses["gTextureAnimations"] != {objectives + 0x34C}
             or uses["D_801282CC"] != {objectives + 0x34C + 8 * 92}
@@ -144,7 +149,8 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             raise ValueError("Unexpected MAIN loader or BSS layout")
         movies, = uses["gMovieStartSector"]
         cue, = uses["TheCue"]
-        if (uses["gMovieEndSector"] != {movies + 27 * 4} or uses["gMoveRequests"] != {movies + 54 * 4}
+        if (uses["gStallName"] != {movies - 16} or uses["gMovieEndSector"] != {movies + 27 * 4}
+                or uses["gMoveRequests"] != {movies + 54 * 4}
                 or uses["sf_xa_sector_header"] != {cue + 256} or uses["gChannelStatus"] != {cue + 320}):
             raise ValueError("Unexpected movie sector or XA buffer layout")
         fog, = uses["fogHeader"]
@@ -309,6 +315,7 @@ def inputs(target):
                                 "-include", ROOT / row["source_path"], "-include", ROOT / "link/field_view.h",
                                 "-x", "c", "-c", "-", "-o", path], input=fields.encode(), check=True)
             view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
+                    "MainRdataBarRGB": "bar_view", "MainSdata_8011F04C": "camera_view",
                     "MainDataEdgeGrabSound": "target_view",
                     "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
                     "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",

@@ -4,3 +4,5 @@ _Static_assert(__builtin_offsetof(MultiTexture, field2) + sizeof(MultiTexture) =
 __asm__(".globl gHwayTexture_8011468C\n"
         ".set gHwayTexture_8011468C, gMultiTextures + 20\n"
         ".size gHwayTexture_8011468C, 4");
+#include "field_view.h"
+FIELD_VIEW(flareTextures, gMultiTextures, 32, 4);

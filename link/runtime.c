@@ -1,4 +1,17 @@
 #include "sf/recovered.h"
+#include "field_view.h"
+
+int32_t mLastTickAddedObjectives, mNextTickAllowMsgIncompleteObjectives;
+uint8_t gLevelAlerted, gAddingObjectiveViaQuip;
+int16_t gSneakFailObjID, msggameDamageSenderID;
+uint8_t gNotKilledByMovingObject, NPCEndActivationFlag;
+int32_t gPlayerArmor, gPlayerHitpoints;
+uint8_t sf_sys_demo_flag_8011F684;
+SfAddress gStallCallback;
+int16_t gStallTicks;
+char gStallName[16];
+int32_t D_8011F560, D_8011F568;
+SfAddress D_8011F5A4, gLevelSpecificFinishGobjInitCallback;
 
 struct {
     int32_t count, state[8], subCount, indices[10];
@@ -143,6 +156,8 @@ int32_t lensFlareLimitX[4], lensFlareLimitY[4];
 int32_t gCameraOriginalProjections[5];
 uint32_t CameraBuffer0[4][0x8c / 4], CameraBuffer1[20][0x144 / 4];
 int32_t CameraGlobal1, CameraGlobal2, CameraGlobal3;
+int32_t mFadeGobjID, mStartCamID;
+uint8_t mFadeCameraFlag;
 SfGsMatrixWords32 gCameraOriginalMatrices[5];
 struct { int32_t type, port, value, count; } mVibInstr[6];
 struct { uint32_t words[10]; int32_t used; } mSpareSprite[42];
@@ -294,6 +309,7 @@ SfAddress DSTACK[32];
 int32_t PSDCNT, GsLIGHT_MODE;
 int16_t GsORGOFSX, GsORGOFSY;
 uint32_t scrimPackets[13][8];
+SfRectangleWords8View D_8012A16C[13];
 SfAddress gCameraList[2], gOutPacket[2];
 __asm__(".globl sf2_packet_area_current\n.set sf2_packet_area_current, gOutPacket + 4\n"
         ".size sf2_packet_area_current, 4");
@@ -407,6 +423,7 @@ struct {
 /* GameSysLevelStop clears both records; SetupMultiplayer indexes the second. */
 SfPlayerInfoLocked gPlayerInfo[2];
 _Static_assert(sizeof(gPlayerInfo[0]) == 0x55c, "player record stride");
+FIELD_VIEW(flightState, gPlayerInfo, 0x398, 2);
 __asm__(".globl sf_gPlayer2Info\n.set sf_gPlayer2Info, gPlayerInfo + 0x55c\n"
         ".size sf_gPlayer2Info, 0x55c\n"
         ".globl pickupPlayerQueue\n.set pickupPlayerQueue, gPlayerInfo + 0x424\n.size pickupPlayerQueue, 76");
@@ -501,6 +518,9 @@ struct {
     uint8_t pada0[320];
 } scrimViewSlot[5];
 _Static_assert(sizeof(scrimViewSlot) == 0x960, "camera pool ends at display callbacks");
+FIELD_VIEW(cameraSector, scrimViewSlot, 416, 2);
+FIELD_VIEW(specialContact, scrimViewSlot, 418, 2);
+FIELD_VIEW(sf2_pause_second_camera, scrimViewSlot, 1440, 480);
 /* EGSDisplayStopLevel clears flags and word_a0 on camera 3. */
 __asm__(".globl resetFlags\n.set resetFlags, scrimViewSlot + 1446\n.size resetFlags, 2\n"
         ".globl resetWord\n.set resetWord, scrimViewSlot + 1600\n.size resetWord, 4");

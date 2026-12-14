@@ -1,0 +1,5 @@
+#include "field_view.h"
+
+FIELD_VIEW(D_8010A494, mBarRGB, 4, 4);
+FIELD_VIEW(D_8010A498, mBarRGB, 8, 4);
+FIELD_VIEW(D_8010A49C, mBarRGB, 12, 4);

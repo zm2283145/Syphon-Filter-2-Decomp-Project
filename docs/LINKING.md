@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 612,880 / 834,720 | 100,270 / 106,598 |
-| Overlays | 96,124 / 287,500 | 15,024 / 22,197 |
+| Overlays | 99,932 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,615 of 3,422 report units) | 709,004 / 1,122,220 | 115,294 / 226,127 |
+| Overall (2,623 of 3,422 report units) | 712,812 / 1,122,220 | 115,294 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -297,8 +297,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 440 unresolved names,
-95 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 412 unresolved names,
+71 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -333,26 +333,33 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**490/855 objects (57.3%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 314 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) add 176 of 335 objects,
-not 176 additional links on the original denominator.
+**498/855 objects (58.2%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 319 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) add 179 of 335 objects,
+not 179 additional links on the original denominator.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MISSION | 22/22 | 43 | 87/145 | 9260 | 5704 |
+| MISSION | 22/22 | 43 | 90/145 | 9404 | 5704 |
 | BNR | 21/38 | 38 | 89/190 | 17324 | 1992 |
 
-One object also supplies a complete switch table, giving 177 distinct
+One object also supplies a complete switch table, giving 180 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 43 complete modules.
 
-**314/520 objects (60.4%)** link across four independent shared-overlay
+**319/520 objects (61.3%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
+
+Five INIT functions (3,664 bytes) use MAIN's world-loader state, level
+completion callback slot and camera fields. The scrim setup writes 13
+eight-byte rectangles between the 13 draw packets and the animation
+array. The camera relocation named `D_80121D4C` actually points to
+`D_8011F04C + 8` in US retail. Three mission functions (144 bytes)
+also link against the shared callback slot.
 
 INIT's camera and target dependencies account for 13 more functions
 (5,220 bytes). `SYSCameraInit` clears four 140-byte frame records,
@@ -460,8 +467,8 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2100 | 713682 | 440 | 0 | 39 |
-| INIT | 175 | 140 | 42754 | 133 | 0 | 0 |
+| MAIN | 2530 | 2100 | 713682 | 412 | 0 | 39 |
+| INIT | 175 | 145 | 46418 | 112 | 0 | 0 |
 | MENU | 109 | 43 | 7644 | 134 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 53 | 9948 | 117 | 0 | 6 |
