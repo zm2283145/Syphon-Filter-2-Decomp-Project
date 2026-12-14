@@ -118,14 +118,13 @@ def inputs(target):
                 table = rdata_matches(rdata_bytes(path.with_suffix(".elf")), row["rdata_sha256"])
                 if not table:
                     raise ValueError(f"Stale switch table: {row['name']}")
-                if row["name"] == "MovementGobjReset":
+                if row["name"] in ("MovementGobjReset", "PlayerEdgeGrabCASAnimCB"):
                     owner, = [o for o in config("main_data_objects")["objects"]
-                              if o["name"] == "MainRdataJtbl_8010A7DC"]
-                    if (owner["address"] != row["rdata_address"] or len(table) != 24
-                            or owner["size"] != 20 or table[20:] != bytes(4)
-                            or digest(table[:20]) != owner["target_sha256"]):
-                        raise ValueError("Unexpected MovementGobjReset switch extent")
-                    table = table[:20]
+                              if o["name"].startswith("MainRdataJtbl_") and o["address"] == row["rdata_address"]]
+                    if (owner["size"] != len(table) - 4 or table[-4:] != bytes(4)
+                            or digest(table[:-4]) != owner["target_sha256"]):
+                        raise ValueError(f"Unexpected switch extent: {row['name']}")
+                    table = table[:-4]
                 parts[".rodata"] = dict(address=row["rdata_address"], size=len(table),
                                         target_sha256=digest(table))
             yield row, path, parts
@@ -163,7 +162,7 @@ def inputs(target):
             yield row, path, {section: dict(row, address=row["link_address"])}
 
 
-def sdk_assembly(name, routine, definitions, normal_offset=None):
+def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=None, labels=None):
     """Translate supported PsyQ patch expressions without inspecting a retail image."""
     code, patches, imports, exports = routine
     origin = [(sec, off) for sym, sec, off in exports.values() if sym == name and off is not None]
@@ -191,6 +190,12 @@ def sdk_assembly(name, routine, definitions, normal_offset=None):
                 bindings["VectorNormalSS"] = hex(definitions["VectorNormalSS"])
             else:
                 return None
+        elif section_refs and expr in section_refs and kind in (0x52, 0x54):
+            symbol, addend, original = section_refs[expr]
+            if symbol not in definitions or word & 0xFFFF != (0 if kind == 0x52 else original):
+                return None
+            bindings[symbol] = hex(definitions[symbol])
+            target = f"{symbol}+{addend}" if addend else symbol
         elif (name == "VectorNormalSS" and normal_offset is not None and kind in (0x52, 0x54)
               and expr == (("op", 44), ("const", 20), ("secbase", 0xF003))):
             if word & 0xFFFF != (0 if kind == 0x52 else 0x2C4):
@@ -226,12 +231,16 @@ def sdk_assembly(name, routine, definitions, normal_offset=None):
             line = f"lui ${rt}, %hi({target})"
         elif kind == 0x54 and op == 9:
             line = f"addiu ${rt}, ${rs}, %lo({target})"
-        elif kind == 0x54 and op in (33, 35, 43):
-            mnemonic = {33: "lh", 35: "lw", 43: "sw"}[op]
+        elif kind == 0x54 and op in (33, 35, 37, 43):
+            mnemonic = {33: "lh", 35: "lw", 37: "lhu", 43: "sw"}[op]
             line = f"{mnemonic} ${rt}, %lo({target})(${rs})"
         else:
             return None
         lines[offset // 4] = line
+    for offset, label in (labels or {}).items():
+        if offset & 3 or not 0 <= offset < len(code) or not re.fullmatch(r"L_[0-9A-F]{8}", label):
+            raise ValueError(f"Invalid SDK switch target in {name}")
+        lines[offset // 4] = f".globl {label}\n{label}:\n" + lines[offset // 4]
     header = [".text", ".set noreorder", ".set noat", ".option pic0",
               f".globl {name}", f".type {name}, @function", f"{name}:"]
     return "\n".join(header + lines + [f".size {name}, .-{name}", ""]), bindings
@@ -248,6 +257,59 @@ def normal_table_offset(lib, units):
             or array.count(table.data) != 1 or owner.references):
         raise ValueError("Unverified MSC02 normalization table")
     return array.index(table.data)
+
+
+def spu_data(directory, units, modules):
+    """Use the original unrelocated SDK pitch data, not a pointer-shaped halfword pair."""
+    init, pitch = modules["S_INI"], modules["S_N2P"]
+    section, offset = next((s, a) for n, s, a in init.xdefs.values() if n == "_spu_isCalled")
+    first, second = init.sections[section], pitch.sections[0xF003]
+    payload = first.data[offset:] + second.data
+    owner, = [u for u in units if u.name == "MainData_8011E444"]
+    if (first.patches or second.patches or len(first.data) - offset != 16 or len(second.data) != 288
+            or digest(payload) != owner.parts[".data"][2]):
+        raise ValueError("Unexpected LIBSPU pitch table")
+    asm = ".data\n.globl _spu_isCalled\n_spu_isCalled:\n" + "".join(
+        f".word {word:#x}\n" for word, in struct.iter_unpack("<I", payload))
+    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                    "-x", "assembler", "-c", "-", "-o", owner.path], input=asm.encode(), check=True)
+    row, = [r for r in config("main_data_objects")["objects"] if r["name"] == owner.name]
+    units[units.index(owner)] = prepare(row, owner.path, {".data": row}, owner.path, 0)
+
+
+def spu_relocations(row, module, switches):
+    """Map section expressions and jump targets using the original LIBSPU records."""
+    refs, labels = {}, {}
+    name = row["module"]
+
+    def bind(section, offset, symbol, addend, field):
+        expr = ("secbase", section)
+        if offset:
+            expr = (("op", 44), ("const", offset), expr)
+        refs[expr] = symbol, addend, field
+
+    if name == "SPU":
+        for symbol, section, offset in module.xdefs.values():
+            if section == 0xF003 and offset is not None:
+                bind(section, offset, symbol, 0, 0xB90 + offset)
+    elif name == "S_N2P":
+        for offset in (0, 24):
+            bind(0xF003, offset, "_spu_isCalled", 16 + offset, 512 + offset)
+    elif name in ("S_SCA", "S_SVA"):
+        table = module.sections[0xF001]
+        bias = 64 if name == "S_SVA" else 0
+        if len(table.data) != 64 or len(table.patches) != (14 if bias else 16):
+            raise ValueError(f"Invalid switch extent: {name}")
+        for offset in (0, 32):
+            bind(0xF001, offset, "jtbl_8010C114", bias + offset, row["size"] + offset)
+        for offset, kind, expr in table.patches:
+            delta, = struct.unpack_from("<I", table.data, offset)
+            label = f"L_{int(row['address'], 16) + delta:08X}"
+            if (kind != 0x10 or expr != (("op", 44), ("const", delta), ("secbase", 0xF002))
+                    or switches.get(12 + bias + offset) != label):
+                raise ValueError(f"Unexpected {name} jump table destination")
+            labels[delta] = label
+    return refs, labels
 
 
 def sdk_objects(directory, units):
@@ -275,26 +337,36 @@ def sdk_objects(directory, units):
         struct.pack_into("<H", data, 16, 1)
         path.write_bytes(data)
         result.append(prepare(row, path, {".text": row}, path, 0))
+    spu = (lib / "LIBSPU.LIB").read_bytes()
+    modules = {m.name: m.obj for m in psyq_lib.parse_lib(spu)}
+    spu_data(directory, units, modules)
+    switch_owner, = [u for u in units if u.name == "MainRdata_8010C108"]
+    elf = read_elf(switch_owner.path)
+    reloc, = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
+    switches = {off: elf["symbols"][info >> 8]["name"]
+                for off, info in struct.iter_unpack("<II", reloc["data"]) if info & 255 == 2}
     definitions = {n: a for u in units + result for n, a in u.definitions.items()}
     # The SPU module's common declaration is a 20-byte NOBITS object.
     # SpuSetKey references the base; _SpuSetAnyVoice uses the base - 392.
-    spu = (lib / "LIBSPU.LIB").read_bytes()
-    module, = [m for m in psyq_lib.parse_lib(spu) if m.name == "SPU"]
-    common, = [(i, sec) for i, (n, sec, off) in module.obj.xdefs.items()
-               if n == "_spu_RQ" and off is None and module.obj.sections[sec].name == ".bss"]
+    common, = [(i, sec) for i, (n, sec, off) in modules["SPU"].xdefs.items()
+               if n == "_spu_RQ" and off is None and modules["SPU"].sections[sec].name == ".bss"]
     if spu.count(struct.pack("<BHHIB", 48, *common, 20, 7) + b"_spu_RQ") != 1:
         raise ValueError("Unexpected SPU request storage")
     definitions["_spu_RQ"] = 0x8014210C  # expected input binding; runtime.c supplies the definition
     normal_offset = normal_table_offset(lib, units)
-    # Translate the owner of the shared normalization helper before its caller.
-    pending.sort(key=lambda row: row["name"] == "VectorNormal")
+    # Translate the shared normalization and pitch helpers before their callers.
+    pending.sort(key=lambda row: row["name"] in ("VectorNormal", "SpuSetVoiceAttr"))
     unsupported = []
     for row in pending:
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
+            refs, labels = {}, {}
+            if row["library"] == "LIBSPU.LIB" and row["name"] in (
+                    "_spu_FsetRXXa", "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
+                refs, labels = spu_relocations(row, modules[row["module"]], switches)
             asm = sdk_assembly(row["name"], routine, definitions,
-                               normal_offset if row["module"] == "MSC02" else None)
+                               normal_offset if row["module"] == "MSC02" else None, refs, labels)
         if not asm:
             unsupported.append(row["name"])
             continue

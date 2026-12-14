@@ -68,6 +68,14 @@ class CombinedLinkTests(unittest.TestCase):
         asm, _ = combined.sdk_assembly("entry", routine, {"state": 80})
         self.assertIn("addiu $2, $2, %lo(state+8)\nsw $3, %lo(state+8)($2)", asm)
 
+    def test_sdk_switch_labels_must_land_on_real_instructions(self):
+        routine = (bytes(8), [], {}, {1: ("entry", 2, 0)})
+        asm, _ = combined.sdk_assembly("entry", routine, {}, labels={4: "L_80010004"})
+        self.assertIn(".word 0x0\n.globl L_80010004\nL_80010004:\n.word 0x0", asm)
+        for offset in (2, 8):
+            with self.assertRaisesRegex(ValueError, "switch target"):
+                combined.sdk_assembly("entry", routine, {}, labels={offset: "L_80010004"})
+
     def test_only_whole_units_of_the_correct_kind_count(self):
         image = b"abcdefgh"
         plan = [dict(address=100 + i, name=str(i), kind="data", size=4,

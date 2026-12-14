@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 344,720 / 834,720 | 87,778 / 106,598 |
+| MAIN | 355,892 / 834,720 | 88,498 / 106,598 |
 | Overlays | 15,168 / 287,500 | 5,544 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,566 of 3,422 report units) | 359,888 / 1,122,220 | 93,322 / 226,127 |
+| Overall (1,593 of 3,422 report units) | 371,060 / 1,122,220 | 94,042 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -20,21 +20,31 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. A 24-byte compiler table covers a complete 20-byte MAIN
 unit but only four bytes of its neighbor. Those four bytes and the
-16 and 364 bytes inside larger INIT and TITLE tables get no credit.
+60 bytes of `MainRdata_8010BD78`, 16 bytes of INIT and 364 bytes of
+TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,450/2,410 objects (60.2%)** form a self-contained fixed-address link.
-The linked sections match 434,986 bytes on both discs: 344,816 `.text`,
-75,672 `.data`, 12,413 `.rodata` and 2,085 `.sdata`. These are physical
+**1,476/2,414 objects (61.1%)** form a self-contained fixed-address link.
+The linked sections match 446,938 bytes on both discs: 355,988 `.text`,
+75,976 `.data`, 12,889 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 source objects, 1,346 (58.4%) link: 1,216 functions
-and 130 data objects. All 76 relocation-free and 28 translated PsyQ exports
-in the inventory link. The remaining 122 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,368 (59.3%) link: 1,236 functions
+and 132 data objects. All 76 relocation-free and 32 translated PsyQ exports
+in the inventory link. The remaining 118 SDK manifest entries are outside
 this object count.
 
-Since `bc2c3dba`, 77 more MAIN and four more INIT objects link on unchanged
+Since `1a7b9297`, 22 existing MAIN slots and four newly measured SDK
+exports joined the link. `SpuSetCommonAttr` and `SpuSetVoiceAttr` now
+define all 30 jump targets from their original PsyQ switch relocations.
+The combined link uses the final 16 bytes of `S_INI` and the 288-byte
+`S_N2P` data section for the existing `MainData_8011E444` slot. The SDK
+has no relocation at offset 40: the apparent `L_800E8000` reference in
+the individual C match is packed pitch data, not a code dependency.
+This resolves `snd_FinishVoiceAllocation` and `SysPlaySong`.
+
+At `1a7b9297`, 77 more MAIN and four more INIT objects linked on unchanged
 inventories. `ParticleStart` uses the pointer in the second `gMultiTextures`
 descriptor. `link/texture_view.c` exports that field from the compiled C
 table, whose three pointer relocations resolve to real texture arrays.
@@ -67,7 +77,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 1,095 unresolved names,
+There are no duplicate global definitions. Of the 1,062 unresolved names,
 536 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -79,8 +89,8 @@ camera pool holds five 480-byte records before the display callbacks;
 `EGSDisplaySortFogScrim` independently names the mode field at +24
 used as an alternate base by `HMDInitOT`. `iCmnFileWeaponTable` limits
 the item table to 34 records of 36 bytes, ending at the teleport queue.
-`NPCKill` uses the +16 view. There are also 42
-overlapping read-only section pairs, including 17 identical table ranges
+`NPCKill` uses the +16 view. There are also 41
+overlapping read-only section pairs, including 18 identical table ranges
 emitted by both a function and a separate data object.
 
 The `c4ca8abb` update linked 80 more MAIN objects on the same inventory.
@@ -118,11 +128,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2410 | 1450 | 434986 | 1095 | 0 | 42 |
-| INIT | 175 | 53 | 10836 | 326 | 1 | 1 |
-| MENU | 109 | 27 | 3184 | 220 | 0 | 7 |
+| MAIN | 2414 | 1476 | 446938 | 1062 | 0 | 41 |
+| INIT | 175 | 53 | 10836 | 325 | 1 | 1 |
+| MENU | 109 | 27 | 3184 | 218 | 0 | 7 |
 | MOVIE | 32 | 6 | 4344 | 90 | 0 | 1 |
-| TITLE | 156 | 17 | 2728 | 222 | 2 | 6 |
+| TITLE | 156 | 17 | 2728 | 220 | 2 | 6 |
 
 ## Reproduce the audit
 
