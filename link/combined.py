@@ -1804,6 +1804,45 @@ def independent_data(directory, unit, row, first, stop):
     return fragment
 
 
+def pickup_queue_refs(elf, symbol):
+    pairs = [(sec["name"], offset, info & 255)
+             for sec in elf["sections"] if sec["type"] == 9
+             for offset, info in struct.iter_unpack("<II", sec["data"]) if info >> 8 == symbol]
+    if pairs != [(".rel.text", 136, 5), (".rel.text", 140, 6),
+                 (".rel.text", 160, 5), (".rel.text", 164, 6)]:
+        raise ValueError("Unexpected pickup queue relocations")
+    text, = [s for s in elf["sections"] if s["name"] == ".text"]
+    if any(struct.unpack_from("<II", text["data"], offset) != (0x3C080000, 0x25083974)
+           for _, offset, kind in pairs if kind == 5):
+        raise ValueError("Unexpected pickup queue addend")
+    return [offset for _, offset, kind in pairs if kind == 6]
+
+
+def normalize_pickup_queue(units):
+    """PickupObjectSet and PickupObjectTake use the same NPC and second-player queues."""
+    by_name = {u.name: u for u in units}
+    setter = by_name["PickupObjectSet"]
+    queue = by_name["PickupObjectTake"].references["pickupNpcQueue"]
+    if (setter.references["gPlayerCameraArray"] + 0x3974 != queue
+            or by_name["runtime"].definitions["pickupNpcQueue"] != queue
+            or setter.references["gPlayerInfo"] + 0x55c + 0x424 != queue + 2744):
+        raise ValueError("Inconsistent pickup queue owners")
+    elf = read_elf(setter.path)
+    symbol, = [i for i, s in enumerate(elf["symbols"]) if not s["section"] and s["name"] == "gPlayerCameraArray"]
+    offsets = pickup_queue_refs(elf, symbol)
+    data = bytearray(setter.path.read_bytes())
+    shoff, = struct.unpack_from("<I", data, 32)
+    stride, = struct.unpack_from("<H", data, 46)
+    text, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".text"]
+    start, = struct.unpack_from("<I", data, shoff + text * stride + 16)
+    for offset in offsets:
+        struct.pack_into("<H", data, start + offset, 0)
+    setter.path.write_bytes(data)
+    rename_symbols(setter.path, {"gPlayerCameraArray": "pickupNpcQueue"})
+    del setter.references["gPlayerCameraArray"]
+    setter.references["pickupNpcQueue"] = queue
+
+
 def patch_storage(directory, units):
     """Provide the excluded in-text buffer, not an additional measured unit."""
     patch, = [u for u in units if u.name == "_Patch1"]
@@ -1855,6 +1894,7 @@ def run(target, main_link=None, reverse=()):
     if main:
         units.append(runtime_storage(directory, units))
         units.append(patch_storage(directory, units))
+        normalize_pickup_queue(units)
     else:
         for region in config("overlay_data_scope")["confirmed_bss"]:
             if region["file"] == target + ".OVL":

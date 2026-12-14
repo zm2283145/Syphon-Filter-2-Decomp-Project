@@ -17,6 +17,22 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_pickup_retarget_requires_both_original_pairs(self):
+        text = bytearray(256)
+        rels = bytearray()
+        elf = {"sections": [dict(name=".text", type=1, data=text),
+                            dict(name=".rel.text", type=9, data=rels)]}
+        for offset in (136, 160):
+            struct.pack_into("<II", text, offset, 0x3C080000, 0x25083974)
+            rels.extend(struct.pack("<IIII", offset, 0x105, offset + 4, 0x106))
+        self.assertEqual(combined.pickup_queue_refs(elf, 1), [140, 164])
+        text[164] ^= 1
+        with self.assertRaisesRegex(ValueError, "addend"):
+            combined.pickup_queue_refs(elf, 1)
+        del rels[-8:]
+        with self.assertRaisesRegex(ValueError, "relocations"):
+            combined.pickup_queue_refs(elf, 1)
+
     def test_patch_storage_must_end_at_patch_entry(self):
         patch_unit = unit("_Patch1", 152, {"_patch1Array": 100})
         region = dict(start="0x64", end="0x94", size=48, sha256=combined.digest(bytes(48)))
