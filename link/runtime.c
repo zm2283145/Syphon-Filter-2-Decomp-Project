@@ -48,6 +48,7 @@ struct {
 _Static_assert(sizeof(gMpGameInfo) == 144, "main clears two players and eight settings bytes");
 __asm__(".globl gGameOptionFlags\n.set gGameOptionFlags, gMpGameInfo + 8\n.size gGameOptionFlags, 4");
 int32_t npcPos[4], sf_npc_face_direction_delta_801333b4[4];
+int32_t D_801333D4[4], D_801333E4[4];
 uint32_t npcSlots_801340D4[5];
 int16_t aimID, npcGenSlotInc, losEndPointZ;
 uint8_t npcDeathfallScreamFlag;
@@ -326,6 +327,7 @@ _Static_assert(sizeof(sysMsgQueue) == 2804, "message queue count and 100 entries
 __asm__(".globl sf2_sys_messages\n.set sf2_sys_messages, sysMsgQueue + 4\n"
         ".size sf2_sys_messages, 2800");
 SfAddress exeTickTimerList;
+uint32_t fogHeader[144];
 struct {
     SfAddress callback;
     int32_t ticks, argument;
@@ -384,6 +386,11 @@ struct PointSource {
     uint8_t *object;
 } gPointSourceArray[10];
 _Static_assert(sizeof(struct PointSource) == 44, "point-source stride");
+_Static_assert(__builtin_offsetof(struct PointSource, position) == 16, "light coordinates");
+__asm__(".globl D_801205DC\n.set D_801205DC, gPointSourceArray + 4\n.size D_801205DC, 4\n"
+        ".globl D_801205E8\n.set D_801205E8, gPointSourceArray + 16\n.size D_801205E8, 6\n"
+        ".globl D_80120608\n.set D_80120608, gPointSourceArray + 48\n.size D_80120608, 4\n"
+        ".globl D_80120614\n.set D_80120614, gPointSourceArray + 60\n.size D_80120614, 6");
 __asm__(".globl D_80120604\n.set D_80120604, gPointSourceArray + 44\n"
         ".size D_80120604, 44");
 
@@ -401,6 +408,8 @@ struct {
     int32_t recoil;
     uint8_t tail[24];
 } mAnimateAimListInfo[7];
+SfLosMatrix mElectrocuteSaved14, mElectrocuteSaved6, mElectrocuteSaved12;
+SfLosMatrix mElectrocuteCurrent14, mElectrocuteCurrent6, mElectrocuteCurrent12;
 _Static_assert(sizeof(mAnimateAimListInfo[0]) == 100, "AnimateInit slot stride");
 
 struct {
@@ -438,6 +447,9 @@ struct {
     uint8_t pada0[320];
 } scrimViewSlot[5];
 _Static_assert(sizeof(scrimViewSlot) == 0x960, "camera pool ends at display callbacks");
+/* EGSDisplayStopLevel clears flags and word_a0 on camera 3. */
+__asm__(".globl resetFlags\n.set resetFlags, scrimViewSlot + 1446\n.size resetFlags, 2\n"
+        ".globl resetWord\n.set resetWord, scrimViewSlot + 1600\n.size resetWord, 4");
 __asm__(".globl scrimViewMode\n.set scrimViewMode, scrimViewSlot + 24\n"
         ".size scrimViewMode, 4");
 __asm__(".globl scrimProjection\n.set scrimProjection, scrimViewSlot + 4\n.size scrimProjection, 2\n"

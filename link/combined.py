@@ -111,6 +111,9 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         if (uses["gMovieEndSector"] != {movies + 27 * 4} or uses["gMoveRequests"] != {movies + 54 * 4}
                 or uses["sf_xa_sector_header"] != {cue + 256} or uses["gChannelStatus"] != {cue + 320}):
             raise ValueError("Unexpected movie sector or XA buffer layout")
+        fog, = uses["fogHeader"]
+        if uses["exeTickTimerArray"] != {fog + 144 * 4}:
+            raise ValueError("Unexpected fog header extent")
         # LevelLoadHMD loads 165 names at index 0 and 20 more at index 165.
         names, = [u for u in units if u.name == "MainDataAnimFiles"]
         sections = read_elf(names.path)["sections"]
