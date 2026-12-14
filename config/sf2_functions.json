@@ -47870,6 +47870,49 @@
         "shaping_local"
       ],
       "evidence": "MAIN 0x800B4BE4, 2884 bytes; SYPHON.MAP (disc4 prototype) names GameCameraCollide at 0x800AF7E8 between iFaceCollisionFirstPass_Camera (0x800AF2C0) and iCollisionGetIntersectSphere2FacePlane (0x800B0324), the same neighbours as retail: iFaceCollisionFirstPass_Camera 0x800B46BC+1320 ends at 0x800B4BE4 and iCollisionGetIntersectSphere2FacePlane starts at 0x800B5728 = 0x800B4BE4+2884 (whole allocation). Callees GTEMath_VectorNormal, iCollisionSetUpBox, iFaceCollisionFirstPass_Camera, iCollisionGetIntersectSphere2Face, iCollisionSwap, iFaceCollisionClearOutTempProximityBits by MAP name. C authored from the SF2 retail code following SF1's matched twin func_80021230; rebuilds all 2884 bytes under plain gcc-2.7.2-psx with --expand-div; no register hints or inline asm."
+    },
+    {
+      "name": "SniperShoot",
+      "scope": "main_core",
+      "address": "0x8004A264",
+      "size": 2268,
+      "target_sha256": "d874b67719e8c0e045b0c599153cd80db3dfb58df333a87a9f319ef9c071ec48",
+      "source_path": "src/recovered/sf2_sniper_shoot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AnimateGobjRequestShotRecoil": "0x800A09EC",
+        "D_8011F610": "0x8011F610",
+        "DamageExplosion": "0x8008C478",
+        "DamageGOBJ": "0x8008B484",
+        "DamageGasCloud": "0x8008C8E8",
+        "DamageTerrainWithBulletHole": "0x8008B2A8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "NPCRecordPlayerSighting": "0x8007AD34",
+        "NPCSound": "0x800787E4",
+        "ParticleGrenadeLauncher": "0x800714C8",
+        "ParticleHitWall": "0x80071AA4",
+        "ParticleTearGasLauncher": "0x8007147C",
+        "ParticleTracer": "0x8006EFE0",
+        "gGobjArray": "0x8011EEFC",
+        "gLevData2": "0x8011F6C4",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "losBlocker": "0x8011F930",
+        "npcWeaponInfo": "0x8012F638",
+        "playerWeaponActionPending": "0x8011F5F8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "sniperMultiplayerMode": "0x8012A544",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "empty_asm_barrier",
+        "register_hint",
+        "empty_asm_use",
+        "duplicate_extern_alias"
+      ],
+      "evidence": "SYPHON.MAP name SniperShoot (called by iPlayerShoot 0x8003EC88 in sniper mode; uses the sniper window/bone-hit records, DamageGOBJ, ParticleTracer and the weapon damage table like the PSRM prototype). Fresh C rebuilds all 2,268 retail bytes with gcc-2.7.2-psx. FORCED (3 constructs, marked in the source): an empty asm after r = -2 in the damage remap helper (keeps gcc 2.7.2 jump.c from if-converting the 1022 arm, so jump2 cross-jumps the remap sites in retail's direction: site 2 keeps its -2 and its copy joins the final site's copy, the bones-far and distance-near sites merge into site 2), an a1 register hint on the bones-hit word, a0-a2 argument hints with an empty asm use in the tracer call. Borderline natural construct: the remap test written '!=' with the -2 in the else arm. Without the remap asm: 3 differing words at 0x8004A6E8. Publisher screen: the __asm__ alias names (sfSs*) for externs that recovered.h declares with other types (e.g. gGobjArray) are flagged duplicate_extern_alias, as for NPCIQEveryFrame; the a1 bones-hit hint and the tracer argument hints were each retested and are still needed."
     }
   ]
 }
