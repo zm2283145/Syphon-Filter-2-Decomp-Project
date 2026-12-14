@@ -287,11 +287,12 @@ def inputs(target):
         for manifest in sorted((ROOT / "config").glob(pattern)):
             row = config(manifest.stem)
             path = BUILD / manifest.stem / ("mModes.o" if row["name"] == "mModes" else "movies.o")
-            if row["name"] == "mMpPlayerEntries":
-                path = BUILD / "combined" / target / "player.o"
+            view = {"mMpPlayerEntries": "player", "titleQueryNamerState": "query"}.get(row["name"])
+            if view:
+                path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                                 "-ffreestanding", "-I", ROOT / "include", "-include", ROOT / row["source_path"],
-                                "-c", ROOT / "link/title_player_view.c", "-o", path], check=True)
+                                "-c", ROOT / "link" / f"title_{view}_view.c", "-o", path], check=True)
             if row["name"] == "mTitleModeMovies":
                 # One tracked allocation: descriptors and startup pointers,
                 # then the two small-data pointers in the same object.

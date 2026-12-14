@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 612,536 / 834,720 | 100,270 / 106,598 |
-| Overlays | 83,524 / 287,500 | 15,024 / 22,197 |
+| Overlays | 84,540 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,576 of 3,422 report units) | 696,060 / 1,122,220 | 115,294 / 226,127 |
+| Overall (2,579 of 3,422 report units) | 697,076 / 1,122,220 | 115,294 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -324,8 +324,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**453/855 objects (53.0%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory still has 279 linked objects. The
+**456/855 objects (53.3%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 282 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) add 174 of 335 objects,
 not 174 additional links on the original denominator.
 
@@ -340,8 +340,12 @@ MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 42 complete modules.
 
-**279/520 objects (53.7%)** link across four independent shared-overlay
-subsets. At `5041fc39`, compiling declarations separately added 22 INIT functions,
+**282/520 objects (54.2%)** link across four independent shared-overlay
+subsets. TITLE's compiled query and namer fields and runtime string slots
+support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
+These views add no storage or data credit.
+
+At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
 `mMpModelFilenames` table. INIT's level and texture names resolve through
 original pointer relocations to compiled strings. The 92-byte
@@ -434,7 +438,7 @@ the core and shared images only.
 | INIT | 175 | 114 | 34374 | 157 | 0 | 1 |
 | MENU | 109 | 37 | 5708 | 173 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
-| TITLE | 156 | 50 | 8932 | 144 | 0 | 6 |
+| TITLE | 156 | 53 | 9948 | 117 | 0 | 6 |
 
 ## Reproduce the audit
 

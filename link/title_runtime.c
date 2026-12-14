@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "field_view.h"
 
 uint8_t mFileList[15][40];
 uint8_t mFilenameLetters[8][4];
@@ -25,6 +26,29 @@ uint8_t *mData;
 char mMpScoreString[32], mMpTimeString[32], mMpSfxString[32];
 char mMpMusicString[32], mMpVoiceString[32], mMpPlayerHandicapString[2][20];
 char *mMpPlayerHStrings[44], *mMpMainHStrings[20], *mStrings[126];
+FIELD_VIEW(mMpOffString, mStrings, 0x10, 4);
+FIELD_VIEW(D_80158684, mStrings, 0x14, 4);
+FIELD_VIEW(D_8015868C, mStrings, 0x1c, 4);
+FIELD_VIEW(D_80158690, mStrings, 0x20, 4);
+FIELD_VIEW(D_80158694, mStrings, 0x24, 4);
+FIELD_VIEW(D_80158698, mStrings, 0x28, 4);
+FIELD_VIEW(mMpLockedString, mStrings, 0x2c, 4);
+FIELD_VIEW(D_8015873C, mStrings, 0xcc, 4);
+FIELD_VIEW(D_80158758, mStrings, 0xe8, 4);
+FIELD_VIEW(titleMpPlayerSource, mStrings, 0xf4, 4);
+FIELD_VIEW(D_80158780, mStrings, 0x110, 4);
+FIELD_VIEW(D_801587AC, mStrings, 0x13c, 8);
+FIELD_VIEW(D_801587D4, mStrings, 0x164, 4);
+FIELD_VIEW(D_801587D8, mStrings, 0x168, 4);
+FIELD_VIEW(D_801587DC, mStrings, 0x16c, 4);
+FIELD_VIEW(D_801587EC, mStrings, 0x17c, 4);
+FIELD_VIEW(D_801587F0, mStrings, 0x180, 4);
+FIELD_VIEW(D_801587F4, mStrings, 0x184, 4);
+FIELD_VIEW(D_80158804, mStrings, 0x194, 4);
+FIELD_VIEW(D_80158808, mStrings, 0x198, 4);
+FIELD_VIEW(D_8015880C, mStrings, 0x19c, 4);
+FIELD_VIEW(tallyStatsHeading, mStrings, 0x1e8, 8);
+FIELD_VIEW(mSettingsFile, mStrings, 0x1f4, 4);
 __asm__(".globl playerNameString\n.set playerNameString, mStrings + 0x108\n"
         ".size playerNameString, 4");
 __asm__(".globl mCardErrorArray\n.set mCardErrorArray, mStrings + 0x144\n.size mCardErrorArray, 4\n"
