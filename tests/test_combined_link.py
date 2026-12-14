@@ -270,6 +270,22 @@ class CombinedLinkTests(unittest.TestCase):
             audit["objects_by_name"]["word"]["parts"] = {".bss.word": (100, 4, "")}
             self.assertFalse(completion.linked_units(audit, image, {}))
 
+    def test_movie_switch_requires_local_declarations_not_main_imports(self):
+        image = b"abcdefghijkl"
+        plan = [dict(file="BIN/MOVIE.OVL", file_offset=0, name="table", kind="data", size=12,
+                     recovered=True, target_sha256=combined.digest(image))]
+        left, right = "MovieRdata_00008.D_80142158", "MovieRdata_00008.D_801422CC"
+        audit = dict(target="MOVIE", image_base=100, closed_objects=["callback"],
+                     support_objects=[left, "main"], objects_by_name={
+                         "callback": dict(parts={".rodata": (104, 4, "")}),
+                         left: dict(parts={".rodata": (100, 4, "")}),
+                         right: dict(parts={".rodata": (108, 4, "")}),
+                         "main": dict(parts={".rodata": (108, 4, "")})})
+        with patch.object(completion, "expected_overlay_units", return_value=plan):
+            self.assertFalse(completion.linked_units(audit, image, {}))
+            audit["support_objects"].append(right)
+            self.assertEqual(completion.linked_units(audit, image, {}), {"table"})
+
     def test_category_membership_does_not_multiply_link_credit(self):
         def row(name):
             return dict(name=name, measures=dict(total_code="8", matched_code="8"),

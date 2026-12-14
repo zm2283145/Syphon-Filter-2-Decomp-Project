@@ -467,8 +467,18 @@ def movie_card_refs(module, obj, definitions):
         raise ValueError(f"Unexpected {module} BSS")
     if module == "LIBMCRD":
         for offset, symbol, addend in [(32, "mcSyncCommand", 0), (36, "mcSyncResult", 0),
-                                       (48, "mcState", 0), (116, "mcState", 68)]:
+                                       (48, "mcState", 0), (52, "mcState", 4),
+                                       (68, "mcState", 20), (116, "mcState", 68)]:
             bind(".bss", offset, symbol, addend, original + offset)
+        for offset in (4, 8, 12, 16):
+            bind(".data", offset, f"D_{movie_sdk.BASE + 0x5584 + offset:08X}", 0, 0x1E30 + offset)
+        for offset in (0, 252, 292, 328, 372, 420, 456, 552, 644):
+            bind(".rdata", offset, f"D_{movie_sdk.BASE + 0x80 + offset:08X}", 0, 0x1BA0 + offset)
+        for offset, symbol, origin in ((280, "MemCardExistCallback", 280), (1152, "MemCardAcceptCallback", 1152),
+                                       (2476, "MemCardReadData", 2292), (2976, "MemCardWriteData", 2792),
+                                       (6716, "MemCardUnformat", 6536), (6800, "MemCardUnformat", 6536),
+                                       (6972, "MemCardUnformat", 6536)):
+            bind(".text", offset, symbol, offset - origin, offset)
     else:
         for offset in range(0, size, 4):
             bind(".bss", offset, "cardEvents" if module == "BIOS" else "cardUserState", offset, original + offset)
@@ -516,6 +526,29 @@ def movie_decoder_refs(modules, units):
     return refs
 
 
+def movie_card_labels(obj, units):
+    owner, = [u for u in units if u.name == "MovieRdata_00008"]
+    entries = switch_entries(owner)
+    table = obj.sections[0xF001]
+    if len(table.data) != 656 or len(table.patches) != 97:
+        raise ValueError("Unexpected MOVIE card tables")
+    labels = {"MemCardUnformat": {}, "MemCardReadFile": {}, "MemCardWriteFile": {}}
+    for offset in (6716, 6972):
+        labels["MemCardUnformat"][offset - 6536] = f"L_{movie_sdk.text_address('LIBMCRD', offset):08X}"
+    for offset, kind, expr in table.patches:
+        if offset < 456:
+            continue  # The C callback emits its own switch.
+        target, = struct.unpack_from("<I", table.data, offset)
+        name, origin = ("MemCardReadFile", 3292) if offset < 552 else ("MemCardWriteFile", 3892)
+        address = movie_sdk.text_address("LIBMCRD", target)
+        symbol = entries[offset + 0x80 - 8]
+        if (kind != 16 or expr != (("op", 44), ("const", target), ("secbase", 0xF002))
+                or not origin <= target < origin + 600 or owner.references[symbol] != address):
+            raise ValueError("Invalid MOVIE card switch target")
+        labels[name][target - origin] = f"L_{address:08X}"
+    return labels
+
+
 def movie_exports(directory, lib, table, units):
     manifest = config("movie_sdk")
     overlay, = [o for o in config("overlay_code_scope")["overlays"] if o["name"] == "MOVIE"]
@@ -529,6 +562,7 @@ def movie_exports(directory, lib, table, units):
     definitions = {n: a for u in units for n, a in u.definitions.items()}
     definitions.update({r["symbol"]: movie_sdk.BASE + int(r["offset"], 16) for r in rows})
     refs = {m: movie_card_refs(m, modules[m], definitions) for m in ("BIOS", "USERFUNC", "LIBMCRD")}
+    labels = movie_card_labels(modules["LIBMCRD"], units)
     for module, bindings in movie_decoder_refs(modules, units).items():
         refs.setdefault(module, {}).update(bindings)
     patch = modules["PATCH"]
@@ -546,8 +580,18 @@ def movie_exports(directory, lib, table, units):
     result, pending = [], []
     for row in rows:
         name, offset = row["symbol"], int(row["offset"], 16)
-        archive, module, pos, lo, _, _ = next(r for r in movie_sdk.RANGES if name in r[5].split())
+        archive, module, pos, lo, hi, _ = next(r for r in movie_sdk.RANGES if name in r[5].split())
         routine = table.get((archive, module, name))
+        if module == "LIBMCRD" and name in ("MemCardExist", "MemCardAccept", "MemCardUnformat"):
+            code, patches, imports, exports = routine
+            size = hi - lo
+            if name == "MemCardUnformat":
+                if code[size:] != bytes(8) or any(o >= size for o, _, _ in patches):
+                    raise ValueError("Unexpected MOVIE card alignment")
+            elif (size != 104 or code[size-8:size] != bytes.fromhex("0800e00300000000")
+                  or definitions[name + "Callback"] != movie_sdk.text_address(module, hi)):
+                raise ValueError("Unexpected MOVIE card callback boundary")
+            routine = code[:size], [p for p in patches if p[0] < size], imports, exports
         if module == "PATCH" and name == "private_prefix":
             if row["size"] != 152 or lo + offset != pos:
                 raise ValueError("Unexpected card patch prefix")
@@ -563,8 +607,8 @@ def movie_exports(directory, lib, table, units):
         if not routine[1]:
             result.append(plain_export(directory, len(result), entry, routine[0]))
             continue
-        asm = sdk_assembly(name, routine, definitions, section_refs=refs.get(module),
-                           text_end=1680 if module == "LIBPRESS" else None)
+        asm = sdk_assembly(name, routine, definitions, section_refs=refs.get(module), labels=labels.get(name),
+                           text_end={"LIBPRESS": 1680, "LIBMCRD": 7064}.get(module))
         if not asm:
             pending.append(name)
             continue
@@ -1616,7 +1660,7 @@ def declaration_fingerprint(unit, original, section, first, end):
             if pos >= len(expected) or pos + 4 <= 0:
                 continue
             name = original["symbols"][info >> 8]["name"]
-            if (first != "D_8011CE58" or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
+            if (first not in ("D_8011CE58", "D_801422CC") or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
                 raise ValueError(f"Unsupported relocated declaration in {first}")
             relocations[pos] = name
@@ -1743,7 +1787,7 @@ def run(target, main_link=None):
                                        ("D_8011CFBC", None)],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         if not main:
-            ranges = {"MovieRdata_00008": [("D_80142180", "D_801421D0"), ("D_80142460", "D_80142480")]}
+            ranges = {"MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)]}
         rows = {row["name"]: row for row in config("main_data_objects" if main else "overlay_data_objects")["objects"]}
         candidates = []
         for u in units:
