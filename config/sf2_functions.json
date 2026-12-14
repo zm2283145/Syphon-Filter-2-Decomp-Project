@@ -48226,6 +48226,64 @@
         "duplicate_extern_alias"
       ],
       "evidence": "January SYPHON.MAP names ParticleTracer before ParticleHitGobj with the same span. Both US discs place it between ParticleUpdateTaser and sf_func_8006F870. Matcher F's C uses local typed aliases and an empty scheduler barrier before the light calculation to keep the shift after the two rand calls."
+    },
+    {
+      "name": "SortEMDs",
+      "scope": "main_core",
+      "address": "0x8001C828",
+      "size": 2376,
+      "target_sha256": "fb5d31011a13e65399b62ec2c826f555ec496c93291bea9002a9fce9fd94b1bd",
+      "source_path": "src/recovered/sf2_sort_emds.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo,gFlashlightList,gFlashEffect,gEGSIdentityMatrix,gOtbl,gTerrainFog,gObjectFog,gTerrSectorCount,gPointSourceCount,gFogFlag,D_8011EC7C,D_8011ECBC,D_801205DC,D_80120608,D_801205E8,D_80120614"
+      ],
+      "linker_symbols": {
+        "_gp": "0x8011EC64",
+        "gSysInfo": "0x8012B02C",
+        "gFlashlightList": "0x8011EC90",
+        "gFlashEffect": "0x8011EC9C",
+        "EGSDisplayGetPointSector": "0x80016cac",
+        "gEGSIdentityMatrix": "0x8010C3B4",
+        "EGSDisplaySetupGTE": "0x8001084C",
+        "EGSFrameGetPosition": "0x80025004",
+        "gOtbl": "0x80120510",
+        "gTerrainFog": "0x8011EC84",
+        "gObjectFog": "0x8011EC80",
+        "iFogEnd": "0x8001C7F8",
+        "SortDamage": "0x8001C758",
+        "gTerrSectorCount": "0x8011f660",
+        "EGSDisplayRunAnimatedLights": "0x8001029C",
+        "EGSDisplayOnScreen": "0x8001AA5C",
+        "gPointSourceCount": "0x8011ECF4",
+        "gGabeInCamera": "0x8011F504",
+        "gFogFlag": "0x8011EC78",
+        "EGSDisplaySectorOnScreen": "0x80020714",
+        "iegsDisplay_8001D98C": "0x8001D358",
+        "func_8001DA48": "0x8001DA48",
+        "D_8011EC7C": "0x8011EC7C",
+        "D_8011ECBC": "0x8011ECBC",
+        "D_8011EDB1": "0x8011EDB1",
+        "D_8011EDB4": "0x8011EDB4",
+        "D_801205DC": "0x801205DC",
+        "D_801205E8": "0x801205E8",
+        "D_80120608": "0x80120608",
+        "D_80120614": "0x80120614"
+      },
+      "forced_match": [
+        "duplicate_extern_alias",
+        "single_use_temporary",
+        "empty_asm_barrier",
+        "duplicate_asm_input",
+        "register_clobber"
+      ],
+      "sf2_prototype_address": "0x8001C37C",
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Standalone assembler fill follows the symbol. The retail gFlashIntensity data begins at 0x8001D170."
+      },
+      "evidence": "SYPHON.MAP places SortEMDs between iFogEnd and gFlashIntensity. On both US discs the sole direct entry is iEGSDisplaySort at 0x8001331C with no interior entry. Matcher G's sector sorter uses a tied projection load and unsigned comparison rather than a second maxDist spill."
     }
   ]
 }
