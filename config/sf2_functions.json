@@ -47915,6 +47915,69 @@
         "duplicate_extern_alias"
       ],
       "evidence": "SYPHON.MAP name. Port of SF3 SortHMDs (SF3 0x80019C10, exact on claude/sf3-match-main f8447029) to SF2 offsets; SF2 differences from the disassembly: no SetDrawMove/AddPrim texture block, owner->info[920], GsSetFlatLight light D_8010C214, and the bit-0-clear DoSortHMD call runs on the scratchpad stack inside one asm block (SF_SCRATCHPAD_ASM_CALL4) followed by the ASPSX load-delay nop (SF_LOAD_DELAY). gcc-2.7.2-psx, -G8, --expand-div, --dont-force-G0, --absolute-externs for the lui-addressed globals. FORCED: single-use falloff temporary, dead 'index = 0' init, fogStart reused as both loop indexes, single-use 'odd' temporary for the DoSortHMD bit test, second min helper shape SfMinI, __asm__ alias names (gGobjArray, gOtbl, mEGSHMDAnimationFinishedCallback, SniperModeHasScope). The plain forms give 3,816 bytes with 3 instructions scheduled differently (odd) / see SF3 notes round 26-27 for the shared constructs."
+    },
+    {
+      "name": "NPCLosCheck",
+      "scope": "main_core",
+      "address": "0x80084868",
+      "size": 8152,
+      "target_sha256": "5112f06aec38b194076bdfbbcbc3791694d7aee4f420fad5c646deea3d20b137",
+      "source_path": "src/recovered/sf2_npc_los_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gMultiPlayerFlag,gameObjectsInfo,gExeTick,gGobjArray,gLevData2,losSortedCount,gLevelGameObjCount,mLosOverride,D_8011F1C8,losHitsSorted"
+      ],
+      "linker_symbols": {
+        "D_8011F188": "0x8011F188",
+        "D_8011F1C8": "0x8011F1C8",
+        "D_8011F845": "0x8011F845",
+        "D_8011F860": "0x8011F860",
+        "D_8011F880": "0x8011F880",
+        "D_8011F8B4": "0x8011F8B4",
+        "D_8011F8D4": "0x8011F8D4",
+        "EGSDisplayHMDInActiveSector": "0x800192B8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GetSortOrder": "0x80084828",
+        "HMDLOSLoop": "0x80098408",
+        "NPCDeactivateGenerated": "0x80080E14",
+        "NPCProcessLos": "0x80084768",
+        "NPCSetLOSFirstSeen": "0x8007BBE8",
+        "SysPlaySong": "0x8008D21C",
+        "_LOSPoint2Point": "0x800570A0",
+        "_LOSPointAlongDirection": "0x80057480",
+        "camera": "0x8011F770",
+        "func_800836D8": "0x800836D8",
+        "func_80084354": "0x80084354",
+        "gExeTick": "0x8011F604",
+        "gGobjArray": "0x8011EEFC",
+        "gLevData2": "0x8011F6C4",
+        "gLevelGameObjCount": "0x8011F564",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gameObjectsInfo": "0x8011EEF8",
+        "losHitsSorted": "0x801357FC",
+        "losSortedCount": "0x8011F940",
+        "mLosOverride": "0x801348CC",
+        "npcGetActive": "0x80077DA4",
+        "npcRequestKneel": "0x80079D50",
+        "npcRequestKneelRelease": "0x80079E7C",
+        "npcVisibilityDistance": "0x8011F86C",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "register_hint",
+        "register_hint",
+        "constant_local",
+        "variable_reuse",
+        "single_use_temporary",
+        "single_use_temporary",
+        "single_use_temporary",
+        "duplicate_extern_alias"
+      ],
+      "evidence": "SYPHON.MAP name; callers link 0x80084868. Structure from SF1's NPCLosCheck (npc.c) with SF2's additions written from the disassembly (five npcGetActive calls, NPCProcessLos, multiplayer branches, GetSortOrder, NPCDeactivateGenerated, kneel-target check). Fresh C rebuilds all 8,152 retail bytes with gcc-2.7.2-psx, -G8, --dont-force-G0 and --absolute-externs for the lui-addressed globals; NPCLosUpdateOtherStuff runs inside SF_SCRATCHPAD_ASM_CALL1 (its t-register clobbers are why reload uses s3). FORCED: register hints self $18 / target $20 (plain locals: global-alloc priority puts the loop giv above self and last above target), a constant local for the three reloaded -1s, self reused as the other player's pointer in the phase>0 camera pick, single-use temporaries in the bit-test helper (as NPCIQEveryFrame), __asm__ alias names (gGobjArray, gameObjectsInfo). Borderline: block-local k in the found-hit loop, inline helpers lcPos/lcDir/lcSPos/lcHitId/lcIsPlayerId, the 20-byte LOS window struct."
     }
   ]
 }
