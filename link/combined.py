@@ -233,6 +233,8 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
     """Translate supported PsyQ patch expressions without inspecting a retail image."""
     code, patches, imports, exports = routine
     origin = [(sec, off) for sym, sec, off in exports.values() if sym == name and off is not None]
+    if name == "LIBPAD_PADIF_text" and not any(sec == 0xF002 for _, sec, _ in exports.values()):
+        origin = [(0xF002, 0)]
     if len(origin) != 1 or not re.fullmatch(r"[a-zA-Z_]\w*", name):
         return None
     (section, start), = origin
@@ -361,22 +363,23 @@ def spu_data(directory, units, modules):
     units[units.index(owner)] = prepare(row, owner.path, {".data": row}, owner.path, 0)
 
 
-def switch_entries(owner):
+def switch_entries(owner, section=".rodata"):
     elf = read_elf(owner.path)
-    reloc, = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
+    reloc, = [s for s in elf["sections"] if s["name"] == ".rel" + section]
     return {off: elf["symbols"][info >> 8]["name"]
             for off, info in struct.iter_unpack("<II", reloc["data"]) if info & 255 == 2}
 
 
-def switch_labels(row, table, switches, base):
+def switch_labels(row, table, switches, base, origin=0):
     labels = {}
     for offset, kind, expr in table.patches:
         delta, = struct.unpack_from("<I", table.data, offset)
-        label = f"L_{int(row['address'], 16) + delta:08X}"
-        if (kind != 0x10 or expr != (("op", 44), ("const", delta), ("secbase", 0xF002))
+        label = f"L_{int(row['address'], 16) + delta - origin:08X}"
+        expected = (("op", 44), ("const", delta), ("secbase", 0xF002)) if delta else ("secbase", 0xF002)
+        if (kind != 0x10 or expr != expected
                 or switches.get(base + offset) != label):
             raise ValueError(f"Unexpected {row['module']} jump table destination")
-        labels[delta] = label
+        labels[delta - origin] = label
     return labels
 
 
@@ -520,6 +523,13 @@ def sdk_data_refs(module, owner, symbol, displacement, size):
         origin = exports["GEnv"]
         if exports["_qin"] != origin + size:
             raise ValueError("Unexpected graphics environment extent")
+    elif symbol == "_padFuncNextPort":
+        origin = 8
+        if len(data.data) != origin + size or ("_padFuncNextPort", 0xF003, origin) not in module.xdefs.values():
+            raise ValueError("Unexpected PADMAIN data layout")
+        for name, section, offset in module.xdefs.values():
+            if section == 0xF003 and owner.definitions[name] != owner.definitions[symbol] + offset - origin:
+                raise ValueError(f"Unexpected PADMAIN field: {name}")
     elif symbol == "CD_intstr":
         base, = [off for n, sec, off in module.xdefs.values() if n == symbol and sec == 0xF003]
         origin = base + displacement
@@ -602,6 +612,33 @@ def bios_refs(module, units, definitions):
     return refs
 
 
+def padif_assembly(row, module, units, definitions):
+    """PADIF has one private text section with five C callback pointers."""
+    text, data = module.sections[0xF002], module.sections[0xF003]
+    pan, = [u for u in units if "gPanTable" in u.definitions]
+    callbacks, = [u for u in units if "padIntFunc" in u.definitions]
+    pan_bytes, = [s["data"] for s in read_elf(pan.path)["sections"] if s["name"] == ".data"]
+    callback_bytes, = [s["data"] for s in read_elf(callbacks.path)["sections"] if s["name"] == ".data"]
+    if (row["symbol"] != ".text" or len(text.data) != row["size"] or len(data.data) != 48
+            or ("padIntFunc", 0xF003, 16) not in module.xdefs.values()
+            or pan.parts[".data"][0] != definitions["gPanTable"] or len(pan_bytes) != 768
+            or definitions["gPanTable"] + 768 != definitions["padIntFunc"]
+            or callbacks.parts[".data"][0] != definitions["padIntFunc"]
+            or pan_bytes[-16:] != data.data[:16] or callback_bytes[20:32] != data.data[36:]
+            or sorted(off for off, _, _ in data.patches) != list(range(16, 36, 4))
+            or any(callback_bytes[:20])):
+        raise ValueError("Unexpected PADIF allocation")
+    labels = switch_labels(row, data, switch_entries(callbacks, ".data"), -16)
+    refs = {}
+    for off in range(0, 16, 4):
+        expr = ("secbase", 0xF003)
+        if off:
+            expr = (("op", 44), ("const", off), expr)
+        refs[expr] = ("gPanTable", 752 + off, len(text.data) + off)
+    routine = text.data, text.patches, module.xrefs, module.xdefs
+    return sdk_assembly(row["name"], routine, definitions, section_refs=refs, labels=labels)
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -672,7 +709,8 @@ def sdk_objects(directory, units):
     normal_offset = normal_table_offset(lib, units)
     section_refs = {}
     archives = {"LIBGS.LIB": gs}
-    for library in ("LIBCD.LIB", "LIBAPI.LIB", "LIBGTE.LIB", "LIBGPU.LIB", "LIBETC.LIB"):
+    for library in ("LIBCD.LIB", "LIBAPI.LIB", "LIBGTE.LIB", "LIBGPU.LIB", "LIBETC.LIB",
+                    "LIBC.LIB", "LIBPAD.LIB"):
         raw = cd if library == "LIBCD.LIB" else (lib / library).read_bytes()
         archives[library] = {m.name: m.obj for m in psyq_lib.parse_lib(raw)}
     for library, module, symbol, size in (("LIBGS.LIB", "GS_108", "D_8010BA1C", 32),
@@ -691,6 +729,8 @@ def sdk_objects(directory, units):
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32),
             ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
+            ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
+            ("LIBPAD.LIB", "PADMAIN", "_padFuncNextPort", 0, 120),
             ("LIBAPI.LIB", "COUNTER", "_ramsize", 4, 32),
             ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
             ("LIBETC.LIB", "VMODE", "D_8011CEB8", 128, 16)):
@@ -700,6 +740,10 @@ def sdk_objects(directory, units):
             sdk_data_refs(original, owner, symbol, displacement, size))
 
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
+    for symbol, section, offset in archives["LIBPAD.LIB"]["PADMAIN"].xdefs.values():
+        if section == 0xF002 and symbol in ("_padWaitRXready", "_padClrIntSio0", "_padInitSioMode"):
+            expr = (("op", 44), ("const", offset), ("secbase", section))
+            section_refs["LIBPAD.LIB", "PADMAIN"][expr] = (symbol, 0, offset)
     diagnostic = gs["2D_COM1"].sections[0xF001]
     if diagnostic.patches or len(diagnostic.data) != 48:
         raise ValueError("Unexpected packet diagnostic layout")
@@ -711,7 +755,13 @@ def sdk_objects(directory, units):
     section_refs["LIBGS.LIB", "2D_COM1"] = {
         ("secbase", 0xF001): ("D_8010BE54", 0, len(gs["2D_COM1"].sections[0xF002].data))}
 
+    switches_by_name = {"Gssub_make_matrix": ("jtbl_8010B68C", 0, 140, 144),
+                        "sprintf": ("jtbl_8010B744", 40, 180, 224),
+                        "PadInfoAct": ("jtbl_8010BAEC", 0, 20, 32)}
+
     def translate(row):
+        if row["name"] == "LIBPAD_PADIF_text":
+            return padif_assembly(row, archives["LIBPAD.LIB"]["PADIF"], units, definitions)
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
@@ -726,14 +776,29 @@ def sdk_objects(directory, units):
                 if row["name"] == "GsSetFlatLight" and set(common.values()) != {"GsLIGHTWSMATRIX", "_LC"}:
                     raise ValueError("Unexpected GS_107 common symbols")
                 routine = code, patches, imports | common, exports
-            if row["name"] == "Gssub_make_matrix":
-                matrix = gs["GS_123"].sections[0xF001]
-                owner, = [u for u in units if "jtbl_8010B68C" in u.definitions]
-                if (owner.parts[".rodata"][1] != 140 or len(matrix.data) != 144 or any(matrix.data[140:])
-                        or sorted(off for off, _, _ in matrix.patches) != list(range(0, 140, 4))):
-                    raise ValueError("Unexpected GS matrix switch extent")
-                refs = {("secbase", 0xF001): ("jtbl_8010B68C", 0, len(code))}
-                labels = switch_labels(row, matrix, switch_entries(owner), 0)
+            if row["name"] in switches_by_name:
+                symbol, first, size, extent = switches_by_name[row["name"]]
+                module = archives[row["library"]][row["module"]]
+                rodata = module.sections[0xF001]
+                owner, = [u for u in units if symbol in u.definitions]
+                base, length, _ = owner.parts[".rodata"]
+                bias = owner.definitions[symbol] - base
+                if (not 0 <= bias <= length - size or len(rodata.data) != extent or any(rodata.data[first + size:])
+                        or sorted(off for off, _, _ in rodata.patches) != list(range(first, first + size, 4))):
+                    raise ValueError(f"Unexpected switch extent: {symbol}")
+                origin, = [off for name, sec, off in module.xdefs.values() if name == row["name"] and sec == 0xF002]
+                text_size = len(module.sections[0xF002].data)
+                expr = ("secbase", 0xF001)
+                if first:
+                    strings, = [u for u in units if "D_8010B71C" in u.definitions]
+                    if (strings.parts[".rodata"] != (definitions["D_8010B71C"], first, digest(rodata.data[:first]))
+                            or definitions["D_8010B730"] != definitions["D_8010B71C"] + 20):
+                        raise ValueError("Unexpected sprintf digits")
+                    refs = {**refs, expr: ("D_8010B71C", 0, text_size),
+                            (("op", 44), ("const", 20), expr): ("D_8010B730", 0, text_size + 20)}
+                    expr = (("op", 44), ("const", first), expr)
+                refs = {**refs, expr: (symbol, 0, text_size + first)}
+                labels = switch_labels(row, rodata, switch_entries(owner), bias - first, origin)
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
                     "_spu_FsetRXXa", "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)

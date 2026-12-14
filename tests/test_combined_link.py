@@ -16,6 +16,16 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_switch_offsets_use_module_origin_and_compiled_table_position(self):
+        row = dict(address="0x80010000", module="PADENTRY")
+        table = SimpleNamespace(data=struct.pack("<I", 752),
+                                patches=[(0, 16, (("op", 44), ("const", 752), ("secbase", 0xF002)))])
+        entries = {4: "L_80010080"}
+        self.assertEqual(combined.switch_labels(row, table, entries, 4, 624), {128: "L_80010080"})
+        for bias, origin in [(0, 624), (4, 0)]:
+            with self.assertRaisesRegex(ValueError, "jump table"):
+                combined.switch_labels(row, table, entries, bias, origin)
+
     def test_local_callback_address_stays_inside_original_export(self):
         def translate(offset, field, external=False):
             expr = (("op", 44), ("const", offset), ("secbase", 2))
