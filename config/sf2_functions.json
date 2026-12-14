@@ -47859,6 +47859,53 @@
         "single_use_temporary"
       ],
       "evidence": "SYPHON.MAP name CollisionGobjBasicUpdate_LOS; main links 0x80093CB4 under this name (collision_init.c caller). Fresh C rebuilds all 3,952 retail bytes with gcc-2.7.2-psx and --expand-div. Retail reuses one 56-byte frame slot (sp+208) for the LOS ray, the flat-case vector/length, the normal and other-velocity copies, the modulus outputs and the final floor pos/normal; the two modulus calls go through a static inline helper taking the output pointer (fixes cse's hoisted sp+208 pseudo). FORCED: union as shared frame scratch (separate locals 3,888 B), result struct for the memory-resident hit/dot/proj/along/ratio (scalars 3,900 B), dot sum reused as its sign (3,948 B), single-use block temporary for the hit gobj index (3,944 B)."
+    },
+    {
+      "name": "iAnimateGobjAim",
+      "scope": "main_core",
+      "address": "0x8009D02C",
+      "size": 11516,
+      "target_sha256": "959baadea681d0e33db9569cd341e82580ae6792a2911154a7ccc3fa7e3591c3",
+      "source_path": "src/recovered/sf2_i_animate_gobj_aim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationMatrix": "0x800249F4",
+        "EGSFrameSetRotationParentYXZ": "0x800248CC",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "EGSFrameUpdateNode": "0x80024470",
+        "EGSGeometryINT_GetXZDistancePoint2Point": "0x800272F4",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x80027828",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x80027930",
+        "EGSGeometry_VectorReverseRotateYXZ": "0x80027720",
+        "EGSGeometry_VectorToRotationMatrix": "0x80027D98",
+        "EGSMathFIXMul": "0x80010654",
+        "LUARM_MATRIX_TRANSFORM_AFTER_GET_cobj_copy": "0x8009CE3C",
+        "LUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy": "0x8009CF34",
+        "MATRIX_180_AROUND_Y_cobj_copy": "0x8009CB58",
+        "MulMatrix0": "0x800F6DF8",
+        "RUARM_MATRIX_TRANSFORM_AFTER_GET_cobj_copy": "0x8009CC50",
+        "RUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy": "0x8009CD44",
+        "RotMatrixYXZ": "0x800F6B68",
+        "gSystemTick": "0x8011F668",
+        "memset": "0x800F4190",
+        "ratan2": "0x800F02AC",
+        "zeroVector": "0x8010AB40",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "block_barrier",
+        "block_barrier",
+        "block_barrier",
+        "block_barrier",
+        "block_barrier",
+        "address_taking_helper",
+        "address_taking_helper",
+        "spelled_arithmetic",
+        "duplicate_extern_alias"
+      ],
+      "evidence": "SYPHON.MAP name iAnimateGobjAim; main rows link 0x8009D02C as sf_animate_apply (authored placeholder). SF2 twin of SF1's sub_8007A49C (exact in SF1): same call sequence and limb chains, aim state at runtime+0x158 (ticks 0x104, extra 0x110, angles 0x130). Fresh C rebuilds all 11,516 retail bytes with plain gcc-2.7.2-psx. FORCED (9 constructs): block_barrier x5 (spine tail, hit inner level, two empty levels + one around elbowAng in the one-handed elbow block), address_taking_helper x2 (AgDot for the memory-resident hit dots, AgFuzzy for the forearm/wrist distance position), spelled_arithmetic x1 (zero two-handed recoil kick), duplicate_extern_alias x1 (scalar gSystemTick). Each written the plain way changes the frame (992-1064 B) or the code (11,484 B / gSystemTick address hoisted)."
     }
   ]
 }
