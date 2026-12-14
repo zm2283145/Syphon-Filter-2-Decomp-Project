@@ -47955,6 +47955,52 @@
         "duplicate_extern_alias"
       ],
       "evidence": "SYPHON.MAP name TargetShoot (called by iPlayerShoot 0x8003EC88 and other shot handlers; same structure as SF1/SF3 TargetShoot: recoil, weapon lookup, TargetViewConeCheck, blocker damage, distance damage with 1022 = -2, hit roll against rand, shot streak). Fresh C rebuilds all 2,808 retail bytes with gcc-2.7.2-psx. FORCED (marked in the source): an empty asm in the near-damage remap helper of the first distance site; at the second distance site the iPlayerShoot recipe ($2 register hint on r, two (int16_t) casts on the damage loads, an explicit int16 temporary and an empty asm use of d); a second extern alias of playerWeaponActionPending for the last streak update (gcc 2.7.2 jump2 would cross-jump the two identical streak updates). Borderline natural constructs: every zero return except the state-15 one written 'goto done' (keeps the state-15 return block as the only v0 = 0 block, as in retail), the near arm's 'goto unhurt' into the far arm's -2 block, the far test written '!='. Dropping the alias: 9 differing lines; dropping the $2 hint: 8."
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_LOS",
+      "scope": "main_core",
+      "address": "0x80093CB4",
+      "size": 3952,
+      "target_sha256": "aa272e540c81cd61831edd08d73d4a9c5cf247f1ea7af8f278c460f29df92765",
+      "source_path": "src/recovered/sf2_collision_gobj_basic_update_los.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_8012A58C": "0x8012A58C",
+        "DamageGOBJ": "0x8008B484",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x80022A18",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "MovementGobjUpdatePosition": "0x80067830",
+        "MovementGobjUpdateVelocity": "0x800681F4",
+        "ShadowCalculateProjectionMatrix": "0x800AF4DC",
+        "SysPostMessage": "0x8002AC88",
+        "_LOSPoint2Point": "0x800570A0",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gPlayerInfo": "0x8012A574",
+        "gSysInfo": "0x8012B02C",
+        "gTrainSpeed": "0x8011F36C",
+        "gameObjectsInfo": "0x8011EEF8",
+        "iCollisionGobjBasicUpdateInAir": "0x8009153C",
+        "iCollisionGobjUpdateFallState": "0x80091240",
+        "iCollisionGobjUpdateRotation": "0x80091610",
+        "losHitsSorted": "0x801357FC",
+        "npcGrenadeThrowerID": "0x8011F8C8",
+        "sf_gPlayer2Info": "0x8012AAD0",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "stack_shaping_union",
+        "stack_shaping_struct",
+        "shared_steering_variable",
+        "single_use_temporary",
+        "steering_inline_helper"
+      ],
+      "evidence": "SYPHON.MAP name CollisionGobjBasicUpdate_LOS; main links 0x80093CB4 under this name (collision_init.c caller). Fresh C rebuilds all 3,952 retail bytes with gcc-2.7.2-psx and --expand-div. Retail reuses one 56-byte frame slot (sp+208) for the LOS ray, the flat-case vector/length, the normal and other-velocity copies, the modulus outputs and the final floor pos/normal; the two modulus calls go through a static inline helper taking the output pointer (fixes cse's hoisted sp+208 pseudo). FORCED: union as shared frame scratch (separate locals 3,888 B), result struct for the memory-resident hit/dot/proj/along/ratio (scalars 3,900 B), dot sum reused as its sign (3,948 B), single-use block temporary for the hit gobj index (3,944 B). Publisher screen: the static inline SfCblMod wrapper exists only to stop cse from holding sp+208 across both VectorModulus calls (12 differing lines without it), so it is flagged steering_inline_helper."
     }
   ]
 }
