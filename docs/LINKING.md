@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 254,056 / 834,720 | 86,030 / 106,598 |
+| MAIN | 267,768 / 834,720 | 86,450 / 106,598 |
 | Overlays | 12,976 / 287,500 | 5,144 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,272 of 3,422 report units) | 267,032 / 1,122,220 | 91,174 / 226,127 |
+| Overall (1,353 of 3,422 report units) | 280,744 / 1,122,220 | 91,594 / 226,127 |
 
 Only whole report units within verified sections count. A single object
 can cover several units. The 96-byte ParticleUpdateGlass storage slot
@@ -22,18 +22,17 @@ unit but only four bytes of its neighbor. Those four bytes and the
 
 ## MAIN
 
-**1,177/2,402 objects (49.0%)** form a self-contained fixed-address link.
-The linked sections match 341,458 bytes on both discs: 254,152 `.text`,
-73,248 `.data`, 11,973 `.rodata` and 2,085 `.sdata`. These are physical
+**1,257/2,402 objects (52.3%)** form a self-contained fixed-address link.
+The linked sections match 355,590 bytes on both discs: 267,864 `.text`,
+73,248 `.data`, 12,393 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 source objects, 1,087 (47.1%) link: 958 functions
+Of the original 2,306 source objects, 1,167 (50.6%) link: 1,038 functions
 and 129 data objects. The inventory also includes 96 PsyQ exports.
 All 76 relocation-free exports and 14 of 20 translated exports link.
 The remaining 130 SDK manifest entries are outside this object count.
 
-Since `ab21ee01`, 69 previously measured MAIN objects and 14 newly
-measured SDK exports joined the link. The importer translates original
+The SDK importer translates original
 PsyQ jumps and supported high/low address pairs into MIPS relocations.
 `SquareRoot0` and `SquareRoot12` use the independently compiled `SQRT`
 table. The modulus routine's local origin is the identical 16-byte span
@@ -42,18 +41,28 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 1,243 unresolved names,
-677 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 1,169 unresolved names,
+604 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
 the second player symbol aliases the second record. The linker uses the established
 GP of `0x8011EC64`; it does not create BSS objects from guessed addresses.
-Five name conflicts were disambiguated across nine callers by selecting
-unique existing definitions at their recorded destinations. `gCameraArray`
-and `gWeaponInfo` still have inconsistent bindings. There are also 43
+All seven MAIN name conflicts now resolve to real definitions. The
+camera pool holds five 480-byte records before the display callbacks;
+`EGSDisplaySortFogScrim` independently names the mode field at +24
+used as an alternate base by `HMDInitOT`. `iCmnFileWeaponTable` limits
+the item table to 34 records of 36 bytes, ending at the teleport queue.
+`NPCKill` uses the +16 view. There are also 43
 overlapping read-only section pairs, including 16 identical table ranges
 emitted by both a function and a separate data object.
+
+Since `a8da31f7`, 80 more MAIN objects link on the same inventory.
+`CobjInit` establishes the collision pool and sector layouts. `ParticleInit`
+and `ParticleFree` agree on 120 records of 116 bytes. `ParticleUpdateTracer`
+now resolves its transform entry to the assembly owner's existing storage
+label, exported in the scratch ELF without changing any section bytes.
+Static equality does not verify runtime execution of the copied code.
 
 The earlier `ab21ee01` change linked 362 more MAIN objects on the same inventory.
 `InitPointSources` and `SortHMDs` establish ten 44-byte records. The
@@ -72,8 +81,7 @@ without discarding its neighboring constants or counting it twice.
 subsets. MOVIE's two linked objects are data only. The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
-against MAIN on both discs but never counted again. Since `ab21ee01`,
-one more INIT object links with no change in the measured set.
+against MAIN on both discs but never counted again.
 The inventory uses 440 distinct function objects and 12 data objects.
 The historical shared INIT trial for `EGSFrameLinkParent` duplicates
 the same file offset and is not included twice. Mission overlays, BNR
@@ -81,9 +89,9 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2402 | 1177 | 341458 | 1243 | 2 | 43 |
-| INIT | 175 | 43 | 8824 | 398 | 1 | 1 |
-| MENU | 109 | 27 | 3184 | 241 | 0 | 7 |
+| MAIN | 2402 | 1257 | 355590 | 1169 | 0 | 43 |
+| INIT | 175 | 43 | 8824 | 363 | 1 | 1 |
+| MENU | 109 | 27 | 3184 | 237 | 0 | 7 |
 | MOVIE | 31 | 2 | 4080 | 125 | 0 | 1 |
 | TITLE | 137 | 13 | 2412 | 265 | 1 | 6 |
 

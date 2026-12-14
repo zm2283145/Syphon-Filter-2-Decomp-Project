@@ -98,3 +98,15 @@ class CombinedLinkTests(unittest.TestCase):
             elf["sections"].append(dict(type=9, size=8))
             with self.assertRaisesRegex(ValueError, "relocations"):
                 combined.check_link(None, expected, [data, data], 100)
+
+    def test_bss_requires_a_real_owner_and_receives_no_byte_credit(self):
+        start = combined.BSS[0]
+        section = dict(name=".bss.state.runtime", address=start, size=4, type=8, flags=3)
+        expected = {section["name"]: ("runtime", (start, 4, None))}
+        owner = dict(name="state", value=start, size=4, binding=1, section=1)
+        elf = dict(type=2, symbols=[owner], sections=[dict(type=0, flags=0), section])
+        with patch.object(combined, "read_elf", return_value=elf):
+            self.assertEqual(combined.check_link(None, expected, [b"", b""], 0), {})
+            owner["section"] = 0
+            with self.assertRaisesRegex(ValueError, "BSS"):
+                combined.check_link(None, expected, [b"", b""], 0)

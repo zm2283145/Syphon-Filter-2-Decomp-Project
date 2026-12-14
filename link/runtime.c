@@ -70,3 +70,90 @@ struct {
     SfAddress owner_proc;
 } gChannelStatus[24];
 _Static_assert(sizeof(gChannelStatus[0]) == 72, "snd_StartVoiceAllocation channel stride");
+
+/* EGSDisplaySortFogScrim uses both the array base and the mode word.
+ * HMDInitOT's historical gCameraArray binding starts at that word. */
+struct {
+    SfAddress frame;
+    uint16_t projection, flags;
+    uint8_t pad08[16];
+    int32_t mode;
+    uint8_t pad1c[452];
+} scrimViewSlot[5];
+_Static_assert(sizeof(scrimViewSlot) == 0x960, "camera pool ends at display callbacks");
+__asm__(".globl scrimViewMode\n.set scrimViewMode, scrimViewSlot + 24\n"
+        ".size scrimViewMode, 4");
+
+uint8_t *sf_npc_generator_table_8011f5b8;
+struct {
+    int32_t count;
+    int16_t object[8], message[8];
+} sf_use_item_list_npc;
+
+/* CobjInit wires the two face records and builds the 115-slot free list. */
+struct Sector {
+    SfAddress model;
+    uint8_t pad04[16];
+    SfAddress info;
+    uint8_t flags[5], pad1d[3];
+    int32_t state[2], lists[5], last;
+} *gTerrSector, gCobjDummySector_RotBox, gCobjDummySector_Gobj;
+int32_t gTerrSectorCount;
+uint32_t mCobjInfoAllocation[115][5];
+struct {
+    uint8_t pad00[8];
+    int16_t *normal;
+    int16_t vector[4];
+    int32_t count;
+    int16_t *vertices[4];
+} losAnimFace, tempAnimFace;
+int16_t tempAnimFaceVertices[4][4];
+
+int16_t numGroups, numActiveParticles, groupUpdateListIndex;
+uint8_t *particleGroupPool, *groupUpdateList;
+uint8_t *camera, *camera2;
+int16_t D_8011F7C0, D_8011F800;
+/* ParticleFree indexes full records; ParticleInit starts at flags (+32). */
+struct ParticleRecord {
+    uint8_t pad00[32];
+    uint32_t flags;
+    int16_t angle, life;
+    uint8_t tail[76];
+} D_8012FC9C[120];
+_Static_assert(sizeof(D_8012FC9C) == 0x3660, "particle pool ends at particleWind");
+SfAddress fireLightGroup, prevFireLightGroup;
+uint8_t particleHotboxFlag;
+int32_t particleHotboxWidth, particleHotboxDepth, particleInHotboxCounter;
+int32_t particleHotboxPos[4];
+int16_t numActiveGroups, particleInitRadius, particleFloorY, particleTaserState;
+int32_t particleInitLife, particleInitColor, particleInitColorMask, particleInitColorDelta;
+int32_t particleInitVel[4], particleInitVelMask, particleInitVelShift;
+uint8_t player2UpdateFlag, particleFireWaveFlag, sf_particle_shatter_size_8011f838;
+uint32_t sf_particle_find_floor_override_8011f7c8;
+SfAddress camera2Particle, tracerGroup, shellGroup;
+int32_t particleWind[4];
+__asm__(".globl D_80133304\n.set D_80133304, particleWind + 8\n"
+        ".size D_80133304, 4");
+int16_t cosTable[32];
+int32_t gPointSourceHMD;
+uint8_t gGabeInCamera, gUsingSndBigFire;
+SfAddress gCASActionData;
+
+struct {
+    int32_t count;
+    SfAddress entries[8];
+    int16_t object[8], pending[8], hotbox[8], string[8];
+} sf_use_string_list_npc;
+uint32_t mMovementTeleportRequestCount;
+int32_t mMovementTeleportRequestList[4][15];
+
+/* iCmnFileWeaponTable caps the game item table at 34 records. */
+struct {
+    SfAddress name;
+    int32_t value;
+    uint16_t count, sprite;
+    uint8_t fields[24];
+} gWeaponInfo[34];
+_Static_assert(sizeof(gWeaponInfo) == 0x4c8, "item table ends at teleport queue");
+__asm__(".globl npcItemView\n.set npcItemView, gWeaponInfo + 16\n"
+        ".size npcItemView, 4");

@@ -17,6 +17,7 @@ from bootstrap_matching import unit_dir
 from elf32 import read_elf, write_text_elf
 from match_sdk import library_routines, load_manifest
 from match_shared import rdata_bytes, rdata_matches, text_overrun
+import particle_storage
 
 BUILD = ROOT / "local/build"
 GP = 0x8011EC64
@@ -57,6 +58,13 @@ def runtime_storage(directory, units):
     for unit in units:
         for name, address in unit.references.items():
             uses[name].add(address)
+    # NPCKill's record view starts 16 bytes into the table. Independently
+    # check the base against the following four-entry teleport queue.
+    queue, = uses["mMovementTeleportRequestList"]
+    if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
+        raise ValueError("Unexpected item table views")
+    uses["npcItemView"] = {queue - 0x4B8}
+    uses["gWeaponInfo"] -= uses["npcItemView"]
     parts, symbols = {}, {}
     for i, sec in enumerate(elf["sections"]):
         key = sec["name"]
@@ -343,6 +351,29 @@ def share_constants(units):
     return shared
 
 
+def export_particle_slot(data, elf, layout):
+    """Expose the assembly object's local storage label without changing section bytes."""
+    index, slot = next((i, s) for i, s in enumerate(elf["symbols"])
+                       if s["name"] == particle_storage.OBJECT)
+    address, size, sha = layout[".text"]
+    start, end = particle_storage.SLOT
+    if (address != particle_storage.ADDRESS or sha != particle_storage.DIGEST
+            or size != 192 or slot["binding"] or slot["type"] != 1
+            or elf["sections"][slot["section"]]["name"] != ".text"
+            or address + slot["value"] != start or slot["size"] != end - start):
+        raise ValueError("Unexpected assembly storage label")
+    i, table = next((i, s) for i, s in enumerate(elf["sections"]) if s["type"] == 2)
+    shoff, = struct.unpack_from("<I", data, 32)
+    stride, = struct.unpack_from("<H", data, 46)
+    symbols = bytearray(table["data"])
+    entry = symbols[index * 16:(index + 1) * 16]
+    struct.pack_into("<I", symbols, index * 16, 0)
+    entry[12] = 0x11  # STB_GLOBAL | STT_OBJECT; local relocation indices stay valid.
+    struct.pack_into("<II", data, shoff + i * stride + 16, len(data), table["size"] + 16)
+    data.extend(symbols + entry)
+    return start
+
+
 def prepare(row, path, parts, output, base):
     elf = read_elf(path)
     if elf["type"] != 1:
@@ -395,6 +426,8 @@ def prepare(row, path, parts, output, base):
                 refs[symbol] = int(bindings[symbol], 16) if symbol in bindings else None
     if ".text" in layout and definitions.get(name) != layout[".text"][0]:
         raise ValueError(f"{name}: function not at section start")
+    if name == particle_storage.OWNER:
+        definitions[particle_storage.OBJECT] = export_particle_slot(data, elf, layout)
     for symbol, value in row.get("symbols", {}).items():
         if definitions.get(symbol) != int(value, 16):
             raise ValueError(f"{name}: misplaced data symbol {symbol}")
@@ -491,15 +524,25 @@ def check_link(path, expected, images, base, support=None):
     sections = {s["name"]: s for s in elf["sections"] if s["flags"] & 2 and s["size"]}
     if sections.keys() != expected.keys():
         raise ValueError(f"Unexpected output sections: {sections.keys() ^ expected.keys()}")
+    globals_by_name = {s["name"]: s for s in elf.get("symbols", []) if s["binding"] and s["section"]}
     counts = defaultdict(int)
     for section, (name, (address, size, fingerprint)) in expected.items():
         sec = sections[section]
         if fingerprint is None:
+            owner = section.rsplit(".", 1)[0].removeprefix(".bss.")
+            symbol = globals_by_name.get(owner)
             if (not section.startswith(".bss.") or sec["type"] != 8 or sec["flags"] & 3 != 3
                     or sec["address"] != address or sec["size"] != size
+                    or not symbol or symbol["value"] != address or symbol["size"] != size
+                    or elf["sections"][symbol["section"]] != sec
                     or not BSS[0] <= address < address + size <= BSS[1]):
                 raise ValueError(f"Invalid linked BSS: {section}")
             continue
+        if name == particle_storage.OWNER:
+            slot = globals_by_name.get(particle_storage.OBJECT)
+            if (not slot or slot["type"] != 1 or slot["value"] != particle_storage.SLOT[0]
+                    or slot["size"] != 96 or elf["sections"][slot["section"]] != sec):
+                raise ValueError("Misplaced particle storage")
         imported = support is not None and name in support[0]
         sources, origin = support[1:] if imported else (images, base)
         offset = address - origin
