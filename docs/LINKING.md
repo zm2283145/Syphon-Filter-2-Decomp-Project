@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 484,048 / 834,720 | 90,650 / 106,598 |
+| MAIN | 485,944 / 834,720 | 90,674 / 106,598 |
 | Overlays | 34,148 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,090 of 3,422 report units) | 518,196 / 1,122,220 | 97,042 / 226,127 |
+| Overall (2,100 of 3,422 report units) | 520,092 / 1,122,220 | 97,066 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,26 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,864/2,474 objects (75.3%)** form a self-contained fixed-address link.
-The linked sections match 578,934 bytes on both discs: 484,144 `.text`,
-79,248 `.data`, 13,457 `.rodata` and 2,085 `.sdata`. These are physical
+**1,871/2,480 objects (75.4%)** form a self-contained fixed-address link.
+The linked sections match 580,854 bytes on both discs: 486,040 `.text`,
+79,248 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,696 (73.5%) link: 1,557 functions
-and 139 data objects. All 76 relocation-free and 92 translated PsyQ objects
-in the inventory link. The remaining 58 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,697 (73.6%) link: 1,558 functions
+and 139 data objects. All 76 relocation-free and 98 relocated PsyQ objects
+in the inventory link. The remaining 52 SDK manifest entries are outside
 this object count.
 
-Since `2a6b83f7`, `snd_BankTransfer` and seven new SDK objects link.
+Since `18704a9d`, `gte_init` and six new SDK objects link. PADMAIN's
+32-byte interrupt records follow `StStartFrame`, leaving 16 bytes before
+`syncResult` unassigned. FIRST's 48 bytes end 12 bytes before `_waitTime`;
+PATCHGTE's 16 bytes follow `_spu_RQ`. These are uninitialized storage.
+`InitGeom` saves its return address in the 16 zero bytes at `gPanTable+736`,
+verified against the original MSC00 data. The three pinned 4.5 signatures
+link as read-only data within `puts`, `_96_remove` and `InitGeom`, not as
+extra objects. Each export agrees with the 4.4 body and relocation records.
+
+At `18704a9d`, `snd_BankTransfer` and seven new SDK objects joined.
 The SPU module's 96 data bytes and 80 diagnostic bytes agree with the
 compiled declarations. Calls into `_spu_init` and `_spu_FsetPCR` retain
 the original offsets within each export, not a shared module address.
@@ -174,7 +183,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 707 unresolved names,
+There are no duplicate global definitions. Of the 706 unresolved names,
 251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -271,10 +280,10 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2474 | 1864 | 578934 | 707 | 0 | 41 |
+| MAIN | 2480 | 1871 | 580854 | 706 | 0 | 41 |
 | INIT | 175 | 90 | 22260 | 202 | 1 | 1 |
 | MENU | 109 | 29 | 3484 | 192 | 0 | 7 |
-| MOVIE | 62 | 42 | 8532 | 39 | 0 | 1 |
+| MOVIE | 62 | 42 | 8532 | 38 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 156 | 0 | 6 |
 
 ## Reproduce the audit
@@ -282,7 +291,8 @@ modules and non-object report units are not part of these links.
 Start with a fresh [US retail build](US_VERIFICATION.md#rebuild-the-report-against-both-us-discs).
 Use `clang` and `ld.lld` 18.1.6 on PATH or set `SF_LINK_ZIG` to the Zig 0.13.0
 executable to use its bundled LLD. Keep `SF_PSYQ_LIB` set to the private
-4.4 library directory.
+4.4 library directory and `SF_PSYQ45_LIB` to the private 4.5 directory
+containing the three [pinned signature libraries](SDK_LIBRARIES.md).
 
 ```sh
 python3 link/combined.py MAIN

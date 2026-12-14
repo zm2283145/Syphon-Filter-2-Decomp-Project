@@ -20,11 +20,9 @@ TAGS = (
 )
 
 
-def verify_tags(image, functions):
-    from match_sdk import link
+def tagged_modules(functions):
+    """Yield original module inputs before either link path applies relocations."""
     root = Path(os.environ.get("SF_PSYQ45_LIB", "local/inputs/psyq45/LIB"))
-    addresses = {r["symbol"]: int(r["address"], 16) for r in functions}
-    result = {}
     for address, library, module, symbol, file_hash, tag_hash in TAGS:
         raw = (root / library).read_bytes()
         if sha256(raw).hexdigest() != file_hash:
@@ -41,10 +39,18 @@ def verify_tags(image, functions):
             raise ValueError(f"Unexpected SDK prefix or export: {module}")
         routine = (bytes(section.data[8:]), [(o - 8, t, e) for o, t, e in section.patches],
                    obj.xrefs, obj.xdefs)
+        yield address, row, obj, prefix, routine
+
+
+def verify_tags(image, functions):
+    from match_sdk import link
+    addresses = {r["symbol"]: int(r["address"], 16) for r in functions}
+    result = {}
+    for address, row, obj, prefix, routine in tagged_modules(functions):
         body = link(row, routine, image, addresses)
         start = address - 0x80010000 + 0x800
         if (sha256(body).hexdigest() != row["target_sha256"]
-                or prefix + body != image[start:start + len(section.data)]):
-            raise ValueError(f"SDK module differs from retail: {module}")
+                or prefix + body != image[start:start + len(prefix) + row["size"]]):
+            raise ValueError(f"SDK module differs from retail: {row['module']}")
         result[address] = prefix
     return result

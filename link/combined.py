@@ -20,6 +20,7 @@ from match_shared import rdata_bytes, rdata_matches, text_overrun
 import particle_storage
 import psyq_lib
 import movie_sdk
+import sdk_tags
 
 BUILD = ROOT / "local/build"
 GP = 0x8011EC64
@@ -426,12 +427,17 @@ def plain_export(directory, index, row, code):
     return prepare(row, path, {".text": row}, path, 0)
 
 
-def translated_export(directory, index, row, asm):
+def translated_export(directory, index, row, asm, tag=None):
     text, bindings = asm
+    parts = {".text": row}
+    if tag is not None:
+        parts[".rodata"] = dict(address=hex(int(row["address"], 16) - len(tag)),
+                                size=len(tag), target_sha256=digest(tag))
+        text += '.section .rodata,"a",@progbits\n.byte ' + ",".join(map(str, tag)) + "\n"
     path = directory / f"sdk{index}.o"
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                     "-x", "assembler", "-c", "-", "-o", path], input=text.encode(), check=True)
-    return prepare(dict(row, linker_symbols=bindings), path, {".text": row}, path, 0)
+    return prepare(dict(row, linker_symbols=bindings), path, parts, path, 0)
 
 
 def movie_card_refs(module, obj, definitions):
@@ -651,10 +657,17 @@ def sdk_objects(directory, units):
         return movie_exports(directory, lib, table, units)
     result, pending = [], []
     rows = load_manifest()["functions"]
+    tags = {}
+    for _, row, obj, prefix, routine in sdk_tags.tagged_modules(rows):
+        key = row["library"], row["module"], row["symbol"]
+        if row["name"] != row["symbol"] or routine != table[key]:
+            raise ValueError(f"Inconsistent SDK export: {row['module']}")
+        table[key] = routine
+        tags[row["name"]] = prefix, obj
     for row in rows:
         key = row["library"], row["module"], row["symbol"]
         routine = table.get(key)
-        if not routine or routine[1] or len(routine[0]) != row["size"]:
+        if not routine or routine[1] or row["name"] in tags or len(routine[0]) != row["size"]:
             pending.append(row)
             continue
         result.append(plain_export(directory, len(result), row, routine[0]))
@@ -715,6 +728,7 @@ def sdk_objects(directory, units):
                     "LIBC.LIB", "LIBPAD.LIB"):
         raw = cd if library == "LIBCD.LIB" else (lib / library).read_bytes()
         archives[library] = {m.name: m.obj for m in psyq_lib.parse_lib(raw)}
+    archives["LIBGTE.LIB"]["MSC00"] = tags["InitGeom"][1]
     for library, module, ranges in (
             ("LIBGS.LIB", "GS_108", [("D_8010BA1C", 32)]),
             ("LIBETC.LIB", "VSYNC", [("D_8010BA6C", 16)]),
@@ -740,6 +754,7 @@ def sdk_objects(directory, units):
             offset += size
     for library, module, symbol, displacement, size in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
+            ("LIBGTE.LIB", "MSC00", "gPanTable", 736, 16),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
             # The two register ranges straddle six relocated driver pointers.
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
@@ -757,6 +772,22 @@ def sdk_objects(directory, units):
             sdk_data_refs(original, owner, symbol, displacement, size))
 
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
+    if definitions["StStartFrame"] + 36 != definitions["syncResult"] - 16:
+        raise ValueError("Inconsistent controller interrupt layout")
+    for library, module, symbol, address, size, offsets in (
+            ("LIBPAD.LIB", "PADMAIN", "padInterrupts", definitions["StStartFrame"] + 4, 32, (0, 4, 16, 20)),
+            ("LIBGTE.LIB", "PATCHGTE", "gtePatchState", definitions["_spu_RQ"] + 20, 16, (0,)),
+            ("LIBAPI.LIB", "FIRST", "firstFileState", definitions["_waitTime"] - 12 - 48, 48, (0, 8))):
+        sections = archives[library][module].sections
+        if sections[0xF006].bss != size or sections[0xF006].data:
+            raise ValueError(f"Unexpected {module} BSS")
+        definitions[symbol] = address
+        original = sum(len(sections[k].data) for k in (0xF001, 0xF002, 0xF003))
+        for offset in offsets:
+            expr = ("secbase", 0xF006)
+            if offset:
+                expr = (("op", 44), ("const", offset), expr)
+            section_refs.setdefault((library, module), {})[expr] = (symbol, offset, original + offset)
     spu_refs = section_refs["LIBSPU.LIB", "SPU"]
     for symbol, section, offset in modules["SPU"].xdefs.values():
         if section == 0xF003 and definitions[symbol] != definitions["_spu_RXX"] + offset:
@@ -769,6 +800,8 @@ def sdk_objects(directory, units):
         if section == 0xF002 and symbol in ("_padWaitRXready", "_padClrIntSio0", "_padInitSioMode"):
             expr = (("op", 44), ("const", offset), ("secbase", section))
             section_refs["LIBPAD.LIB", "PADMAIN"][expr] = (symbol, 0, offset)
+    section_refs["LIBPAD.LIB", "PADMAIN"][(("op", 44), ("const", 1940), ("secbase", 0xF002))] = (
+        "_padInitSioMode", 820, 1940)
 
     switches_by_name = {"Gssub_make_matrix": ("jtbl_8010B68C", 0, 140, 144),
                         "sprintf": ("jtbl_8010B744", 40, 180, 224),
@@ -830,7 +863,8 @@ def sdk_objects(directory, units):
             if not asm:
                 retry.append(row)
                 continue
-            result.append(translated_export(directory, len(result), row, asm))
+            tag = tags[row["name"]][0] if row["name"] in tags else None
+            result.append(translated_export(directory, len(result), row, asm, tag))
             definitions.update(result[-1].definitions)
         if len(retry) == len(pending):
             break
