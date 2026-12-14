@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 612,880 / 834,720 | 100,270 / 106,598 |
-| Overlays | 89,212 / 287,500 | 15,024 / 22,197 |
+| Overlays | 96,124 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,600 of 3,422 report units) | 702,092 / 1,122,220 | 115,294 / 226,127 |
+| Overall (2,615 of 3,422 report units) | 709,004 / 1,122,220 | 115,294 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -333,26 +333,37 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**475/855 objects (55.6%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 301 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) add 174 of 335 objects,
-not 174 additional links on the original denominator.
+**490/855 objects (57.3%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 314 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) add 176 of 335 objects,
+not 176 additional links on the original denominator.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MISSION | 22/22 | 43 | 87/145 | 9260 | 5704 |
-| BNR | 20/38 | 38 | 87/190 | 15632 | 1992 |
+| BNR | 21/38 | 38 | 89/190 | 17324 | 1992 |
 
-One object also supplies a complete switch table, giving 175 distinct
+One object also supplies a complete switch table, giving 177 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
-address. These are partial links, not 42 complete modules.
+address. These are partial links, not 43 complete modules.
 
-**301/520 objects (57.9%)** link across four independent shared-overlay
+**314/520 objects (60.4%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
+
+INIT's camera and target dependencies account for 13 more functions
+(5,220 bytes). `SYSCameraInit` clears four 140-byte frame records,
+twenty 324-byte movement records and two camera pointers. The pools
+fit exactly between MAIN's projection and matrix arrays. The camera
+and collision initializers share one compiled 16-byte vector at
+`0x80158BEC`; only the verified zero-addend HI/LO pair is redirected.
+`TargetInit` writes halfword 39 of `mProbTable`. `TargetInitGobj`'s
+236-byte allocation agrees with the prototype's shared target record
+immediately after the sound table. The separate `OBJ_LIR` and `OBJ_LSPT`
+links also gained their entry functions (1,692 bytes together).
 
 At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
@@ -450,7 +461,7 @@ the core and shared images only.
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MAIN | 2530 | 2100 | 713682 | 440 | 0 | 39 |
-| INIT | 175 | 127 | 37534 | 141 | 0 | 1 |
+| INIT | 175 | 140 | 42754 | 133 | 0 | 0 |
 | MENU | 109 | 43 | 7644 | 134 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 53 | 9948 | 117 | 0 | 6 |

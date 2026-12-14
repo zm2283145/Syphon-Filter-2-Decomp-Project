@@ -141,6 +141,8 @@ int32_t mLosOverride[4], pcPos[4];
 SfNegFace *negatedList[400];
 int32_t lensFlareLimitX[4], lensFlareLimitY[4];
 int32_t gCameraOriginalProjections[5];
+uint32_t CameraBuffer0[4][0x8c / 4], CameraBuffer1[20][0x144 / 4];
+int32_t CameraGlobal1, CameraGlobal2, CameraGlobal3;
 SfGsMatrixWords32 gCameraOriginalMatrices[5];
 struct { int32_t type, port, value, count; } mVibInstr[6];
 struct { uint32_t words[10]; int32_t used; } mSpareSprite[42];
@@ -258,6 +260,8 @@ struct {
     uint8_t flag[8];
     int32_t type[8];
 } gObjectSoundTable;
+/* TargetInitGobj allocates 236 bytes when no shared target is supplied. */
+uint32_t InitGlobal_8012C7D8[236 / 4];
 uint8_t gPlayerRadioFlag;
 SfAddress gMoveRequests[30], gPrevMoveRequests[30];
 uint8_t gControllerInfo[8][60], gControllerSendBuf[2][2];

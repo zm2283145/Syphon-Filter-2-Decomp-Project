@@ -81,7 +81,9 @@ def shared_level_references(directory, uses):
               "InitArray_80138304", "D_80138554", "D_80127CB8", "mLevelObjectives",
               "gTextureAnimations", "D_801282CC", "lensFlareResults_8013C9B0", "initResult_8011F6DC",
               "InitArray_8013BB10", "InitArray_8013BB40", "npcData_8013490C", "npcSlots_801340D4",
-              "animationResources", "initBuffer_8012A1D4", "InitGlobal_8012A1D4", "alternateOptions"}
+              "animationResources", "initBuffer_8012A1D4", "InitGlobal_8012A1D4", "alternateOptions",
+              "CameraBuffer0", "CameraBuffer1", "CameraBuffer2", "CameraGlobal1", "CameraGlobal2",
+              "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8"}
     title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
     for row in config("overlay_functions")["functions"]:
@@ -99,6 +101,16 @@ def shared_level_references(directory, uses):
     unit = prepare(setup, path, {".data": dict(setup, address=setup["link_address"])},
                    directory / "setup.evidence.o", int(files["BIN/TITLE.OVL"]["load_address"], 16))
     uses["mMpArenaNamesSource"].add(unit.references["mMpArenaNamesSource"])
+    frames, = uses["CameraBuffer0"]
+    cameras, = uses["gCameraList"]
+    if (uses["gCameraOriginalProjections"] != {frames - 20} or uses["CameraBuffer1"] != {frames + 0x230}
+            or uses["gCameraOriginalMatrices"] != {frames + 0x230 + 0x1950}
+            or uses["CameraBuffer2"] != {cameras} or uses["CameraGlobal1"] != {cameras - 4}
+            or uses["CameraGlobal3"] != {cameras + 8} or uses["CameraGlobal2"] != {cameras + 12}):
+        raise ValueError("Unexpected INIT camera pools")
+    sounds, = uses["gObjectSoundTable"]
+    if uses["InitGlobal_8012C7D8"] != {sounds + 92} or uses["D_8012C7D8"] != {sounds + 92}:
+        raise ValueError("Inconsistent shared target record")
     objectives, = uses["mLevelObjectives"]
     if (uses["gTextureAnimations"] != {objectives + 0x34C}
             or uses["D_801282CC"] != {objectives + 0x34C + 8 * 92}
@@ -297,6 +309,7 @@ def inputs(target):
                                 "-include", ROOT / row["source_path"], "-include", ROOT / "link/field_view.h",
                                 "-x", "c", "-c", "-", "-o", path], input=fields.encode(), check=True)
             view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
+                    "MainDataEdgeGrabSound": "target_view",
                     "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
                     "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",
                     "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view",
@@ -1431,7 +1444,9 @@ def share_constants(units):
         left, right = (by_name[p[2]] for p in pair)
         if ".text" in left.parts:
             left, right = right, left
-        if (right.name in shared or ".text" in left.parts or ".text" not in right.parts or left.references
+        init_vector = left.name == "InitRdata_00000" and right.name == "CollisionDetectorInitParams"
+        if (right.name in shared or ".text" in left.parts or ".text" not in right.parts
+                or (left.references and not init_vector)
                 or any(p[3] != ".rodata" for p in pair)):
             continue
         base, length, _ = left.parts[".rodata"]
@@ -1450,6 +1465,8 @@ def share_constants(units):
         if len(symbols) != 1:
             continue
         name, = symbols
+        if init_vector and (name != "D_80158BEC" or size != 16 or fingerprint != digest(bytes(16))):
+            raise ValueError("Unexpected INIT shared vector")
         owner, = [s for s in read_elf(left.path)["sections"] if s["name"] == ".rodata"]
         if digest(owner["data"][address - base:address - base + size]) != fingerprint:
             continue
@@ -1491,6 +1508,11 @@ def share_constants(units):
                     struct.pack_into("<I", data, start + j * 8 + 4, len(elf["symbols"]) << 8 | (info & 255))
         if not refs:
             continue
+        if init_vector:
+            text, = [s["data"] for s in sections if s["name"] == ".text"]
+            if (refs != [(".rel.text", 32, 5), (".rel.text", 36, 6)]
+                    or struct.unpack_from("<II", text, 32) != (0x3C050000, 0x24A50000)):
+                raise ValueError("Unexpected INIT vector relocations")
         if addend:
             text, = [i for i, s in enumerate(sections) if s["name"] == ".text"]
             start, = struct.unpack_from("<I", data, shoff + text * stride + 16)
@@ -1973,8 +1995,7 @@ def run(target, main_link=None, reverse=()):
                                        ("D_8011CFBC", None)],
                   "MainData_8011E344": [("_spu_RXX", None)]},
         "MOVIE": {"MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)]},
-        "INIT": {"InitRdata_00000": [("D_80158878", "D_80158954"), ("D_80158A00", "D_80158BEC"),
-                                     ("D_80158BFC", None)],
+        "INIT": {"InitRdata_00000": [("D_80158878", "D_80158954"), ("D_80158A00", None)],
                  "InitData_0FEF8": [("gLevelOverlays", "LoadLevFileBlock"), ("mBorderPaletteColors", None)]},
         "MENU": {"MenuRdata_00008": [("D_80142158", "D_80142284"), ("D_801424E4", "D_80142510"),
                                      ("D_8014255C", "D_80142588")],
