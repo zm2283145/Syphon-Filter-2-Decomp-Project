@@ -272,6 +272,9 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
                 bindings["VectorNormalSS"] = hex(definitions["VectorNormalSS"])
             else:
                 return None
+        elif (kind in (0x52, 0x54) and expr == ("secbase", section) and start == 0
+              and name == "LIBCD_CDREAD_private" and not word & 0xFFFF):
+            target = name
         elif (kind in (0x52, 0x54) and expr[0] == ("op", 44) and expr[1][0] == "const"
               and expr[2] == ("secbase", section) and not (section_refs and expr in section_refs)):
             delta = expr[1][1] - start
@@ -325,8 +328,8 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
             line = f"lui ${rt}, %hi({target})"
         elif kind == 0x54 and op == 9:
             line = f"addiu ${rt}, ${rs}, %lo({target})"
-        elif kind == 0x54 and op in (33, 35, 36, 37, 40, 41, 43):
-            mnemonic = {33: "lh", 35: "lw", 36: "lbu", 37: "lhu", 40: "sb", 41: "sh", 43: "sw"}[op]
+        elif kind == 0x54 and op in (32, 33, 35, 36, 37, 40, 41, 43):
+            mnemonic = {32: "lb", 33: "lh", 35: "lw", 36: "lbu", 37: "lhu", 40: "sb", 41: "sh", 43: "sw"}[op]
             line = f"{mnemonic} ${rt}, %lo({target})(${rs})"
         else:
             return None
@@ -598,13 +601,25 @@ def bios_refs(module, units, definitions):
         refs[expr] = (symbol, 0, field)
 
     for symbol, section, offset in module.xdefs.values():
-        if section == 0xF002 and symbol in ("CD_sync", "CD_flush"):
+        if section == 0xF002 and symbol in ("CD_sync", "CD_flush", "CD_cw"):
             bind(section, offset, symbol, offset)
         if section == 0xF003 and offset <= 172:
             target = "D_8011D1D9" if symbol == "CD_com" else symbol
             if definitions[target] != definitions["CD_cbsync"] - 8 + offset:
                 raise ValueError(f"Unexpected CD driver field: {symbol}")
             bind(section, offset, target, len(text.data) + len(rodata.data) + offset)
+    driver, = [u for u in units if "CD_intstr" in u.definitions]
+    bias = definitions["CD_intstr"] - driver.parts[".data"][0] - 172
+    if ((744, 16, (("op", 44), ("const", 740), ("secbase", 0xF003))) not in data.patches
+            or switch_entries(driver, ".data").get(bias + 744) != "D_8011D498"
+            or definitions["D_8011D498"] != definitions["CD_intstr"] + 568):
+        raise ValueError("Unexpected CD initialization pointer")
+    refs[(("op", 44), ("const", 744), ("secbase", 0xF003))] = (
+        "CD_intstr", 572, len(text.data) + len(rodata.data) + 744)
+    if (("CD_set_test_parmnum", 0xF002, 5756) not in module.xdefs.values()
+            or len(text.data) != 5756 + 228):
+        raise ValueError("Unexpected BIOS callback owner")
+    refs[(("op", 44), ("const", 5768), ("secbase", 0xF002))] = ("CD_set_test_parmnum", 12, 5768)
     for offset, name in ((316, "MainRdataStrings_8010BFF0"), (452, "MainRdataStrings_8010C078"),
                          (560, "MainRdataStrings_8010C0E4")):
         owner, = [u for u in units if u.name == name]
@@ -650,6 +665,26 @@ def padif_assembly(row, module, units, definitions):
         refs[expr] = ("gPanTable", 752 + off, len(text.data) + off)
     routine = text.data, text.patches, module.xrefs, module.xdefs
     return sdk_assembly(row["name"], routine, definitions, section_refs=refs, labels=labels)
+
+
+def cdread_prefix(module, event, definitions, refs):
+    """Retain the original private code but not the omitted CdReadBreak export."""
+    text = module.sections[0xF002]
+    exports = sorted((off, n) for n, sid, off in module.xdefs.values() if sid == 0xF002)
+    fields = {n: off for n, sid, off in event.xdefs.values() if sid == 0xF003}
+    if (exports[:3] != [(1376, "CdReadBreak"), (1792, "CdRead"), (2204, "CdReadSync")]
+            or fields != {"CD_cbread": 0, "CD_read_dma_mode": 4}
+            or definitions["CD_read_dma_mode"] != definitions["CD_cbread"] + 4):
+        raise ValueError("Unexpected CDREAD or EVENT layout")
+    size = exports[0][0]
+    patches = [p for p in text.patches if p[0] < size]
+    if len(patches) != 102:
+        raise ValueError("Unexpected CDREAD private relocation count")
+    name = "LIBCD_CDREAD_private"
+    refs[(("op", 44), ("const", 888), ("secbase", 0xF002))] = (name, 888, 888)
+    # Expose the real section start to the two public readers. The next
+    # original export bounds their interior calls even though it is not linked.
+    return text.data[:size], patches, module.xrefs, {**module.xdefs, -1: (name, 0xF002, 0)}
 
 
 def interrupt_refs(modules, units, row, refs):
@@ -856,6 +891,9 @@ def sdk_objects(directory, units):
             ("LIBETC.LIB", "VSYNC", [("D_8010BA6C", 16)]),
             ("LIBETC.LIB", "INTR", [("D_8010BA7C", 52), ("D_8010BAB0", 56), ("D_8010BAE8", 4)]),
             ("LIBETC.LIB", "INTR_DMA", [("D_8010BE84", 44), ("D_8010BEB0", 4)]),
+            ("LIBCD.LIB", "CDREAD", [("D_8010BB3C", 68), ("D_8010BB80", 12)]),
+            ("LIBCD.LIB", "EVENT", [("D_8010BB0C", 24), ("D_8010BB24", 8)]),
+            ("LIBCD.LIB", "ISO9660", [("D_8010BB8C", 492), ("D_8010BD78", 4)]),
             ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
             ("LIBSPU.LIB", "SPU", [("D_8010C194", 72), ("D_8010C1DC", 8)])):
         sections = archives[library][module].sections
@@ -867,9 +905,9 @@ def sdk_objects(directory, units):
         for symbol, size in ranges:
             owner, = [u for u in units if symbol in u.definitions]
             expected = digest(diagnostic.data[offset:offset + size])
-            if size == 4 and module in ("INTR", "INTR_DMA"):
+            if size < owner.parts[".rodata"][1] and offset + size == len(diagnostic.data):
                 tail, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".rodata"]
-                if owner.parts[".rodata"][0] != base + offset or digest(tail[:4]) != expected:
+                if owner.parts[".rodata"][0] != base + offset or digest(tail[:size]) != expected:
                     raise ValueError(f"Unexpected {module} diagnostic tail")
                 continue
             if owner.parts[".rodata"] != (base + offset, size, expected):
@@ -892,6 +930,9 @@ def sdk_objects(directory, units):
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32),
             ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
+            ("LIBCD.LIB", "EVENT", "CD_cbread", 0, 16),
+            ("LIBCD.LIB", "CDREAD", "D_8011CF48", 0, 64),
+            ("LIBCD.LIB", "ISO9660", "D_8011CF88", 0, 16),
             ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
             ("LIBPAD.LIB", "PADMAIN", "_padFuncNextPort", 0, 120),
             ("LIBSPU.LIB", "SPU", "_spu_RXX", 0, 96),
@@ -908,6 +949,15 @@ def sdk_objects(directory, units):
             sdk_data_refs(original, owner, symbol, displacement, size))
 
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
+    cdread = cdread_prefix(archives["LIBCD.LIB"]["CDREAD"], archives["LIBCD.LIB"]["EVENT"],
+                           definitions, section_refs["LIBCD.LIB", "CDREAD"])
+    iso = archives["LIBCD.LIB"]["ISO9660"]
+    iso_start = definitions["GsCLIP3near"] + 4
+    groups, = {u.references["gAMEGroups"] for u in units if "gAMEGroups" in u.references}
+    if groups != iso_start + 9216 or definitions["D_8010BD38"] != definitions["D_8010BB8C"] + 428:
+        raise ValueError("Inconsistent ISO cache or parent directory string")
+    section_refs["LIBCD.LIB", "ISO9660"][(("op", 44), ("const", 430), ("secbase", 0xF001))] = (
+        "D_8010BD38", 2, len(iso.sections[0xF002].data) + 430)
     intr, = [r for r in rows if r["name"] == "SetIntrMask"]
     intr_labels = interrupt_refs(archives["LIBETC.LIB"], units, intr, section_refs["LIBETC.LIB", "INTR"])
     gpu = archives["LIBGPU.LIB"]["SYS"]
@@ -920,6 +970,8 @@ def sdk_objects(directory, units):
     if definitions["StStartFrame"] + 36 != definitions["syncResult"] - 16:
         raise ValueError("Inconsistent controller interrupt layout")
     for library, module, symbol, address, size, offsets in (
+            ("LIBCD.LIB", "ISO9660", "isoDirectoryCache", iso_start, 9216,
+             (0, 1, 2, 4, 8, 1500, 1536, 1540, 1544, 1548, 7168, 9216)),
             ("LIBGPU.LIB", "SYS", "gpuScratch", scratch, 336, (0, 40, 72)),
             ("LIBGS.LIB", "GS_001", "gsClearState", definitions["GsORGOFSX"] - 32, 32, (0,)),
             ("LIBPAD.LIB", "PADMAIN", "padInterrupts", definitions["StStartFrame"] + 4, 32, (0, 4, 16, 20)),
@@ -978,10 +1030,16 @@ def sdk_objects(directory, units):
     def translate(row, available):
         if row["name"] == "LIBPAD_PADIF_text":
             return padif_assembly(row, archives["LIBPAD.LIB"]["PADIF"], units, available)
+        if row["name"] == "LIBCD_CDREAD_private":
+            return sdk_assembly(row["name"], cdread, available, section_refs=section_refs["LIBCD.LIB", "CDREAD"])
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = section_refs.get((row["library"], row["module"]), {}), {}
+            if row["module"] == "CDREAD":
+                if routine[3] != archives["LIBCD.LIB"]["CDREAD"].xdefs:
+                    raise ValueError("Inconsistent original CDREAD exports")
+                routine = (*routine[:3], cdread[3])
             if row["name"] == "SetIntrMask":
                 labels = intr_labels
             if row["name"] == "SetDrawEnv":
@@ -1123,7 +1181,8 @@ def share_constants(units):
             continue
         base, length, _ = left.parts[".rodata"]
         address, size, fingerprint = right.parts[".rodata"]
-        if not base <= address < address + size <= base + length or size == length:
+        xa = right.name == "iSndRegisterXA" and left.name == "MainRdataStrings_8010AA24"
+        if not base <= address < address + size <= base + length or (size == length and not xa):
             continue
         symbols = [n for n, a in left.definitions.items() if a == address]
         addend = 0
@@ -1143,6 +1202,16 @@ def share_constants(units):
         sections = elf["sections"]
         index, = [i for i, s in enumerate(sections) if s["name"] == ".rodata"]
         local = [(i, s) for i, s in enumerate(elf["symbols"]) if s["section"] == index]
+        if xa:
+            # The unused local name marks the second string. Both active pairs
+            # reference the section symbol, with addends zero and 16.
+            (_, _), (marker, label) = local
+            if (size != 28 or label["binding"] or label["type"] or label["value"] != 16
+                    or left.definitions.get("D_8010AA34") != address + 16
+                    or any(info >> 8 == marker for sec in sections if sec["type"] == 9
+                           for _, info in struct.iter_unpack("<II", sec["data"]))):
+                raise ValueError("Unexpected XA string references")
+            local = local[:1]
         if (len(local) != 1 or local[0][1]["type"] != 3 or local[0][1]["value"] or local[0][1]["binding"]
                 or any(s["name"] in (".rel.rodata", ".rela.rodata") for s in sections)
                 or any(s["name"] == name for s in elf["symbols"])
@@ -1175,7 +1244,12 @@ def share_constants(units):
                 raise ValueError("Unexpected vector origin relocation pair")
             struct.pack_into("<H", data, start + 24, addend)
         sym = struct.pack("<IIIBBH", len(strings), 0, 0, 0x10, 0, 0)
-        for i, payload in [(symidx, table["data"] + sym), (table["link"], strings + name.encode() + b"\0")]:
+        symbols = bytearray(table["data"])
+        if xa:
+            if refs != [(".rel.text", off, kind) for off, kind in ((56, 5), (60, 6), (212, 5), (216, 6))]:
+                raise ValueError("Unexpected XA string relocations")
+            symbols[marker * 16:(marker + 1) * 16] = bytes(16)
+        for i, payload in [(symidx, symbols + sym), (table["link"], strings + name.encode() + b"\0")]:
             struct.pack_into("<II", data, shoff + i * stride + 16, len(data), len(payload))
             data.extend(payload)
         trim_fill(data, index, 0)
@@ -1551,7 +1625,7 @@ def run(target, main_link=None):
         ranges = {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
-                                       ("D_8011CEB8", "D_8011CF48"),
+                                       ("CD_cbread", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"),
                                        ("D_8011CFBC", "D_8011CFEC")],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}

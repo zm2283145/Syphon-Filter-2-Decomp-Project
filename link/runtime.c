@@ -189,6 +189,7 @@ int32_t mXADisc, mXAScenesCDLoc;
 uint8_t *mXAScenes, *mXATrash;
 uint8_t syncResult[8], readyResult[8], endResult[8];
 uint32_t cdWaitStart, cdWaitLimit, cdWaitCount;
+uint8_t isoDirectoryCache[9216] __attribute__((aligned(4)));
 SfAddress StFunc1, StFunc2, StEmu_Addr, StRingAddr;
 uint32_t StCdIntrFlag, CChannel, StCHANNEL, Stframe_no, StRgb24;
 uint32_t StEndFrame, StSTART_FLAG, StFinalSector, StStartFrame;

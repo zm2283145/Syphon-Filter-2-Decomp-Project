@@ -16,6 +16,19 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_private_cdread_callback_uses_its_own_start(self):
+        name = "LIBCD_CDREAD_private"
+        expr = ("secbase", 2)
+        patches = [(0, 0x52, expr), (4, 0x54, expr)]
+        for low in (0, 4):
+            routine = struct.pack("<II", 0x3C040000, 0x24840000 | low), patches, {}, {1: (name, 2, 0)}
+            result = combined.sdk_assembly(name, routine, {})
+            if low:
+                self.assertIsNone(result)
+            else:
+                self.assertIn(f"addiu $4, $4, %lo({name})", result[0])
+                self.assertEqual(result[1], {})
+
     def test_callback_fingerprint_requires_aligned_unmodified_pointer(self):
         owner = unit("D_8011CE58", 100, {"handler": 200}, ".data")
         data = dict(name=".data", data=bytes(4))

@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 506,892 / 834,720 | 95,194 / 106,598 |
+| MAIN | 514,912 / 834,720 | 95,194 / 106,598 |
 | Overlays | 34,212 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,170 of 3,422 report units) | 541,104 / 1,122,220 | 101,586 / 226,127 |
+| Overall (2,187 of 3,422 report units) | 549,124 / 1,122,220 | 101,586 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,18 +29,26 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,940/2,515 objects (77.1%)** form a self-contained fixed-address link.
-The linked sections match 602,682 bytes on both discs: 506,988 `.text`,
-80,128 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**1,957/2,521 objects (77.6%)** form a self-contained fixed-address link.
+The linked sections match 610,802 bytes on both discs: 515,008 `.text`,
+80,228 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,731 (75.1%) link: 1,591 functions
-and 140 data objects. All 76 relocation-free and 133 relocated PsyQ objects
-in the inventory link. The remaining 17 SDK manifest entries are outside
+Of the original 2,306 object slots, 1,742 (75.5%) link: 1,602 functions
+and 140 data objects. All 76 relocation-free and 139 relocated PsyQ objects
+in the inventory link. The remaining 11 SDK manifest entries are outside
 this object count.
 
-Since `62730cf0`, four existing MAIN functions and seven new SDK exports
-link. Sound startup and reverb use the three allocator globals in the
+Since `aee6d764`, 11 existing MAIN functions and six new SDK objects
+link. `CdRead` and `CdReadSync` call offset 888 in the original 1,376-byte
+private prefix, without inserting the omitted `CdReadBreak`. The ISO9660
+cache spans 9,216 bytes between `GsCLIP3near` and `gAMEGroups`. This
+resolves both HOG open routines: INIT's `SetupTerrain` now binds to
+`EGSHogOpenDirectoryOnly`, while other callers retain `EGSHogOpen`.
+`iSndRegisterXA` uses the existing 28-byte string owner at offsets 0 and 16.
+
+At `aee6d764`, four existing MAIN functions and seven new SDK exports
+joined. Sound startup and reverb use the three allocator globals in the
 16-byte S_M allocation and the 120 bytes following S_INI's version tag.
 MAIN's `MemCardCallback` reads and replaces one word eight bytes before
 `_waitTime`. It does not import MOVIE's separate memory-card storage.
@@ -191,9 +199,10 @@ same runtime definition, enabling the sound tick and voice allocator.
 At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
 the module's offset-zero `ratan_tbl` export. The closed link still recompiles
-four ranges in `MainData_8011BD98` separately from unresolved tables:
-144 bytes containing video mode, 48 for BREAK and the volume table, 240 containing
-the `CheckCallback` halfword and 64 of interrupt tables. These 496 support
+five ranges in `MainData_8011BD98` separately from unresolved tables:
+16 bytes for EVENT, 228 for video mode, CD commands, reads and file search,
+48 for BREAK and the volume table, 240 containing the `CheckCallback`
+halfword and 64 of interrupt tables. These 596 support
 bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
@@ -206,7 +215,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 663 unresolved names,
+There are no duplicate global definitions. Of the 659 unresolved names,
 251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -218,8 +227,8 @@ camera pool holds five 480-byte records before the display callbacks;
 `EGSDisplaySortFogScrim` independently names the mode field at +24
 used as an alternate base by `HMDInitOT`. `iCmnFileWeaponTable` limits
 the item table to 34 records of 36 bytes, ending at the teleport queue.
-`NPCKill` uses the +16 view. There are also 41
-overlapping read-only section pairs, including 18 identical table ranges
+`NPCKill` uses the +16 view. There are also 40
+overlapping read-only section pairs, including 17 identical table ranges
 emitted by both a function and a separate data object.
 
 The `c4ca8abb` update linked 80 more MAIN objects on the same inventory.
@@ -304,11 +313,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2515 | 1940 | 602682 | 663 | 0 | 41 |
-| INIT | 175 | 90 | 22260 | 193 | 1 | 1 |
-| MENU | 109 | 29 | 3484 | 184 | 0 | 7 |
+| MAIN | 2521 | 1957 | 610802 | 659 | 0 | 40 |
+| INIT | 175 | 90 | 22260 | 186 | 0 | 1 |
+| MENU | 109 | 29 | 3484 | 183 | 0 | 7 |
 | MOVIE | 63 | 43 | 8596 | 36 | 0 | 1 |
-| TITLE | 156 | 46 | 6644 | 150 | 0 | 6 |
+| TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
 
 ## Reproduce the audit
 
