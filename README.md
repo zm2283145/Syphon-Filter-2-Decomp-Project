@@ -9,8 +9,11 @@ Linking puts those pieces together into an executable and the modules it loads.
 
 ## US linking
 
-[![Main link in progress](https://img.shields.io/badge/Main%20link-in%20progress-blue)](docs/LINKING.md#main)
-[![Overlay links in progress](https://img.shields.io/badge/Overlay%20links-in%20progress-blue)](docs/LINKING.md#overlays)
+[![Main link: 689/2382 objects (28.9%)](https://img.shields.io/badge/Main%20link-689%2F2382%20objects%20%2828.9%25%29-blue)](docs/LINKING.md#main)
+[![Overlay links: 45/452 objects (10.0%)](https://img.shields.io/badge/Overlay%20links-45%2F452%20objects%20%2810.0%25%29-blue)](docs/LINKING.md#overlays)
+
+These count compiled pieces that link together and match both discs, not
+how much of the game is playable. The full executable isn't linked yet.
 
 ## Code matching by release
 
