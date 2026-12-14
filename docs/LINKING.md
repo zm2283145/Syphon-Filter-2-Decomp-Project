@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 579,596 / 834,720 | 100,126 / 106,598 |
-| Overlays | 58,056 / 287,500 | 7,328 / 22,197 |
+| MAIN | 612,464 / 834,720 | 100,270 / 106,598 |
+| Overlays | 58,632 / 287,500 | 7,328 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,363 of 3,422 report units) | 637,652 / 1,122,220 | 107,454 / 226,127 |
+| Overall (2,400 of 3,422 report units) | 671,096 / 1,122,220 | 107,598 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -21,8 +21,8 @@ Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
-is not code. A 24-byte compiler table covers a complete 20-byte MAIN
-unit but only four bytes of its neighbor. Those four bytes and incomplete
+is not code. The camera switch owns 20 bytes, not the following zero word.
+The 388-byte `gCASAnimSeqList` declaration and incomplete
 data units in INIT (1,930 bytes), MENU (680 bytes) and TITLE (1,712 bytes)
 get no credit.
 
@@ -33,20 +33,26 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,062/2,530 objects (81.5%)** link at fixed addresses with INIT present.
-The MAIN sections match 679,822 bytes on both discs: 579,692 `.text`,
-84,564 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**2,097/2,530 objects (82.9%)** link at fixed addresses with INIT present.
+The MAIN sections match 713,218 bytes on both discs: 612,560 `.text`,
+84,952 `.data`, 13,621 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,838 (79.7%) link: 1,696 functions
-and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
+Of the original 2,306 object slots, 1,873 (81.2%) link: 1,730 functions
+and 143 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-MAIN alone links 2,055 objects. Seven more functions (1,904 bytes)
+MAIN alone links 2,090 objects. Seven more functions (1,904 bytes)
 link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
 and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
 qualify as a reference to that string.
+
+The camera switch's verified 20-byte extent lets the neighboring 144-byte
+`MainRdata_80109480` link intact. The CAS sequence pointers support callers
+without completing the parent callback tables. The display subdivision
+array at `0x80121340` remains unresolved: a 32-byte stride and the distance
+to the next allocation do not establish its count.
 
 `gameSysTable[1]` points to INIT's `InitFunction_0A790`, which calls
 `SysPostMessage`. The joint link can resolve circular references, but
@@ -273,8 +279,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 530 unresolved names,
-146 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 479 unresolved names,
+96 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -309,7 +315,7 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**278/520 objects (53.5%)** link across four independent shared-overlay
+**279/520 objects (53.7%)** link across four independent shared-overlay
 subsets. At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
 `mMpModelFilenames` table. INIT's level and texture names resolve through
@@ -399,11 +405,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2062 | 679822 | 530 | 0 | 40 |
-| INIT | 175 | 113 | 33798 | 167 | 0 | 1 |
-| MENU | 109 | 37 | 5708 | 175 | 0 | 7 |
+| MAIN | 2530 | 2097 | 713218 | 479 | 0 | 39 |
+| INIT | 175 | 114 | 34374 | 157 | 0 | 1 |
+| MENU | 109 | 37 | 5708 | 173 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
-| TITLE | 156 | 50 | 8932 | 145 | 0 | 6 |
+| TITLE | 156 | 50 | 8932 | 144 | 0 | 6 |
 
 ## Reproduce the audit
 
@@ -425,6 +431,10 @@ Run it before publishing any change to the counts. Replace `ALL` with an
 individual target and omit both reporting options for a diagnostic run.
 An overlay invocation first links MAIN. `--stage-report` updates only
 US completion metadata and the report digest, not the matched inventory.
+
+For exploration, `--incremental` reuses SDK assembler output keyed by
+compiler binary, flags and exact assembly input. All links and both-disc
+comparisons still run. Publication options reject this flag.
 
 `INIT` and `ALL` additionally build `local/build/combined/MAIN_INIT/closed.elf`
 from both sets of original relocatable inputs. The two audits retain

@@ -37,6 +37,18 @@ struct {
     uint16_t width, height, clutX, clutY;
 } gMapList[67];
 struct { SfAddress object; uint8_t flags[5], pad[3]; uint32_t words[2]; } D_8012F06C;
+SfLosMatrix D_8012F080;
+__asm__(".globl D_8012F082\n.set D_8012F082, D_8012F080 + 2\n.size D_8012F082, 2\n"
+        ".globl D_8012F084\n.set D_8012F084, D_8012F080 + 4\n.size D_8012F084, 2\n"
+        ".globl D_8012F086\n.set D_8012F086, D_8012F080 + 6\n.size D_8012F086, 2\n"
+        ".globl D_8012F088\n.set D_8012F088, D_8012F080 + 8\n.size D_8012F088, 2\n"
+        ".globl D_8012F08A\n.set D_8012F08A, D_8012F080 + 10\n.size D_8012F08A, 2\n"
+        ".globl D_8012F08C\n.set D_8012F08C, D_8012F080 + 12\n.size D_8012F08C, 2\n"
+        ".globl D_8012F08E\n.set D_8012F08E, D_8012F080 + 14\n.size D_8012F08E, 2\n"
+        ".globl D_8012F090\n.set D_8012F090, D_8012F080 + 16\n.size D_8012F090, 2\n"
+        ".globl D_8012F094\n.set D_8012F094, D_8012F080 + 20\n.size D_8012F094, 4\n"
+        ".globl D_8012F098\n.set D_8012F098, D_8012F080 + 24\n.size D_8012F098, 4\n"
+        ".globl D_8012F09C\n.set D_8012F09C, D_8012F080 + 28\n.size D_8012F09C, 4");
 
 uint32_t mPlayerData[38], mLevelData[1589], sf_save_word_f9cc;
 uint32_t gContinueLevel[1], gLevelIsGabe[1], gLevelIsCarryover[1];
@@ -52,12 +64,25 @@ int32_t D_801333D4[4], D_801333E4[4];
 uint32_t npcSlots_801340D4[5];
 int16_t aimID, npcGenSlotInc, losEndPointZ;
 uint8_t npcDeathfallScreamFlag;
+int16_t NPCPopAddID, NPCPopRemoveID;
+uint8_t D_8011F8A4;
+SfAddress D_8011F58C;
+uint8_t D_8011F68C, gSuperAmmo;
+int32_t playerWeaponActionPending, sf_mTargetLastMoving;
+uint8_t (*volatile targetFilter)(int16_t);
+struct { int16_t id, pad; uint32_t time; } mTargetTimerList[8];
 int32_t rightHitMinCos, leftHitMinCos, frontHitMinCos, backHitMinCos;
 uint32_t losSortedCount, losHitCount, losSectorHitCount, losWindowCount;
 SfLosHitRec losHitArray[20], *losHitsSorted[20], *losBlocker, *losWindowHits[7];
 SfLosWindow losSectorHitArray[20];
 uint8_t *losWindowArray[7];
 int32_t D_801360DC[3], losRay[2][4];
+int32_t D_8011F634, D_8011F95C;
+SfAddress D_8011F948;
+uint16_t D_8011F94C;
+/* FindTarget reads the low halfword of the terrain limit. */
+__asm__(".globl targetDistanceLimit\n.set targetDistanceLimit, D_8011F634\n"
+        ".size targetDistanceLimit, 2");
 __asm__(".globl D_80135E94\n.set D_80135E94, losSectorHitArray + 8\n.size D_80135E94, 4\n"
         ".globl contactRayY\n.set contactRayY, losRay + 4\n.size contactRayY, 4\n"
         ".globl contactRayZ\n.set contactRayZ, losRay + 8\n.size contactRayZ, 4\n"
@@ -271,6 +296,9 @@ __asm__(".globl sf2_packet_area_current\n.set sf2_packet_area_current, gOutPacke
 uint16_t gHMDVertTriplets;
 char gFogDebugText[8];
 uint32_t D_8011F4D8;
+uint8_t D_8011F4B0;
+int32_t counter1, counter2, D_8011F4E4;
+int16_t D_8011F4EC;
 int16_t gMaxPackets;
 uint32_t sf_fog_scrim_info_word, gImageSize, gInfraredColor;
 __asm__(".globl drawBackgroundG\n.set drawBackgroundG, gInfraredColor + 1\n.size drawBackgroundG, 1\n"
@@ -401,7 +429,8 @@ __asm__(".globl D_801205DC\n.set D_801205DC, gPointSourceArray + 4\n.size D_8012
         ".globl D_80120608\n.set D_80120608, gPointSourceArray + 48\n.size D_80120608, 4\n"
         ".globl D_80120614\n.set D_80120614, gPointSourceArray + 60\n.size D_80120614, 6");
 __asm__(".globl D_80120604\n.set D_80120604, gPointSourceArray + 44\n"
-        ".size D_80120604, 44");
+        ".size D_80120604, 44\n"
+        ".globl D_801205E0\n.set D_801205E0, gPointSourceArray + 8\n.size D_801205E0, 4");
 
 /* GTELOSLoop initializes the sector record up to the contact frame. */
 struct {
@@ -409,6 +438,7 @@ struct {
     uint8_t flags[5], pad[3];
     int32_t wc, w10;
 } D_80136028;
+SfFrame D_8013603C;
 
 SfTextWindowView mWindowList[8];
 struct {
@@ -425,6 +455,17 @@ struct {
     SfAddress callback;
     uint32_t count, arg;
 } gDisplayInterruptArray[12];
+struct { int32_t x, y, z; uint32_t angle; } D_801212F0[4];
+int32_t lightVector[4];
+SfAddress D_80122C60[6], D_80122C84[6], D_80122E80[6];
+int16_t D_80122C78[6];
+struct {
+    uint32_t length;
+    SfAddress org;
+    uint32_t offset, point;
+    SfAddress tag;
+} hmdOtbl[24];
+_Static_assert(sizeof(hmdOtbl[0]) == 20, "HMD ordering-table stride");
 
 struct {
     int32_t fields[4], value, last;
@@ -485,8 +526,13 @@ struct Sector {
     uint8_t pad04[16];
     SfAddress info;
     uint8_t flags[5], pad1d[3];
-    int32_t state[2], lists[5], last;
+    int32_t state[2];
+    SfAddress lists[5];
+    int32_t last;
 } *gTerrSector, gCobjDummySector_RotBox, gCobjDummySector_Gobj;
+_Static_assert(__builtin_offsetof(struct Sector, lists) == 40, "sector LOS list heads");
+__asm__(".globl D_801360A8\n.set D_801360A8, gCobjDummySector_Gobj + 40\n"
+        ".size D_801360A8, 20");
 int32_t gTerrSectorCount;
 uint32_t mCobjInfoAllocation[115][5];
 struct {
@@ -496,11 +542,25 @@ struct {
     int32_t count;
     int16_t *vertices[4];
 } losAnimFace, tempAnimFace;
+__asm__(".globl D_80136100\n.set D_80136100, losAnimFace + 20\n.size D_80136100, 4");
 int16_t tempAnimFaceVertices[4][4];
+uint8_t D_8011FA20[1];
+struct FloorQuad {
+    struct FloorQuad *prev, *next;
+    int32_t flags;
+    uint8_t *flag;
+    int16_t *normal;
+    int16_t vector[4];
+    int32_t count;
+    int16_t *vertices[4];
+} D_8013C158[1];
+_Static_assert(sizeof(struct FloorQuad) == 48, "floor quad precedes its vertices");
+int16_t D_8013C188[1][4][4];
 
 int16_t numGroups, numActiveParticles, groupUpdateListIndex;
 uint8_t *particleGroupPool, *groupUpdateList;
 uint8_t *camera, *camera2;
+uint8_t D_8011F8EC;
 int16_t D_8011F7C0, D_8011F800;
 /* ParticleFree indexes full records; ParticleInit starts at flags (+32). */
 struct ParticleRecord {

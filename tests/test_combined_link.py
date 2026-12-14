@@ -2,6 +2,7 @@ import sys
 import struct
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -16,6 +17,24 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_assembly_cache_keeps_pristine_objects_and_rejects_corruption(self):
+        with TemporaryDirectory() as tmp, patch.object(combined, "BUILD", Path(tmp)), \
+                patch.object(combined, "assembler_key", b"compiler"), \
+                patch.object(combined.subprocess, "run") as assemble:
+            output = Path(tmp) / "working.o"
+            assemble.side_effect = lambda cmd, input, check: output.write_bytes(input)
+            combined.assemble_sdk("first", output)
+            output.write_bytes(b"renamed")
+            combined.assemble_sdk("first", output)
+            self.assertEqual(output.read_bytes(), b"first")
+            assemble.assert_called_once()
+            combined.assemble_sdk("second", output)
+            self.assertEqual(output.read_bytes(), b"second")
+            for entry in (Path(tmp) / "combined" / "asm-cache").iterdir():
+                entry.write_bytes(b"broken")
+            with self.assertRaisesRegex(ValueError, "Corrupt"):
+                combined.assemble_sdk("second", output)
+
     def test_joint_cycle_requires_real_callback_and_every_dependency(self):
         table = unit("table", 100, {"callback": 200}, ".data")
         post = unit("post", 104, {"table": 100})
@@ -77,6 +96,21 @@ class CombinedLinkTests(unittest.TestCase):
             data["data"] = struct.pack("<I", addend)
             with self.assertRaisesRegex(ValueError, "relocated declaration"):
                 combined.declaration_fingerprint(*args)
+
+    def test_cas_sequence_fingerprint_keeps_neighboring_callbacks_out(self):
+        owner = combined.Unit("MainDataCASLists", Path("cas.o"), {".data": (100, 8, "")},
+                              {"gCASAnimSeqList": 100, "gCASFuncList": 104}, {"sequence": 200}, 0)
+        original = {
+            "sections": [
+                dict(name=".data", data=bytes(8)),
+                dict(name=".rel.data", data=struct.pack("<IIII", 0, 2, 4, 258)),
+            ],
+            "symbols": [dict(name="sequence"), dict(name="unavailableCallback")],
+        }
+        self.assertEqual(combined.declaration_fingerprint(owner, original, ".data", "gCASAnimSeqList", 104),
+                         (combined.digest(struct.pack("<I", 200)), {0: "sequence"}))
+        with self.assertRaisesRegex(ValueError, "relocated declaration"):
+            combined.declaration_fingerprint(owner, original, ".data", "gCASAnimSeqList", 108)
 
     def test_internal_helper_must_stay_within_export(self):
         expr = (("op", 44), ("const", 128), ("secbase", 2))

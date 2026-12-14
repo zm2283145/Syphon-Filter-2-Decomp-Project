@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -39,6 +40,28 @@ def config(name):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+ASSEMBLER = [*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-x", "assembler", "-c", "-"]
+assembler_key = None
+
+
+def assemble_sdk(text, output):
+    """Only cache pre-prepare SDK assembly, never linked bytes or audit results."""
+    source = text.encode()
+    if assembler_key:
+        entry = BUILD / "combined" / "asm-cache" / digest(assembler_key + source)
+        if entry.exists():
+            data = entry.read_bytes()
+            if hashlib.sha256(data[32:]).digest() != data[:32]:
+                raise ValueError(f"Corrupt SDK assembly cache: {entry}")
+            output.write_bytes(data[32:])
+            return
+    subprocess.run([*ASSEMBLER, "-o", output], input=source, check=True)
+    if assembler_key:
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        data = output.read_bytes()
+        entry.write_bytes(hashlib.sha256(data).digest() + data)
 
 
 @dataclass
@@ -202,7 +225,7 @@ def inputs(target):
                 table = rdata_matches(rdata_bytes(path.with_suffix(".elf")), row["rdata_sha256"])
                 if not table:
                     raise ValueError(f"Stale switch table: {row['name']}")
-                if row["name"] in ("MovementGobjReset", "PlayerEdgeGrabCASAnimCB"):
+                if row["name"] in ("iGameCameraApplyStackValue", "MovementGobjReset", "PlayerEdgeGrabCASAnimCB"):
                     owner, = [o for o in config("main_data_objects")["objects"]
                               if o["name"].startswith("MainRdataJtbl_") and o["address"] == row["rdata_address"]]
                     if (owner["size"] != len(table) - 4 or table[-4:] != bytes(4)
@@ -221,7 +244,8 @@ def inputs(target):
             view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
                     "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
                     "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",
-                    "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view"}.get(row["name"])
+                    "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view",
+                    "MainDataHmdLighting": "hmd_lighting_view"}.get(row["name"])
             if view:
                 path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
@@ -393,8 +417,7 @@ def spu_data(directory, units, modules):
         raise ValueError("Unexpected LIBSPU pitch table")
     asm = ".data\n.globl _spu_isCalled\n_spu_isCalled:\n" + "".join(
         f".word {word:#x}\n" for word, in struct.iter_unpack("<I", payload))
-    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
-                    "-x", "assembler", "-c", "-", "-o", owner.path], input=asm.encode(), check=True)
+    assemble_sdk(asm, owner.path)
     row, = [r for r in config("main_data_objects")["objects"] if r["name"] == owner.name]
     units[units.index(owner)] = prepare(row, owner.path, {".data": row}, owner.path, 0)
 
@@ -464,8 +487,7 @@ def translated_export(directory, index, row, asm, tag=None):
                                 size=len(tag), target_sha256=digest(tag))
         text += '.section .rodata,"a",@progbits\n.byte ' + ",".join(map(str, tag)) + "\n"
     path = directory / f"sdk{index}.o"
-    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
-                    "-x", "assembler", "-c", "-", "-o", path], input=text.encode(), check=True)
+    assemble_sdk(text, path)
     return prepare(dict(row, linker_symbols=bindings), path, parts, path, 0)
 
 
@@ -1685,7 +1707,7 @@ def declaration_fingerprint(unit, original, section, first, end):
             if pos >= len(expected) or pos + 4 <= 0:
                 continue
             name = original["symbols"][info >> 8]["name"]
-            if (first not in ("D_8011CE58", "D_801422CC", "gLevelOverlays", "mBorderPaletteColors")
+            if (first not in ("D_8011CE58", "D_801422CC", "gCASAnimSeqList", "gLevelOverlays", "mBorderPaletteColors")
                     or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
                 raise ValueError(f"Unsupported relocated declaration in {first}")
@@ -1808,6 +1830,7 @@ def run(target, main_link=None):
     ranges = {
         "MAIN": {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
+                  "MainDataCASLists": [("gCASAnimSeqList", "gCASFuncList")],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
                                        ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"),
                                        ("D_8011CFBC", None)],
@@ -1942,7 +1965,13 @@ if __name__ == "__main__":
                         help="require the verified closed subset, not a successful all-object link")
     parser.add_argument("--check-status", action="store_true", help="compare ALL results with published labels")
     parser.add_argument("--stage-report", action="store_true", help="refresh US objdiff linked measures from ALL")
+    parser.add_argument("--incremental", action="store_true", help="reuse identical SDK assembler inputs for exploration")
     args = parser.parse_args()
+    if args.incremental:
+        if args.stage_report or args.check_status:
+            parser.error("publication checks require uncached assembly")
+        compiler = Path(shutil.which(CC[0]) or CC[0])
+        assembler_key = hashlib.sha256(compiler.read_bytes()).digest() + json.dumps(ASSEMBLER).encode()
     if (args.check_status or args.stage_report) and args.target != "ALL":
         parser.error("reporting requires ALL")
     start = perf_counter()
