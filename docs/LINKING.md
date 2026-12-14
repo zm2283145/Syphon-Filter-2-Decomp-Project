@@ -14,6 +14,9 @@ matched individually. All tracked code and data still match.
 | Level scripts | - | 0 / 97,332 |
 | Overall (2,363 of 3,422 report units) | 637,652 / 1,122,220 | 107,454 / 226,127 |
 
+The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
+match all 43 disc placements. They are bytecode, not native linked sections.
+
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data

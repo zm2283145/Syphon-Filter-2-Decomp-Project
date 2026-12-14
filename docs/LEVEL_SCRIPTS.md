@@ -20,6 +20,25 @@ python tools/level_script_asm.py --verify              # assemble the sources, c
 that `tools/build_progress.py --disc1-archive ... --disc2-archive ...` extracts
 to the ignored `analysis/level_scripts/`.
 
+## Source-built disc placement
+
+```sh
+python link/level_scripts.py --disc1-archive DISC1.zip --disc2-archive DISC2.zip --out local/build/combined/scripts
+```
+
+Use the original US archives with one raw BIN track each. The command assembles
+the tracked sources before reading either archive. It verifies both retail
+executables, resolves the `.SS` entries through the ISO9660 and FOG directories,
+and compares every packaged sector, including the generated `0xCD` fill, at its
+actual disc LBA. It writes one sparse package per disc only after both pass.
+Each file is a sequence of ascending little-endian 32-bit LBAs, each followed
+by its 2,048-byte user sector. These are not full FOG archives or disc images.
+
+Verification covers 29 placements (38 sectors) on disc 1 and 14 placements
+(39 sectors) on disc 2. The 26 distinct containers account for 97,332 bytes,
+excluding repeated copies and sector fill. Packaging does not add native
+linked code or data to ByteMatch.
+
 ## Inventory
 
 43 FOG archives (29 on disc 1, 14 on disc 2) carry 43 `.SS` entries of 1-5
