@@ -1,5 +1,43 @@
 #include "sf/recovered.h"
 
+struct {
+    int32_t count, state[8], subCount, indices[10];
+    int16_t ids[2][10];
+    uint8_t flags[3][10], pad96[2];
+    char *strings[10];
+    int16_t parameters[2][6];
+    uint8_t attributes[8];
+    char *labels[6];
+    int32_t type[2], number[2], found[2];
+    int16_t subIds[2][4];
+    uint8_t subFlags[2][2];
+    char *text[5][2];
+    char buffer[2][256];
+} mLevelObjectives;
+_Static_assert(sizeof(mLevelObjectives) == 0x34c, "objectives end at texture animations");
+__asm__(".globl D_80127CB8\n.set D_80127CB8, mLevelObjectives + 24\n.size D_80127CB8, 4");
+struct {
+    int16_t id, id2;
+    int32_t count;
+    int16_t pairs[16][2];
+    uint8_t flags[16], mode[2], pad[2];
+} gTextureAnimations[8];
+struct { char *text[3]; int32_t count; char *extra[2]; } D_801282CC[2];
+int32_t SfCamSpringScalar[9];
+struct { int32_t vectors[6][4], maxVelocity, maxAcceleration, gain; } SfCamSpringVector;
+uint8_t D_8012B094[26];
+int16_t initResult_8011F6DC, gNPCNightVisionStringsGobjID;
+uint8_t gNPCNightVisionStringsOn;
+SfAddress lensFlareResults_8013C9B0[4];
+uint8_t sf_sprite_foot_fx_texture_table_8012ebe4[2][44];
+struct {
+    uint32_t mode;
+    uint16_t tpage;
+    uint8_t u, v;
+    uint16_t width, height, clutX, clutY;
+} gMapList[67];
+struct { SfAddress object; uint8_t flags[5], pad[3]; uint32_t words[2]; } D_8012F06C;
+
 uint32_t mPlayerData[38], mLevelData[1589], sf_save_word_f9cc;
 uint32_t gContinueLevel[1], gLevelIsGabe[1], gLevelIsCarryover[1];
 int32_t mSaveEOLLock;
@@ -63,21 +101,20 @@ char *gStringTable[32], *gUseMsgs[36][4];
 int32_t D_8011F674;
 char *D_8011F688, *D_801385D4[43];
 int8_t InitBytes_8012B0BC[2][43];
-#define STRING_SLOT(name, table, offset) \
+#define WORD_VIEW(name, table, offset) \
     __asm__(".globl " #name "\n.set " #name ", " #table " + " #offset "\n.size " #name ", 4")
-STRING_SLOT(D_80138558, gStringTable, 4);
-STRING_SLOT(gLevelCheckpointText, gStringTable, 8);
-STRING_SLOT(D_80138578, gStringTable, 36);
-STRING_SLOT(D_8013857C, gStringTable, 40);
-STRING_SLOT(D_80138580, gStringTable, 44);
-STRING_SLOT(D_80138584, gStringTable, 48);
-STRING_SLOT(D_80138590, gStringTable, 60);
-STRING_SLOT(sniperTargetLabel, gStringTable, 64);
-STRING_SLOT(scopeMessages, gStringTable, 68);
-STRING_SLOT(InitArray_801385D0, gStringTable, 124);
-STRING_SLOT(mMpArenaNamesSource, D_801385D4, 92);
-STRING_SLOT(InitArray_8013867C, D_801385D4, 168);
-#undef STRING_SLOT
+WORD_VIEW(D_80138558, gStringTable, 4);
+WORD_VIEW(gLevelCheckpointText, gStringTable, 8);
+WORD_VIEW(D_80138578, gStringTable, 36);
+WORD_VIEW(D_8013857C, gStringTable, 40);
+WORD_VIEW(D_80138580, gStringTable, 44);
+WORD_VIEW(D_80138584, gStringTable, 48);
+WORD_VIEW(D_80138590, gStringTable, 60);
+WORD_VIEW(sniperTargetLabel, gStringTable, 64);
+WORD_VIEW(scopeMessages, gStringTable, 68);
+WORD_VIEW(InitArray_801385D0, gStringTable, 124);
+WORD_VIEW(mMpArenaNamesSource, D_801385D4, 92);
+WORD_VIEW(InitArray_8013867C, D_801385D4, 168);
 uint8_t mSolData[43][152];
 struct { int32_t count, ids[3]; } mObjectTargetableList;
 struct { int32_t count, first[4], second[4]; } mHStringObjectInfo;
@@ -258,7 +295,15 @@ struct {
 SfPlayerInfoLocked gPlayerInfo[2];
 _Static_assert(sizeof(gPlayerInfo[0]) == 0x55c, "player record stride");
 __asm__(".globl sf_gPlayer2Info\n.set sf_gPlayer2Info, gPlayerInfo + 0x55c\n"
-        ".size sf_gPlayer2Info, 0x55c");
+        ".size sf_gPlayer2Info, 0x55c\n"
+        ".globl pickupPlayerQueue\n.set pickupPlayerQueue, gPlayerInfo + 0x424\n.size pickupPlayerQueue, 76");
+WORD_VIEW(D_8012A58C, gPlayerInfo, 0x18);
+WORD_VIEW(D_8012A640, gPlayerInfo, 0xcc);
+WORD_VIEW(D_8012A64C, gPlayerInfo, 0xd8);
+WORD_VIEW(gPlayerCameraF8, gPlayerInfo, 0xe0);
+WORD_VIEW(D_8012A778, gPlayerInfo, 0x204);
+WORD_VIEW(sf2_pause_title_display, sf_gPlayer2Info, 0xe0);
+#undef WORD_VIEW
 
 /* InitPointSources and SortHMDs share ten records. The initialized
  * camera pointer in _gp_etc.c selects the second record. */

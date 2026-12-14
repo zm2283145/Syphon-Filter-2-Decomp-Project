@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 431,628 / 834,720 | 89,910 / 106,598 |
-| Overlays | 28,340 / 287,500 | 6,392 / 22,197 |
+| MAIN | 438,476 / 834,720 | 89,910 / 106,598 |
+| Overlays | 31,224 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,932 of 3,422 report units) | 459,968 / 1,122,220 | 96,302 / 226,127 |
+| Overall (1,960 of 3,422 report units) | 469,700 / 1,122,220 | 96,302 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -26,17 +26,21 @@ TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,730/2,439 objects (70.9%)** form a self-contained fixed-address link.
-The linked sections match 525,730 bytes on both discs: 431,724 `.text`,
+**1,747/2,439 objects (71.6%)** form a self-contained fixed-address link.
+The linked sections match 532,578 bytes on both discs: 438,572 `.text`,
 78,920 `.data`, 13,001 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,597 (69.3%) link: 1,462 functions
+Of the original 2,306 object slots, 1,614 (70.0%) link: 1,479 functions
 and 135 data objects. All 76 relocation-free and 57 translated PsyQ exports
 in the inventory link. The remaining 93 SDK manifest entries are outside
 this object count.
 
-Since `06a3af82`, 16 existing objects and four newly measured LIBGS
+Since `2ae0ac16`, 17 existing MAIN objects link with level objectives,
+camera springs, sprite maps and fields in the two player records.
+INIT writes the same 67 sprite records that MAIN indexes in `SpriteGet`.
+
+At `2ae0ac16`, 16 existing objects and four newly measured LIBGS
 exports link: `GsGetLw`, `GsSetView2`, `GsSetLightMode` and `GsSortFastSprite`.
 The original common declarations establish the 128-byte coordinate stack
 and two halfword sprite offsets. The world matrix shares `D_8013CC50`.
@@ -129,8 +133,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 813 unresolved names,
-313 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 791 unresolved names,
+291 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -165,8 +169,11 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**185/502 objects (36.9%)** link across four independent shared-overlay
-subsets. The view changes unlock three INIT objects: `CollisionGobjInit`,
+**196/502 objects (39.0%)** link across four independent shared-overlay
+subsets. Ten INIT functions and one MENU function joined since `2ae0ac16`.
+The level loaders address an 844-byte objective record, eight 92-byte
+texture animations and two 24-byte briefings in MAIN, not INIT BSS.
+The view changes unlocked three INIT objects: `CollisionGobjInit`,
 `iPlayerCollisionInit` and `EGSLensFlareInitCamera`. At `06a3af82`, ten
 INIT functions and TITLE's `iReinitMpInfo` joined. The latter shares
 MAIN's two 68-byte multiplayer records.
@@ -212,9 +219,9 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2439 | 1730 | 525730 | 813 | 0 | 41 |
-| INIT | 175 | 76 | 18480 | 233 | 1 | 1 |
-| MENU | 109 | 28 | 3388 | 199 | 0 | 7 |
+| MAIN | 2439 | 1747 | 532578 | 791 | 0 | 41 |
+| INIT | 175 | 86 | 21268 | 221 | 1 | 1 |
+| MENU | 109 | 29 | 3484 | 198 | 0 | 7 |
 | MOVIE | 62 | 41 | 8416 | 44 | 0 | 1 |
 | TITLE | 156 | 40 | 4828 | 182 | 0 | 6 |
 

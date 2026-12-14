@@ -49,11 +49,12 @@ class Unit:
     padding: int
 
 
-def shared_string_references(directory, uses):
+def shared_level_references(directory, uses):
     """Only active INIT and TITLE relocations can anchor these MAIN fields."""
     fields = {"D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
               "D_8011F674", "D_8011F688", "InitBytes_8012B0BC", "D_8012B0BC",
-              "InitArray_80138304", "D_80138554"}
+              "InitArray_80138304", "D_80138554", "D_80127CB8", "mLevelObjectives",
+              "gTextureAnimations", "D_801282CC", "lensFlareResults_8013C9B0", "initResult_8011F6DC"}
     files = config("overlay_data_objects")["files"]
     init_base = int(files["BIN/INIT.OVL"]["load_address"], 16)
     for row in config("overlay_functions")["functions"]:
@@ -68,6 +69,11 @@ def shared_string_references(directory, uses):
     unit = prepare(setup, path, {".data": dict(setup, address=setup["link_address"])},
                    directory / "setup.evidence.o", int(files["BIN/TITLE.OVL"]["load_address"], 16))
     uses["mMpArenaNamesSource"].add(unit.references["mMpArenaNamesSource"])
+    objectives, = uses["mLevelObjectives"]
+    if (uses["gTextureAnimations"] != {objectives + 0x34C}
+            or uses["D_801282CC"] != {objectives + 0x34C + 8 * 92}
+            or uses["SfCamSpringScalar"] != {objectives + 0x34C + 8 * 92 + 2 * 24}):
+        raise ValueError("Inconsistent level loader layout")
     levels, = uses["D_801385D4"]
     if (uses["gStringTable"] != uses["D_80138554"] or uses["gStringTable"] != {levels - 32 * 4}
             or uses["gLockedStringTable"] != {levels + 43 * 4}
@@ -88,7 +94,7 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         for symbol, address in unit.references.items():
             uses[symbol].add(address)
     if target == "MAIN":
-        shared_string_references(directory, uses)
+        shared_level_references(directory, uses)
         queue, = uses["mMovementTeleportRequestList"]
         if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
             raise ValueError("Unexpected item table views")
