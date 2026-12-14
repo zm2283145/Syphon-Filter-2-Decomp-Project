@@ -47843,6 +47843,33 @@
         "address_taken_param_view"
       ],
       "evidence": "MAIN 0x8005D748, 1884 bytes; SYPHON.MAP (disc4 prototype) names iAnimateRegular at 0x8005B19C, 0x50 after iModifyAnimateFactor (0x8005B14C), the same 0x50 gap as retail iModifyAnimateFactor 0x8005D6F8 -> 0x8005D748; the next routine is iAnimateScopeNoZoom at retail 0x8005DEA4 (previous routine ends with jr ra/nop at 0x8005DEA0). Callees iDeleteTargetCursor, iModifyAnimateFactor, InterfaceWeaponSelect, iInterfaceRadarActivate/Deactivate, EGSDisplayDeletePoly, iCreateLines, iInterfaceWeaponPlace, iInterfaceCountdownPlace by MAP name. C authored from the SF2 retail code following SF1's matched func_8004146C structure and SF3 iAnimateRegular keys; rebuilds all 1884 bytes. Publisher screen: the AddXY (int16_t *) views of its by-value params are steering too (the struct view gives 19 differing lines), flagged address_taken_param_view."
+    },
+    {
+      "name": "GameCameraCollide",
+      "scope": "main_core",
+      "address": "0x800B4BE4",
+      "size": 2884,
+      "target_sha256": "7fb1a6ed6abf75e00f46f8afee297fe996062218f19fb48dd69a441abca93ebe",
+      "source_path": "src/recovered/sf2_game_camera_collide.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "gGobjArray": "0x8011EEFC",
+        "iCollisionGetIntersectSphere2Face": "0x800B5BB4",
+        "iCollisionSetUpBox": "0x800B3E1C",
+        "iCollisionZeroVector": "0x8010B4BC",
+        "iFaceCollisionClearOutTempProximityBits": "0x800B4000",
+        "iFaceCollisionFirstPass_Camera": "0x800B46BC",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "mismatched_type_write",
+        "shaping_local"
+      ],
+      "evidence": "MAIN 0x800B4BE4, 2884 bytes; SYPHON.MAP (disc4 prototype) names GameCameraCollide at 0x800AF7E8 between iFaceCollisionFirstPass_Camera (0x800AF2C0) and iCollisionGetIntersectSphere2FacePlane (0x800B0324), the same neighbours as retail: iFaceCollisionFirstPass_Camera 0x800B46BC+1320 ends at 0x800B4BE4 and iCollisionGetIntersectSphere2FacePlane starts at 0x800B5728 = 0x800B4BE4+2884 (whole allocation). Callees GTEMath_VectorNormal, iCollisionSetUpBox, iFaceCollisionFirstPass_Camera, iCollisionGetIntersectSphere2Face, iCollisionSwap, iFaceCollisionClearOutTempProximityBits by MAP name. C authored from the SF2 retail code following SF1's matched twin func_80021230; rebuilds all 2884 bytes under plain gcc-2.7.2-psx with --expand-div; no register hints or inline asm."
     }
   ]
 }
