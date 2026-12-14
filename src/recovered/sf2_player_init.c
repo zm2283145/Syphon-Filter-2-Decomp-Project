@@ -34,8 +34,8 @@ void PlayerInit(uint8_t *object, uint32_t *animationOutput)
     extern uint8_t *cameraAnimationHead;
     extern int16_t cameraAnimationId;
     extern uint8_t *aiObjectInfo;
-    extern uint8_t *gNPCGrenadeGobj[3];
-    extern uint32_t gNPCGrenadeFrame[3];
+    extern uint8_t *attachments[];
+    extern uint32_t attachmentFrames[];
     extern uint8_t *extraObject;
     extern uint8_t initFlagA, initFlagB, initFlagC, initFlagD;
     extern uint32_t initWord;
@@ -296,9 +296,9 @@ model_ready:
             register uint32_t frame __asm__("$3") = scratch.frame;
             register uint32_t attachmentOffset __asm__("$2");
             __asm__("sll %0,%1,2" : "=r"(attachmentOffset) : "r"(index), "r"(frame));
-            __asm__("sw %1,%0" : "=m"(*(uint8_t **)((uint8_t *)gNPCGrenadeGobj + attachmentOffset - 4))
+            __asm__("sw %1,%0" : "=m"(*(uint8_t **)((uint8_t *)attachments + attachmentOffset))
                     : "r"(attachment));
-            __asm__("sw %1,%0" : "=m"(*(uint32_t *)((uint8_t *)gNPCGrenadeFrame + attachmentOffset - 4))
+            __asm__("sw %1,%0" : "=m"(*(uint32_t *)((uint8_t *)attachmentFrames + attachmentOffset))
                     : "r"(frame));
             attachment[37] = index - 1;
         }

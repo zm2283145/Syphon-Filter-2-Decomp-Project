@@ -1653,6 +1653,33 @@ def export_particle_slot(data, elf, layout):
     return start
 
 
+def normalize_player_slots(unit):
+    """PlayerInit stores indices 1..3 at biased bases; keep the regional source intact."""
+    elf = read_elf(unit.path)
+    data = bytearray(unit.path.read_bytes())
+    shoff, = struct.unpack_from("<I", data, 32)
+    stride, = struct.unpack_from("<H", data, 46)
+    text, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".text"]
+    start, = struct.unpack_from("<I", data, shoff + text * stride + 16)
+    rel, = [s["data"] for s in elf["sections"] if s["name"] == ".rel.text"]
+    changes = {"attachments": "gNPCGrenadeGobj", "attachmentFrames": "gNPCGrenadeFrame"}
+    sites = [(pos, info & 255, elf["symbols"][info >> 8]["name"])
+             for pos, info in struct.iter_unpack("<II", rel)
+             if elf["symbols"][info >> 8]["name"] in changes]
+    if sites != [(0x61C, 5, "attachments"), (0x624, 6, "attachments"),
+                 (0x628, 5, "attachmentFrames"), (0x630, 6, "attachmentFrames")]:
+        raise ValueError("Unexpected PlayerInit slot relocations")
+    for (pos, kind, _), word in zip(sites, (0x3C010000, 0xAC300000, 0x3C010000, 0xAC230000)):
+        if struct.unpack_from("<I", data, start + pos)[0] != word:
+            raise ValueError("Unexpected PlayerInit slot addend or instruction")
+        if kind == 6:
+            struct.pack_into("<h", data, start + pos, -4)
+    unit.path.write_bytes(data)
+    rename_symbols(unit.path, changes)
+    for old, new in changes.items():
+        unit.references[new] = unit.references.pop(old) + 4
+
+
 def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0):
     elf = read_elf(path)
     if elf["type"] != 1:
@@ -1719,7 +1746,10 @@ def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0):
         if definitions.get(symbol) != int(value, 16):
             raise ValueError(f"{name}: misplaced data symbol {symbol}")
     output.write_bytes(data)
-    return Unit(name, output, layout, definitions, refs, padding)
+    unit = Unit(name, output, layout, definitions, refs, padding)
+    if name == "PlayerInit":
+        normalize_player_slots(unit)
+    return unit
 
 
 def resolve(units):

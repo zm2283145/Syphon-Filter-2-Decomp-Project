@@ -82,7 +82,7 @@ void OBJ_SNKF_0000(uint8_t *msg)
 {
     extern uint8_t D_8011F5BC;
     extern int16_t D_8011F62C;
-    extern void SNEAKFAILObjInit(uint8_t *info, int32_t value);
+    extern void sf_func_801617A0(uint8_t *info, int32_t value);
     extern void OBJ_SNKF_01F0(int32_t a);
     extern void OBJ_SNKF_02B0(int32_t a, int32_t b);
     extern void OBJ_SNKF_03EC(int32_t a, int32_t b);
@@ -114,5 +114,5 @@ void OBJ_SNKF_0000(uint8_t *msg)
         info[0x24] = **(int32_t **)(msg + 0xC) ^ 2;
         SysPostMessage(!(info[0x24] & 2) ? 0x10 : 0x11, 5, D_8011F62C, D_8011F62C, 0, 0, 0, 0);
     } else if (type == 2)
-        SNEAKFAILObjInit(info, value);
+        sf_func_801617A0(info, value);
 }

@@ -211,7 +211,7 @@ The embedded linker keeps separate LABS1 and SLUMS2 audits and ELFs under
 verify with their named mission provider and the checked MAIN counter.
 
 `OBJ_SND` (`+0x204`) and `OBJ_SNKF` (`+0x1AC`) instead call the resident
-INIT overlay: their source relocations name `SOUNDObjInit` and
+INIT overlay: the US relocation targets correspond to `SOUNDObjInit` and
 `SNEAKFAILObjInit` respectively. Both INIT bodies themselves require
 `SysPostMessage`, so identifying these providers does not close either BNR.
 
