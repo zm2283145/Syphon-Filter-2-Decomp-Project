@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 614,136 / 834,720 | 100,270 / 106,598 |
-| Overlays | 100,312 / 287,500 | 15,024 / 22,197 |
+| MAIN | 619,580 / 834,720 | 100,390 / 106,598 |
+| Overlays | 103,300 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,631 of 3,422 report units) | 714,448 / 1,122,220 | 115,294 / 226,127 |
+| Overall (2,643 of 3,422 report units) | 722,880 / 1,122,220 | 115,414 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,16 +33,16 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,106/2,530 objects (83.2%)** link across separate fixed-address images.
-The distinct MAIN sections match 714,938 bytes on both discs: 614,232 `.text`,
-85,000 `.data`, 13,621 `.rodata` and 2,085 `.sdata`. These are physical
+**2,110/2,530 objects (83.4%)** link across separate fixed-address images.
+The distinct MAIN sections match 720,894 bytes on both discs: 619,676 `.text`,
+85,000 `.data`, 14,133 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 1,882 (81.6%) link: 1,739 functions
-and 143 data objects. All 76 relocation-free and 148 relocated PsyQ objects
+Of the original 2,306 object slots, 1,886 (81.8%) link: 1,744 functions
+and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
@@ -52,7 +52,7 @@ directly with zero addend, after checking both pairs, `PickupObjectTake`'s
 independent reference and the second player's queue 2,744 bytes later.
 The original base label does not establish camera storage.
 
-MAIN alone links 2,098 objects. Seven more functions (1,904 bytes)
+MAIN alone links 2,101 objects. Seven more functions (1,904 bytes)
 link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
 and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
 qualify as a reference to that string.
@@ -73,10 +73,17 @@ directories and TIM lengths establish the next two origins: 87 interface
 images, then 97 effects images and four alignment bytes before XLOAD.
 LLD checks the calculated origins without linking or counting asset bytes.
 
-The remaining 72 bytes are `EGSDeviceControllerInit`, linked in the
-MOVIE image with its actual `MemCardInit` provider and MAIN dependencies.
-Only MAIN receives credit for the caller. Neither this caller nor MOVIE
-exports become providers for other overlays.
+MOVIE links `EGSDeviceControllerInit` (72 bytes) with `MemCardInit`.
+TITLE links `iAnimateTitle` (96 bytes) with `AnimateTitleMode`. Only MAIN
+receives credit for the callers. Neither callers nor their overlay exports
+become providers for other overlays.
+
+The 292 bytes of menu coordinates and vectors starting at `0x8010A4D0`
+link independently of the blocked interface callback table. The parent
+gets no credit. `iAnimateMenu`'s 204-byte compiler section replaces the
+standalone four-byte `MainRdata_8010A6D4` object at offset 100, preserving
+that unit once. Its final 100 bytes and `iPlaceTargetCursor`'s 20-byte
+switch complete two additional data units.
 
 The camera switch's verified 20-byte extent lets the neighboring 144-byte
 `MainRdata_80109480` link intact. The CAS sequence pointers support callers
@@ -349,8 +356,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**500/855 objects (58.5%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 321 linked objects. The
+**505/855 objects (59.1%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 326 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) add 179 of 335 objects,
 not 179 additional links on the original denominator.
 
@@ -365,10 +372,15 @@ MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 43 complete modules.
 
-**321/520 objects (61.7%)** link across four independent shared-overlay
+**326/520 objects (62.7%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
+
+TITLE clears 1,392 bytes each for 29 border packets and 58 border lines,
+then 1,128 bytes for 47 grid lines. These buffers end at the movie timer.
+Their word fields support four screen animations and `AnimateTitleMode`
+(2,988 code bytes).
 
 Five INIT functions (3,664 bytes) use MAIN's world-loader state, level
 completion callback slot and camera fields. The scrim setup writes 13
@@ -483,11 +495,11 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2106 | 714938 | 404 | 0 | 39 |
+| MAIN | 2530 | 2110 | 720894 | 404 | 0 | 39 |
 | INIT | 175 | 147 | 46798 | 103 | 0 | 0 |
 | MENU | 109 | 43 | 7644 | 134 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
-| TITLE | 156 | 53 | 9948 | 116 | 0 | 6 |
+| TITLE | 156 | 58 | 12936 | 91 | 0 | 6 |
 
 ## Reproduce the audit
 
@@ -523,9 +535,10 @@ comparisons still run. Publication options reject this flag.
 `INIT` and `ALL` additionally build `local/build/combined/MAIN_INIT/closed.elf`
 from both sets of original relocatable inputs. The two audits retain
 `standalone_objects` and `standalone_sections`. The joint image is checked
-against each disc's executable and INIT separately. In `ALL`, MOVIE also
-checks the MAIN caller listed in `reverse_main` against both executables.
-MAIN records it in `movie_callers`; it is not in the MAIN/INIT ELF.
+against each disc's executable and INIT separately. In `ALL`, MOVIE and
+TITLE each check the MAIN caller listed in `reverse_main` against both
+executables. MAIN records them in `movie_callers` and `title_callers`;
+neither caller is in the MAIN/INIT ELF.
 
 Each run writes `audit.json`, `combined.o`, linker scripts, maps, logs
 and `closed.elf` under ignored `local/build/combined/<target>/`. The audit

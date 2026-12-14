@@ -93,16 +93,17 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 combined.dispatch_views(bytes(32) + records, modules)
 
-    def test_movie_caller_needs_selected_provider_at_recorded_destination(self):
-        caller = dict(parts={".text": (100, 4, "")}, references={"MemCardInit": 200})
-        main = dict(objects_by_name={"caller": caller}, closed_objects=[], closed_sections={".text": 0})
-        movie = dict(reverse_main=["caller"], support_objects=["caller"], closed_objects=[],
-                     objects_by_name={"caller": caller, "MemCardInit": dict(definitions={"MemCardInit": 204})})
-        for selected in ([], ["MemCardInit"]):
-            movie["closed_objects"] = selected
-            with self.assertRaisesRegex(ValueError, "Invalid MOVIE"):
-                combined.include_movie_callers(main, movie)
-        self.assertEqual(main["closed_objects"], [])
+    def test_overlay_caller_needs_selected_provider_at_recorded_destination(self):
+        for target, (name, export) in combined.REVERSE_CALLS.items():
+            caller = dict(parts={".text": (100, 4, "")}, references={export: 200})
+            main = dict(objects_by_name={name: caller}, closed_objects=[], closed_sections={".text": 0})
+            overlay = dict(target=target, reverse_main=[name], support_objects=[name],
+                           objects_by_name={name: caller, export: dict(definitions={export: 204})})
+            for selected in ([], [export]):
+                overlay["closed_objects"] = selected
+                with self.assertRaisesRegex(ValueError, f"Invalid {target}"):
+                    combined.include_overlay_callers(main, overlay)
+            self.assertEqual(main["closed_objects"], [])
 
     def test_assembly_cache_keeps_pristine_objects_and_rejects_corruption(self):
         with TemporaryDirectory() as tmp, patch.object(combined, "BUILD", Path(tmp)), \

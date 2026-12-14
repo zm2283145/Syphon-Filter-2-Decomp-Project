@@ -257,6 +257,10 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     elif target in ("INIT", "MENU"):
         verify_storage_anchors(target, uses, bounds)
     elif target == "TITLE":
+        frame, = uses["D_80157388"]
+        if (uses["D_801578F8"] != {frame + 1392} or uses["D_80157E68"] != {frame + 2784}
+                or uses["mMovieInterruptTime"] != {frame + 2784 + 1128}):
+            raise ValueError("Inconsistent TITLE screen buffers")
         strings, = uses["mStrings"]
         if strings + 0x108 not in uses["mMpPlayerHStrings"]:
             raise ValueError("Missing player name string view")
@@ -2081,7 +2085,8 @@ def run(target, main_link=None, reverse=()):
     # Only the closed subset uses fragments. Keep the full link and measured
     # inventory intact; never credit a fragment as its whole parent object.
     ranges = {
-        "MAIN": {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
+        "MAIN": {"MainRdata_8010A4A0": [("D_8010A4D0", None)],
+                  "MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainDataCASLists": [("gCASAnimSeqList", "gCASFuncList")],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
@@ -2197,19 +2202,25 @@ def joint_link(main_run, init_run):
     return providers
 
 
-def include_movie_callers(main, movie):
-    """Credit MAIN callers verified as imports in the separate MOVIE image only."""
-    for name in movie["reverse_main"]:
+REVERSE_CALLS = {"MOVIE": ("EGSDeviceControllerInit", "MemCardInit"),
+                 "TITLE": ("iAnimateTitle", "AnimateTitleMode")}
+
+
+def include_overlay_callers(main, overlay):
+    """Credit MAIN callers only in the image that verifies their actual callee."""
+    target = overlay["target"]
+    caller, callee = REVERSE_CALLS[target]
+    for name in overlay["reverse_main"]:
         unit = main["objects_by_name"][name]
-        if (name not in movie["support_objects"] or name in main["closed_objects"]
-                or unit["parts"] != movie["objects_by_name"][name]["parts"]
-                or "MemCardInit" not in movie["closed_objects"]
-                or unit["references"]["MemCardInit"] != movie["objects_by_name"]["MemCardInit"]["definitions"]["MemCardInit"]):
-            raise ValueError(f"Invalid MOVIE reverse dependency: {name}")
+        if (name != caller or name not in overlay["support_objects"] or name in main["closed_objects"]
+                or unit["parts"] != overlay["objects_by_name"][name]["parts"]
+                or callee not in overlay["closed_objects"]
+                or unit["references"][callee] != overlay["objects_by_name"][callee]["definitions"][callee]):
+            raise ValueError(f"Invalid {target} reverse dependency: {name}")
         main["closed_objects"].append(name)
         for key, (_, size, _) in unit["parts"].items():
             main["closed_sections"][key] += size
-    main["movie_callers"] = movie["reverse_main"]
+    main[target.lower() + "_callers"] = overlay["reverse_main"]
     (BUILD / "combined/MAIN/audit.json").write_text(json.dumps(main, indent=2, sort_keys=True) + "\n")
 
 
@@ -2280,13 +2291,13 @@ if __name__ == "__main__":
         if args.target in ("ALL", target):
             phase = perf_counter()
             reverse = []
-            if target == "MOVIE" and args.target == "ALL":
-                reverse = [u for u in main_run[2] if u.name == "EGSDeviceControllerInit"]
+            if target in REVERSE_CALLS and args.target == "ALL":
+                reverse = [u for u in main_run[2] if u.name == REVERSE_CALLS[target][0]]
             overlay_run = run(target, main_link, reverse)
             print(f"{target}: {perf_counter() - phase:.1f}s", flush=True)
             result, linked = overlay_run[:2]
             if reverse:
-                include_movie_callers(main_result, result)
+                include_overlay_callers(main_result, result)
             if target == "INIT":
                 phase = perf_counter()
                 shared = joint_link(main_run, overlay_run)
