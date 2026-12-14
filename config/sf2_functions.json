@@ -48284,6 +48284,59 @@
         "reason": "Standalone assembler fill follows the symbol. The retail gFlashIntensity data begins at 0x8001D170."
       },
       "evidence": "SYPHON.MAP places SortEMDs between iFogEnd and gFlashIntensity. On both US discs the sole direct entry is iEGSDisplaySort at 0x8001331C with no interior entry. Matcher G's sector sorter uses a tied projection load and unsigned comparison rather than a second maxDist spill."
+    },
+    {
+      "name": "iEdgeValidate",
+      "scope": "main_core",
+      "address": "0x800BA7F8",
+      "size": 3956,
+      "target_sha256": "38ed06b0424ce14934d08671b060bca7ca3a19a5a2d6b79970d13719a4b99d3d",
+      "source_path": "src/recovered/sf2_edge_validate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "iEdgeINT_IsIntersectXZLine2Line": "0x800BA67C",
+        "RotTrans": "0x800FEE98",
+        "SetRotMatrix": "0x800FEF18",
+        "SetTransMatrix": "0x800FEEC8",
+        "ApplyRotMatrix": "0x800FEEE8",
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800B9958",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800B99F4",
+        "iEdgeIsIntersectXZPointToFace": "0x800BB76C",
+        "iEdgeIsIntersectXYPointToFace": "0x800BB814",
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028380",
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongZ": "0x8002842C",
+        "EGSMathFIXMul": "0x80010654",
+        "_gp": "0x8011EC64",
+        "EGSMath_MatrixInvert": "0x80023450",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSFrameTransformPoint": "0x80025620",
+        "D_80116B70": "0x80116B70",
+        "D_80116B80": "0x80116B80",
+        "D_80116B90": "0x80116B90",
+        "D_8013C7E8": "0x8013C7E8",
+        "D_8013C938": "0x8013C938",
+        "D_8013C958": "0x8013C958"
+      },
+      "rdata_address": "0x8010B50C",
+      "rdata_sha256": "c1b245d91a44973947297e576511b7fc55cbcd06159cb0f111101e601b36843e",
+      "forced_match": [
+        "register_hint",
+        "empty_asm_barrier",
+        "empty_asm_use",
+        "stack_shaping_union",
+        "single_use_temporary",
+        "hand_computed_offset",
+        "duplicate_extern_alias"
+      ],
+      "sf2_prototype_address": "0x800B8898",
+      "unowned_alignment_pad": {
+        "bytes": 12,
+        "reason": "Standalone assembler fill after the symbol overlaps the next retail routine, iEdgeIsIntersectXZPointToFace at 0x800BB76C."
+      },
+      "evidence": "SYPHON.MAP places iEdgeValidate before iEdgeIsIntersectXZPointToFace. Both US discs have a direct call at 0x800BC820 in iFriendlyGobjHandleEdges and no interior direct entry. The two vectors at 0x8010B50C already belong to rdata_8010B49C; only the function is credited."
     }
   ]
 }
