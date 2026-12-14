@@ -47695,6 +47695,59 @@
         "single_use_temporary"
       ],
       "evidence": "PSRM0135.10 SYPHON.MAP name CollisionGobjStiffDetector2Faces (prototype 0x800B4098); retail MAIN 0x800B5C30, 3624 bytes, whole allocation 0x800B5C30-0x800B6A58 (next: sf_func_800B6A58). Fresh C from the retail disassembly. Exact under plain gcc-2.7.2-psx; no register hints or inline asm. FORCED MATCH: two single-use locals (forced_match single_use_temporary)."
+    },
+    {
+      "name": "iPlayerShoot",
+      "scope": "main_core",
+      "address": "0x8003EC88",
+      "size": 2896,
+      "target_sha256": "fb673789c330bc3ef8a855a66930bd4853095051b0cc62ec5a7eba88c1e782d1",
+      "source_path": "src/recovered/sf2_i_player_shoot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gWeaponInfo,gGobjArray,gExeTick,gSystemTick,gMultiPlayerFlag,particleTaserState,D_8011F610"
+      ],
+      "linker_symbols": {
+        "CASRequestAction": "0x80042CF4",
+        "D_8011F5F4": "0x8011F5F4",
+        "D_8011F5FC": "0x8011F5FC",
+        "D_8011F600": "0x8011F600",
+        "D_8011F610": "0x8011F610",
+        "DamageGOBJ": "0x8008B484",
+        "EGSAnimGunFlash2": "0x80016C64",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x800273DC",
+        "GameSysIsTime": "0x8002C7DC",
+        "PlayerShootCASAnimCB": "0x8003E81C",
+        "SniperGetTarget": "0x80048F30",
+        "SniperShoot": "0x8004A264",
+        "SysPlaySong": "0x8008D21C",
+        "SysPostMessage": "0x8002AC88",
+        "TargetShoot": "0x8004DDE0",
+        "WeaponGetPlayerFireRate": "0x80065D8C",
+        "WeaponGetRounds": "0x800649BC",
+        "WeaponGrenadeGetThrowPointForTargetedGobj": "0x80040518",
+        "WeaponSubRound": "0x800644AC",
+        "WeaponTaser": "0x80064A74",
+        "func_8003EA08": "0x8003EA08",
+        "func_8014BA1C": "0x8014BA1C",
+        "gExeTick": "0x8011F604",
+        "gGobjArray": "0x8011EEFC",
+        "gMultiPlayerFlag": "0x8011F624",
+        "gSystemTick": "0x8011F668",
+        "gWeaponInfo": "0x8012F624",
+        "particleTaserState": "0x8011F7C4",
+        "playerWeaponActionPending": "0x8011F5F8",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "register_hint",
+        "empty_asm_use",
+        "no_op_cast",
+        "single_use_temporary"
+      ],
+      "evidence": "SYPHON.MAP name iPlayerShoot (PSRM0135.10 prototype 0x8003E87C, between PlayerShootCASAnimCB and the weapon helpers; calls SniperShoot / TargetShoot / DamageGOBJ like the prototype). Fresh C rebuilds all 2,896 retail bytes with gcc-2.7.2-psx, -G8 --dont-force-G0 and absolute externs. FORCED (5 constructs, marked in the source, all in the near/far damage block): $2 register hint on r, empty asm use of d after an explicit int16 temporary ext, two (int16_t) casts on the damage bitfield loads. Reason: gcc 2.7.2 global.c expand_preferences hands damage's a3 preference (from the DamageGOBJ argument sign-extension temp) to any pseudo that dies in 'damage = d', so the near damage value lands in a3 (retail v1); no natural form tried avoids it (see source header). Borderline but natural-looking: one d for both arms, far test written '!=', near 'goto unhurt' into the far arm's -2 block. Best natural variant: exact size, 3 differing lines."
     }
   ]
 }
