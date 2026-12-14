@@ -1,4 +1,5 @@
 import sys
+import struct
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -14,6 +15,30 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_sdk_jump_uses_symbol_or_local_offset_not_retail_bits(self):
+        patches = [(0, 0x4A, ("sym", 1)),
+                   (4, 0x4A, (("op", 44), ("const", 16), ("secbase", 2)))]
+        routine = (struct.pack("<II", 0x0C000000, 0x08000004), patches,
+                   {1: "helper"}, {2: ("entry", 2, 12)})
+        self.assertIsNone(combined.sdk_assembly("entry", routine, {}))
+        asm, bindings = combined.sdk_assembly("entry", routine, {"helper": 100})
+        self.assertIn("jal helper\nj entry+4", asm)
+        self.assertEqual(bindings, {"helper": "0x64"})
+        patches[1] = (4, 0x4A, (("op", 44), ("const", 16), ("secbase", 3)))
+        self.assertIsNone(combined.sdk_assembly("entry", routine, {"helper": 100}))
+
+    def test_sdk_signed_addends_must_agree_with_archive_fields(self):
+        expr = (("op", 46), ("const", 8), ("sym", 1))
+        patches = [(0, 0x52, expr), (4, 0x54, expr)]
+        for low in (0xFFF8, 0):
+            routine = (struct.pack("<II", 0x3C010000, 0x84220000 | low), patches,
+                       {1: "table"}, {2: ("entry", 2, 0)})
+            result = combined.sdk_assembly("entry", routine, {"table": 100})
+            if low:
+                self.assertIn("lh $2, %lo(table-8)($1)", result[0])
+            else:
+                self.assertIsNone(result)
+
     def test_only_whole_units_of_the_correct_kind_count(self):
         image = b"abcdefgh"
         plan = [dict(address=100 + i, name=str(i), kind="data", size=4,

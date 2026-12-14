@@ -117,18 +117,70 @@ def inputs(target):
             yield row, BUILD / group / row["name"] / (row["name"] + ".o"), parts
 
 
-def sdk_objects(directory):
-    """Translate complete relocation-free PsyQ symbol spans, never match_sdk's linked ELFs."""
+def sdk_assembly(name, routine, definitions):
+    """Translate supported PsyQ patch expressions without inspecting a retail image."""
+    code, patches, imports, exports = routine
+    origin = [(sec, off) for sym, sec, off in exports.values() if sym == name and off is not None]
+    if len(origin) != 1 or not re.fullmatch(r"[a-zA-Z_]\w*", name):
+        return None
+    (section, start), = origin
+    lines = [f".word {word:#x}" for word, in struct.iter_unpack("<I", code)]
+    bindings, seen = {}, set()
+    for offset, kind, expr in patches:
+        if offset & 3 or offset in seen or not 0 <= offset <= len(code) - 4:
+            raise ValueError(f"Invalid SDK relocation in {name}")
+        seen.add(offset)
+        word, = struct.unpack_from("<I", code, offset)
+        op, rs, rt = word >> 26, (word >> 21) & 31, (word >> 16) & 31
+        if (kind == 0x4A and expr[0] == ("op", 44) and expr[1][0] == "const"
+                and expr[2] == ("secbase", section)):
+            delta = expr[1][1] - start
+            if not 0 <= delta < len(code) or (word & 0x3FFFFFF) * 4 != expr[1][1]:
+                return None
+            target = f"{name}+{delta}"
+        else:
+            addend = 0
+            if expr[0] == ("op", 46) and expr[1][0] == "const":
+                addend, expr = -expr[1][1], expr[2]
+            if expr[0] != "sym":
+                return None
+            symbol = imports.get(expr[1])
+            if symbol not in definitions or not re.fullmatch(r"[a-zA-Z_]\w*", symbol):
+                return None
+            bindings[symbol] = hex(definitions[symbol])
+            target = f"{symbol}{addend:+d}" if addend else symbol
+            if kind == 0x4A:
+                if addend or word & 0x3FFFFFF:
+                    return None
+            elif word & 0xFFFF != (((addend + 0x8000) >> 16 if kind == 0x52 else addend) & 0xFFFF):
+                return None
+        if kind == 0x4A and op in (2, 3):
+            line = f"{'jal' if op == 3 else 'j'} {target}"
+        elif kind == 0x52 and op == 15 and not rs:
+            line = f"lui ${rt}, %hi({target})"
+        elif kind == 0x54 and op in (33, 35):
+            line = f"{'lh' if op == 33 else 'lw'} ${rt}, %lo({target})(${rs})"
+        else:
+            return None
+        lines[offset // 4] = line
+    header = [".text", ".set noreorder", ".set noat", ".option pic0",
+              f".globl {name}", f".type {name}, @function", f"{name}:"]
+    return "\n".join(header + lines + [f".size {name}, .-{name}", ""]), bindings
+
+
+def sdk_objects(directory, units):
+    """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
     table = library_routines(lib)
     if not table:
         raise ValueError("Set SF_PSYQ_LIB to the supplied PsyQ 4.4 LIB directory")
     result, pending = [], []
-    for row in load_manifest()["functions"]:
+    rows = load_manifest()["functions"]
+    for row in rows:
         key = row["library"], row["module"], row["symbol"]
         routine = table.get(key)
         if not routine or routine[1] or len(routine[0]) != row["size"]:
-            pending.append(row["name"])
+            pending.append(row)
             continue
         code = routine[0]
         if digest(code) != row["target_sha256"] or row["name"] != row["symbol"]:
@@ -141,7 +193,22 @@ def sdk_objects(directory):
         struct.pack_into("<H", data, 16, 1)
         path.write_bytes(data)
         result.append(prepare(row, path, {".text": row}, path, 0))
-    return result, pending
+    definitions = {n: a for u in units + result for n, a in u.definitions.items()}
+    unsupported = []
+    for row in pending:
+        routine = table.get((row["library"], row["module"], row["symbol"]))
+        asm = None
+        if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
+            asm = sdk_assembly(row["name"], routine, definitions)
+        if not asm:
+            unsupported.append(row["name"])
+            continue
+        text, bindings = asm
+        path = directory / f"sdk{len(result)}.o"
+        subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                        "-x", "assembler", "-c", "-", "-o", path], input=text.encode(), check=True)
+        result.append(prepare(dict(row, linker_symbols=bindings), path, {".text": row}, path, 0))
+    return result, unsupported
 
 
 def trim_fill(data, index, size):
@@ -216,6 +283,13 @@ def share_constants(units):
         if not base <= address < address + size <= base + length or size == length:
             continue
         symbols = [n for n, a in left.definitions.items() if a == address]
+        addend = 0
+        # The local origin vector is gEGSMathIdentityMatrix[16..23]
+        # in the independently compiled 40-halfword array.
+        if (not symbols and right.name == "EGSMath_VectorModulus" and size == 16
+                and left.definitions.get("gEGSMathIdentityMatrix") == address - 32):
+            symbols = ["gEGSMathIdentityMatrix"]
+            addend = 32
         if len(symbols) != 1:
             continue
         name, = symbols
@@ -239,17 +313,24 @@ def share_constants(units):
         symidx, = [i for i, s in enumerate(sections) if s["type"] == 2]
         table = sections[symidx]
         strings = sections[table["link"]]["data"]
-        refs = 0
+        refs = []
         for i, sec in enumerate(sections):
             if sec["type"] != 9:
                 continue
             start, = struct.unpack_from("<I", data, shoff + i * stride + 16)
-            for j, (_, info) in enumerate(struct.iter_unpack("<II", sec["data"])):
+            for j, (offset, info) in enumerate(struct.iter_unpack("<II", sec["data"])):
                 if info >> 8 == local[0][0]:
-                    refs += 1
+                    refs.append((sec["name"], offset, info & 255))
                     struct.pack_into("<I", data, start + j * 8 + 4, len(elf["symbols"]) << 8 | (info & 255))
         if not refs:
             continue
+        if addend:
+            text, = [i for i, s in enumerate(sections) if s["name"] == ".text"]
+            start, = struct.unpack_from("<I", data, shoff + text * stride + 16)
+            if (refs != [(".rel.text", 20, 5), (".rel.text", 24, 6)]
+                    or struct.unpack_from("<II", data, start + 20) != (0x3C020000, 0x24420000)):
+                raise ValueError("Unexpected vector origin relocation pair")
+            struct.pack_into("<H", data, start + 24, addend)
         sym = struct.pack("<IIIBBH", len(strings), 0, 0, 0x10, 0, 0)
         for i, payload in [(symidx, table["data"] + sym), (table["link"], strings + name.encode() + b"\0")]:
             struct.pack_into("<II", data, shoff + i * stride + 16, len(data), len(payload))
@@ -257,7 +338,7 @@ def share_constants(units):
         trim_fill(data, index, 0)
         right.path.write_bytes(data)
         del right.parts[".rodata"]
-        right.references[name] = address
+        right.references[name] = address - addend
         shared[right.name] = name
     return shared
 
@@ -474,7 +555,7 @@ def run(target, main_link=None):
         raise ValueError(f"Wrong retail inputs for {target}")
     units = [prepare(row, path, parts, directory / f"u{i}.o", base)
              for i, (row, path, parts) in enumerate(inputs(target))]
-    sdk, pending = sdk_objects(directory) if main else ([], [])
+    sdk, pending = sdk_objects(directory, units) if main else ([], [])
     units.extend(sdk)
     measured = {u.name for u in units}
     support = None
