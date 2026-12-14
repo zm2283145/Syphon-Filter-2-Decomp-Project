@@ -6,6 +6,7 @@
 /* iDamageShowParticle: name from SYPHON.MAP disc8_1 prototype 0x80086AC0; Damage family order iDamageShowParticleGlassSpark / iDamageShowParticle / DamageGobjCAS2 / DamageGobjCAS / DamageRadius. Impact effects and sounds of a hit by surface kind (switch 1..24, jump table 0x8010A9A4): character hits (sniper-rifle head/hand bone cycle through the 4-byte bone table 0x8011F19C and counter 0x8011F8EC; player sniper-mode bone bits; WhichBoneIsHit / all bones for weapons 8 and 9), flak jacket, sparks, wall, wood, snow, dirt, splash (level 19 variant), glass ceiling / wall / point breaks and glass sparks, chopper. Fresh C written from the US retail code with the SF1 counterpart (SF1 claude_main_r1.c iDamageShowParticle) as a guide. */
 void iDamageShowParticle(int32_t id, uint8_t *gobjp, int32_t kind, int32_t *pos, int32_t *normalp)
 {
+    /* FORCED: 'from' duplicates 'shooter' (same gGobjArray[id] pointer) and the sniper branch re-reads gGobjArray[id] while 'shooter' holds it; the plain rewrites build 4436 and 4432 of 4456 bytes */
     typedef struct SfIdsVec { int32_t x, y, z, pad; } SfIdsVec;
     typedef struct SfIdsSeg { SfIdsVec p0, p1; } SfIdsSeg;
     typedef struct SfIdsBox { SfIdsVec origin; SfIdsVec axis[3]; } SfIdsBox;
@@ -122,6 +123,7 @@ void iDamageShowParticle(int32_t id, uint8_t *gobjp, int32_t kind, int32_t *pos,
             break;
         }
         if ((id == sfIdsP1->id || (gMultiPlayerFlag && id == sf_gPlayer2Info->id)) && shooter->joy->sniper != 0) {
+            /* FORCED: re-reads gGobjArray[id] although shooter holds it. */
             bits = sfIdsGobjs[id]->joy->bones;
             SF_IDS_POS(aim, sfIdsGobjs[id]->anim->frame);
             aim.y = -aim.y;
@@ -139,6 +141,7 @@ void iDamageShowParticle(int32_t id, uint8_t *gobjp, int32_t kind, int32_t *pos,
             sf_func_8006F870(id, gobj->id, pos, normalp);
             break;
         }
+        /* FORCED: duplicate alias of shooter. */
         from = sfIdsGobjs[id];
         weapon = SF_IDS_WEAPON(from);
         SF_IDS_POS(seg.p1, from->anim->frame);

@@ -47546,6 +47546,7 @@
       },
       "rdata_address": "0x8010A9A4",
       "rdata_sha256": "b33d1e7f9ad8b5e4a0d39bccf4310d8d63d0a94def7c4f39ee7ba0ac4ed18bb1",
+      "forced_match": ["duplicate_alias_local", "recomputed_held_value"],
       "evidence": "SYPHON.MAP (disc8_1 prototype) name at the same position in the Damage family (prototype 0x80086AC0, 4,420 B); main rows already link iDamageShowParticleGlassSpark 0x800880C8 just before it and the 0x80089298 setter row right after it. Fresh C rebuilds all 4,456 retail bytes and the 96-byte jump table at 0x8010A9A4 with gcc-2.7.2-psx, --dont-force-G0 and --absolute-externs for the lui-addressed small globals. No forcing constructs."
     },
     {
@@ -47598,7 +47599,31 @@
         "sf_gPlayer2Info": "0x8012AAD0",
         "_gp": "0x8011EC64"
       },
+      "forced_match": ["duplicate_alias_local", "spelled_out_boolean"],
       "evidence": "SYPHON.MAP (disc8_1 prototype) name at the same position in the Damage family (prototype 0x80087DF0, 4,388 B); callers in main (DamageGobjCAS) already link 0x800894A4 as DamageGobjCAS2. Fresh C rebuilds all 4,440 retail bytes with gcc-2.7.2-psx, --dont-force-G0, --absolute-externs for the lui-addressed small globals and --expand-div. Two file-scope static inline helpers (tagged bit-array test, armoured-object test returning uint8_t). No forcing constructs."
+    },
+    {
+      "name": "iFaceListAddCollisionBox",
+      "scope": "main_core",
+      "address": "0x8009B180",
+      "size": 3640,
+      "target_sha256": "8767770c9e96c4d765029ff04327e6f16803bb4cf42f45dfc8c1ad0a2d4952b9",
+      "source_path": "src/recovered/sf2_face_list_add_collision_box.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "AddFaceToFaceList": "0x8009AF88",
+        "AnimFaceCalculateUnitNormal": "0x8009AE80",
+        "EGSMathFIXMul": "0x80010654",
+        "iFaceListCalculateHumanBox": "0x8009AFC8",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "single_use_temporary"
+      ],
+      "evidence": "PSRM0135.10 SYPHON.MAP name iFaceListAddCollisionBox (prototype 0x80099450); retail MAIN 0x8009B180, 3640 bytes, whole allocation 0x8009B180-0x8009BFB8. Fresh C from the retail disassembly. Exact under gcc-2.7.2-psx with --expand-div; no register hints or inline asm. FORCED MATCH: one single-use pointer local (forced_match single_use_temporary)."
     },
     {
       "name": "iJoystickUpdateCamera",
@@ -47641,6 +47666,35 @@
         "single_use_temporary"
       ],
       "evidence": "SYPHON.MAP name iJoystickUpdateCamera (PSRM0135.10 prototype) at the retail position between iJoystickUpdateMovement 0x80051B04 and iJoystickHandleTransitionToCameraBehindTheBack 0x80053598, whose callees it calls in order (SniperModeHasZoomScope, CameraShiftTarget, LOSOverride, CameraSetTarget, iJoystickUpdateTargetAngle, iJoystickAdjustCameraPitchAndDistance, iJoystickAdjustCameraLag). Fresh C rebuilds all 4,516 retail bytes with gcc-2.7.2-psx, --dont-force-G0 and --absolute-externs=gMultiPlayerFlag. Joystick record typed as a struct (JcJoy/JcTrack/JcStick) for retail's alias-driven scheduling. FORCED (8 constructs, marked in the source): unused address-taken frame local (sp+104); dist, along, across kept in the frame by address-taking helpers JcScaleBy/JcDot; $3 register hint + empty asm barrier for retail's dead lbu of state[12]; single-use temporaries zoom and f (reordering only); $22 register hint on kind (s6/s7 global-alloc priority tie 143 vs 142). Same source with the 8 constructs written the plain way: 4,448 B, 60 identical words."
+    },
+    {
+      "name": "CollisionGobjStiffDetector2Faces",
+      "scope": "main_core",
+      "address": "0x800B5C30",
+      "size": 3624,
+      "target_sha256": "399b3370f292c8837971e69394a643dc578fc3e7c0339094fa5a2b0a980ed3ce",
+      "source_path": "src/recovered/sf2_collision_gobj_stiff_detector_2faces.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x8011EEFC",
+        "gSysInfo": "0x8012B02C",
+        "iCollisionAddFaceToList": "0x800B783C",
+        "iCollisionGetIntersectSphere2Face": "0x800B5BB4",
+        "iCollisionSendMessages": "0x800B7CC8",
+        "iCollisionSetUpBox": "0x800B3E1C",
+        "iCollisionTallyUpPositionAdjustments": "0x800B8CB0",
+        "iCollisionZeroVector": "0x8010B4BC",
+        "iFaceCollisionClearOutTempProximityBits": "0x800B4000",
+        "iFaceCollisionFirstPass_Human": "0x800B6F08",
+        "sf_func_800B6A58": "0x800B6A58",
+        "sf_func_800B8A64": "0x800B8A64",
+        "_gp": "0x8011EC64"
+      },
+      "forced_match": [
+        "single_use_temporary"
+      ],
+      "evidence": "PSRM0135.10 SYPHON.MAP name CollisionGobjStiffDetector2Faces (prototype 0x800B4098); retail MAIN 0x800B5C30, 3624 bytes, whole allocation 0x800B5C30-0x800B6A58 (next: sf_func_800B6A58). Fresh C from the retail disassembly. Exact under plain gcc-2.7.2-psx; no register hints or inline asm. FORCED MATCH: two single-use locals (forced_match single_use_temporary)."
     }
   ]
 }

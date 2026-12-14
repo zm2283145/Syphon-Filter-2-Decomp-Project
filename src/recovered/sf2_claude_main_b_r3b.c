@@ -6,6 +6,7 @@
 /* DamageGobjCAS2: name from SYPHON.MAP disc8_1 prototype 0x80087DF0 (Damage family order iDamageShowParticle / DamageGobjCAS2 / DamageGobjCAS / DamageRadius); main rows already link DamageGobjCAS2 = 0x800894A4. Applies one hit: works out the attacker's weapon, shows the bullet hole, switches the hit to flak-jacket damage (kind 23) when armour absorbs it (multiplayer armour, armoured objects, sniper-mode and launcher exceptions), posts the hit message or hands crossbow hits on, handles the -2 incapacitate request (NPCIncapacitate / NPCKill push), shows the impact particle, finishes -2 objects, subtracts armour (multiplayer armour divisor from gGameOptionFlags) and health, and on a kill stops XA, posts the death messages, requests the death CAS action (random 101..106 variant), DamageDeathCAS and the kill push; otherwise plays the player hit song, requests the hit/electrocute animation and calls the damaged callback; finally posts message 12. Fresh C written from the US retail code with the SF1 counterpart (counterpart_matches.c DamageGobjCAS2) as a guide. */
 static inline int32_t SfDg2BitTest(uint32_t *bits, int32_t index) { uint32_t tag = (uint32_t)bits & 3; if (tag) { index += tag << 3; bits = (uint32_t *)((uint32_t)bits & ~3u); } { int32_t word = index >> 5; uint32_t mask = 1 << (index & 0x1f); return bits[word] & mask; } } static inline uint8_t SfDg2Armored(void *g) { typedef struct { uint8_t pad00[2]; int16_t id; } SfDg2HGobj; typedef struct { uint8_t pad00[36]; uint16_t flags; uint8_t pad26[4]; uint8_t kind; uint8_t pad2b[33]; } SfDg2HInfo; extern SfDg2HGobj *sfDg2HP1 __asm__("gPlayerInfo"); extern SfDg2HGobj *sfDg2HP2 __asm__("sf_gPlayer2Info"); extern SfDg2HInfo *sfDg2HInfo __asm__("gameObjectsInfo"); SfDg2HGobj *o = (SfDg2HGobj *)g; int32_t r = 0; if (o == sfDg2HP1 || o == sfDg2HP2 || (sfDg2HInfo[o->id].kind != 65 && (sfDg2HInfo[o->id].flags & 0x4000))) { r = 1; } return r; } void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_t kind, int32_t aimed, int32_t *pos, int32_t *normal)
 {
+    /* FORCED: the 'health' local and gobj->health are mixed for the same record, and isPlayer is spelled '? 1 :' instead of '||'; the plain rewrites build 4424 / 4344 and 4436 of 4440 bytes */
     typedef struct SfDg2Vec { int32_t x, y, z, pad; } SfDg2Vec;
     typedef struct SfDg2Health { uint8_t pad00[6]; int16_t armor; int16_t hp; uint8_t pad0a[2]; int16_t pending; int16_t type; } SfDg2Health;
     typedef struct SfDg2Move { uint8_t pad00[96]; SfDg2Vec velocity; SfDg2Vec impulse; uint8_t pad80[130]; uint8_t mode; } SfDg2Move;
@@ -73,9 +74,11 @@ static inline int32_t SfDg2BitTest(uint32_t *bits, int32_t index) { uint32_t tag
     uint8_t live;
     SfDg2Callback cb;
     gobj = sfDg2Gobjs[id];
+    /* FORCED: alias of gobj->health, used beside it. */
     health = gobj->health;
     type = health->type;
     hurt = 1;
+    /* FORCED: spelled-out boolean (plain || is not exact). */
     isPlayer = gobj == sfDg2P1 ? 1 : gobj == sf_gPlayer2Info;
     if (SF_DG2_IS_PLAYER_ID(from) && gobj->state == 2) {
         NPCDamagedByPC(id);
