@@ -17,11 +17,10 @@ The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE
 `config/main_code_exclusions.json`: the [player-animation archive](#main-code-exclusions)
 (169,580 bytes), five CAS/XA tables (12,816 bytes), the 48-byte `_patch1Array` data buffer,
 the 96-byte runtime-written particle code slot, 20 bytes of display and LOS globals
-and 132 bytes of SDK alignment. The main-code denominator is
-therefore **835,128 bytes**. Pinned builds reproduce **834,704 main-code bytes**
-(about **99.949%**), with authored C, original hand-written assembly, and
-SDK-library matches identified separately. The remaining code bytes are present
-as unrecovered target-only objdiff units. All **287,500 scoped overlay code bytes**
+and 132 bytes of SDK alignment, the 384-byte normalization table and 24 bytes of
+SDK signatures. Pinned builds reproduce **834,720 / 834,720 main-code bytes**,
+with authored C, original hand-written assembly, and SDK-library matches
+identified separately. All **287,500 scoped overlay code bytes**
 match across the shared overlays, partial mission scopes and BNR modules.
 The [five unowned alignment gaps](OVERLAY_CODE_SCOPE.md) total 36 bytes;
 they are neither code nor matched data. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
@@ -59,9 +58,9 @@ interval and the repeated-file accounting.
 
 ## Main data and SDK views
 
-The `main_data` category covers all **106,196** initialized bytes of the main executable's
-`.rdata`, `.data` and `.sdata`, including the display and LOS globals and five CAS/XA tables (views `main_data_rdata`, `main_data_data`, `main_data_sdata`),
-credited only for objects rebuilt from `src/data/*.c` by `tools/match_main_data.py`; see
+The `main_data` category covers **106,598 / 106,598** initialized bytes:
+106,574 rebuilt from `src/data/*.c` plus 24 verified SDK signature bytes
+(`main_data_sdk`). Six bytes of verified level-name alignment receive no credit; see
 [main data](MAIN_DATA.md). The `main_sdk` category is a view of the main-code units that lie in
 the Sony PsyQ library ranges of `config/sdk_ranges.json`; see [SDK libraries](SDK_LIBRARIES.md).
 Each embedded global is counted once as data.
@@ -140,8 +139,12 @@ this decision are not relabelled.
 `config/main_code_exclusions.json` lists ranges inside the main-code range that are not
 code (user decision 2026-12-03: embedded archives that are not code leave the code and
 data denominators). `tools/bytematch.py` checks each range's size and SHA-256 against
-the retail executable and emits no objdiff unit for it; no recovered function
-may lie inside one. The direct-call inventory is retained independently: its
+the retail executable and emits no code unit for it. Only `ParticleUpdateGlass`
+spans a reviewed storage object: the linked 192-byte allocation includes an
+80-byte body, 96-byte `STT_OBJECT` slot and 16-byte return path. The jump at
+`0x8007603C` reaches `0x800760A4` after a nop delay slot. The verifier checks
+the complete ELF and retail allocation before projecting the two code spans
+as one 96-byte assembly unit. The direct-call inventory is retained independently: its
 `0x80076044` target refers to the runtime-populated particle slot, not to
 authored retail-zero instructions.
 
@@ -158,8 +161,9 @@ Evidence: the function before the header ends with `jr ra` + delay slot at `0x80
 the first PsyQ routine (`Gssub_make_matrix`) starts at `0x800EFC6C` after the tables.
 An additional 15 [SDK alignment intervals](SDK_LIBRARIES.md#retail-alignment)
 total 132 bytes. Each range and hash is pinned separately in the exclusions
-manifest. Main-code denominator: **1,017,820 -> 835,424 -> 835,280 -> 835,268 -> 835,128 bytes**.
-The embedded globals and five tables receive data credit only.
+manifest. The 384-byte `_nrm_dat` and three 8-byte SDK prefixes are
+individually verified data, not instructions. Main-code denominator:
+**1,017,820 -> 835,424 -> 835,280 -> 835,268 -> 835,128 -> 834,720 bytes**.
 
 The other embedded HOG archives in the executable (`AMGA.TIM` ... at `0x8016A408`,
 `90SIDE.TIM` ... at `0x80190418`, `BEEPSX.VB` ... at `0x801B92A8`, `LOAD.TIM` ... at
@@ -250,7 +254,8 @@ is documented in [the core batch](SF2_CORE.md).
 
 `tools/audit_library.py` keeps PsyQ library code out of game credit in every scope: MAIN
 (`config/sf2_functions.json`, `config/shared_functions.json`), the four `BIN/*.OVL` overlays and
-the mission/BNR modules. Locally (PsyQ 4.4 LIB files in `SF_PSYQ_LIB`, retail inputs under
+the mission/BNR modules. Locally (PsyQ 4.4 LIB files in `SF_PSYQ_LIB`,
+[three 4.5 libraries](SDK_LIBRARIES.md#retail-alignment) in `SF_PSYQ45_LIB` for full reports, retail inputs under
 `analysis/`) it places every whole library module `.text` of 64 bytes or more byte-level in each
 target, relocation-aware (relocated words keep only their instruction bits), and fails a credited
 row that overlaps a placement, equals the start of a same-named library routine, or (32 bytes or

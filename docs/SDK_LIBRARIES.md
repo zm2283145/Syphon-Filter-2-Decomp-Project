@@ -39,8 +39,8 @@ exact module boundaries inside a run come from the library archive itself.
 
 ## Retail alignment
 
-The gross ranges above include 132 bytes of non-code alignment. The SDK
-code view covers 71,564 bytes after those exclusions. The [manifest](../config/main_code_exclusions.json)
+The gross ranges above include 132 bytes of non-code alignment. The remaining
+71,564 bytes include 24 bytes of SDK metadata. The [manifest](../config/main_code_exclusions.json)
 pins the 15 intervals and their SHA-256 values. Each follows `jr ra` and
 its delay slot on both US discs. No direct branch, jump or aligned literal
 pointer targets the fill. No alignment bytes receive code or data credit.
@@ -54,8 +54,20 @@ retained exports, sizes and module layout.
 
 The eight-byte prefixes before `puts`, `_96_remove` and `InitGeom` are
 **not** alignment. LIBC A63, LIBAPI C114 and LIBGTE MSC00 export at +8.
-The following code links exactly, but byte 6 of each prefix differs
-between the supplied library and retail. All 24 bytes stay unmatched.
+The 4.4 objects differ at byte 6 of each prefix. The original 4.5
+objects match on both US discs, including the complete relocated 32, 32
+and 144-byte modules. Their unrelocated prefixes at `0x80100F78`,
+`0x80101278` and `0x80106A64` are 24 bytes of `main_data_sdk`, not
+functions. This leaves 71,540 bytes of SDK code, including the already
+credited exports. No code is counted twice.
+
+For a local full report set `SF_PSYQ45_LIB` (default `local/inputs/psyq45/LIB`)
+to a private directory with `LIBC.LIB`, `LIBAPI.LIB` and `LIBGTE.LIB`
+(uppercase names on Linux). `tools/sdk_tags.py` pins their SHA-256 hashes
+from `FoxdieTeam/psyq_sdk` revision `c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2`,
+`psyq_4.5/lib`. It requires the exact export offset, module identity,
+unpatched prefix and linked body. Hosted checks validate the metadata
+and report, not private libraries. Keep `SF_PSYQ_LIB` on 4.4.
 
 ## SDK version evidence
 
@@ -66,11 +78,12 @@ Version strings linked into the retail executable:
 * LIBCD `$Id: bios.c,v 1.86 1997/03/28 07:42:42 makoto Exp yos $`
 * `Library Programs (c) 1993-1997 Sony Computer Entertainment Inc., All Rights Reserved.`
 
-Comparing the library objects themselves settles the release: in the original survey
+The original survey compared two releases: in the sample
 of 71,532 SDK-range bytes, with relocated fields masked, **Runtime Library 4.4**
 reproduced 265 functions (69,192 bytes), while 4.3 reproduced only 56,904 bytes
 and is a strict subset (for
-example LIBGPU `P41` and LIBPAD `PADIF`/`PADPORTD`/`PADSEQD` exist only in 4.4).
+example LIBGPU `P41` and LIBPAD `PADIF`/`PADPORTD`/`PADSEQD` occur in 4.4 but not 4.3).
+That comparison does not establish a single release for every retail module.
 Library modules are not always contiguous in retail (in LIBGPU `SYS`, `ResetGraph` is
 followed directly by `SetDispMask`), so matching is done per function.
 

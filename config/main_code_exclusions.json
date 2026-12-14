@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "SCUS_944.51_MAIN",
-  "scope": "Ranges inside the configured MAIN code range (code_start..code_end_exclusive) that are not code and are left out of the main_code denominator. User decisions 2026-12-03: exclude embedded archives that are not code (the player-animation HOG); data buffers inside .text that belong to hand-written modules (_patch1Array, and the runtime-filled ParticleTransformWorldToScreen slot) are credited neither as C nor as assembly and are excluded here. The five initialized CAS/XA tables following the HOG are counted once as MAIN data. This does not exclude other compiled tables.",
+  "scope": "Ranges inside the configured MAIN code range (code_start..code_end_exclusive) that are not code and are left out of the main_code denominator. User decisions 2026-12-03: exclude embedded archives that are not code (the player-animation HOG); data buffers inside .text that belong to hand-written modules (_patch1Array, and the runtime-filled ParticleTransformWorldToScreen slot) are credited neither as C nor as assembly and are excluded here. The five initialized CAS/XA tables following the HOG are counted once as MAIN data. The separately verified _nrm_dat lookup is read-only MAIN data. This does not exclude other compiled tables.",
   "ranges": [
     {
       "start": "0x8001122C",
@@ -34,6 +34,14 @@
       "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "content": "Writable LOS globals gTestHit and gTestRay. Counted once as MAIN data.",
       "evidence": "The prototype maps gLOSFace, gTestHit, gTestRay and LOSRotBoxV at 0x800978F0, 0x80097A6C, 0x80097A70 and 0x80097A74. Retail has the same 380-byte function followed by two zero words. LOSRotBoxV stores both at 0x800997B4/BC; gLOSFace loads them at 0x80099704/44/4C. No direct control flow enters the words."
+    },
+    {
+      "start": "0x800BE254",
+      "end": "0x800BE3D4",
+      "size": 384,
+      "sha256": "98417c6f4c8ee55f2586ead71b0c67586f64ba0b3018fd8ee69e5861ac8c07ca",
+      "content": "_nrm_dat: vector normalization lookup, counted once as MAIN read-only data.",
+      "evidence": "SYPHON.MAP: _nrm_dat at 0x800BC288, 384 bytes to EGSLensFlareAddLightSourceToCamera. Both retail images have indexed halfword loads at 0x80010BF8 and 0x80099E68, subtracting 64 and scaling by two. All 192 entries equal floor(32768/sqrt(n)) for n=64..255. No direct control-flow entry."
     },
     {
       "start": "0x800C33F0",
@@ -148,6 +156,22 @@
       "evidence": "LIBGTE.LIB:MTX_07 places TransMatrix at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
     },
     {
+      "start": "0x80100F78",
+      "end": "0x80100F80",
+      "size": 8,
+      "sha256": "78158a20c3c5d9d0c59d63f044fe043c552b974d1cd9f7f4d86d2039e14feca0",
+      "content": "SDK metadata; counted as MAIN SDK data.",
+      "evidence": "PsyQ 4.5 LIBC A63 non-relocated prefix, puts exported at +8."
+    },
+    {
+      "start": "0x80101278",
+      "end": "0x80101280",
+      "size": 8,
+      "sha256": "ba6895de8d2cd7bb4a55485aa1d7f7a75af84046597371e928d5864f23051421",
+      "content": "SDK metadata; counted as MAIN SDK data.",
+      "evidence": "PsyQ 4.5 LIBAPI C114 non-relocated prefix, _96_remove exported at +8."
+    },
+    {
       "start": "0x801045D8",
       "end": "0x801045E0",
       "size": 8,
@@ -186,6 +210,14 @@
       "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
       "content": "SDK alignment after SpuSetReverbVoice, before SpuSetVoiceAttr. No code or data credit.",
       "evidence": "LIBSPU.LIB:S_SRV places SpuSetReverbVoice at +0. The complete 48-byte export links exactly, including 12 zero bytes after the return and delay slot to the 16-byte module boundary. Neither US disc has a direct branch, jump or aligned literal pointer into this fill."
+    },
+    {
+      "start": "0x80106A64",
+      "end": "0x80106A6C",
+      "size": 8,
+      "sha256": "66afad3cf899e5fa76eb7c37530762b33788e8759d7baab1e5e3540e627c490c",
+      "content": "SDK metadata; counted as MAIN SDK data.",
+      "evidence": "PsyQ 4.5 LIBGTE MSC00 non-relocated prefix, InitGeom exported at +8."
     },
     {
       "start": "0x80107C28",

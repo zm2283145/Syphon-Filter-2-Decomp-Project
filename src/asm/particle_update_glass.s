@@ -9,7 +9,8 @@
 # Self-modifying: on first use it copies 24 instruction words of EGSDisplayTransformWorldToScreen into the 96-byte
 # zero code slot at ParticleTransformWorldToScreen (EGSMiscMemcpy, word count), stores the slot address in the
 # routine pointer at gp+1280 and sets the flag byte at gp+1284. The 96-byte slot itself is runtime-filled data
-# inside .text and is NOT part of this file.
+# inside .text. The linked allocation includes the slot but only the 80-byte
+# head and the 16-byte return path at 0x800760A4 are executable at load time.
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
 # SYMS: ParticleTransformWorldToScreen=0x80076044 EGSDisplayTransformWorldToScreen=0x800107B4 EGSMiscMemcpy=0x80010750
 
@@ -38,6 +39,15 @@ ParticleUpdateGlass:
 	sw	$t4, 1280($gp)		# routine pointer = patched slot
 	sb	$v0, 1284($gp)		# slot filled
 .Ldone:
-	j	ParticleTransformWorldToScreen + 96	# shared epilogue at the end of the code slot
+	j	.Lreturn
+	nop
+	.type	ParticleTransformWorldToScreen, @object
+ParticleTransformWorldToScreen:
+	.space	96
+	.size	ParticleTransformWorldToScreen, .-ParticleTransformWorldToScreen
+.Lreturn:
+	lw	$ra, 0($sp)
+	addiu	$sp, $sp, 8
+	jr	$ra
 	nop
 	.end	ParticleUpdateGlass

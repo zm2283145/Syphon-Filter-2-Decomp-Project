@@ -1,8 +1,7 @@
 """Main executable data scope (.rdata, .data, .sdata) for the ByteMatch report.
 
-Every initialized byte of these sections is a data unit with a zero-credit
-default. Only objects listed in config/main_data_objects.json, rebuilt from C
-by tools/match_main_data.py and equal to the retail bytes, receive credit.
+Only source-built objects and verified SDK prefixes receive credit. Two
+reviewed alignment gaps are checked separately against the gross sections.
 """
 
 import json
@@ -12,6 +11,7 @@ import re
 import struct
 
 from bytematch import CONFIG_PATH, ROOT, main_code_exclusions, sha256
+from sdk_tags import TAGS
 
 
 MAIN_DATA_SCOPE = ROOT / "config/main_data_scope.json"
@@ -48,7 +48,12 @@ def main_data_sections():
         cursor = end
     # Only mapped globals and individually verified tables are eligible inside .text.
     # A buffer, archive or arbitrary gap cannot become initialized data here.
-    sections.extend(embedded_sections(scope, main_code_exclusions(config)))
+    exclusions = main_code_exclusions(config)
+    sections.extend(embedded_sections(scope, exclusions))
+    for start, _, module, _, _, digest in TAGS:
+        if (start, start + 8, digest) not in exclusions:
+            raise ValueError(f"Missing exact SDK tag exclusion: {module}")
+        sections.append(dict(name="sdk", start=start, end=start + 8, sha256=digest))
     return tuple(sections)
 
 
@@ -56,6 +61,7 @@ def embedded_sections(scope, exclusions):
     rows = scope.get("embedded_data", [])
     expected = [
         (0x8001D170, 0x8001D17C), (0x80099780, 0x80099788),
+        (0x800BE254, 0x800BE3D4),
         (0x800ECA5C, 0x800EE64C), (0x800EE64C, 0x800EE740),
         (0x800EE740, 0x800EE860), (0x800EE860, 0x800EE92C),
         (0x800EE92C, 0x800EFC6C),
@@ -65,7 +71,7 @@ def embedded_sections(scope, exclusions):
     sections = []
     for row, bounds in zip(rows, expected):
         start, end = int(row["start"], 16), int(row["end"], 16)
-        if (row["name"] != "data" or (start, end) != bounds
+        if (row["name"] != ("rdata" if bounds[0] == 0x800BE254 else "data") or (start, end) != bounds
                 or (start, end, row["sha256"]) not in exclusions):
             raise ValueError("Embedded globals must coincide with the exact code exclusion")
         sections.append({**row, "start": start, "end": end})
@@ -95,6 +101,7 @@ def main_data_objects():
         address, size = int(row["address"], 16), row["size"]
         source = PurePosixPath(row["source_path"])
         if (type(size) is not int or size <= 0
+                or row.get("section") not in SECTIONS
                 or not any(s["name"] == row.get("section")
                            and s["start"] <= address < address + size <= s["end"] for s in sections)
                 or not re.fullmatch(r"[0-9a-f]{64}", row["target_sha256"])
@@ -106,6 +113,9 @@ def main_data_objects():
             raise ValueError(f"Duplicate main data object: {row['name']}")
         names.add(row["name"])
         result.append(row)
+    for start, _, module, _, _, digest in TAGS:
+        result.append(dict(name=f"SDKTag_{module}", address=hex(start), size=8,
+                           section="sdk", target_sha256=digest, source_path="tools/sdk_tags.py"))
     result.sort(key=lambda row: int(row["address"], 16))
     for previous, current in zip(result, result[1:]):
         if int(previous["address"], 16) + previous["size"] > int(current["address"], 16):
@@ -113,9 +123,29 @@ def main_data_objects():
     return result
 
 
+def alignment_ranges(objects):
+    rows = json.loads(MAIN_DATA_SCOPE.read_text(encoding="utf-8"))["alignment"]
+    expected = [(0x8010915D, "rdata", "MainRdata_80109160"),
+                (0x8011F049, "sdata", "MainSdata_8011F04C")]
+    by_name = {row["name"]: row for row in objects}
+    gaps = {}
+    for row, (start, section, following) in zip(rows, expected, strict=True):
+        previous = f"MainDataLevelNames_{section}"
+        left, right = by_name[previous], by_name[following]
+        if (row["section"] != section or row["after"] != previous or row["before"] != following
+                or left["section"] != section or right["section"] != section
+                or int(row["start"], 16) != start or int(row["end"], 16) != start + 3
+                or int(left["address"], 16) + left["size"] != start
+                or int(right["address"], 16) != start + 3 or row["sha256"] != sha256(bytes(3))):
+            raise ValueError(f"Invalid level name alignment: {section}")
+        gaps[start] = start + 3
+    return gaps
+
+
 def expected_main_data_units():
     """Partition every main data byte into credited objects and unrecovered gaps."""
     objects = main_data_objects()
+    gaps = alignment_ranges(objects)
     units = []
     for section in main_data_sections():
         cursor, end = section["start"], section["end"]
@@ -123,6 +153,8 @@ def expected_main_data_units():
                   and cursor <= int(row["address"], 16) < end]
         for row in inside + [None]:
             next_address = int(row["address"], 16) if row else end
+            if cursor in gaps and gaps[cursor] == next_address:
+                cursor = next_address
             if cursor < next_address:
                 units.append({
                     "name": f"UnrecoveredData_{section['name']}_{cursor:08X}_{next_address:08X}",
@@ -136,7 +168,8 @@ def expected_main_data_units():
                     "section": section["name"], "category": "main_data",
                     "kind": "data", "recovered": True,
                     "target_sha256": row["target_sha256"],
-                    "source_path": row["source_path"], "manifest": "main_data",
+                    "source_path": row["source_path"],
+                    "manifest": "sdk_tags" if section["name"] == "sdk" else "main_data",
                     "symbols": [],
                 })
                 cursor = next_address + row["size"]
@@ -144,7 +177,7 @@ def expected_main_data_units():
                 cursor = next_address
         if cursor != end:
             raise ValueError(f"Main data partition is incomplete: {section['name']}")
-    if sum(unit["size"] for unit in units) != sum(
+    if sum(unit["size"] for unit in units) + sum(b - a for a, b in gaps.items()) != sum(
             row["end"] - row["start"] for row in main_data_sections()):
         raise ValueError("Main data units do not cover the configured sections")
     return units
@@ -154,11 +187,12 @@ def main_data_categories():
     return [{"id": "main_data", "name": "Main executable data"},
             {"id": "main_data_rdata", "name": "Main .rdata (strings, constant and jump tables)"},
             {"id": "main_data_data", "name": "Main .data (initialized globals)"},
-            {"id": "main_data_sdata", "name": "Main .sdata (GP-relative small data)"}]
+            {"id": "main_data_sdata", "name": "Main .sdata (GP-relative small data)"},
+            {"id": "main_data_sdk", "name": "Main SDK object signatures"}]
 
 
 def main_data_membership(unit):
-    if unit.get("category") != "main_data" or unit.get("section") not in SECTIONS:
+    if unit.get("category") != "main_data" or unit.get("section") not in (*SECTIONS, "sdk"):
         raise ValueError("Unknown main data category membership")
     return ["main_data", f"main_data_{unit['section']}"]
 
@@ -187,6 +221,9 @@ def verify_player_archive(image):
 
 def verify_main_data_inputs(image):
     verify_player_archive(image)
+    for start, end in alignment_ranges(main_data_objects()).items():
+        if retail_slice(image, start, end - start) != bytes(end - start):
+            raise ValueError("Nonzero level name alignment")
     for section in main_data_sections():
         payload = retail_slice(image, section["start"], section["end"] - section["start"])
         if sha256(payload) != section["sha256"]:

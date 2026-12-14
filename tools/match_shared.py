@@ -16,6 +16,7 @@ import subprocess
 import sys
 
 import bnr_storage
+import particle_storage
 from bootstrap_matching import ROOT, bootstrap, linux_run, unit_dir
 from elf32 import function_bytes, read_elf, write_text_elf
 
@@ -473,6 +474,8 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
             raise ValueError(f"Linked function moved from its configured address: {name}")
         compiled = function_bytes(elf_path, name)
         code_size = size
+        if scope_name == "main_core" and name == particle_storage.OWNER:
+            code_size = len(particle_storage.code_view(elf, compiled))
         # validate_mission_functions already bound this owner to its exclusion.
         if scope_name == "mission_overlay" and name == bnr_storage.OWNER:
             bnr_storage.verify_object(elf, compiled)
@@ -537,13 +540,14 @@ def worker(executable, verify_only=False, manifest=ROOT / DEFAULT_MANIFEST):
               "target_executable_sha256": config["target_executable_sha256"],
               "verification_mode": "tracked_fingerprints" if verify_only else "retail_bytes",
               "functions": rows,
-              "exact_main_code_bytes": sum(row["target_size"] for row in rows
+              "exact_main_code_bytes": sum(row.get("code_size", row["target_size"]) for row in rows
                                            if row["exact"] and row["scope"] == "main_core"),
               "exact_overlay_code_bytes": sum(row.get("code_size", row["target_size"]) for row in rows
                                               if row["exact"] and row["scope"] != "main_core")}
     asm_names = {function["name"] for function in config["functions"] if is_asm(function)}
     exact_asm = [row for row in rows if row["exact"] and row["name"] in asm_names]
-    asm_bytes = sum(row["target_size"] for row in exact_asm if row["scope"] == "main_core")
+    asm_bytes = sum(row.get("code_size", row["target_size"]) for row in exact_asm
+                    if row["scope"] == "main_core")
     overlay_asm = sum(row["target_size"] for row in exact_asm if row["scope"] != "main_core")
     build_root.mkdir(parents=True, exist_ok=True)
     (build_root / "build.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

@@ -38682,11 +38682,10 @@
       "name": "ParticleUpdateGlass",
       "scope": "main_core",
       "address": "0x80075FF4",
-      "size": 80,
-      "target_sha256": "33b5359c7c07c3cd4ee9a3cfcd41ffeae3088027d3c71a703c7b7bce20fcadc3",
+      "size": 192,
+      "target_sha256": "24e4414dfd1c1fb9f6769ac250eaeb35a6a960c94be4928eb11d9819f519c794",
       "source_path": "src/asm/particle_update_glass.s",
       "linker_symbols": {
-        "ParticleTransformWorldToScreen": "0x80076044",
         "EGSDisplayTransformWorldToScreen": "0x800107B4",
         "EGSMiscMemcpy": "0x80010750"
       },
@@ -38695,7 +38694,7 @@
       "sf2_prototype_size": 80,
       "hand_written_assembly": true,
       "hand_written_evidence": "SF2 retail 0x80075FF4 (80 B) assembles byte-exact from the SF3 hand-written source with SF2 data addresses/constants (ParticleTransformWorldToScreen 0x800784F4 -> 0x80076044; 1368($gp) -> 1284($gp); 1364($gp) -> 1280($gp); gp+1364 -> gp+1280; gp+1368 -> gp+1284); SF3 judgement: Self-modifying code patcher: 8-byte frame without the gcc argument area, a dead load, and a tail jump into another routine's epilogue. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses.",
-      "source_provenance": "Ported from SF3 main-a src/asm; SYPHON.MAP name (prototype 0x800751b0)."
+      "source_provenance": "SF3 main-a assembly head; SYPHON.MAP names the 80-byte head at 0x800751B0 and next slot at 0x80075200. Retail J at 0x8007603C reaches the frame restore after 96 bytes of runtime storage."
     },
     {
       "name": "EGSDisplaySectorLight",

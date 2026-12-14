@@ -9,6 +9,8 @@ import struct
 import subprocess
 from pathlib import Path, PurePosixPath
 
+import particle_storage
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config/bytematch.json"
@@ -184,18 +186,20 @@ def expected_units(config):
         })
 
     for function in functions:
-        if any(max(low, function["address"]) < min(high, function["address"] + function["size"])
-               for low, high in excluded):
+        address, size = function["address"], function["size"]
+        overlaps = [(low, high) for low, high in excluded
+                    if max(low, address) < min(high, address + size)]
+        if function["name"] == particle_storage.OWNER:
+            particle_storage.project(function, overlaps)
+        elif overlaps:
             raise ValueError(f"Function inside an excluded non-code range: {function['name']}")
-        function["sdk"] = in_sdk(function["address"], function["size"], sdk)
-        address = function["address"]
-        if (address < cursor or address + function["size"] > end
-                or (address | function["size"]) & 3):
+        function["sdk"] = in_sdk(address, size, sdk)
+        if (address < cursor or address + size > end or (address | size) & 3):
             raise ValueError(f"Overlapping or out-of-scope function: {function['name']}")
         if cursor < address:
             add_gap(cursor, address)
         units.append(function)
-        cursor = address + function["size"]
+        cursor = address + size
     if cursor < end:
         add_gap(cursor, end)
     if sum(unit["size"] for unit in units) != main_code_total(config):

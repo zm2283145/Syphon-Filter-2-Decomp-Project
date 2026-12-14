@@ -12,6 +12,8 @@ import subprocess
 import sys
 
 import bnr_storage
+import particle_storage
+import sdk_tags
 from bootstrap_matching import ROOT, bootstrap, unit_dir
 from bytematch import (CONFIG_PATH, call_targets, expected_units, scope, sha256,
                        scan_direct_call_targets, verify_target)
@@ -117,7 +119,7 @@ def build(executable, disc1_archive=None, disc2_archive=None):
     subprocess.run([sys.executable, "tools/match_overlay_data.py", "--verify"], cwd=ROOT, check=True)
 
     for unit in expected_units(config):
-        address, length = unit["address"], unit["size"]
+        address, length = unit["address"], unit.get("allocation_size", unit["size"])
         if not start <= address < end or address + length > end:
             raise ValueError(f"Out-of-scope unit: {unit['name']}")
         target = target_code(image, address, length)
@@ -128,6 +130,11 @@ def build(executable, disc1_archive=None, disc2_archive=None):
                     or function_bytes(base_path, unit["name"]) != target
                     or sha256(target) != unit["target_sha256"]):
                 raise ValueError(f"Stale or nonmatching build: {unit['name']}")
+            if unit["name"] == particle_storage.OWNER:
+                code = particle_storage.code_view(read_elf(directory / "function.elf"), target)
+                target_path, base_path = directory / "target_code.elf", directory / "base_code.elf"
+                write_text_elf(target_path, code, address, unit["name"])
+                write_text_elf(base_path, code, address, unit["name"])
             metadata = {"source_path": unit["source_path"]}
         else:
             target_path = output / f"{unit['name']}.elf"
@@ -224,10 +231,13 @@ def build(executable, disc1_archive=None, disc2_archive=None):
             row["base_path"] = str(base_path)
         units.append(row)
 
+    signatures = sdk_tags.verify_tags(image, json.loads(
+        (ROOT / "config/sdk_functions.json").read_text())["functions"])
     for unit in expected_main_data_units():
         payload = retail_slice(image, unit["address"], unit["size"])
         if unit["recovered"]:
-            compiled = (ROOT / "local/build/main_data" / f"{unit['name']}.bin").read_bytes()
+            compiled = (signatures[unit["address"]] if unit["manifest"] == "sdk_tags" else
+                        (ROOT / "local/build/main_data" / f"{unit['name']}.bin").read_bytes())
             if compiled != payload or sha256(compiled) != unit["target_sha256"]:
                 raise ValueError(f"Source-built {unit['name']} differs from retail main data")
             directory = output / unit["name"]

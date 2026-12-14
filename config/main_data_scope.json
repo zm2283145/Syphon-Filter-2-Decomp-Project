@@ -19,6 +19,13 @@
       "evidence": "SYPHON.MAP places gTestHit and gTestRay between gLOSFace and LOSRotBoxV. The latter stores two pointers to these words; the former loads them."
     },
     {
+      "name": "rdata",
+      "start": "0x800BE254",
+      "end": "0x800BE3D4",
+      "sha256": "98417c6f4c8ee55f2586ead71b0c67586f64ba0b3018fd8ee69e5861ac8c07ca",
+      "evidence": "SYPHON.MAP: _nrm_dat at 0x800BC288, 384 bytes to EGSLensFlareAddLightSourceToCamera. Both retail images have indexed halfword loads at 0x80010BF8 and 0x80099E68, subtracting 64 and scaling by two. All 192 entries equal floor(32768/sqrt(n)) for n=64..255. No direct control-flow entry."
+    },
+    {
       "name": "data",
       "start": "0x800ECA5C",
       "end": "0x800EE64C",
@@ -95,6 +102,26 @@
       "start": "0x8016A408",
       "end": "0x801EC800",
       "reason": "Linked binary asset archives (prototype MAP group 'load': INTRFACEHog, SPFXHog, XLOADHog). They are game assets, not compiled source, so they are documented but not counted as decompilation data."
+    }
+  ],
+  "alignment": [
+    {
+      "section": "rdata",
+      "start": "0x8010915D",
+      "end": "0x80109160",
+      "sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "after": "MainDataLevelNames_rdata",
+      "before": "MainRdata_80109160",
+      "evidence": "After the final AIRBASEX string and its terminator, before the next 4-byte aligned word. Three zero bytes on both discs; not compiler-owned string content."
+    },
+    {
+      "section": "sdata",
+      "start": "0x8011F049",
+      "end": "0x8011F04C",
+      "sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "after": "MainDataLevelNames_sdata",
+      "before": "MainSdata_8011F04C",
+      "evidence": "After the final COLO string and its terminator, before the next 4-byte aligned word. Three zero bytes on both discs; not compiler-owned string content."
     }
   ]
 }

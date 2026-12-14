@@ -74,11 +74,11 @@ The [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-P
 tracks `SCUS_944.51_MAIN` with aggregate main, overlay code, and overlay data
 categories, four shared-overlay file categories, 22 partial mission-overlay
 file categories, and separately scoped BNR modules. After the pinned non-code
-exclusions, the main category covers **835,128 bytes**. See the
+exclusions, all **834,720 MAIN code bytes** and **106,598 MAIN data bytes** match. See the
 [current MAIN totals](docs/BYTEMATCH.md) for progress. All **287,500 scoped
 overlay code bytes** and **22,197 scoped overlay data bytes** match. The SDK
 and assembly categories are separate views, not additional credit. The 36
-overlay and 132 MAIN alignment bytes are excluded, not matched. These remain partial
+overlay, 132 MAIN code-section and six MAIN data-section alignment bytes are excluded, not matched. These remain partial
 module scopes, not whole missions or whole-game completion.
 Unrecovered bytes remain in each denominator; unresolved data and BSS are
 excluded. Main-code function entries are an estimate from

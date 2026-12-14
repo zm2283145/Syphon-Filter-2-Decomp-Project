@@ -2,8 +2,8 @@
 
 ByteMatch tracks every initialized byte of the retail main executable
 `SCUS_944.51` data sections as the `main_data` category (with per-section
-views `main_data_rdata`, `main_data_data`, `main_data_sdata`). These bytes are data units (`total_data`), never
-code units. The scope is pinned in `config/main_data_scope.json`.
+views `main_data_rdata`, `main_data_data`, `main_data_sdata`, `main_data_sdk`). These bytes are data units (`total_data`), never
+code units. The scope is pinned in `config/main_data_scope.json` and `tools/sdk_tags.py`.
 
 | Section | Retail range (half-open) | Bytes | Boundary evidence |
 | --- | --- | ---: | --- |
@@ -17,7 +17,23 @@ code units. The scope is pinned in `config/main_data_scope.json`.
 | `gXAScenes2` | `0x800EE740`-`0x800EE860` | 288 | 544 streams, 36 offsets |
 | `gXATrash` | `0x800EE860`-`0x800EE92C` | 204 | 240 streams, 15 offsets |
 | `gCASAnimDat` | `0x800EE92C`-`0x800EFC6C` | 4,928 | 153 animation records and a 32-byte sentinel |
-| **Total** | | **106,196** | |
+| `_nrm_dat` | `0x800BE254`-`0x800BE3D4` | 384 | 192 signed halfword factors |
+| [PsyQ signatures](SDK_LIBRARIES.md#retail-alignment) | Three pre-export records | 24 | Verified from original 4.5 modules |
+| Uncredited alignment | `0x8010915D`-`0x80109160`, `0x8011F049`-`0x8011F04C` | -6 | Included in gross sections above |
+| **Total** | | **106,598** | |
+
+The January map places `_nrm_dat` at 0x800BC288, exactly 384 bytes before
+`EGSLensFlareAddLightSourceToCamera`. Retail halfword loads at 0x80010BF8
+and 0x80099E68 use the same index: subtract 64, double, then add the
+relocated table base. For each n from 64 through 255 the initializer is
+the integer square root of `(1 << 30) / n` using integer division. All
+192 entries match both discs. This is a read-only table, not GTE code.
+
+The compiler emits 33 `.rdata` and 317 `.sdata` bytes for the level-name
+strings, ending with `AIRBASEX` and `COLO` including their terminators.
+Both following objects start with word-aligned scalars. The verifier pins
+both neighboring owners and checks the three zero bytes between each pair
+in addition to the unchanged gross section hashes.
 
 The five tables after the [player archive](BYTEMATCH.md#main-code-exclusions)
 are individually built and linked. `CASInitOnceOnly` binds `casActions`
@@ -68,7 +84,7 @@ Not tracked (documented in the scope file):
 
 ## Matching data from source
 
-Each credited object is one C file under `src/data/`, listed in
+Apart from the separately verified SDK signatures, each credited object is one C file under `src/data/`, listed in
 `config/main_data_objects.json` with its section, retail address, size,
 SHA-256, symbols and any external symbol addresses. `tools/match_main_data.py`
 compiles it with the pinned GCC 2.7.2 / maspsx toolchain, links the expected
