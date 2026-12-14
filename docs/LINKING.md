@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 514,912 / 834,720 | 95,194 / 106,598 |
-| Overlays | 34,212 / 287,500 | 6,392 / 22,197 |
+| MAIN | 523,328 / 834,720 | 95,194 / 106,598 |
+| Overlays | 34,292 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,187 of 3,422 report units) | 549,124 / 1,122,220 | 101,586 / 226,127 |
+| Overall (2,199 of 3,422 report units) | 557,620 / 1,122,220 | 101,586 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,27 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,957/2,521 objects (77.6%)** form a self-contained fixed-address link.
-The linked sections match 610,802 bytes on both discs: 515,008 `.text`,
-80,228 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**1,968/2,530 objects (77.8%)** form a self-contained fixed-address link.
+The linked sections match 619,426 bytes on both discs: 523,424 `.text`,
+80,436 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,742 (75.5%) link: 1,602 functions
-and 140 data objects. All 76 relocation-free and 139 relocated PsyQ objects
-in the inventory link. The remaining 11 SDK manifest entries are outside
-this object count.
+Of the original 2,306 object slots, 1,744 (75.6%) link: 1,604 functions
+and 140 data objects. All 76 relocation-free and 148 relocated PsyQ objects
+in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
+the MAIN SDK inventory.
 
-Since `aee6d764`, 11 existing MAIN functions and six new SDK objects
+Since `c866edaf`, five controller and four streaming SDK exports joined
+alongside `checkStreamReadyCallback` and `EGSFileStreamPlay`. PADPORTD's
+624 bytes fit between `DSTACK` and `HWD0`. PADCMD calls helpers within
+the final 172-byte `_padCmdParaMode` export, not the omitted `_padSetMainMode`.
+The 16-byte C_011 and C_004 reservations precede `StFunc1` and follow
+`StMode`, respectively. The original DSCB and LIBMCRD callback translations
+agree instruction for instruction, including the reference to `GlobalCallback+4`.
+MAIN counts that body once. MOVIE imports it as `DsReadyCallback` so its
+own `MemCardCallback` still accesses overlay storage.
+
+At `c866edaf`, 11 existing MAIN functions and six new SDK objects
 link. `CdRead` and `CdReadSync` call offset 888 in the original 1,376-byte
 private prefix, without inserting the omitted `CdReadBreak`. The ISO9660
 cache spans 9,216 bytes between `GsCLIP3near` and `gAMEGroups`. This
@@ -74,8 +84,9 @@ The linker resolves those pointers, including a cycle through `InterruptCallback
 `startIntrVSync` and `startIntrDMA`. This also links the CD and SPU DMA callbacks.
 
 At `4c9d9f90`, `gte_init` and six new SDK objects joined. PADMAIN's
-32-byte interrupt records follow `StStartFrame`, leaving 16 bytes before
-`syncResult` unassigned. FIRST's 48 bytes end 12 bytes before `_waitTime`;
+32-byte interrupt records follow `StStartFrame`, then PADCMD occupies
+16 bytes before `syncResult`. FIRST's 48 bytes precede the 12-byte
+`GlobalCallback` array ending at `_waitTime`;
 PATCHGTE's 16 bytes follow `_spu_RQ`. These are uninitialized storage.
 `InitGeom` saves its return address in the 16 zero bytes at `gPanTable+736`,
 verified against the original MSC00 data. The three pinned 4.5 signatures
@@ -149,7 +160,7 @@ At `53af5224`, nine newly measured SDK exports joined: seven LIBCD
 streaming functions and two LIBPAD timers. The original common records
 give the storage widths, including the two-byte `Stsector_offset`.
 The streaming globals retain their prototype offsets from both
-`gChannelStatus` and `gAutoFreeState`. Unused slots remain unassigned.
+`gChannelStatus` and `gAutoFreeState`, including `StEmu_Idx` and `StRingBase`.
 
 At `b643fd2c`, 16 MAIN objects and eight overlay objects joined on
 unchanged inventories. `CdBiosReadInterrupt` uses the original CD table
@@ -200,9 +211,9 @@ At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
 the module's offset-zero `ratan_tbl` export. The closed link still recompiles
 five ranges in `MainData_8011BD98` separately from unresolved tables:
-16 bytes for EVENT, 228 for video mode, CD commands, reads and file search,
-48 for BREAK and the volume table, 240 containing the `CheckCallback`
-halfword and 64 of interrupt tables. These 596 support
+32 bytes for PADPORTD and EVENT, 228 for video mode, CD commands, reads and file search,
+240 for BREAK, volume and streaming, 240 containing the `CheckCallback`
+halfword and 64 of interrupt tables. These 804 support
 bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
@@ -215,7 +226,7 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 659 unresolved names,
+There are no duplicate global definitions. Of the 657 unresolved names,
 251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
@@ -251,8 +262,9 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**208/503 objects (41.4%)** link across four independent shared-overlay
-subsets. MOVIE's `MemCardStop` joined with MAIN's interrupt callbacks.
+**209/503 objects (41.6%)** link across four independent shared-overlay
+subsets. MOVIE's `movieStartStreaming` now links through MAIN's streaming
+chain. `MemCardStop` joined with MAIN's interrupt callbacks.
 `RestoreSubobjectives`, `iSetupMpMain` and `iSetupMpOptions`
 joined with the formatter and controller dependencies.
 At `0bd58d9a`, INIT gained three functions using MAIN's NPC,
@@ -313,10 +325,10 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2521 | 1957 | 610802 | 659 | 0 | 40 |
+| MAIN | 2530 | 1968 | 619426 | 657 | 0 | 40 |
 | INIT | 175 | 90 | 22260 | 186 | 0 | 1 |
 | MENU | 109 | 29 | 3484 | 183 | 0 | 7 |
-| MOVIE | 63 | 43 | 8596 | 36 | 0 | 1 |
+| MOVIE | 63 | 44 | 8676 | 33 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
 
 ## Reproduce the audit
@@ -324,7 +336,7 @@ modules and non-object report units are not part of these links.
 Start with a fresh [US retail build](US_VERIFICATION.md#rebuild-the-report-against-both-us-discs).
 Use `clang` and `ld.lld` 18.1.6 on PATH or set `SF_LINK_ZIG` to the Zig 0.13.0
 executable to use its bundled LLD. Keep `SF_PSYQ_LIB` set to the private
-4.4 library directory and `SF_PSYQ45_LIB` to the private 4.5 directory
+4.4 library directory (including `Libds.lib`) and `SF_PSYQ45_LIB` to the private 4.5 directory
 containing the three [pinned signature libraries](SDK_LIBRARIES.md).
 
 ```sh

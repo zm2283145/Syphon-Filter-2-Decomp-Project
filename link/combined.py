@@ -868,12 +868,12 @@ def sdk_objects(directory, units):
         raise ValueError("Unexpected streaming pool layout")
     cd = (lib / "LIBCD.LIB").read_bytes()
     order = ("StFunc1", "StFunc2", "StEmu_Addr", "StCdIntrFlag", "CChannel", "StCHANNEL",
-             "Stframe_no", "StRgb24", "StEndFrame", "StSTART_FLAG", None, "Stsector_offset",
-             "StFinalSector", None, "StRingAddr", "StRingIdx1", "StRingIdx2", "StRingIdx3",
+             "Stframe_no", "StRgb24", "StEndFrame", "StSTART_FLAG", "StEmu_Idx", "Stsector_offset",
+             "StFinalSector", "StRingBase", "StRingAddr", "StRingIdx1", "StRingIdx2", "StRingIdx3",
              "StRingSize", "StStartFrame")
     for module, symbol, indices in [("C_005", "StSetStream", range(2)), ("CDROM", "StSetRing", range(2, 20))]:
         layout = {order[i]: (first + 4 * i, 2 if order[i] == "Stsector_offset" else 4)
-                  for i in indices if order[i]}
+                  for i in indices}
         definitions.update(common_bindings(cd, table["LIBCD.LIB", module, symbol][3], layout))
     wait = table["LIBPAD.LIB", "WAITRC2", "setRC2wait"][3]
     definitions.update(common_bindings((lib / "LIBPAD.LIB").read_bytes(), wait, {
@@ -894,6 +894,7 @@ def sdk_objects(directory, units):
             ("LIBCD.LIB", "CDREAD", [("D_8010BB3C", 68), ("D_8010BB80", 12)]),
             ("LIBCD.LIB", "EVENT", [("D_8010BB0C", 24), ("D_8010BB24", 8)]),
             ("LIBCD.LIB", "ISO9660", [("D_8010BB8C", 492), ("D_8010BD78", 4)]),
+            ("LIBCD.LIB", "C_011", [("D_8010BE34", 24), ("D_8010BE4C", 8)]),
             ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
             ("LIBSPU.LIB", "SPU", [("D_8010C194", 72), ("D_8010C1DC", 8)])):
         sections = archives[library][module].sections
@@ -933,8 +934,11 @@ def sdk_objects(directory, units):
             ("LIBCD.LIB", "EVENT", "CD_cbread", 0, 16),
             ("LIBCD.LIB", "CDREAD", "D_8011CF48", 0, 64),
             ("LIBCD.LIB", "ISO9660", "D_8011CF88", 0, 16),
+            ("LIBCD.LIB", "C_011", "D_8011CFEC", 0, 80),
+            ("LIBCD.LIB", "C_003", "debug_cause", 24, 16),
             ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
             ("LIBPAD.LIB", "PADMAIN", "_padFuncNextPort", 0, 120),
+            ("LIBPAD.LIB", "PADPORTD", "D_8011CE98", 0, 16),
             ("LIBSPU.LIB", "SPU", "_spu_RXX", 0, 96),
             ("LIBSPU.LIB", "S_M", "D_8011EC54", 0, 16),
             ("LIBSPU.LIB", "S_INI", "_spu_EVdma", 0, 52),
@@ -969,12 +973,22 @@ def sdk_objects(directory, units):
                                        {"_que": (scratch + 336, 6144)}))
     if definitions["StStartFrame"] + 36 != definitions["syncResult"] - 16:
         raise ValueError("Inconsistent controller interrupt layout")
+    definitions.update(common_bindings(cd, archives["LIBCD.LIB"]["BIOS"].xdefs,
+                                       {"StMode": (auto_free - 24, 4)}))
+    if (definitions["StMode"] != definitions["syncResult"] + 48
+            or definitions["DSTACK"] + 128 + 624 != definitions["HWD0"]
+            or definitions["debug_cause"] != definitions["D_8011CFEC"] + 72):
+        raise ValueError("Unexpected streaming or controller layout")
     for library, module, symbol, address, size, offsets in (
+            ("LIBCD.LIB", "C_011", "streamInterruptState", first - 16, 16, (0,)),
+            ("LIBCD.LIB", "C_004", "streamReadyState", definitions["StMode"] + 4, 16, (0, 4)),
             ("LIBCD.LIB", "ISO9660", "isoDirectoryCache", iso_start, 9216,
              (0, 1, 2, 4, 8, 1500, 1536, 1540, 1544, 1548, 7168, 9216)),
             ("LIBGPU.LIB", "SYS", "gpuScratch", scratch, 336, (0, 40, 72)),
             ("LIBGS.LIB", "GS_001", "gsClearState", definitions["GsORGOFSX"] - 32, 32, (0,)),
             ("LIBPAD.LIB", "PADMAIN", "padInterrupts", definitions["StStartFrame"] + 4, 32, (0, 4, 16, 20)),
+            ("LIBPAD.LIB", "PADCMD", "padCommandState", definitions["syncResult"] - 16, 16, (0,)),
+            ("LIBPAD.LIB", "PADPORTD", "padPortState", definitions["DSTACK"] + 128, 624, (0, 72, 144)),
             ("LIBGTE.LIB", "PATCHGTE", "gtePatchState", definitions["_spu_RQ"] + 20, 16, (0,)),
             ("LIBAPI.LIB", "FIRST", "firstFileState", definitions["_waitTime"] - 12 - 48, 48, (0, 8))):
         sections = archives[library][module].sections
@@ -989,14 +1003,23 @@ def sdk_objects(directory, units):
             section_refs.setdefault((library, module), {})[expr] = (symbol, offset, original + offset)
     section_refs["LIBGS.LIB", "GS_001"][(("op", 44), ("const", 504), ("secbase", 0xF002))] = (
         "GsInitGraph2", 104, 504)
-    # MAIN retains the callback word, not MOVIE's complete card manager.
+    # DSCB supplies the actual three-word MAIN common, not MOVIE's card manager.
     card = archives["LIBMCRD.LIB"]["LIBMCRD"].sections
     if card[0xF006].bss != 144 or card[0xF006].data:
         raise ValueError("Unexpected memory-card state")
     card_base = sum(len(card[k].data) for k in (0xF001, 0xF002, 0xF003))
-    definitions["mainCardCallback"] = definitions["_waitTime"] - 8
+    ds_path, = [p for p in lib.iterdir() if p.name.upper() == "LIBDS.LIB"]
+    ds_library = ds_path.read_bytes()
+    dscb, = [m.obj for m in psyq_lib.parse_lib(ds_library) if m.name == "DSCB"]
+    ds_text = dscb.sections[0xF002]
+    if sorted(off for _, sec, off in dscb.xdefs.values() if sec == 0xF002) != [0, 20, 40, 60]:
+        raise ValueError("Unexpected DSCB exports")
+    ds_ready = (ds_text.data[20:40], [(o - 20, k, e) for o, k, e in ds_text.patches if 20 <= o < 40],
+                dscb.xrefs, dscb.xdefs)
+    definitions.update(common_bindings(ds_library, dscb.xdefs,
+                                       {"GlobalCallback": (definitions["_waitTime"] - 12, 12)}))
     section_refs["LIBMCRD.LIB", "LIBMCRD"] = {
-        (("op", 44), ("const", 116), ("secbase", 0xF006)): ("mainCardCallback", 0, card_base + 116)}
+        (("op", 44), ("const", 116), ("secbase", 0xF006)): ("GlobalCallback", 4, card_base + 116)}
     for name, offset in (("_spu_AllocBlockNum", 0), ("_spu_AllocLastNum", 4), ("_spu_memList", 8)):
         address = definitions["D_8011EC54"] + offset
         if ((name, 0xF003, offset) not in modules["S_M"].xdefs.values()
@@ -1022,6 +1045,19 @@ def sdk_objects(directory, units):
             section_refs["LIBPAD.LIB", "PADMAIN"][expr] = (symbol, 0, offset)
     section_refs["LIBPAD.LIB", "PADMAIN"][(("op", 44), ("const", 1940), ("secbase", 0xF002))] = (
         "_padInitSioMode", 820, 1940)
+    for module, name, start, size in (("PADSEQD", "_dirFailAuto", 936, 280),
+                                      ("PADCMD", "_padCmdParaMode", 2900, 172)):
+        body, _, _, exports = table["LIBPAD.LIB", module, name]
+        if ((name, 0xF002, start) not in exports.values() or len(body) != size
+                or len(archives["LIBPAD.LIB"][module].sections[0xF002].data) != start + size):
+            raise ValueError(f"Unexpected final controller export: {name}")
+    section_refs["LIBPAD.LIB", "PADSEQD"] = {
+        (("op", 44), ("const", 1160), ("secbase", 0xF002)): ("_dirFailAuto", 224, 1160)}
+    pad_refs = section_refs["LIBPAD.LIB", "PADCMD"]
+    for name, origin, offsets in (("_padGetActSize", 784, (784,)), ("_padLoadActInfo", 840, (840,)),
+                                  ("_padCmdParaMode", 2900, (2932, 2952, 2984, 3016, 3048))):
+        for off in offsets:
+            pad_refs[(("op", 44), ("const", off), ("secbase", 0xF002))] = (name, off - origin, off)
 
     switches_by_name = {"Gssub_make_matrix": ("jtbl_8010B68C", 0, 140, 144),
                         "sprintf": ("jtbl_8010B744", 40, 180, 224),
@@ -1081,7 +1117,9 @@ def sdk_objects(directory, units):
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
                     "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)
-            end = len(gpu.sections[0xF002].data) if (row["library"], row["module"]) == ("LIBGPU.LIB", "SYS") else None
+            end = None
+            if (row["library"], row["module"]) in (("LIBGPU.LIB", "SYS"), ("LIBPAD.LIB", "PADCMD")):
+                end = len(archives[row["library"]][row["module"]].sections[0xF002].data)
             asm = sdk_assembly(row["name"], routine, available,
                                normal_offset if row["module"] == "MSC02" else None, refs, labels, end)
         return asm
@@ -1104,6 +1142,18 @@ def sdk_objects(directory, units):
             tag = tags[row["name"]][0] if row["name"] in tags else None
             result.append(translated_export(directory, len(result), row, asm, tag))
             definitions.update(result[-1].definitions)
+            if row["name"] == "MemCardCallback":
+                # Require the two original objects to emit identical instructions
+                # and identical symbolic references before sharing one code owner.
+                code, patches, imports, exports = ds_ready
+                index, = [i for i, (n, _, _) in exports.items() if n == "GlobalCallback"]
+                if ("DsReadyCallback", 0xF002, 20) not in exports.values() or index in imports:
+                    raise ValueError("Unexpected DSCB callback binding")
+                ds = sdk_assembly("DsReadyCallback", (code, patches, imports | {index: "GlobalCallback"}, exports),
+                                  definitions)
+                if not ds or (ds[0].replace("DsReadyCallback", "MemCardCallback"), ds[1]) != asm:
+                    raise ValueError("Inconsistent MAIN ready callback")
+                definitions["DsReadyCallback"] = definitions["MemCardCallback"]
         if len(retry) == len(pending):
             break
         pending = retry
@@ -1120,8 +1170,8 @@ def trim_fill(data, index, size):
     struct.pack_into("<I", data, offset + index * stride + 20, size)
 
 
-def rename_imports(path, changes):
-    """Rename undefined symbols in a scratch ET_REL, keeping all relocation indices intact."""
+def rename_symbols(path, changes, *, defined=False):
+    """Rename symbols in a scratch ET_REL, keeping all relocation indices intact."""
     elf = read_elf(path)
     data = bytearray(path.read_bytes())
     shoff, = struct.unpack_from("<I", data, 32)
@@ -1133,12 +1183,12 @@ def rename_imports(path, changes):
     found = set()
     for i, sym in enumerate(elf["symbols"]):
         old = sym["name"]
-        if sym["section"] == 0 and old in changes:
+        if bool(sym["section"]) == defined and old in changes:
             struct.pack_into("<I", data, start + i * table["entry_size"], len(names))
             names.extend(changes[old].encode("ascii") + b"\0")
             found.add(old)
     if found != changes.keys():
-        raise ValueError(f"Missing imports: {changes.keys() - found}")
+        raise ValueError(f"Missing symbols: {changes.keys() - found}")
     struct.pack_into("<II", data, shoff + table["link"] * stride + 16, len(data), len(names))
     path.write_bytes(data + names)
 
@@ -1161,7 +1211,7 @@ def disambiguate(units, conflicts):
                     continue
                 changes[name] = new
         if changes:
-            rename_imports(u.path, changes)
+            rename_symbols(u.path, changes)
             renamed[u.name] = changes
             for old, new in changes.items():
                 u.references[new] = u.references.pop(old)
@@ -1484,6 +1534,12 @@ def main_dependencies(directory, overlay, linked):
         if u.name in required:
             path = directory / ("main_" + u.path.name)
             path.write_bytes(u.path.read_bytes())
+            if u.name == "MemCardCallback" and any(v.name == u.name for v in overlay):
+                # MOVIE has its own LIBMCRD. MAIN's only consumer uses DSCB.
+                if aliases.get("DsReadyCallback") != u.name or any(u.name in v.references for v in linked):
+                    raise ValueError("Ambiguous MAIN callback import")
+                rename_symbols(path, {u.name: "DsReadyCallback"}, defined=True)
+                u = replace(u, name="DsReadyCallback", definitions={"DsReadyCallback": u.definitions[u.name]})
             result.append(replace(u, path=path, parts=u.parts.copy(), references=u.references.copy()))
     return result
 
@@ -1625,8 +1681,8 @@ def run(target, main_link=None):
         ranges = {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
-                                       ("CD_cbread", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"),
-                                       ("D_8011CFBC", "D_8011CFEC")],
+                                       ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"),
+                                       ("D_8011CFBC", None)],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
         candidates = []

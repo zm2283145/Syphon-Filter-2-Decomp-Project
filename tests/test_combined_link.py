@@ -16,6 +16,21 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_movie_keeps_its_local_card_callback(self):
+        card = unit("MemCardCallback", 100, {})
+        stream = unit("StUnSetRing", 200, {"DsReadyCallback": 100})
+        movie = [unit("MemCardCallback", 300, {}), unit("caller", 400, {"StUnSetRing": 200})]
+        with patch.object(Path, "read_bytes", return_value=b""), patch.object(Path, "write_bytes"), \
+                patch.object(combined, "rename_symbols") as rename:
+            imported = combined.main_dependencies(Path("out"), movie, [card, stream])
+            rename.assert_called_once_with(imported[0].path, {"MemCardCallback": "DsReadyCallback"}, defined=True)
+            self.assertEqual(imported[0].definitions, {"DsReadyCallback": 100})
+            self.assertEqual(card.definitions, {"MemCardCallback": 100})
+            self.assertEqual(combined.resolve(movie + imported)[1:], ({}, {}, {}, {}))
+            stream.references["MemCardCallback"] = 100
+            with self.assertRaisesRegex(ValueError, "Ambiguous MAIN"):
+                combined.main_dependencies(Path("out"), movie, [card, stream])
+
     def test_private_cdread_callback_uses_its_own_start(self):
         name = "LIBCD_CDREAD_private"
         expr = ("secbase", 2)
