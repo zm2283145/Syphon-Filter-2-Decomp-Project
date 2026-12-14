@@ -486,6 +486,20 @@ struct ParticleRecord {
 } D_8012FC9C[120];
 _Static_assert(sizeof(D_8012FC9C) == 0x3660, "particle pool ends at particleWind");
 SfAddress fireLightGroup, prevFireLightGroup;
+int16_t D_8011F6B0, gTaserGobjID, fireLightScale;
+SfAddress mVestMasterAnim, D_8011F768, D_8011F794, taserShooter;
+uint8_t D_8011F724, taserTargetBone, D_8011F7A3, taserSniperFlag;
+int32_t D_8011F72C, D_8011F730, D_8011F734, D_8011F74C;
+int16_t phaseY0, phaseY1, phase1, phase3, phase5, phase7;
+uint16_t phase0, phase2, phase4, phase6;
+uint8_t sf_particle_update_fire_light_fader_8011f750;
+uint8_t sf_particle_update_fire_light_blast_mark_flag_8011f751;
+int16_t D_8011F79C, D_8011F79E, D_8011F7A0;
+uint16_t gtVRamTP, gtCLUT;
+int16_t gtVRamX, gtVRamY, gtVRamW, gtVRamH;
+int16_t D_8011F7B2, D_8011F7B4, D_8011F7B6, D_8011F7B8;
+int32_t D_8012FBDC[4], D_8012FBEC[4], fireLightPos[4];
+int32_t D_8012FC2C[4], D_8012FC3C[4], D_8012FC4C[4], D_8012FC5C[4];
 uint8_t particleHotboxFlag;
 int32_t particleHotboxWidth, particleHotboxDepth, particleInHotboxCounter;
 int32_t particleHotboxPos[4];
@@ -508,6 +522,14 @@ int32_t particleWind[4];
 __asm__(".globl D_80133304\n.set D_80133304, particleWind + 8\n"
         ".size D_80133304, 4");
 int16_t cosTable[32];
+struct {
+    int32_t mode, active, fields[8], intensity, reserved;
+    SfAddress frame;
+} mPointSrcLights[2];
+_Static_assert(sizeof(mPointSrcLights[0]) == 52, "ParticleInit light stride");
+__asm__(".globl D_80133350\n.set D_80133350, mPointSrcLights + 4\n.size D_80133350, 48\n"
+        ".globl D_80133374\n.set D_80133374, mPointSrcLights + 40\n.size D_80133374, 4\n"
+        ".globl D_8013337C\n.set D_8013337C, mPointSrcLights + 48\n.size D_8013337C, 4");
 int32_t gPointSourceHMD;
 uint8_t gGabeInCamera, gUsingSndBigFire;
 SfAddress gCASActionData;

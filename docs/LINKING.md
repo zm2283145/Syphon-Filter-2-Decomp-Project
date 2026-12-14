@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 544,376 / 834,720 | 100,078 / 106,598 |
+| MAIN | 564,884 / 834,720 | 100,126 / 106,598 |
 | Overlays | 46,156 / 287,500 | 7,216 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,269 of 3,422 report units) | 590,532 / 1,122,220 | 107,294 / 226,127 |
+| Overall (2,301 of 3,422 report units) | 611,040 / 1,122,220 | 107,342 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,23 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,002/2,530 objects (79.1%)** form a self-contained fixed-address link.
-The linked sections match 644,554 bytes on both discs: 544,472 `.text`,
-84,516 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**2,034/2,530 objects (80.4%)** form a self-contained fixed-address link.
+The linked sections match 665,110 bytes on both discs: 564,980 `.text`,
+84,564 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,778 (77.1%) link: 1,637 functions
-and 141 data objects. All 76 relocation-free and 148 relocated PsyQ objects
+Of the original 2,306 object slots, 1,810 (78.5%) link: 1,668 functions
+and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-Since `25d77d90`, 31 existing MAIN functions and MENU's `MenuFunction_01F44`
+Since `cec7e71a`, 31 existing functions and the complete 48-byte
+`MainDataParticleFuncs` table joined. `ParticleInit` creates two light
+records at a 52-byte stride. The second light starts at offset 56 and
+its frame pointer is at offset 100 in the 104-byte pool. Glass texture
+coordinates, wind phases and effect vectors are runtime storage only.
+
+At `cec7e71a`, 31 existing MAIN functions and MENU's `MenuFunction_01F44`
 joined. The save routines use 30 frames of 36 bytes and two parallel
 30-word arrays. The common loader initializes up to 34 next/previous
 indices. The animation and interface views at offsets 4, 8, 12 and 20
@@ -234,8 +240,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 636 unresolved names,
-230 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 581 unresolved names,
+175 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -349,8 +355,8 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2002 | 644554 | 636 | 0 | 40 |
-| INIT | 175 | 90 | 22260 | 178 | 0 | 1 |
+| MAIN | 2530 | 2034 | 665110 | 581 | 0 | 40 |
+| INIT | 175 | 90 | 22260 | 173 | 0 | 1 |
 | MENU | 109 | 30 | 3580 | 180 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
