@@ -174,7 +174,8 @@ def inputs(target):
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in row.get("parts", [row])}
             path = BUILD / group / row["name"] / (row["name"] + ".o")
-            view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view"}.get(row["name"])
+            view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
+                    "MainData_8011BD98": "callback_view"}.get(row["name"])
             if view:
                 path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
@@ -241,6 +242,11 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
                 bindings["VectorNormalSS"] = hex(definitions["VectorNormalSS"])
             else:
                 return None
+        elif (kind == 0x4A and expr == ("secbase", section) and section_refs
+              and section_refs.get(expr) == ("CdBiosReadInterrupt", 0, 0)
+              and "CdBiosReadInterrupt" in definitions and word == 0x0C000000):
+            target = "CdBiosReadInterrupt"
+            bindings[target] = hex(definitions[target])
         elif section_refs and expr in section_refs and kind in (0x52, 0x54):
             symbol, addend, original = section_refs[expr]
             if symbol not in definitions or word & 0xFFFF != (0 if kind == 0x52 else original):
@@ -282,8 +288,8 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
             line = f"lui ${rt}, %hi({target})"
         elif kind == 0x54 and op == 9:
             line = f"addiu ${rt}, ${rs}, %lo({target})"
-        elif kind == 0x54 and op in (33, 35, 37, 41, 43):
-            mnemonic = {33: "lh", 35: "lw", 37: "lhu", 41: "sh", 43: "sw"}[op]
+        elif kind == 0x54 and op in (33, 35, 36, 37, 40, 41, 43):
+            mnemonic = {33: "lh", 35: "lw", 36: "lbu", 37: "lhu", 40: "sb", 41: "sh", 43: "sw"}[op]
             line = f"{mnemonic} ${rt}, %lo({target})(${rs})"
         else:
             return None
@@ -513,6 +519,49 @@ def sdk_data_refs(module, owner, symbol, displacement, size):
     return refs
 
 
+def bios_refs(module, units, definitions):
+    """Bind the CD BIOS prefix, driver fields, timeout state and original diagnostic strings."""
+    rodata, text, data, bss = (module.sections[k] for k in (0xF001, 0xF002, 0xF003, 0xF006))
+    interrupt, = [u for u in units if u.name == "CdBiosReadInterrupt"]
+    if (("CD_sync", 0xF002, 1372) not in module.xdefs.values() or bss.bss != 48
+            or interrupt.parts[".text"][1] != 1380):
+        raise ValueError("Unexpected CD interrupt prefix or state")
+    refs = {("secbase", 0xF002): ("CdBiosReadInterrupt", 0, 0)}
+
+    def bind(section, offset, symbol, field):
+        expr = ("secbase", section)
+        if offset:
+            expr = (("op", 44), ("const", offset), expr)
+        refs[expr] = (symbol, 0, field)
+
+    for symbol, section, offset in module.xdefs.values():
+        if section == 0xF002 and symbol in ("CD_sync", "CD_flush"):
+            bind(section, offset, symbol, offset)
+        if section == 0xF003 and offset <= 172:
+            target = "D_8011D1D9" if symbol == "CD_com" else symbol
+            if definitions[target] != definitions["CD_cbsync"] - 8 + offset:
+                raise ValueError(f"Unexpected CD driver field: {symbol}")
+            bind(section, offset, target, len(text.data) + len(rodata.data) + offset)
+    for offset, name in ((316, "MainRdataStrings_8010BFF0"), (452, "MainRdataStrings_8010C078"),
+                         (560, "MainRdataStrings_8010C0E4")):
+        owner, = [u for u in units if u.name == name]
+        start, size, sha = owner.parts[".rodata"]
+        if (digest(rodata.data[offset:offset + size]) != sha
+                or any(pos < offset + size and offset < pos + 4 for pos, _, _ in rodata.patches)):
+            raise ValueError(f"Unexpected CD diagnostics: {name}")
+        for symbol, value in owner.definitions.items():
+            index = offset + value - start
+            bind(0xF001, index, symbol, len(text.data) + index)
+    first = interrupt.references["syncResult"]
+    for offset, symbol in ((0, "syncResult"), (8, "readyResult"), (16, "endResult"),
+                           (24, "cdWaitStart"), (28, "cdWaitLimit"), (32, "cdWaitCount")):
+        if interrupt.references.get(symbol, first + offset) != first + offset:
+            raise ValueError(f"Unexpected CD result buffer: {symbol}")
+        definitions[symbol] = first + offset
+        bind(0xF006, offset, symbol, len(text.data) + len(rodata.data) + len(data.data) + offset)
+    return refs
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -603,6 +652,7 @@ def sdk_objects(directory, units):
             # The two register ranges straddle six relocated driver pointers.
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32),
+            ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
             ("LIBAPI.LIB", "COUNTER", "_ramsize", 4, 32),
             ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
             ("LIBETC.LIB", "VMODE", "D_8011CEB8", 128, 16)):
@@ -610,6 +660,8 @@ def sdk_objects(directory, units):
         owner, = [u for u in units if symbol in u.definitions]
         section_refs.setdefault((library, module), {}).update(
             sdk_data_refs(original, owner, symbol, displacement, size))
+
+    section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
 
     def translate(row):
         routine = table.get((row["library"], row["module"], row["symbol"]))
@@ -1024,7 +1076,8 @@ def independent_data(directory, unit, row, first, stop):
             raise ValueError(f"Relocated declaration in {first}")
     path = directory / f"part_{first}_{unit.path.name}"
     obj = directory / f"split_{unit.path.name}"
-    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+    view = ["-include", ROOT / "link/callback_view.c"] if first == "D_8011BD98" else []
+    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", *view,
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
                     "-c", ROOT / row["source_path"], "-o", obj], check=True)
     script = obj.with_suffix(".ld")
@@ -1034,7 +1087,11 @@ def independent_data(directory, unit, row, first, stop):
     part = dict(address=hex(start), size=end-start, target_sha256=digest(source[start-base:end-base]))
     fragment = prepare(dict(name=f"{unit.name}.{first}"), path, {".data": part}, path, 0)
     emitted = read_elf(path)
-    sizes = sum(s["size"] for s in emitted["symbols"] if s["name"] in symbols and s["section"])
+    widths = {s["name"]: s["size"] for s in emitted["symbols"] if s["name"] in symbols and s["section"]}
+    if view and (symbols["sf_main_half_8011bdf2"] != start + 90 or widths.pop("sf_main_half_8011bdf2") != 2
+                 or widths[first] != 240):
+        raise ValueError("Unexpected callback state field")
+    sizes = sum(widths.values())
     if fragment.definitions != symbols or fragment.references or sizes != end - start:
         raise ValueError(f"Incomplete source declarations for {first}")
     return fragment
@@ -1115,7 +1172,8 @@ def run(target, main_link=None):
         # inventory intact; never credit a fragment as its whole parent object.
         ranges = {"MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
                                        ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin"), ("D_80117D70", None)],
-                  "MainData_8011BD98": [("D_8011CEB8", "D_8011CF48"), ("D_8011CFDC", "D_8011CFEC")],
+                  "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CEB8", "D_8011CF48"),
+                                       ("D_8011CFDC", "D_8011CFEC")],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
         candidates = []

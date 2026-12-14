@@ -16,6 +16,23 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_cd_prefix_requires_unmodified_jal_and_interrupt_owner(self):
+        expr = ("secbase", 0xF002)
+        exports = {1: ("CD_sync", 0xF002, 1372)}
+        refs = {expr: ("CdBiosReadInterrupt", 0, 0)}
+
+        def translate(word, definitions):
+            routine = (struct.pack("<I", word), [(0, 0x4A, expr)], {}, exports)
+            return combined.sdk_assembly("CD_sync", routine, definitions, section_refs=refs)
+
+        owner = {"CdBiosReadInterrupt": 100}
+        self.assertIn("jal CdBiosReadInterrupt\n", translate(0x0C000000, owner)[0])
+        self.assertIsNone(translate(0x0C000001, owner))
+        self.assertIsNone(translate(0x08000000, owner))
+        self.assertIsNone(translate(0x0C000000, {}))
+        refs[expr] = ("other", 0, 0)
+        self.assertIsNone(translate(0x0C000000, {"other": 100}))
+
     def test_vsync_binds_counter_fields_but_not_archive_version_tag(self):
         owner = unit("D_80117D70", 100, {}, ".data")
         owner.parts[".data"] = (100, 40, "")
