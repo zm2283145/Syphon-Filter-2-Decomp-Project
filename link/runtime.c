@@ -13,6 +13,17 @@ uint32_t mCASDelayTime, mCASDelayStartTime;
 uint32_t particleInitFlag;
 int32_t *D_8011F904;
 SfAddress gTextCamera;
+SfTextStringView mStringCache[64];
+uint8_t mTextSpriteCache[175 * sizeof(SfTextGlyphView)];
+uint32_t mNextUpdate;
+struct { int16_t x, y; } POSITION;
+uint8_t *GsOUT_PACKET_P;
+uint8_t *D_8011F6E0;
+uint8_t gAutoFreeState[24];
+int16_t gEnvelopeStatus[24];
+uint32_t _spu_RQ[5];
+_Static_assert(sizeof(_spu_RQ) == 20, "LIBSPU common size");
+SfAddress pathInfo;
 SfScriptVarView *ssLevelScript;
 uint32_t ssData;
 SfScriptVarView *ssCurrentScript;
@@ -128,6 +139,15 @@ int32_t particleHotboxPos[4];
 int16_t numActiveGroups, particleInitRadius, particleFloorY, particleTaserState;
 int32_t particleInitLife, particleInitColor, particleInitColorMask, particleInitColorDelta;
 int32_t particleInitVel[4], particleInitVelMask, particleInitVelShift;
+int32_t emitterPos1[4], emitterPos2[4], emitterMask[4], emitterType, emitterLineSlope;
+int32_t D_8011F764;
+uint8_t D_8011F7FC;
+uint8_t *glassBreakSoundPos;
+SfParticleAngleView sf2_particle_angle;
+__asm__(".globl D_8011F786\n.set D_8011F786, sf2_particle_angle + 2\n"
+        ".size D_8011F786, 2\n"
+        ".globl D_8011F788\n.set D_8011F788, sf2_particle_angle + 4\n"
+        ".size D_8011F788, 4");
 uint8_t player2UpdateFlag, particleFireWaveFlag, sf_particle_shatter_size_8011f838;
 uint32_t sf_particle_find_floor_override_8011f7c8;
 SfAddress camera2Particle, tracerGroup, shellGroup;

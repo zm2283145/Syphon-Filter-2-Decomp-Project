@@ -51,6 +51,23 @@ class CombinedLinkTests(unittest.TestCase):
         exports[2] = ("ratan_tbl", 3, 4)
         self.assertIsNone(combined.sdk_assembly("ratan2", routine, definitions))
 
+    def test_shared_helper_requires_an_actual_adjacent_export(self):
+        patches = [(0, 0x4A, (("op", 44), ("const", 256), ("secbase", 2)))]
+        exports = {1: ("VectorNormal", 2, 160), 2: ("VectorNormalSS", 2, 208)}
+        routine = (struct.pack("<I", 0x0C000040), patches, {}, exports)
+        self.assertIsNone(combined.sdk_assembly("VectorNormal", routine, {}))
+        asm, bindings = combined.sdk_assembly("VectorNormal", routine, {"VectorNormalSS": 100})
+        self.assertIn("jal VectorNormalSS+48", asm)
+        self.assertEqual(bindings, {"VectorNormalSS": "0x64"})
+
+    def test_positive_sdk_offset_is_preserved_on_address_and_store(self):
+        expr = (("op", 44), ("const", 8), ("sym", 1))
+        routine = (struct.pack("<III", 0x3C020000, 0x24420008, 0xAC430008),
+                   [(0, 0x52, expr), (4, 0x54, expr), (8, 0x54, expr)],
+                   {1: "state"}, {2: ("entry", 2, 0)})
+        asm, _ = combined.sdk_assembly("entry", routine, {"state": 80})
+        self.assertIn("addiu $2, $2, %lo(state+8)\nsw $3, %lo(state+8)($2)", asm)
+
     def test_only_whole_units_of_the_correct_kind_count(self):
         image = b"abcdefgh"
         plan = [dict(address=100 + i, name=str(i), kind="data", size=4,

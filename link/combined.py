@@ -18,6 +18,7 @@ from elf32 import read_elf, write_text_elf
 from match_sdk import library_routines, load_manifest
 from match_shared import rdata_bytes, rdata_matches, text_overrun
 import particle_storage
+import psyq_lib
 
 BUILD = ROOT / "local/build"
 GP = 0x8011EC64
@@ -65,6 +66,9 @@ def runtime_storage(directory, units):
         raise ValueError("Unexpected item table views")
     uses["npcItemView"] = {queue - 0x4B8}
     uses["gWeaponInfo"] -= uses["npcItemView"]
+    consumers = {u.name for u in units if "_spu_RQ" in u.references}
+    if not {"SpuSetKey", "_SpuSetAnyVoice"} <= consumers:
+        raise ValueError("Missing SPU request consumers")
     parts, symbols = {}, {}
     for i, sec in enumerate(elf["sections"]):
         key = sec["name"]
@@ -153,7 +157,7 @@ def inputs(target):
             yield row, path, {section: dict(row, address=row["link_address"])}
 
 
-def sdk_assembly(name, routine, definitions):
+def sdk_assembly(name, routine, definitions, normal_offset=None):
     """Translate supported PsyQ patch expressions without inspecting a retail image."""
     code, patches, imports, exports = routine
     origin = [(sec, off) for sym, sec, off in exports.values() if sym == name and off is not None]
@@ -171,9 +175,22 @@ def sdk_assembly(name, routine, definitions):
         if (kind == 0x4A and expr[0] == ("op", 44) and expr[1][0] == "const"
                 and expr[2] == ("secbase", section)):
             delta = expr[1][1] - start
-            if not 0 <= delta < len(code) or (word & 0x3FFFFFF) * 4 != expr[1][1]:
+            if (word & 0x3FFFFFF) * 4 != expr[1][1]:
                 return None
-            target = f"{name}+{delta}"
+            if 0 <= delta < len(code):
+                target = f"{name}+{delta}"
+            elif (name == "VectorNormal" and start == 160 and expr[1][1] == 256 and "VectorNormalSS" in definitions
+                  and ("VectorNormalSS", section, 208) in exports.values()):
+                target = "VectorNormalSS+48"
+                bindings["VectorNormalSS"] = hex(definitions["VectorNormalSS"])
+            else:
+                return None
+        elif (name == "VectorNormalSS" and normal_offset is not None and kind in (0x52, 0x54)
+              and expr == (("op", 44), ("const", 20), ("secbase", 0xF003))):
+            if word & 0xFFFF != (0 if kind == 0x52 else 0x2C4):
+                return None
+            target = f"rsin_tbl+{normal_offset + 20}"
+            bindings["rsin_tbl"] = hex(definitions["rsin_tbl"])
         elif name == "ratan2" and expr[0] == "secbase" and kind in (0x52, 0x54):
             # RATAN's LNK expression replaces the field, not an implicit ELF addend.
             target = "ratan_tbl"
@@ -183,8 +200,8 @@ def sdk_assembly(name, routine, definitions):
             bindings[target] = hex(definitions[target])
         else:
             addend = 0
-            if expr[0] == ("op", 46) and expr[1][0] == "const":
-                addend, expr = -expr[1][1], expr[2]
+            if expr[0] in (("op", 44), ("op", 46)) and expr[1][0] == "const":
+                addend, expr = expr[1][1] * (1 if expr[0][1] == 44 else -1), expr[2]
             if expr[0] != "sym":
                 return None
             symbol = imports.get(expr[1])
@@ -201,14 +218,30 @@ def sdk_assembly(name, routine, definitions):
             line = f"{'jal' if op == 3 else 'j'} {target}"
         elif kind == 0x52 and op == 15 and not rs:
             line = f"lui ${rt}, %hi({target})"
-        elif kind == 0x54 and op in (33, 35):
-            line = f"{'lh' if op == 33 else 'lw'} ${rt}, %lo({target})(${rs})"
+        elif kind == 0x54 and op == 9:
+            line = f"addiu ${rt}, ${rs}, %lo({target})"
+        elif kind == 0x54 and op in (33, 35, 43):
+            mnemonic = {33: "lh", 35: "lw", 43: "sw"}[op]
+            line = f"{mnemonic} ${rt}, %lo({target})(${rs})"
         else:
             return None
         lines[offset // 4] = line
     header = [".text", ".set noreorder", ".set noat", ".option pic0",
               f".globl {name}", f".type {name}, @function", f"{name}:"]
     return "\n".join(header + lines + [f".size {name}, .-{name}", ""]), bindings
+
+
+def normal_table_offset(lib, units):
+    """Locate MSC02's entire unrelocated data section in the compiled GTE array."""
+    module, = [m for m in psyq_lib.parse_lib((lib / "LIBGTE.LIB").read_bytes()) if m.name == "MSC02"]
+    table = module.obj.sections[0xF003]
+    owner, = [u for u in units if "rsin_tbl" in u.definitions]
+    data, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".data"]
+    array = data[owner.definitions["rsin_tbl"] - owner.parts[".data"][0]:]
+    if (table.name != ".data" or table.patches or len(table.data) != 416
+            or array.count(table.data) != 1 or owner.references):
+        raise ValueError("Unverified MSC02 normalization table")
+    return array.index(table.data)
 
 
 def sdk_objects(directory, units):
@@ -237,12 +270,25 @@ def sdk_objects(directory, units):
         path.write_bytes(data)
         result.append(prepare(row, path, {".text": row}, path, 0))
     definitions = {n: a for u in units + result for n, a in u.definitions.items()}
+    # The SPU module's common declaration is a 20-byte NOBITS object.
+    # SpuSetKey references the base; _SpuSetAnyVoice uses the base - 392.
+    spu = (lib / "LIBSPU.LIB").read_bytes()
+    module, = [m for m in psyq_lib.parse_lib(spu) if m.name == "SPU"]
+    common, = [(i, sec) for i, (n, sec, off) in module.obj.xdefs.items()
+               if n == "_spu_RQ" and off is None and module.obj.sections[sec].name == ".bss"]
+    if spu.count(struct.pack("<BHHIB", 48, *common, 20, 7) + b"_spu_RQ") != 1:
+        raise ValueError("Unexpected SPU request storage")
+    definitions["_spu_RQ"] = 0x8014210C  # expected input binding; runtime.c supplies the definition
+    normal_offset = normal_table_offset(lib, units)
+    # Translate the owner of the shared normalization helper before its caller.
+    pending.sort(key=lambda row: row["name"] == "VectorNormal")
     unsupported = []
     for row in pending:
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
-            asm = sdk_assembly(row["name"], routine, definitions)
+            asm = sdk_assembly(row["name"], routine, definitions,
+                               normal_offset if row["module"] == "MSC02" else None)
         if not asm:
             unsupported.append(row["name"])
             continue
@@ -251,6 +297,7 @@ def sdk_objects(directory, units):
         subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                         "-x", "assembler", "-c", "-", "-o", path], input=text.encode(), check=True)
         result.append(prepare(dict(row, linker_symbols=bindings), path, {".text": row}, path, 0))
+        definitions.update(result[-1].definitions)
     return result, unsupported
 
 
