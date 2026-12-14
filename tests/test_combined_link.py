@@ -17,6 +17,26 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_loader_names_require_their_own_verified_origin(self):
+        strings = unit("strings", 0x80158878, {}, ".rodata")
+        heap = unit("heap", 100, {"sf2_static_chunk_start": 0x80158878})
+        self.assertEqual(combined.resolve([strings, heap])[-1], heap.references)
+        runtime = unit("runtime", 200, {}, ".bss")
+        runtime.definitions.update(heap.references)
+        other = unit("other", 300, {"unknown": 0x80158878})
+        self.assertEqual(combined.resolve([runtime, heap, other])[-1], other.references)
+        heap.references["sf2_static_chunk_start"] += 4
+        self.assertIn("sf2_static_chunk_start", combined.resolve([runtime, heap])[2])
+
+    def test_init_size_requires_both_extent_and_absolute_reference(self):
+        bounds = (0x80168AA8, 0x8016A408)
+        uses = {"D_00011B90": {0x11B90}}
+        self.assertEqual(combined.loader_symbols("INIT", uses, bounds), {"D_00011B90": 0x11B90})
+        with self.assertRaisesRegex(ValueError, "load extent"):
+            combined.loader_symbols("INIT", uses, (bounds[0], bounds[1] - 4))
+        with self.assertRaisesRegex(ValueError, "loader references"):
+            combined.loader_symbols("INIT", {}, bounds)
+
     def test_menu_storage_requires_active_internal_anchors_and_both_suffixes(self):
         uses = {"MenuSource_8014B128": {0}, "mSelectionRect": {0x90},
                 "mPrevMenuModes": {0x260}, "mMenuStringTable": {0x3b0}}

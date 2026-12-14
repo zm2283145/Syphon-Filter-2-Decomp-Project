@@ -128,6 +128,40 @@ def shared_level_references(directory, uses):
         raise ValueError("Inconsistent shared string layout")
 
 
+# These linker symbols describe the load map, not storage at the same address.
+LOAD_EXPRESSIONS = {
+    "_SN_OVL_tcache_org": "D_8011FA4C + 0x22704",
+    "sf2_texture_cache_base": "_SN_OVL_tcache_org",
+    "_SN_OVL_title_org": "_SN_OVL_tcache_org + 0x9800",
+    "_SN_OVL_tcache_size": "_SN_OVL_title_org - _SN_OVL_tcache_org",
+    "sf2_static_chunk_start": "_SN_OVL_title_org + 0xcf28",
+    "sf2_change_overlay_destination": "sf2_static_chunk_start",
+    "D_00011B90": "ALIGN(D_8016A3D0 + 52, 8) - (D_80168AA8 - 0x10230)",
+}
+
+
+def loader_symbols(target, uses, bounds):
+    files = config("overlay_data_objects")["files"]
+    sizes = config("overlay_data_scope")["retail_files"]
+    title = int(files["BIN/TITLE.OVL"]["load_address"], 16)
+    init = int(files["BIN/INIT.OVL"]["load_address"], 16)
+    if target == "MAIN":
+        cache = bounds[1]
+        if (any(int(files[f"BIN/{t}.OVL"]["load_address"], 16) != cache for t in ("MENU", "MOVIE"))
+                or title + sizes["TITLE.OVL"]["size"] != init):
+            raise ValueError("Inconsistent overlay load map")
+        values = {"_SN_OVL_tcache_org": cache, "sf2_texture_cache_base": cache,
+                  "_SN_OVL_title_org": title, "_SN_OVL_tcache_size": title - cache,
+                  "sf2_static_chunk_start": init, "sf2_change_overlay_destination": init}
+    else:
+        if bounds[1] - init != sizes["INIT.OVL"]["size"]:
+            raise ValueError("Inconsistent INIT load extent")
+        values = {"D_00011B90": bounds[1] - init}
+    if any(uses.get(s) != {v} for s, v in values.items()):
+        raise ValueError("Inconsistent loader references")
+    return values
+
+
 def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     """Place source-defined storage only where the active US references agree."""
     name = "runtime" if target == "MAIN" else target.lower() + "_runtime"
@@ -223,6 +257,8 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
                 symbols[symbol] = value
         if symbols.get(owner) != address:
             raise ValueError(f"Missing storage definition: {owner}")
+    if target in ("MAIN", "INIT"):
+        symbols.update(loader_symbols(target, uses, bounds))
     unit = Unit(name, path, parts, symbols, {}, 0)
     if not parts or layout_overlaps([unit]):
         raise ValueError("Invalid runtime storage layout")
@@ -1423,11 +1459,12 @@ def disambiguate(units, conflicts):
     by_address = defaultdict(list)
     for u in units:
         for name, address in u.definitions.items():
-            by_address[address].append(name)
+            if name not in LOAD_EXPRESSIONS:
+                by_address[address].append(name)
     renamed = {}
     for u in units:
         changes = {}
-        for name in sorted(conflicts.keys() & u.references.keys()):
+        for name in sorted((conflicts.keys() & u.references.keys()) - LOAD_EXPRESSIONS.keys()):
             address = u.references[name]
             candidates = by_address[address]
             if len(candidates) == 1 and candidates[0] != name:
@@ -1595,6 +1632,7 @@ def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0):
         raise ValueError(f"{name}: missing allocated section")
     definitions, refs = {}, {}
     bindings = row.get("linker_symbols", row.get("external_symbols", {})) | row.get("external_bss_symbols", {})
+    bindings.update({s: v for s, v in row.get("absolute_symbols", {}).items() if s in LOAD_EXPRESSIONS})
     if "_gp" in bindings and int(bindings["_gp"], 16) != gp:
         raise ValueError(f"{name}: unexpected GP")
     for sym in elf["symbols"]:
@@ -1654,7 +1692,8 @@ def resolve(units):
             if symbol not in addresses[address]:
                 conflicts[symbol] = [f"definition differs from {address}"]
             continue
-        candidates = addresses[address]
+        candidates = [] if symbol in LOAD_EXPRESSIONS else [
+            s for s in addresses[address] if s not in LOAD_EXPRESSIONS]
         if len(candidates) == 1 and all(re.fullmatch(r"[a-zA-Z_]\w*", n)
                                         for n in (symbol, candidates[0])):
             aliases[symbol] = candidates[0]
@@ -1704,6 +1743,12 @@ def link(directory, units, aliases, label, *, gp=GP):
         section = f"{key}.{u.path.stem}"
         expected[section] = (name, u.parts[key])
         lines.append(f"{section} {address:#x} : SUBALIGN(1) {{ {u.path.name}({key}) }}")
+    for u in units:
+        if u.name in ("runtime", "init_runtime"):
+            for symbol, expr in LOAD_EXPRESSIONS.items():
+                if symbol in u.definitions:
+                    lines.append(f"{symbol} = ABSOLUTE({expr});")
+                    lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')
     # No GOT input sections or GOT relocations are accepted above. LLD emits
     # two reserved GOT words even for a static non-PIC MIPS link.
     lines.extend(["/DISCARD/ : { *(.got .reginfo .MIPS.abiflags .pdr .mdebug* .comment .gnu.attributes) }", "}"])
