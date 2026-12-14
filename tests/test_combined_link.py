@@ -42,6 +42,8 @@ class CombinedLinkTests(unittest.TestCase):
         self.assertIsNone(combined.sdk_assembly(*args, section_refs=refs))
         del exports[3]
         self.assertIsNone(combined.sdk_assembly(*args, section_refs=refs))
+        self.assertIsNone(combined.sdk_assembly(*args, section_refs=refs, text_end=128))
+        self.assertIn("jal owner+28\n", combined.sdk_assembly(*args, section_refs=refs, text_end=132)[0])
 
     def test_switch_offsets_use_module_origin_and_compiled_table_position(self):
         row = dict(address="0x80010000", module="PADENTRY")

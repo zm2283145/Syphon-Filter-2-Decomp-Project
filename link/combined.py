@@ -230,7 +230,7 @@ def inputs(target):
             yield row, path, {section: dict(row, address=row["link_address"])}
 
 
-def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=None, labels=None):
+def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=None, labels=None, text_end=None):
     """Translate supported PsyQ patch expressions without inspecting a retail image."""
     code, patches, imports, exports = routine
     origin = [(sec, off) for sym, sec, off in exports.values() if sym == name and off is not None]
@@ -258,8 +258,9 @@ def sdk_assembly(name, routine, definitions, normal_offset=None, section_refs=No
                 symbol, addend, field = section_refs[expr]
                 if (field != expr[1][1] or symbol not in definitions or addend < 0
                         or (symbol, section, field - addend) not in exports.values()
-                        or (addend and not any(sec == section and off is not None and off > field
-                                               for _, sec, off in exports.values()))
+                        or (addend and not (text_end and field < text_end)
+                            and not any(sec == section and off is not None and off > field
+                                        for _, sec, off in exports.values()))
                         or any(sec == section and off is not None and field - addend < off <= field
                                for _, sec, off in exports.values())):
                     return None
@@ -688,6 +689,75 @@ def interrupt_refs(modules, units, row, refs):
     return labels
 
 
+def gpu_refs(module, units, rows, definitions, refs):
+    """Check the SYS driver table, diagnostic pool and mutually recursive exports."""
+    text, data, strings = (module.sections[k] for k in (0xF002, 0xF003, 0xF001))
+    if len(text.data) != 12080 or len(data.data) != 416 or len(strings.data) != 544 or strings.patches:
+        raise ValueError("Unexpected GPU SYS layout")
+    start = definitions["D_8010B7FC"]
+    end = start + len(strings.data)
+    cursor = start
+    for owner in sorted((u for u in units if ".rodata" in u.parts), key=lambda u: u.parts[".rodata"][0]):
+        base, size, _ = owner.parts[".rodata"]
+        if base >= end or base + size <= start:
+            continue
+        source, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".rodata"]
+        if (max(base, start) != cursor or base + size > end or owner.references
+                or source[cursor-base:] != strings.data[cursor-start:base+size-start]):
+            raise ValueError("Unexpected GPU diagnostics")
+        for name, address in owner.definitions.items():
+            if start < address < end:
+                pos = address - start
+                refs[(("op", 44), ("const", pos), ("secbase", 0xF001))] = (name, 0, len(text.data) + pos)
+        cursor = base + size
+    if cursor != end:
+        raise ValueError("Incomplete GPU diagnostics")
+
+    owner, = [u for u in units if "jtbl_80117BC4" in u.definitions]
+    entries = switch_entries(owner, ".data")
+    source, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".data"]
+    bias = definitions["GEnv"] - owner.parts[".data"][0] - 80
+    exports = {n: off for n, sec, off in module.xdefs.values() if sec == 0xF002}
+    driver = {r["name"]: r for r in rows if r["library"] == "LIBGPU.LIB" and r["module"] == "SYS"}
+    origin = exports["SetDrawEnv"]
+    # The leading eight-byte version tag is not a relocation target.
+    if (source[bias+8:bias+80] != bytes(72) or source[bias+80:bias+416] != data.data[80:]
+            or sorted(o for o, _, _ in data.patches) != list(range(8, 80, 4))
+            or definitions["_qin"] != definitions["GEnv"] + 296 or definitions["_qout"] != definitions["_qin"] + 4):
+        raise ValueError("Unexpected GPU data")
+    labels = {}
+    for off, kind, expr in data.patches:
+        field, = struct.unpack_from("<I", data.data, off)
+        if off == 8:
+            target, name, value = ("secbase", 0xF001), "D_8010B7FC", len(text.data)
+        elif off == 72:
+            target, name, value = (("op", 44), ("const", 8), ("secbase", 0xF003)), "P_80117BC0", 12632
+        elif off == 76:
+            index, = [i for i, symbol in module.xrefs.items() if symbol == "printf"]
+            target, name, value = ("sym", index), f"L_{definitions['printf']:08X}", 0
+        else:
+            target = (("op", 44), ("const", field), ("secbase", 0xF002))
+            name = f"L_{int(driver['SetDrawEnv']['address'], 16) + field - origin:08X}"
+            labels[field - origin] = name
+            value = field
+        if kind != 16 or expr != target or field != value or entries.get(bias + off) != name:
+            raise ValueError("Invalid GPU dispatch relocation")
+    for off, name in [(8, "D_80117BC0"), (72, "D_80117C00"), (76, "GPU_printf"),
+                      (376, "_qin"), *[(i, "_qout") for i in range(380, 404, 4)]]:
+        delta = off - (definitions[name] - definitions["GEnv"] + 80)
+        if delta != (off - 380 if name == "_qout" else 0):
+            raise ValueError("Invalid GPU field")
+        refs[(("op", 44), ("const", off), ("secbase", 0xF003))] = (name, delta, 12624 + off)
+    for name, offsets in (("DrawSync", (996,)), ("SetDrawEnv", (5056, 5712, 5864, 6016, 9156, 9764)),
+                          ("_GPU_ResetCallback", (12040,))):
+        for off in offsets:
+            delta = off - exports[name]
+            if not 0 <= delta < driver[name]["size"]:
+                raise ValueError("GPU helper outside export")
+            refs[(("op", 44), ("const", off), ("secbase", 0xF002))] = (name, delta, off)
+    return labels
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -824,9 +894,17 @@ def sdk_objects(directory, units):
     section_refs["LIBCD.LIB", "BIOS"].update(bios_refs(archives["LIBCD.LIB"]["BIOS"], units, definitions))
     intr, = [r for r in rows if r["name"] == "SetIntrMask"]
     intr_labels = interrupt_refs(archives["LIBETC.LIB"], units, intr, section_refs["LIBETC.LIB", "INTR"])
+    gpu = archives["LIBGPU.LIB"]["SYS"]
+    gpu_labels = gpu_refs(gpu, units, rows, definitions, section_refs["LIBGPU.LIB", "SYS"])
+    scratch = definitions["GsLIGHTWSMATRIX"] + 32
+    if scratch + 336 + 6144 + 32 != definitions["GsORGOFSX"]:
+        raise ValueError("Unexpected GPU queue layout")
+    definitions.update(common_bindings((lib / "LIBGPU.LIB").read_bytes(), gpu.xdefs,
+                                       {"_que": (scratch + 336, 6144)}))
     if definitions["StStartFrame"] + 36 != definitions["syncResult"] - 16:
         raise ValueError("Inconsistent controller interrupt layout")
     for library, module, symbol, address, size, offsets in (
+            ("LIBGPU.LIB", "SYS", "gpuScratch", scratch, 336, (0, 40, 72)),
             ("LIBPAD.LIB", "PADMAIN", "padInterrupts", definitions["StStartFrame"] + 4, 32, (0, 4, 16, 20)),
             ("LIBGTE.LIB", "PATCHGTE", "gtePatchState", definitions["_spu_RQ"] + 20, 16, (0,)),
             ("LIBAPI.LIB", "FIRST", "firstFileState", definitions["_waitTime"] - 12 - 48, 48, (0, 8))):
@@ -859,17 +937,19 @@ def sdk_objects(directory, units):
                         "sprintf": ("jtbl_8010B744", 40, 180, 224),
                         "PadInfoAct": ("jtbl_8010BAEC", 0, 20, 32)}
 
-    def translate(row):
+    def translate(row, available):
         if row["name"] == "LIBPAD_PADIF_text":
-            return padif_assembly(row, archives["LIBPAD.LIB"]["PADIF"], units, definitions)
+            return padif_assembly(row, archives["LIBPAD.LIB"]["PADIF"], units, available)
         routine = table.get((row["library"], row["module"], row["symbol"]))
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = section_refs.get((row["library"], row["module"]), {}), {}
             if row["name"] == "SetIntrMask":
                 labels = intr_labels
+            if row["name"] == "SetDrawEnv":
+                labels = gpu_labels
             if row["name"] in ("GsSetFlatLight", "Gssub_make_matrix", "StSetStream", "StSetRing",
-                               "setRC2wait", "chkRC2wait", "_spu_init"):
+                               "setRC2wait", "chkRC2wait", "_spu_init", "SetDrawEnv"):
                 code, patches, imports, exports = routine
                 common = {i: n for i, (n, sec, off) in exports.items()
                           if sec == 0xF006 and off is None and n in definitions}
@@ -904,16 +984,23 @@ def sdk_objects(directory, units):
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
                     "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)
-            asm = sdk_assembly(row["name"], routine, definitions,
-                               normal_offset if row["module"] == "MSC02" else None, refs, labels)
+            end = len(gpu.sections[0xF002].data) if (row["library"], row["module"]) == ("LIBGPU.LIB", "SYS") else None
+            asm = sdk_assembly(row["name"], routine, available,
+                               normal_offset if row["module"] == "MSC02" else None, refs, labels, end)
         return asm
+
+    # Neither member of this cycle is admitted without the actual other object.
+    pair = [r for r in pending if r["name"] in ("SetDrawEnv", "_GPU_ResetCallback")]
+    if len(pair) != 2:
+        raise ValueError("Missing GPU driver exports")
+    pair_addresses = {r["name"]: int(r["address"], 16) for r in pair}
 
     # A later export can supply dependencies of earlier callers. Stop when
     # a complete pass adds no definitions, leaving unsupported cycles out.
     while pending:
         retry = []
         for row in pending:
-            asm = translate(row)
+            asm = translate(row, definitions | pair_addresses if row in pair else definitions)
             if not asm:
                 retry.append(row)
                 continue
@@ -923,6 +1010,8 @@ def sdk_objects(directory, units):
         if len(retry) == len(pending):
             break
         pending = retry
+    if any(row in pending for row in pair):
+        raise ValueError("Incomplete GPU driver cycle")
     return result, [row["name"] for row in pending]
 
 
@@ -1319,7 +1408,7 @@ def independent_data(directory, unit, row, first, stop):
     fingerprint, relocations = declaration_fingerprint(unit, read_elf(unit.path), section, first, end)
     path = directory / f"part_{first}_{unit.path.name}"
     obj = directory / f"split_{unit.path.name}"
-    view = ["-include", ROOT / "link/callback_view.c"] if first == "D_8011BD98" else []
+    view = ["-include", ROOT / "link/callback_view.c"] if first in ("D_8011BD98", "D_8011CEB8") else []
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", *view,
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
                     "-c", ROOT / row["source_path"], "-o", obj], check=True)
@@ -1334,10 +1423,13 @@ def independent_data(directory, unit, row, first, stop):
         raise ValueError(f"Changed source relocations for {first}")
     emitted = read_elf(path)
     widths = {s["name"]: s["size"] for s in emitted["symbols"] if s["name"] in symbols and s["section"]}
-    if view and (symbols["sf_main_half_8011bdf2"] != start + 90 or widths.pop("sf_main_half_8011bdf2") != 2
+    if first == "D_8011BD98" and (symbols["sf_main_half_8011bdf2"] != start + 90 or widths.pop("sf_main_half_8011bdf2") != 2
                  or symbols["callbackStateWord"] != start + 88 or widths.pop("callbackStateWord") != 4
                  or widths[first] != 240):
         raise ValueError("Unexpected callback state field")
+    if first == "D_8011CEB8" and (symbols["sf_video_mode_word"] != start + 128
+                                 or widths.pop("sf_video_mode_word") != 4 or widths[first] != 144):
+        raise ValueError("Unexpected video mode word")
     sizes = sum(widths.values())
     if fragment.definitions != symbols or set(fragment.references) != set(bindings) or sizes != end - start:
         raise ValueError(f"Incomplete source declarations for {first}")
@@ -1419,8 +1511,6 @@ def run(target, main_link=None):
         # inventory intact; never credit a fragment as its whole parent object.
         ranges = {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
                   "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
-                  "MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
-                                       ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin"), ("D_80117D70", None)],
                   "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
                                        ("D_8011CEB8", "D_8011CF48"),
                                        ("D_8011CFDC", "D_8011CFEC")],

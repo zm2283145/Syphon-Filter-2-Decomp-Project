@@ -227,6 +227,8 @@ uint8_t gIsCounterCallbackCodeInProgress;
 uint32_t gCallbackArray[5][4];
 
 uint8_t GsDRAWENV[92] __attribute__((aligned(4)));
+uint32_t gpuScratch[84];
+uint32_t _que[1536];
 SfGsMatrixWords32 GsIDMATRIX, GsLIGHTWSMATRIX;
 SfGsMatrixWords32 cameraDefaultParameters, D_8013CC50, _LC;
 SfGsMatrixWords32 GsWSMATRIX_ORG, D_801208A0, D_801208C0, D_801208E0;
