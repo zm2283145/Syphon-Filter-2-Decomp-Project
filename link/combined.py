@@ -141,11 +141,12 @@ def inputs(target):
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in row.get("parts", [row])}
             path = BUILD / group / row["name"] / (row["name"] + ".o")
-            if row["name"] == "MainDataMultiTextures":
-                path = BUILD / "combined" / target / "textures.o"
+            view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view"}.get(row["name"])
+            if view:
+                path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
-                                "-ffreestanding", "-include", ROOT / row["source_path"],
-                                "-c", ROOT / "link/texture_view.c", "-o", path], check=True)
+                                "-ffreestanding", "-fno-zero-initialized-in-bss", "-include", ROOT / row["source_path"],
+                                "-c", ROOT / "link" / (view + ".c"), "-o", path], check=True)
             yield row, path, parts
     if target in ("MOVIE", "TITLE"):
         pattern = "movie_data_globals.json" if target == "MOVIE" else "title_*_data.json"
@@ -963,7 +964,6 @@ def run(target, main_link=None):
         # inventory intact; never credit a fragment as its whole parent object.
         ranges = {"MainData_80116BF0": ("ratan_tbl", "D_8011788C"),
                   "MainData_8011BD98": ("D_8011CFDC", "D_8011CFEC"),
-                  "MainData_8011D13C": ("_padFuncNextPort", "CD_comstr"),
                   "MainData_8011E344": ("_spu_RXX", None)}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
         candidates = []

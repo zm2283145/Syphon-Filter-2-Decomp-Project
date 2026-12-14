@@ -9,33 +9,41 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 382,680 / 834,720 | 88,498 / 106,598 |
-| Overlays | 19,872 / 287,500 | 6,112 / 22,197 |
+| MAIN | 387,696 / 834,720 | 89,874 / 106,598 |
+| Overlays | 20,456 / 287,500 | 6,368 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,739 of 3,422 report units) | 402,552 / 1,122,220 | 94,610 / 226,127 |
+| Overall (1,765 of 3,422 report units) | 408,152 / 1,122,220 | 96,242 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. A 24-byte compiler table covers a complete 20-byte MAIN
-unit but only four bytes of its neighbor. Those four bytes and the
-60 bytes of `MainRdata_8010BD78`, 16 bytes of INIT and 364 bytes of
+unit but only four bytes of its neighbor. Those four bytes,
+60 bytes of `MainRdata_8010BD78`, 20 bytes of `MainRdata_8010C060`,
+16 bytes of INIT and 364 bytes of
 TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,574/2,419 objects (65.1%)** form a self-contained fixed-address link.
-The linked sections match 473,726 bytes on both discs: 382,776 `.text`,
-75,976 `.data`, 12,889 `.rodata` and 2,085 `.sdata`. These are physical
+**1,590/2,419 objects (65.7%)** form a self-contained fixed-address link.
+The linked sections match 479,974 bytes on both discs: 387,792 `.text`,
+77,116 `.data`, 12,981 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,461 (63.4%) link: 1,329 functions
-and 132 data objects. All 76 relocation-free and 37 translated PsyQ exports
+Of the original 2,306 object slots, 1,477 (64.1%) link: 1,343 functions
+and 134 data objects. All 76 relocation-free and 37 translated PsyQ exports
 in the inventory link. The remaining 113 SDK manifest entries are outside
 this object count.
 
-Since `5d0e7544`, 53 existing MAIN functions, five new SDK exports and
+Since `3cbb4776`, 16 MAIN objects and eight overlay objects joined on
+unchanged inventories. `CdBiosReadInterrupt` uses the original CD table
+fields and three eight-byte result buffers. The complete 920-byte driver
+allocation replaces its uncredited 164-byte fragment. The quip ID is
+the first XA callback's ID field, not separate storage. That completes
+the last XA dependency of the 384-byte script condition table.
+
+At `3cbb4776`, 53 existing MAIN functions, five new SDK exports and
 INIT's `iLevFileUseObjectSounds` joined the link. The SDK importer retries
 callers after later definitions become available, including `MatrixNormal_0`
 after `VectorNormal`. GS_107's common references resolve to the world
@@ -76,9 +84,9 @@ same runtime definition, enabling the sound tick and voice allocator.
 At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
 the module's offset-zero `ratan_tbl` export. The closed link recompiles
-the original C declarations for that table, the controller globals,
-the SPU globals and the volume table separately from adjacent unresolved
-tables. These 2,388 verified support bytes earn no partial data or object credit.
+the original C declarations for that table, the SPU globals and the
+volume table separately from adjacent unresolved tables.
+These 2,224 verified support bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
 The SDK importer translates original
@@ -90,8 +98,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 989 unresolved names,
-469 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 957 unresolved names,
+447 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -126,8 +134,10 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**151/502 objects (30.1%)** link across four independent shared-overlay
-subsets. At `24545cb6`, `_card_format2` and 21 of 22 newly measured
+**159/502 objects (31.7%)** link across four independent shared-overlay
+subsets. TITLE's filename letters and prompt slots now support 256
+additional initialized bytes, including the query and namer entries.
+At `24545cb6`, `_card_format2` and 21 of 22 newly measured
 MOVIE exports joined the link. `MemCardInit` still needs `InitCARD`.
 The original BIOS module supplies the relocation offsets for eight
 event handlers and the call from `_card_start` to `_clr_card_event`.
@@ -161,11 +171,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2419 | 1574 | 473726 | 989 | 0 | 41 |
-| INIT | 175 | 55 | 11344 | 305 | 1 | 1 |
-| MENU | 109 | 27 | 3184 | 215 | 0 | 7 |
+| MAIN | 2419 | 1590 | 479974 | 957 | 0 | 41 |
+| INIT | 175 | 55 | 11344 | 304 | 1 | 1 |
+| MENU | 109 | 28 | 3388 | 210 | 0 | 7 |
 | MOVIE | 62 | 38 | 7732 | 53 | 0 | 1 |
-| TITLE | 156 | 31 | 4104 | 201 | 0 | 6 |
+| TITLE | 156 | 38 | 4740 | 192 | 0 | 6 |
 
 ## Reproduce the audit
 

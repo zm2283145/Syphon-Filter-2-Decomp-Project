@@ -1,6 +1,12 @@
 #include "sf/recovered.h"
 
 uint32_t ssThis;
+uint32_t gCheatInfo;
+uint8_t gDifficultyHard, mStereoModeFlag;
+uint32_t D_8011F914, D_8011F91C;
+int32_t mXADisc, mXAScenesCDLoc;
+uint8_t *mXAScenes, *mXATrash;
+uint8_t syncResult[8], readyResult[8], endResult[8];
 uint16_t ssCurrentEvent, ssEventStack[10];
 SfListNode tempList[880];
 SfFileSlot gFileArray[5];
@@ -119,6 +125,17 @@ struct {
     int16_t a, b, id, pad;
     uint8_t mode, distance, reserved[2];
 } mSndCallbackInfo[3];
+_Static_assert(sizeof(mSndCallbackInfo[0]) == 16 &&
+               __builtin_offsetof(typeof(mSndCallbackInfo[0]), id) == 8, "XA callback ID");
+__asm__(".globl sf_main_half_80134d24\n.set sf_main_half_80134d24, mSndCallbackInfo + 8\n"
+        ".size sf_main_half_80134d24, 2\n"
+        ".globl sf_xa_queue_word\n.set sf_xa_queue_word, mSndCallbackInfo + 16\n.size sf_xa_queue_word, 4\n"
+        ".globl D_80134D30\n.set D_80134D30, mSndCallbackInfo + 20\n.size D_80134D30, 2\n"
+        ".globl D_80134D32\n.set D_80134D32, mSndCallbackInfo + 22\n.size D_80134D32, 2\n"
+        ".globl D_80134D34\n.set D_80134D34, mSndCallbackInfo + 24\n.size D_80134D34, 2\n"
+        ".globl D_80134D38\n.set D_80134D38, mSndCallbackInfo + 28\n.size D_80134D38, 1\n"
+        ".globl D_80134D39\n.set D_80134D39, mSndCallbackInfo + 29\n.size D_80134D39, 1\n"
+        ".globl D_80134D3C\n.set D_80134D3C, mSndCallbackInfo + 32\n.size D_80134D3C, 16");
 SfLoopSongView mLoopSongUpdateList[8];
 struct {
     int8_t bank, first, last, pad;
