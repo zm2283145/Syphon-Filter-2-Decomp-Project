@@ -101,6 +101,11 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             uses[symbol].add(address)
     if target == "MAIN":
         shared_level_references(directory, uses)
+        header, = uses["levelLoadHeader"]
+        origin, = uses["D_8011FA4C"]
+        if (uses["objActivationList"] != {header - 8} or uses["gameObjectsModelInfo"] != {header + 4}
+                or uses["gUserXACallbackFrame"] != {origin - 4} or origin + 0x22704 != BSS[1]):
+            raise ValueError("Unexpected MAIN loader or BSS layout")
         # LevelLoadHMD loads 165 names at index 0 and 20 more at index 165.
         names, = [u for u in units if u.name == "MainDataAnimFiles"]
         sections = read_elf(names.path)["sections"]

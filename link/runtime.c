@@ -96,6 +96,7 @@ struct { SfAddress gobj; uint8_t rest[56]; } mShadowPool[6];
 int16_t D_8011F9B0[4];
 uint8_t gControllerBufSlot[2][34];
 SfAddress objActivationList, gLevData2;
+SfAddress levelLoadHeader;
 int16_t pointActionMoveMode;
 uint8_t npcGrenadeLandedCheck, NPCNumActive;
 int16_t npcGrenadeThrowerID[4], generatedID;
@@ -118,6 +119,7 @@ struct {
 } TheCue[8], *CueNextRead, *CueNextWrite;
 uint32_t gUserXACallbackData;
 int32_t gUserXACallbackFrame;
+struct { int32_t x, y, z, pad; } D_8011FA4C;
 struct SfRuntimeEvent {
     struct SfRuntimeEvent *prev, *next;
     uint32_t handle, sound;
@@ -253,6 +255,8 @@ SfAddress gCameraList[2], gOutPacket[2];
 __asm__(".globl sf2_packet_area_current\n.set sf2_packet_area_current, gOutPacket + 4\n"
         ".size sf2_packet_area_current, 4");
 uint16_t gHMDVertTriplets;
+char gFogDebugText[8];
+uint32_t D_8011F4D8;
 int16_t gMaxPackets;
 uint32_t sf_fog_scrim_info_word, gImageSize, gInfraredColor;
 __asm__(".globl drawBackgroundG\n.set drawBackgroundG, gInfraredColor + 1\n.size drawBackgroundG, 1\n"

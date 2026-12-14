@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 523,328 / 834,720 | 95,194 / 106,598 |
+| MAIN | 523,536 / 834,720 | 100,078 / 106,598 |
 | Overlays | 46,060 / 287,500 | 7,216 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,234 of 3,422 report units) | 569,388 / 1,122,220 | 102,410 / 226,127 |
+| Overall (2,237 of 3,422 report units) | 569,596 / 1,122,220 | 107,294 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -29,17 +29,24 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**1,968/2,530 objects (77.8%)** form a self-contained fixed-address link.
-The linked sections match 619,426 bytes on both discs: 523,424 `.text`,
-80,436 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
+**1,971/2,530 objects (77.9%)** form a self-contained fixed-address link.
+The linked sections match 623,714 bytes on both discs: 523,632 `.text`,
+84,516 `.data`, 13,481 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,744 (75.6%) link: 1,604 functions
-and 140 data objects. All 76 relocation-free and 148 relocated PsyQ objects
+Of the original 2,306 object slots, 1,747 (75.8%) link: 1,606 functions
+and 141 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
-Since `c866edaf`, five controller and four streaming SDK exports joined
+Since `85f6246d`, `levelLoadHeader` links `__relocDispatch` and `__reloc`.
+The 16-byte position vector immediately after `gUserXACallbackFrame`
+also anchors the startup record: `0x8011FA4C + 0x22704 = 0x80142150`.
+The entire 4,884-byte `MainData_8011BD98` now links, replacing 804 bytes
+of uncredited support declarations. This adds 4,080 physical data bytes
+and 4,884 bytes of whole-unit credit.
+
+At `98a259b4`, five controller and four streaming SDK exports joined
 alongside `checkStreamReadyCallback` and `EGSFileStreamPlay`. PADPORTD's
 624 bytes fit between `DSTACK` and `HWD0`. PADCMD calls helpers within
 the final 172-byte `_padCmdParaMode` export, not the omitted `_padSetMainMode`.
@@ -209,12 +216,7 @@ same runtime definition, enabling the sound tick and voice allocator.
 
 At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
-the module's offset-zero `ratan_tbl` export. The closed link still recompiles
-five ranges in `MainData_8011BD98` separately from unresolved tables:
-32 bytes for PADPORTD and EVENT, 228 for video mode, CD commands, reads and file search,
-240 for BREAK, volume and streaming, 240 containing the `CheckCallback`
-halfword and 64 of interrupt tables. These 804 support
-bytes earn no partial data or object credit.
+the module's offset-zero `ratan_tbl` export.
 The full link still includes each original unsplit object.
 
 The SDK importer translates original
@@ -226,8 +228,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 657 unresolved names,
-251 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 651 unresolved names,
+245 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -341,8 +343,8 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 1968 | 619426 | 657 | 0 | 40 |
-| INIT | 175 | 90 | 22260 | 186 | 0 | 1 |
+| MAIN | 2530 | 1971 | 623714 | 651 | 0 | 40 |
+| INIT | 175 | 90 | 22260 | 184 | 0 | 1 |
 | MENU | 109 | 29 | 3484 | 183 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
