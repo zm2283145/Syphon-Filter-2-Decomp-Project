@@ -209,6 +209,29 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     return unit
 
 
+def dispatch_views(data, modules):
+    """Walk the compiled __reloc templates; the final word before each name is the load flag."""
+    header = struct.pack("<6I", 0x3C088001, 0x35080000, 0x01002809, 0, 0, 0)
+    pending = set(modules) - {"OBJ_SCEN"}
+    fields = []
+    offset = 32
+    while offset < len(data):
+        if data[offset:offset + 24] != header:
+            raise ValueError("Invalid dispatch template")
+        start = offset + 24
+        end = data.index(b"\0", start)
+        module = data[start:end].decode("ascii")
+        limit = (end + 4) & ~3
+        if module not in pending or limit > len(data) or any(data[end:limit]):
+            raise ValueError(f"Unexpected dispatch module: {module}")
+        pending.remove(module)
+        fields.append(f"FIELD_VIEW({module}_descriptor, D_80108AF0, {offset}, {limit - offset});")
+        offset = limit
+    if pending:
+        raise ValueError(f"Missing dispatch modules: {sorted(pending)}")
+    return "\n".join(fields)
+
+
 def inputs(target):
     main = target == "MAIN"
     filename = None if main else f"BIN/{target}.OVL"
@@ -241,6 +264,13 @@ def inputs(target):
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in row.get("parts", [row])}
             path = BUILD / group / row["name"] / (row["name"] + ".o")
+            if row["name"] == "MainRdata_80108AF0":
+                section, = [s["data"] for s in read_elf(path)["sections"] if s["name"] == ".rodata"]
+                fields = dispatch_views(section, [m["id"] for m in config("bnr_module_scope")["modules"]])
+                path = BUILD / "combined" / target / "dispatch_views.o"
+                subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
+                                "-include", ROOT / row["source_path"], "-include", ROOT / "link/field_view.h",
+                                "-x", "c", "-c", "-", "-o", path], input=fields.encode(), check=True)
             view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
                     "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
                     "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",
@@ -1773,7 +1803,7 @@ def independent_data(directory, unit, row, first, stop):
     return fragment
 
 
-def run(target, main_link=None):
+def run(target, main_link=None, reverse=()):
     directory = BUILD / "combined" / target
     directory.mkdir(parents=True, exist_ok=True)
     for artifact in ("audit.json", "closed.elf", "all.elf", "combined.o"):
@@ -1811,8 +1841,13 @@ def run(target, main_link=None):
                 overlay_bss = (base + lo, base + hi)
                 units.append(runtime_storage(directory, units, target, overlay_bss))
         linked, main_images, main_base = main_link
+        for unit in reverse:
+            path = directory / ("reverse_" + unit.path.name)
+            path.write_bytes(unit.path.read_bytes())
+            units.append(replace(unit, path=path, parts=unit.parts.copy(), references=unit.references.copy()))
         imports = main_dependencies(directory, units, linked)
         support = ({u.name for u in imports}, main_images, main_base)
+        support[0].update(u.name for u in reverse)
         units.extend(imports)
     if not units or len({u.name for u in units}) != len(units):
         raise ValueError("Missing or duplicate unit names")
@@ -1889,6 +1924,8 @@ def run(target, main_link=None):
     audit["closed_objects"] = [u.name for u in selected if u.name in measured]
     if not audit["closed_objects"]:
         raise ValueError(f"No linked {target} objects")
+    if reverse:
+        audit["reverse_main"] = [u.name for u in reverse if u.name in {x.name for x in selected}]
     audit["support_objects"] = [u.name for u in selected if u.name not in measured]
     report.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
     print(target, "all-object link exit:", audit["all_link_exit"], "closed subset:",
@@ -1958,6 +1995,22 @@ def joint_link(main_run, init_run):
     return providers
 
 
+def include_movie_callers(main, movie):
+    """Credit MAIN callers verified as imports in the separate MOVIE image only."""
+    for name in movie["reverse_main"]:
+        unit = main["objects_by_name"][name]
+        if (name not in movie["support_objects"] or name in main["closed_objects"]
+                or unit["parts"] != movie["objects_by_name"][name]["parts"]
+                or "MemCardInit" not in movie["closed_objects"]
+                or unit["references"]["MemCardInit"] != movie["objects_by_name"]["MemCardInit"]["definitions"]["MemCardInit"]):
+            raise ValueError(f"Invalid MOVIE reverse dependency: {name}")
+        main["closed_objects"].append(name)
+        for key, (_, size, _) in unit["parts"].items():
+            main["closed_sections"][key] += size
+    main["movie_callers"] = movie["reverse_main"]
+    (BUILD / "combined/MAIN/audit.json").write_text(json.dumps(main, indent=2, sort_keys=True) + "\n")
+
+
 def check_status(results, modules=()):
     """Require the public status labels and evidence to agree with fresh local links."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -2024,9 +2077,14 @@ if __name__ == "__main__":
     for target in TARGETS[1:]:
         if args.target in ("ALL", target):
             phase = perf_counter()
-            overlay_run = run(target, main_link)
+            reverse = []
+            if target == "MOVIE" and args.target == "ALL":
+                reverse = [u for u in main_run[2] if u.name == "EGSDeviceControllerInit"]
+            overlay_run = run(target, main_link, reverse)
             print(f"{target}: {perf_counter() - phase:.1f}s", flush=True)
             result, linked = overlay_run[:2]
+            if reverse:
+                include_movie_callers(main_result, result)
             if target == "INIT":
                 phase = perf_counter()
                 shared = joint_link(main_run, overlay_run)

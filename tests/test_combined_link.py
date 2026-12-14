@@ -17,6 +17,28 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_dispatch_descriptors_follow_padded_names_and_exclude_scenery(self):
+        header = struct.pack("<6I", 0x3C088001, 0x35080000, 0x01002809, 0, 0, 0)
+        first = header + b"OBJ_GEN\0"
+        second = header + b"OBJ_RAIN\0\0\0\0"
+        modules = ["OBJ_SCEN", "OBJ_GEN", "OBJ_RAIN"]
+        fields = combined.dispatch_views(bytes(32) + first + second, modules)
+        self.assertIn("OBJ_RAIN_descriptor, D_80108AF0, 64, 36", fields)
+        for records in (first, first + first, first + second[:-1] + b"x", first + bytes(36)):
+            with self.assertRaises(ValueError):
+                combined.dispatch_views(bytes(32) + records, modules)
+
+    def test_movie_caller_needs_selected_provider_at_recorded_destination(self):
+        caller = dict(parts={".text": (100, 4, "")}, references={"MemCardInit": 200})
+        main = dict(objects_by_name={"caller": caller}, closed_objects=[], closed_sections={".text": 0})
+        movie = dict(reverse_main=["caller"], support_objects=["caller"], closed_objects=[],
+                     objects_by_name={"caller": caller, "MemCardInit": dict(definitions={"MemCardInit": 204})})
+        for selected in ([], ["MemCardInit"]):
+            movie["closed_objects"] = selected
+            with self.assertRaisesRegex(ValueError, "Invalid MOVIE"):
+                combined.include_movie_callers(main, movie)
+        self.assertEqual(main["closed_objects"], [])
+
     def test_assembly_cache_keeps_pristine_objects_and_rejects_corruption(self):
         with TemporaryDirectory() as tmp, patch.object(combined, "BUILD", Path(tmp)), \
                 patch.object(combined, "assembler_key", b"compiler"), \
