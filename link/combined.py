@@ -420,6 +420,18 @@ def movie_exports(directory, lib, table, units):
     return result, pending
 
 
+def common_bindings(archive, exports, layout):
+    """Require the original LNK common declaration before binding a runtime owner."""
+    result = {}
+    for name, (address, size) in layout.items():
+        index, = [i for i, entry in exports.items() if entry == (name, 0xF006, None)]
+        record = struct.pack("<BHHIB", 48, index, 0xF006, size, len(name)) + name.encode()
+        if archive.count(record) != 1:
+            raise ValueError(f"Unexpected common declaration: {name}")
+        result[name] = address
+    return result
+
+
 def sdk_objects(directory, units):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -448,11 +460,7 @@ def sdk_objects(directory, units):
     definitions = {n: a for u in units + result for n, a in u.definitions.items()}
     # The SPU module's common declaration is a 20-byte NOBITS object.
     # SpuSetKey references the base; _SpuSetAnyVoice uses the base - 392.
-    common, = [(i, sec) for i, (n, sec, off) in modules["SPU"].xdefs.items()
-               if n == "_spu_RQ" and off is None and modules["SPU"].sections[sec].name == ".bss"]
-    if spu.count(struct.pack("<BHHIB", 48, *common, 20, 7) + b"_spu_RQ") != 1:
-        raise ValueError("Unexpected SPU request storage")
-    definitions["_spu_RQ"] = 0x8014210C  # expected input binding; runtime.c supplies the definition
+    definitions.update(common_bindings(spu, modules["SPU"].xdefs, {"_spu_RQ": (0x8014210C, 20)}))
     for symbol in ("GsOUT_PACKET_P", "GsLIGHTWSMATRIX"):
         address, = {u.references[symbol] for u in units if symbol in u.references}
         definitions[symbol] = address
@@ -460,7 +468,28 @@ def sdk_objects(directory, units):
     world, = {u.references["D_8013CC50"] for u in units if "D_8013CC50" in u.references}
     if world + 64 != definitions["GsLIGHTWSMATRIX"]:
         raise ValueError("Unexpected graphics matrix layout")
-    definitions["_LC"] = world + 32
+    gs = table["LIBGS.LIB", "GS_107", "GsSetFlatLight"][3]
+    definitions.update(common_bindings((lib / "LIBGS.LIB").read_bytes(), gs, {
+        "_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)}))
+    # The prototype's CD globals keep their offsets from both adjacent
+    # sound pools. Unused words remain gaps, not inferred definitions.
+    channels, = {u.references["gChannelStatus"] for u in units if "gChannelStatus" in u.references}
+    auto_free, = {u.references["gAutoFreeState"] for u in units if "gAutoFreeState" in u.references}
+    first = channels + 0x6D0
+    if first != auto_free - 0xC8:
+        raise ValueError("Unexpected streaming pool layout")
+    cd = (lib / "LIBCD.LIB").read_bytes()
+    order = ("StFunc1", "StFunc2", "StEmu_Addr", "StCdIntrFlag", "CChannel", "StCHANNEL",
+             "Stframe_no", "StRgb24", "StEndFrame", "StSTART_FLAG", None, "Stsector_offset",
+             "StFinalSector", None, "StRingAddr", "StRingIdx1", "StRingIdx2", "StRingIdx3",
+             "StRingSize", "StStartFrame")
+    for module, symbol, indices in [("C_005", "StSetStream", range(2)), ("CDROM", "StSetRing", range(2, 20))]:
+        layout = {order[i]: (first + 4 * i, 2 if order[i] == "Stsector_offset" else 4)
+                  for i in indices if order[i]}
+        definitions.update(common_bindings(cd, table["LIBCD.LIB", module, symbol][3], layout))
+    wait = table["LIBPAD.LIB", "WAITRC2", "setRC2wait"][3]
+    definitions.update(common_bindings((lib / "LIBPAD.LIB").read_bytes(), wait, {
+        "_waitTime": (definitions["_spu_RQ"] - 24, 4), "_startTime": (definitions["_spu_RQ"] - 20, 4)}))
     normal_offset = normal_table_offset(lib, units)
 
     def translate(row):
@@ -468,10 +497,13 @@ def sdk_objects(directory, units):
         asm = None
         if routine and len(routine[0]) == row["size"] and row["name"] == row["symbol"]:
             refs, labels = {}, {}
-            if row["name"] == "GsSetFlatLight":
+            if row["name"] in ("GsSetFlatLight", "StSetStream", "StSetRing", "setRC2wait", "chkRC2wait"):
                 code, patches, imports, exports = routine
-                common = {i: n for i, (n, sec, off) in exports.items() if sec == 0xF006 and off is None}
-                if set(common.values()) != {"GsLIGHTWSMATRIX", "_LC"} or imports.keys() & common.keys():
+                common = {i: n for i, (n, sec, off) in exports.items()
+                          if sec == 0xF006 and off is None and n in definitions}
+                if imports.keys() & common.keys():
+                    raise ValueError("Conflicting SDK common and external symbols")
+                if row["name"] == "GsSetFlatLight" and set(common.values()) != {"GsLIGHTWSMATRIX", "_LC"}:
                     raise ValueError("Unexpected GS_107 common symbols")
                 routine = code, patches, imports | common, exports
             if row["library"] == "LIBSPU.LIB" and row["name"] in (

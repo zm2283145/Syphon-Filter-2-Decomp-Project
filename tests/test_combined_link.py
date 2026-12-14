@@ -15,6 +15,16 @@ def unit(name, address, refs, section=".text"):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_common_binding_requires_unique_archive_record_with_expected_width(self):
+        exports = {4: ("state", 0xF006, None)}
+        layout = {"state": (100, 2)}
+        record = struct.pack("<BHHIB", 48, 4, 0xF006, 2, 5) + b"state"
+        self.assertEqual(combined.common_bindings(record, exports, layout), {"state": 100})
+        with self.assertRaisesRegex(ValueError, "common declaration"):
+            combined.common_bindings(record, exports, {"state": (100, 4)})
+        with self.assertRaisesRegex(ValueError, "common declaration"):
+            combined.common_bindings(record * 2, exports, layout)
+
     def test_cross_export_jump_needs_original_section_and_exact_export_offset(self):
         expr = (("op", 44), ("const", 896), ("secbase", 2))
         exports = {1: ("start", 2, 208), 2: ("clear", 2, 896)}

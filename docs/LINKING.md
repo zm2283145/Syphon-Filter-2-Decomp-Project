@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 387,696 / 834,720 | 89,874 / 106,598 |
-| Overlays | 20,456 / 287,500 | 6,368 / 22,197 |
+| MAIN | 388,640 / 834,720 | 89,874 / 106,598 |
+| Overlays | 21,140 / 287,500 | 6,368 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,765 of 3,422 report units) | 408,152 / 1,122,220 | 96,242 / 226,127 |
+| Overall (1,777 of 3,422 report units) | 409,780 / 1,122,220 | 96,242 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -26,17 +26,23 @@ TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,590/2,419 objects (65.7%)** form a self-contained fixed-address link.
-The linked sections match 479,974 bytes on both discs: 387,792 `.text`,
+**1,599/2,428 objects (65.9%)** form a self-contained fixed-address link.
+The linked sections match 480,918 bytes on both discs: 388,736 `.text`,
 77,116 `.data`, 12,981 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
 Of the original 2,306 object slots, 1,477 (64.1%) link: 1,343 functions
-and 134 data objects. All 76 relocation-free and 37 translated PsyQ exports
-in the inventory link. The remaining 113 SDK manifest entries are outside
+and 134 data objects. All 76 relocation-free and 46 translated PsyQ exports
+in the inventory link. The remaining 104 SDK manifest entries are outside
 this object count.
 
-Since `3cbb4776`, 16 MAIN objects and eight overlay objects joined on
+Since `b643fd2c`, nine newly measured SDK exports link: seven LIBCD
+streaming functions and two LIBPAD timers. The original common records
+give the storage widths, including the two-byte `Stsector_offset`.
+The streaming globals retain their prototype offsets from both
+`gChannelStatus` and `gAutoFreeState`. Unused slots remain unassigned.
+
+At `b643fd2c`, 16 MAIN objects and eight overlay objects joined on
 unchanged inventories. `CdBiosReadInterrupt` uses the original CD table
 fields and three eight-byte result buffers. The complete 920-byte driver
 allocation replaces its uncredited 164-byte fragment. The quip ID is
@@ -134,8 +140,10 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**159/502 objects (31.7%)** link across four independent shared-overlay
-subsets. TITLE's filename letters and prompt slots now support 256
+**162/502 objects (32.3%)** link across four independent shared-overlay
+subsets. The MAIN streaming routines unlock three existing MOVIE objects:
+`MovieResync`, `movieGetFrameFromStream` and `movieVLCDecodeFrame`.
+TITLE's filename letters and prompt slots now support 256
 additional initialized bytes, including the query and namer entries.
 At `24545cb6`, `_card_format2` and 21 of 22 newly measured
 MOVIE exports joined the link. `MemCardInit` still needs `InitCARD`.
@@ -171,10 +179,10 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2419 | 1590 | 479974 | 957 | 0 | 41 |
+| MAIN | 2428 | 1599 | 480918 | 957 | 0 | 41 |
 | INIT | 175 | 55 | 11344 | 304 | 1 | 1 |
 | MENU | 109 | 28 | 3388 | 210 | 0 | 7 |
-| MOVIE | 62 | 38 | 7732 | 53 | 0 | 1 |
+| MOVIE | 62 | 41 | 8416 | 44 | 0 | 1 |
 | TITLE | 156 | 38 | 4740 | 192 | 0 | 6 |
 
 ## Reproduce the audit
