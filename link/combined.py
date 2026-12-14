@@ -481,6 +481,41 @@ def movie_card_refs(module, obj, definitions):
     return refs
 
 
+def movie_decoder_refs(modules, units):
+    refs = {"LIBPRESS": {}, "USERFUNC": {}}
+    for module, section, size, offsets in (
+            ("LIBPRESS", 0xF001, 80, (0, 28, 44, 60)),
+            ("LIBPRESS", 0xF003, 336, (0, 132, 272, 276, 280, 284, 288, 292, 320, 324, 328)),
+            ("USERFUNC", 0xF001, 32, (0,))):
+        obj = modules[module]
+        original = obj.sections[section]
+        base = movie_sdk.BASE + movie_sdk.SECTIONS[module][original.name]
+        key = ".rodata" if section == 0xF001 else ".data"
+        owner, = [u for u in units if f"D_{base:08X}" in u.definitions]
+        pos = base - owner.parts[key][0]
+        source, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == key]
+        # The compiled MOVIE table, not the 4.4 archive, owns the differing MDEC tail.
+        differences = [i for i, (x, y) in enumerate(zip(original.data, source[pos:pos+size])) if x != y]
+        if (original.patches or len(original.data) != size or not 0 <= pos <= len(source) - size
+                or differences != ([267, 268, 269, 270, 271] if section == 0xF003 else [])):
+            raise ValueError(f"Unexpected MOVIE {module} {key}")
+        bias = len(obj.sections[0xF002].data) + (len(obj.sections[0xF001].data) if section == 0xF003 else 0)
+        for offset in offsets:
+            symbol = f"D_{base + offset:08X}"
+            if owner.definitions[symbol] != base + offset:
+                raise ValueError(f"Misplaced MOVIE field: {symbol}")
+            expr = ("secbase", section)
+            if offset:
+                expr = (("op", 44), ("const", offset), expr)
+            refs[module][expr] = symbol, 0, bias + offset
+    if len(modules["LIBPRESS"].sections[0xF002].data) != 1680:
+        raise ValueError("Unexpected LIBPRESS text extent")
+    for offset in (704, 944, 1088):
+        refs["LIBPRESS"][(("op", 44), ("const", offset), ("secbase", 0xF002))] = (
+            "DecDCToutCallback", offset - 668, offset)
+    return refs
+
+
 def movie_exports(directory, lib, table, units):
     manifest = config("movie_sdk")
     overlay, = [o for o in config("overlay_code_scope")["overlays"] if o["name"] == "MOVIE"]
@@ -489,14 +524,36 @@ def movie_exports(directory, lib, table, units):
         if digest((lib / archive).read_bytes()) != expected:
             raise ValueError(f"Wrong MOVIE SDK archive: {archive}")
     modules = {m.name: m.obj for m in psyq_lib.parse_lib((lib / "LIBMCRD.LIB").read_bytes())}
+    for name, archive in (("LIBPRESS", "LIBPRESS.LIB"), ("PATCH", "LIBCARD.LIB")):
+        modules[name], = [m.obj for m in psyq_lib.parse_lib((lib / archive).read_bytes()) if m.name == name]
     definitions = {n: a for u in units for n, a in u.definitions.items()}
     definitions.update({r["symbol"]: movie_sdk.BASE + int(r["offset"], 16) for r in rows})
     refs = {m: movie_card_refs(m, modules[m], definitions) for m in ("BIOS", "USERFUNC", "LIBMCRD")}
+    for module, bindings in movie_decoder_refs(modules, units).items():
+        refs.setdefault(module, {}).update(bindings)
+    patch = modules["PATCH"]
+    text = patch.sections[0xF002]
+    if (len(text.data) != 464 or any(o < 152 for o, _, _ in text.patches)
+            or ("_patch_card", 0xF002, 152) not in patch.xdefs.values()
+            or patch.sections[0xF006].bss != 16):
+        raise ValueError("Unexpected card patch payload")
+    definitions["cardPatchReturn"] = movie_sdk.BASE + movie_sdk.SECTIONS["PATCH"][".bss"]
+    refs["PATCH"] = {("secbase", 0xF006): ("cardPatchReturn", 0, 464),
+                     ("secbase", 0xF002): ("private_prefix", 0, 0)}
+    for offset in (112, 132, 152):
+        refs["PATCH"][(("op", 44), ("const", offset), ("secbase", 0xF002))] = (
+            ("_patch_card", 0, offset) if offset == 152 else ("private_prefix", offset, offset))
     result, pending = [], []
     for row in rows:
         name, offset = row["symbol"], int(row["offset"], 16)
         archive, module, pos, lo, _, _ = next(r for r in movie_sdk.RANGES if name in r[5].split())
         routine = table.get((archive, module, name))
+        if module == "PATCH" and name == "private_prefix":
+            if row["size"] != 152 or lo + offset != pos:
+                raise ValueError("Unexpected card patch prefix")
+            entry = dict(row, name=name, address=hex(movie_sdk.BASE + offset))
+            result.append(plain_export(directory, len(result), entry, text.data[:152]))
+            continue
         if not routine or len(routine[0]) != row["size"]:
             pending.append(name)
             continue
@@ -506,7 +563,8 @@ def movie_exports(directory, lib, table, units):
         if not routine[1]:
             result.append(plain_export(directory, len(result), entry, routine[0]))
             continue
-        asm = sdk_assembly(name, routine, definitions, section_refs=refs.get(module))
+        asm = sdk_assembly(name, routine, definitions, section_refs=refs.get(module),
+                           text_end=1680 if module == "LIBPRESS" else None)
         if not asm:
             pending.append(name)
             continue
@@ -1675,7 +1733,7 @@ def run(target, main_link=None):
     if status == 0:
         audit["all_sections"] = check_link(directory / "all.elf", expected, images, base, support, overlay_bss)
     selected = select_group(units, owners, conflicts, aliases, missing)
-    if main:
+    if main or target == "MOVIE":
         # Only the closed subset uses fragments. Keep the full link and measured
         # inventory intact; never credit a fragment as its whole parent object.
         ranges = {"MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
@@ -1684,7 +1742,9 @@ def run(target, main_link=None):
                                        ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"),
                                        ("D_8011CFBC", None)],
                   "MainData_8011E344": [("_spu_RXX", None)]}
-        rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
+        if not main:
+            ranges = {"MovieRdata_00008": [("D_80142180", "D_801421D0"), ("D_80142460", "D_80142480")]}
+        rows = {row["name"]: row for row in config("main_data_objects" if main else "overlay_data_objects")["objects"]}
         candidates = []
         for u in units:
             if u.name in ranges and u not in selected:

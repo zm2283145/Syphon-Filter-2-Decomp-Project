@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 523,328 / 834,720 | 95,194 / 106,598 |
-| Overlays | 34,292 / 287,500 | 6,392 / 22,197 |
+| Overlays | 38,848 / 287,500 | 6,392 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,199 of 3,422 report units) | 557,620 / 1,122,220 | 101,586 / 226,127 |
+| Overall (2,219 of 3,422 report units) | 562,176 / 1,122,220 | 101,586 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -262,8 +262,16 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**209/503 objects (41.6%)** link across four independent shared-overlay
-subsets. MOVIE's `movieStartStreaming` now links through MAIN's streaming
+**229/512 objects (44.7%)** link across four independent shared-overlay
+subsets. Since `98a259b4`, MOVIE gained 11 existing functions and nine
+new SDK objects. The decoder uses helpers inside `DecDCToutCallback` and
+the compiled MOVIE data table, not the five differing bytes at offsets
+267-271 in PsyQ 4.4. The 80-byte LIBPRESS and 32-byte USERFUNC diagnostic
+ranges are separately compiled support, not credit for the entire 824-byte
+parent. The original 152-byte PATCH prefix and all three patch routines
+now link, allowing `InitCARD` and `MemCardInit` to join.
+
+MOVIE's `movieStartStreaming` links through MAIN's streaming
 chain. `MemCardStop` joined with MAIN's interrupt callbacks.
 `RestoreSubobjectives`, `iSetupMpMain` and `iSetupMpOptions`
 joined with the formatter and controller dependencies.
@@ -292,7 +300,7 @@ The MAIN streaming routines unlock three existing MOVIE objects:
 TITLE's filename letters and prompt slots now support 256
 additional initialized bytes, including the query and namer entries.
 At `24545cb6`, `_card_format2` and 21 of 22 newly measured
-MOVIE exports joined the link. `MemCardInit` still needs `InitCARD`.
+MOVIE exports joined the link.
 The original BIOS module supplies the relocation offsets for eight
 event handlers and the call from `_card_start` to `_clr_card_event`.
 The BIOS and USERFUNC BSS sections are 64 and 80 bytes respectively;
@@ -303,7 +311,7 @@ At `7de42294`, 14 existing TITLE objects and two existing
 MOVIE objects joined the link, plus eight newly measured relocation-free
 MOVIE SDK exports (124 bytes). `StartCARD` now calls the original
 `StartCARD2`; `_patch_card_info` saves its return address in MOVIE BSS.
-There are now 17 MOVIE SDK exports outside the object count.
+There are now eight MOVIE SDK exports outside the object count.
 
 MOVIE and TITLE each compile their own runtime storage. Both discs must
 have the zero suffix recorded in `overlay_data_scope.json`. This storage
@@ -318,7 +326,7 @@ The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
 against MAIN on both discs but never counted again.
-The inventory uses 471 distinct function objects and 32 data objects.
+The inventory uses 480 distinct function objects and 32 data objects.
 The historical shared INIT trial for `EGSFrameLinkParent` duplicates
 the same file offset and is not included twice. Mission overlays, BNR
 modules and non-object report units are not part of these links.
@@ -328,7 +336,7 @@ modules and non-object report units are not part of these links.
 | MAIN | 2530 | 1968 | 619426 | 657 | 0 | 40 |
 | INIT | 175 | 90 | 22260 | 186 | 0 | 1 |
 | MENU | 109 | 29 | 3484 | 183 | 0 | 7 |
-| MOVIE | 63 | 44 | 8676 | 33 | 0 | 1 |
+| MOVIE | 72 | 64 | 13344 | 23 | 0 | 1 |
 | TITLE | 156 | 46 | 6644 | 146 | 0 | 6 |
 
 ## Reproduce the audit
