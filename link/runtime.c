@@ -1,5 +1,45 @@
 #include "sf/recovered.h"
 
+uint32_t ssThis;
+uint8_t gPlayerRadioFlag;
+SfAddress gMoveRequests[30], gPrevMoveRequests[30];
+uint8_t gControllerInfo[8][60], gControllerSendBuf[2][2];
+SfGraphicsDimensionsView sf2_graphics_dimensions;
+_Static_assert(__builtin_offsetof(SfGraphicsDimensionsView, width) == 2 &&
+               __builtin_offsetof(SfGraphicsDimensionsView, height) == 4, "screen dimensions");
+__asm__(".globl gScreenWidth\n.set gScreenWidth, sf2_graphics_dimensions + 2\n.size gScreenWidth, 2\n"
+        ".globl gScreenHeight\n.set gScreenHeight, sf2_graphics_dimensions + 4\n.size gScreenHeight, 2");
+struct { int32_t enabled; uint32_t ticks; } gSystemClock;
+__asm__(".globl sf2_clock_counter_word\n.set sf2_clock_counter_word, gSystemClock + 4\n"
+        ".size sf2_clock_counter_word, 4");
+SfAddress gCounterCallbackList;
+uint8_t gIsCounterCallbackCodeInProgress;
+uint32_t gCallbackArray[5][4];
+
+uint8_t GsDRAWENV[92] __attribute__((aligned(4)));
+SfGsMatrixWords32 GsIDMATRIX, GsLIGHTWSMATRIX;
+SfAddress gCameraList[2], gOutPacket[2];
+__asm__(".globl sf2_packet_area_current\n.set sf2_packet_area_current, gOutPacket + 4\n"
+        ".size sf2_packet_area_current, 4");
+uint16_t gHMDVertTriplets;
+int16_t gMaxPackets;
+uint32_t sf_fog_scrim_info_word, gImageSize, gInfraredColor;
+__asm__(".globl drawBackgroundG\n.set drawBackgroundG, gInfraredColor + 1\n.size drawBackgroundG, 1\n"
+        ".globl drawBackgroundB\n.set drawBackgroundB, gInfraredColor + 2\n.size drawBackgroundB, 1");
+uint8_t gOtbl[10 * 20] __attribute__((aligned(4)));
+uint32_t gFogFlashlight[20];
+struct { int32_t used; uint8_t rest[168]; } gHAnimationArray[14];
+struct {
+    int16_t corners[4][4];
+    int32_t active, object;
+    uint32_t uv[4];
+} gDamagePolys[60];
+struct {
+    int32_t fields[3];
+    uint8_t *data;
+    uint8_t rest[52];
+} gImages[5];
+
 int32_t gLevelGameObjCount;
 uint8_t *gObjectives;
 volatile uint32_t gExeTick;
@@ -132,11 +172,22 @@ struct {
     uint16_t projection, flags;
     uint8_t pad08[16];
     int32_t mode;
-    uint8_t pad1c[452];
+    SfGsMatrixWords32 view;
+    uint8_t pad3c[80];
+    SfAddress nodes;
+    uint8_t pad90[12];
+    uint32_t serial;
+    uint8_t pada0[320];
 } scrimViewSlot[5];
 _Static_assert(sizeof(scrimViewSlot) == 0x960, "camera pool ends at display callbacks");
 __asm__(".globl scrimViewMode\n.set scrimViewMode, scrimViewSlot + 24\n"
         ".size scrimViewMode, 4");
+__asm__(".globl scrimProjection\n.set scrimProjection, scrimViewSlot + 4\n.size scrimProjection, 2\n"
+        ".globl cameraFlags\n.set cameraFlags, scrimViewSlot + 6\n.size cameraFlags, 2\n"
+        ".globl scrimViewMatrix\n.set scrimViewMatrix, scrimViewSlot + 28\n.size scrimViewMatrix, 32\n"
+        ".globl cameraNodes\n.set cameraNodes, scrimViewSlot + 140\n.size cameraNodes, 4\n"
+        ".globl sf_level_serial_8012099c\n.set sf_level_serial_8012099c, scrimViewSlot + 156\n"
+        ".size sf_level_serial_8012099c, 4");
 
 uint8_t *sf_npc_generator_table_8011f5b8;
 struct {

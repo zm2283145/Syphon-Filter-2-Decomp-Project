@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 355,892 / 834,720 | 88,498 / 106,598 |
-| Overlays | 19,364 / 287,500 | 6,112 / 22,197 |
+| MAIN | 363,044 / 834,720 | 88,498 / 106,598 |
+| Overlays | 19,564 / 287,500 | 6,112 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,639 of 3,422 report units) | 375,256 / 1,122,220 | 94,610 / 226,127 |
+| Overall (1,680 of 3,422 report units) | 382,608 / 1,122,220 | 94,610 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -25,17 +25,23 @@ TITLE within larger tables get no credit.
 
 ## MAIN
 
-**1,476/2,414 objects (61.1%)** form a self-contained fixed-address link.
-The linked sections match 446,938 bytes on both discs: 355,988 `.text`,
+**1,516/2,414 objects (62.8%)** form a self-contained fixed-address link.
+The linked sections match 454,090 bytes on both discs: 363,140 `.text`,
 75,976 `.data`, 12,889 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 object slots, 1,368 (59.3%) link: 1,236 functions
+Of the original 2,306 object slots, 1,408 (61.1%) link: 1,276 functions
 and 132 data objects. All 76 relocation-free and 32 translated PsyQ exports
 in the inventory link. The remaining 118 SDK manifest entries are outside
 this object count.
 
-Since `1a7b9297`, 22 existing MAIN slots and four newly measured SDK
+Since `24545cb6`, 40 MAIN functions and INIT's `EGSDisplayReinitCameras`
+joined the link on unchanged inventories. The initialization loops bound
+14 animation records, 60 damage polygons and five image records. LIBGS
+common declarations establish the 92-byte drawing environment and two
+32-byte matrices. Camera field views share the existing five-record pool.
+
+At `686a67bf`, 22 existing MAIN slots and four newly measured SDK
 exports joined the link. `SpuSetCommonAttr` and `SpuSetVoiceAttr` now
 define all 30 jump targets from their original PsyQ switch relocations.
 The combined link uses the final 16 bytes of `S_INI` and the 288-byte
@@ -77,8 +83,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 1,062 unresolved names,
-536 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 1,009 unresolved names,
+483 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -113,8 +119,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**149/502 objects (29.7%)** link across four independent shared-overlay
-subsets. Since `7de42294`, `_card_format2` and 21 of 22 newly measured
+**150/502 objects (29.9%)** link across four independent shared-overlay
+subsets. At `24545cb6`, `_card_format2` and 21 of 22 newly measured
 MOVIE exports joined the link. `MemCardInit` still needs `InitCARD`.
 The original BIOS module supplies the relocation offsets for eight
 event handlers and the call from `_card_start` to `_clr_card_event`.
@@ -148,11 +154,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2414 | 1476 | 446938 | 1062 | 0 | 41 |
-| INIT | 175 | 53 | 10836 | 325 | 1 | 1 |
-| MENU | 109 | 27 | 3184 | 218 | 0 | 7 |
-| MOVIE | 62 | 38 | 7732 | 55 | 0 | 1 |
-| TITLE | 156 | 31 | 4104 | 202 | 0 | 6 |
+| MAIN | 2414 | 1516 | 454090 | 1009 | 0 | 41 |
+| INIT | 175 | 54 | 11036 | 313 | 1 | 1 |
+| MENU | 109 | 27 | 3184 | 216 | 0 | 7 |
+| MOVIE | 62 | 38 | 7732 | 53 | 0 | 1 |
+| TITLE | 156 | 31 | 4104 | 201 | 0 | 6 |
 
 ## Reproduce the audit
 
