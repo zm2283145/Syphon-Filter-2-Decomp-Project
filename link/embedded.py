@@ -5,14 +5,24 @@ from dataclasses import dataclass, replace
 import json
 import shutil
 import struct
+import subprocess
 
 import combined
+import mission_storage
 from bnr_storage import OWNER as RAIN_OWNER, verify_object
 from extract_mission_overlays import extract_verified
 from overlay_progress import expected_overlay_units, mission_scopes
 
 MISSION_BASE = 0x8014B950
 BNR_BASE = 0x80180000
+SCEN_DATA = "Obj_ScenData_00BD8"
+SCEN_FIELDS = {"OBJ_SCEN_D_11E0": (0x11E0, 2), "OBJ_SCEN_D_11E2": (0x11E2, 2)}
+SCEN_ACCESSES = (
+    mission_storage.GpAccess("OBJ_SCEN_05A0", "OBJ_SCEN_D_11E2", 0x5AC, 0xA6E211E2),
+    mission_storage.GpAccess("OBJ_SCEN_05A0", "OBJ_SCEN_D_11E0", 0x5B4, 0xA6E411E0),
+    mission_storage.GpAccess("OBJ_SCEN_0000", "OBJ_SCEN_D_11E2", 0x7C, 0xA6E211E2),
+    mission_storage.GpAccess("OBJ_SCEN_0000", "OBJ_SCEN_D_11E0", 0x90, 0xA6E411E0),
+)
 
 
 @dataclass(frozen=True)
@@ -39,6 +49,29 @@ def relocation_kinds(path):
                    for sec in combined.read_elf(path)["sections"]
                    if sec["type"] == 9 and sec["name"] != ".rel.pdr"
                    for _, info in struct.iter_unpack("<II", sec["data"]))
+
+
+def scen_view(directory, row, base):
+    path = directory / "scen_view.o"
+    subprocess.run([*combined.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                    "-ffreestanding", "-fno-zero-initialized-in-bss", "-include",
+                    combined.ROOT / row["source_path"], "-c",
+                    combined.ROOT / "link" / "bnr_scen_view.c", "-o", path], check=True)
+    elf = combined.read_elf(path)
+    section, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
+    symbols = {s["name"]: s for s in elf["symbols"] if s["section"] == section and s["binding"]}
+    start = int(row["file_offset"], 16)
+    owner = symbols["D_000011CC"]
+    if owner["value"] != 0x11CC - start or owner["size"] != 60:
+        raise ValueError("Unexpected SCEN initialized owner")
+    views = {}
+    for symbol, (offset, width) in SCEN_FIELDS.items():
+        sym = symbols[symbol]
+        if (sym["type"] != 1 or sym["value"] != offset - start or sym["size"] != width
+                or not owner["value"] <= sym["value"] <= owner["value"] + owner["size"] - width):
+            raise ValueError(f"{symbol}: invalid SCEN initialized view")
+        views[symbol] = hex(base + offset)
+    return path, dict(row, symbols=row["symbols"] | views)
 
 
 def inputs(scope, plan, functions, data, directory, retail):
@@ -73,6 +106,8 @@ def inputs(scope, plan, functions, data, directory, retail):
             raise ValueError(f"{name}: inconsistent data offset")
         row = dict(row, address=hex(address),
                    symbols={s: hex(int(v, 16) + delta) for s, v in row["symbols"].items()})
+        if filename == "BNR/OBJ_SCEN.BNR" and name == SCEN_DATA:
+            path, row = scen_view(directory, row, base)
         section = ".rodata" if row["section"] == "rdata" else "." + row["section"]
         yield combined.prepare(row, path, {section: row}, directory / f"u{name}.o", base), combined.GP
 
@@ -126,7 +161,7 @@ def compatible_group(local, domains, support, support_gp, base, size, gp, *, ren
     return roots, selected, conflicts, aliases, missing
 
 
-def run_module(scope, plan, functions, data, support, support_gp):
+def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placements=None):
     filename = scope["file"]
     retail = read_module(scope)
     directory = combined.BUILD / "embedded" / filename
@@ -138,9 +173,19 @@ def run_module(scope, plan, functions, data, support, support_gp):
     local_names = {u.name for u in local}
     if not local or len(local_names) != len(local) or combined.layout_overlaps(local):
         raise ValueError(f"{filename}: missing, duplicate, or overlapping module allocations")
+    if filename == "BNR/OBJ_SCEN.BNR" and SCEN_DATA in local_names:
+        mission_storage.verify_accesses(filename, retail.images, retail.base, local,
+                                        SCEN_FIELDS, SCEN_ACCESSES)
+    storage = None
+    bounds = None
+    if filename in mission_storage.LAYOUTS:
+        storage, bounds = mission_storage.build(filename, retail.images, retail.base, local, directory)
+        if combined.layout_overlaps([*local, storage]):
+            raise ValueError(f"{filename}: mission storage overlaps a tracked allocation")
     relocations = {u.name: relocation_kinds(u.path) for u in local}
     domains = {u.name: gp for u, gp in prepared if 7 in relocations[u.name]}
-    args = (local, domains, support, support_gp, retail.base, scope["file_size"])
+    args = (local + ([storage] if storage else []), domains, support, support_gp,
+            retail.base, scope["file_size"])
     gps = sorted({combined.GP, *domains.values()}, reverse=True)
 
     def score(domain):
@@ -150,9 +195,13 @@ def run_module(scope, plan, functions, data, support, support_gp):
     # One ELF has one _gp. Test each real domain, never rewrite GP relocations.
     gp = max(gps, key=score) if len(gps) > 1 else gps[0]
     roots, selected, conflicts, aliases, missing = compatible_group(*args, gp, rename=True)
+    roots = [u for u in roots if u.name in local_names]
+    if storage and not any(aliases.get(s, s) in storage.definitions for u in roots for s in u.references):
+        selected = [u for u in selected if u is not storage]
     imports = [u for u in selected if u.name not in local_names]
     report = dict(file=filename, image_base=retail.base, gp=gp, objects=len(local),
-                  retail_sha256=scope["file_sha256"], placements=len(retail.images),
+                  retail_sha256=scope["file_sha256"],
+                  placements=len(retail.images) if bnr_placements is None else len(bnr_placements),
                   blocked_gp_objects=sorted(name for name, domain in domains.items() if domain != gp),
                   unresolved={s: a for s, a in missing.items() if any(s in u.references for u in local)},
                   conflicts={s: a for s, a in conflicts.items() if any(s in u.references for u in local)},
@@ -161,13 +210,15 @@ def run_module(scope, plan, functions, data, support, support_gp):
                   objects_by_name={u.name: dict(parts=u.parts, definitions=u.definitions,
                                                references=u.references)
                                    for u in [*local, *imports]})
+    if bnr_placements is not None:
+        report["bnr_placements"] = bnr_placements
     if roots:
         if combined.layout_overlaps(selected):
             raise ValueError(f"{filename}: overlapping selected support allocations")
         copies = []
         imported = {u.name for u in imports}
         for i, u in enumerate(selected):
-            if u.name not in imported:
+            if u.name not in imported or u is storage:
                 copies.append(u)
                 continue
             path = directory / f"support{i}.o"
@@ -178,6 +229,8 @@ def run_module(scope, plan, functions, data, support, support_gp):
             raise ValueError(f"{filename}: closed link failed; see {directory / 'closed.log'}")
 
         def input_for(name):
+            if storage and name == storage.name:
+                return retail.images, retail.base, bounds, False
             source = support[name][1] if name in imported else retail
             return source.images, source.base, source.bss, name not in imported
 
@@ -197,7 +250,7 @@ def run_module(scope, plan, functions, data, support, support_gp):
 
 
 def run(disc1_archive, disc2_archive, target=None, shared=None):
-    extract_verified(disc1_archive, disc2_archive)
+    bnr_placements = extract_verified(disc1_archive, disc2_archive)
     scopes = {row["file"]: row for row in mission_scopes()}
     if target is not None and target not in scopes:
         raise ValueError(f"Unknown embedded module: {target}")
@@ -217,7 +270,8 @@ def run(disc1_archive, disc2_archive, target=None, shared=None):
     for row in combined.config("overlay_data_objects")["objects"]:
         if row["file"] in scopes:
             data[row["file"]].append(row)
-    return [run_module(scopes[f], plans[f], functions[f], data[f], support, support_gp)
+    return [run_module(scopes[f], plans[f], functions[f], data[f], support, support_gp,
+                       bnr_placements=bnr_placements.get(f))
             for f in ([target] if target else scopes)]
 
 

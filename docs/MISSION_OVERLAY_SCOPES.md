@@ -84,6 +84,12 @@ existing parent-directory lookup is unchanged. Explicit paths still run the
 same sector, directory, complete-file and scope checks; already extracted
 files or a transfer receipt do not replace archive verification.
 
+The verifier walks each scoped FOG's `DLF.RFF` BNR HOG directory. It checks all
+219 BNR placements, including repeats on either disc, against the pinned full
+payload hashes and occurrence counts. The canonical copy must also be found at
+its pinned FOG offset. A repeated BNR contributes no extra linked units, and its
+presence in a FOG does not qualify the mission callbacks it may call.
+
 The 40-byte mission header begins with a nonzero identity word. Each reviewed
 code interval fully disassembles as MIPS and ends with `jr $ra` and its delay
 slot; its branch targets remain inside the selected routine. Wider code/data
@@ -134,6 +140,29 @@ references must still reproduce the original bytes. Each ELF uses one GP domain.
 When both the MAIN and module-local domains are available, the audit selects the
 larger closed subset without mixing incompatible relocations. An empty subset or
 an unresolved dependency is not a complete rebuild.
+
+DISCO's emitter pointer and GARAGE's one-byte flag are linked as private
+zero-initialized storage with no data credit. The link checks the retail
+initializer's load and store of its own finish callback and the active HI16/LO16
+relocations for both the callback and the storage accesses. A different mission
+at the same nominal load address cannot supply either callback.
+
+MOSCOW3's four eight-byte light records and five adjacent scratch fields use
+the same check. Its finish initializer loads both NPC hook pointers from its
+own text. The linked storage ends at +0x1155; remaining zero padding is not
+claimed or counted.
+
+LABS1's mode-gated initializer installs its own finish callback. The smoke
+action uses a private tick word and four halfwords; the trailing four zero
+bytes before sector padding are excluded.
+
+OBJ_RAIN's sway helper owns two private halfword phase counters at +0xF80
+and +0xF88. Both loads and both stores have live module-relative relocations.
+Only those two slots are defined; surrounding zeros earn no data credit.
+
+OBJ_SCEN's two module-relative halfwords are views into the already tracked
+initialized data, not separate zero-initialized slots. Their link preserves
+the complete original data allocation and counts it once.
 
 ## Additional initialized objects in round 146
 

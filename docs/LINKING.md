@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 619,580 / 834,720 | 100,390 / 106,598 |
-| Overlays | 103,300 / 287,500 | 15,024 / 22,197 |
+| Overlays | 106,536 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,643 of 3,422 report units) | 722,880 / 1,122,220 | 115,414 / 226,127 |
+| Overall (2,652 of 3,422 report units) | 726,116 / 1,122,220 | 115,414 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -23,7 +23,7 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. The camera switch owns 20 bytes, not the following zero word.
 The 388-byte `gCASAnimSeqList` declaration and incomplete
-data units in INIT (1,930 bytes), MENU (1,104 bytes) and TITLE (1,712 bytes)
+data units in INIT (1,930 bytes), MENU (1,168 bytes) and TITLE (1,712 bytes)
 get no credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
@@ -320,8 +320,11 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 404 unresolved names,
-71 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 400 unresolved names,
+67 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+The display uses ten draw-area packets, ten offsets and ten centers for
+five cameras across two buffers. The two eight-byte gaps remain unclaimed.
+`EGSDeviceRender` wraps the frame tick index at 100.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -356,23 +359,27 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**505/855 objects (59.1%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 326 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) add 179 of 335 objects,
-not 179 additional links on the original denominator.
+**514/855 objects (60.1%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 328 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) add 186 of 335 objects,
+not 186 additional links on the original denominator.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MISSION | 22/22 | 43 | 90/145 | 9404 | 5704 |
-| BNR | 21/38 | 38 | 89/190 | 17324 | 1992 |
+| MISSION | 22/22 | 43 | 95/145 | 11224 | 5704 |
+| BNR | 21/38 | 219 | 91/190 | 17488 | 1992 |
 
-One object also supplies a complete switch table, giving 180 distinct
+One object also supplies a complete switch table, giving 187 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 43 complete modules.
 
-**326/520 objects (62.7%)** link across four independent shared-overlay
+MENU's two compiled objective records retain 64 bytes of callbacks.
+They support `menu_05C94` and `iSetupParameters` (1,252 code bytes)
+without completing the parent data object.
+
+**328/520 objects (63.1%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
@@ -495,9 +502,9 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2110 | 720894 | 404 | 0 | 39 |
+| MAIN | 2530 | 2110 | 720894 | 400 | 0 | 39 |
 | INIT | 175 | 147 | 46798 | 103 | 0 | 0 |
-| MENU | 109 | 43 | 7644 | 134 | 0 | 7 |
+| MENU | 109 | 45 | 8960 | 128 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 58 | 12936 | 91 | 0 | 6 |
 

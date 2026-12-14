@@ -90,3 +90,34 @@ class MissionArchiveTests(unittest.TestCase):
                 self.write_archive(self.archives[0], fog)
                 with self.assertRaisesRegex(ValueError, expected):
                     extractor.extract_verified(*self.archives)
+
+    def test_scoped_bnr_uses_directory_and_verifies_noncanonical_disc(self):
+        fog = self.fog + bytearray(2048)
+        struct.pack_into("<20sII", fog, 44, b"DLF.RFF", 2, 1)
+        dlf, hog, payload = 4096, 4096 + 0xB8, b"code"
+        struct.pack_into("<II", fog, dlf + 0x6C, 0xB8, 36)
+        struct.pack_into("<IIIIII8s4s", fog, hog, 0, 1, 20, 24, 32, 0, b"OBJ.BNR", payload)
+        scope = json.loads(self.scope.read_bytes())
+        for row in scope["overlays"][0]["instances"]:
+            row["fog_size"] = len(fog)
+        self.scope.write_text(json.dumps(scope))
+        module = dict(id="OBJ", file="BNR/OBJ.BNR", input="analysis/bnr_modules/OBJ.BNR",
+                      file_size=len(payload), file_sha256=extractor.digest(payload), identical_instances=2,
+                      instance=dict(disc=1, fog="FOG/TEST.FOG", fog_lba=0, fog_size=len(fog),
+                                    archive_entry="DLF.RFF", fog_offset=hex(hog + 32)))
+        bnr = self.scope.with_name("bnr_module_scope.json")
+        bnr.write_text(json.dumps({"modules": [module]}))
+        for archive in self.archives:
+            self.write_archive(archive, fog)
+        placements = extractor.extract_verified(*self.archives)["BNR/OBJ.BNR"]
+        self.assertEqual([(r["disc"], r["fog_offset"]) for r in placements], [(1, hog + 32), (3, hog + 32)])
+        self.assertEqual((self.root / module["input"]).read_bytes(), payload)
+        fog[hog + 32] ^= 1
+        self.write_archive(self.archives[1], fog)
+        with self.assertRaisesRegex(ValueError, "BNR module changed"):
+            extractor.extract_verified(*self.archives)
+        fog[hog + 32] ^= 1
+        fog[hog + 24:hog + 32] = b"ALT.BNR\0"
+        self.write_archive(self.archives[1], fog)
+        with self.assertRaisesRegex(ValueError, "Wrong retail BNR placement inventory"):
+            extractor.extract_verified(*self.archives)

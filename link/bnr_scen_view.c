@@ -1,0 +1,4 @@
+#include "field_view.h"
+
+FIELD_VIEW(OBJ_SCEN_D_11E0, D_000011CC, 20, 2);
+FIELD_VIEW(OBJ_SCEN_D_11E2, D_000011CC, 22, 2);

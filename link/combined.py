@@ -1891,7 +1891,7 @@ def declaration_fingerprint(unit, original, section, first, end):
             if pos >= len(expected) or pos + 4 <= 0:
                 continue
             name = original["symbols"][info >> 8]["name"]
-            if (first not in ("D_8011CE58", "D_801422CC", "gCASAnimSeqList", "gLevelOverlays",
+            if (first not in ("D_8011CE58", "D_801422CC", "D_8014AFFC", "gCASAnimSeqList", "gLevelOverlays",
                               "mBorderPaletteColors", "mControllerMenuEntries", "mOptionMenuEntries")
                     or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
@@ -2101,6 +2101,7 @@ def run(target, main_link=None, reverse=()):
                  "MenuData_08AE0": [("mMenuWindow", "mMainMenuEntries"),
                                     ("mOptionMenuEntries", "mControllerMenuEntries"),
                                     ("mControllerMenuEntries", "mMenuModes"),
+                                    ("D_8014AFFC", "D_8014B03C"),
                                     ("mMenuCheatKeys", "strbufPtr")]},
         "TITLE": {"TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
                                        ("D_8014BFD4", "D_8014C078"), ("D_8014C0C4", "D_8014C0D0")]},

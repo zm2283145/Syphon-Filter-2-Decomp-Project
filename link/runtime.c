@@ -160,6 +160,7 @@ int32_t mFadeGobjID, mStartCamID;
 uint8_t mFadeCameraFlag;
 SfGsMatrixWords32 gCameraOriginalMatrices[5];
 struct { int32_t type, port, value, count; } mVibInstr[6];
+uint32_t gFrameTicks[100];
 struct { uint32_t words[10]; int32_t used; } mSpareSprite[42];
 int32_t mSpareUsed[42];
 SfAddress mMMD, mSndMMD;
@@ -305,6 +306,9 @@ SfGsMatrixWords32 cameraDefaultParameters, D_8013CC50, _LC;
 SfGsMatrixWords32 GsWSMATRIX_ORG, D_801208A0, D_801208C0, D_801208E0;
 SfGsCoordinate80 D_80120850;
 struct { SfGsMatrixWords32 view; SfGsCoordinate80 *super; } D_8011FB84;
+/* The five camera slots each have a draw packet and center in both buffers. */
+struct { uint32_t words[3]; } drawAreaPackets[10], drawOffsetPackets[10];
+struct { int16_t x, y; } drawCenters[10];
 SfAddress DSTACK[32];
 int32_t PSDCNT, GsLIGHT_MODE;
 int16_t GsORGOFSX, GsORGOFSY;
