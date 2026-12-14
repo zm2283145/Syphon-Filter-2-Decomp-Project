@@ -27,6 +27,49 @@ SfAddress pathInfo;
 SfScriptVarView *ssLevelScript;
 uint32_t ssData;
 SfScriptVarView *ssCurrentScript;
+SfAddress ssScriptArray[64], ssScriptStack[10];
+int16_t ssScriptCount;
+uint8_t *gameObjectsModelInfo;
+uint8_t gMissionFailed;
+int32_t npcGetActiveIndex, npcList[11];
+uint8_t npcActiveIQ[5][64];
+SfAddress gNPCGrenadeGobj[3];
+
+struct {
+    int16_t level, unknown02;
+    SfAddress table;
+    uint32_t unknown08;
+} gSysInfo;
+__asm__(".globl sf2_game_sys_table_slot\n.set sf2_game_sys_table_slot, gSysInfo + 4\n"
+        ".size sf2_game_sys_table_slot, 4");
+_Alignas(4) uint8_t sysMsgQueue[4 + 100 * sizeof(SfSystemMessageSlotView)];
+_Static_assert(sizeof(sysMsgQueue) == 2804, "message queue count and 100 entries");
+__asm__(".globl sf2_sys_messages\n.set sf2_sys_messages, sysMsgQueue + 4\n"
+        ".size sf2_sys_messages, 2800");
+SfAddress exeTickTimerList;
+struct {
+    SfAddress callback;
+    int32_t ticks, argument;
+} exeTickTimerArray[16];
+
+struct TextureRecord { uint32_t words[11]; };
+struct TextureRecord gBulletTextureList[6], D_8012E29C[4], D_8012E34C[4];
+
+uint8_t mSndListenAtCamera, mSndFarSoundsEnabled;
+int32_t mScriptedCamInUse;
+int32_t mPeriodicSndBankIndex, mPeriodicSongIndex;
+uint8_t mPeriodicSongFlag;
+SfAddress mSndBankList[10];
+struct {
+    int32_t state;
+    int16_t a, b, id, pad;
+    uint8_t mode, distance, reserved[2];
+} mSndCallbackInfo[3];
+SfLoopSongView mLoopSongUpdateList[8];
+struct {
+    int8_t bank, first, last, pad;
+    int32_t tick, delay;
+} D_80134E2C[5];
 
 /* GameSysLevelStop clears both records; SetupMultiplayer indexes the second. */
 SfPlayerInfoLocked gPlayerInfo[2];

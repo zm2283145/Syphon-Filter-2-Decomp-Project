@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 317,148 / 834,720 | 87,742 / 106,598 |
-| Overlays | 14,140 / 287,500 | 5,544 / 22,197 |
+| MAIN | 344,720 / 834,720 | 87,778 / 106,598 |
+| Overlays | 15,168 / 287,500 | 5,544 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (1,485 of 3,422 report units) | 331,288 / 1,122,220 | 93,286 / 226,127 |
+| Overall (1,566 of 3,422 report units) | 359,888 / 1,122,220 | 93,322 / 226,127 |
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
@@ -24,17 +24,24 @@ unit but only four bytes of its neighbor. Those four bytes and the
 
 ## MAIN
 
-**1,373/2,410 objects (57.0%)** form a self-contained fixed-address link.
-The linked sections match 407,362 bytes on both discs: 317,244 `.text`,
-75,620 `.data`, 12,413 `.rodata` and 2,085 `.sdata`. These are physical
+**1,450/2,410 objects (60.2%)** form a self-contained fixed-address link.
+The linked sections match 434,986 bytes on both discs: 344,816 `.text`,
+75,672 `.data`, 12,413 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 
-Of the original 2,306 source objects, 1,269 (55.0%) link: 1,140 functions
-and 129 data objects. All 76 relocation-free and 28 translated PsyQ exports
+Of the original 2,306 source objects, 1,346 (58.4%) link: 1,216 functions
+and 130 data objects. All 76 relocation-free and 28 translated PsyQ exports
 in the inventory link. The remaining 122 SDK manifest entries are outside
 this object count.
 
-Since `97131940`, 52 previously measured objects and seven new SDK exports
+Since `bc2c3dba`, 77 more MAIN and four more INIT objects link on unchanged
+inventories. `ParticleStart` uses the pointer in the second `gMultiTextures`
+descriptor. `link/texture_view.c` exports that field from the compiled C
+table, whose three pointer relocations resolve to real texture arrays.
+The tick timer pool ends at the 100-entry message queue. Runtime storage
+adds no initialized data credit.
+
+At `bc2c3dba`, 52 previously measured objects and seven new SDK exports
 joined MAIN. `VectorNormal` calls the shared helper 48 bytes into
 `VectorNormalSS`. The entire 416-byte MSC02 data section uniquely matches
 the compiled `rsin_tbl` array at offset 2,064; its lookup starts 20 bytes
@@ -46,9 +53,9 @@ same runtime definition, enabling the sound tick and voice allocator.
 At `97131940`, 56 previously measured objects and the newly measured
 `ratan2` export joined MAIN. Its PsyQ section-base expressions refer to
 the module's offset-zero `ratan_tbl` export. The closed link recompiles
-the original C declarations for that table, the controller globals and
-the SPU globals separately from adjacent unresolved jump tables. These
-2,372 verified support bytes earn no partial data or object credit.
+the original C declarations for that table, the controller globals,
+the SPU globals and the volume table separately from adjacent unresolved
+tables. These 2,388 verified support bytes earn no partial data or object credit.
 The full link still includes each original unsplit object.
 
 The SDK importer translates original
@@ -60,8 +67,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 1,139 unresolved names,
-579 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 1,095 unresolved names,
+536 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The runtime support object defines shared storage, not file bytes. Its
 NOBITS sections must agree with active references. `GameSysLevelStop`
 clears 2,744 bytes and `SetupMultiplayer` accesses two 1,372-byte records;
@@ -96,7 +103,7 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**99/472 objects (21.0%)** link across four independent shared-overlay
+**103/472 objects (21.8%)** link across four independent shared-overlay
 subsets. At `97131940`, six INIT and three MOVIE functions from the
 existing inventory joined the link. Five of 20 newly measured data
 objects link: MOVIE globals and four TITLE allocations. MOVIE now has
@@ -111,11 +118,11 @@ modules and non-object report units are not part of these links.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2410 | 1373 | 407362 | 1139 | 0 | 42 |
-| INIT | 175 | 49 | 9808 | 348 | 1 | 1 |
-| MENU | 109 | 27 | 3184 | 228 | 0 | 7 |
+| MAIN | 2410 | 1450 | 434986 | 1095 | 0 | 42 |
+| INIT | 175 | 53 | 10836 | 326 | 1 | 1 |
+| MENU | 109 | 27 | 3184 | 220 | 0 | 7 |
 | MOVIE | 32 | 6 | 4344 | 90 | 0 | 1 |
-| TITLE | 156 | 17 | 2728 | 225 | 2 | 6 |
+| TITLE | 156 | 17 | 2728 | 222 | 2 | 6 |
 
 ## Reproduce the audit
 

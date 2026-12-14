@@ -134,7 +134,13 @@ def inputs(target):
         if row.get("file") == filename:
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in row.get("parts", [row])}
-            yield row, BUILD / group / row["name"] / (row["name"] + ".o"), parts
+            path = BUILD / group / row["name"] / (row["name"] + ".o")
+            if row["name"] == "MainDataMultiTextures":
+                path = BUILD / "combined" / target / "textures.o"
+                subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                                "-ffreestanding", "-include", ROOT / row["source_path"],
+                                "-c", ROOT / "link/texture_view.c", "-o", path], check=True)
+            yield row, path, parts
     if target in ("MOVIE", "TITLE"):
         pattern = "movie_data_globals.json" if target == "MOVIE" else "title_*_data.json"
         for manifest in sorted((ROOT / "config").glob(pattern)):
@@ -755,6 +761,7 @@ def run(target, main_link=None):
         # Only the closed subset uses fragments. Keep the full link and measured
         # inventory intact; never credit a fragment as its whole parent object.
         ranges = {"MainData_80116BF0": ("ratan_tbl", "D_8011788C"),
+                  "MainData_8011BD98": ("D_8011CFDC", "D_8011CFEC"),
                   "MainData_8011D13C": ("_padFuncNextPort", "CD_comstr"),
                   "MainData_8011E344": ("_spu_RXX", None)}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
