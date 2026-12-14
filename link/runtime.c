@@ -143,6 +143,13 @@ uint32_t gCallbackArray[5][4];
 uint8_t GsDRAWENV[92] __attribute__((aligned(4)));
 SfGsMatrixWords32 GsIDMATRIX, GsLIGHTWSMATRIX;
 SfGsMatrixWords32 cameraDefaultParameters, D_8013CC50, _LC;
+SfGsMatrixWords32 GsWSMATRIX_ORG, D_801208A0, D_801208C0, D_801208E0;
+SfGsCoordinate80 D_80120850;
+struct { SfGsMatrixWords32 view; SfGsCoordinate80 *super; } D_8011FB84;
+SfAddress DSTACK[32];
+int32_t PSDCNT, GsLIGHT_MODE;
+int16_t GsORGOFSX, GsORGOFSY;
+uint32_t scrimPackets[13][8];
 SfAddress gCameraList[2], gOutPacket[2];
 __asm__(".globl sf2_packet_area_current\n.set sf2_packet_area_current, gOutPacket + 4\n"
         ".size sf2_packet_area_current, 4");

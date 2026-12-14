@@ -531,9 +531,20 @@ def sdk_objects(directory, units):
     world, = {u.references["D_8013CC50"] for u in units if "D_8013CC50" in u.references}
     if world + 64 != definitions["GsLIGHTWSMATRIX"]:
         raise ValueError("Unexpected graphics matrix layout")
-    gs = table["LIBGS.LIB", "GS_107", "GsSetFlatLight"][3]
-    definitions.update(common_bindings((lib / "LIBGS.LIB").read_bytes(), gs, {
-        "_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)}))
+    graphics = (lib / "LIBGS.LIB").read_bytes()
+    gs = {m.name: m.obj for m in psyq_lib.parse_lib(graphics)}
+    draw, = {u.references["GsDRAWENV"] for u in units if "GsDRAWENV" in u.references}
+    packet = definitions["GsOUT_PACKET_P"]
+    if draw + 0x98 != packet:
+        raise ValueError("Unexpected LIBGS display layout")
+    for module, layout in {
+            "GS_107": {"_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)},
+            "GS_123": {"GsWSMATRIX": (world, 32), "GsWSMATRIX_ORG": (world - 96, 32)},
+            "GS_001": {"GsORGOFSX": (draw - 36, 2), "GsORGOFSY": (draw - 32, 2),
+                       "PSDCNT": (draw - 20, 4)},
+            "MATRIX": {"DSTACK": (packet + 16, 128)},
+            "GS_104": {"GsLIGHT_MODE": (packet + 0x308, 4)}}.items():
+        definitions.update(common_bindings(graphics, gs[module].xdefs, layout))
     # The prototype's CD globals keep their offsets from both adjacent
     # sound pools. Unused words remain gaps, not inferred definitions.
     channels, = {u.references["gChannelStatus"] for u in units if "gChannelStatus" in u.references}
@@ -555,6 +566,13 @@ def sdk_objects(directory, units):
         "_waitTime": (definitions["_spu_RQ"] - 24, 4), "_startTime": (definitions["_spu_RQ"] - 20, 4)}))
     normal_offset = normal_table_offset(lib, units)
     section_refs = {}
+    light = gs["GS_108"].sections[0xF001]
+    light_text = gs["GS_108"].sections[0xF002]
+    strings, = [u for u in units if "D_8010BA1C" in u.definitions]
+    if (light.patches or len(light.data) != 32
+            or strings.parts[".rodata"] != (definitions["D_8010BA1C"], 32, digest(light.data))):
+        raise ValueError("Unexpected light mode diagnostic")
+    section_refs["LIBGS.LIB", "GS_108"] = {("secbase", 0xF001): ("D_8010BA1C", 0, len(light_text.data))}
     for library, module, symbol, displacement, size in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
@@ -1066,7 +1084,8 @@ def run(target, main_link=None):
     if main:
         # Only the closed subset uses fragments. Keep the full link and measured
         # inventory intact; never credit a fragment as its whole parent object.
-        ranges = {"MainData_80116BF0": [("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin")],
+        ranges = {"MainData_80116BF0": [("mEGSLensFlareParams", "mBonesModLegRotateAmount"),
+                                       ("ratan_tbl", "D_80117BC0"), ("GEnv", "_qin")],
                   "MainData_8011BD98": [("D_8011CEB8", "D_8011CF48"), ("D_8011CFDC", "D_8011CFEC")],
                   "MainData_8011E344": [("_spu_RXX", None)]}
         rows = {row["name"]: row for row in config("main_data_objects")["objects"]}
