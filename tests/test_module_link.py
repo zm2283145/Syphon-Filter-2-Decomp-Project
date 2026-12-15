@@ -13,6 +13,7 @@ import module_link
 import shared_title
 import overlay_link
 import timer_modules as timers
+import weather
 
 
 class ModuleTests(unittest.TestCase):
@@ -38,6 +39,33 @@ class ModuleTests(unittest.TestCase):
             bad[pos] ^= 1
             with self.assertRaisesRegex(ValueError, "BNR evidence"):
                 level_modules.verify_shake([data, bad], base, [unit])
+
+    def test_snow_mask_reads_four_words_and_uses_module_base(self):
+        base = 0x80180000
+        image = bytearray(0xB00)
+        text = bytearray(len(image))
+        unit = SimpleNamespace(parts={".text": (base, len(image), None)})
+        relocations = []
+        for pos, word in weather.SITES[weather.SNOW].items():
+            reg = word >> 21 & 31
+            if reg != 23:
+                for payload in (image, text):
+                    struct.pack_into("<I", payload, pos - 4, 0x02E00021 | reg << 11)
+            struct.pack_into("<I", image, pos, word)
+            struct.pack_into("<I", text, pos, word & 0xFFFF0000)
+            relocations.append((pos, 7, f"OBJ_SNOW_D_{word & 65535:04X}"))
+        struct.pack_into("<9I", image, 0x6CC, 0x8CC30000, 0x8CC40004, 0x8CC50008, 0xAFA30010,
+                         0xAFA40014, 0xAFA50018, 0x8CC3000C, 0, 0xAFA3001C)
+        with patch.object(weather, "_text", return_value=(text, relocations)):
+            weather.verify_sites(weather.SNOW, [unit], image, base)
+            for off in (0x1C0, 0x6C4, 0x6C8, 0x6E4):
+                bad = bytearray(image)
+                bad[off] ^= 1
+                with self.assertRaises(ValueError):
+                    weather.verify_sites(weather.SNOW, [unit], bad, base)
+            relocations.pop()
+            with self.assertRaisesRegex(ValueError, "Missing weather"):
+                weather.verify_sites(weather.SNOW, [unit], image, base)
 
     def test_main_gp_is_not_module_base(self):
         for bank in module_link.MODULES:

@@ -4,17 +4,22 @@ import struct
 import subprocess
 
 import bnr_banks
+import bnr_storage
 import camera_module
 import combined as c
 import embedded
 import fnpc
 import overlay_link
 import para_module
+import transport_modules
+import weather
 import timer_modules
 from vehicle_link import pack_resident, require_gp
 
 
 MODULES = {
+    **{k: (transport_modules.qualify, v) for k, v in transport_modules.ROOTS.items()},
+    **{k: (weather.qualify, v) for k, v in weather.ROOTS.items()},
     para_module.FILE: (para_module.qualify, para_module.ROOTS),
     "BNR/OBJ_SCAM.BNR": (camera_module.qualify, {"OBJ_SCAM_0000"}),
     "BNR/OBJ_IMAG.BNR": (camera_module.qualify, {"OBJ_IMAG_0000"}),
@@ -40,6 +45,10 @@ def verify_symbols(path, residents, module):
                     or elf["sections"][symbol["section"]]["name"]
                     not in {k + "." + owner.path.stem for k in owner.parts}):
                 raise ValueError(f"Unverified module reference {name}")
+            if owner.name == bnr_storage.OWNER and name == bnr_storage.OBJECT:
+                # The reviewed nested STT_OBJECT is checked against the
+                # complete allocated function and the branch that skips it.
+                continue
             if ".text" in owner.parts and (symbol["type"] != 2 or
                     (symbol["value"], symbol["size"]) != owner.parts[".text"][:2]):
                 raise ValueError(f"Wrong module function {name}")
@@ -116,6 +125,11 @@ def build(path, parts, selected, tags, source, contexts, witnesses):
         require_gp(output, c.GP, base)
         counts = c.verify_sections(output, expected, input_for)
         verify_symbols(output, selected, local)
+        if bank == bnr_storage.RAIN:
+            owner = by_name[bnr_storage.OWNER]
+            start, length, _ = owner.parts[".text"]
+            bnr_storage.verify_object(c.read_elf(output), retail.images[0][start - base:start - base + length],
+                                      section_name=f".text.{owner.path.stem}")
         if (struct.unpack_from("<I", output.read_bytes(), 24) != struct.unpack_from("<I", path.read_bytes(), 24)
                 or counts != {".text": sum(known[n].parts[".text"][1] for n in roots)}):
             raise ValueError("Changed entry or incorrect module credit")
@@ -124,6 +138,13 @@ def build(path, parts, selected, tags, source, contexts, witnesses):
         prior = dict(closed_objects=sorted(previous), support_objects=[])
         if "bank_proofs_by_image" in report:
             prior["bank_proofs_by_image"] = report["bank_proofs_by_image"]
+        elif "primary_objects" in report:
+            primary = set(report["primary_objects"])
+            other = {report["separate_link"]["root"]}
+            if primary & other or primary | other != previous:
+                raise ValueError("Incorrect separate module proofs")
+            prior["bank_proofs_by_image"] = [dict(closed_objects=sorted(g), support_objects=[])
+                                              for g in (primary, other)]
         proof = dict(closed_objects=sorted(roots), support_objects=[])
         results[bank] = dict(image="module.elf", gp=base, main_gp=c.GP, roots=sorted(roots), sections=counts,
                              support=sorted(set(by_name) - roots), shared_sections=len(parts))

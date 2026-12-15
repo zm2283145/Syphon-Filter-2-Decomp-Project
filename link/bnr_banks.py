@@ -34,7 +34,7 @@ MODULES = tuple(f"BNR/OBJ_{name}.BNR" for name in (
     "LIT", "NVIS", "NVNS", "PARA", "PART", "PATH", "PROP", "ROT", "SCAM", "SND", "SWIT", "TGT", "VEH", "LDET"))
 
 
-IMAGES = (*MODULES, "BNR/OBJ_FNPC.BNR", "BNR/OBJ_SNKF.BNR", "BNR/OBJ_IMAG.BNR")
+IMAGES = (*MODULES, "BNR/OBJ_FNPC.BNR", "BNR/OBJ_SNKF.BNR", "BNR/OBJ_IMAG.BNR", "BNR/OBJ_RAIN.BNR", "BNR/OBJ_SNOW.BNR")
 
 
 def verify_call(unit, symbol, provider, retail, *, extra=None):
