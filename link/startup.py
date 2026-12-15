@@ -57,7 +57,7 @@ def saved_return(images, start):
     return addresses.pop()
 
 
-def declarations(units, images, base, entry, *, english_pal=False):
+def declarations(units, images, base, entry, *, pal_shift=None):
     rows = {u.name: u for u in units}
     owner = rows["MainData_8011BD98"]
     fields = owner.definitions
@@ -65,9 +65,11 @@ def declarations(units, images, base, entry, *, english_pal=False):
     scope = c.config("main_data_scope")
     regions = {s["name"]: (int(s["start"], 16), int(s["end"], 16)) for s in scope["sections"]}
     bounds, expected_gp, bss_size = c.BSS, c.GP, 0x22704
-    if english_pal:
-        bounds, expected_gp, bss_size = (0x8011F558, 0x80142384), 0x8011ED28, 0x2286C
-        regions = {"rdata": (0x801088A0, 0x8010C2A8), "data": (0x8010C2A8, expected_gp),
+    if pal_shift:
+        bounds = pal_shift(0x8011F558), pal_shift(0x80142384)
+        expected_gp, bss_size = pal_shift(0x8011ED28), 0x2286C
+        data_start = pal_shift(0x8010C2A8)
+        regions = {"rdata": (pal_shift(0x801088A0), data_start), "data": (data_start, expected_gp),
                    "sdata": (expected_gp, bounds[0])}
     last = rows["MainSdata_8011F11C"]
     gp = rows["MainSdata_8011EC64"].definitions["_gp"]
@@ -93,14 +95,14 @@ def declarations(units, images, base, entry, *, english_pal=False):
 
 
 def translate(lib, table, pending, result, definitions, units, images, base, directory, *,
-              english_pal=False, first_index=0):
+              pal_shift=None, first_index=0):
     if [r["name"] for r in pending] != ["__SN_ENTRY_POINT", "__main"]:
         raise ValueError("Unexpected remaining SDK exports")
     obj, = [m.obj for m in c.psyq_lib.parse_lib((lib / "LIBSN.LIB").read_bytes()) if m.name == "SNMAIN"]
     refs = section_refs(obj)
     entry = int(pending[0]["address"], 16)
-    defs = definitions | declarations(units, images, base, entry, english_pal=english_pal)
-    expected = (0x800296E0, 0x80104978) if english_pal else (0x80029624, 0x801047B0)
+    defs = definitions | declarations(units, images, base, entry, pal_shift=pal_shift)
+    expected = (0x800296E0, pal_shift(0x80104978)) if pal_shift else (0x80029624, 0x801047B0)
     if (int(pending[1]["address"], 16) != entry + 168 or (defs["main"], defs["InitHeap"]) != expected
             or defs["_stacksize"] + 4 != defs["_ramsize"]):
         raise ValueError("Wrong startup exports")
@@ -112,7 +114,7 @@ def translate(lib, table, pending, result, definitions, units, images, base, dir
         if not asm:
             raise ValueError("Unsupported SDK startup relocation")
         result.append(c.translated_export(directory, first_index + len(result), row, asm,
-                                          gp=defs["_gp"] if english_pal else c.GP))
+                                          gp=defs["_gp"] if pal_shift else c.GP))
 
 
 def verify_entry(path, selected, tags, images):

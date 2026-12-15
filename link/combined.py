@@ -2264,7 +2264,8 @@ def independent_data(directory, unit, row, first, stop):
     fingerprint, relocations = declaration_fingerprint(unit, read_elf(unit.path), section, first, end)
     path = directory / f"part_{first}_{unit.path.name}"
     obj = directory / f"split_{unit.path.name}"
-    pal_cd = row["source_path"] == "regional/src/english_cd_data.c"
+    pal_cd = row["source_path"] in ("regional/src/english_cd_data.c", "regional/src/pal_cd_data.c",
+                                    "regional/src/pal_g_cd_data.c")
     view = ["-include", os.path.relpath(ROOT / "link/callback_view.c")] if first in ("D_8011BD98", "D_8011CEB8") else []
     if pal_cd:
         view.append("-DSF_ENGLISH_PAL")

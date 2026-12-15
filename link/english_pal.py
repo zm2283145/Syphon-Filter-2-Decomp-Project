@@ -260,11 +260,11 @@ def title_strings(uses):
     uses["playerNameString"].add(strings + 0x108)
 
 
-def movie_storage(uses):
+def movie_storage(uses, expected=english_sdk.MOVIE_BASE + english_sdk.BIAS):
     sections = c.movie_sdk.SECTIONS
     state, = uses["mcState"]
     base = state - 48 - sections["LIBMCRD"][".bss"]
-    if (base != english_sdk.MOVIE_BASE + english_sdk.BIAS or uses["mcRetries"] != {state - 48}
+    if (base != expected or uses["mcRetries"] != {state - 48}
             or uses["mcChannel"] != {state + 16}
             or uses["cardPatchReturn"] != {base + sections["PATCH"][".bss"]}):
         raise ValueError("Unexpected PAL MOVIE card storage")
@@ -322,7 +322,10 @@ ASSEMBLY_ENTRIES = {
 def assembly_entries(row, out):
     from match_shared import ASM_FLAGS
     source = (c.ROOT / row["source_path"]).read_text(encoding="utf-8")
-    if row.get("english_asm"):
+    if row.get("localized_asm"):
+        import localized
+        source, _ = localized.symbolic_assembly(source, row["localized_asm"])
+    elif row.get("english_asm"):
         source, _ = english.symbolic_assembly(source)
     entries = ASSEMBLY_ENTRIES[row["name"]]
     for label, anchor in entries.items():
@@ -337,7 +340,7 @@ def assembly_entries(row, out):
     return obj
 
 
-def storage(out, file, bounds, users, lib, archives, startup_fields):
+def storage(out, file, bounds, users, lib, archives, startup_fields, movie_origin):
     """Retain only compiled storage with a unique PAL relocation witness."""
     stem = "runtime" if file == MAIN else Path(file).stem.lower() + "_runtime"
     obj = out / (stem + ".o")
@@ -361,7 +364,7 @@ def storage(out, file, bounds, users, lib, archives, startup_fields):
     if file == "BIN/TITLE.OVL":
         title_strings(uses)
     if file == english_data.FILE:
-        movie_storage(uses)
+        movie_storage(uses, movie_origin)
     elf = c.read_elf(obj)
     parts, definitions, remove = {}, {}, []
     for i, section in enumerate(elf["sections"]):
@@ -568,7 +571,7 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
         units = list(pool.map(assemble, exports))
     pins = [dict(r, address=hex(base + int(r["target_file_offset"], 16)),
                  target_file=english_data.FILE) for r in sdk["movie"]]
-    shift = base + english_sdk.BIAS - c.movie_sdk.BASE
+    shift = base + english_sdk.shifts(build)[4] - c.movie_sdk.BASE
     providers = resident + [u for _, u in units] + movie
     linked, blocked = c.movie_exports(out, lib, routines, providers, regional_rows=pins,
                                       shift=shift, first_index=len(main_rows))
@@ -654,7 +657,8 @@ def level_callbacks(original, units, tags, image, base, main, witnesses):
     return shared_title.level_table(original, levels, missions, base=base), levels
 
 
-def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executables, witnesses, banks):
+def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executables, witnesses, banks,
+                shift, expressions):
     directory = out / "shared"
     directory.mkdir(exist_ok=True)
     full = {"MainDataCASLists", "InitData_0FEF8", "MenuData_08AE0", "MainData_8011BD98"}
@@ -691,7 +695,7 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     shared_title.qualify_wind_fog(units, tags)
     shared_title.qualify_missions(units, tags)
     selected, aliases, rejected = shared_title.select(units, tags)
-    imports = bnr_banks.qualify(directory, banks, selected, tags, levels, english_pal=True)
+    imports = bnr_banks.qualify(directory, banks, selected, tags, levels, pal_shift=shift)
     names = {u.name for u in selected}
     required = {"SysPostMessage", "SysStopMovie", "MainLoop", "LevelSpecificInit", table.name,
                 "MainDataDispatchFunctions", "MainDataSysTables", "__SN_ENTRY_POINT", *shared_title.MISSION_CALLS}
@@ -699,7 +703,7 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
         raise ValueError(f"Blocked PAL bank cycle: {required - names}; rejected: {rejected[:10]}")
     windows = bases[english_data.FILE], bases[TITLE], bases[INIT]
     status, expected = overlay_link.link(directory, selected, aliases, "closed", tags, windows=windows,
-                                         gp=gp, expressions=LOAD_EXPRESSIONS)
+                                         gp=gp, expressions=expressions)
     if status:
         raise ValueError(f"Shared PAL link failed: {directory / 'closed.log'}")
 
@@ -711,7 +715,7 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     c.verify_sections(path, expected, inputs)
     overlay_files.collect(overlay_files.segments(path.read_bytes()), expected, tags, windows=windows)
     startup.verify_entry(path, selected, tags, executables)
-    edges = shared_title.verify_exports(path, selected, tags, aliases, gp=gp, expressions=LOAD_EXPRESSIONS)
+    edges = shared_title.verify_exports(path, selected, tags, aliases, gp=gp, expressions=expressions)
     if not imports <= {(e["caller"], e["image"], e["export"]) for e in edges}:
         raise ValueError("Missing PAL module import")
     return selected, dict(linked=sorted(names), blocked=sorted(tags.keys() - names),
@@ -721,8 +725,12 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
 def run(build, images):
     if build["id"] not in english.BUILDS:
         raise ValueError("Expected an English PAL release")
+    link_release(build, images, lambda address: address, "english-link")
+
+
+def link_release(build, images, shift, destination, validate=None):
     version = build["version"]
-    out = Path(os.path.relpath(c.BUILD / "english-link" / version))
+    out = Path(os.path.relpath(c.BUILD / destination / version))
     out.mkdir(parents=True, exist_ok=True)
     audit = out / "audit.json"
     audit.unlink(missing_ok=True)
@@ -743,6 +751,13 @@ def run(build, images):
     files[MAIN] = exe
     bases = origins(code)
     gp = int(build["startup_gp"], 16)
+    bss_start = shift(0x8011F558)
+    if validate:
+        validate(build, bases, gp, bss_start)
+    expressions = LOAD_EXPRESSIONS
+    if build["id"] == "pal-g":
+        expressions = expressions | {"_SN_OVL_title_org": "_SN_OVL_tcache_org + 0x9800"}
+    _, _, _, movie_base, bias = english_sdk.shifts(build)
     for compiler in {r.get("compiler", "gcc-2.7.2-cdk") for r in code}:
         if c.digest((c.ROOT / "local/toolchain" / compiler / "cc1").read_bytes()) != mission_matches.COMPILERS[compiler]:
             raise ValueError(f"Compiler differs: {compiler}")
@@ -757,6 +772,10 @@ def run(build, images):
         base = bases[file]
         if "section" in row or "parts" in row:
             view = c.DATA_VIEWS.get(row["name"])
+            if row["source_path"] == "regional/src/pal_accents.c":
+                view = "localized_text_view"
+            if build["id"] == "pal-g" and row["name"] == "MainDataPeekXA":
+                view = "german_peek_view"
             if row["name"] == "MainData_80116BF0":
                 view = "english_vlc_view"
             if row["name"] == "GarageBossPath":
@@ -766,9 +785,10 @@ def run(build, images):
                 view = f"title_{title}_view"
             if view:
                 obj = out / (view + ".o")
+                includes = [] if view == "localized_text_view" else ["-include", row["source_path"]]
                 subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                                 "-ffreestanding", "-fno-zero-initialized-in-bss", "-DSF_ENGLISH_PAL",
-                                "-Iinclude", "-include", row["source_path"], "-c", f"link/{view}.c", "-o", obj], check=True)
+                                "-Iinclude", *includes, "-c", f"link/{view}.c", "-o", obj], check=True)
                 if title:
                     _, original = assemble_object(row, out.resolve() / "data")
                     c.verify_title_data(c.read_elf(original), c.read_elf(obj), row["size"])
@@ -807,7 +827,7 @@ def run(build, images):
             if file.startswith("BNR/") and not uses_gp:
                 independent[file].append(unit)
 
-    bounds = {MAIN: (0x8011F558, bases["BIN/MENU.OVL"])}
+    bounds = {MAIN: (bss_start, bases["BIN/MENU.OVL"])}
     if any(exe[bounds[MAIN][0] - bases[MAIN]:bounds[MAIN][1] - bases[MAIN]]):
         raise ValueError("Nonzero MAIN BSS")
     for file in (INIT, "BIN/MENU.OVL", "BIN/MOVIE.OVL", "BIN/TITLE.OVL"):
@@ -819,7 +839,7 @@ def run(build, images):
     by_name = {u.name: u for u in users}
     entry = [r for r in regional.sdk_manifest(build)["functions"] if r["module"] == "SNMAIN"]
     startup_fields = startup.declarations(groups[MAIN, gp], executables, bases[MAIN],
-                                          int(entry[0]["address"], 16), english_pal=True)
+                                          int(entry[0]["address"], 16), pal_shift=shift)
     bind_reference(by_name["iMoscow3DamageDestroyedCallback"], "npcCluelessVisibilityOverride",
                    "npcCombatVisibilityOverride", by_name["NPCGetVisibilityDistance"].references["npcCombatVisibilityOverride"])
     bind_reference(by_name["SetupTerrain"], "terrainLoadMode", "D_8011F634",
@@ -829,13 +849,13 @@ def run(build, images):
                 for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB", "LIBGS.LIB",
                              "LIBAPI.LIB", "LIBPAD.LIB", "LIBMCRD.LIB", "LIBSPU.LIB")}
     for file, span in bounds.items():
-        runtime = storage(out, file, span, users, lib, archives, startup_fields)
+        runtime = storage(out, file, span, users, lib, archives, startup_fields, movie_base + bias)
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
     for file in mission_storage.LAYOUTS:
         domain = bases[file] if file.startswith("BNR/") else gp
         local = groups[file, domain]
-        runtime, span = mission_storage.build(file, [files[file]], bases[file], local, out, english_pal=True)
+        runtime, span = mission_storage.build(file, [files[file]], bases[file], local, out, pal_shift=shift)
         start, stop = gaps[file][-1]
         if not bases[file] + start <= span[0] < span[1] <= bases[file] + stop:
             raise ValueError(f"Mission storage outside the verified suffix: {file}")
@@ -859,7 +879,7 @@ def run(build, images):
                    for n, v in u.definitions.items()}
     translated = []
     startup.translate(lib, c.library_routines(lib), entry, translated, definitions, resident, executables,
-                      bases[MAIN], out, english_pal=True, first_index=len(sdk) + len(entry))
+                      bases[MAIN], out, pal_shift=shift, first_index=len(sdk) + len(entry))
     sdk.extend(zip(entry, translated, strict=True))
     for row, unit in sdk:
         targets[unit.name] = bank(row)
@@ -903,7 +923,7 @@ def run(build, images):
 
         if roots:
             status, expected = c.link(out, group, aliases, label, gp=domain, pack_runs=True,
-                                      load_expressions=LOAD_EXPRESSIONS)
+                                      load_expressions=expressions)
             if status:
                 raise ValueError(f"Joint link failed: {out / (label + '.log')}")
             c.verify_sections(out / (label + ".elf"), expected, inputs)
@@ -926,7 +946,7 @@ def run(build, images):
                       closed_objects=results[f"{Path(file).stem}_{gp:x}"]["linked"])
         banks[file] = report, embedded.Retail((files[file],), bases[file]), groups[file, gp]
     selected, results["SHARED"] = shared_link(out, groups, targets, by_name, files, bases, bounds, gp,
-                                              executables, witnesses, banks)
+                                              executables, witnesses, banks, shift, expressions)
     covered.update(covered_data(tracked, selected, targets, files, bases))
     linked = {name for group in results.values() for name in group["linked"]}
     deferred -= linked

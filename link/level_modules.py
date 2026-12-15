@@ -66,13 +66,13 @@ def references(directory, uses):
                   0x24020FA0, 0x3C018012, 0xAC30F66C, 0x04010003, 0, 0x3C018012, 0xAC22F66C)
 
 
-def verify_interact(context, levels, target, *, english_pal=False):
+def verify_interact(context, levels, target, *, pal_shift=None):
     from dispatch_banks import _relocations
     mission_calls.check_selection(levels)
     report, retail, local = context
     root, = [u for u in local if u.name == "OBJ_INTR_0000"]
     sites = {(p["disc"], p["fog"]) for p in report["bnr_placements"]}
-    flag, sound = (0x8011F6F0, 0x8014CAD4) if english_pal else (0x8011F624, 0x8014C8A4)
+    flag, sound = (pal_shift(0x8011F6F0), pal_shift(0x8014CAD4)) if pal_shift else (0x8011F624, 0x8014C8A4)
     if (len(sites) != 10 or report["placements"] != 10
             or not sites <= {(l["disc"], l["fog"]) for l in levels if l["players"] == 1}
             or root.parts[".text"][0] != retail.base

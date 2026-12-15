@@ -209,18 +209,19 @@ def verify_accesses(filename, images, base, units, fields, accesses):
                 raise ValueError(f"{filename}: callback not defined in its own image")
 
 
-def verify_train_shake(unit, images, base, access, *, english_pal=False):
+def verify_train_shake(unit, images, base, access, *, pal_shift=None):
     """Both levels pass their own non-null record to MAIN for a sustained shake."""
     start, size, _ = unit.parts[".text"]
     offset = start - base
     target = unit.references.get("GameCameraShakeStart")
+    player = pal_shift(0x8012A7A8) if pal_shift else 0x8012A574
     # A1 is loaded by the relocation pair checked by verify_accesses.
     # A2 = -1 and A3 = 3. The stack holds a vector pointer and two nulls.
     if (not images or size < 0x6C or target is None or offset < 0
             or target & 3 or target >> 28 != start >> 28 or access.offset != offset + 0x38
             or any(offset + 0x6C > len(image)
                    or struct.unpack_from("<10I", image, offset + 0x44) != (
-                       0x8C42A7A8 if english_pal else 0x8C42A574, 0x2406FFFF, 0x8C430020, 0x27A20020, 0xAFA20010,
+                       0x8C420000 | (player & 0xFFFF), 0x2406FFFF, 0x8C430020, 0x27A20020, 0xAFA20010,
                        0xAFA00014, 0xAFA00018, 0x8C6400E0, 0x0C000000 | (target >> 2 & 0x3FFFFFF),
                        0x24070003) for image in images)):
         raise ValueError(f"{unit.name}: invalid camera shake arguments")
@@ -232,7 +233,7 @@ def verify_train_shake(unit, images, base, access, *, english_pal=False):
         raise ValueError(f"{unit.name}: missing camera shake call relocation")
 
 
-def english_access(access):
+def english_access(access, shift=None):
     if isinstance(access, GpAccess):
         return access
     hi, lo = access.words
@@ -245,14 +246,16 @@ def english_access(access):
         address += 0x230
     else:
         raise ValueError("Unexpected mission storage domain")
+    if shift:
+        address = shift(address)
     return replace(access, words=((hi & 0xFFFF0000) | ((address + 0x8000) >> 16),
                                   (lo & 0xFFFF0000) | (address & 0xFFFF)))
 
 
-def verify(filename, images, base, units, *, english_pal=False):
+def verify(filename, images, base, units, *, pal_shift=None):
     family, fields, accesses = LAYOUTS[filename]
-    if english_pal:
-        accesses = tuple(english_access(a) for a in accesses)
+    if pal_shift:
+        accesses = tuple(english_access(a, pal_shift) for a in accesses)
     if not images or any(img[start:start + size] != bytes(size)
                          for img in images for start, size in fields.values()):
         raise ValueError(f"{filename}: changed mission storage extent")
@@ -266,12 +269,12 @@ def verify(filename, images, base, units, *, english_pal=False):
     if family in ("TRAIN", "TRAIN2"):
         first = accesses[0]
         init, = [u for u in units if u.name == first.owner]
-        verify_train_shake(init, images, base, first, english_pal=english_pal)
+        verify_train_shake(init, images, base, first, pal_shift=pal_shift)
     return family, {symbol: (base + pos, size) for symbol, (pos, size) in fields.items()}
 
 
-def build(filename, images, base, units, directory, *, english_pal=False):
-    family, fields = verify(filename, images, base, units, english_pal=english_pal)
+def build(filename, images, base, units, directory, *, pal_shift=None):
+    family, fields = verify(filename, images, base, units, pal_shift=pal_shift)
     views = VIEWS.get(filename, {})
     name = f"{family.lower()}_storage"
     path = directory / (name + ".o")

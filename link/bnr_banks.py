@@ -56,7 +56,7 @@ def verify_call(unit, symbol, provider, retail, *, extra=None):
         raise ValueError(f"Invalid BNR initialization relocation: {unit.name}")
 
 
-def qualify(directory, banks, selected, tags, levels, *, english_pal=False):
+def qualify(directory, banks, selected, tags, levels, *, pal_shift=None):
     """Resolve each local graph in isolation before adding its copied objects."""
     import embedded
     if banks.keys() != set(MODULES):
@@ -64,7 +64,7 @@ def qualify(directory, banks, selected, tags, levels, *, english_pal=False):
     providers = [u for u in selected if tags[u.name] in ("MAIN", "INIT")]
     arena, = [u for u in selected if u.name == "MultiPlayerWpnSnd" and tags[u.name] == "ARENA1"]
     import level_modules
-    level_modules.verify_interact(banks["BNR/OBJ_INTR.BNR"], levels, arena, english_pal=english_pal)
+    level_modules.verify_interact(banks["BNR/OBJ_INTR.BNR"], levels, arena, pal_shift=pal_shift)
     imports = set()
     for bank in MODULES:
         report, retail, units = banks[bank]
