@@ -66,8 +66,28 @@ embedded copies, archive resources and padding add no credit.
 Run the [combined verification](#reproduce-the-audit) with both private disc
 inputs and the pinned tools. The ignored output is
 `local/build/combined/SHARED/repacked.ps-exe`. The sibling audit records
-its size, hash and entry point. This file comparison leaves boot behavior
-and disc image reconstruction untested.
+its size, hash and entry point.
+
+## Whole-track verification
+
+The combined US check runs [disc_replay.py](../link/disc_replay.py) after
+building both level sets. To repeat just the track comparison with the same
+private archives and existing outputs, run `python3 link/disc_replay.py`.
+
+| US track | Rebuilt files | File bytes substituted | Raw track bytes checked |
+| --- | ---: | ---: | ---: |
+| Disc 1 | 34 | 86,793,710 | 732,723,264 |
+| Disc 2 | 19 | 59,636,592 | 737,784,768 |
+
+Each pass reads the ISO directory and boot selection from the disc.
+It substitutes the packed executable, four standalone overlays and each
+level archive at their recorded sectors. The original track supplies the
+filesystem, sector framing, error correction, unused bytes after each file
+and all other files. Packed archives still use original assets, including
+the two inherited scenery copies. The verifier checks both the input hash
+and the resulting SHA-256 against the authenticated raw track. It writes
+no disc image. Repeated file placements add no native credit. This check
+establishes disc layout and byte identity only. Console boot remains untested.
 
 ## Complete overlay files
 
