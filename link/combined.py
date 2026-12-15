@@ -776,7 +776,7 @@ def normal_table_offset(lib, units):
     return array.index(table.data)
 
 
-def spu_data(directory, units, modules):
+def spu_data(directory, units, modules, *, regional_row=None):
     """Use the original unrelocated SDK pitch data, not a pointer-shaped halfword pair."""
     init, pitch = modules["S_INI"], modules["S_N2P"]
     section, offset = next((s, a) for n, s, a in init.xdefs.values() if n == "_spu_isCalled")
@@ -789,7 +789,12 @@ def spu_data(directory, units, modules):
     asm = ".data\n.globl _spu_isCalled\n_spu_isCalled:\n" + "".join(
         f".word {word:#x}\n" for word, in struct.iter_unpack("<I", payload))
     assemble_sdk(asm, owner.path)
-    row, = [r for r in config("main_data_objects")["objects"] if r["name"] == owner.name]
+    if regional_row is None:
+        row, = [r for r in config("main_data_objects")["objects"] if r["name"] == owner.name]
+    else:
+        row = regional_row
+        if row["name"] != owner.name or row["target_sha256"] != digest(payload):
+            raise ValueError("Unexpected regional pitch owner")
     units[units.index(owner)] = prepare(row, owner.path, {".data": row}, owner.path, 0)
 
 
@@ -844,7 +849,15 @@ def sdk_switch(row, module, units, definitions, refs, layout, *, regional=False)
     return refs, labels
 
 
-def spu_relocations(row, module, switches):
+def source_labels(row, table, owner, base, section=".rodata"):
+    """PAL C jump tables retain US spellings but must point to PAL instructions."""
+    labels = switch_labels(dict(row, address=row["us_address"]), table, switch_entries(owner, section), base)
+    if any(owner.references[label] != int(row["address"], 16) + delta for delta, label in labels.items()):
+        raise ValueError(f"Unexpected regional switch target: {row['name']}")
+    return labels
+
+
+def spu_relocations(row, module, switches, *, regional_owner=None):
     """Map section expressions and jump targets using the original LIBSPU records."""
     refs, labels = {}, {}
     name = row["module"]
@@ -865,7 +878,8 @@ def spu_relocations(row, module, switches):
             raise ValueError(f"Invalid switch extent: {name}")
         for offset in (0, 32):
             bind(0xF001, offset, "jtbl_8010C114", bias + offset, row["size"] + offset)
-        labels = switch_labels(row, table, switches, 12 + bias)
+        labels = (source_labels(row, table, regional_owner, 12 + bias) if regional_owner else
+                  switch_labels(row, table, switches, 12 + bias))
     return refs, labels
 
 
@@ -1191,7 +1205,7 @@ def bios_refs(module, units, definitions):
     return refs
 
 
-def padif_assembly(row, module, units, definitions):
+def padif_assembly(row, module, units, definitions, *, regional=False):
     """PADIF has one private text section with five C callback pointers."""
     text, data = module.sections[0xF002], module.sections[0xF003]
     pan, = [u for u in units if "gPanTable" in u.definitions]
@@ -1207,7 +1221,8 @@ def padif_assembly(row, module, units, definitions):
             or sorted(off for off, _, _ in data.patches) != list(range(16, 36, 4))
             or any(callback_bytes[:20])):
         raise ValueError("Unexpected PADIF allocation")
-    labels = switch_labels(row, data, switch_entries(callbacks, ".data"), -16)
+    labels = (source_labels(row, data, callbacks, -16, ".data") if regional else
+              switch_labels(row, data, switch_entries(callbacks, ".data"), -16))
     refs = {}
     for off in range(0, 16, 4):
         expr = ("secbase", 0xF003)
@@ -1578,6 +1593,14 @@ def sdk_objects(directory, units, images, image_base):
             section_refs.setdefault((library, module), {})[expr] = (symbol, offset, original + offset)
     section_refs["LIBGS.LIB", "GS_001"][(("op", 44), ("const", 504), ("secbase", 0xF002))] = (
         "GsInitGraph2", 104, 504)
+    ds_ready = peripheral_refs(lib, archives, definitions, section_refs, table)
+    return translate_main_sdk(directory, units, images, image_base, lib, table, result, pending, tags,
+                              definitions, archives, normal_offset, section_refs, cdread, intr_labels,
+                              gpu_labels, switches, ds_ready)
+
+
+def peripheral_refs(lib, archives, definitions, section_refs, table, *, regional=False):
+    modules = archives["LIBSPU.LIB"]
     # DSCB supplies the actual three-word MAIN common, not MOVIE's card manager.
     card = archives["LIBMCRD.LIB"]["LIBMCRD"].sections
     if card[0xF006].bss != 144 or card[0xF006].data:
@@ -1597,8 +1620,9 @@ def sdk_objects(directory, units, images, image_base):
         (("op", 44), ("const", 116), ("secbase", 0xF006)): ("GlobalCallback", 4, card_base + 116)}
     for name, offset in (("_spu_AllocBlockNum", 0), ("_spu_AllocLastNum", 4), ("_spu_memList", 8)):
         address = definitions["D_8011EC54"] + offset
+        label = 0x8011EC54 + offset if regional else address
         if ((name, 0xF003, offset) not in modules["S_M"].xdefs.values()
-                or definitions[f"D_{address:08X}"] != address):
+                or definitions[f"D_{label:08X}"] != address):
             raise ValueError(f"Unexpected SPU allocator field: {name}")
         definitions[name] = address
     for symbol, section, offset in modules["S_INI"].xdefs.values():
@@ -1634,6 +1658,13 @@ def sdk_objects(directory, units, images, image_base):
         for off in offsets:
             pad_refs[(("op", 44), ("const", off), ("secbase", 0xF002))] = (name, off - origin, off)
 
+    return ds_ready
+
+
+def translate_main_sdk(directory, units, images, image_base, lib, table, result, pending, tags,
+                       definitions, archives, normal_offset, section_refs, cdread, intr_labels,
+                       gpu_labels, switches, ds_ready):
+    modules = archives["LIBSPU.LIB"]
     switches_by_name = {"Gssub_make_matrix": ("jtbl_8010B68C", 0, 140, 144),
                         "sprintf": ("jtbl_8010B744", 40, 180, 224),
                         "PadInfoAct": ("jtbl_8010BAEC", 0, 20, 32)}

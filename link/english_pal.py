@@ -31,6 +31,29 @@ LEGACY = {"OBJ_SCEN_0000", "OBJ_SCEN_0390", "OBJ_SCEN_0560", "OBJ_SCEN_05C0"}
 MAIN = "MAIN"
 INIT = "BIN/INIT.OVL"
 
+# Only whole declarations can supply imports from blocked parent objects.
+# In English TITLE the empty suffix is inside the tally string range.
+FRAGMENTS = {
+    "MainData_8011BD98": [("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
+                          ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"), ("D_8011CFBC", None)],
+    "MainRdata_8010A4A0": [("D_8010A4A0", "D_8010A4D0"), ("D_8010A4D0", None)],
+    "MainRdata_8010BD78": [("D_8010BD78", "jtbl_8010BD7C")],
+    "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
+    "MainDataCASLists": [("gCASAnimSeqList", "gCASFuncList")],
+    "InitRdata_00000": [("D_80158878", "D_80158954"), ("D_80158A00", None)],
+    "InitData_0FEF8": [("gLevelOverlays", "LoadLevFileBlock"), ("mBorderPaletteColors", None)],
+    "MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)],
+    "MenuRdata_00008": [("D_80142158", "D_80142284"), ("D_80142284", "D_801423F0"),
+                        ("D_801423F0", "D_80142400"), ("D_80142460", "D_80142468"),
+                        ("D_801424E4", "D_80142510"), ("D_8014255C", "D_80142588")],
+    "MenuData_08AE0": [("mMenuWindow", "mMainMenuEntries"), ("mOptionMenuEntries", "mControllerMenuEntries"),
+                       ("mControllerMenuEntries", "mMenuModes"), ("D_8014AFFC", "D_8014B03C"),
+                       ("mMenuCheatKeys", "strbufPtr")],
+    "TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
+                         ("D_8014BF04", "D_8014BF20"), ("D_8014BFD4", "D_8014C078"),
+                         ("D_8014C09C", "D_8014C0C4"), ("D_8014C0C4", "D_8014C0D0")],
+}
+
 
 def bank(row):
     return row.get("target_file", MAIN)
@@ -160,6 +183,39 @@ def graphics_storage(uses, lib, archives):
         uses[name].add(address)
 
 
+def peripheral_storage(uses, lib, archives, end):
+    channels, = uses["gChannelStatus"]
+    first = channels + 0x6D0
+    if uses["gAutoFreeState"] != {first + 0xC8} or uses["syncResult"] != {first + 128}:
+        raise ValueError("Unexpected PAL streaming pool")
+    cd = (lib / "LIBCD.LIB").read_bytes()
+    names = ("StFunc1", "StFunc2", "StEmu_Addr", "StCdIntrFlag", "CChannel", "StCHANNEL",
+             "Stframe_no", "StRgb24", "StEndFrame", "StSTART_FLAG", "StEmu_Idx", "Stsector_offset",
+             "StFinalSector", "StRingBase", "StRingAddr", "StRingIdx1", "StRingIdx2", "StRingIdx3",
+             "StRingSize", "StStartFrame")
+    for module, indices in (("C_005", range(2)), ("CDROM", range(2, 20))):
+        layout = {names[i]: (first + 4 * i, 2 if names[i] == "Stsector_offset" else 4) for i in indices}
+        for name, address in c.common_bindings(cd, archives["LIBCD.LIB"][module].xdefs, layout).items():
+            uses[name].add(address)
+    stack, = uses["DSTACK"]
+    pool, = uses["gSRAMFreeNodeStorage"]
+    if stack + 128 + 624 not in uses["HWD0"] or pool + 17 * 24 + 152 != end:
+        raise ValueError("Unexpected PAL controller or sound pool")
+    request = end - 68
+    for archive, module, layout in (
+            ("LIBCD.LIB", "BIOS", {"StMode": (first + 176, 4)}),
+            ("LIBSPU.LIB", "SPU", {"_spu_RQ": (request, 20)}),
+            ("LIBPAD.LIB", "WAITRC2", {"_waitTime": (request - 24, 4), "_startTime": (request - 20, 4)})):
+        for name, address in c.common_bindings((lib / archive).read_bytes(), archives[archive][module].xdefs,
+                                               layout).items():
+            uses[name].add(address)
+    for name, address in (("streamInterruptState", first - 16), ("streamReadyState", first + 180),
+                          ("padInterrupts", first + 80), ("padCommandState", first + 112),
+                          ("padPortState", stack + 128), ("gtePatchState", request + 20),
+                          ("firstFileState", request - 84), ("GlobalCallback", request - 36)):
+        uses[name].add(address)
+
+
 def title_strings(uses):
     strings, = uses["mStrings"]
     player, = uses["mMpMainHStrings"]
@@ -185,6 +241,7 @@ def storage(out, file, bounds, users, lib, archives):
     if file == MAIN:
         driver_storage(uses, archives)
         graphics_storage(uses, lib, archives)
+        peripheral_storage(uses, lib, archives, bounds[1])
         queue, = uses["mMovementTeleportRequestList"]
         if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
             raise ValueError("Unexpected PAL item table views")
@@ -238,6 +295,7 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
     fields = defaultdict(dict)
     for archive, name, symbol, displacement, length in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
+            ("LIBGTE.LIB", "MSC00", "gPanTable", 736, 16),
             ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
             ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
             ("LIBETC.LIB", "INTR_VB", "gRevRamUse", 40, 48),
@@ -248,6 +306,16 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
             ("LIBCD.LIB", "CDREAD", "D_8011CF48", 0, 64),
             ("LIBCD.LIB", "EVENT", "CD_cbread", 0, 16),
             ("LIBCD.LIB", "ISO9660", "D_8011CF88", 0, 16),
+            ("LIBCD.LIB", "C_011", "D_8011CFEC", 0, 80),
+            ("LIBCD.LIB", "C_003", "debug_cause", 24, 16),
+            ("LIBAPI.LIB", "COUNTER", "palCounterRegisters", 0, 32),
+            ("LIBPAD.LIB", "PADMAIN", "_padFuncNextPort", 0, 120),
+            ("LIBPAD.LIB", "PADPORTD", "D_8011CE98", 0, 16),
+            ("LIBSPU.LIB", "SPU", "_spu_RXX", 0, 96),
+            ("LIBSPU.LIB", "S_M", "D_8011EC54", 0, 16),
+            ("LIBSPU.LIB", "S_INI", "_spu_EVdma", 0, 52),
+            ("LIBSPU.LIB", "S_INI", "_spu_voice_centerNote", 0, 52),
+            ("LIBSPU.LIB", "S_INI", "_spu_isCalled", 0, 16),
             ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32)):
@@ -263,6 +331,8 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
             ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
             ("LIBCD.LIB", "CDREAD", [("D_8010BB3C", 68), ("D_8010BB80", 12)]),
             ("LIBCD.LIB", "EVENT", [("D_8010BB0C", 24), ("D_8010BB24", 8)]),
+            ("LIBCD.LIB", "C_011", [("D_8010BE34", 24), ("D_8010BE4C", 8)]),
+            ("LIBSPU.LIB", "SPU", [("D_8010C194", 72), ("D_8010C1DC", 8)]),
             ("LIBCD.LIB", "ISO9660", [("D_8010BB8C", 492), ("D_8010BD78", 4)])):
         fields[archive, name].update(c.diagnostic_refs(name, archives[archive][name].sections, resident, ranges))
     intr, = [r for r in sdk["functions"] if r["name"] == "SetIntrMask"]
@@ -274,6 +344,13 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
     for archive, name, symbol, size, offsets in (
             ("LIBGPU.LIB", "SYS", "gpuScratch", 336, (0, 40, 72)),
             ("LIBGS.LIB", "GS_001", "gsClearState", 32, (0,)),
+            ("LIBCD.LIB", "C_011", "streamInterruptState", 16, (0,)),
+            ("LIBCD.LIB", "C_004", "streamReadyState", 16, (0, 4)),
+            ("LIBPAD.LIB", "PADMAIN", "padInterrupts", 32, (0, 4, 16, 20)),
+            ("LIBPAD.LIB", "PADCMD", "padCommandState", 16, (0,)),
+            ("LIBPAD.LIB", "PADPORTD", "padPortState", 624, (0, 72, 144)),
+            ("LIBGTE.LIB", "PATCHGTE", "gtePatchState", 16, (0,)),
+            ("LIBAPI.LIB", "FIRST", "firstFileState", 48, (0, 8)),
             ("LIBCD.LIB", "ISO9660", "isoDirectoryCache", 9216,
              (0, 1, 2, 4, 8, 1500, 1536, 1540, 1544, 1548, 7168, 9216))):
         sections = archives[archive][name].sections
@@ -294,6 +371,8 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
     fields["LIBCD.LIB", "ISO9660"][(("op", 44), ("const", 430), ("secbase", 0xF001))] = (
         "D_8010BD38", 2, len(cd["ISO9660"].sections[0xF002].data) + 430)
     fields["LIBCD.LIB", "BIOS"].update(c.bios_refs(archives["LIBCD.LIB"]["BIOS"], resident, definitions))
+    ds_ready = c.peripheral_refs(lib, archives, definitions, fields, routines, regional=True)
+    switch_owner, = [u for u in resident if u.name == "MainRdata_8010C108"]
     english_sdk.load_modules(lib)
     movie_rows = []
     for row in sdk["movie"]:
@@ -308,12 +387,20 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
                                address=hex(base + start), library=archive, module=module,
                                target_file=english_data.FILE))
     exports, pending = [], []
-    for i, row in enumerate(sdk["functions"] + movie_rows):
+    # StUnSetRing uses the DSCB name for MAIN's identical card callback.
+    main_rows = sorted(sdk["functions"], key=lambda r: r["name"] == "StUnSetRing")
+    for i, row in enumerate(main_rows + movie_rows):
         name = row["name"]
         if i == len(sdk["functions"]):
             definitions.update({n: a for u in movie for n, a in u.definitions.items()})
             definitions.update({r["name"]: int(r["address"], 16) for r in movie_rows})
         routine = routines.get((row["library"], row["module"], name))
+        if name == "LIBPAD_PADIF_text":
+            asm = c.padif_assembly(row, archives["LIBPAD.LIB"]["PADIF"], resident, definitions, regional=True)
+            if not asm:
+                raise ValueError("Unsupported PAL PADIF relocations")
+            exports.append((i, row, None, asm))
+            continue
         if name == "LIBCD_CDREAD_private" and row["symbol"] == ".text.prefix":
             routine = cdread
             row = dict(row, symbol=name)
@@ -333,18 +420,36 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
         if name == "Gssub_make_matrix":
             refs, labels = c.sdk_switch(row, archives[key[0]][key[1]], resident, definitions, refs,
                                         ("jtbl_8010B68C", 0, 140, 144), regional=True)
+        if name == "PadInfoAct":
+            refs, labels = c.sdk_switch(row, archives[key[0]][key[1]], resident, definitions, refs,
+                                        ("jtbl_8010BAEC", 0, 20, 32), regional=True)
+        if name in ("_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
+            refs, labels = c.spu_relocations(row, archives[key[0]][key[1]], None, regional_owner=switch_owner)
         if name == "SetIntrMask":
             labels = intr_labels
         if name == "SetDrawEnv":
             labels = gpu_labels
-        if name in ("SetDrawEnv", "GsSetFlatLight", "Gssub_make_matrix", "GsInitGraph", "GsInitGraph2", "GsInit3D"):
+        if name in ("SetDrawEnv", "GsSetFlatLight", "Gssub_make_matrix", "GsInitGraph", "GsInitGraph2", "GsInit3D",
+                    "StSetStream", "StSetRing", "setRC2wait", "chkRC2wait", "_spu_init"):
             code, patches, imports, symbols = routine
             common = {i: n for i, (n, sec, off) in symbols.items() if sec == 0xF006 and off is None and n in definitions}
             if imports.keys() & common.keys():
                 raise ValueError("Conflicting SDK common and external symbols")
             routine = code, patches, imports | common, symbols
-        end = len(gpu.sections[0xF002].data) if key == ("LIBGPU.LIB", "SYS") else None
+        end = None
+        if key in (("LIBGPU.LIB", "SYS"), ("LIBPAD.LIB", "PADCMD")):
+            end = len(archives[key[0]][key[1]].sections[0xF002].data)
         asm = c.sdk_assembly(name, routine, definitions, offset, refs, labels, end) if routine[1] else None
+        if name == "MemCardCallback" and asm:
+            code, patches, imports, symbols = ds_ready
+            index, = [i for i, (n, _, _) in symbols.items() if n == "GlobalCallback"]
+            if ("DsReadyCallback", 0xF002, 20) not in symbols.values() or index in imports:
+                raise ValueError("Unexpected DSCB callback binding")
+            ds = c.sdk_assembly("DsReadyCallback", (code, patches, imports | {index: "GlobalCallback"}, symbols),
+                                definitions)
+            if not ds or (ds[0].replace("DsReadyCallback", name), ds[1]) != asm:
+                raise ValueError("Inconsistent PAL ready callback")
+            definitions["DsReadyCallback"] = definitions[name]
         if routine[1] and not asm:
             pending.append(name if bank(row) == MAIN else "MovieSDK_" + name)
             continue
@@ -418,6 +523,13 @@ def run(build, images):
                     c.verify_title_data(c.read_elf(original), c.read_elf(obj), row["size"])
             else:
                 _, obj = assemble_object(row, out.resolve() / "data")
+                if row["name"] == "MainRdata_80108AF0":
+                    section, = [s["data"] for s in c.read_elf(obj)["sections"] if s["name"] == ".rodata"]
+                    fields = c.dispatch_views(section, [m["id"] for m in c.config("bnr_module_scope")["modules"]])
+                    obj = out / "dispatch_views.o"
+                    subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
+                                    "-include", row["source_path"], "-include", "link/field_view.h",
+                                    "-x", "c", "-c", "-", "-o", obj], input=fields.encode(), check=True)
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in parts_of(row)}
         else:
@@ -452,22 +564,16 @@ def run(build, images):
     users = [u for units in groups.values() for u in units]
     lib = Path(os.environ.get("SF_PSYQ_LIB", c.ROOT / "local/inputs/psyq44/LIB"))
     archives = {name: {m.name: m.obj for m in c.psyq_lib.parse_lib((lib / name).read_bytes())}
-                for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB", "LIBGS.LIB")}
+                for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB", "LIBGS.LIB",
+                             "LIBAPI.LIB", "LIBPAD.LIB", "LIBMCRD.LIB", "LIBSPU.LIB")}
     for file, span in bounds.items():
         runtime = storage(out, file, span, users, lib, archives)
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
     resident = groups[MAIN, gp]
+    c.spu_data(out, resident, archives["LIBSPU.LIB"], regional_row=rows["MainData_8011E444"])
     sdk, pending = sdk_objects(build, out, resident, groups[english_data.FILE, gp], bases[english_data.FILE],
                                lib, archives)
-    parent, = [u for u in resident if u.name == "MainData_8011BD98"]
-    resident.remove(parent)
-    for first, stop in (("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
-                        ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"), ("D_8011CFBC", None)):
-        fragment = c.independent_data(out, parent, rows[parent.name], first, stop)
-        resident.append(fragment)
-        targets[fragment.name] = MAIN
-    deferred.add(parent.name)
     for row, unit in sdk:
         targets[unit.name] = bank(row)
         groups[bank(row), gp].append(unit)
@@ -478,6 +584,15 @@ def run(build, images):
     support = []
     for file, domain in sorted(groups, key=lambda key: key[0] != MAIN):
         local = groups[file, domain]
+        for parent in list(local):
+            if parent.name not in FRAGMENTS:
+                continue
+            local.remove(parent)
+            for first, stop in FRAGMENTS[parent.name]:
+                fragment = c.independent_data(out, parent, rows[parent.name], first, stop)
+                local.append(fragment)
+                targets[fragment.name] = targets[parent.name]
+            deferred.add(parent.name)
         c.share_constants(local)
         c.disambiguate(local, c.resolve(local)[2])
         imports = support if domain == gp else independent[file] + independent[MAIN]

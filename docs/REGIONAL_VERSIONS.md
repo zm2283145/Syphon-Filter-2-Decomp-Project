@@ -158,16 +158,18 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 2,028 / 3,133 | 525,456 / 834,916 | 53,080 / 287,696 | 108,170 / 128,850 |
-| English v1.1 | 2,029 / 3,134 | 525,456 / 834,916 | 53,156 / 287,772 | 108,170 / 128,850 |
+| English v1.0 | 2,321 / 3,133 | 591,816 / 834,916 | 90,836 / 287,696 | 109,542 / 128,850 |
+| English v1.1 | 2,322 / 3,134 | 591,816 / 834,916 | 90,912 / 287,772 | 109,542 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 94,054 MAIN and 14,116 overlay data bytes. As in the US bank
+verify 95,314 MAIN and 14,228 overlay data bytes. As in the US bank
 audit, the overlay figure includes four data-only links with a single
 object (1,672 bytes). All linked functions belong to multi-object ELFs.
 `DrawSync` and `CdControl` link with their interrupt callbacks and the
 complete GPU and CD driver tables. Independently compiled fragments of
-the callback data do not earn credit for the parent allocation. The two
+blocked data objects can supply dependencies, but only complete tracked
+allocations count. MAIN links 225 of 227 SDK functions; the two startup
+exports remain outside the subset. The two
 TITLE border tables use the English `iTitleStart` clear size (`0x510`
 instead of `0x570`). Neither revision links every bank.
 

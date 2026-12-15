@@ -17,6 +17,17 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_regional_callback_uses_the_compiled_data_entry_and_pal_target(self):
+        row = dict(name="entry", module="PADIF", address="0x2000", us_address="0x1000")
+        owner = unit("table", 0x3000, {"L_00001000": 0x2000}, ".data")
+        table = SimpleNamespace(data=bytes(20), patches=[(16, 16, ("secbase", 0xF002))])
+        with patch.object(pal.c, "switch_entries", return_value={0: "L_00001000"}) as entries:
+            self.assertEqual(pal.c.source_labels(row, table, owner, -16, ".data"), {0: "L_00001000"})
+            entries.assert_called_once_with(owner, ".data")
+            owner.references["L_00001000"] = 0x1000
+            with self.assertRaisesRegex(ValueError, "regional switch target"):
+                pal.c.source_labels(row, table, owner, -16, ".data")
+
     def test_player_help_array_and_name_view_need_distinct_witnesses(self):
         uses = defaultdict(set, mStrings={0x801588B0}, mMpMainHStrings={0x80158860},
                            mMpPlayerHStrings={0x801587B0, 0x801589B8})
