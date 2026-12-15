@@ -133,7 +133,9 @@ python3 regional/regional.py --ci --build pal-e-1.0 --build pal-e-1.1
 The [English linker](../link/english_pal.py) checks a subset of the native
 objects together. It does not update ByteMatch, change the individual
 matches above or run in regional CI. Use the matching compiler setup,
-PsyQ 4.4 libraries and both original BIN images per revision as above.
+PsyQ 4.4 libraries, the three PsyQ 4.5 libraries for SDK tags (`LIBC.LIB`,
+`LIBGTE.LIB`, `LIBAPI.LIB` under `local/inputs/psyq45/LIB` or
+`SF_PSYQ45_LIB`) and both original BIN images per revision as above.
 Use Clang and LLD 18.1.6 or set `SF_LINK_ZIG` as in the
 [US link instructions](LINKING.md#reproduce-the-audit).
 
@@ -161,14 +163,15 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 3,038 / 3,133 | 834,916 / 834,916 | 212,528 / 287,696 | 127,722 / 128,850 |
-| English v1.1 | 3,039 / 3,134 | 834,916 / 834,916 | 212,604 / 287,772 | 127,722 / 128,850 |
+| English v1.0 | 3,097 / 3,133 | 834,916 / 834,916 | 248,996 / 287,696 | 128,850 / 128,850 |
+| English v1.1 | 3,098 / 3,134 | 834,916 / 834,916 | 249,072 / 287,772 | 128,850 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 106,582 MAIN and 21,140 overlay data bytes. Only the SCEN and
+verify 106,606 MAIN and 22,244 overlay data bytes. Only the SCEN and
 SNKF data objects (1,664 bytes) rely on single-object links. All linked
-functions belong to multi-object ELFs. Three eight-byte SDK tags and the
-1,104-byte MENU read-only allocation remain uncredited.
+functions belong to multi-object ELFs. Three eight-byte SDK tags come
+from the verified libraries, not C. Three terminal switch elements
+complete the 1,104-byte MENU read-only allocation.
 `DrawSync` and `CdControl` link with their interrupt callbacks and the
 complete GPU and CD driver tables. Independently compiled fragments of
 blocked data objects can supply dependencies, but only complete tracked
@@ -183,7 +186,9 @@ instead of `0x570`). TITLE starts `0x97fc` bytes after the cache base;
 the transfer size rounds up to `0x9800`. Archive boundaries provide
 loader symbols but no data credit. Nine mission overlays and `OBJ_RAIN`
 use compiled storage checked against the local instructions and relocations.
-The 95 remaining functions in each revision are in BNR modules, including
+The shared link also checks 20 BNR calls into INIT. The ten `OBJ_INTR`
+placements are single-player, so the guarded ARENA1 call is dormant.
+The 36 remaining functions in each revision are in BNR modules, including
 the four excluded scenery functions.
 
 ## English PAL MAIN data and scripts

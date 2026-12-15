@@ -17,6 +17,19 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_level_witness_rejects_a_different_embedded_mission(self):
+        file = "MISSION/COLO.OVL"
+        placements = {(1, "FOG/COLO.FOG", "fog_overlay/COLO.OVL"): (file, "", "")}
+        dlf = bytearray(256)
+        struct.pack_into("<I", dlf, 0, len(dlf))
+        struct.pack_into("<I4xII", dlf, 12, 192, 184, 4)
+        with patch.object(pal, "Disc") as disc, patch.object(
+                pal.shared_title.dispatch_banks, "_member", return_value=dlf):
+            disc.return_value.inventory.return_value = [dict(path="FOG/COLO.FOG", lba=1, size=2048)]
+            with self.assertRaisesRegex(ValueError, "level image"):
+                pal.level_witnesses(["disc1"], placements, {file: b"diff"})
+            disc.return_value.f.close.assert_called_once()
+
     def test_shared_loads_separate_equal_addresses_at_the_pal_boundaries(self):
         windows = cache, title, init = (0x80142384, 0x8014BB80, 0x80158AB8)
         for banks, start, end in ((("MENU", "MOVIE"), cache, title), (("TITLE", "TRAIN"), title, init)):

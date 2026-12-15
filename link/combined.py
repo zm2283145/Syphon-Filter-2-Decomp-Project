@@ -2308,7 +2308,7 @@ def menu_switch_ends(directory, unit, units):
     obj = directory / "menu_tails.o"
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
-                    "-c", ROOT / "link/menu_tails.c", "-o", obj], check=True)
+                    "-c", os.path.relpath(ROOT / "link/menu_tails.c"), "-o", obj], check=True)
     for start, end, symbol, owner in (
             ("D_80142400", "D_80142420", "endMain", "iExecuteMain"),
             ("D_80142420", "D_80142438", "endCheats", "menu_01C34"),

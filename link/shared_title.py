@@ -337,12 +337,12 @@ def select(units, tags):
     return selected, aliases, rejected
 
 
-def verify_exports(path, selected, tags, aliases):
+def verify_exports(path, selected, tags, aliases, *, gp=c.GP, expressions=c.LOAD_EXPRESSIONS):
     """Every relocation must still name a provider inside a verified section."""
     elf = c.read_elf(path)
     globals_ = {s["name"]: s for s in elf["symbols"] if s["binding"]}
     owners = {s: u for u in selected for s in u.definitions}
-    if [s["value"] for s in elf["symbols"] if s["name"] == "_gp"] != [c.GP]:
+    if [s["value"] for s in elf["symbols"] if s["name"] == "_gp"] != [gp]:
         raise ValueError("Missing game GP")
     edges = []
     for u in selected:
@@ -351,12 +351,12 @@ def verify_exports(path, selected, tags, aliases):
             provider = owners.get(name)
             if not provider or provider.definitions[name] != address:
                 raise ValueError(f"{u.name}: unowned reference {symbol}")
-            if name == "_gp" and address == c.GP:
+            if name == "_gp" and address == gp:
                 continue
             entry = globals_.get(name)
             if not entry or entry["value"] != address:
                 raise ValueError(f"{u.name}: wrong export {symbol}")
-            if name in c.LOAD_EXPRESSIONS:
+            if name in expressions:
                 if provider.name != ("init_runtime" if name == "D_00011B90" else "runtime") or entry["section"] != 0xFFF1:
                     raise ValueError(f"Invalid loader expression: {name}")
                 continue

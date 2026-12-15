@@ -10,6 +10,7 @@ import struct
 import subprocess
 import sys
 
+import bnr_banks
 import combined as c
 import completion
 import embedded
@@ -292,13 +293,14 @@ def loader_symbols(resident, bases, bounds, exe):
             or c.digest(exe[start - bases[MAIN]:end - bases[MAIN]]) != archive["sha256"]):
         raise ValueError("Unexpected PAL animation archive")
     size = bounds[INIT][1] - init
-    init_values = {"D_00011B90": size, "D_800C33F0": start}
+    values["D_800C33F0"] = start
+    init_values = {"D_00011B90": size}
     for symbol, address in (values | init_values).items():
         if {u.references[symbol] for u in resident if symbol in u.references} != {address}:
             raise ValueError(f"Unexpected PAL loader reference: {symbol}")
     by_name["runtime"].definitions.update(values)
     by_name["init_runtime"].definitions.update(init_values)
-    by_name["init_runtime"].references["gCASDat"] = end
+    by_name["runtime"].references["gCASDat"] = end
 
 
 def bind_reference(user, old, name, address):
@@ -399,6 +401,12 @@ def storage(out, file, bounds, users, lib, archives, startup_fields):
 def sdk_objects(build, out, resident, movie, base, lib, archives):
     sdk = regional.sdk_manifest(build)
     routines = c.library_routines(lib)
+    tags = {}
+    for _, row, _, prefix, routine in c.sdk_tags.tagged_modules(c.load_manifest()["functions"]):
+        key = row["library"], row["module"], row["symbol"]
+        if routines[key] != routine:
+            raise ValueError(f"Different tagged SDK routine: {key}")
+        tags[row["name"]] = prefix
     offset = c.normal_table_offset(lib, resident)
     definitions = {name: address for u in resident for name, address in u.definitions.items()}
     definitions.update(GsWSMATRIX=definitions["D_8013CC50"], GsIDMATRIX2=definitions["cameraDefaultParameters"])
@@ -533,7 +541,8 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
         end = None
         if key in (("LIBGPU.LIB", "SYS"), ("LIBPAD.LIB", "PADCMD")):
             end = len(archives[key[0]][key[1]].sections[0xF002].data)
-        asm = c.sdk_assembly(name, routine, definitions, offset, refs, labels, end) if routine[1] else None
+        translate = routine[1] or name in tags
+        asm = c.sdk_assembly(name, routine, definitions, offset, refs, labels, end) if translate else None
         if name == "MemCardCallback" and asm:
             code, patches, imports, symbols = ds_ready
             index, = [i for i, (n, _, _) in symbols.items() if n == "GlobalCallback"]
@@ -544,7 +553,7 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
             if not ds or (ds[0].replace("DsReadyCallback", name), ds[1]) != asm:
                 raise ValueError("Inconsistent PAL ready callback")
             definitions["DsReadyCallback"] = definitions[name]
-        if routine[1] and not asm:
+        if translate and not asm:
             pending.append(name)
             continue
         exports.append((i, row, routine[0], asm))
@@ -552,7 +561,7 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
     def assemble(export):
         i, row, code, asm = export
         if asm:
-            return row, c.translated_export(out, i, row, asm)
+            return row, c.translated_export(out, i, row, asm, tags.get(row["name"]))
         return row, c.plain_export(out, i, row, code)
 
     with ThreadPoolExecutor(verify.JOBS) as pool:
@@ -599,20 +608,53 @@ def covered_data(tracked, linked, targets, files, bases):
     return {r["name"]: r["size"] for r in tracked if r["name"] in names}
 
 
-def level_callbacks(original, units, tags, image, base):
+def level_witnesses(paths, placements, files):
+    dispatch = shared_title.dispatch_banks
+    missions = {(disc, fog): file for (disc, fog, _), (file, _, _) in placements.items()
+                if file.startswith("MISSION/")}
+    levels = {}
+    for number, path in enumerate(paths, 1):
+        disc = Disc(path)
+        try:
+            for row in disc.inventory():
+                fog = row["path"].upper()
+                file = missions.get((number, fog))
+                if not file:
+                    continue
+                dlf = dispatch._member(disc.read(row["lba"], row["size"]), "DLF.RFF")
+                end, = struct.unpack_from("<I", dlf)
+                world, ovl, size = struct.unpack_from("<I4xII", dlf, 12)
+                if (not 0xB8 <= ovl < ovl + size <= world < end <= len(dlf)
+                        or dlf[ovl:ovl + size] != files[file][:size] or fog in levels):
+                    raise ValueError(f"Unexpected PAL level image: {fog}")
+                _, placed, _ = dispatch._world(dlf[world:end])
+                levels[fog] = dict(disc=number, fog=fog, bank=Path(file).stem, players=placed.count(0))
+        finally:
+            disc.f.close()
+    if len(levels) != 43 or len(missions) != len(levels):
+        raise ValueError("Incomplete PAL level inventory")
+    return levels
+
+
+def level_callbacks(original, units, tags, image, base, main, witnesses):
     init = [u for u in units if tags[u.name] == "INIT"]
     table, = [u.definitions["gLevelOverlays"] for u in init if "gLevelOverlays" in u.definitions]
+    names, = [u.definitions["gLevelNames"] for u in units if "gLevelNames" in u.definitions]
     missions = {tag: (None, None, [u for u in units if tags[u.name] == tag]) for tag in overlay_link.BANKS[1:]}
     levels = []
     for i in range(43):
         tag = shared_title.dispatch_banks._name((init, [image], base), table, i)
         address, = struct.unpack_from("<I", image, 220 + i * 4)
         owner, = [u.name for u in missions[tag][2] if u.parts.get(".text", (None,))[0] == address]
-        levels.append(dict(level=i, bank=tag, init=owner))
-    return shared_title.level_table(original, levels, missions, base=base)
+        fog = "FOG/" + shared_title.dispatch_banks._name(main, names, i) + ".FOG"
+        witness = witnesses.pop(fog)
+        if witness["bank"] != tag or witness["players"] != (1 if i < 23 else 2):
+            raise ValueError(f"Invalid PAL level selection: {fog}")
+        levels.append(dict(witness, level=i, init=owner))
+    return shared_title.level_table(original, levels, missions, base=base), levels
 
 
-def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executables):
+def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executables, witnesses, banks):
     directory = out / "shared"
     directory.mkdir(exist_ok=True)
     full = {"MainDataCASLists", "InitData_0FEF8", "MenuData_08AE0", "MainData_8011BD98"}
@@ -622,7 +664,8 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     tags = {u.name: Path(targets[u.name]).stem for u in sources}
     if set(tags.values()) != {"MAIN", "INIT", *overlay_link.WINDOWS}:
         raise ValueError("Unexpected PAL bank inventory")
-    table = level_callbacks(parents["InitRdata_00000"], sources, tags, files[INIT], bases[INIT])
+    table, levels = level_callbacks(parents["InitRdata_00000"], sources, tags, files[INIT], bases[INIT],
+                                    (sources, executables, bases[MAIN]), witnesses)
     targets[table.name] = INIT
     tags[table.name] = "INIT"
     sources.append(table)
@@ -648,6 +691,7 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     shared_title.qualify_wind_fog(units, tags)
     shared_title.qualify_missions(units, tags)
     selected, aliases, rejected = shared_title.select(units, tags)
+    imports = bnr_banks.qualify(directory, banks, selected, tags, levels, english_pal=True)
     names = {u.name for u in selected}
     required = {"SysPostMessage", "SysStopMovie", "MainLoop", "LevelSpecificInit", table.name,
                 "MainDataDispatchFunctions", "MainDataSysTables", "__SN_ENTRY_POINT", *shared_title.MISSION_CALLS}
@@ -667,6 +711,9 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     c.verify_sections(path, expected, inputs)
     overlay_files.collect(overlay_files.segments(path.read_bytes()), expected, tags, windows=windows)
     startup.verify_entry(path, selected, tags, executables)
+    edges = shared_title.verify_exports(path, selected, tags, aliases, gp=gp, expressions=LOAD_EXPRESSIONS)
+    if not imports <= {(e["caller"], e["image"], e["export"]) for e in edges}:
+        raise ValueError("Missing PAL module import")
     return selected, dict(linked=sorted(names), blocked=sorted(tags.keys() - names),
                           dependencies=[], rejected=rejected)
 
@@ -832,6 +879,10 @@ def run(build, images):
             if parent.name not in FRAGMENTS:
                 continue
             local.remove(parent)
+            if parent.name == "MenuRdata_00008":
+                for tail in c.menu_switch_ends(out, parent, local):
+                    local.append(tail)
+                    targets[tail.name] = file
             for first, stop in FRAGMENTS[parent.name]:
                 fragment = c.independent_data(out, parent, rows[parent.name], first, stop)
                 local.append(fragment)
@@ -865,7 +916,17 @@ def run(build, images):
         results[label] = dict(linked=sorted(measured), dependencies=sorted(
             u.name for u in group if u.name not in measured), conflicts=conflicts, missing=missing,
             blocked=sorted(u.name for u in local if u.name not in measured))
-    selected, results["SHARED"] = shared_link(out, groups, targets, by_name, files, bases, bounds, gp, executables)
+    placements = mission_matches.placements(inventory, version)
+    witnesses = level_witnesses(paths, placements, files)
+    banks = {}
+    for file in bnr_banks.MODULES:
+        sites = [dict(disc=d, fog=f) for (d, f, _), (target, _, _) in placements.items() if target == file]
+        digest, = {whole for target, _, whole in placements.values() if target == file}
+        report = dict(file=file, bnr_placements=sites, placements=len(sites), retail_sha256=digest,
+                      closed_objects=results[f"{Path(file).stem}_{gp:x}"]["linked"])
+        banks[file] = report, embedded.Retail((files[file],), bases[file]), groups[file, gp]
+    selected, results["SHARED"] = shared_link(out, groups, targets, by_name, files, bases, bounds, gp,
+                                              executables, witnesses, banks)
     covered.update(covered_data(tracked, selected, targets, files, bases))
     linked = {name for group in results.values() for name in group["linked"]}
     deferred -= linked
