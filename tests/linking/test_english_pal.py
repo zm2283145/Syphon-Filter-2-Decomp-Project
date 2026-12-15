@@ -17,6 +17,26 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_movie_rejects_duplicate_exports_and_shifted_extents_before_translation(self):
+        rows = pal.c.config("movie_sdk")["functions"]
+        pins = [dict(r, address=hex(pal.c.movie_sdk.BASE + int(r["offset"], 16))) for r in rows]
+        with self.assertRaisesRegex(ValueError, "MOVIE export set"):
+            pal.c.movie_exports(None, None, {}, [], regional_rows=pins + pins[:1])
+        with self.assertRaisesRegex(ValueError, "MOVIE extent"):
+            pal.c.movie_exports(None, None, {}, [], regional_rows=pins, shift=4)
+
+    def test_particle_credit_excludes_the_inline_storage_label(self):
+        self.assertEqual(pal.code_size(dict(name=pal.english.PARTICLE, size=192)), 96)
+
+    def test_movie_card_storage_requires_the_pal_section_shift(self):
+        uses = defaultdict(set, mcState={0x801479A0}, mcRetries={0x80147970},
+                           mcChannel={0x801479B0}, cardPatchReturn={0x80147D50})
+        pal.movie_storage(uses)
+        self.assertEqual(uses["cardUserState"], {0x80147A00})
+        uses["cardPatchReturn"] = {0x80147D54}
+        with self.assertRaisesRegex(ValueError, "MOVIE card storage"):
+            pal.movie_storage(uses)
+
     def test_regional_callback_uses_the_compiled_data_entry_and_pal_target(self):
         row = dict(name="entry", module="PADIF", address="0x2000", us_address="0x1000")
         owner = unit("table", 0x3000, {"L_00001000": 0x2000}, ".data")

@@ -59,6 +59,14 @@ def bank(row):
     return row.get("target_file", MAIN)
 
 
+def code_size(row):
+    if row["name"] == english.PARTICLE:
+        return row["size"] - (english.SLOT[1] - english.SLOT[0])
+    if bank(row).startswith("BNR/"):
+        return sum(hi - lo for lo, hi in mission_matches.allocation(row))
+    return row["size"]
+
+
 def layout(build, inventory):
     manifest = regional.load_json(regional.manifest_path(build))
     if (manifest["version"] != build["version"]
@@ -227,6 +235,20 @@ def title_strings(uses):
     uses["playerNameString"].add(strings + 0x108)
 
 
+def movie_storage(uses):
+    sections = c.movie_sdk.SECTIONS
+    state, = uses["mcState"]
+    base = state - 48 - sections["LIBMCRD"][".bss"]
+    if (base != english_sdk.MOVIE_BASE + english_sdk.BIAS or uses["mcRetries"] != {state - 48}
+            or uses["mcChannel"] != {state + 16}
+            or uses["cardPatchReturn"] != {base + sections["PATCH"][".bss"]}):
+        raise ValueError("Unexpected PAL MOVIE card storage")
+    uses["mcSyncCommand"].add(state - 16)
+    uses["mcSyncResult"].add(state - 12)
+    uses["cardEvents"].add(base + sections["BIOS"][".bss"])
+    uses["cardUserState"].add(base + sections["USERFUNC"][".bss"])
+
+
 def storage(out, file, bounds, users, lib, archives):
     """Retain only compiled storage with a unique PAL relocation witness."""
     stem = "runtime" if file == MAIN else Path(file).stem.lower() + "_runtime"
@@ -249,6 +271,8 @@ def storage(out, file, bounds, users, lib, archives):
         uses["gWeaponInfo"].remove(queue - 0x4B8)
     if file == "BIN/TITLE.OVL":
         title_strings(uses)
+    if file == english_data.FILE:
+        movie_storage(uses)
     elf = c.read_elf(obj)
     parts, definitions, remove = {}, {}, []
     for i, section in enumerate(elf["sections"]):
@@ -373,27 +397,11 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
     fields["LIBCD.LIB", "BIOS"].update(c.bios_refs(archives["LIBCD.LIB"]["BIOS"], resident, definitions))
     ds_ready = c.peripheral_refs(lib, archives, definitions, fields, routines, regional=True)
     switch_owner, = [u for u in resident if u.name == "MainRdata_8010C108"]
-    english_sdk.load_modules(lib)
-    movie_rows = []
-    for row in sdk["movie"]:
-        name = row["symbol"]
-        archive, module, pos, lo, _, _ = next(r for r in c.movie_sdk.RANGES if name in r[5].split())
-        start = int(row["target_file_offset"], 16)
-        routine = routines.get((archive, module, name))
-        if routine and not any(n == name and off == lo + start - english_sdk.BIAS - pos
-                               for n, _, off in routine[3].values()):
-            raise ValueError(f"Wrong MOVIE SDK offset: {name}")
-        movie_rows.append(dict(name=name, symbol=name, size=row["size"], target_sha256=row["target_sha256"],
-                               address=hex(base + start), library=archive, module=module,
-                               target_file=english_data.FILE))
     exports, pending = [], []
     # StUnSetRing uses the DSCB name for MAIN's identical card callback.
     main_rows = sorted(sdk["functions"], key=lambda r: r["name"] == "StUnSetRing")
-    for i, row in enumerate(main_rows + movie_rows):
+    for i, row in enumerate(main_rows):
         name = row["name"]
-        if i == len(sdk["functions"]):
-            definitions.update({n: a for u in movie for n, a in u.definitions.items()})
-            definitions.update({r["name"]: int(r["address"], 16) for r in movie_rows})
         routine = routines.get((row["library"], row["module"], name))
         if name == "LIBPAD_PADIF_text":
             asm = c.padif_assembly(row, archives["LIBPAD.LIB"]["PADIF"], resident, definitions, regional=True)
@@ -408,9 +416,8 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
             if routine[3] != cd["CDREAD"].xdefs:
                 raise ValueError("Inconsistent CDREAD exports")
             routine = (*routine[:3], cdread[3])
-        if (name != row["symbol"] or not routine or len(routine[0]) != row["size"]
-                or (name == "MemCardCallback" and bank(row) != MAIN)):
-            pending.append(name if bank(row) == MAIN else "MovieSDK_" + name)
+        if name != row["symbol"] or not routine or len(routine[0]) != row["size"]:
+            pending.append(name)
             continue
         key = row["library"], row["module"]
         refs, labels = fields.get(key, {}), {}
@@ -451,7 +458,7 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
                 raise ValueError("Inconsistent PAL ready callback")
             definitions["DsReadyCallback"] = definitions[name]
         if routine[1] and not asm:
-            pending.append(name if bank(row) == MAIN else "MovieSDK_" + name)
+            pending.append(name)
             continue
         exports.append((i, row, routine[0], asm))
 
@@ -463,6 +470,30 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
 
     with ThreadPoolExecutor(verify.JOBS) as pool:
         units = list(pool.map(assemble, exports))
+    pins = [dict(r, address=hex(base + int(r["target_file_offset"], 16)),
+                 target_file=english_data.FILE) for r in sdk["movie"]]
+    shift = base + english_sdk.BIAS - c.movie_sdk.BASE
+    providers = resident + [u for _, u in units] + movie
+    linked, blocked = c.movie_exports(out, lib, routines, providers, regional_rows=pins,
+                                      shift=shift, first_index=len(main_rows))
+    movie_rows = {r["symbol"]: r for r in pins}
+    pending.extend("MovieSDK_" + n for n in blocked)
+    # MAIN has its own MemCardCallback, shared with DsReadyCallback. Keep the
+    # MOVIE definition and every reference to it local to this bank.
+    old, new = "MemCardCallback", "MovieSDK_MemCardCallback"
+    for unit in movie + linked:
+        if old in unit.references:
+            if unit.references[old] != int(movie_rows[old]["address"], 16):
+                raise ValueError("Wrong MOVIE card callback")
+            c.rename_symbols(unit.path, {old: new})
+            unit.references[new] = unit.references.pop(old)
+    for unit in linked:
+        row = movie_rows[unit.name]
+        if unit.name == old:
+            c.rename_symbols(unit.path, {old: new}, defined=True)
+            unit.definitions[new] = unit.definitions.pop(old)
+            unit.name = new
+        units.append((dict(row, name=unit.name), unit))
     return units, pending
 
 
@@ -502,7 +533,7 @@ def run(build, images):
     rows = {r["name"]: r for r in data + code}
     tables = {(bank(r), r["address"]): r for r in tracked if r["name"].startswith("MainRdataJtbl_")}
     targets = {name: bank(row) for name, row in rows.items()}
-    deferred = LEGACY | {english.PARTICLE}
+    deferred = set(LEGACY)
 
     def prepare(item):
         i, row = item
@@ -540,6 +571,7 @@ def run(build, images):
         if domain != gp and not (module and domain == base == embedded.BNR_BASE):
             raise ValueError(f"Unexpected GP: {row['name']}")
         unit = c.prepare(row, obj, parts, out / f"u{i}.o", base, gp=domain,
+                         particle_allocation=(english.PARTICLE_ADDRESS, english.PARTICLE_SHA),
                          pic_size=len(files[file]) if module else 0)
         return file, domain, unit, module and 7 in embedded.relocation_kinds(unit.path)
 
@@ -620,8 +652,7 @@ def run(build, images):
     totals = {}
     for scope in (MAIN, "overlays"):
         functions = [r for r in code if r["name"] in linked and (bank(r) == MAIN) == (scope == MAIN)]
-        size = sum(r["size"] if not bank(r).startswith("BNR/") else sum(
-            hi - lo for lo, hi in mission_matches.allocation(r)) for r in functions)
+        size = sum(code_size(r) for r in functions)
         initialized = sum(covered[r["name"]] for r in tracked if r["name"] in covered
                           and (bank(r) == MAIN) == (scope == MAIN))
         totals[scope] = dict(functions=len(functions), code=size, data=initialized)

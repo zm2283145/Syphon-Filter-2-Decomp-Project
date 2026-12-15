@@ -907,7 +907,7 @@ def translated_export(directory, index, row, asm, tag=None):
     return prepare(dict(row, linker_symbols=bindings), path, parts, path, 0)
 
 
-def movie_card_refs(module, obj, definitions):
+def movie_card_refs(module, obj, definitions, *, shift=0):
     """Map LNK section offsets to real BSS, initialized data and callback owners."""
     refs = {}
 
@@ -920,7 +920,7 @@ def movie_card_refs(module, obj, definitions):
             expr = (("op", 44), ("const", offset), expr)
         refs[expr] = symbol, addend, original
         if section != ".text":
-            address = movie_sdk.BASE + movie_sdk.SECTIONS[module][section] + offset - addend
+            address = movie_sdk.BASE + shift + movie_sdk.SECTIONS[module][section] + offset - addend
             if definitions.setdefault(symbol, address) != address:
                 raise ValueError(f"Conflicting {module} owner: {symbol}")
 
@@ -954,7 +954,7 @@ def movie_card_refs(module, obj, definitions):
     return refs
 
 
-def movie_decoder_refs(modules, units):
+def movie_decoder_refs(modules, units, *, shift=0):
     refs = {"LIBPRESS": {}, "USERFUNC": {}}
     for module, section, size, offsets in (
             ("LIBPRESS", 0xF001, 80, (0, 28, 44, 60)),
@@ -965,7 +965,7 @@ def movie_decoder_refs(modules, units):
         base = movie_sdk.BASE + movie_sdk.SECTIONS[module][original.name]
         key = ".rodata" if section == 0xF001 else ".data"
         owner, = [u for u in units if f"D_{base:08X}" in u.definitions]
-        pos = base - owner.parts[key][0]
+        pos = base + shift - owner.parts[key][0]
         source, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == key]
         # The compiled MOVIE table, not the 4.4 archive, owns the differing MDEC tail.
         differences = [i for i, (x, y) in enumerate(zip(original.data, source[pos:pos+size])) if x != y]
@@ -975,7 +975,7 @@ def movie_decoder_refs(modules, units):
         bias = len(obj.sections[0xF002].data) + (len(obj.sections[0xF001].data) if section == 0xF003 else 0)
         for offset in offsets:
             symbol = f"D_{base + offset:08X}"
-            if owner.definitions[symbol] != base + offset:
+            if owner.definitions[symbol] != base + shift + offset:
                 raise ValueError(f"Misplaced MOVIE field: {symbol}")
             expr = ("secbase", section)
             if offset:
@@ -989,7 +989,7 @@ def movie_decoder_refs(modules, units):
     return refs
 
 
-def movie_card_labels(obj, units):
+def movie_card_labels(obj, units, *, shift=0):
     owner, = [u for u in units if u.name == "MovieRdata_00008"]
     entries = switch_entries(owner)
     table = obj.sections[0xF001]
@@ -997,13 +997,13 @@ def movie_card_labels(obj, units):
         raise ValueError("Unexpected MOVIE card tables")
     labels = {"MemCardUnformat": {}, "MemCardReadFile": {}, "MemCardWriteFile": {}}
     for offset in (6716, 6972):
-        labels["MemCardUnformat"][offset - 6536] = f"L_{movie_sdk.text_address('LIBMCRD', offset):08X}"
+        labels["MemCardUnformat"][offset - 6536] = f"L_{movie_sdk.text_address('LIBMCRD', offset) + shift:08X}"
     for offset, kind, expr in table.patches:
         if offset < 456:
             continue  # The C callback emits its own switch.
         target, = struct.unpack_from("<I", table.data, offset)
         name, origin = ("MemCardReadFile", 3292) if offset < 552 else ("MemCardWriteFile", 3892)
-        address = movie_sdk.text_address("LIBMCRD", target)
+        address = movie_sdk.text_address("LIBMCRD", target) + shift
         symbol = entries[offset + 0x80 - 8]
         if (kind != 16 or expr != (("op", 44), ("const", target), ("secbase", 0xF002))
                 or not origin <= target < origin + 600 or owner.references[symbol] != address):
@@ -1012,10 +1012,20 @@ def movie_card_labels(obj, units):
     return labels
 
 
-def movie_exports(directory, lib, table, units):
+def movie_exports(directory, lib, table, units, *, regional_rows=None, shift=0, first_index=0):
     manifest = config("movie_sdk")
     overlay, = [o for o in config("overlay_code_scope")["overlays"] if o["name"] == "MOVIE"]
     rows = movie_sdk.validate(manifest, overlay)
+    if regional_rows is not None:
+        pins = {r["symbol"]: r for r in regional_rows}
+        if len(pins) != len(regional_rows) or pins.keys() != {r["symbol"] for r in rows}:
+            raise ValueError("Unexpected regional MOVIE export set")
+        for row in rows:
+            pin = pins[row["symbol"]]
+            if (pin["size"] != row["size"] or int(pin["address"], 16) !=
+                    movie_sdk.BASE + shift + int(row["offset"], 16)):
+                raise ValueError(f"Unexpected regional MOVIE extent: {row['symbol']}")
+        rows = [dict(r, target_sha256=pins[r["symbol"]]["target_sha256"]) for r in rows]
     for archive, expected in manifest["archives"].items():
         if digest((lib / archive).read_bytes()) != expected:
             raise ValueError(f"Wrong MOVIE SDK archive: {archive}")
@@ -1023,10 +1033,10 @@ def movie_exports(directory, lib, table, units):
     for name, archive in (("LIBPRESS", "LIBPRESS.LIB"), ("PATCH", "LIBCARD.LIB")):
         modules[name], = [m.obj for m in psyq_lib.parse_lib((lib / archive).read_bytes()) if m.name == name]
     definitions = {n: a for u in units for n, a in u.definitions.items()}
-    definitions.update({r["symbol"]: movie_sdk.BASE + int(r["offset"], 16) for r in rows})
-    refs = {m: movie_card_refs(m, modules[m], definitions) for m in ("BIOS", "USERFUNC", "LIBMCRD")}
-    labels = movie_card_labels(modules["LIBMCRD"], units)
-    for module, bindings in movie_decoder_refs(modules, units).items():
+    definitions.update({r["symbol"]: movie_sdk.BASE + shift + int(r["offset"], 16) for r in rows})
+    refs = {m: movie_card_refs(m, modules[m], definitions, shift=shift) for m in ("BIOS", "USERFUNC", "LIBMCRD")}
+    labels = movie_card_labels(modules["LIBMCRD"], units, shift=shift)
+    for module, bindings in movie_decoder_refs(modules, units, shift=shift).items():
         refs.setdefault(module, {}).update(bindings)
     patch = modules["PATCH"]
     text = patch.sections[0xF002]
@@ -1034,7 +1044,7 @@ def movie_exports(directory, lib, table, units):
             or ("_patch_card", 0xF002, 152) not in patch.xdefs.values()
             or patch.sections[0xF006].bss != 16):
         raise ValueError("Unexpected card patch payload")
-    definitions["cardPatchReturn"] = movie_sdk.BASE + movie_sdk.SECTIONS["PATCH"][".bss"]
+    definitions["cardPatchReturn"] = movie_sdk.BASE + shift + movie_sdk.SECTIONS["PATCH"][".bss"]
     refs["PATCH"] = {("secbase", 0xF006): ("cardPatchReturn", 0, 464),
                      ("secbase", 0xF002): ("private_prefix", 0, 0)}
     for offset in (112, 132, 152):
@@ -1052,30 +1062,30 @@ def movie_exports(directory, lib, table, units):
                 if code[size:] != bytes(8) or any(o >= size for o, _, _ in patches):
                     raise ValueError("Unexpected MOVIE card alignment")
             elif (size != 104 or code[size-8:size] != bytes.fromhex("0800e00300000000")
-                  or definitions[name + "Callback"] != movie_sdk.text_address(module, hi)):
+                  or definitions[name + "Callback"] != movie_sdk.text_address(module, hi) + shift):
                 raise ValueError("Unexpected MOVIE card callback boundary")
             routine = code[:size], [p for p in patches if p[0] < size], imports, exports
         if module == "PATCH" and name == "private_prefix":
             if row["size"] != 152 or lo + offset != pos:
                 raise ValueError("Unexpected card patch prefix")
-            entry = dict(row, name=name, address=hex(movie_sdk.BASE + offset))
-            result.append(plain_export(directory, len(result), entry, text.data[:152]))
+            entry = dict(row, name=name, address=hex(movie_sdk.BASE + shift + offset))
+            result.append(plain_export(directory, first_index + len(result), entry, text.data[:152]))
             continue
         if not routine or len(routine[0]) != row["size"]:
             pending.append(name)
             continue
         if not any(n == name and off == lo + offset - pos for n, _, off in routine[3].values()):
             raise ValueError(f"Unexpected MOVIE SDK offset: {name}")
-        entry = dict(row, name=name, address=hex(movie_sdk.BASE + offset))
+        entry = dict(row, name=name, address=hex(movie_sdk.BASE + shift + offset))
         if not routine[1]:
-            result.append(plain_export(directory, len(result), entry, routine[0]))
+            result.append(plain_export(directory, first_index + len(result), entry, routine[0]))
             continue
         asm = sdk_assembly(name, routine, definitions, section_refs=refs.get(module), labels=labels.get(name),
                            text_end={"LIBPRESS": 1680, "LIBMCRD": 7064}.get(module))
         if not asm:
             pending.append(name)
             continue
-        result.append(translated_export(directory, len(result), entry, asm))
+        result.append(translated_export(directory, first_index + len(result), entry, asm))
     return result, pending
 
 
@@ -1908,13 +1918,15 @@ def share_constants(units):
     return shared
 
 
-def export_particle_slot(data, elf, layout):
+def export_particle_slot(data, elf, layout, *, allocation=None):
     """Expose the assembly object's local storage label without changing section bytes."""
     index, slot = next((i, s) for i, s in enumerate(elf["symbols"])
                        if s["name"] == particle_storage.OBJECT)
     address, size, sha = layout[".text"]
-    start, end = particle_storage.SLOT
-    if (address != particle_storage.ADDRESS or sha != particle_storage.DIGEST
+    if allocation is None:
+        allocation = particle_storage.ADDRESS, particle_storage.DIGEST
+    start, end = address + 80, address + 176
+    if ((address, sha) != allocation
             or size != 192 or slot["binding"] or slot["type"] != 1
             or elf["sections"][slot["section"]]["name"] != ".text"
             or address + slot["value"] != start or slot["size"] != end - start):
@@ -1958,7 +1970,7 @@ def normalize_player_slots(unit):
         unit.references[new] = unit.references.pop(old) + 4
 
 
-def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0):
+def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0, particle_allocation=None):
     elf = read_elf(path)
     if elf["type"] != 1:
         raise ValueError(f"Expected a relocatable object: {path}")
@@ -2019,7 +2031,7 @@ def prepare(row, path, parts, output, base, *, gp=GP, pic_size=0):
     if ".text" in layout and definitions.get(name) != layout[".text"][0]:
         raise ValueError(f"{name}: function not at section start")
     if name == particle_storage.OWNER:
-        definitions[particle_storage.OBJECT] = export_particle_slot(data, elf, layout)
+        definitions[particle_storage.OBJECT] = export_particle_slot(data, elf, layout, allocation=particle_allocation)
     for symbol, value in row.get("symbols", {}).items():
         if definitions.get(symbol) != int(value, 16):
             raise ValueError(f"{name}: misplaced data symbol {symbol}")
@@ -2165,8 +2177,9 @@ def verify_sections(path, expected, input_for):
             continue
         if name == particle_storage.OWNER:
             slot = globals_by_name.get(particle_storage.OBJECT)
-            if (not slot or slot["type"] != 1 or slot["value"] != particle_storage.SLOT[0]
-                    or slot["size"] != 96 or elf["sections"][slot["section"]] != sec):
+            if (not slot or slot["type"] != 1 or slot["value"] != address + 80 or size != 192
+                    or slot["size"] != 96 or elf["sections"][slot["section"]] != sec
+                    or sec["data"][80:176] != bytes(96)):
                 raise ValueError("Misplaced particle storage")
         offset = address - origin
         if (sec["type"] != 1 or sec["address"] != address or sec["size"] != size
