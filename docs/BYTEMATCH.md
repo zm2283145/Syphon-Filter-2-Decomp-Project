@@ -56,7 +56,7 @@ SDK signatures. Pinned builds reproduce **834,720 / 834,720 main-code bytes**,
 with authored C, original hand-written assembly, and SDK-library matches
 identified separately. All **287,500 scoped overlay code bytes**
 match across the shared overlays, partial mission scopes and BNR modules.
-The [five unowned alignment gaps](OVERLAY_CODE_SCOPE.md) total 36 bytes;
+The [five unowned alignment gaps](overlays/OVERLAY_CODE_SCOPE.md) total 36 bytes;
 they are neither code nor matched data. OBJ_RAIN at +0x3D4 owns 2,116 retail bytes. The compiler
 must reproduce the whole allocation including the 96-byte runtime transform
 buffer at +0x458. Its source declares a named assembly storage object.
@@ -80,14 +80,14 @@ also carry **1,992 bytes** of initialized data after their code, rebuilt the sam
 The INIT camera ID and MENU repeat step each leave six unowned bytes before BSS.
 TITLE excludes seven bytes between its final empty string and code.
 The first retail TITLE filename pointer places BSS at +0xB7C8, following
-four alignment bytes after the last initialized object. See the [overlay code](OVERLAY_CODE_SCOPE.md) and
-[overlay data](OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
+four alignment bytes after the last initialized object. See the [overlay code](overlays/OVERLAY_CODE_SCOPE.md) and
+[overlay data](overlays/OVERLAY_DATA.md) inventories. The 105 exact SF1-to-SF2 prototype spans and 163
 SF2-prototype-to-retail candidates are comparison evidence, not matching C.
 They do not count toward ByteMatch progress.
 
 The per-file categories use the same objdiff units as the aggregate views;
 they do not add their bytes a second time. Each of the four files also has its own data units in these categories.
-See [mission overlay scopes](MISSION_OVERLAY_SCOPES.md) for each partial
+See [mission overlay scopes](overlays/MISSION_OVERLAY_SCOPES.md) for each partial
 interval and the repeated-file accounting.
 
 ## Main data and SDK views
@@ -291,7 +291,7 @@ For short GP-relative setters, matching encoded offsets across builds
 does not identify the same data owner. Establish the mapped owner and
 independent caller/consumer or complete neighboring-function context
 before assigning a semantic name. Round 71's callback/model correction
-is documented in [the core batch](SF2_CORE.md).
+is documented in [the core batch](research/SF2_CORE.md).
 
 ## Library code audit
 
@@ -305,10 +305,10 @@ row that overlaps a placement, equals the start of a same-named library routine,
 more) equals a whole library routine of another name whose calls all reach their SDK-scope callees.
 MAIN rows inside the PsyQ ranges of `config/sdk_ranges.json` are the separate `main_sdk` view and
 are exempt. The placements found are recorded, as module names and offsets only, in
-`config/library_placements.json`; `tests/test_audit_library.py` checks every credited row against
+`config/library_placements.json`; `tests/reports/test_audit_library.py` checks every credited row against
 that record and the SDK scope in CI. At its introduction (2026-12-06) it checked 2,341 rows and
 found 15 library routines credited as game code (532 bytes), which were de-credited: 14 `MOVIE.OVL`
-LIBMCRD routines and MAIN `GetSp` (LIBAPI); see [the SF2 core log](SF2_CORE.md).
+LIBMCRD routines and MAIN `GetSp` (LIBAPI); see [the SF2 core log](research/SF2_CORE.md).
 
 ## Link-time constants in overlay rows
 

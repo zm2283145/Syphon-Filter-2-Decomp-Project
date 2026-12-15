@@ -1,7 +1,7 @@
 # RFF (SLF / VLF / DLF) - SF2 differences
 
 `VLF.RFF` is unchanged. `SLF.RFF` keeps the chained-HOG layout but the bank payloads
-changed ([SOUND.md](SOUND.md)). `DLF.RFF` keeps the SF1 header ([RFF.md](RFF.md))
+changed ([SOUND.md](SOUND.md)). `DLF.RFF` keeps the [SF1 header](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/RFF.md)
 and adds:
 
 | Off | Field |
@@ -103,7 +103,7 @@ section 3: MIDI/sequence bank ("park" tag + SEQ `pQES` data)  -> SoundRegisterMI
 `X.VB` block looks up `X.VH`, then calls `SoundRegisterVAB(vh, vb)`; the `MUSIC/PL/AM/RC`
 names select sound-bank slots 1/0/2/3. If section 3's first word is non-zero it is again a
 word offset, and the data there is passed to `SoundRegisterMIDI`.
-Block payloads are described in [AUDIO.md](AUDIO.md).
+Block payloads are described in [SF1 audio](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/AUDIO.md) and [SF2 audio](SOUND.md).
 The last block of each HOG runs to the start of the next chained section (not to end of
 file) - extractors must clamp it.
 

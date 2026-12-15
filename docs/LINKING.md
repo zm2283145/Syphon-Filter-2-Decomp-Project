@@ -745,7 +745,7 @@ without discarding its neighboring constants or counting it twice.
 
 **847/855 objects (99.1%)** link across shared overlays, missions and BNRs.
 The original 520-object inventory has 516 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 331 of the other 335 objects.
+[embedded modules](overlays/MISSION_OVERLAY_SCOPES.md) supply 331 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked `.text` bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -1002,7 +1002,7 @@ rectangles and string buffers support the initialized pointers and menu
 operations. The player settings view starts at entry 3's setting field;
 the caller adds 28 bytes to reach entry 5's label. The string table
 retains the 126-pointer prototype prefix. Three further retail word loads
-identify two chooser prompts and a save string. The last word stays unclaimed. [INIT and MENU storage](OVERLAY_DATA.md#init-and-menu-storage-boundaries)
+identify two chooser prompts and a save string. The last word stays unclaimed. [INIT and MENU storage](overlays/OVERLAY_DATA.md#init-and-menu-storage-boundaries)
 supports thirteen INIT functions (3,160 bytes) and six MENU functions
 (1,512 bytes). The five 24-byte progress lines supply INIT's coordinate
 view at byte 16. MENU initializes 35 string handles and 21 level records.
@@ -1015,7 +1015,7 @@ per-image attempts. The linked totals include the verified shared image.
 Each section counts toward its source image once.
 
 The overlays reuse
-[runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
+[runtime addresses](overlays/OVERLAY_RUNTIME_MAPPING.md), so each gets its own
 link. Each link includes actual verified MAIN dependencies, rechecked
 against MAIN on both discs but never counted again.
 The shared inventory uses 488 distinct function objects and 32 data objects.

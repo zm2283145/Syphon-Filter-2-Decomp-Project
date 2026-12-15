@@ -5,13 +5,13 @@ source code. **All ten retail builds match 100% of their tracked code and
 data**, including level scripts. That's the US release and nine PAL builds
 across English, French, German, Italian and Spanish.
 
-[Browse the source](#source-layout) · [Compare releases](#code-matching-by-release) · [US linking](#us-linking) · [Verify the results](#verify-the-results)
+[Documentation](docs/README.md) · [Browse the source](#source-layout) · [Compare releases](#code-matching-by-release) · [US linking](#us-linking) · [Verify the results](#verify-the-results)
 
 A **match** means a rebuilt function or data block reproduces the original
 bytes. A **joint link** checks whether the compiled objects also work
 together at their retail addresses. The [US build](docs/US_VERIFICATION.md)
-matches all 3,131 tracked functions. Four legacy TRAIN routines still match
-individually. The [PAL reports](docs/REGIONAL_VERSIONS.md) measure matching
+matches all 3,131 tracked functions. The
+[PAL reports](docs/REGIONAL_VERSIONS.md) measure matching
 for each release. Joint linking is a separate step for PAL.
 
 ## Source layout
@@ -24,8 +24,8 @@ them, **2,621 (95.4%)** come from the same source in every build.
 | --- | ---: | --- |
 | [Main executable](src/main) | 82 | [Game loop](src/main/game.c), [game objects](src/main/gameobj.c), [camera](src/main/camera.c), [controller input](src/main/joystick.c) |
 | [Overlays](src/overlays) | 21 | [INIT](src/overlays/init), [MENU](src/overlays/menu), [MOVIE](src/overlays/movie), [TITLE](src/overlays/title) |
-| [Mission overlays](src/missions) | 22 | [Colorado](src/missions/colo.c), [TRAIN](src/missions/train.c) |
-| [Packed objects](src/bnr) | 38 | [Rain](src/bnr/rain.c), [vehicles](src/bnr/veh.c), [scenery](src/bnr/scen.c) |
+| [Mission overlays](src/missions) | 22 | [Colorado](src/missions/colo.c), [Airbase](src/missions/airbase.c) |
+| [Packed objects](src/bnr) | 38 | [Rain](src/bnr/rain.c), [vehicles](src/bnr/veh.c), [doors](src/bnr/door.c) |
 
 Each [regional manifest](regional) selects the shared functions and any
 [PAL-specific implementations](regional/src) for that release. The build
@@ -36,14 +36,15 @@ and check a module. [Assembly](src/asm), [SDK routines](src/sdk),
 
 ## US linking
 
-The joint link covers **3,127 of 3,131 functions and all native data**.
-Both TRAIN levels load the four remaining routines. In [emulator tests](docs/LINKING.md#train-scenery-in-memory),
-the scenery updates ran in MAIN.
+**100% of the main executable code and 100% of native data link** across
+the two US discs. Including overlays, the joint link covers 3,127 of 3,131
+tracked functions. The [link audit](docs/LINKING.md) details the coverage
+of each file.
 
 | US ByteMatch view | Linked bytes | Linked | Matched |
 | --- | ---: | ---: | ---: |
-| [Code excluding four legacy functions](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=us_code_nonlegacy) | 1,119,220 / 1,119,220 | 100% | 100% |
-| [Legacy TRAIN scenery code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=legacy_scenery) | 0 / 3,000 | 0% | 100% |
+| [Main executable code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=main_code) | 834,720 / 834,720 | 100% | 100% |
+| [Overlay code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=overlay_code) | 284,500 / 287,500 | 98.96% | 100% |
 | [All tracked code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 1,119,220 / 1,122,220 | 99.73% | 100% |
 | [Native data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) | 128,795 / 128,795 | 100% | 100% |
 | [All retail data including scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL) | — | N/A | 100% |
@@ -51,10 +52,18 @@ the scenery updates ran in MAIN.
 The default report tracks the native link. The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL) keeps all 226,127 data bytes.
 The [26 interpreted scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL&category=level_scripts) account for the
 97,332 bytecode bytes. They assemble exactly and run through the
-game's interpreter. The badges below count compiler objects separately.
+game's interpreter.
+
+<details>
+<summary>Compiler object counts</summary>
+
+These badges count whole compiler objects. The table above counts verified
+bytes across the linked sections of those objects.
 
 [![Main link: 2502/2532 objects (98.8%)](https://img.shields.io/badge/Main%20link-2502%2F2532%20objects%20%2898.8%25%29-blue)](docs/LINKING.md#main)
 [![Overlay links: 847/855 objects (99.1%)](https://img.shields.io/badge/Overlay%20links-847%2F855%20objects%20%2899.1%25%29-blue)](docs/LINKING.md#overlays)
+
+</details>
 
 In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
 striped bytes match individually and solid bytes also link together and
@@ -67,8 +76,7 @@ match every tracked placement on the US discs.
   and original assets.
 - All [26 overlay files](docs/LINKING.md#complete-overlay-files) match at
   all 51 disc locations. All [38 packed object modules](docs/LINKING.md#complete-bnr-files)
-  match across 219 locations. The scenery module combines linked sections
-  with the four individually matched routines.
+  match across 219 locations.
 - All [43 level archives](docs/LEVEL_SCRIPTS.md#complete-level-archives)
   match with assembled scripts, rebuilt modules and original assets.
 - [Emulator checks](docs/LINKING.md#us-boot-check) reached gameplay in
@@ -112,6 +120,7 @@ a Linux checkout with `cpp` and `binutils-mipsel-linux-gnu` installed.
 python3 tools/check_us_module.py src/main/game.c src/main/gameobj.c
 ```
 
+See the [test guide](tests/README.md) to run the full suite or a single group.
 For a full comparison, follow the [US verification instructions](docs/US_VERIFICATION.md)
 and [link audit](docs/LINKING.md#reproduce-the-audit). Supply your own
 disc images and SDK libraries. This repository contains source and
@@ -119,5 +128,5 @@ research tools only.
 
 [ByteMatch coverage](docs/BYTEMATCH.md) includes compiler-specific C
 matches, hand-written assembly, original SDK routines and
-[reviewed mission ranges](docs/MISSION_OVERLAY_SCOPES.md). Unreviewed ranges and
+[reviewed mission ranges](docs/overlays/MISSION_OVERLAY_SCOPES.md). Unreviewed ranges and
 game assets fall outside the matching totals.

@@ -20,12 +20,12 @@ tracks both discs under `SCUS_944.51_MAIN`. All figures below are exact byte cou
 | Verified scope | Matched code | Matched data |
 | --- | ---: | ---: |
 | [Main executable](RETAIL_CODE_SCOPE.md) and [initialized data](MAIN_DATA.md) | 834,720 | 106,598 |
-| [Supported overlays](OVERLAY_CODE_SCOPE.md) | 287,500 | 22,197 |
+| [Supported overlays](overlays/OVERLAY_CODE_SCOPE.md) | 287,500 | 22,197 |
 | [Level scripts](LEVEL_SCRIPTS.md) | — | 97,332 |
 | **Total** | **1,122,220** | **226,127** |
 
 Overlay coverage includes `INIT`, `MENU`, `MOVIE`, `TITLE`, reviewed ranges
-of 22 [mission overlays](MISSION_OVERLAY_SCOPES.md) and separately scoped
+of 22 [mission overlays](overlays/MISSION_OVERLAY_SCOPES.md) and separately scoped
 BNR modules. The totals count each byte once. MAIN includes **71,540 bytes of
 [SDK code](SDK_LIBRARIES.md)**, **36,064 bytes of hand-written assembly**
 and **25 forced C matches (97,228 bytes)** that use compiler-specific techniques
@@ -103,22 +103,22 @@ for the matching and publication rules.
   at least 32 bytes yielded 163 unique exact-byte candidates. Forty-eight of
   these also match an SF1 mapped interval byte for byte. These early leads
   alone did not establish retail function names or boundaries.
-- The [shared-code batch](SHARED_CODE.md) and [SF3 reuse check](SF3_CHECKS.md)
+- The [shared-code batch](research/SHARED_CODE.md) and [SF3 reuse check](research/SF3_CHECKS.md)
   describe how routines from related projects were compiled at SF2 addresses
   and checked independently against retail bytes.
-- The [initial investigation](INITIAL_FINDINGS.md), [SF1 reuse check](SF1_CHECKS.md),
-  [SF2 core batches](SF2_CORE.md) and [shared-overlay matches](OVERLAY_MATCHES.md)
+- The [initial investigation](archive/INITIAL_FINDINGS.md), [SF1 reuse check](research/SF1_CHECKS.md),
+  [SF2 core batches](research/SF2_CORE.md) and [shared-overlay matches](overlays/OVERLAY_MATCHES.md)
   document how candidate routines were identified and verified.
 
-See the [latest handoff](HANDOFF_2026-12-10.md) for the final US rounds and the
-[earlier AI handoff](HANDOFF_2026-12-02.md) for the extracted FOG modules
-and verification commands. The [GitHub Copilot handoff](GITHUB_COPILOT_HANDOFF.md)
+See the [latest handoff](archive/HANDOFF_2026-12-10.md) for the final US rounds and the
+[earlier AI handoff](archive/HANDOFF_2026-12-02.md) for the extracted FOG modules
+and verification commands. The [GitHub Copilot handoff](archive/GITHUB_COPILOT_HANDOFF.md)
 records the incoming batch; its qualification addendum distinguishes retained
 source from currently credited routines.
-The [overlay RAM mapping](OVERLAY_RUNTIME_MAPPING.md) records static
+The [overlay RAM mapping](overlays/OVERLAY_RUNTIME_MAPPING.md) records static
 load-address inferences and their remaining verification work.
 
-Locally supplied [developer design documents](DEVELOPER_DOCUMENTS.md)
+Locally supplied [developer design documents](research/DEVELOPER_DOCUMENTS.md)
 provide additional level, script, and behavior leads; their original files
 are not tracked in this repository.
 

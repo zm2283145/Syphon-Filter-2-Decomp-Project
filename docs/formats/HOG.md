@@ -45,7 +45,7 @@ Error codes returned by the `EGSHog*` functions: 1 bad argument, 3 out of memory
 | `COMMON\INTRFACE.HOG`, `SPFX.HOG`, `TITLE.HOG` | `*.TIM` | Sony TIM ([TIM.md](TIM.md)) |
 | `COMMON\PCHAN.HOG` | `*.HAN`, `*.UPR`, `*.LWR` (player animations) | [ANIM.md](ANIM.md) |
 | DLF perm HOG | `*.GMD`, `*.HMD` | [MODELS.md](MODELS.md) |
-| `SLF.RFF` | `*.VB` then nested HOG of `*.VH`, `MI.MMD` | [AUDIO.md](AUDIO.md) |
+| `SLF.RFF` | `*.VB` then nested HOG of `*.VH`, `MI.MMD` | [SF1 audio](https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats/AUDIO.md) and [SF2 audio](SOUND.md) |
 
 ## Tools
 `python docs/formats/tools/hog.py FILE.HOG [-x OUTDIR]`.
