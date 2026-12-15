@@ -27,6 +27,24 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "TIM extent"):
                 combined.archive_origins(bytes(1744), 0, 0)
 
+    def test_subdivision_stride_alone_does_not_prove_capacity(self):
+        count, array = "D_8011F4D8", "D_80121340"
+        reader = unit("sf_func_80013E9C", 0, {count: combined.GP + 0x874, array: 0x80121340})
+        writer = unit("EGSDisplaySortSector", 0, {})
+        writer.parts[".text"] = (0, 6172, "")
+        reset = unit("EGSDisplaySort", 0, {count: combined.GP + 0x874})
+        runtime = unit("runtime", 0, {})
+        runtime.parts = {".bss." + count: (0x8011F4D8, 4, None)}
+        image = bytearray(6172)
+        struct.pack_into("<4I", image, 0x118C, 0x3C088012, 0x8D08F4D8, 0x3C0B8012, 0x256B1340)
+        struct.pack_into("<5I", image, 0x11A4, 0x2901005F, 0x1020FEFF, 0x00085140, 0x11A00003, 0x016A5820)
+        images = (bytes(image), image)
+        image[0x11A4] += 1
+        for capacity, error in ((96, "layout"), (95, "EGSDisplaySortSector")):
+            runtime.parts[".bss." + array] = (0x80121340, capacity * 32, None)
+            with self.assertRaisesRegex(ValueError, error):
+                combined.verify_subdivisions([reader, writer, reset], runtime, images, 0)
+
     def test_loader_names_require_their_own_verified_origin(self):
         strings = unit("strings", 0x80158878, {}, ".rodata")
         heap = unit("heap", 100, {"sf2_static_chunk_start": 0x80158878})
@@ -106,16 +124,30 @@ class CombinedLinkTests(unittest.TestCase):
                 combined.dispatch_views(bytes(32) + records, modules)
 
     def test_overlay_caller_needs_selected_provider_at_recorded_destination(self):
-        for target, (name, export) in combined.REVERSE_CALLS.items():
-            caller = dict(parts={".text": (100, 4, "")}, references={export: 200})
-            main = dict(objects_by_name={name: caller}, closed_objects=[], closed_sections={".text": 0})
-            overlay = dict(target=target, reverse_main=[name], support_objects=[name],
-                           objects_by_name={name: caller, export: dict(definitions={export: 204})})
-            for selected in ([], [export]):
-                overlay["closed_objects"] = selected
-                with self.assertRaisesRegex(ValueError, f"Invalid {target}"):
-                    combined.include_overlay_callers(main, overlay)
-            self.assertEqual(main["closed_objects"], [])
+        for target, callers in combined.REVERSE_CALLS.items():
+            for name, exports in callers.items():
+                caller = dict(parts={".text": (100, 4, "")}, references=dict.fromkeys(exports, 200))
+                main = dict(objects_by_name={name: caller}, closed_objects=[], closed_sections={".text": 0})
+                objects = {symbol: dict(definitions={symbol: 200}) for symbol in exports}
+                overlay = dict(target=target, reverse_main=[name], support_objects=[name],
+                               objects_by_name={name: caller, **objects})
+                for export in exports:
+                    overlay["closed_objects"] = [s for s in exports if s != export]
+                    with self.assertRaisesRegex(ValueError, f"Invalid {target}"):
+                        combined.include_overlay_callers(main, overlay)
+                    overlay["closed_objects"] = list(exports)
+                    objects[export]["definitions"][export] += 4
+                    with self.assertRaisesRegex(ValueError, f"Invalid {target}"):
+                        combined.include_overlay_callers(main, overlay)
+                    objects[export]["definitions"][export] -= 4
+                self.assertEqual(main["closed_objects"], [])
+
+    def test_playback_rejects_other_banks_and_unrelated_callers(self):
+        with self.assertRaisesRegex(ValueError, "bank"):
+            combined.playback_calls(([], [], 0), {"target": "MENU"}, {})
+        wrong = unit("other", 0x8002C188, {"MovieSetStreamBufferNumSectors": 0x80142E50})
+        with self.assertRaisesRegex(ValueError, "playback edge"):
+            combined.playback_calls(([wrong], [], 0), {"target": "MOVIE"}, {})
 
     def test_assembly_cache_keeps_pristine_objects_and_rejects_corruption(self):
         with TemporaryDirectory() as tmp, patch.object(combined, "BUILD", Path(tmp)), \

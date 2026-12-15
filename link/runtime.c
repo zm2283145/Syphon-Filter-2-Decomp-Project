@@ -542,6 +542,18 @@ struct {
 } gDisplayInterruptArray[12];
 struct { int32_t x, y, z; uint32_t angle; } D_801212F0[4];
 int32_t lightVector[4];
+/* EGSDisplaySortSector appends only while count < 95. */
+struct {
+    SfAddress model;
+    uint8_t type, pad;
+    int16_t distance;
+    int16_t colors[4];
+    int32_t argument;
+    SfAddress face;
+    int32_t parameter;
+    uint32_t flags;
+} D_80121340[95];
+_Static_assert(sizeof(D_80121340[0]) == 32, "Display subdivision stride");
 SfAddress D_80122C60[6], D_80122C84[6], D_80122E80[6];
 int16_t D_80122C78[6];
 struct {

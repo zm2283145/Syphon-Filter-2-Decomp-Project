@@ -223,6 +223,46 @@ def loader_symbols(target, uses, bounds):
     return values
 
 
+def verify_subdivisions(units, runtime, images, base):
+    """Prove the reachable prefix with the assembly producer and the C consumer."""
+    by_name = {u.name: u for u in units}
+    reader, writer = by_name["sf_func_80013E9C"], by_name["EGSDisplaySortSector"]
+    reset = by_name["EGSDisplaySort"]
+    count, array = "D_8011F4D8", "D_80121340"
+    if (runtime.parts.get(".bss." + array) != (0x80121340, 95 * 32, None)
+            or reader.references.get(array) != 0x80121340
+            or reader.references.get(count) != GP + 0x874 or reset.references.get(count) != GP + 0x874
+            or runtime.parts.get(".bss." + count) != (0x8011F4D8, 4, None) or len(images) != 2):
+        raise ValueError("Unexpected subdivision layout")
+
+    def words(unit, pos, expected):
+        start, size, _ = unit.parts[".text"]
+        if not 0 <= pos <= size - 4 * len(expected) or any(
+                struct.unpack_from(f"<{len(expected)}I", img, start - base + pos) != expected
+                for img in images):
+            raise ValueError(f"{unit.name}: unexpected subdivision access")
+
+    # Count, base, signed bound, rejection branch, stride and destination.
+    words(writer, 0x118C, (0x3C088012, 0x8D08F4D8, 0x3C0B8012, 0x256B1340))
+    words(writer, 0x11A4, (0x2901005F, 0x1020FEFF, 0x00085140, 0x11A00003, 0x016A5820))
+    words(writer, 0x11D8, (0x25080001, 0x3C018012, 0xAC28F4D8, 0xAD640000))
+    words(writer, 0x1238, (0xAD68001C,))
+    words(reset, 0x4C, (0xAF800874,))
+    words(reader, 0x50, (0x8F820874,))
+    words(reader, 0x74, (0x00121140, 0x3C038012, 0x24631340, 0x00438021))
+    words(reader, 0x190, (0x8F820874, 0x26520001, 0x0242102B, 0x1440FFB6, 0x00121140))
+    for unit, expected in ((reset, [(0x4C, 7, count)]),
+                           (reader, [(0x50, 7, count), (0x78, 5, array), (0x7C, 6, array),
+                                     (0x190, 7, count)])):
+        elf = read_elf(unit.path)
+        sites = [(pos, info & 255, elf["symbols"][info >> 8]["name"])
+                 for s in elf["sections"] if s["name"] == ".rel.text"
+                 for pos, info in struct.iter_unpack("<II", s["data"])
+                 if elf["symbols"][info >> 8]["name"] in (count, array)]
+        if sorted(sites) != expected:
+            raise ValueError(f"{unit.name}: unexpected subdivision relocations")
+
+
 def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     """Place source-defined storage only where the active US references agree."""
     name = "runtime" if target == "MAIN" else target.lower() + "_runtime"
@@ -2104,6 +2144,7 @@ def run(target, main_link=None, reverse=()):
     overlay_bss = None
     if main:
         runtime = runtime_storage(directory, units)
+        verify_subdivisions(units, runtime, images, base)
         region, = [r for r in config("main_data_scope")["excluded"] if r["name"] == "embedded_hogs"]
         start = runtime.definitions["sf2_change_overlay_destination"] + config(
             "overlay_data_scope")["retail_files"]["INIT.OVL"]["size"]
@@ -2208,6 +2249,9 @@ def run(target, main_link=None, reverse=()):
     audit["closed_objects"] = [u.name for u in selected if u.name in measured]
     if not audit["closed_objects"]:
         raise ValueError(f"No linked {target} objects")
+    if reverse and target == "MOVIE":
+        audit["playback_calls"] = playback_calls((reverse, main_images, main_base), audit,
+                                                 read_elf(directory / "closed.elf"))
     if reverse:
         audit["reverse_main"] = [u.name for u in reverse if u.name in {x.name for x in selected}]
     audit["support_objects"] = [u.name for u in selected if u.name not in measured]
@@ -2279,20 +2323,61 @@ def joint_link(main_run, init_run):
     return providers
 
 
-REVERSE_CALLS = {"MOVIE": ("EGSDeviceControllerInit", "MemCardInit"),
-                 "TITLE": ("iAnimateTitle", "AnimateTitleMode")}
+PLAYBACK_CALLS = {
+    "iSysStartMovie": (0x8002C188, {"MovieSetStreamBufferNumSectors": 0x28,
+                                    "MovieSetDoubleDecodeBuffers": 0x30, "MovieOpen": 0xEC}),
+    "SysStopMovie": (0x8002BE68, {"MovieClose": 0x98}),
+}
+REVERSE_CALLS = {
+    "MOVIE": {"EGSDeviceControllerInit": ("MemCardInit",),
+              **{caller: tuple(sites) for caller, (_, sites) in PLAYBACK_CALLS.items()}},
+    "TITLE": {"iAnimateTitle": ("AnimateTitleMode",)},
+}
+
+
+def playback_calls(main, movie, elf):
+    """Verify MAIN call sites and final MOVIE functions even when a caller is still blocked."""
+    if movie["target"] != "MOVIE":
+        raise ValueError("Wrong playback bank")
+    units, images, base = main
+    verified = {}
+    for caller, (start, sites) in PLAYBACK_CALLS.items():
+        for callee, offset in sites.items():
+            users = [u for u in units if callee in u.references]
+            if (len(users) != 1 or users[0].name != caller or users[0].definitions.get(caller) != start
+                    or users[0].parts[".text"][0] != start or callee not in movie["closed_objects"]):
+                raise ValueError(f"Invalid MOVIE playback edge: {caller} -> {callee}")
+            obj = read_elf(users[0].path)
+            rels = [(s["name"], pos, info & 255) for s in obj["sections"] if s["type"] == 9
+                    for pos, info in struct.iter_unpack("<II", s["data"])
+                    if obj["symbols"][info >> 8]["name"] == callee]
+            target = users[0].references[callee]
+            provider = movie["objects_by_name"][callee]
+            symbols = [s for s in elf["symbols"] if s["name"] == callee and s["binding"]]
+            if (rels != [(".rel.text", offset, 4)] or len(images) != 2
+                    or any(struct.unpack_from("<I", img, start + offset - base)[0]
+                           != 0x0C000000 | ((target >> 2) & 0x03FFFFFF) for img in images)
+                    or provider["definitions"].get(callee) != target or len(symbols) != 1
+                    or symbols[0]["type"] != 2 or symbols[0]["value"] != target
+                    or not 0 < symbols[0]["section"] < len(elf["sections"])
+                    or elf["sections"][symbols[0]["section"]]["name"] != ".text." + Path(provider["object"]).stem
+                    or (target, symbols[0]["size"]) != tuple(provider["parts"][".text"][:2])):
+                raise ValueError(f"Invalid MOVIE playback target: {callee}")
+            verified[callee] = dict(caller=caller, offset=offset, target=target)
+    return verified
 
 
 def include_overlay_callers(main, overlay):
-    """Credit MAIN callers only in the image that verifies their actual callee."""
+    """Credit MAIN callers only in the image that verifies all actual callees."""
     target = overlay["target"]
-    caller, callee = REVERSE_CALLS[target]
     for name in overlay["reverse_main"]:
         unit = main["objects_by_name"][name]
-        if (name != caller or name not in overlay["support_objects"] or name in main["closed_objects"]
+        callees = REVERSE_CALLS[target].get(name)
+        if (not callees or name not in overlay["support_objects"] or name in main["closed_objects"]
                 or unit["parts"] != overlay["objects_by_name"][name]["parts"]
-                or callee not in overlay["closed_objects"]
-                or unit["references"][callee] != overlay["objects_by_name"][callee]["definitions"][callee]):
+                or any(callee not in overlay["closed_objects"]
+                       or unit["references"][callee] != overlay["objects_by_name"][callee]["definitions"][callee]
+                       for callee in callees)):
             raise ValueError(f"Invalid {target} reverse dependency: {name}")
         main["closed_objects"].append(name)
         for key, (_, size, _) in unit["parts"].items():
@@ -2369,7 +2454,7 @@ if __name__ == "__main__":
             phase = perf_counter()
             reverse = []
             if target in REVERSE_CALLS and args.target == "ALL":
-                reverse = [u for u in main_run[2] if u.name == REVERSE_CALLS[target][0]]
+                reverse = [u for u in main_run[2] if u.name in REVERSE_CALLS[target]]
             overlay_run = run(target, main_link, reverse)
             print(f"{target}: {perf_counter() - phase:.1f}s", flush=True)
             result, linked = overlay_run[:2]

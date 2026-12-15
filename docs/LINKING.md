@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 619,892 / 834,720 | 100,390 / 106,598 |
+| MAIN | 620,524 / 834,720 | 100,390 / 106,598 |
 | Overlays | 112,848 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,672 of 3,422 report units) | 732,740 / 1,122,220 | 115,414 / 226,127 |
+| Overall (2,674 of 3,422 report units) | 733,372 / 1,122,220 | 115,414 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,15 +33,15 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## MAIN
 
-**2,111/2,530 objects (83.4%)** link across separate fixed-address images.
-The distinct MAIN sections match 721,206 bytes on both discs: 619,988 `.text`,
+**2,113/2,530 objects (83.5%)** link across separate fixed-address images.
+The distinct MAIN sections match 721,838 bytes on both discs including 620,620 `.text`,
 85,000 `.data`, 14,133 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 1,887 (81.8%) link: 1,745 functions
+Of the original 2,306 object slots, 1,889 (81.9%) link. These include 1,747 functions
 and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
@@ -56,7 +56,7 @@ The original base label does not establish camera storage.
 return delay slot of `iEGSDisplayAnimateFromStream`. The symbol at +608
 leaves the 612-byte allocation unchanged and adds no data credit.
 
-MAIN alone links 2,102 objects. Seven more functions (1,904 bytes)
+MAIN alone links 2,104 objects. Seven more functions (1,904 bytes)
 link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
 and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
 qualify as a reference to that string.
@@ -93,9 +93,13 @@ switch complete two additional data units.
 
 The camera switch's verified 20-byte extent lets the neighboring 144-byte
 `MainRdata_80109480` link intact. The CAS sequence pointers support callers
-without completing the parent callback tables. The display subdivision
-array at `0x80121340` remains unresolved: a 32-byte stride and the distance
-to the next allocation do not establish its count.
+without completing the parent callback tables. The assembly producer
+`EGSDisplaySortSector` checks the count against 95 before indexing
+`0x80121340` with a 32-byte stride. It increments the count and writes
+through byte 31. The reset and both reader loads use the same GP-relative
+counter. These 95 records support `sf_func_80013E9C` and
+`EGSDisplayFogSort` (632 bytes total), leaving
+32 unclaimed bytes before `gDamagePolys`. The BSS earns no data credit.
 
 `gameSysTable[1]` points to INIT's `InitFunction_0A790`, which calls
 `SysPostMessage`. The joint link can resolve circular references, but
@@ -326,8 +330,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 345 unresolved names,
-14 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 344 unresolved names,
+13 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The display uses ten draw-area packets, ten offsets and ten centers for
 five cameras across two buffers. The two eight-byte gaps remain unclaimed.
 `EGSDeviceRender` wraps the frame tick index at 100.
@@ -408,7 +412,11 @@ and `OBJ_SNOW_0774`. `PlayerInit` stores indices 1 through 3 into the
 three grenade object and frame slots with a -4 addend. The pickup message
 base is the shared queue minus 0x424. Neither biased base is a new record.
 `iSysStartMovie` passes the static chunk boundary to `MovieOpen`, not a
-TITLE string. Its MOVIE calls and the `SysPostMessage` cycle remain open.
+TITLE string. In the MOVIE link, `playback_calls` verifies three calls
+from `iSysStartMovie` and the call to `MovieClose` from `SysStopMovie`.
+All four JAL instructions and source relocations resolve to the selected
+MOVIE functions. Both MAIN callers remain blocked by the
+`SysPostMessage` cycle, so neither caller earns credit.
 
 MENU's two compiled objective records retain 64 bytes of callbacks.
 They support `menu_05C94` and `iSetupParameters` (1,252 code bytes)
@@ -550,10 +558,10 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2111 | 721206 | 345 | 0 | 39 |
+| MAIN | 2530 | 2113 | 721838 | 344 | 0 | 39 |
 | INIT | 175 | 151 | 48234 | 69 | 0 | 0 |
 | MENU | 109 | 45 | 8960 | 127 | 0 | 7 |
-| MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
+| MOVIE | 80 | 78 | 21268 | 15 | 0 | 1 |
 | TITLE | 156 | 58 | 12976 | 87 | 0 | 6 |
 
 ## Reproduce the audit
