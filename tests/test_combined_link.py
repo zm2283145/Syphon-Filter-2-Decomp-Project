@@ -47,6 +47,18 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "loader references"):
             combined.loader_symbols("INIT", {}, bounds)
 
+    def test_init_globals_require_unique_references_and_correct_main_neighbors(self):
+        uses = {"gCASActionData": {100}, "gCASAnimData": {104},
+                "npcVisibilityDistance": {200}, "D_8011F870": {204}, "D_8011F874": {208},
+                "msggameDamageSenderID": {212}, "generatedIDTick": {300}, "D_8011F89C": {304},
+                "npcGenSlotInc": {308}, "gVRAMMap": {400}, "gTexturePageMap": {1456},
+                "terrainHogName": {1520}, "D_80136BB4": {1560}, "gStreamReqs": {1600}}
+        combined.verify_init_globals(uses)
+        for name, addresses in uses.items():
+            for bad in (set(), {None}, {next(iter(addresses)) + 4}, addresses | {0}):
+                with self.subTest(name=name, bad=bad), self.assertRaises(ValueError):
+                    combined.verify_init_globals(uses | {name: bad})
+
     def test_menu_storage_requires_active_internal_anchors_and_both_suffixes(self):
         uses = {"MenuSource_8014B128": {0}, "mSelectionRect": {0x90},
                 "mPrevMenuModes": {0x260}, "mMenuStringTable": {0x3b0}}

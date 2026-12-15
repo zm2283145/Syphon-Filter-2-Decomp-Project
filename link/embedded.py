@@ -63,6 +63,35 @@ def efx_counter_reference(directory):
     return efx_banks.COUNTER, unit.references[efx_banks.COUNTER]
 
 
+def para_list_references(directory):
+    """Read both absolute MAIN list heads from the four OBJ_PARA consumers."""
+    filename = "BNR/OBJ_PARA.BNR"
+    scope, = [s for s in mission_scopes() if s["file"] == filename]
+    retail = read_module(scope)
+    idle, active = "D_8011F644", "D_8011F67C"
+    accesses = (
+        mission_storage.Access("OBJ_PARA_01BC", active, 0x1BC, (0x3C018012, 0xAC20F67C)),
+        mission_storage.Access("OBJ_PARA_01BC", idle, 0x1C4, (0x3C018012, 0xAC20F644)),
+        mission_storage.Access("OBJ_PARA_01D4", idle, 0x230, (0x3C048012, 0x2484F644)),
+        mission_storage.Access("OBJ_PARA_1B74", idle, 0x1BA8, (0x3C048012, 0x8C84F644)),
+        mission_storage.Access("OBJ_PARA_1B74", idle, 0x1C58, (0x3C048012, 0x2484F644)),
+        mission_storage.Access("OBJ_PARA_1B74", active, 0x1C6C, (0x3C048012, 0x2484F67C)),
+        mission_storage.Access("OBJ_PARA_1F8C", active, 0x1F9C, (0x3C118012, 0x2631F67C)),
+        mission_storage.Access("OBJ_PARA_1F8C", idle, 0x1FC8, (0x3C048012, 0x2484F644)),
+    )
+    owners = {access.owner for access in accesses}
+    rows = [r for r in combined.config("mission_overlay_functions")["functions"]
+            if r["target_file"] == filename and r["name"] in owners]
+    if len(rows) != len(owners) or {r["name"] for r in rows} != owners:
+        raise ValueError("Incomplete OBJ_PARA list consumers")
+    units = [u for u, _ in inputs(scope, [], rows, [], directory, retail)]
+    reset, = [u for u in units if u.name == "OBJ_PARA_01BC"]
+    addresses = {symbol: reset.references[symbol] for symbol in (idle, active)}
+    fields = {symbol: (address - retail.base, 4) for symbol, address in addresses.items()}
+    mission_storage.verify_accesses(filename, retail.images, retail.base, units, fields, accesses)
+    return addresses
+
+
 def relocation_kinds(path):
     return Counter(info & 255
                    for sec in combined.read_elf(path)["sections"]

@@ -77,6 +77,23 @@ class Unit:
     padding: int
 
 
+def verify_init_globals(uses):
+    """Check active INIT references against the surrounding MAIN allocations."""
+    def check(origin, offsets):
+        if len(uses[origin]) != 1 or None in uses[origin]:
+            raise ValueError(f"Invalid MAIN anchor: {origin}")
+        base, = uses[origin]
+        for symbol, offset in offsets.items():
+            if uses[symbol] != {base + offset}:
+                raise ValueError(f"Inconsistent INIT storage: {symbol}")
+
+    check("gCASActionData", {"gCASAnimData": 4})
+    check("npcVisibilityDistance", {"D_8011F870": 4, "D_8011F874": 8, "msggameDamageSenderID": 12})
+    check("generatedIDTick", {"D_8011F89C": 4, "npcGenSlotInc": 8})
+    check("gTexturePageMap", {"gVRAMMap": -2 * 33 * 16, "terrainHogName": 64,
+                              "D_80136BB4": 64 + 40, "gStreamReqs": 64 + 80})
+
+
 def shared_level_references(directory, uses):
     """Only active INIT and TITLE relocations can anchor these MAIN fields."""
     fields = {"D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
@@ -89,7 +106,8 @@ def shared_level_references(directory, uses):
               "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8", "flightState",
               "D_8011F560", "D_8011F568", "D_8011F5A4", "gLevelSpecificFinishGobjInitCallback",
               "D_8012A16C", "D_8011F9E8", "gModelHogs", "gModelHeaders", "D_8013BF04", "D_8013BF10",
-              "gNPCGrenadeFrame", "gNPCGrenadeGobj", "extraObject", "skinResources"}
+              "gNPCGrenadeFrame", "gNPCGrenadeGobj", "extraObject", "skinResources",
+              "gCASAnimData", "D_8011F870", "D_8011F874", "D_8011F89C", "terrainHogName", "D_80136BB4"}
     title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
     for row in config("overlay_functions")["functions"]:
@@ -102,6 +120,7 @@ def shared_level_references(directory, uses):
         unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), base)
         for symbol in wanted.intersection(unit.references):
             uses[symbol].add(unit.references[symbol])
+    verify_init_globals(uses)
     grenades, = uses["gNPCGrenadeGobj"]
     skins, = uses["skinResources"]
     if (uses["gNPCGrenadeFrame"] != {grenades + 0x78} or uses["InitBytes_8012B0BC"] != {grenades + 0x84}
@@ -221,6 +240,13 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         import embedded
         counter, address = embedded.efx_counter_reference(directory)
         uses[counter].add(address)
+        lists = embedded.para_list_references(directory)
+        if (uses["gMissionFailed"] != {lists["D_8011F644"] - 4}
+                or uses["gNightVisionGobjID"] != {lists["D_8011F644"] + 4}
+                or uses["gTerrSector"] != {lists["D_8011F67C"] + 4}):
+            raise ValueError("Inconsistent MAIN parachute list locations")
+        for symbol, address in lists.items():
+            uses[symbol].add(address)
         header, = uses["levelLoadHeader"]
         origin, = uses["D_8011FA4C"]
         if (uses["objActivationList"] != {header - 8} or uses["gameObjectsModelInfo"] != {header + 4}

@@ -10,6 +10,28 @@ import mission_storage
 
 
 class MissionLinkStorageTests(unittest.TestCase):
+    def test_train_shake_requires_call_and_arguments_in_each_image(self):
+        base, target = 0x8014B950, 0x80036AAC
+        owner = combined.Unit("Train2Init", None, {".text": (base, 0x6C, "")}, {},
+                              {"GameCameraShakeStart": target}, 0)
+        access = mission_storage.Access(owner.name, "mShakeInfo", 0x38, (0x3C058015, 0x24A5BC18))
+        image = bytearray(0x6C)
+        struct.pack_into("<10I", image, 0x44, 0x8C42A574, 0x2406FFFF, 0x8C430020,
+                         0x27A20020, 0xAFA20010, 0xAFA00014, 0xAFA00018, 0x8C6400E0,
+                         0x0C00DAAB, 0x24070003)
+        sec = {"name": ".rel.text", "data": struct.pack("<II", 0x64, 4)}
+        elf = {"sections": [sec], "symbols": [{"name": "GameCameraShakeStart"}]}
+        with patch.object(combined, "read_elf", return_value=elf):
+            mission_storage.verify_train_shake(owner, [image], base, access)
+            for offset in (0x48, 0x64, 0x68):
+                changed = bytearray(image)
+                changed[offset] ^= 1
+                with self.assertRaisesRegex(ValueError, "shake arguments"):
+                    mission_storage.verify_train_shake(owner, [image, changed], base, access)
+            sec["data"] = struct.pack("<II", 0x64, 2)
+            with self.assertRaisesRegex(ValueError, "call relocation"):
+                mission_storage.verify_train_shake(owner, [image], base, access)
+
     def test_module_gp_halfword_access_requires_its_original_relocation(self):
         base = 0x80180000
         image = struct.pack("<I", 0x86E20008) + bytes(8)

@@ -44,11 +44,15 @@ LAYOUTS = {
          Access("MultiPlayerDoDeath", "arenaDeadActor", 0x694, (0x3C048015, 0x8C84C9AC)),
          Access("MultiPlayerHandleDeath", "arenaDeadActor", 0xB4C, (0x3C028015, 0x8C42C9AC)))),
     "MISSION/TRAIN.OVL": (
-        "TRAIN", {"mTrainDropRetries_1C04": (0x1C04, 4)},
-        (Access("SF2Mission_TrainHeliInit", "mTrainDropRetries_1C04", 0x8A0, (0x3C018015, 0xAC20D554)),
+        "TRAIN", {"mTrainShake_1BC0": (0x1BC0, 68), "mTrainDropRetries_1C04": (0x1C04, 4)},
+        (Access("TrainInit", "mTrainShake_1BC0", 0x194, (0x3C058015, 0x24A5D510)),
+         Access("SF2Mission_TrainHeliInit", "mTrainDropRetries_1C04", 0x8A0, (0x3C018015, 0xAC20D554)),
          Access("iTrainHelicopterDrop_300", "mTrainDropRetries_1C04", 0x4A4, (0x3C028015, 0x8C42D554)),
          Access("iTrainHelicopterDrop_300", "mTrainDropRetries_1C04", 0x4B4, (0x3C018015, 0xAC22D554)),
          Access("iTrainHelicopterDrop_300", "mTrainDropRetries_1C04", 0x4E8, (0x3C018015, 0xAC20D554)))),
+    "MISSION/TRAIN2.OVL": (
+        "TRAIN2", {"mShakeInfo": (0x2C8, 68)},
+        (Access("Train2Init", "mShakeInfo", 0x20C, (0x3C058015, 0x24A5BC18)),)),
     "BNR/OBJ_RAIN.BNR": (
         "RAIN", {"OBJ_RAIN_D_0F80": (0xF80, 2), "OBJ_RAIN_D_0F88": (0xF88, 2)},
         (GpAccess("OBJ_RAIN_0140", "OBJ_RAIN_D_0F80", 0x144, 0x86E20F80),
@@ -169,6 +173,29 @@ def verify_accesses(filename, images, base, units, fields, accesses):
                 raise ValueError(f"{filename}: callback not defined in its own image")
 
 
+def verify_train_shake(unit, images, base, access):
+    """Both levels pass their own non-null record to MAIN for a sustained shake."""
+    start, size, _ = unit.parts[".text"]
+    offset = start - base
+    target = unit.references.get("GameCameraShakeStart")
+    # A1 is loaded by the relocation pair checked by verify_accesses.
+    # A2 = -1 and A3 = 3. The stack holds a vector pointer and two nulls.
+    if (not images or size < 0x6C or target is None or offset < 0
+            or target & 3 or target >> 28 != start >> 28 or access.offset != offset + 0x38
+            or any(offset + 0x6C > len(image)
+                   or struct.unpack_from("<10I", image, offset + 0x44) != (
+                       0x8C42A574, 0x2406FFFF, 0x8C430020, 0x27A20020, 0xAFA20010,
+                       0xAFA00014, 0xAFA00018, 0x8C6400E0, 0x0C000000 | (target >> 2 & 0x3FFFFFF),
+                       0x24070003) for image in images)):
+        raise ValueError(f"{unit.name}: invalid camera shake arguments")
+    elf = combined.read_elf(unit.path)
+    rel, = [s["data"] for s in elf["sections"] if s["name"] == ".rel.text"]
+    calls = [(off, info & 255) for off, info in struct.iter_unpack("<II", rel)
+             if elf["symbols"][info >> 8]["name"] == "GameCameraShakeStart"]
+    if calls != [(0x64, 4)]:
+        raise ValueError(f"{unit.name}: missing camera shake call relocation")
+
+
 def verify(filename, images, base, units):
     family, fields, accesses = LAYOUTS[filename]
     if not images or any(img[start:start + size] != bytes(size)
@@ -181,6 +208,10 @@ def verify(filename, images, base, units):
             raise ValueError(f"{filename}: view leaves its storage owner")
         views[symbol] = (start + offset, size)
     verify_accesses(filename, images, base, units, fields | views, accesses)
+    if family in ("TRAIN", "TRAIN2"):
+        first = accesses[0]
+        init, = [u for u in units if u.name == first.owner]
+        verify_train_shake(init, images, base, first)
     return family, {symbol: (base + pos, size) for symbol, (pos, size) in fields.items()}
 
 

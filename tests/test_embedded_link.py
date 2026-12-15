@@ -14,6 +14,19 @@ import mission_storage
 
 
 class EmbeddedLinkTests(unittest.TestCase):
+    def test_parachute_lists_require_both_transfer_directions(self):
+        scope = {"file": "BNR/OBJ_PARA.BNR"}
+        rows = [dict(name="OBJ_PARA_" + code, target_file=scope["file"])
+                for code in ("01BC", "01D4", "1B74", "1F8C")]
+        with patch.object(embedded, "mission_scopes", return_value=[scope]), \
+                patch.object(embedded, "read_module"), \
+                patch.object(combined, "config", return_value={"functions": rows}):
+            for absent in range(4):
+                rows[absent]["target_file"] = "BNR/OTHER.BNR"
+                with self.assertRaisesRegex(ValueError, "Incomplete OBJ_PARA"):
+                    embedded.para_list_references(None)
+                rows[absent]["target_file"] = scope["file"]
+
     def test_module_requires_every_listed_archive_placement(self):
         image = b"demo"
         row = dict(file="MISSION/EXAMPLE.OVL", input="first", file_size=4,

@@ -127,6 +127,8 @@ SfAddress masterAnimTMDs, masterAnims, gHanHogFile, gHanLvlHogFile;
 SfAddress sf_level_menu_hog_header_word, sf_level_permanent_hog_word, mShadowRequestList;
 int32_t gTrackBase, gNumSectors;
 int16_t gNightVisionGobjID;
+/* OBJ_PARA resets both pointers and moves chutes between idle and active lists. */
+SfAddress D_8011F644, D_8011F67C;
 uint32_t gNextTickAllowMsgLongText;
 uint8_t sf3_player_no_fall_flag, gDeviceDetonated, gStallFaded, gStallLoaded, gInEOLState;
 int32_t gMovieStartSector[27], gMovieEndSector[27];
@@ -168,6 +170,9 @@ int16_t pointActionMoveMode;
 uint8_t npcGrenadeLandedCheck, NPCNumActive;
 int16_t npcGrenadeThrowerID[4], generatedID;
 uint32_t generatedIDTick;
+/* NPCInit resets two independent IDs and seeds the level alert countdown. */
+int16_t D_8011F870, D_8011F874;
+uint8_t D_8011F89C;
 uint8_t D_8011F845, D_8011F8D4;
 int16_t D_8011F846, D_8011F860, D_8011F8B4, D_8011F8D8;
 /* NPCListAdd selects one of five slots; NPCInitSlot uses three distinct strides. */
@@ -318,6 +323,7 @@ int16_t generatorSlotID;
 uint32_t genData[5];
 struct { int16_t id; uint8_t hold, pad; } gSHArray[125];
 uint8_t gTexturePageMap[2][32], gVRAMMap[2][33][16];
+char terrainHogName[40], D_80136BB4[40];
 struct {
     int32_t count;
     int16_t category[8], subtype[8], song[8];
@@ -705,7 +711,7 @@ __asm__(".globl D_80133350\n.set D_80133350, mPointSrcLights + 4\n.size D_801333
         ".globl D_8013337C\n.set D_8013337C, mPointSrcLights + 48\n.size D_8013337C, 4");
 int32_t gPointSourceHMD;
 uint8_t gGabeInCamera, gUsingSndBigFire;
-SfAddress gCASActionData;
+SfAddress gCASActionData, gCASAnimData;
 
 uint32_t mMovementTeleportRequestCount;
 int32_t mMovementTeleportRequestList[4][15];

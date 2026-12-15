@@ -1,10 +1,21 @@
 /* Image-specific zero-initialized mission slots; never shared across OVLs. */
 #include <stdint.h>
 
+/* GameCameraShakeStart uses the caller's record for a negative magnitude.
+ * Its independent camera pool advances by 68 bytes. */
+struct CameraShake {
+    uint8_t active, pad[3];
+    int32_t magnitude, duration, amplitude[4];
+    uint32_t frame;
+    uint8_t ownFrame[20];
+    int32_t position[3], hasParent;
+};
+_Static_assert(sizeof(struct CameraShake) == 68, "camera shake stride");
+
 #if defined(SF_MISSION_ARENA1)
 int32_t arena1Word_8014C9A8, mRandXAFlags, mDeadGobj;
 #elif defined(SF_MISSION_COLO)
-uint32_t mColoShake[17];
+struct CameraShake mColoShake;
 uint32_t mColoSmokeState;
 #elif defined(SF_MISSION_DISCO)
 uint32_t mDiscoState_1008;
@@ -33,7 +44,10 @@ uint8_t moscow3MovedTarget;
 #elif defined(SF_MISSION_RAIN)
 int16_t OBJ_RAIN_D_0F80, OBJ_RAIN_D_0F88;
 #elif defined(SF_MISSION_TRAIN)
+struct CameraShake mTrainShake_1BC0;
 int32_t mTrainDropRetries_1C04;
+#elif defined(SF_MISSION_TRAIN2)
+struct CameraShake mShakeInfo;
 #else
 #error Select a reviewed mission storage layout
 #endif

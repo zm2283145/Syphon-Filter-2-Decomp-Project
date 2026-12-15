@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 619,892 / 834,720 | 100,390 / 106,598 |
-| Overlays | 110,944 / 287,500 | 15,024 / 22,197 |
+| Overlays | 112,612 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,663 of 3,422 report units) | 730,836 / 1,122,220 | 115,414 / 226,127 |
+| Overall (2,670 of 3,422 report units) | 732,504 / 1,122,220 | 115,414 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -326,8 +326,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 346 unresolved names,
-15 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 345 unresolved names,
+14 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The display uses ten draw-area packets, ten offsets and ten centers for
 five cameras across two buffers. The two eight-byte gaps remain unclaimed.
 `EGSDeviceRender` wraps the frame tick index at 100.
@@ -365,21 +365,34 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**524/855 objects (61.3%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 329 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) add 195 of 335 objects,
-not 195 additional links on the original denominator.
+**531/855 objects (62.1%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 332 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) add 199 of 335 objects,
+not 199 additional links on the original denominator.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MISSION | 22/22 | 43 | 101/145 | 13200 | 5704 |
-| BNR | 23/38 | 219 | 94/190 | 19516 | 1992 |
+| MISSION | 22/22 | 43 | 103/145 | 13676 | 5704 |
+| BNR | 23/38 | 219 | 96/190 | 19676 | 1992 |
 
-One object also supplies a complete switch table, giving 196 distinct
+One object also supplies a complete switch table, giving 200 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 45 complete modules.
+
+The two `OBJ_PARA` list routines link 160 code bytes once across COLO and
+WRECK. Eight HI/LO pairs in the reset, initialization and two transfer
+routines identify four-byte MAIN list heads at `0x8011F644` and `0x8011F67C`.
+Only reset and initialization join the link. Both transfers still require
+`SysPostMessage`.
+
+The two train initializers link 476 code bytes in separate mission images.
+Both pass a pointer in `a1` to MAIN's `GameCameraShakeStart` at function
+offset +0x64 with magnitude -1 and duration 3. The camera pool and the
+last field at +64 establish the 68-byte record. TRAIN's record at +0x1BC0
+ends at the retry counter. TRAIN2's record at +0x2C8 ends at +0x30C,
+leaving four unclaimed bytes before the sector fill. Neither adds data credit.
 
 `OBJ_EFX` links separately against LABS1 and SLUMS2 but contributes 596
 bytes once. MAIN's flashlight and weather storage also close `OBJ_LROT_0000`
@@ -398,7 +411,7 @@ The animation root at +12 belongs to the same 40-byte record. TITLE's
 21 level entries share storage with the tally labels, and the tally
 declaration retains six relocations, including the arena name table.
 
-**329/520 objects (63.3%)** link across four independent shared-overlay
+**332/520 objects (63.8%)** link across four independent shared-overlay
 subsets. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 These views add no storage or data credit.
@@ -407,6 +420,14 @@ TITLE clears 1,392 bytes each for 29 border packets and 58 border lines,
 then 1,128 bytes for 47 grid lines. These buffers end at the movie timer.
 Their word fields support four screen animations and `AnimateTitleMode`
 (2,988 code bytes).
+
+Three more INIT routines link 1,032 code bytes. `CASInitOnceOnly` writes
+and reads the animation pointer following the action pointer. `NPCInit`
+resets two halfword IDs between the visibility distance and damage sender,
+then writes the countdown byte that MAIN decrements. `init_09CB0` counts
+the two VRAM files through the halfword at `D_8011F1DC + 4`. Its filename
+buffer follows the terrain filename buffer. The two 40-byte buffers lie
+between the end of the texture page map and the stream request pool.
 
 Five INIT functions (3,664 bytes) use MAIN's world-loader state, level
 completion callback slot and camera fields. The scrim setup writes 13
@@ -521,9 +542,9 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2111 | 721206 | 346 | 0 | 39 |
-| INIT | 175 | 148 | 47202 | 76 | 0 | 0 |
-| MENU | 109 | 45 | 8960 | 128 | 0 | 7 |
+| MAIN | 2530 | 2111 | 721206 | 345 | 0 | 39 |
+| INIT | 175 | 151 | 48234 | 69 | 0 | 0 |
+| MENU | 109 | 45 | 8960 | 127 | 0 | 7 |
 | MOVIE | 80 | 78 | 21268 | 9 | 0 | 1 |
 | TITLE | 156 | 58 | 12976 | 87 | 0 | 6 |
 
