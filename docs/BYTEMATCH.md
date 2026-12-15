@@ -15,7 +15,7 @@ Disc 1 and Disc 2.
 ## US link views
 
 The default US report includes every native unit regardless of link status.
-The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL)
+The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL)
 also includes 26 interpreted scripts (97,332 bytes). These are views
 of the same US build. Never add their totals. Before the split, the
 default included scripts and showed 128,795 / 226,127 data bytes linked.
@@ -27,7 +27,7 @@ checks the independent script manifest and removes exactly those units
 and the scripts category from a copy for upload. It preserves all
 code, every unlinked native unit and the linked data numerator.
 
-The [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MODULES)
+The [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MODULES)
 groups native units by full `src/` path. SDK inventory rows and units
 without a game source path stay separate. Each tile retains its functions
 and sums linked bytes, but counts as complete only if every member links.

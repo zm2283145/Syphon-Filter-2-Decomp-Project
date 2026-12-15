@@ -42,9 +42,9 @@ to find a routine by its old address.
 
 ## US linking
 
-Open the [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MODULES)
+Open the [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MODULES)
 for larger tiles grouped by source file. Select a tile to see its functions.
-The [detailed map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
+The [detailed map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MAIN)
 keeps individual allocations and all filters.
 
 **100% of the main executable code and 100% of native data link** across
@@ -58,10 +58,10 @@ of each file.
 | [Overlay code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=overlay_code) | 284,500 / 287,500 | 98.96% | 100% |
 | [All tracked code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 1,119,220 / 1,122,220 | 99.73% | 100% |
 | [Native data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) | 128,795 / 128,795 | 100% | 100% |
-| [All retail data including scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL) | — | N/A | 100% |
+| [All retail data including scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL) | — | N/A | 100% |
 
-The default report tracks the native link. The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL) keeps all 226,127 data bytes.
-The [26 interpreted scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL&category=level_scripts) account for the
+The default report tracks the native link. The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL) keeps all 226,127 data bytes.
+The [26 interpreted scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL?category=level_scripts) account for the
 97,332 bytecode bytes. They assemble exactly and run through the
 game's interpreter.
 
