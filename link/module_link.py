@@ -9,11 +9,13 @@ import combined as c
 import embedded
 import fnpc
 import overlay_link
+import para_module
 import timer_modules
 from vehicle_link import pack_resident, require_gp
 
 
 MODULES = {
+    para_module.FILE: (para_module.qualify, para_module.ROOTS),
     "BNR/OBJ_SCAM.BNR": (camera_module.qualify, {"OBJ_SCAM_0000"}),
     "BNR/OBJ_IMAG.BNR": (camera_module.qualify, {"OBJ_IMAG_0000"}),
     "BNR/OBJ_FNPC.BNR": (fnpc.qualify, {fnpc.ROOT}),

@@ -102,6 +102,17 @@ uint8_t D_8011F6CC;
 uint8_t (*volatile targetFilter)(int16_t);
 struct { int16_t id, pad; uint32_t time; } mTargetTimerList[8];
 uint32_t mFlashlightData[17];
+struct {
+    uint8_t active, pad[3];
+    int32_t magnitude, duration, amplitude[4];
+    SfAddress frame;
+    uint8_t ownFrame[20];
+    int32_t position[3], hasParent;
+} D_8012C8C4;
+_Static_assert(sizeof(D_8012C8C4) == 68, "catwalk shake stride");
+int32_t D_8011F66C;
+int16_t D_8011F678;
+uint8_t D_8011F6A8;
 int32_t rightHitMinCos, leftHitMinCos, frontHitMinCos, backHitMinCos;
 uint32_t losSortedCount, losHitCount, losSectorHitCount, losWindowCount;
 SfLosHitRec losHitArray[20], *losHitsSorted[20], *losBlocker, *losWindowHits[7];

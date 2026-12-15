@@ -8,6 +8,9 @@ import combined as c
 
 BASE = 0x80180000
 INIT_CALLS = {
+    "OBJ_CAT_0000": (0x358, "FALLINGObjInit"),
+    "OBJ_LDET_0000": (0x1A4, "VIRTUALObjInit"),
+    "OBJ_INTR_0000": (0xD3C, "INTERACTObjInit"),
     "OBJ_DOOR_0000": (0x720, "DOORObjInit"),
     "OBJ_DORP_0000": (0x86C, "DOORObjInit"),
     "OBJ_EFX4_0000": (0x144, "EFFECTS4ObjInit"),
@@ -28,7 +31,7 @@ INIT_CALLS = {
 }
 MODULES = tuple(f"BNR/OBJ_{name}.BNR" for name in (
     "CAT", "DOOR", "DORP", "EFX4", "ELEF", "ELEV", "FIRE", "GEN", "GLSS", "HELI", "INTR",
-    "LIT", "NVIS", "NVNS", "PARA", "PART", "PATH", "PROP", "ROT", "SCAM", "SND", "SWIT", "TGT", "VEH"))
+    "LIT", "NVIS", "NVNS", "PARA", "PART", "PATH", "PROP", "ROT", "SCAM", "SND", "SWIT", "TGT", "VEH", "LDET"))
 
 
 IMAGES = (*MODULES, "BNR/OBJ_FNPC.BNR", "BNR/OBJ_SNKF.BNR", "BNR/OBJ_IMAG.BNR")
@@ -53,13 +56,15 @@ def verify_call(unit, symbol, provider, retail, *, extra=None):
         raise ValueError(f"Invalid BNR initialization relocation: {unit.name}")
 
 
-def qualify(directory, banks, selected, tags):
+def qualify(directory, banks, selected, tags, levels):
     """Resolve each local graph in isolation before adding its copied objects."""
     import embedded
     if banks.keys() != set(MODULES):
         raise ValueError("Incomplete BNR image inventory")
     providers = [u for u in selected if tags[u.name] in ("MAIN", "INIT")]
-    public = {symbol: u for u in providers for symbol in u.definitions}
+    arena, = [u for u in selected if u.name == "MultiPlayerWpnSnd" and tags[u.name] == "ARENA1"]
+    import level_modules
+    level_modules.verify_interact(banks["BNR/OBJ_INTR.BNR"], levels, arena)
     imports = set()
     for bank in MODULES:
         report, retail, units = banks[bank]
@@ -68,7 +73,9 @@ def qualify(directory, banks, selected, tags):
                 or any(c.digest(img) != report["retail_sha256"] for img in retail.images)):
             raise ValueError(f"Invalid BNR bank {bank}")
         available = [u for u in units if 7 not in embedded.relocation_kinds(u.path)]
-        owners, duplicates, conflicts, aliases, missing = c.resolve(available + providers)
+        pool = providers + ([arena] if bank == "BNR/OBJ_INTR.BNR" else [])
+        public = {symbol: u for u in pool for symbol in u.definitions}
+        owners, duplicates, conflicts, aliases, missing = c.resolve(available + pool)
         if duplicates:
             raise ValueError(f"Ambiguous BNR owners: {duplicates}")
         active = {u.name: u for u in available}
@@ -111,6 +118,9 @@ def qualify(directory, banks, selected, tags):
                 if dest in public and tags[public[dest].name] == "INIT":
                     verify_call(u, s, public[dest], retail)
                     imports.add((n, "INIT", dest))
+                if dest == arena.name:
+                    if (n, s) != ("OBJ_INTR_0000", "func_8014C8A4"):
+                        raise ValueError("Unexpected BNR arena alias")
                 if dest != s:
                     changes[s] = dest
             if changes:
@@ -125,7 +135,7 @@ def qualify(directory, banks, selected, tags):
     all_names = Counter(s for u in selected for s in u.definitions)
     if any(count != 1 for count in all_names.values()):
         raise ValueError("Ambiguous BNR definitions in shared ELF")
-    return imports
+    return imports | {("OBJ_INTR_0000", "ARENA1", "MultiPlayerWpnSnd")}
 
 
 def project(bank, context, selected, tags):

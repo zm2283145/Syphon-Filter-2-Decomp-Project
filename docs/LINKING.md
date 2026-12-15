@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 834,720 / 834,720 | 106,598 / 106,598 |
-| Overlays | 260,996 / 287,500 | 22,197 / 22,197 |
+| Overlays | 271,864 / 287,500 | 22,197 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,369 of 3,422 report units) | 1,095,716 / 1,122,220 | 128,795 / 226,127 |
+| Overall (3,378 of 3,422 report units) | 1,106,584 / 1,122,220 | 128,795 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,8 +33,8 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 3,303 objects
-from MAIN, INIT, MENU, MOVIE, TITLE, 22 missions and 24 BNR modules. The build checks
+The private `local/build/combined/SHARED/closed.elf` links 3,311 objects
+from MAIN, INIT, MENU, MOVIE, TITLE, 22 missions and 25 BNR modules. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
 mode records retain their source relocations. A direct call to a mission
@@ -484,40 +484,48 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**824/855 objects (96.4%)** link across shared overlays, missions and BNRs.
+**833/855 objects (97.4%)** link across shared overlays, missions and BNRs.
 The original 520-object inventory has 516 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 308 of the other 335 objects.
+[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 317 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MISSION | 22/22 | 43 | 145/145 | 35872 | 5704 |
-| BNR | 37/38 | 219 | 163/190 | 67776 | 1992 |
+| BNR | 38/38 | 219 | 172/190 | 78644 | 1992 |
 
-One object also supplies a complete switch table, giving 309 distinct
+One object also supplies a complete switch table, giving 318 distinct
 report units. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. An included section alone does not complete a module.
 
-The shared ELF adds 54 routines (31,160 code bytes) from 24 BNRs
-across 160 placements, including US `OBJ_SND_0000`. Each module
+The shared ELF adds 59 routines (36,468 code bytes) from 25 BNRs
+across 162 placements, including US `OBJ_SND_0000`. Each module
 has a separate file range. Its local graph can use its own definitions
-and real MAIN providers. Seventeen calls to INIT also require the exact
+and real MAIN providers. Twenty calls to INIT also require the exact
 caller, JAL offset, original source relocation and complete linked
 function. No mission or neighboring BNR supplies a coincident target.
 None of these additional graphs contains a module GP relocation.
 The audit keeps the primary, separate and shared proofs distinct.
 The primary unresolved lists still describe each original link.
 
-The FNPC, ELEF, SNKF, SCAM and IMAG dispatchers need a second relocation stage.
+The catwalk module supplies a non-null 68-byte shake record just before
+the flashlight record. The light detector sets and reads a 32-bit limit,
+a 16-bit object ID and a one-byte state. Both modules and the interaction
+dispatcher call the actual INIT providers. INTR's guarded sound call is
+dormant in all ten campaign placements. The static proof uses the ARENA1
+sound function and verifies the multiplayer test, its branch and the call.
+Together these modules add 5,308 code bytes.
+
+The FNPC, ELEF, SNKF, SCAM, IMAG and PARA dispatchers need a second relocation stage.
 For each module, the linker preserves the already verified MAIN and
 overlay sections, then resolves the module's own GP-relative operands
 against its nominal base. The runtime instructions use the module base
 in `s7` loaded by `__relocDispatch`. Both GP values, every referenced
-symbol and all 4,074 original sections must survive a second comparison.
+symbol and all 4,086 original sections must survive a second comparison.
 Using MAIN's GP for the new operands fails the relocation range checks.
 
-Nine new roots add 13,732 code bytes. FNPC appears in HWAY and GULAG2.
+Thirteen roots add 19,292 code bytes. FNPC appears in HWAY and GULAG2.
 Neither single-player placement executes the guarded ARENA1 sound call.
 Its static target remains the real ARENA1 function. The five local FNPC
 arrays occupy a 1,712-byte zero-filled tail used only for support.
@@ -526,6 +534,12 @@ The SNKF message is a field of the existing string declaration and
 receives no additional credit. SCAM uses two local branches to its
 secondary function. IMAG stores six halfwords of texture information.
 Each module links its own storage and initialization calls.
+
+Four PARA routines in COLO and WRECK contribute 5,560 of those bytes.
+The last vector load reads two words beyond the original 72-byte data
+unit. An independent 80-byte declaration covers that access and agrees
+with the existing source for the entire shared prefix. The additional
+eight bytes and the four previously linked helpers earn no new credit.
 
 Two modules each have an independent partial ELF with its own `_gp`.
 `OBJ_PARA_20F4` (172 bytes) copies four words from S7 +0x2A88, a

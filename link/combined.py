@@ -357,6 +357,8 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             uses[symbol].add(address)
         counter, address = embedded.efx_counter_reference(directory)
         uses[counter].add(address)
+        import level_modules
+        level_modules.references(directory, uses)
         lists = embedded.para_list_references(directory)
         if (uses["gMissionFailed"] != {lists["D_8011F644"] - 4}
                 or uses["gNightVisionGobjID"] != {lists["D_8011F644"] + 4}
@@ -2320,6 +2322,8 @@ def run(target, main_link=None, reverse=(), originals=None):
         runtime = runtime_storage(directory, units)
         import frame_storage
         frame_storage.verify(units, runtime, images, base)
+        import level_modules
+        level_modules.verify_shake(images, base, units)
         verify_subdivisions(units, runtime, images, base)
         verify_cas_flash(units, runtime, images, base)
         verify_fog_field(units, runtime, images, base)

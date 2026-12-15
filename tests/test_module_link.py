@@ -8,12 +8,37 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
 import combined as c
 import fnpc
+import level_modules
 import module_link
+import shared_title
 import overlay_link
 import timer_modules as timers
 
 
 class ModuleTests(unittest.TestCase):
+    def test_interaction_import_requires_the_arena_bank_and_dispatcher(self):
+        owner = SimpleNamespace(name="MultiPlayerWpnSnd")
+        bank = "BNR/OBJ_INTR.BNR"
+        allowed = shared_title.allowed
+        self.assertTrue(allowed(bank, "ARENA1", "OBJ_INTR_0000", owner.name, owner))
+        for origin, dest, caller in ((bank, "HWAY", "OBJ_INTR_0000"), (bank, "ARENA1", "OBJ_INTR_0D74"),
+                                     ("BNR/OBJ_CAT.BNR", "ARENA1", "OBJ_CAT_0000")):
+            self.assertFalse(allowed(origin, dest, caller, owner.name, owner))
+
+    def test_shake_requires_caller_record_and_extent_in_both_images(self):
+        base = 0x8000F800
+        data = bytearray(0x27438)
+        unit = SimpleNamespace(name="GameCameraShakeStart", parts={".text": (base + 0x272AC, 396, None)})
+        struct.pack_into("<4I", data, 0x272F4, 0x10A00005, 0x00008021, 0x0800DAD7, 0x00A08021)
+        struct.pack_into("<5I", data, 0x27358, 0x24A50044, 0x24020001, 0xA2020000, 0xAE060004, 0xAE070008)
+        struct.pack_into("<I", data, 0x273A4, 0x8E020040)
+        level_modules.verify_shake([data, data], base, [unit])
+        for pos in (0x272F4, 0x27358, 0x273A4):
+            bad = bytearray(data)
+            bad[pos] ^= 1
+            with self.assertRaisesRegex(ValueError, "BNR evidence"):
+                level_modules.verify_shake([data, bad], base, [unit])
+
     def test_main_gp_is_not_module_base(self):
         for bank in module_link.MODULES:
             with self.assertRaisesRegex(ValueError, "outside"):

@@ -284,6 +284,8 @@ def level_table(original, levels, missions):
 def allowed(src, dst, user, export, owner):
     if src == dst or dst == "MAIN":
         return True
+    if src == "BNR/OBJ_INTR.BNR" and dst == "ARENA1":
+        return user == "OBJ_INTR_0000" and owner.name == export == "MultiPlayerWpnSnd"
     if src in bnr_banks.MODULES:
         return dst == "INIT" and owner.name == export and bnr_banks.INIT_CALLS.get(user, (None, None))[1] == export
     if src == "INIT" and dst in overlay_link.BANKS[1:]:
@@ -518,7 +520,7 @@ def joint_link(runs, witnesses, calls, bnrs):
     primary = {k: v for k, v in bnrs.items() if k in bnr_banks.MODULES}
     if bnrs.keys() != set(bnr_banks.MODULES) | module_link.MODULES.keys():
         raise ValueError("Unexpected BNR inventories")
-    init_edges = bnr_banks.qualify(directory, primary, selected, tags)
+    init_edges = bnr_banks.qualify(directory, primary, selected, tags, witnesses["levels"])
     status, expected = overlay_link.link(directory, selected, aliases, "closed", tags)
     if status:
         raise ValueError(f"Shared link failed: {directory / 'closed.log'}")
