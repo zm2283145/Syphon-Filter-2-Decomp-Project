@@ -133,8 +133,9 @@ python3 regional/regional.py --ci --build pal-e-1.0 --build pal-e-1.1
 All nine PAL releases link every tracked native data allocation and all
 but four inherited `OBJ_SCEN` functions (3,000 bytes per release). The
 [English linker](../link/english_pal.py) and [localized entry point](../link/localized_pal.py)
-check each release against its own disc pair. These local audits do not
-update ByteMatch or run in regional CI. Use the matching compiler setup,
+check each release against its own disc pair. The audits run locally.
+Manual regional CI publishes their [verified link results](BYTEMATCH.md#native-link-scope)
+without requiring disc images. Use the matching compiler setup,
 PsyQ 4.4 libraries, the three PsyQ 4.5 libraries for SDK tags (`LIBC.LIB`,
 `LIBGTE.LIB`, `LIBAPI.LIB` under `local/inputs/psyq45/LIB` or
 `SF_PSYQ45_LIB`) and both original BIN images per revision as above.

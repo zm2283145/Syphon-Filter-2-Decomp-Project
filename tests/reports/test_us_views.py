@@ -7,9 +7,40 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / d) for d in ("tools", "link")]
 import bytematch
 import completion
+import publish_report
 
 
 class USViewTests(unittest.TestCase):
+    def test_eligible_view_keeps_new_link_failures_in_the_denominator(self):
+        report = json.loads((ROOT / "config/progress/SCUS_944.51_MAIN/report.json").read_bytes())
+        names = {u["name"] for u in report["units"] if u["metadata"].get("complete")}
+        completion.apply(report, names - {"OBJ_SCEN_05A0"})
+        publish_report.add_views(report)
+        view = report["categories"][0]
+        self.assertNotIn("100% linked", view["name"])
+        self.assertEqual(view["measures"]["total_code"], "1119220")
+        self.assertEqual(view["measures"]["complete_code"], "1119188")
+        self.assertEqual(view["measures"]["total_data"], "128795")
+
+    def test_pal_receipt_cannot_swap_equal_size_providers(self):
+        units = [dict(name=n, metadata=dict(progress_categories=["main_code"]),
+                      measures=dict(total_code="4", total_functions=1, matched_code="4"))
+                 for n in ("first", "second")]
+        proof = dict(linked_runs=[[1, 2]], **publish_report.summary(units[:1]))
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            publish_report.apply_receipt(dict(units=units), proof)
+
+    def test_movie_callback_is_not_credited_from_main_or_partial_data(self):
+        units = [dict(name="MovieSDK_MemCardCallback", metadata=dict(progress_categories=["movie_sdk"]),
+                      measures=dict(total_code="16")),
+                 dict(name="RegionalOverlayScope_table", metadata=dict(progress_categories=["overlay_data"]),
+                      measures=dict(total_data="12"))]
+        audit = dict(groups={"SHARED": dict(linked=["MemCardCallback"], rejected=[])}, linked_data={"table": 12})
+        self.assertEqual(publish_report.audited_indices(units, audit), [1])
+        audit["linked_data"]["table"] = 8
+        with self.assertRaisesRegex(ValueError, "Partial"):
+            publish_report.audited_indices(units, audit)
+
     def test_legacy_view_is_fixed_by_owner_and_size(self):
         categories = ["overlays", "overlay_obj_scen", "overlay_code"]
         for name, length in (("OBJ_SCEN_0000", 912), ("OBJ_SCEN_0390", 464),

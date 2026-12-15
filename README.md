@@ -16,6 +16,20 @@ for each release. The [joint links for all nine PAL builds](docs/REGIONAL_VERSIO
 cover all tracked native data and every function except the same four
 inherited scenery routines as the US build.
 
+Open **Nonlegacy** in the ByteMatch unit map to see eligible native code,
+functions and data. The full totals still include the four matched but
+unlinked scenery routines (3,000 bytes). PAL totals also include interpreted
+scripts, which are not native link inputs.
+
+| ByteMatch native link scope | v1.0 | v1.1 |
+| --- | --- | --- |
+| US | [US](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MAIN?category=native_nonlegacy) | |
+| English PAL | [English](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_MAIN?category=native_nonlegacy) | [English](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_REV1_MAIN?category=native_nonlegacy) |
+| French | [French](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_MAIN?category=native_nonlegacy) | [French](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_REV1_MAIN?category=native_nonlegacy) |
+| German | [German](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.87_MAIN?category=native_nonlegacy) | |
+| Italian | [Italian](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_MAIN?category=native_nonlegacy) | [Italian](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_REV1_MAIN?category=native_nonlegacy) |
+| Spanish | [Spanish](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_MAIN?category=native_nonlegacy) | [Spanish](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_REV1_MAIN?category=native_nonlegacy) |
+
 ## Source layout
 
 Start in [src](src) for the game itself. The **163 C modules** below

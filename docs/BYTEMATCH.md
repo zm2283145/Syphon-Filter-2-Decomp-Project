@@ -12,6 +12,33 @@ It also has one partial-scope category for each of 22 distinct mission
 The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
+## Native link scope
+
+The first category in each detailed MAIN report, `native_nonlegacy`,
+includes native code and initialized data whether linked or not. The
+unit map filter changes the map, not the full-project headline. Its
+label counts linked functions from individual code units, not the
+matched-functions percentage. `legacy_scenery` retains the four matched
+but unlinked functions. The 32-byte `OBJ_SCEN_05A0` remains eligible.
+PAL reports retain `level_scripts` in the retail denominator, without
+native link credit. The US retail and module views are unchanged.
+
+After the usual `--ci` validation, run
+`python link/publish_report.py --version <version>` to produce the
+primary upload under `local/build/bytematch/<version>/linked/report.json`.
+US completion comes from the staged US report. For PAL the
+[receipts](../link/pal_links.json) record positive, zero-based, half-open
+ranges of linked units in the exact report order. They bind each audit to
+the linker sources, regional provenance (including the retail report
+hash), linked names and MAIN/overlay totals. Changing the report order
+requires fresh receipts.
+
+To refresh all nine receipts, run the [two-disc audits](REGIONAL_VERSIONS.md#pal-joint-links)
+and place just their `<version>/audit.json` files under one private
+directory. Run `python link/publish_report.py --record <directory>`.
+Review the changed names and byte totals before publishing. Regional
+uploads require a manual **ByteMatch report** workflow dispatch.
+
 ## US link views
 
 The default US report includes every native unit regardless of link status.
