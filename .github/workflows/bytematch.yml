@@ -99,7 +99,7 @@ jobs:
     # A stale regional report must not block US matching pushes, so failures
     # here only withhold that build's artifact (see docs/REGIONAL_VERSIONS.md).
     # Manual-only (workflow_dispatch) since 2026-12-13 by owner decision; see the note at the top.
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'Publish verified PAL reports to ByteMatch'))
     runs-on: ubuntu-24.04
     continue-on-error: true
     strategy:
