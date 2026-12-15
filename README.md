@@ -30,10 +30,11 @@ levels load their bytes, but the observed scenery updates ran in MAIN.
 | [Legacy TRAIN scenery code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=legacy_scenery) | 0 / 3,000 | 0% | 100% |
 | [All tracked code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 1,119,220 / 1,122,220 | 99.73% | 100% |
 | [Native data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) | 128,795 / 128,795 | 100% | 100% |
-| [All tracked data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 128,795 / 226,127 | 56.96% | 100% |
+| [All retail data including scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL) | — | N/A | 100% |
 
-The [26 interpreted scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=level_scripts) account for the
-remaining 97,332 data bytes. They assemble exactly and run through the
+The default report tracks the native link. The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL) keeps all 226,127 data bytes.
+The [26 interpreted scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL&category=level_scripts) account for the
+97,332 bytecode bytes. They assemble exactly and run through the
 game's interpreter. The badges below count compiler objects separately.
 
 [![Main link: 2502/2532 objects (98.8%)](https://img.shields.io/badge/Main%20link-2502%2F2532%20objects%20%2898.8%25%29-blue)](docs/LINKING.md#main)

@@ -12,8 +12,7 @@ All tracked code and data still match.
 | --- | ---: | ---: |
 | MAIN | 834,720 / 834,720 | 106,598 / 106,598 |
 | Overlays | 284,500 / 287,500 | 22,197 / 22,197 |
-| Level scripts | - | 0 / 97,332 |
-| Overall (3,392 of 3,422 report units) | 1,119,220 / 1,122,220 | 128,795 / 226,127 |
+| Native total (3,392 of 3,396 units) | 1,119,220 / 1,122,220 | 128,795 / 128,795 |
 
 The [code view excluding four legacy functions](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=us_code_nonlegacy)
 covers 1,119,220 linked bytes across 3,127 functions. The
@@ -26,7 +25,8 @@ of which functions the emulator tests exercised.
 All [43 complete FOG archives](LEVEL_SCRIPTS.md#complete-level-archives)
 now rebuild with the 26 source-assembled script containers. Their
 97,332 unique bytes run on the script interpreter and remain outside
-native link credit.
+native link credit. The [full retail inventory](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL)
+retains all 3,422 units, including those scripts.
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte

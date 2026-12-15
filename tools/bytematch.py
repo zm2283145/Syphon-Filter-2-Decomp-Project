@@ -412,6 +412,42 @@ def validate_report(report, expected_total, config):
     metadata_only(report)
 
 
+def native_report(report):
+    """Keep every native unit, including unlinked ones, after full report validation."""
+    from level_script_progress import expected_level_script_units
+
+    scripts = {row["name"]: row["size"] for row in expected_level_script_units()}
+    units = []
+    for unit in report["units"]:
+        tags = unit["metadata"]["progress_categories"]
+        if "level_scripts" not in tags:
+            units.append(unit)
+            continue
+        if (tags != ["level_scripts"] or unit["metadata"].get("complete")
+                or int(unit["measures"].get("total_code", 0))
+                or scripts.pop(unit["name"], None) != int(unit["measures"]["total_data"])):
+            raise ValueError(f"Invalid interpreted unit: {unit['name']}")
+    if scripts:
+        raise ValueError("Incomplete script inventory")
+
+    def data_bytes(field):
+        return sum(int(u["measures"].get(field, 0)) for u in units)
+
+    measures = dict(report["measures"])
+    total = data_bytes("total_data")
+    matched = data_bytes("matched_data")
+    linked = sum(int(u["measures"].get("total_data", 0))
+                 for u in units if u["metadata"].get("complete"))
+    if (not total or linked != int(measures["complete_data"])
+            or data_bytes("total_code") != int(measures["total_code"])
+            or sum(bool(u["metadata"].get("complete")) for u in units) != measures["complete_units"]):
+        raise ValueError("Native report would change link credit or code scope")
+    measures.update(total_units=len(units), total_data=str(total), matched_data=str(matched),
+                    matched_data_percent=100 * matched / total, complete_data_percent=100 * linked / total)
+    categories = [c for c in report["categories"] if c["id"] != "level_scripts"]
+    return dict(report, measures=measures, units=units, categories=categories)
+
+
 def prepare(config):
     from overlay_progress import BNR_SCOPE
     from overlay_progress import CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE
@@ -522,6 +558,13 @@ def main():
                "ByteMatch is registered; awaiting a genuine retail objdiff report.")
     print(message)
     if args.ci:
+        if ready:
+            # Keep the complete retail report intact for the second artifact.
+            native = native_report(json.loads((output / "report.json").read_bytes()))
+            folder = output / "native"
+            folder.mkdir(exist_ok=True)
+            (folder / "report.json").write_text(
+                json.dumps(native, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
                 stream.write(f"ready={str(ready).lower()}\n")

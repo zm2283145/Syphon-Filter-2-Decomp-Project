@@ -2,8 +2,8 @@
 
 Project: [Syphon Filter 2 Decomp Project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project).
 The project was confirmed in ByteMatch's project list on November 30, 2026.
-The version ID remains `SCUS_944.51_MAIN` to retain the existing ByteMatch
-history. Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
+The default US version `SCUS_944.51_MAIN` tracks all native code and data.
+Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
 `overlay_data` categories, plus one category for each supported overlay file:
 `overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`. The `movie_sdk` view isolates the PsyQ portion of MOVIE.
 The `movie_sdk_asm` subset identifies the hand-written BIOS helper separately.
@@ -13,6 +13,19 @@ The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
 ## US link views
+
+The default US report includes every native unit regardless of link status.
+The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL)
+also includes 26 interpreted scripts (97,332 bytes). These are two views
+of the same US build. Never add their totals. Before the split, the
+default included scripts and showed 128,795 / 226,127 data bytes linked.
+The link still supplies 128,795 bytes. Only the native view has a
+denominator of 128,795 bytes.
+
+CI validates the complete committed report first. `native_report`
+checks the independent script manifest and removes exactly those units
+and the scripts category from a copy for upload. It preserves all
+code, every unlinked native unit and the linked data numerator.
 
 The [US staging tool](../tools/bytematch.py) adds three filters to the
 objdiff report. Existing file categories, units, byte totals and PAL
@@ -211,8 +224,8 @@ retail files and builds category-tagged objdiff units. `tools/bytematch.py`
 validates report categories, byte totals, unit partitions, source paths, and
 staged provenance. On pushes,
 `.github/workflows/bytematch.yml` rebuilds the C against tracked retail
-fingerprints, validates the staged report, and uploads an artifact named
-`SCUS_944.51_MAIN_report` containing only `report.json`.
+fingerprints, validates the staged report and uploads `SCUS_944.51_MAIN_report`
+and `SCUS_944.51_RETAIL_report`. Each contains only `report.json`.
 No game binary, map, compiler download, or upload token is committed.
 
 ByteMatch's [getting-started guide](https://bytematch.dev/docs/getting-started)
