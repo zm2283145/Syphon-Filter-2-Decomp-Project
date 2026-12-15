@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 819,408 / 834,720 | 104,154 / 106,598 |
-| Overlays | 171,440 / 287,500 | 18,451 / 22,197 |
+| Overlays | 198,772 / 287,500 | 20,821 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,194 of 3,422 report units) | 990,848 / 1,122,220 | 122,605 / 226,127 |
+| Overall (3,259 of 3,422 report units) | 1,018,180 / 1,122,220 | 124,975 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -22,8 +22,8 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. The camera switch owns 20 bytes, not the following zero word.
-The 388-byte `gCASAnimSeqList` declaration and incomplete
-data units in INIT (1,204 bytes) and MENU (1,168 bytes)
+The 388-byte `gCASAnimSeqList` declaration and the incomplete
+INIT data unit (1,204 bytes)
 get no credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
@@ -33,8 +33,8 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 2,989 objects
-from MAIN, INIT, MOVIE, TITLE and eight mission banks. The build checks
+The private `local/build/combined/SHARED/closed.elf` links 3,108 objects
+from MAIN, INIT, MENU, MOVIE, TITLE and eight mission banks. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
 mode records retain their source relocations. A direct call to a mission
@@ -43,7 +43,8 @@ routine also requires the actual level or multiplayer guard.
 The linker keeps each bank at its retail execution address. Distinct load
 addresses in the verification ELF let overlapping banks retain their own
 file bytes. Only one mission occupies the slot at a time. State 4 selects
-TITLE and MOVIE. MENU overlaps MOVIE and keeps a separate link.
+TITLE and MOVIE. State 7 requests MENU in the same texture cache
+window as MOVIE. The two banks keep separate load ranges.
 INIT loads at the boundary after TITLE, which movie streaming later
 uses as decode storage. The static link does not imply that INIT can
 execute while that storage is in use.
@@ -55,6 +56,33 @@ with independently verified MAIN declarations. The overlaps cover
 Both proofs must match every retail byte. The three data owners and
 `GameSysProcessMoveRequests` retain their primary proof even though the
 shared ELF uses the compiler tables.
+
+### MENU and MOVIE
+
+The state-7 checks follow the MENU name through the stall formatter,
+stream destination and fallback load. Both US executables call the
+348-byte MENU update at `0x8014AAD0`. The ELF verifies the actual update
+function even though `MainLoop` still has unresolved imports. The MENU and
+MOVIE copies have distinct owners at `0x80142460`. The linker rejects
+calls between these two banks. The three cosine calls in
+`iFlashMapMarkers` resolve to MAIN's SDK `rcos`. Their original MENU
+draft used the name `rsin` for that address.
+
+The joint link includes the entire 1,266-byte menu callback declaration.
+The level records start 12 records after the first cheat item. Their
+storage is represented once. The count-indexed final row load retains
+its four-byte negative addend in the scratch object. Two 100-byte
+text strides establish three buffer starts. The storage view ends at
+the first byte of the third buffer. No BSS storage receives credit.
+
+Three menu switch tables end one word before the end of their data
+declarations. The pinned compiler emits each final element directly
+from the original C initializer. Along with the other declarations
+and seven compiler tables, this covers all 1,104 read-only bytes in
+one ELF. This allocation counts once. The unsplit parent remains
+outside the 108 linked MENU objects. MENU gained 26,648 code bytes
+and 2,370 data bytes. The INIT briefing pointer store and MENU loads
+also close the 684-byte `iLevelLoadDatFileInit`.
 
 ## MAIN
 
@@ -397,8 +425,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**672/855 objects (78.6%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 442 linked objects. The
+**736/855 objects (86.1%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 506 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) supply 230 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
@@ -603,8 +631,8 @@ the core and shared images only.
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MAIN | 2530 | 2483 | 924094 | 341 | 0 | 39 |
-| INIT | 175 | 163 | 56914 | 68 | 0 | 0 |
-| MENU | 109 | 45 | 8960 | 127 | 0 | 7 |
+| INIT | 175 | 164 | 57598 | 66 | 0 | 0 |
+| MENU | 109 | 108 | 36810 | 76 | 0 | 7 |
 | MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |
 | TITLE | 156 | 155 | 47029 | 71 | 0 | 6 |
 

@@ -95,8 +95,8 @@ def verify_init_globals(uses):
 
 
 def shared_level_references(directory, uses):
-    """Only active INIT and TITLE relocations can anchor these MAIN fields."""
-    fields = {"D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
+    """Only active INIT, TITLE and MENU relocations can anchor these MAIN fields."""
+    fields = {"gBriefings", "D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
               "D_8011F674", "D_8011F688", "InitBytes_8012B0BC", "D_8012B0BC",
               "InitArray_80138304", "D_80138554", "D_80127CB8", "mLevelObjectives",
               "gTextureAnimations", "D_801282CC", "lensFlareResults_8013C9B0", "initResult_8011F6DC",
@@ -108,16 +108,23 @@ def shared_level_references(directory, uses):
               "D_8012A16C", "D_8011F9E8", "gModelHogs", "gModelHeaders", "D_8013BF04", "D_8013BF10",
               "gNPCGrenadeFrame", "gNPCGrenadeGobj", "extraObject", "skinResources",
               "gCASAnimData", "D_8011F870", "D_8011F874", "D_8011F89C", "terrainHogName", "D_80136BB4"}
+    menu_fields = {"D_8012A90D", "D_8013E6AA"}
     title_fields = {"D_8012A504", "mpOptionIndex_8012A544", "tallyArena"}
     files = config("overlay_data_objects")["files"]
     for row in config("overlay_functions")["functions"]:
         target = row["target_file"]
-        wanted = {"BIN/INIT.OVL": fields, "BIN/TITLE.OVL": title_fields}.get(target)
+        wanted = {"BIN/INIT.OVL": fields, "BIN/TITLE.OVL": title_fields, "BIN/MENU.OVL": menu_fields}.get(target)
         if not wanted or not wanted.intersection(row.get("linker_symbols", {})):
             continue
         base = int(files[target]["load_address"], 16)
         path = BUILD / "overlay_functions" / unit_dir(row["name"]) / "function.o"
-        unit = prepare(row, path, {".text": row}, directory / (row["name"] + ".evidence.o"), base)
+        parts = {".text": row}
+        if "rdata_address" in row:
+            table = rdata_matches(rdata_bytes(path.with_suffix(".elf")), row["rdata_sha256"])
+            if not table:
+                raise ValueError(f"Stale switch table: {row['name']}")
+            parts[".rodata"] = dict(address=row["rdata_address"], size=len(table), target_sha256=digest(table))
+        unit = prepare(row, path, parts, directory / (row["name"] + ".evidence.o"), base)
         for symbol in wanted.intersection(unit.references):
             uses[symbol].add(unit.references[symbol])
     verify_init_globals(uses)
@@ -2081,7 +2088,7 @@ def declaration_fingerprint(unit, original, section, first, end):
                 continue
             name = original["symbols"][info >> 8]["name"]
             if (first not in ("D_8011CE58", "D_801422CC", "D_8014AFFC", "gCASAnimSeqList", "gLevelOverlays",
-                              "mBorderPaletteColors", "mControllerMenuEntries", "mOptionMenuEntries",
+                              "mBorderPaletteColors", "mControllerMenuEntries", "mOptionMenuEntries", "D_80142284",
                               "D_8014C09C", "D_8010A4A0")
                     or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
@@ -2131,6 +2138,40 @@ def independent_data(directory, unit, row, first, stop):
     if fragment.definitions != symbols or set(fragment.references) != set(bindings) or sizes != end - start:
         raise ValueError(f"Incomplete source declarations for {first}")
     return fragment
+
+
+def menu_switch_ends(directory, unit, units):
+    """Compile the terminal source elements omitted from three shorter switch tables."""
+    source = read_elf(unit.path)
+    data, = [s["data"] for s in source["sections"] if s["name"] == ".rodata"]
+    rel, = [s["data"] for s in source["sections"] if s["name"] == ".rel.rodata"]
+    sites = {pos for pos, info in struct.iter_unpack("<II", rel) if info & 255 == 2}
+    by_name = {u.name: u for u in units}
+    obj = directory / "menu_tails.o"
+    subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                    "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
+                    "-c", ROOT / "link/menu_tails.c", "-o", obj], check=True)
+    for start, end, symbol, owner in (
+            ("D_80142400", "D_80142420", "endMain", "iExecuteMain"),
+            ("D_80142420", "D_80142438", "endCheats", "menu_01C34"),
+            ("D_80142468", "D_801424A8", "endController", "iMenuSetController")):
+        lo, hi = unit.definitions[start], unit.definitions[end]
+        offset = lo - unit.parts[".rodata"][0]
+        size = hi - lo
+        if (by_name[owner].parts[".rodata"][:2] != (lo, size - 4)
+                or {p - offset for p in sites if offset <= p < offset + size} != set(range(0, size - 4, 4))):
+            raise ValueError(f"Changed MENU switch layout for {owner}")
+        tail = data[offset+size-4:offset+size]
+        script, path = directory / (symbol + ".ld"), directory / (symbol + ".o")
+        script.write_text(f"SECTIONS {{ .rodata : {{ *(.rodata.{symbol}) }} "
+                          "/DISCARD/ : { *(.rodata.*) } }\n")
+        subprocess.run([*LD, "-EL", "-r", "-T", script, "-o", path, obj], check=True)
+        part = dict(address=hex(hi - 4), size=4, target_sha256=digest(tail))
+        fragment = prepare(dict(name=f"{unit.name}.{symbol}"), path, {".rodata": part}, path, 0)
+        if (fragment.references or fragment.definitions != {symbol: hi - 4}
+                or [s["data"] for s in read_elf(path)["sections"] if s["name"] == ".rodata"] != [tail]):
+            raise ValueError(f"Changed terminal element for {owner}")
+        yield fragment
 
 
 def pickup_queue_refs(elf, symbol):
@@ -2295,7 +2336,9 @@ def run(target, main_link=None, reverse=(), originals=None):
         "MOVIE": {"MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)]},
         "INIT": {"InitRdata_00000": [("D_80158878", "D_80158954"), ("D_80158A00", None)],
                  "InitData_0FEF8": [("gLevelOverlays", "LoadLevFileBlock"), ("mBorderPaletteColors", None)]},
-        "MENU": {"MenuRdata_00008": [("D_80142158", "D_80142284"), ("D_801424E4", "D_80142510"),
+        "MENU": {"MenuRdata_00008": [("D_80142158", "D_80142284"), ("D_80142284", "D_801423F0"),
+                                     ("D_801423F0", "D_80142400"), ("D_80142460", "D_80142468"),
+                                     ("D_801424E4", "D_80142510"),
                                      ("D_8014255C", "D_80142588")],
                  "MenuData_08AE0": [("mMenuWindow", "mMainMenuEntries"),
                                     ("mOptionMenuEntries", "mControllerMenuEntries"),
@@ -2315,8 +2358,11 @@ def run(target, main_link=None, reverse=(), originals=None):
         candidates = []
         for u in units:
             if u.name in ranges and u not in selected:
-                for first, stop in ranges[u.name]:
-                    part = independent_data(directory, u, rows[u.name], first, stop)
+                fragments = [independent_data(directory, u, rows[u.name], first, stop)
+                             for first, stop in ranges[u.name]]
+                if u.name == "MenuRdata_00008":
+                    fragments.extend(menu_switch_ends(directory, u, units))
+                for part in fragments:
                     audit["objects_by_name"][part.name] = dict(object=part.path.name, parts=part.parts,
                         definitions=part.definitions, references=part.references, fill=part.padding)
                     candidates.append(part)
@@ -2544,7 +2590,7 @@ if __name__ == "__main__":
             if target in REVERSE_CALLS and args.target == "ALL":
                 reverse = [u for u in main_run[2] if u.name in REVERSE_CALLS[target]]
             overlay_run = run(target, main_link, reverse, originals)
-            if target in ("INIT", "TITLE", "MOVIE"):
+            if target in ("INIT", "TITLE", "MOVIE", "MENU"):
                 shared_runs[target] = overlay_run
             print(f"{target}: {perf_counter() - phase:.1f}s", flush=True)
             result, linked = overlay_run[:2]

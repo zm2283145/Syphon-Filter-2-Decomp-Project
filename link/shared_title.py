@@ -1,4 +1,4 @@
-"""Joint retail TITLE and MOVIE proof. INIT is a separate lifetime at the decode boundary."""
+"""Joint retail TITLE, MOVIE and MENU proof. INIT is a separate lifetime at the decode boundary."""
 from dataclasses import replace
 import json
 from collections import Counter
@@ -8,6 +8,7 @@ import combined as c
 import overlay_link
 import dispatch_banks
 import mission_calls
+import menu_bank
 
 
 def verify_states(images):
@@ -38,9 +39,11 @@ def verify_states(images):
 
 
 def qualified_units(directory, runs):
-    if runs.keys() != {"MAIN", "INIT", "MOVIE", *overlay_link.BANKS}:
+    if runs.keys() != {"MAIN", "INIT", *overlay_link.WINDOWS}:
         raise ValueError("Unexpected shared bank inventory")
     verify_states(runs["MAIN"][1][1])
+    menu_bank.verify_state(runs["MAIN"][2], *runs["MAIN"][1][1:])
+    menu_bank.verify_storage(runs)
     regions = {}
     for tag, (audit, (_, images, base), _, _) in runs.items():
         if tag in overlay_link.BANKS[1:]:
@@ -57,12 +60,14 @@ def qualified_units(directory, runs):
     title, boundary = regions["TITLE"]
     if (start != 0x80142150 or end > title or title != 0x8014B950 or boundary != 0x80158878
             or regions["INIT"][0] != boundary
+            or regions["MENU"][0] != start or regions["MENU"][1] > title
             or int(c.config("overlay_data_objects")["files"]["BIN/MENU.OVL"]["load_address"], 16) != start):
         raise ValueError("Incompatible shared banks")
     out, tags = [], {}
     for tag, (_, _, candidates, _) in runs.items():
         for unit in candidates:
-            if tag == "INIT" and unit.name.startswith("InitData_0FEF8."):
+            if (tag == "INIT" and unit.name.startswith("InitData_0FEF8.") or
+                    tag == "MENU" and unit.name.startswith("MenuData_08AE0.")):
                 continue
             path = directory / f"j{len(out)}.o"
             path.write_bytes(unit.path.read_bytes())
@@ -81,7 +86,7 @@ def qualified_units(directory, runs):
             out.append(u)
             tags[u.name] = tag
     # Resolve local storage and function names before combining overlapping banks.
-    for tag in overlay_link.BANKS:
+    for tag in overlay_link.WINDOWS:
         local = [u for u in out if tags[u.name] == tag]
         _, duplicates, conflicts, aliases, _ = c.resolve(local)
         if duplicates or conflicts:
@@ -91,6 +96,8 @@ def qualified_units(directory, runs):
             if changes:
                 c.rename_symbols(u.path, changes)
                 u.references = {changes.get(k, k): v for k, v in u.references.items()}
+    menu_bank.previous_row(next(u for u in out if u.name == "menu_0645C"))
+    menu_bank.qualify_menu(out, tags)
     qualify_missions(out, tags)
     return out, tags
 
@@ -137,7 +144,8 @@ def qualify_missions(units, tags):
             u.references = {changes.get(k, k): x for k, x in u.references.items()}
 
 
-CALLS = {"MAIN": {"MOVIE": {"EGSDeviceControllerInit": {"MemCardInit"},
+CALLS = {"MAIN": {"MENU": {"MainLoop": {"menu_08980"}},
+                  "MOVIE": {"EGSDeviceControllerInit": {"MemCardInit"},
                               "EGSDisplayDraw": {"MoviePlayNextFrame"},
                               "SysStopMovie": {"MovieClose"},
                               "iSysStartMovie": {"MovieOpen", "MovieSetDoubleDecodeBuffers",
@@ -290,7 +298,7 @@ def project(tag, run, selected, tags):
     audit, (_, images, base), candidates, measured = run
     original = {u.name: u for u in candidates}
     before = set(audit["closed_objects"])
-    support = set(audit["support_objects"]) & original.keys() if tag in {"MAIN", "INIT", "TITLE", "MOVIE"} else set()
+    support = set(audit["support_objects"]) & original.keys() if tag in {"MAIN", "INIT", "TITLE", "MOVIE", "MENU"} else set()
     local = {"MemCardCallback" if u.name == "DsReadyCallback" else u.name
              for u in selected if tags[u.name] == tag}
     if not local <= original.keys():
@@ -305,6 +313,10 @@ def project(tag, run, selected, tags):
         partial = {n for n in support if n.startswith("InitData_0FEF8.")}
         verify_init_table(original["InitData_0FEF8"], [original[n] for n in partial])
         combined -= partial
+    if tag == "MENU":
+        if "MenuData_08AE0" not in local:
+            raise ValueError("Missing complete MENU table")
+        combined -= {n for n in support if n.startswith("MenuData_08AE0.")}
     sections = physical_sections(tag, [original[n] for n in combined], images, base)
     if before - local and (tag != "MAIN" or before - local != {
             "MainRdata_801090EC", "MainRdataStrings_8010B470", "MainRdata_8010A8A4",
@@ -331,6 +343,7 @@ def joint_link(runs, witnesses, calls):
     names = {u.name for u in selected}
     required = {"SysPostMessage", "MainDataSysTables", "MainDataDispatchFunctions", "mModes",
                 "TitleSaveScreen", "SysStopMovie", "iSysStartMovie", "InitFunction_0A790"}
+    required.update({"menu_08980", "iFlashMapMarkers", "MenuData_08AE0", "rcos"})
     required.update(MISSION_CALLS)
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
@@ -344,6 +357,12 @@ def joint_link(runs, witnesses, calls):
         return images, base, audit["bss"], False
     c.verify_sections(path, expected, source)
     edges = verify_exports(path, selected, tags, aliases)
+    menu, = [u for u in selected if u.name == "menu_08980"]
+    entry, = [s for s in c.read_elf(path)["symbols"] if s["name"] == menu.name and s["binding"]]
+    if (tags[menu.name] != "MENU" or entry["type"] != 2 or entry["value"] != 0x8014AAD0
+            or not 0 < entry["section"] < 0xFF00
+            or (entry["value"], entry["size"]) != menu.parts[".text"][:2]):
+        raise ValueError("Wrong linked MENU update function")
     verified = {(e["caller"], e["image"], e["export"]) for e in edges}
     for row in witnesses["dispatch"] + calls:
         if (row.get("caller", "MainDataDispatchFunctions"), row["bank"], row["provider"]) not in verified:
@@ -371,4 +390,9 @@ def run(shared, originals, missions, worlds):
     if parent.name not in {u.name for u in candidates}:
         candidates = candidates + [parent]
     additions["INIT"] = (audit, source, candidates, measured)
+    audit, source, candidates, measured = shared["MENU"]
+    parent, = [u for u in originals["MENU"][0] if u.name == "MenuData_08AE0"]
+    if parent.name not in {u.name for u in candidates}:
+        candidates = candidates + [parent]
+    additions["MENU"] = (audit, source, candidates, measured)
     return joint_link(shared | additions, witnesses, calls)

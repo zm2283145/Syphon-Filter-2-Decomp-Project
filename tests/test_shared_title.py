@@ -8,6 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
 import combined as c
 import completion
 import mission_calls
+import menu_bank
+import overlay_link
 import shared_title as shared
 
 
@@ -17,6 +19,55 @@ def unit(name, address, size, section=".text"):
 
 
 class SharedBankTests(unittest.TestCase):
+    def test_menu_window_uses_its_own_file_range(self):
+        start, limit = 0x80142150, 0x8014B950
+        a, b = [overlay_link.load_address(tag, start, limit - start) for tag in ("MOVIE", "MENU")]
+        self.assertGreaterEqual(abs(a - b), limit - start)
+        for address, size in ((start - 1, 1), (limit, 1), (limit - 4, 5), (start, 0)):
+            with self.assertRaisesRegex(ValueError, "outside MENU"):
+                overlay_link.load_address("MENU", address, size)
+
+    def test_wrong_texture_cache_provider_is_blocked(self):
+        provider = unit("D_80142460", 0x80142460, 8, ".rodata")
+        caller = unit("iChangeMap", 0x80144A00, 12)
+        caller.references = dict(provider.definitions)
+        selected, _, rejected = shared.select([caller, provider],
+                                               {caller.name: "MENU", provider.name: "MOVIE"})
+        self.assertEqual(selected, [provider])
+        self.assertEqual(rejected, [(caller.name, provider.name, provider.name)])
+        entry = unit("menu_08980", 0x8014AAD0, 348)
+        self.assertTrue(shared.allowed("MAIN", "MENU", "MainLoop", entry.name, entry))
+        self.assertFalse(shared.allowed("MAIN", "MOVIE", "MainLoop", entry.name, entry))
+        self.assertFalse(shared.allowed("MAIN", "MENU", "iAnimateTitle", entry.name, entry))
+
+    def test_menu_both_retail_copies_and_active_relocations_required(self):
+        data = struct.pack("<I", 0x0C052AB4)
+        menu_bank.words([data, data], {0: (0x0C052AB4,)})
+        for images in ([data], [data, bytes(4)], [data, data[:3]]):
+            with self.assertRaisesRegex(ValueError, "MENU bank evidence"):
+                menu_bank.words(images, {0: (0x0C052AB4,)})
+        caller = unit("MainLoop", 0x80010000, 4)
+        elf = {"symbols": [{"name": "menu_08980"}],
+               "sections": [{"name": ".rel.text", "data": struct.pack("<II", 0, 4)}]}
+        with patch.object(c, "read_elf", return_value=elf):
+            menu_bank.reloc(caller, 0x8000F800, [0x800], "menu_08980", 4)
+            for name, off, kind in (("other", 0x800, 4), ("menu_08980", 0x804, 4),
+                                    ("menu_08980", 0x800, 2)):
+                with self.assertRaisesRegex(ValueError, "relocation"):
+                    menu_bank.reloc(caller, 0x8000F800, [off], name, kind)
+
+    def test_wrong_menu_array_or_cosine_definition_is_rejected(self):
+        flash = unit("iFlashMapMarkers", 0x80148A10, 744)
+        flash.references = {"rsin": 0x800F64D4}
+        sine = unit("rcos", 0x800F6574, 32)
+        with self.assertRaisesRegex(ValueError, "cosine import"):
+            menu_bank.qualify_menu([flash, sine], {flash.name: "MENU", sine.name: "MAIN"})
+        row = unit("menu_0645C", 0x801485AC, 340)
+        row.references = {"menuRows_8014B1F4": 0x8014B1F4, "menuItems_8014B1F8": 0x8014B1F4}
+        elf = {"sections": [{"name": ".text"}, {"name": ".rel.text", "data": b""}]}
+        with patch.object(c, "read_elf", return_value=elf), self.assertRaisesRegex(ValueError, "last-row"):
+            menu_bank.previous_row(row)
+
     def test_init_table_requires_the_null_slot_and_all_twenty_two_pointers(self):
         owner = unit("InitData_0FEF8", 0x80168770, 818, ".data")
         owner.definitions.update(LoadLevFileBlock=0x8016881C, mBorderPaletteColors=0x80168878)

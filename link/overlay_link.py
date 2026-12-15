@@ -1,4 +1,4 @@
-"""Joint link of the selected mission banks with independent load ranges."""
+"""Joint link of selected retail banks with independent load ranges."""
 import struct
 import subprocess
 
@@ -6,6 +6,16 @@ import combined as c
 
 
 BANKS = ("TITLE", "AIRBASEX", "ARENA1", "COLO", "DISCO", "GARAGE", "SLUMS", "SLUMS2", "TRAIN")
+WINDOWS = (*BANKS, "MENU", "MOVIE")
+
+
+def load_address(tag, address, size):
+    """MENU and MOVIE share the texture cache but have different file bytes."""
+    start, stop = ((0x80142150, 0x8014B950) if tag in ("MENU", "MOVIE")
+                   else (0x8014B950, 0x80158878))
+    if tag not in WINDOWS or not start <= address < address + size <= stop:
+        raise ValueError(f"Section outside {tag}")
+    return 0x90000000 + WINDOWS.index(tag) * 0x10000 + address - start
 
 
 def align_input(path, keys):
@@ -29,7 +39,7 @@ def link(directory, units, aliases, label, tags):
     groups = {}
     for u in units:
         tag = tags[u.name]
-        if tag not in (*BANKS, "MAIN", "INIT", "MOVIE") or u.path.parent != directory:
+        if tag not in (*WINDOWS, "MAIN", "INIT") or u.path.parent != directory:
             raise ValueError("Unexpected bank or nonlocal object")
         groups.setdefault(tag, []).append(u)
     for bank, group in groups.items():
@@ -40,16 +50,14 @@ def link(directory, units, aliases, label, tags):
     lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
     expected = {}
     for u in units:
-        if tags[u.name] in BANKS:
+        if tags[u.name] in WINDOWS:
             align_input(u.path, u.parts)
     for address, key, name, u in sorted((part[0], k, u.name, u) for u in units for k, part in u.parts.items()):
         section = f"{key}.{u.path.stem}"
         expected[section] = (name, u.parts[key])
         tag = tags[name]
-        if tag in BANKS:
-            if not 0x8014B950 <= address < address + u.parts[key][1] <= 0x80158878:
-                raise ValueError(f"Section outside {tag}: {name}")
-            load = 0x90000000 + BANKS.index(tag) * 0x10000 + address - 0x8014B950
+        if tag in WINDOWS:
+            load = load_address(tag, address, u.parts[key][1])
             lines.append(f"OVERLAY {address:#x} : AT({load:#x}) {{ {section} {{ {u.path.name}({key}) }} }}")
         else:
             lines.append(f"{section} {address:#x} : AT({address:#x}) SUBALIGN(1) {{ {u.path.name}({key}) }}")

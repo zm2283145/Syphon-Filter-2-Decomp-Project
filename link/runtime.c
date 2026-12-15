@@ -4,6 +4,7 @@
 int32_t mLastTickAddedObjectives, mNextTickAllowMsgIncompleteObjectives;
 uint32_t D_8011F580;
 uint8_t gLevelAlerted, gAddingObjectiveViaQuip;
+uint32_t *gBriefings;
 int16_t gSneakFailObjID, msggameDamageSenderID;
 uint8_t gNotKilledByMovingObject, NPCEndActivationFlag;
 int32_t gPlayerArmor, gPlayerHitpoints;
@@ -420,6 +421,7 @@ SfTextStringView mStringCache[64];
 uint8_t mTextSpriteCache[175 * sizeof(SfTextGlyphView)];
 uint32_t mNextUpdate;
 struct { int16_t x, y; } POSITION;
+FIELD_VIEW(D_8013E6AA, POSITION, 2, 2);
 uint8_t *GsOUT_PACKET_P;
 uint8_t *D_8011F6E0;
 uint8_t gAutoFreeState[24];
@@ -493,6 +495,7 @@ struct {
 SfPlayerInfoLocked gPlayerInfo[2];
 _Static_assert(sizeof(gPlayerInfo[0]) == 0x55c, "player record stride");
 FIELD_VIEW(flightState, gPlayerInfo, 0x398, 2);
+FIELD_VIEW(D_8012A90D, gPlayerInfo, 0x399, 1);
 __asm__(".globl sf_gPlayer2Info\n.set sf_gPlayer2Info, gPlayerInfo + 0x55c\n"
         ".size sf_gPlayer2Info, 0x55c\n"
         ".globl pickupPlayerQueue\n.set pickupPlayerQueue, gPlayerInfo + 0x424\n.size pickupPlayerQueue, 76");
