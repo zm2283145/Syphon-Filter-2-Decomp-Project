@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 834,220 / 834,720 | 106,598 / 106,598 |
+| MAIN | 834,720 / 834,720 | 106,598 / 106,598 |
 | Overlays | 247,264 / 287,500 | 22,197 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,357 of 3,422 report units) | 1,081,484 / 1,122,220 | 128,795 / 226,127 |
+| Overall (3,360 of 3,422 report units) | 1,081,984 / 1,122,220 | 128,795 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,7 +33,7 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 3,300 objects
+The private `local/build/combined/SHARED/closed.elf` links 3,303 objects
 from MAIN, INIT, MENU, MOVIE, TITLE, 22 missions and 24 BNR modules. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
@@ -71,8 +71,7 @@ The resident data proof covers the five demo glyphs, the 100-message
 copy queue, terrain and script pointers, and the 144-byte level header
 before the variable room records. The transfer request does not define
 the header size. Neither runtime storage nor archive bytes add credit.
-The combined proof adds 6,988 MAIN and 7,900 INIT code bytes. The
-remaining 500 tracked MAIN code bytes belong to startup.
+The combined proof adds 6,988 MAIN and 7,900 INIT code bytes.
 
 ### Level-specific initialization
 
@@ -123,7 +122,7 @@ also close the 684-byte `iLevelLoadDatFileInit`.
 
 ## MAIN
 
-**2,499/2,530 objects (98.8%)** link across separate fixed-address images.
+**2,502/2,532 objects (98.8%)** link across separate fixed-address images.
 The original 1,640-byte `MainDataCASAnimCallbacks` declaration links
 with its real callback functions. The direct and indexed animation
 paths read the same 4-byte color field at offset 32 within a 36-byte
@@ -137,17 +136,27 @@ image. Two index calculations select the 38 callbacks beginning at
 and the original pointer relocations establish the lookup boundaries.
 `PlayerUseCAS` supplies a separate 116-byte switch allocation.
 
-The distinct MAIN sections match 940,962 bytes on both discs including 834,316 `.text`,
+The distinct MAIN sections match 941,462 bytes on both discs including 834,816 `.text`,
 89,300 `.data`, 15,261 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 2,270 (98.4%) link. These include 2,122 functions
-and 148 data objects. All 76 relocation-free and 148 relocated PsyQ objects
-in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
-the MAIN SDK inventory.
+Of the original 2,306 object slots, 2,276 (98.7%) link. These include 2,128 functions
+and 148 data objects. The 76 relocation-free and 150 relocated
+PsyQ objects now include both tracked SNMAIN exports. They add two
+measured objects to the link inventory. The ByteMatch scope is unchanged.
+
+The shared ELF entry matches the program counter in both US EXE headers.
+The original SNMAIN relocation expressions supply the 168-byte
+`__SN_ENTRY_POINT` and 112-byte `__main`. They resolve the stack and RAM
+configuration, the end of small data, the zeroed region, the saved return
+address and the heap fields in the compiled startup record. The linker
+derives the zero constructor count from the empty constructor section.
+The verified entry calls `InitHeap` and the 220-byte `main`, which calls
+`__main` and `MainLoop`. All 834,720 tracked MAIN code bytes now link.
+This static proof does not build a bootable disc.
 
 `PickupObjectSet` addresses `pickupNpcQueue` through two HI/LO pairs
 with a `0x3974` addend. The scratch object now references the queue
@@ -159,7 +168,7 @@ The original base label does not establish camera storage.
 return delay slot of `iEGSDisplayAnimateFromStream`. The symbol at +608
 leaves the 612-byte allocation unchanged and adds no data credit.
 
-MAIN alone links 2,104 objects. Seven more functions (1,904 bytes)
+MAIN alone links 2,105 objects. Seven more functions (1,904 bytes)
 link with INIT's `AckVram`, `EGSAnimSimpleCreate`, `NPCDispatchInit`
 and `VIRTUALObjInit`. A heap boundary at INIT's first string does not
 qualify as a reference to that string.
@@ -436,8 +445,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 341 unresolved names,
-10 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. None of the 328 unresolved names
+points into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The display uses ten draw-area packets, ten offsets and ten centers for
 five cameras across two buffers. The two eight-byte gaps remain unclaimed.
 `EGSDeviceRender` wraps the frame tick index at 100.
@@ -451,8 +460,8 @@ camera pool holds five 480-byte records before the display callbacks;
 `EGSDisplaySortFogScrim` independently names the mode field at +24
 used as an alternate base by `HMDInitOT`. `iCmnFileWeaponTable` limits
 the item table to 34 records of 36 bytes, ending at the teleport queue.
-`NPCKill` uses the +16 view. There are also 40
-overlapping read-only section pairs, including 17 identical table ranges
+`NPCKill` uses the +16 view. There are also 39
+overlapping read-only section pairs, including 18 identical table ranges
 emitted by both a function and a separate data object.
 
 The `c4ca8abb` update linked 80 more MAIN objects on the same inventory.
@@ -707,7 +716,7 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2499 | 940962 | 329 | 0 | 39 |
+| MAIN | 2532 | 2502 | 941462 | 328 | 0 | 39 |
 | INIT | 175 | 174 | 66090 | 46 | 0 | 0 |
 | MENU | 109 | 108 | 36810 | 76 | 0 | 7 |
 | MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |

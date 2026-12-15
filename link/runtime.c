@@ -674,6 +674,7 @@ FIELD_VIEW(contactModeBase, losAnimFace, 8, 4);
 __asm__(".globl D_80136100\n.set D_80136100, losAnimFace + 20\n.size D_80136100, 4");
 int16_t tempAnimFaceVertices[4][4];
 uint8_t D_8011FA20[1];
+SfAddress snSavedReturn;
 struct FloorQuad {
     struct FloorQuad *prev, *next;
     int32_t flags;

@@ -509,6 +509,7 @@ def joint_link(runs, witnesses, calls, bnrs):
     required.update({"GameSysProcessMoveRequests", "sf_func_8002A7E0", "JoystickProcess", "iSysDisplayWindows"})
     required.update({"MainLoop", "SysInit", "InitFunction_04854", "ParticleInit", "ScriptInit",
                      "SetupTerrain", "iLevelLoadDatFile", "iLevelLoadStringDatFile", "SNEAKFAILObjInit"})
+    required.update({"__SN_ENTRY_POINT", "__main", "main", "InitHeap"})
     required.update(MISSION_CALLS)
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
@@ -526,6 +527,8 @@ def joint_link(runs, witnesses, calls, bnrs):
         return images, base, audit["bss"], False
     c.verify_sections(path, expected, source)
     edges = verify_exports(path, selected, tags, aliases)
+    import startup
+    startup.verify_entry(path, selected, tags, runs["MAIN"][1][1])
     menu, = [u for u in selected if u.name == "menu_08980"]
     entry, = [s for s in c.read_elf(path)["symbols"] if s["name"] == menu.name and s["binding"]]
     if (tags[menu.name] != "MENU" or entry["type"] != 2 or entry["value"] != 0x8014AAD0

@@ -53,7 +53,9 @@ def link(directory, units, aliases, label, tags):
     for bank, group in groups.items():
         if c.layout_overlaps(group):
             raise ValueError(f"{bank}: overlapping retail allocations")
-    lines = [f"_gp = {c.GP:#x};", "SECTIONS {"]
+    lines = [f"_gp = {c.GP:#x};", "ENTRY(__SN_ENTRY_POINT)", "SECTIONS {",
+             ".sn_ctors : { KEEP(*(.ctors .ctors.*)) }",
+             'ASSERT(SIZEOF(.sn_ctors) == 0, "Unexpected startup constructors")']
     used = {s for u in units for s in u.references}
     lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
     expected = {}

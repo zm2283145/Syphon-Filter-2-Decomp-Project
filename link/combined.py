@@ -172,6 +172,7 @@ def shared_level_references(directory, uses):
 
 # These linker symbols describe the load map, not storage at the same address.
 LOAD_EXPRESSIONS = {
+    "snConstructorCount": "SIZEOF(.sn_ctors) / 4",
     "_SN_OVL_tcache_org": "D_8011FA4C + 0x22704",
     "sf2_texture_cache_base": "_SN_OVL_tcache_org",
     "_SN_OVL_title_org": "_SN_OVL_tcache_org + 0x9800",
@@ -459,6 +460,10 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             raise ValueError(f"Missing storage definition: {owner}")
     if target in ("MAIN", "INIT"):
         symbols.update(loader_symbols(target, uses, bounds))
+    if target == "MAIN":
+        if uses["snConstructorCount"] != {0}:
+            raise ValueError("Unexpected constructor count")
+        symbols["snConstructorCount"] = 0
     unit = Unit(name, path, parts, symbols, {}, 0)
     if not parts or layout_overlaps([unit]):
         raise ValueError("Invalid runtime storage layout")
@@ -1305,7 +1310,7 @@ def gpu_refs(module, units, rows, definitions, refs):
     return labels
 
 
-def sdk_objects(directory, units):
+def sdk_objects(directory, units, images, image_base):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
     table = library_routines(lib)
@@ -1667,7 +1672,9 @@ def sdk_objects(directory, units):
         pending = retry
     if any(row in pending for row in pair):
         raise ValueError("Incomplete GPU driver cycle")
-    return result, [row["name"] for row in pending]
+    import startup
+    startup.translate(lib, table, pending, result, definitions, units, images, image_base, directory)
+    return result, []
 
 
 def trim_fill(data, index, size):
@@ -2011,7 +2018,8 @@ def select_group(units, owners, conflicts, aliases, missing):
 
 
 def link(directory, units, aliases, label, *, gp=GP):
-    lines = [f"_gp = {gp:#x};", "SECTIONS {"]
+    lines = [f"_gp = {gp:#x};", "SECTIONS {", ".sn_ctors : { KEEP(*(.ctors .ctors.*)) }",
+             'ASSERT(SIZEOF(.sn_ctors) == 0, "Unexpected startup constructors")']
     used = {s for u in units for s in u.references}
     lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
     expected = {}
@@ -2303,7 +2311,7 @@ def run(target, main_link=None, reverse=(), originals=None):
              for i, (row, path, parts) in enumerate(inputs(target))]
     sdk, pending = [], []
     if main or target == "MOVIE":
-        sdk, pending = sdk_objects(directory, units if main else units + main_link[0])
+        sdk, pending = sdk_objects(directory, units if main else units + main_link[0], images, base)
     units.extend(sdk)
     measured = {u.name for u in units}
     support = None
