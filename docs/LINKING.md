@@ -14,8 +14,10 @@ matched individually. All tracked code and data still match.
 | Level scripts | - | 0 / 97,332 |
 | Overall (3,392 of 3,422 report units) | 1,119,220 / 1,122,220 | 128,795 / 226,127 |
 
-The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
-match all 43 disc placements. They are bytecode, not native linked sections.
+All [43 complete FOG archives](LEVEL_SCRIPTS.md#complete-level-archives)
+now rebuild with the 26 source-assembled script containers. Their
+97,332 unique bytes run on the script interpreter and remain outside
+native link credit.
 
 Only whole report units within verified sections count. Three adjacent
 text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte

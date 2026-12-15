@@ -561,6 +561,8 @@ def joint_link(runs, witnesses, calls, bnrs, worlds):
     import main_file
     audit["overlay_files"], parts = overlay_files.build(path, expected, tags, runs, worlds)
     audit["main_file"] = main_file.build(path, parts, runs["MAIN"][1])
+    import script_dispatch
+    audit["script_handlers"] = script_dispatch.verify(path, runs, selected, tags)
     for bank, context in bnrs.items():
         folder = c.BUILD / "embedded" / bank
         (folder / "audit.json").write_text(json.dumps(context[0], indent=2, sort_keys=True) + "\n")

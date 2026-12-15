@@ -39,6 +39,41 @@ Verification covers 29 placements (38 sectors) on disc 1 and 14 placements
 excluding repeated copies and sector fill. Packaging does not add native
 linked code or data to ByteMatch.
 
+## Complete level archives
+
+The [combined build](LINKING.md#reproduce-the-audit) now takes the
+source-built script sectors through [full FOG assembly](../link/level_files.py).
+It recreates all 17 directory entries in each archive from member lengths,
+including the absent slots. It verifies the ISO9660 location and compares
+the entire output to the original US disc. The two executable filenames
+must agree with their boot configurations.
+
+| US disc | Archives | Script sectors | Linked BNR copies | Complete archive bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 29 | 38 | 87 | 84,653,030 |
+| 2 | 14 | 39 | 130 | 57,495,912 |
+| Total | 43 | 77 | 217 | 142,148,942 |
+
+Each archive contains one assembled script, the four rebuilt system
+overlays and the selected mission overlay. The DLF also contains the
+mission payload without sector fill. The builder regenerates the nested
+BNR archive directories and uses linked modules at all 217 eligible
+placements. Original assets, other untracked resources and the two
+inherited TRAIN scenery modules come from the authenticated archives.
+
+The [script dispatch checks](../link/script_dispatch.py) follow the INIT
+level-name lookup, script path, load and search for `LEVEL`. They compare
+the assembler's 128 command slots and 48 condition slots against the
+linked MAIN tables. Every occupied slot requires its source relocation,
+operand types and the actual handler's linked function extent. These
+tables use 163 distinct functions. Nine condition slots are empty.
+
+The private outputs and per-file hashes are under
+`local/build/combined/SHARED/levels/`. These are complete level files.
+The checks do not exercise the interpreter or build a bootable disc.
+The 97,332 distinct bytecode bytes occur in 98,352 placed bytes before
+sector fill. They remain excluded from native credit.
+
 ## Inventory
 
 43 FOG archives (29 on disc 1, 14 on disc 2) carry 43 `.SS` entries of 1-5
