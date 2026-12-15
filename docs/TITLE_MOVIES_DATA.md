@@ -9,7 +9,7 @@ pointers at `0xAD54`, which point to entries 0, 1, 2, 3, 4, and 6. The
 prototype's six pointers start at `0xA944` and point to its entries 0, 1, 2,
 3, 4, and 6. The extra retail entry is therefore a new leading descriptor.
 
-[`src/recovered/title_movies.c`](../src/recovered/title_movies.c) reconstructs
+[`src/overlays/title/data/title_movies.c`](../src/overlays/title/data/title_movies.c) reconstructs
 the eight typed records and their symbolic pointers. The control fields and
 reserved words retain provisional names; their gameplay meanings are still
 unknown. The pinned compiler places the four-pointer array in `.data` and the

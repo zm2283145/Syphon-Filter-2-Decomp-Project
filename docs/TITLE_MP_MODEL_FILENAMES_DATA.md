@@ -10,7 +10,7 @@ read-only data. The 28 names, including `GABE`, `LIAN`, and `VLAD`, match the
 prototype strings. Their file offsets moved by 12 bytes while preserving
 their order and contents.
 
-[`title_mp_model_filenames.c`](../src/recovered/title_mp_model_filenames.c)
+[`title_mp_model_filenames.c`](../src/overlays/title/data/title_mp_model_filenames.c)
 defines a typed array of symbolic string pointers. The [pinned
 verifier](../tools/match_title_mp_model_filenames.py) checks the prototype MAP,
 all 28 pointer targets and string contents, the two retail overlay hashes,

@@ -5,7 +5,7 @@ The January 17, 2000 prototype MAP bounds `mMpMainEntries` between
 at TITLE file `[0xB07C, 0xB0A0)`. Retail has the corresponding 36-byte
 sequence at `[0xB4AC, 0xB4D0)` on both NTSC-U discs.
 
-[`src/recovered/title_mp_main_entries.c`](../src/recovered/title_mp_main_entries.c)
+[`src/overlays/title/data/title_mp_main_entries.c`](../src/overlays/title/data/title_mp_main_entries.c)
 models the three records with typed fields. Their setting pointers refer to `mStrings` plus offsets or the named
 `mMpScorePtr`; label pointers refer to `mMpMainHStrings`. These symbols
 relocate consistently between the prototype MAP and retail. The exact

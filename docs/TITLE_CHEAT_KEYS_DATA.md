@@ -9,7 +9,7 @@ occupies `[0xB794, 0xB7C4)` and is followed by four zero padding bytes
 before the inferred BSS start. Only the 48 initialized table bytes are
 credited.
 
-[`src/recovered/title_cheat_keys.c`](../src/recovered/title_cheat_keys.c)
+[`src/overlays/title/data/title_cheat_keys.c`](../src/overlays/title/data/title_cheat_keys.c)
 rebuilds the full typed table. The field names are provisional because the
 MAP gives the owner name, not the meanings of each value. Verify its pinned
 address and bytes against both NTSC-U retail discs or the tracked hash:

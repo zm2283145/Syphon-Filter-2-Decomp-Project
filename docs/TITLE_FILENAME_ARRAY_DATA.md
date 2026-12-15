@@ -8,7 +8,7 @@ at `[0xAD6C, 0xADA8)`. Its first pointer is `0x80157118`; the remaining
 pointers increase by `0x28` and address BSS records. The two NTSC-U retail
 discs have identical table bytes.
 
-[`src/recovered/title_filename_array.c`](../src/recovered/title_filename_array.c)
+[`src/overlays/title/data/title_filename_array.c`](../src/overlays/title/data/title_filename_array.c)
 expresses the table as typed C pointers into `mFileList`. The linker resolves
 that external BSS symbol to the retail address, but the verifier extracts and
 credits only the 60 initialized pointer bytes. It does not credit the 600-byte

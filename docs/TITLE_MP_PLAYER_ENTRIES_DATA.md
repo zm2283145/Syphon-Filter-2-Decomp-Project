@@ -7,7 +7,7 @@ Their values are unchanged; pointer fields relocate to the named
 `mMpPlayerHandicapPtr` or positions within `mStrings`; label pointers use
 `mMpPlayerHStrings` at the same offsets as the prototype.
 
-[`src/recovered/title_mp_player_entries.c`](../src/recovered/title_mp_player_entries.c)
+[`src/overlays/title/data/title_mp_player_entries.c`](../src/overlays/title/data/title_mp_player_entries.c)
 rebuilds the twelve typed records. Field semantics beyond the mapped names
 remain provisional. Only the initialized records are credited, not their
 pointer targets.

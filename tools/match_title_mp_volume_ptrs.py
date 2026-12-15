@@ -33,7 +33,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "mMpVolumePtrs",
                 "BIN/TITLE.OVL", "0xB4D0", 12,
-                "src/recovered/title_mp_volume_ptrs.c", "0x80156E20")
+                "src/overlays/title/data/title_mp_volume_ptrs.c", "0x80156E20")
     if identity != expected or len(config["symbols"]) != 3:
         raise ValueError("Unexpected TITLE MP volume pointers manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

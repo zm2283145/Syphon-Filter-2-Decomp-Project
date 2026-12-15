@@ -226,11 +226,11 @@ functions remain outside native link credit.
 ### TRAIN scenery in memory
 
 **The game loads the legacy file into RAM. MAIN moves the scenery.**
-The [resident class-113 handler](../src/recovered/reloc_obj_scen.c)
+The [resident class-113 handler](../src/main/scenery.c)
 registers the scenery and calls `UpdateScenery` on message 9.
-[RegisterScenery](../src/recovered/register_scenery.c) schedules
-[recurring updates](../src/recovered/sf2_sys_scenery_update.c).
-[UpdateScenery](../src/recovered/sf2_sweep_round37.c) advances
+[RegisterScenery](../src/main/scenery.c) schedules
+[recurring updates](../src/main/gamestate.c).
+[UpdateScenery](../src/main/scenery.c) advances
 `gTrackOffset` by `gTrainSpeed`, repositions visible scenery models
 and removes those outside the camera range. This creates the effect of
 the landscape passing the train. The [TRAIN](../src/scripts/TRAIN.ss)

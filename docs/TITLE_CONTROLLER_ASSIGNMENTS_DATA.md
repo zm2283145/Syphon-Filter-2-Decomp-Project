@@ -5,7 +5,7 @@ between `mMpControllerEntries` and `mTitleMpMode`, a 16-byte table at
 TITLE file `[0xB270, 0xB280)`. Retail has the same four `-1` initializers
 at `[0xB6A0, 0xB6B0)`, between the corresponding tables on both discs.
 
-[`src/recovered/title_controller_assignments.c`](../src/recovered/title_controller_assignments.c)
+[`src/overlays/title/data/title_controller_assignments.c`](../src/overlays/title/data/title_controller_assignments.c)
 rebuilds the typed four-entry array. The name and boundaries come from the
 MAP; the 16-byte all-`0xFF` sequence alone is not evidence of shared code
 or data in another game.

@@ -55,4 +55,4 @@ Error codes returned by the `EGSHog*` functions: 1 bad argument, 3 out of memory
 `EGSHogClose`, `EGSHogGetBlockCount`, `EGSHogGetBlock`, `EGSHogGetBlockByName`,
 `EGSHogGetIdByName`, `EGSHogGetBlockName`, `EGSHogGetBlockInfoFromHeader`,
 `EGSFileReadHogDirectory`, `OpenHogForStreaming`, `StreamHogBlock` (all in `s/egshog.c`,
-`s/egsfile.c`, `s/stream.c`; recovered C in `src/recovered/hog*.c`).
+`s/egsfile.c`, `s/stream.c`; recovered C in `src/main/engine/file.c`).

@@ -7,7 +7,7 @@ The option values are unchanged. Their pointer fields relocate to named
 `mMpSfxPtr`, `mMpMusicPtr`, `mMpVoicePtr`, or positions within
 `mStrings`; label pointers use `mMpMainHStrings` at the same offsets as the prototype.
 
-[`src/recovered/title_mp_options_entries.c`](../src/recovered/title_mp_options_entries.c)
+[`src/overlays/title/data/title_mp_options_entries.c`](../src/overlays/title/data/title_mp_options_entries.c)
 rebuilds the seven typed records. Field meanings beyond the names above are
 provisional. The source-built region contains only initialized values and
 pointers; none of the pointed-to data is credited by this range.

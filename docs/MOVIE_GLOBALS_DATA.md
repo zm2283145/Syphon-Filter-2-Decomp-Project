@@ -8,7 +8,7 @@ to prototype file `[0x45D0, 0x4624)`. Retail MOVIE has the same 84 bytes at
 relative offset; the retail runtime addresses are the prototype names
 shifted by `-0x15C0`.
 
-[`src/recovered/movie_data_globals.c`](../src/recovered/movie_data_globals.c)
+[`src/overlays/movie/data/movie_data_globals.c`](../src/overlays/movie/data/movie_data_globals.c)
 rebuilds the 24 typed variables, including two pointer arrays and byte flags.
 The `.data` placement keeps each named symbol at its mapped offset. The
 linker pads the section after the final variable; the verifier credits only

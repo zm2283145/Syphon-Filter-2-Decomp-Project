@@ -34,7 +34,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "mFilenameLettersPointers",
                 "BIN/TITLE.OVL", "0xB1A8", 32,
-                "src/recovered/title_filename_letter_pointers.c", "0x80156AF8")
+                "src/overlays/title/data/title_filename_letter_pointers.c", "0x80156AF8")
     if identity != expected or len(config["symbols"]) != 1:
         raise ValueError("Unexpected TITLE filename letter pointers manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

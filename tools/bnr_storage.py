@@ -42,7 +42,7 @@ def function_storage(overlay, function):
                 or function["target_sha256"] != "b1b065885b7f0ec96c28d96564336d77fc135a66697f9d68d870058d5605bc31"
                 or function.get("compiler_extra_flags") != ["-ffixed-$23"]
                 or function.get("address") != "0x801803D4"
-                or function.get("source_path") != "src/recovered/bnr_obj_rain_update.c"
+                or function.get("source_path") != "src/bnr/rain.c"
                 or function.get("compiler") != "gcc-2.7.2-psx"
                 or not isinstance(function.get("unowned_alignment_pad"), dict)
                 or function["unowned_alignment_pad"].get("bytes") != 12

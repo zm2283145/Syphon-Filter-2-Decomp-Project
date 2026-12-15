@@ -9,7 +9,7 @@ pointers relocate to retail arrays or code with the same MAP names. Two
 entry-array pointers select interiors of the player/controller arrays;
 these are expressed as typed array offsets in C.
 
-[`src/recovered/title_mp_modes.c`](../src/recovered/title_mp_modes.c)
+[`src/overlays/title/data/title_mp_modes.c`](../src/overlays/title/data/title_mp_modes.c)
 rebuilds the six records using named symbols. The callback signatures are
 provisional; the table's pointer values and layout are exact. The verifier
 pins the TITLE overlay, table, link address, symbol addresses, and both

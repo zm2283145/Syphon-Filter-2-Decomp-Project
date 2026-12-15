@@ -12,9 +12,9 @@ size and pointer offsets while relocating the BSS strings.
 | `mMpPlayerHandicapPtr` | `[0xB530, 0xB538)` | 8 | `[0xB100, 0xB108)` |
 
 The typed sources are
-[`title_mp_score_time_ptrs.c`](../src/recovered/title_mp_score_time_ptrs.c),
-[`title_mp_volume_ptrs.c`](../src/recovered/title_mp_volume_ptrs.c), and
-[`title_mp_handicap_ptrs.c`](../src/recovered/title_mp_handicap_ptrs.c).
+[`title_mp_score_time_ptrs.c`](../src/overlays/title/data/title_mp_score_time_ptrs.c),
+[`title_mp_volume_ptrs.c`](../src/overlays/title/data/title_mp_volume_ptrs.c), and
+[`title_mp_handicap_ptrs.c`](../src/overlays/title/data/title_mp_handicap_ptrs.c).
 Each pointer is initialized from a named string symbol or a 20-byte offset
 within `mMpPlayerHandicapString`. The verifiers pin those symbols and rebuild
 only **28 initialized pointer bytes** on both retail discs:

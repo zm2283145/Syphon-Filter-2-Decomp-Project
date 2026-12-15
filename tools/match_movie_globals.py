@@ -33,7 +33,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "movieGlobals",
                 "BIN/MOVIE.OVL", "0x4580", 84,
-                "src/recovered/movie_data_globals.c", "0x801466D0")
+                "src/overlays/movie/data/movie_data_globals.c", "0x801466D0")
     if identity != expected or len(config["symbols"]) != 24:
         raise ValueError("Unexpected MOVIE data manifest identity or range")
     if int(config["link_address"], 16) != 0x80142150 + int(config["file_offset"], 16):

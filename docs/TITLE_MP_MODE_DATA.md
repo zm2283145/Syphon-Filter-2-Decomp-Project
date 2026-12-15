@@ -6,7 +6,7 @@ The January 17, 2000 prototype MAP names adjacent initialized objects
 `[0xB6B0, 0xB6D4)`, with the same two-disc bytes and the same object order.
 The inferred retail addresses are `0x80157000` and `0x8015701C`.
 
-[`src/recovered/title_mp_mode_data.c`](../src/recovered/title_mp_mode_data.c)
+[`src/overlays/title/data/title_mp_mode_data.c`](../src/overlays/title/data/title_mp_mode_data.c)
 uses typed integer arrays and places both in `.data` so their symbols remain
 adjacent as in retail. The pinned linker adds 12 trailing zero padding bytes;
 these are excluded from the credited 36-byte region.

@@ -9,7 +9,7 @@ pointers map to the same named TITLE functions using retail load base
 `0x8014B950`. The second-word data pointers retain the prototype's named
 owners. The final mode gains an update callback in retail.
 
-[`src/recovered/title_modes.c`](../src/recovered/title_modes.c) expresses the
+[`src/overlays/title/data/title_modes.c`](../src/overlays/title/data/title_modes.c) expresses the
 table as a typed C initializer with symbolic function and data references.
 Callback signatures are opaque; the table does not claim their parameter
 types or implementations. [`config/title_modes_data.json`](../config/title_modes_data.json)

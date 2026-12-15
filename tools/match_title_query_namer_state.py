@@ -34,7 +34,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "titleQueryNamerState",
                 "BIN/TITLE.OVL", "0xB1C8", 220,
-                "src/recovered/title_query_namer_state.c", "0x80156B18")
+                "src/overlays/title/data/title_query_namer_state.c", "0x80156B18")
     if identity != expected or len(config["symbols"]) != 13:
         raise ValueError("Unexpected TITLE query and namer data manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

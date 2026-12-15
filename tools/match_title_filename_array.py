@@ -33,7 +33,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "mFilenameArray",
                 "BIN/TITLE.OVL", "0xAD6C", 60,
-                "src/recovered/title_filename_array.c", "0x801566BC")
+                "src/overlays/title/data/title_filename_array.c", "0x801566BC")
     if identity != expected or len(config["symbols"]) != 1 or config["external_bss_symbols"] != {"mFileList": "0x80157118"}:
         raise ValueError("Unexpected TITLE filename manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

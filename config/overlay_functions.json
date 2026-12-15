@@ -12,7 +12,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9B38",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_cas_init_once_only.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gCASActionData": "0x8011F6FC",
@@ -39,7 +39,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xE7E4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_lens_flare_init_camera.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "--expand-div"
@@ -64,7 +64,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xD70",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/sf2_animate_tally_screen.c",
+      "source_path": "src/overlays/title/animation.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80157388": "0x80157388",
@@ -106,7 +106,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xB520",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_player_init.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
@@ -181,7 +181,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x5CB4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/sf2_i_setup_tally.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -225,7 +225,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x8770",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/sf2_i_mp_sprite_loader.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -259,7 +259,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x8D18",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/sf2_i_tally_sprite_loader.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -294,7 +294,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7F74",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/sf2_i_title_joystick.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -322,7 +322,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xD8E0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_facelist_init_bounding_box_pool.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
@@ -339,7 +339,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x4ac4",
       "address_role": "inferred_runtime_address_from_static_evidence",
-      "source_path": "src/recovered/sf2_menu_cheat_entries.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
@@ -381,7 +381,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x400",
       "address_role": "inferred_runtime_address_from_static_evidence",
-      "source_path": "src/recovered/sf2_movie_open_buffers.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
@@ -399,7 +399,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x68C0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_flash_map_markers.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuMapLists_80142280": "0x80142280",
         "MenuGlobal_80114920": "0x80114920",
@@ -423,7 +423,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9708",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_vehicle_init.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "TargetInitGobj": "0x8004CD34",
@@ -448,7 +448,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xDC14",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "FaceListGobjStageOne": "0x80166158",
         "FaceListGobjStageTwo": "0x801663E0"
@@ -465,7 +465,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xDC44",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init.c",
+      "source_path": "src/overlays/init/engine.c",
       "assembler_flags": [],
       "address_role": "nominal_link_anchor_only; retail identity is target_file plus offset and SHA-256"
     },
@@ -478,7 +478,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8530",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "gNightVisionGobjID": "0x8011F648"
       },
@@ -494,7 +494,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x854c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "gNPCNightVisionStringsGobjID": "0x8011F8AC"
       },
@@ -510,7 +510,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xD00",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "movieStreamBufferSectorCount": "0x80146704"
       },
@@ -525,7 +525,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6434",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "titleModeWord": "0x80156BE4",
         "titleContinueSaveInitialization": "0x80151C44"
@@ -541,7 +541,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4540",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round2.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "titleLevelStartState": "0x8011F61C",
         "titleBeginLevel": "0x8014D580"
@@ -557,7 +557,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4CD0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round2.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "titleModeWord": "0x80156BE4",
         "titleLevelStartState": "0x8011F61C",
@@ -576,7 +576,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9FD4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round2.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "titleMpPlayerEntries": "0x80158498",
         "titleMpPlayerSource": "0x80158764",
@@ -593,7 +593,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9C9C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round2.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "vramLoaded": "0x8011F1E8"
       },
@@ -609,7 +609,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x4FE0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round2.c",
+      "source_path": "src/overlays/menu/map.c",
       "linker_symbols": {
         "menuActive": "0x8011F6A4",
         "menuPendingState": "0x8014AF5C"
@@ -626,7 +626,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1BCC",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round3.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "menuWord_8014AC40": "0x8014AC40",
         "MenuCallee_80144890": "0x80144890"
@@ -643,7 +643,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1D20",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round3.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "MenuCallee_801433C4": "0x801433C4",
         "MenuCallee_80142F4C": "0x80142F4C"
@@ -661,7 +661,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x458",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round3.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "MenuCallee_8008D7A0": "0x8008D7A0",
         "MenuCallee_8008D4B8": "0x8008D4B8",
@@ -680,7 +680,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3a6c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round3.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "MenuCallee_8008D7A0": "0x8008D7A0",
         "MenuCallee_8008D4B8": "0x8008D4B8",
@@ -699,7 +699,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xEEC",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round4.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "MenuCallee_80142F4C": "0x80142F4C"
       },
@@ -715,7 +715,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6f4c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round4.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuCallee_80143784": "0x80143784"
       },
@@ -732,7 +732,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3538",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round3.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "MemCardSync": "0x80144C8C",
         "iCardCheckError": "0x8014F170"
@@ -748,7 +748,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1634",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round5.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "menuPointerTable_8014B4D8": "0x8014B4D8",
         "MenuCallee_80143680": "0x80143680"
@@ -766,7 +766,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1494",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round5.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "MenuCallee_8014A1AC": "0x8014A1AC",
         "MenuCallee_8008DF60": "0x8008DF60",
@@ -786,7 +786,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1bf4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round5.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "menuWord_8011F63C": "0x8011F63C",
         "MenuCallee_8014A1AC": "0x8014A1AC",
@@ -806,7 +806,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x21d4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round6.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "menuSourcePair_8011EDE0": "0x8011EDE0",
         "menuDestinationPair_8014AC40": "0x8014AC40",
@@ -824,7 +824,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6e60",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round6.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending"
     },
@@ -837,7 +837,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9948",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round6.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; loader trace pending"
     },
@@ -850,7 +850,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xa948",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round6.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "PathSetupInternal": "0x801630EC"
       },
@@ -866,7 +866,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xa96c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round6.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "PathSetupInternal": "0x801630EC"
       },
@@ -882,7 +882,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xa990",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round6.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "EGSHogGetBlockByName": "0x80026E00"
       },
@@ -898,7 +898,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xf8f0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round7.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "ShadowCreateTexture": "0x80167FB8",
         "ShadowLoadTexture": "0x80168120"
@@ -915,7 +915,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x2edc",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round7.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "initData_8011F6B4": "0x8011F6B4",
         "initData_8011F6AC": "0x8011F6AC",
@@ -933,7 +933,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xf1bc",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round8.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "EGSMemMalloc": "0x80025AD0",
         "InitCallee_80167A6C": "0x80167A6C"
@@ -950,7 +950,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xc7c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round8.c",
+      "source_path": "src/overlays/init/level.c",
       "sf3_source": "D:/Claude/SF3/AI-Continuation/src/recovered/level_dat_overlay.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
@@ -964,7 +964,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xcb8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round8.c",
+      "source_path": "src/overlays/init/level.c",
       "sf3_source": "D:/Claude/SF3/AI-Continuation/src/recovered/level_dat_overlay.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
@@ -978,7 +978,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xc930",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round9.c",
+      "source_path": "src/overlays/init/interface.c",
       "linker_symbols": {
         "initBlock_80114704": "0x80114704",
         "EGSMiscMemset": "0x80025E40"
@@ -996,7 +996,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x77e8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round10.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015FFD0": "0x8015FFD0"
       },
@@ -1012,7 +1012,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xf8a8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round10.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "shadowTexture_80169798": "0x80169798",
         "InitCallee_800F1598": "0x800F1598"
@@ -1029,7 +1029,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x560",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round11.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "loadHogFormat_80158AB0": "0x80158AB0",
         "sprintf": "0x800F045C",
@@ -1047,7 +1047,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x4014",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round11.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "menuByteTable_8014B0E0": "0x8014B0E0",
         "mainWordTable_801140E4": "0x801140E4"
@@ -1065,7 +1065,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x4058",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/sf2_menu_do_controller.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "mCurItem": "0x8014ac40",
         "mControllerItems": "0x8014ae0c",
@@ -1112,7 +1112,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x4c8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1125,7 +1125,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x52c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1138,7 +1138,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x590",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1151,7 +1151,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5f4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1164,7 +1164,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x738",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1177,7 +1177,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x79c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1190,7 +1190,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x7fc",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1203,7 +1203,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x860",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1216,7 +1216,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x8c0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1229,7 +1229,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x920",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1242,7 +1242,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x980",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1255,7 +1255,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x9e0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1268,7 +1268,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xa44",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1281,7 +1281,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xaa8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round12.c",
+      "source_path": "src/overlays/menu/menu.c",
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1294,7 +1294,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x64D8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round11.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "titleModeWord": "0x80156BE4"
       },
@@ -1309,7 +1309,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4B88",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round12.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "iTitlePopMode": "0x8014D5F0"
       },
@@ -1324,7 +1324,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4F18",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round12.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "iTitlePopMode": "0x8014D5F0"
       },
@@ -1339,7 +1339,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x64EC",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round12.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {},
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1352,7 +1352,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6940",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round12.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {},
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1365,7 +1365,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6F18",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round12.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {},
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1378,7 +1378,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6F70",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round12.c",
+      "source_path": "src/overlays/title/input.c",
       "linker_symbols": {},
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -1391,7 +1391,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6B84",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round13.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "movieOpenFlag": "0x80146710",
         "iTitlePopMode": "0x8014D5F0"
@@ -1407,7 +1407,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6914",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round13.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "movieOpenFlag": "0x80146710",
         "iExecuteIntro": "0x801501F0"
@@ -1423,7 +1423,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x30c8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round13.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "menuHeap_80114920": "0x80114920",
         "MenuCallee_80143BA8": "0x80143BA8"
@@ -1440,7 +1440,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x14d4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round14.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "MenuCallee_800ACF74": "0x800ACF74",
         "MenuCallee_8014A1AC": "0x8014A1AC",
@@ -1463,7 +1463,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1f44",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round15.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "menuState_8012A574": "0x8012A574",
         "MenuCallee_80063818": "0x80063818"
@@ -1480,7 +1480,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xa9b0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round18.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "initBuffer_801132C8": "0x801132C8",
         "initBuffer_80113560": "0x80113560",
@@ -1499,7 +1499,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xae08",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round19.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "InitCallee_8008F844": "0x8008F844"
       },
@@ -1515,7 +1515,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xb4c8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round20.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
@@ -1529,7 +1529,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xc44",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round23.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "menuState_8011F570": "0x8011F570",
         "MenuCallee_80142CD0": "0x80142CD0"
@@ -1546,7 +1546,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7d24",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round26.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "initTable_8011EEF8": "0x8011EEF8"
       },
@@ -1562,7 +1562,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x832c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round28.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_80017624": "0x80017624",
         "InitCallee_8001768C": "0x8001768C"
@@ -1579,7 +1579,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x30a8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round30.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "initObject_8011F6E0": "0x8011F6E0",
         "initResult_8011F6DC": "0x8011F6DC",
@@ -1599,7 +1599,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x1390",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_round11.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "movieOpenFlag": "0x80146710",
@@ -1621,7 +1621,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xF78",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_round12.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "movieOpenFlag": "0x80146710",
@@ -1646,7 +1646,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xCDC",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_round13.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "gNumDecodingBuffers": "0x801466EC"
       },
@@ -1662,7 +1662,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x131C",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_round14.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "movieOpenFlag": "0x80146710",
@@ -1683,7 +1683,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6650",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round14.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "titleDemoMovieIndex": "0x801570EC",
         "mTitleDemoMovies": "0x801566B8",
@@ -1700,7 +1700,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3fb0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round31.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "menuReference_8014B0E0": "0x8014B0E0",
         "menuCandidates_8014B0EC": "0x8014B0EC"
@@ -1718,7 +1718,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3ab4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round32.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "MenuCallee_8008D7A0": "0x8008D7A0",
         "MenuCallee_8008E0A0": "0x8008E0A0",
@@ -1740,7 +1740,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xe770",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round33.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "lensFlareSources_80116BB0": "0x80116BB0",
         "lensFlareResults_8013C9B0": "0x8013C9B0",
@@ -1758,7 +1758,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xe49c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round34.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "InitCallee_80166568": "0x80166568",
         "InitCallee_80017EAC": "0x80017EAC"
@@ -1775,7 +1775,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xb80",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round36.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "menuState_8012A574": "0x8012A574"
       },
@@ -1792,7 +1792,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xb0c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round37.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "menuState_8012A574": "0x8012A574"
       },
@@ -1809,7 +1809,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6FF4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round15.c",
+      "source_path": "src/overlays/title/input.c",
       "linker_symbols": {
         "InterfaceForceOff": "0x800579AC"
       },
@@ -1825,7 +1825,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6460",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round16.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mCurItem": "0x80156BE4",
@@ -1847,7 +1847,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4468",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round17.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "TitleScreenDone": "0x8014FD44",
         "iTitlePushMode": "0x8014D580"
@@ -1863,7 +1863,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xbe4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round38.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "menuContext_8012A654": "0x8012A654",
         "MenuFunction_00B80": "0x80142CD0"
@@ -1881,7 +1881,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x304c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round40.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "menuId_8012B02C": "0x8012B02C"
       },
@@ -1898,7 +1898,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xc20c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round42.c",
+      "source_path": "src/overlays/init/actors.c",
       "linker_symbols": {
         "initArray_8012C94C": "0x8012C94C",
         "initOwner_8011F6E0": "0x8011F6E0",
@@ -1918,7 +1918,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xae58",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round45.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
@@ -1933,7 +1933,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3328",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round18.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "iVerifyFileBuffers": "0x8014E054",
         "iTitlePopMode": "0x8014D5F0",
@@ -1950,7 +1950,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x43F4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round19.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "SysStopMovie": "0x8002BE68",
         "gTextCamera": "0x8011F9C4",
@@ -1968,7 +1968,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xf2c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round48.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
@@ -1984,7 +1984,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5eb8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round51.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "initTable_8011EEF8": "0x8011EEF8",
         "InitCallee_800467D8": "0x800467D8"
@@ -2002,7 +2002,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5e70",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round52.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8002D3A8": "0x8002D3A8"
       },
@@ -2019,7 +2019,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1DA0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round20.c",
+      "source_path": "src/overlays/title/title.c",
       "linker_symbols": {
         "EGSMiscMemset": "0x80025E40"
       },
@@ -2035,7 +2035,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1A20",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round21.c",
+      "source_path": "src/overlays/title/title.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "TextRemoveWindowNow": "0x800A5DCC"
@@ -2051,7 +2051,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x98EC",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round22.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "TextSetStringIntensity": "0x800A8010"
       },
@@ -2067,7 +2067,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3C30",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round23.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "iCardWaitForCompletion": "0x8014EE88",
         "mData": "0x80158568",
@@ -2085,7 +2085,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4698",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round24.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "mQueryType": "0x80156B34",
         "mCurItem": "0x80156BE4",
@@ -2105,7 +2105,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7758",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round57.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_80045AA4": "0x80045AA4",
         "InitCallee_8002CFCC": "0x8002CFCC"
@@ -2123,7 +2123,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5f34",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round58.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_800459E4": "0x800459E4",
         "initTable_8011EEF8": "0x8011EEF8"
@@ -2141,7 +2141,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6148",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round59.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_800459E4": "0x800459E4",
         "initTable_8011EEF8": "0x8011EEF8",
@@ -2160,7 +2160,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x241C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round25.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mCardSuccessCallback": "0x80156BEC",
         "mCardFailedCallback": "0x80156BF0",
@@ -2178,7 +2178,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2458",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round26.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mData": "0x80158568"
       },
@@ -2194,7 +2194,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x23A4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round27.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mData": "0x80158568"
@@ -2210,7 +2210,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2338",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round28.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mData": "0x80158568"
@@ -2226,7 +2226,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9DE4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round29.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mCurItem": "0x80156BE4",
         "iProgramMpController": "0x80155F78"
@@ -2243,7 +2243,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x24B8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round30.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "iOperationFlush": "0x8014DD6C",
@@ -2264,7 +2264,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xbdd8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round62.c",
+      "source_path": "src/overlays/init/actors.c",
       "linker_symbols": {
         "npcData_8013490C": "0x8013490C",
         "npcFlag_8011F8D0": "0x8011F8D0",
@@ -2286,7 +2286,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5af8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round63.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-cdk",
@@ -2301,7 +2301,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1318",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round31.c",
+      "source_path": "src/overlays/title/animation.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
@@ -2321,7 +2321,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5bb4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round65.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-cdk",
@@ -2336,7 +2336,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5004",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round64.c",
+      "source_path": "src/overlays/menu/map.c",
       "linker_symbols": {
         "menuNames_8012F624": "0x8012F624",
         "menuExtension_801424E4": "0x801424E4",
@@ -2355,7 +2355,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xc6b4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round67.c",
+      "source_path": "src/overlays/init/actors.c",
       "linker_symbols": {
         "initAllocLength_8011F24C": "0x8011F24C",
         "initAllocBytes_8011F250": "0x8011F250",
@@ -2375,7 +2375,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xd688",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round68.c",
+      "source_path": "src/overlays/init/interface.c",
       "linker_symbols": {
         "spriteInterfaceTable_80168954": "0x80168954",
         "InitCallee_80165DE8": "0x80165DE8",
@@ -2396,7 +2396,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xdc5c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round69.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "initObjectCount_8011ED0C": "0x8011ED0C",
         "initObjectIndex_8011ED0E": "0x8011ED0E",
@@ -2417,7 +2417,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x19d4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round71.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "MenuCallee_80057A98": "0x80057A98"
       },
@@ -2434,7 +2434,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1790",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/sf2_menu_build_slider.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "EGSDisplayBuildLineF": "0x80012C80",
         "EGSDisplayAddPoly": "0x800128A4",
@@ -2455,7 +2455,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1930",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round70.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
@@ -2470,7 +2470,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1a58",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round72.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "menuDisplay_8011F9C4": "0x8011F9C4",
         "MenuCallee_800128D8": "0x800128D8"
@@ -2488,7 +2488,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3648",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round73.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "menuSelection_8014AC40": "0x8014AC40",
         "menuItems_8014B1F8": "0x8014B1F8",
@@ -2510,7 +2510,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x36e4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round74.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "menuSelection_8014AC40": "0x8014AC40",
         "menuItems_8014B1F8": "0x8014B1F8",
@@ -2532,7 +2532,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5500",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round75.c",
+      "source_path": "src/overlays/menu/map.c",
       "linker_symbols": {
         "menuPool_8011F9C4": "0x8011F9C4",
         "menuBase_80114920": "0x80114920",
@@ -2553,7 +2553,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7c68",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round77.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "initTable_8011EEF8": "0x8011EEF8",
         "initObjects_8011EEFC": "0x8011EEFC",
@@ -2572,7 +2572,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9680",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round60.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_80045B98": "0x80045B98",
         "InitCallee_80161E28": "0x80161E28",
@@ -2591,7 +2591,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x95b0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round78.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "initTable_8011EEF8": "0x8011EEF8",
         "initObjects_8011EEFC": "0x8011EEFC",
@@ -2610,7 +2610,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xa874",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round81.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "InitCallee_8002D3A8": "0x8002D3A8",
         "InitCallee_80066B18": "0x80066B18"
@@ -2628,7 +2628,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xd570",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round85.c",
+      "source_path": "src/overlays/init/interface.c",
       "linker_symbols": {
         "InitCallee_80026E00": "0x80026E00",
         "InitCallee_80025708": "0x80025708"
@@ -2646,7 +2646,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xf6ec",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round87.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "InitGlobal_8011F9D0": "0x8011F9D0",
         "InitArray_8013BB10": "0x8013BB10",
@@ -2665,7 +2665,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6848",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round90.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuGlobal_8014AEF8": "0x8014AEF8",
         "MenuTable_8014B388": "0x8014B388",
@@ -2687,7 +2687,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xec24",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round92.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "InitCallee_80025E40": "0x80025E40",
         "InitCallee_800F4190": "0x800F4190",
@@ -2712,7 +2712,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6a0c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round93.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitGlobal_8011EEF8": "0x8011EEF8"
@@ -2730,7 +2730,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x855c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round94.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_801631C0": "0x801631C0"
@@ -2748,7 +2748,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7868",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round32.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gDifficultyHard": "0x8011F638",
@@ -2769,7 +2769,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xbe84",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round95.c",
+      "source_path": "src/overlays/init/actors.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_80025AD0": "0x80025AD0",
@@ -2791,7 +2791,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x57BC",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round33.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mFilenameLettersDefault": "0x8014C00C",
@@ -2809,7 +2809,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x8704",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round34.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
@@ -2830,7 +2830,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3640",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round35.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "iCardWaitForCompletion": "0x8014EE88",
@@ -2851,7 +2851,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6F78",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round36.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "iLeaveMpMain": "0x80155E68",
@@ -2874,7 +2874,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xe154",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round99.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "InitCallee_80166728": "0x80166728"
       },
@@ -2891,7 +2891,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x214c",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round100.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "MenuGlobal_8014AC40": "0x8014AC40",
         "MenuGlobal_8014AEDC": "0x8014AEDC",
@@ -2911,7 +2911,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1418",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round101.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "MenuCallee_8014A1AC": "0x8014A1AC",
         "MenuCallee_8008DF60": "0x8008DF60",
@@ -2933,7 +2933,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x33f4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round102.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "MenuGlobal_8014AC44": "0x8014AC44",
         "MenuGlobal_80114920": "0x80114920",
@@ -2954,7 +2954,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6ba8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round103.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuGlobal_8014AEF8": "0x8014AEF8",
         "MenuTable_8014B388": "0x8014B388",
@@ -2977,7 +2977,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x65b0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round105.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuGlobal_8014AC44": "0x8014AC44",
         "MenuGlobal_80114920": "0x80114920",
@@ -3000,7 +3000,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8f28",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round106.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitGlobal_8011EEF8": "0x8011EEF8",
         "InitGlobal_8011F62C": "0x8011F62C",
@@ -3021,7 +3021,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3580",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round37.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "iCardWaitForCompletion": "0x8014EE88",
@@ -3044,7 +3044,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x92E0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round38.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mCurItem": "0x80156BE4",
@@ -3068,7 +3068,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6664",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round107.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuTable_8014B288": "0x8014B288",
         "MenuSource_8014B128": "0x8014B128",
@@ -3089,7 +3089,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x8494",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round108.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuFormat_80142578": "0x80142578",
         "MenuCallee_800F045C": "0x800F045C"
@@ -3107,7 +3107,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xDB68",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round110.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
@@ -3122,7 +3122,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xBD4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round112.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "InitArray_8013867C": "0x8013867C",
         "InitArray_801385D0": "0x801385D0",
@@ -3142,7 +3142,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x3B0",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_round17.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "StClearRing": "0x800FFC0C",
@@ -3163,7 +3163,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x340",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_round18.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gMovieFile": "0x801466D0",
@@ -3185,7 +3185,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x20F4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round113.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "InitGlobal_80168AE4": "0x80168AE4",
         "InitCallee_800F9244": "0x800F9244"
@@ -3203,7 +3203,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6DA8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round116.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_8002D3A8": "0x8002D3A8"
@@ -3221,7 +3221,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x70BC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round117.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_801631C0": "0x801631C0",
@@ -3242,7 +3242,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x7F94",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_round118.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "MenuGlobal_80120906": "0x80120906",
         "MenuGlobal_8011F668": "0x8011F668",
@@ -3273,7 +3273,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x71D0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round119.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_801631C0": "0x801631C0",
@@ -3294,7 +3294,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1E28",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round39.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
     },
@@ -3307,7 +3307,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2200",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round40.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "MemCardStop": "0x80143AB0",
@@ -3332,7 +3332,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2290",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round41.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mContinueToNextLevel": "0x80156BD8",
@@ -3357,7 +3357,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4490",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round42.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "titleGetTextRectangle": "0x800A76C8",
@@ -3376,7 +3376,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7940",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round120.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_8004CD34": "0x8004CD34",
@@ -3395,7 +3395,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4F38",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round43.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mData": "0x80158568",
@@ -3416,7 +3416,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9694",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round44.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mpOptionIndex_8012A544": "0x8012A544",
@@ -3435,7 +3435,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9848",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round45.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mTitleMpMode": "0x80157000",
@@ -3455,7 +3455,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9538",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round46.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mMpPositions": "0x8015701C",
@@ -3476,7 +3476,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xde7c",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/frame.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; retail identity is target_file plus offset and SHA-256"
@@ -3490,7 +3490,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8C5C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round128.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_8004CD34": "0x8004CD34",
@@ -3514,7 +3514,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7828",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round129.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
         "InitCallee_8004CD34": "0x8004CD34",
@@ -3538,7 +3538,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x59FC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round130.c",
+      "source_path": "src/overlays/init/loading.c",
       "linker_symbols": {
         "InitGlobal_80168AE8": "0x80168AE8",
         "InitGlobal_80168ED8": "0x80168ED8",
@@ -3565,7 +3565,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x65A8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_round132.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "InitCallee_80025AD0": "0x80025AD0",
         "InitCallee_80017624": "0x80017624",
@@ -3587,7 +3587,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9744",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round47.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gMpGameInfo": "0x8012A4B8",
@@ -3607,7 +3607,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x65B8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round48.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mStartLevel": "0x801582D4",
@@ -3628,7 +3628,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6AE4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round49.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mStartLevel": "0x801582D4",
@@ -3650,7 +3650,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9E2C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round50.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mStrings": "0x80158670",
@@ -3673,7 +3673,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xD888",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "gFootFxTextureFnames": "0x80168A88",
         "gFootFxTextureList": "0x8012EBE4",
@@ -3691,7 +3691,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xD4D0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla.c",
+      "source_path": "src/overlays/init/interface.c",
       "linker_symbols": {
         "gInterface": "0x80114704",
         "memcpy": "0x80100260"
@@ -3709,7 +3709,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7A0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla.c",
+      "source_path": "src/overlays/title/animation.c",
       "linker_symbols": {
         "gMpGameInfo": "0x8012A4B8"
       },
@@ -3726,7 +3726,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x53C4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla.c",
+      "source_path": "src/overlays/init/loading.c",
       "linker_symbols": {
         "mLevelInitSounds": "0x80169B98",
         "SysPlaySong": "0x8008D21C",
@@ -3745,7 +3745,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xD5D0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "source_path": "src/overlays/init/interface.c",
       "linker_symbols": {
         "gMapList": "0x8012EC3C"
       },
@@ -3762,7 +3762,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5304",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "source_path": "src/overlays/init/loading.c",
       "linker_symbols": {
         "gTextureAnimations": "0x80127FEC",
         "EGSDisplayInitTextureAnimation": "0x80016A0C"
@@ -3780,7 +3780,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9128",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "gameObjectsInfo": "0x8011EEF8",
         "gGobjArray": "0x8011EEFC",
@@ -3800,7 +3800,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x4774",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_b.c",
+      "source_path": "src/overlays/init/loading.c",
       "linker_symbols": {
         "gPlayerInfo": "0x8012A574",
         "gMultiPlayerFlag": "0x8011F624",
@@ -3820,7 +3820,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA518",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "gTextCamera": "0x8011F9C4",
@@ -3839,7 +3839,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA594",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "gTextCamera": "0x8011F9C4",
@@ -3858,7 +3858,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7140",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "source_path": "src/overlays/title/input.c",
       "linker_symbols": {
         "titleIndentedStringFormat": "0x8014C068",
         "sprintf": "0x800F045C"
@@ -3876,7 +3876,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x64F4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "mFilenameLetters": "0x801582D8",
@@ -3896,7 +3896,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2704",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_b.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "mCardErrors": "0x80156558",
@@ -3918,7 +3918,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1CA0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_c.c",
+      "source_path": "src/overlays/title/title.c",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
         "mTitleModeStackDepth": "0x80156BE0",
@@ -3940,7 +3940,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9EF0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_c.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "gMpGameInfo": "0x8012A4B8",
@@ -3967,7 +3967,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6A9C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "gameObjectsInfo": "0x8011EEF8",
         "gGobjArray": "0x8011EEFC"
@@ -3985,7 +3985,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xAD04",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "EGSMemMalloc": "0x80025AD0",
         "CollisionDetectorInitParams": "0x801633DC"
@@ -4003,7 +4003,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xF918",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "mSndBankList": "0x80134CF4",
         "mSndHogFile": "0x8011F1A0",
@@ -4031,7 +4031,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xFDD0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "menuSoundHeaderPath_80158DB0": "0x80158DB0",
         "menuSoundBodyPath_80158DC4": "0x80158DC4",
@@ -4059,7 +4059,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xE390",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "EGSMemMalloc": "0x80025AD0",
         "FindMasterAnim": "0x80166568",
@@ -4078,7 +4078,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x88B4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "gameObjectsInfo": "0x8011EEF8",
         "gameObjectsModelInfo": "0x8011F59C",
@@ -4099,7 +4099,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9E10",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/player.c",
       "linker_symbols": {
         "gTerrSectorCount": "0x8011F660",
         "gCameraArray": "0x80120900",
@@ -4122,7 +4122,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6BA0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_c.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "linker_symbols": {
         "LevelCreateGOBJ": "0x8015BB50",
         "PathSetupEX": "0x801631C0",
@@ -4142,7 +4142,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x2084",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb2.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "gInterface": "0x80114704",
         "mCurItem": "0x8014AC40",
@@ -4166,7 +4166,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1FA4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb2.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "gInterface": "0x80114704",
         "gPlayerInfo": "0x8012A574",
@@ -4193,7 +4193,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xDFC",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb4.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "mSelectionRect": "0x8014B1B8"
       },
@@ -4210,7 +4210,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1274",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb4.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {
         "mPrevMenuDepth": "0x8014AEF8",
         "mPrevMenuModes": "0x8014B388",
@@ -4231,7 +4231,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x28A8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "mQueryType": "0x8014AEDC",
         "mCurItem": "0x8014AC40",
@@ -4255,7 +4255,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3BF8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "mCurItem": "0x8014AC40",
         "mOptionMenuEntries": "0x8014AD54",
@@ -4280,7 +4280,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1664",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/options.c",
       "linker_symbols": {
         "TextSetStringIntensity": "0x800A8010",
         "TextStringRect": "0x800A76C8",
@@ -4299,7 +4299,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x2740",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "gBriefings": "0x8011F5C8",
         "mMenuChangeTime": "0x8014AEE8",
@@ -4325,7 +4325,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x7A54",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/input.c",
       "linker_symbols": {
         "gInterface": "0x80114704",
         "mMenuStringTable": "0x8014B4D8",
@@ -4359,7 +4359,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x658",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/menu.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
@@ -4373,7 +4373,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x2EF8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "address_role": "inferred_runtime_address_from_static_evidence; BIN overlay load base 0x80142150 from in-overlay JAL targets; retail identity is target_file plus offset and SHA-256"
@@ -4387,7 +4387,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3B28",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "mCurItem": "0x8014AC40",
         "gInterface": "0x80114704",
@@ -4410,7 +4410,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x355C",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "mMenuModes": "0x8014AEFC",
         "mCurItem": "0x8014AC40",
@@ -4434,7 +4434,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3490",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb7.c",
+      "source_path": "src/overlays/menu/settings.c",
       "linker_symbols": {
         "gCheatInfo": "0x8011F6A4"
       },
@@ -4451,7 +4451,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x87C",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_ovlb2.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "gPartlyDecodedDataSize_LongWords": "0x80147724",
         "DecDCTBufSize": "0x80143574",
@@ -4471,7 +4471,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x8F8",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_ovlb2.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "DecDCTReset": "0x80143540",
         "DecDCTin": "0x80143580",
@@ -4490,7 +4490,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xBE8",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_ovlb2.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "gMovieMinXOnScreen": "0x801466D4",
         "gMovieMinYOnScreen": "0x801466D8",
@@ -4520,7 +4520,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xAB0",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_ovlb2.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "gEndOfMovieFlag": "0x8014671B",
         "gMovieJustOpenedFlag": "0x80146718",
@@ -4555,7 +4555,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1E28",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_menu_ovlb6.c",
+      "source_path": "src/overlays/menu/selection.c",
       "linker_symbols": {
         "gPlayerInfo": "0x8012A574"
       },
@@ -4572,7 +4572,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x1010",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/movie_overlay_ovlb5.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "gMovieOpenFlag": "0x80146710",
         "gMustStartStreamingFlag": "0x8014671E",
@@ -4608,7 +4608,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1C30",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/title.c",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
         "mTitleModeStackDepth": "0x80156BE0",
@@ -4629,7 +4629,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x27D0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mStrings": "0x80158670",
         "iQuery": "0x8014DEA4"
@@ -4647,7 +4647,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2800",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mStrings": "0x80158670",
         "iQuery": "0x8014DEA4"
@@ -4665,7 +4665,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2830",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mStrings": "0x80158670",
         "iQuery": "0x8014DEA4",
@@ -4686,7 +4686,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x49F4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "iTitlePushMode": "0x8014D580"
       },
@@ -4703,7 +4703,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x54F4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "mModes": "0x80156BF4",
         "mNewMenu": "0x80158508",
@@ -4723,7 +4723,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6F20",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "iTitlePopMode": "0x8014D5F0"
@@ -4741,7 +4741,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x456C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "mCurItem": "0x80156BE4",
@@ -4769,7 +4769,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x51E4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
         "mModes": "0x80156BF4",
@@ -4790,7 +4790,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2D7C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "titleCardFileTemplate": "0x8014BD6C",
@@ -4813,7 +4813,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3188",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "mStartLevel": "0x801582D4",
@@ -4840,7 +4840,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3234",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "titleCardFileTemplate": "0x8014BD6C",
@@ -4864,7 +4864,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x62F4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
         "mModes": "0x80156BF4",
@@ -4889,7 +4889,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xE514",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_d.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "gCameraID": "0x8011EC70",
         "gHMDVertTriplets": "0x8011F4E8",
@@ -4924,7 +4924,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x138C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/animation.c",
       "linker_symbols": {
         "mTitleSelection": "0x80158538"
       },
@@ -4941,7 +4941,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x95E8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mCurItem": "0x80156BE4",
         "mMpArenasUnlocked": "0x801565D8",
@@ -4962,7 +4962,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA1B0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mMpOptionsEntries": "0x80156E2C",
         "gMpGameInfo": "0x8012A4B8",
@@ -4989,7 +4989,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA2D8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mTitleMpMode": "0x80157000",
         "mMpModes": "0x80157024",
@@ -5014,7 +5014,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA3EC",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mTitleMpMode": "0x80157000",
         "mMpModes": "0x80157024",
@@ -5037,7 +5037,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3360",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "titleCardGameFileTemplate": "0x8014BD84",
@@ -5060,7 +5060,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7018",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/input.c",
       "linker_symbols": {
         "mData": "0x80158568",
         "mMpArenasLoaded": "0x801565D4",
@@ -5083,7 +5083,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x2184",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_ovla_d.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "iLevelDatGetShort": "0x801594F4",
         "strlen": "0x800F9244"
@@ -5101,7 +5101,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4FF8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_ovla_d.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
         "mQueryType": "0x80156B34",
@@ -5123,7 +5123,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA014",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_sf3_title2.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {
         "mMpMainEntries": "0x80156DFC",
         "gMpGameInfo": "0x8012A4B8",
@@ -5151,7 +5151,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7E0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_sf3_title2.c",
+      "source_path": "src/overlays/title/animation.c",
       "linker_symbols": {
         "gInterface": "0x80114704",
         "mData": "0x80158568",
@@ -5182,7 +5182,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2554",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_sf3_title2.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "linker_symbols": {
         "mTitleMode": "0x80156BDC",
         "mNewMenu": "0x80158508",
@@ -5215,7 +5215,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6948",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_newgame.c",
+      "source_path": "src/overlays/title/setup.c",
       "linker_symbols": {
         "gMovieOpenFlag": "0x80146710",
         "gMovieFrameNumber": "0x80146714",
@@ -5236,7 +5236,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA58C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_newgame.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "linker_symbols": {},
       "assembler_flags": [],
       "compiler": "gcc-2.7.2-psx",
@@ -5251,7 +5251,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4BA8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_execnamer.c",
+      "source_path": "src/overlays/title/options.c",
       "linker_symbols": {
         "SysPlaySong": "0x8008D21C",
         "iQuery": "0x8014DEA4",
@@ -5276,7 +5276,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x93C0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_execmp.c",
+      "source_path": "src/overlays/title/input.c",
       "linker_symbols": {
         "mCurItem": "0x80156BE4",
         "mTitleMpMode": "0x80157000",
@@ -5304,7 +5304,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9530",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_execmp.c",
+      "source_path": "src/overlays/title/input.c",
       "linker_symbols": {
         "mCurItem": "0x80156BE4",
         "mTitleMpMode": "0x80157000",
@@ -5332,7 +5332,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x16B8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_sf3_title2.c",
+      "source_path": "src/overlays/title/title.c",
       "linker_symbols": {
         "mTitleSelection": "0x80158538",
         "iSetSelection": "0x8014CCDC",
@@ -5353,7 +5353,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xAA04",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CollisionGobjBasicInit": "0x8008FBA4",
@@ -5374,7 +5374,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xEC98",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CameraGlobal0": "0x80168AA0",
@@ -5400,7 +5400,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xA790",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "SaveIsPlayerVirginal": "0x800AE2D4",
@@ -5429,7 +5429,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8140",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSDisplayFlashlightFrame": "0x80017678",
@@ -5451,7 +5451,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8D70",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSDisplayFlashlightFrame": "0x80017678",
@@ -5479,7 +5479,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7F8C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
@@ -5499,7 +5499,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x74F0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "InitBxv": "0x80098C44",
@@ -5522,7 +5522,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x837C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CollisionGobjBasicInit": "0x8008FBA4",
@@ -5550,7 +5550,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x58D8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/title_overlay_round51.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014C010": "0x8014C010",
@@ -5588,7 +5588,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x66A4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_init_sweep.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002CED4",
@@ -5611,7 +5611,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x4A0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round6.c",
+      "source_path": "src/overlays/menu/menu.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gObjectives": "0x8011F570"
@@ -5629,7 +5629,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3118",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round6.c",
+      "source_path": "src/overlays/menu/settings.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80142178": "0x80142178",
@@ -5657,7 +5657,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3C9C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round6.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BF80": "0x8014BF80",
@@ -5690,7 +5690,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x84D4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round6.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BD18": "0x8014BD18",
@@ -5729,7 +5729,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6CEC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round7.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
@@ -5749,7 +5749,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x129C",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/overlay_sweep_round7.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "movieFlag1A": "0x8014671A",
@@ -5768,7 +5768,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x3F70",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80114678": "0x80114678",
@@ -5798,7 +5798,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5FD8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80168AA8": "0x80168AA8",
@@ -5822,7 +5822,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x61E0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80168AA8": "0x80168AA8",
@@ -5843,7 +5843,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6E74",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gGobjArray": "0x8011EEFC",
@@ -5862,7 +5862,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6F4C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002CED4",
@@ -5886,7 +5886,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x86FC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSAnimSimpleCreate": "0x80166C08",
@@ -5913,7 +5913,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8A7C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012F624": "0x8012F624",
@@ -5939,7 +5939,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9208",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "InitCallee_8015BB50": "0x8015BB50",
@@ -5962,7 +5962,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x93C8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CollisionGobjBasicInit": "0x8008FBA4",
@@ -5988,7 +5988,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x995C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "InitFunction_077E8": "0x80160060",
@@ -6019,7 +6019,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xBC94",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round8.c",
+      "source_path": "src/overlays/init/actors.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F860": "0x8011F860",
@@ -6059,7 +6059,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x4084",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F668": "0x8011F668",
@@ -6091,7 +6091,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1E10",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "iLevelDatGetShort": "0x801594F4",
@@ -6111,7 +6111,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1F14",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gLevelSOLMSounds": "0x80134E84",
@@ -6131,7 +6131,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xAB64",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSFrameTransformPoint": "0x80025620",
@@ -6154,7 +6154,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x111C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/title/animation.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BC88": "0x8014BC88",
@@ -6186,7 +6186,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1468",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/title/animation.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mTitleSelection": "0x80158538",
@@ -6206,7 +6206,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9968",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "Title2InitializeMpMain_B144": "0x80155964",
@@ -6228,7 +6228,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9A7C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round9.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "SysSoundSetMasterVolume": "0x8008CC70",
@@ -6255,7 +6255,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xF8C",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round10.c",
+      "source_path": "src/overlays/menu/menu.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801423FC": "0x801423FC",
@@ -6294,7 +6294,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xE1F8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round10.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSAnimHMDLink": "0x801669CC",
@@ -6318,7 +6318,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xD730",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round10.c",
+      "source_path": "src/overlays/init/interface.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSTextureLoad": "0x8002576C",
@@ -6342,7 +6342,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6178",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round11.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B03C": "0x8014B03C",
@@ -6365,7 +6365,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x61E0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round11.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSDisplayAddSprite": "0x80012828",
@@ -6396,7 +6396,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1D44",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round11.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012B094": "0x8012B094",
@@ -6416,7 +6416,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9CB0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round11.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CdIntToPos": "0x800F8268",
@@ -6448,7 +6448,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x5804",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round11.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801582F8": "0x801582F8",
@@ -6474,7 +6474,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x2214",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round11.c",
+      "source_path": "src/overlays/menu/selection.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AF00": "0x8014AF00",
@@ -6498,7 +6498,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x645C",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round12.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AF1C": "0x8014AF1C",
@@ -6526,7 +6526,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2B6C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round12.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012A504": "0x8012A504",
@@ -6554,7 +6554,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4D10",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round12.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80157370": "0x80157370",
@@ -6594,7 +6594,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xCD00",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round13.c",
+      "source_path": "src/overlays/init/interface.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8010A490": "0x8010A490",
@@ -6636,7 +6636,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x7BE0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80142188": "0x80142188",
@@ -6685,7 +6685,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x805C",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F1E0": "0x8011F1E0",
@@ -6737,7 +6737,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x8980",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B1C8": "0x8014B1C8",
@@ -6773,7 +6773,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x852C",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80142580": "0x80142580",
@@ -6812,7 +6812,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1AE8",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AE04": "0x8014AE04",
@@ -6841,7 +6841,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1C34",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AF3C": "0x8014AF3C",
@@ -6869,7 +6869,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1D54",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AF3C": "0x8014AF3C",
@@ -6897,7 +6897,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1530",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AEC0": "0x8014AEC0",
@@ -6926,7 +6926,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x32D4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/settings.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B1D8": "0x8014B1D8",
@@ -6953,7 +6953,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x2F00",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/settings.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801423FC": "0x801423FC",
@@ -6990,7 +6990,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x66C4",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012A90D": "0x8012A90D",
@@ -7020,7 +7020,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6204",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B1D8": "0x8014B1D8",
@@ -7054,7 +7054,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x63D0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/sf2_menu_map_availability.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gSysInfo": "0x8012B02C",
@@ -7081,7 +7081,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6C48",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B1C0": "0x8014B1C0",
@@ -7103,7 +7103,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3CFC",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/settings.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012A90D": "0x8012A90D",
@@ -7133,7 +7133,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5098",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8013E6AA": "0x8013E6AA",
@@ -7166,7 +7166,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5284",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801424F4": "0x801424F4",
@@ -7200,7 +7200,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5598",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "DrawSync": "0x800F1384",
@@ -7225,7 +7225,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x56B0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/sf2_preinitialize_map.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -7266,7 +7266,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5C94",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_sweep_round14.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AFFC": "0x8014AFFC",
@@ -7292,7 +7292,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6F78",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co1.c",
+      "source_path": "src/overlays/menu/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B0BC": "0x8014B0BC",
@@ -7344,7 +7344,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x29AC",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co1.c",
+      "source_path": "src/overlays/menu/selection.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80142280": "0x80142280",
@@ -7385,7 +7385,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x2494",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co2.c",
+      "source_path": "src/overlays/menu/selection.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AEEC": "0x8014AEEC",
@@ -7421,7 +7421,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x5F7C",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co2.c",
+      "source_path": "src/overlays/menu/map.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014B01C": "0x8014B01C",
@@ -7446,7 +7446,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1718",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co2.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BD20": "0x8014BD20",
@@ -7475,7 +7475,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x7570",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co3.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -7506,7 +7506,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2878",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co3.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80157370": "0x80157370",
@@ -7539,7 +7539,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x2E6C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co3.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012A504": "0x8012A504",
@@ -7577,7 +7577,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x71D8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co4.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014C070": "0x8014C070",
@@ -7611,7 +7611,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x4854",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co4.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "AnimateInit": "0x800A05B4",
@@ -7772,7 +7772,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0xA628",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co4.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011412C": "0x8011412C",
@@ -7806,7 +7806,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x22E0",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co5.c",
+      "source_path": "src/overlays/menu/selection.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "MenuFunction_00EEC": "0x8014303C",
@@ -7835,7 +7835,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0xC90",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co5.c",
+      "source_path": "src/overlays/menu/menu.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801423F0": "0x801423F0",
@@ -7869,7 +7869,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x78FC",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co5.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -7902,7 +7902,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x32D8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_level_create_gobj.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64",
@@ -7937,7 +7937,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x37B0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co5.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F560": "0x8011F560",
@@ -7972,7 +7972,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9278",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co6.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -7994,7 +7994,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x150C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80127CB8": "0x80127CB8",
@@ -8016,7 +8016,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1688",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gUseStringTable": "0x801386A4",
@@ -8037,7 +8037,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x17CC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gLockedStringTable": "0x80138680",
@@ -8058,7 +8058,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x18D0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gObjectStringTable": "0x8012C758",
@@ -8079,7 +8079,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x19D4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gSpecialNPCTable": "0x80134908",
@@ -8100,7 +8100,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1AF4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gObjectSoundTable": "0x8012C77C",
@@ -8120,7 +8120,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1C28",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8016A3D0": "0x8016A3D0",
@@ -8140,7 +8140,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x2018",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co7.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gLevelEOLMSounds": "0x80134E68",
@@ -8160,7 +8160,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7320",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "InitBxv": "0x80098C44",
@@ -8181,7 +8181,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x41E8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80169728": "0x80169728",
@@ -8201,7 +8201,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xAEB4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CollisionDetectorAddToList": "0x801636D0",
@@ -8227,7 +8227,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x30F4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8010C874": "0x8010C874",
@@ -8260,7 +8260,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x31DC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80158AE8": "0x80158AE8",
@@ -8283,7 +8283,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x2F1C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012B114": "0x8012B114",
@@ -8306,7 +8306,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x3DD0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co8.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSMemMalloc": "0x80025AD0",
@@ -8330,7 +8330,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x56FC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co9.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "func_801621D4": "0x801621D4",
@@ -8354,7 +8354,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5858",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co9.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "AirbasexLeafActive": "0x8011F6E4",
@@ -8399,7 +8399,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xBF18",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/actors.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F7C0": "0x8011F7C0",
@@ -8457,7 +8457,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x2238",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012B0BC": "0x8012B0BC",
@@ -8476,7 +8476,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x89DC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gGobjArray": "0x8011EEFC",
@@ -8496,7 +8496,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xEDC0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F04C": "0x8011F04C",
@@ -8521,7 +8521,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6340",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "func_8015EA58": "0x8015EA58",
@@ -8542,7 +8542,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x8FD8",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8016A3D0": "0x8016A3D0",
@@ -8563,7 +8563,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x6448",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80168AA8": "0x80168AA8",
@@ -8583,7 +8583,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x25BC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gUseMsgs": "0x80138304",
@@ -8604,7 +8604,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xDCF0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSDisplayRegisterHMD": "0x80016204",
@@ -8630,7 +8630,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x9F48",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_setup_terrain.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": ["--expand-div"],
       "linker_symbols": {
@@ -8678,7 +8678,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xA5CC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co10.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F724": "0x8011F724",
@@ -8710,7 +8710,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7A08",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co11.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012C7D8": "0x8012C7D8",
@@ -8735,7 +8735,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x7D98",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co11.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8012C7D8": "0x8012C7D8",
@@ -8760,7 +8760,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xDEB0",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co11.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSFrameCreateWithNode": "0x80024094",
@@ -8783,7 +8783,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x230C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co11.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F674": "0x8011F674",
@@ -8807,7 +8807,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x928",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co11.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F580": "0x8011F580",
@@ -8845,7 +8845,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x83E0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/input.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSDisplayDeleteSprite": "0x8001285C",
@@ -8873,7 +8873,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4A18",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BFD4": "0x8014BFD4",
@@ -8908,7 +8908,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x342C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "strlen": "0x800F9244",
@@ -8929,7 +8929,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x369C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BF04": "0x8014BF04",
@@ -8967,7 +8967,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3AB0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801587D4": "0x801587D4",
@@ -8998,7 +8998,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6BB0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSDisplayAddSprite": "0x80012828",
@@ -9020,7 +9020,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4714",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co12.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -9054,7 +9054,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3820",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014EFEC": "0x8014EFEC",
@@ -9087,7 +9087,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9C18",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/title/multiplayer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8015655C": "0x8015655C",
@@ -9112,7 +9112,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6D34",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CheckStreamRequests": "0x800A4560",
@@ -9141,7 +9141,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xC764",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/init/actors.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "BuildOpcodeDictionaries": "0x800B2A64",
@@ -9182,7 +9182,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5C4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8010C874": "0x8010C874",
@@ -9220,7 +9220,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x1378",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/menu/menu.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014AEF8": "0x8014AEF8",
@@ -9245,7 +9245,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3998",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/menu/settings.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "MenuGlobal_80114920": "0x80114920",
@@ -9271,7 +9271,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x3780",
       "target_file_sha256": "5b8803a2cf85e7c96ea07ebf5d9a4bbcb7b4b957e076f94c4ed972da67c208ac",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/menu/settings.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "MenuFunction_00458": "0x801425A8",
@@ -9303,7 +9303,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x48A0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -9330,7 +9330,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xFA20",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F1A5": "0x8011F1A5",
@@ -9387,7 +9387,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x470C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co13.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSMemAvail": "0x80025AC0",
@@ -9412,7 +9412,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xCF4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co14.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gTextureAnimations": "0x80127FEC",
@@ -9432,7 +9432,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xF8C",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co14.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801282CC": "0x801282CC",
@@ -9452,7 +9452,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x1100",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co14.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "LevelObjectiveAdd": "0x8002E6E8",
@@ -9474,7 +9474,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x12C4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_claude_co14.c",
+      "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mLevelObjectives": "0x80127CA0",
@@ -9494,7 +9494,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1AC0",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co15.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -9531,7 +9531,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x52D8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co15.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BFE4": "0x8014BFE4",
@@ -9556,7 +9556,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x555C",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co15.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_801566BC": "0x801566BC",
@@ -9588,7 +9588,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3E84",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co15.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "MemCardSync": "0x80144C8C",
@@ -9621,7 +9621,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x50E4",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co27.c",
+      "source_path": "src/overlays/title/options.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156B6C": "0x80156B6C",
@@ -9644,7 +9644,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x66B8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co31.c",
+      "source_path": "src/overlays/title/setup.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_80156BE4": "0x80156BE4",
@@ -9668,7 +9668,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4198",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_claude_co31b.c",
+      "source_path": "src/overlays/title/memory_card.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BF84": "0x8014BF84",
@@ -9701,7 +9701,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xF58",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/overlay_sweep_round25.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "StClearRing": "0x800FFC0C",
@@ -9720,7 +9720,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1EBC",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round27.c",
+      "source_path": "src/overlays/title/title.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F608": "0x8011F608",
@@ -9771,7 +9771,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x9C8",
       "target_file_sha256": "6a6a4fe0af8814448864bf53213aa513b7237c109acf0f7693262a00b0c7e51d",
-      "source_path": "src/recovered/overlay_sweep_round31.c",
+      "source_path": "src/overlays/title/animation.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8014BAE0": "0x8014BAE0",
@@ -9811,7 +9811,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xE5DC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round32.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "D_8011F328": "0x8011F328",
@@ -9851,7 +9851,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5470",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/loading.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mLevelObjectives": "0x80127CA0",
@@ -9875,7 +9875,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x5C70",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "_gp": "0x8011EC64"
@@ -9893,7 +9893,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xB198",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/player.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gPlayerInfo": "0x8012A574",
@@ -9912,7 +9912,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xEE94",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "CameraDisplay": "0x8002E93C",
@@ -9940,7 +9940,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xF740",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/engine.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "EGSMath_VectorModulus": "0x80022A18",
@@ -9959,7 +9959,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x85EC",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/gameobj.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gameObjectsInfo": "0x8011EEF8",
@@ -9979,7 +9979,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xC970",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/init/interface.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "TextReplaceString": "0x800A8068",
@@ -10012,7 +10012,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x66C",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gEndFrameNumber": "0x801466DC",
@@ -10039,7 +10039,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0xD10",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/overlay_sweep_round41.c",
+      "source_path": "src/overlays/movie/movie.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "gMovieFileFake": "0x80147710",
@@ -10085,7 +10085,7 @@
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x994",
       "target_file_sha256": "f787a84e9752bb67361a69969efe4fe58236f3f901fad52307ea63a4bb00dbc7",
-      "source_path": "src/recovered/sf2_movie_draw_decoded_strip.c",
+      "source_path": "src/overlays/movie/movie.c",
       "linker_symbols": {
         "gMovieColorMode": "0x80146720",
         "StCdInterrupt": "0x800ff11c",
@@ -10118,7 +10118,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x4250",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_init_briefing_screen.c",
+      "source_path": "src/overlays/init/loading.c",
       "linker_symbols": {
         "InitGlobal_80117478": "0x80114710",
         "menuValues_80122318": "0x8011f5c8",
@@ -10169,7 +10169,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xF1F4",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_init_camera_setup.c",
+      "source_path": "src/overlays/init/engine.c",
       "linker_symbols": {
         "D_8015EDC8": "0x80158d6c",
         "D_8015EDD8": "0x80158d7c",
@@ -10207,7 +10207,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0x2750",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_init_common_weapon_table.c",
+      "source_path": "src/overlays/init/level.c",
       "linker_symbols": {
         "iLevelDatGetShort": "0x801594f4",
         "iLevelDatGetLong": "0x80159530",
@@ -10236,7 +10236,7 @@
       "target_file": "BIN/INIT.OVL",
       "target_file_offset": "0xC254",
       "target_file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
-      "source_path": "src/recovered/sf2_init_scrim_setup.c",
+      "source_path": "src/overlays/init/actors.c",
       "linker_symbols": {
         "LevelGetModel": "0x8002d4b4",
         "GameCameraCreateScrimAnim": "0x800378c4",

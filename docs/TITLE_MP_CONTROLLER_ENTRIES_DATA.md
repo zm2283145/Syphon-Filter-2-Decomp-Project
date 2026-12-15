@@ -9,7 +9,7 @@ Each record has a choice count and two pointers. The counts and offsets
 within the named `mStrings` and `mMpPlayerHStrings` objects remain
 the same across prototype and retail; the pointer addresses relocate with the TITLE data. The final
 nine records mirror the first nine for the second player, with different
-label offsets. [`src/recovered/title_mp_controller_entries.c`](../src/recovered/title_mp_controller_entries.c)
+label offsets. [`src/overlays/title/data/title_mp_controller_entries.c`](../src/overlays/title/data/title_mp_controller_entries.c)
 rebuilds those typed records. Exact field semantics remain provisional.
 
 ```powershell

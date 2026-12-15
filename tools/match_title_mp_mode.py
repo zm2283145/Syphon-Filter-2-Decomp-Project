@@ -33,7 +33,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "mTitleMpMode_mMpPositions",
                 "BIN/TITLE.OVL", "0xB6B0", 36,
-                "src/recovered/title_mp_mode_data.c", "0x80157000")
+                "src/overlays/title/data/title_mp_mode_data.c", "0x80157000")
     if identity != expected or len(config["symbols"]) != 2:
         raise ValueError("Unexpected TITLE multiplayer manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

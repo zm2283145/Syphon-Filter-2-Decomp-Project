@@ -33,7 +33,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "mTitleModeMovies",
                 "BIN/TITLE.OVL", "0xAC94", 216,
-                "src/recovered/title_movies.c", "0x801565E4")
+                "src/overlays/title/data/title_movies.c", "0x801565E4")
     if identity != expected or len(config["symbols"]) != 4:
         raise ValueError("Unexpected TITLE movie manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

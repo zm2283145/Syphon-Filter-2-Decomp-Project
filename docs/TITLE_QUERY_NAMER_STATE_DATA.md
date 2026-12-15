@@ -7,7 +7,7 @@ Their prototype file range `[0xADB8, 0xAE94)` corresponds to NTSC-U retail
 `4221c797d2b4c0b3bc15b68ee34c3959db3c8c50d9941d9f291492bad0d216be`
 on both discs.
 
-[`title_query_namer_state.c`](../src/recovered/title_query_namer_state.c)
+[`title_query_namer_state.c`](../src/overlays/title/data/title_query_namer_state.c)
 rebuilds typed two-record query, save, and namer entry arrays, nine chooser
 entries, and the named state and callback globals. The January and retail
 regions differ in exactly four relocated pointers and the initial title

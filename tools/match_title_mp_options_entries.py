@@ -33,7 +33,7 @@ def manifest() -> dict:
                 config["size"], config["source_path"], config["link_address"])
     expected = (1, "SCUS_944.51_MAIN", "overlay_data", "mMpOptionsEntries",
                 "BIN/TITLE.OVL", "0xB4DC", 84,
-                "src/recovered/title_mp_options_entries.c", "0x80156E2C")
+                "src/overlays/title/data/title_mp_options_entries.c", "0x80156E2C")
     if identity != expected or len(config["symbols"]) != 1:
         raise ValueError("Unexpected TITLE MP options manifest identity or range")
     if int(config["link_address"], 16) != 0x8014B950 + int(config["file_offset"], 16):

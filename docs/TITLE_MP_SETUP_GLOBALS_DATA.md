@@ -14,7 +14,7 @@ in both builds. The source keeps these named objects in `.data`; the compiler
 adds eight bytes of trailing section padding, which are excluded from the
 24-byte source match.
 
-[`title_mp_setup_globals.c`](../src/recovered/title_mp_setup_globals.c)
+[`title_mp_setup_globals.c`](../src/overlays/title/data/title_mp_setup_globals.c)
 rebuilds the pointer and counter initializers. The [verifier](../tools/match_title_mp_setup_globals.py)
 checks the prototype MAP and values, exact retail ranges on both discs, and
 the pinned source build:

@@ -37,7 +37,7 @@ def load_manifest() -> dict:
     if (config["schema_version"] != 1 or config["version"] != "SCUS_944.51_MAIN"
             or config["category"] != "overlay_data" or config["name"] != "mModes"
             or config["file"] != "BIN/TITLE.OVL" or config["file_offset"] != "0xB2A4"
-            or config["size"] != 480 or config["source_path"] != "src/recovered/title_modes.c"
+            or config["size"] != 480 or config["source_path"] != "src/overlays/title/data/title_modes.c"
             or config["link_address"] != "0x80156BF4"):
         raise ValueError("Unexpected TITLE mModes manifest identity or range")
     if len(config["linker_symbols"]) != 49 or "mModes" in config["linker_symbols"]:

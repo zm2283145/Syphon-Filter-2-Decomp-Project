@@ -18,6 +18,14 @@ reached live play in Colorado from both starting discs. The Disc 2 run
 required a swap to Disc 1. Separate [TRAIN tests](docs/LINKING.md#train-scenery-in-memory)
 used controlled level selection. Hardware and a full campaign remain untested.
 
+## Source layout
+
+Start with [game.c](src/main/game.c) for startup and the main loop,
+[gameobj.c](src/main/gameobj.c) for game objects, or
+[joystick.c](src/main/joystick.c) for controller input.
+The [source guide](docs/SOURCE_LAYOUT.md) covers the engine, overlays,
+missions and packed modules, including how to rebuild a single source file.
+
 ## US linking
 
 **All 3,127 functions outside the four legacy scenery routines link, as does all native data.**
