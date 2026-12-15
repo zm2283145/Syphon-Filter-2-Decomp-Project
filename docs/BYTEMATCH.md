@@ -16,16 +16,24 @@ Disc 1 and Disc 2.
 
 The default US report includes every native unit regardless of link status.
 The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_RETAIL)
-also includes 26 interpreted scripts (97,332 bytes). These are two views
+also includes 26 interpreted scripts (97,332 bytes). These are views
 of the same US build. Never add their totals. Before the split, the
 default included scripts and showed 128,795 / 226,127 data bytes linked.
-The link still supplies 128,795 bytes. Only the native view has a
+The link still supplies 128,795 bytes. Both native views have a
 denominator of 128,795 bytes.
 
 CI validates the complete committed report first. `native_report`
 checks the independent script manifest and removes exactly those units
 and the scripts category from a copy for upload. It preserves all
 code, every unlinked native unit and the linked data numerator.
+
+The [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MODULES)
+groups native units by full `src/` path. SDK inventory rows and units
+without a game source path stay separate. Each tile retains its functions
+and sums linked bytes, but counts as complete only if every member links.
+For example, `src/bnr/scen.c` links 32 of 3,032 code bytes. Filters that
+would select only part of a file remain on the detailed map because
+ByteMatch assigns categories to whole tiles.
 
 The [US staging tool](../tools/bytematch.py) adds three filters to the
 objdiff report. Existing file categories, units, byte totals and PAL

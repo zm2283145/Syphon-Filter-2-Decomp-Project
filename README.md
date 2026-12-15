@@ -42,6 +42,11 @@ to find a routine by its old address.
 
 ## US linking
 
+Open the [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MODULES)
+for larger tiles grouped by source file. Select a tile to see its functions.
+The [detailed map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
+keeps individual allocations and all filters.
+
 **100% of the main executable code and 100% of native data link** across
 the two US discs. Including overlays, the joint link covers 3,127 of 3,131
 tracked functions. The [link audit](docs/LINKING.md) details the coverage

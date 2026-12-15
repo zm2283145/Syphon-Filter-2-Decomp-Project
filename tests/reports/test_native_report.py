@@ -51,3 +51,42 @@ class NativeReportTests(unittest.TestCase):
         self.report["units"].remove(self.script)
         with self.assertRaises(ValueError):
             bytematch.native_report(self.report)
+
+    def test_module_projection_preserves_each_function_and_partial_link(self):
+        native = bytematch.native_report(self.report)
+        before = json.dumps(native)
+        modules = bytematch.module_report(native)
+        self.assertEqual(before, json.dumps(native))
+        tiles = {u["name"]: u for u in modules["units"]}
+        self.assertEqual(len(tiles), modules["measures"]["total_units"])
+        self.assertLess(len(tiles), len(native["units"]))
+        expected = {}
+        for unit in native["units"]:
+            path = unit["metadata"]["source_path"]
+            key = path if path.startswith("src/") else unit["name"]
+            self.assertEqual(tiles[key]["metadata"]["source_path"], path)
+            expected.setdefault(key, []).extend(unit.get("functions", []))
+        self.assertEqual({k: u["functions"] for k, u in tiles.items()}, expected)
+        for key, value in native["measures"].items():
+            if not key.endswith("_units"):
+                self.assertEqual(modules["measures"][key], value)
+        scenery = tiles["src/bnr/scen.c"]
+        self.assertFalse(scenery["metadata"]["complete"])
+        self.assertEqual(scenery["measures"]["complete_units"], 0)
+        self.assertEqual(scenery["measures"]["complete_code"], "32")
+        self.assertAlmostEqual(scenery["measures"]["complete_code_percent"], 3200 / 3032)
+        self.assertNotIn("legacy_scenery", {c["id"] for c in modules["categories"]})
+        self.assertNotIn("legacy_scenery", scenery["metadata"]["progress_categories"])
+
+    def test_unmapped_units_stay_separate_and_unmatched_bytes_stay_unmatched(self):
+        units = [{"name": name, "metadata": {"progress_categories": []},
+                  "measures": {"total_code": "8", "matched_code": "0"}}
+                 for name in ("first", "second")]
+        native = {"measures": {"total_code": "16"}, "units": units, "categories": []}
+        modules = bytematch.module_report(native)
+        self.assertEqual([u["name"] for u in modules["units"]], ["first", "second"])
+        self.assertEqual(modules["measures"]["complete_units"], 0)
+        self.assertEqual(modules["units"][0]["measures"]["matched_code_percent"], 0)
+        native["measures"]["matched_code"] = "8"
+        with self.assertRaisesRegex(ValueError, "matched_code"):
+            bytematch.module_report(native)

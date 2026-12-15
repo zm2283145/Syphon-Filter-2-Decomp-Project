@@ -448,6 +448,70 @@ def native_report(report):
     return dict(report, measures=measures, units=units, categories=categories)
 
 
+def module_measures(units):
+    """Sum objdiff v2 measures without rounding partially linked modules."""
+    result = {"total_units": len(units),
+              "complete_units": sum(bool(u["metadata"].get("complete")) for u in units)}
+    for kind in ("code", "data", "functions"):
+        for field in ("total", "matched", "complete"):
+            if kind == "functions" and field == "complete":
+                continue
+            key = f"{field}_{kind}"
+            value = sum(int(u["measures"].get(key, 0)) for u in units)
+            result[key] = value if kind == "functions" else str(value)
+            total = int(result[f"total_{kind}"])
+            if field != "total":
+                result[key + "_percent"] = 100 * value / total if total else 100
+    code = int(result["total_code"])
+    weighted = sum(int(u["measures"].get("total_code", 0)) *
+                   u["measures"].get("fuzzy_match_percent", 0) for u in units)
+    result["fuzzy_match_percent"] = weighted / code if code else 100
+    return result
+
+
+def module_report(native):
+    """Project validated native allocations onto their game source files."""
+    groups = {}
+    for unit in native["units"]:
+        path = unit["metadata"].get("source_path", "")
+        # SDK inventories and tool paths are evidence, not game modules.
+        key = path if path.startswith("src/") else unit["name"]
+        groups.setdefault(key, []).append(unit)
+
+    # A category can only select whole tiles. Keep split filters in MAIN.
+    split = set()
+    for members in groups.values():
+        tags = [set(u["metadata"]["progress_categories"]) for u in members]
+        split.update(set.union(*tags) - set.intersection(*tags))
+
+    units = []
+    for name, members in groups.items():
+        meta = dict(members[0]["metadata"])
+        if len(members) > 1 and any(u["metadata"].get("source_path") != name for u in members):
+            raise ValueError(f"Ambiguous module identity: {name}")
+        meta["progress_categories"] = [t for t in meta["progress_categories"] if t not in split]
+        meta["complete"] = all(u["metadata"].get("complete") for u in members)
+        measures = module_measures(members)
+        measures.update(total_units=1, complete_units=int(meta["complete"]))
+        units.append({"name": name, "metadata": meta, "measures": measures,
+                      "sections": [s for u in members for s in u.get("sections", [])],
+                      "functions": [f for u in members for f in u.get("functions", [])]})
+
+    def recount(original, selected):
+        summed = module_measures(selected)
+        for key, value in summed.items():
+            if not key.endswith(("_units", "_percent")) and int(value) != int(original.get(key, 0)):
+                raise ValueError(f"Module projection changed {key}")
+        return dict(original, total_units=summed["total_units"], complete_units=summed["complete_units"])
+
+    categories = []
+    for category in native["categories"]:
+        if category["id"] not in split:
+            selected = [u for u in units if category["id"] in u["metadata"]["progress_categories"]]
+            categories.append(dict(category, measures=recount(category["measures"], selected)))
+    return dict(native, units=units, categories=categories, measures=recount(native["measures"], units))
+
+
 def prepare(config):
     from overlay_progress import BNR_SCOPE
     from overlay_progress import CODE_SCOPE, DATA_SCOPE, MISSION_SCOPE
@@ -561,10 +625,11 @@ def main():
         if ready:
             # Keep the complete retail report intact for the second artifact.
             native = native_report(json.loads((output / "report.json").read_bytes()))
-            folder = output / "native"
-            folder.mkdir(exist_ok=True)
-            (folder / "report.json").write_text(
-                json.dumps(native, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            for name, view in (("native", native), ("modules", module_report(native))):
+                folder = output / name
+                folder.mkdir(exist_ok=True)
+                (folder / "report.json").write_text(
+                    json.dumps(view, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
                 stream.write(f"ready={str(ready).lower()}\n")

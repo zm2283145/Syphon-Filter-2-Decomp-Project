@@ -100,6 +100,13 @@ jobs:
           name: SCUS_944.51_RETAIL_report
           path: local/build/bytematch/SCUS_944.51_MAIN/report.json
           if-no-files-found: error
+      - name: Upload US native coverage by source module
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCUS_944.51_MODULES_report
+          path: local/build/bytematch/SCUS_944.51_MAIN/modules/report.json
+          if-no-files-found: error
 
   regional:
     # Other SF2 retail builds: same tracked C linked at each build's addresses.
