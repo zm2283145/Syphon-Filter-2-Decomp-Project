@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 819,408 / 834,720 | 104,154 / 106,598 |
-| Overlays | 198,772 / 287,500 | 20,821 / 22,197 |
+| Overlays | 201,744 / 287,500 | 20,821 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,259 of 3,422 report units) | 1,018,180 / 1,122,220 | 124,975 / 226,127 |
+| Overall (3,261 of 3,422 report units) | 1,021,152 / 1,122,220 | 124,975 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -425,22 +425,22 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**736/855 objects (86.1%)** link across shared overlays, missions and BNRs.
+**738/855 objects (86.3%)** link across shared overlays, missions and BNRs.
 The original 520-object inventory has 506 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 230 of the other 335 objects.
+[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 232 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MISSION | 22/22 | 43 | 132/145 | 29832 | 5704 |
-| BNR | 23/38 | 219 | 98/190 | 19912 | 1992 |
+| BNR | 23/38 | 219 | 100/190 | 22884 | 1992 |
 
-One object also supplies a complete switch table, giving 231 distinct
+One object also supplies a complete switch table, giving 233 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 45 complete modules.
 
-Two modules each have a second partial ELF with its own `_gp`.
+Two modules each have an independent partial ELF with its own `_gp`.
 `OBJ_PARA_20F4` (172 bytes) copies four words from S7 +0x2A88, a
 16-byte field in the existing 72-byte data object at +0x2A58.
 `EGSFrameTransformVector` and its dependencies link without GP relocations.
@@ -448,6 +448,23 @@ Two modules each have a second partial ELF with its own `_gp`.
 dependency chain. Each ELF resolves and verifies its own support sections.
 Only the two new routines count. Neither primary ELF includes its second
 routine, and no relocation crosses between links.
+
+The VEH link adds 2,972 code bytes at offsets +0x1308 and +0x1358.
+The dispatch trampoline saves `s7`, calls into the loaded module with
+its base in `s7`, then restores the original value. The timer path
+copies `s7` into `a0` before adding the relative callback offset +0x1250.
+The MAIN queue still uses the game `gp`. The two direct ambient-sound
+functions do not touch either register. The check assumes normal
+callee preservation on return from deeper callees.
+
+The first link resolves MAIN support under the game `gp`. The second
+retains those verified sections at the same addresses and resolves
+the callback with the module origin. Only the ELF metadata of the
+already-linked support changes. Both links verify the actual MAIN
+sections. The second checks the original VEH bytes in all nine
+placements. The callback at +0x1250 already has a primary proof and
+receives no extra credit. The proof covers the two routines and
+their dependencies, leaving the enclosing dispatch body open.
 
 The two `OBJ_PARA` list routines link 160 code bytes once across COLO and
 WRECK. Eight HI/LO pairs in the reset, initialization and two transfer

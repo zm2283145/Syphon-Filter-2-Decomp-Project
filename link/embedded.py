@@ -350,7 +350,7 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
     if bank:
         directory /= bank.name
     directory.mkdir(parents=True, exist_ok=True)
-    for path in ("audit.json", "closed.elf", "separate.elf"):
+    for path in ("audit.json", "closed.elf", "separate.elf", "resident.elf", "vehicle.elf"):
         (directory / path).unlink(missing_ok=True)
     prepared = list(inputs(scope, plan, functions, data, directory, retail))
     if bank:
@@ -450,6 +450,9 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
         report["closed_sections"] = {}
     if filename in SEPARATE_LINKS:
         separate_link(directory, report, local, domains, support, support_gp, retail)
+    if filename == "BNR/OBJ_VEH.BNR":
+        import vehicle_link
+        vehicle_link.build(directory, report, local, domains, support, retail)
     (directory / "audit.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(filename, f"{len(report['closed_objects'])}/{len(local)} linked objects;",
           f"{len(imports)} primary support objects;", report["closed_sections"], flush=True)
