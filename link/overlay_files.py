@@ -47,12 +47,12 @@ def collect(loads, expected, tags):
         if ((address, size) != (addr, memory) or (digest is None) != (not data)
                 or data and digest != c.digest(data)):
             raise ValueError(f"Wrong segment for {tag} {section}")
-        if data and tag in (*WINDOWS, "INIT"):
+        if data and tag in (*WINDOWS, "INIT", "MAIN"):
             code = section.startswith(".text.")
             if code != bool(flags & 1):
                 raise ValueError(f"Wrong segment permissions for {tag} {section}")
             banks[tag].append((addr, data, "code" if code else "data"))
-    if loads or banks.keys() != {*WINDOWS, "INIT"}:
+    if loads or banks.keys() != {*WINDOWS, "INIT", "MAIN"}:
         raise ValueError("Unaccounted load segment or missing overlay")
     return banks
 
@@ -87,6 +87,7 @@ def emit(parts, plan, base, limit, extent, size):
 
 def build(path, expected, tags, runs, worlds):
     banks = collect(segments(path.read_bytes()), expected, tags)
+    main = banks.pop("MAIN")
     plan = defaultdict(list)
     for unit in expected_overlay_units():
         plan[unit["file"]].append(unit)
@@ -133,4 +134,4 @@ def build(path, expected, tags, runs, worlds):
         if target.read_bytes() != data:
             raise ValueError(f"Writing {tag} failed")
     print(f"Verified {len(audit)} complete OVL files in {sum(r['placements'] for r in audit.values())} placements")
-    return audit
+    return audit, main

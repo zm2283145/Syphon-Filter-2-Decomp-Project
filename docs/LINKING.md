@@ -1,8 +1,8 @@
 # US linking status
 
-**All 26 US OVL files rebuild byte for byte.** The complete executable
-and a boot test remain outstanding. The table counts tracked bytes
-verified by static links across the US disc set.
+**The US executable pack and 26 OVL files match byte for byte.**
+The pack requires original game assets. Booting it remains untested.
+The table counts tracked bytes verified by static links across the US disc set.
 The existing [ByteMatch bars](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
 measure bytes instead. Solid means linked and verified; striped means
 matched individually. All tracked code and data still match.
@@ -30,6 +30,42 @@ Two complete MAIN units combine separately compiled four-byte declarations
 with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
 `MainRdata_8010C060` (4 + 20 bytes). The leading words come from the C
 sources, not linker fill. Neither unsplit parent counts as a linked object.
+
+## US executable pack
+
+The [private packer](../link/main_file.py) emits a 1,953,792-byte PS-X EXE
+from the verified joint ELF and authenticated game resources. It compares
+the entire result with `SCUS_944.51` and `SCUS_944.92`. Both have SHA-256
+`75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33`.
+
+| Component | Bytes |
+| --- | ---: |
+| Generated PS-X EXE header | 2,048 |
+| 2,543 file-backed MAIN segments | 941,462 |
+| MAIN alignment gaps | 138 |
+| Player animation archive | 169,580 |
+| Zeroed BSS and overlay area | 307,068 |
+| Texture and load archives | 533,496 |
+| Total | 1,953,792 |
+
+The ELF entry supplies the initial program counter. Its MAIN segments
+cover all 941,318 tracked native MAIN bytes in a single link. The remaining
+144 segment bytes are the patch buffer and particle transform slot.
+Neither earns credit. The loader's 15-way state switch owns 60 bytes.
+The following 80-byte source object includes both movement declarations.
+Only the assembler's unreferenced four-byte alignment tail is trimmed.
+
+The packer reads **original assets, member names and build timestamps**
+from the excluded US archives. It rebuilds the five directories and member
+offsets, including the nested `TITLE.HOG`. The newly emitted INIT, MOVIE
+and TITLE files supply all 148,648 overlay bytes inside XLOAD. Their
+embedded copies, archive resources and padding add no credit.
+
+Run the [combined verification](#reproduce-the-audit) with both private disc
+inputs and the pinned tools. The ignored output is
+`local/build/combined/SHARED/repacked.ps-exe`. The sibling audit records
+its size, hash and entry point. This file comparison leaves boot behavior
+and disc image reconstruction untested.
 
 ## Complete overlay files
 
@@ -128,11 +164,9 @@ uses as decode storage. The static link does not imply that INIT can
 execute while that storage is in use.
 
 The report checks every complete allocation separately in each ELF, then
-counts the union of verified units. Four compiler tables share 48 bytes
-with five independent MAIN declarations. The overlaps cover 24 bytes
-at `0x80108AA0`, 16 at `0x8010B470` and four each at `0x801090EC`
-and `0x8010A8A4`. The 48-byte movement vector at `0x8010910C` also
-compiles separately for `GameSysProcessMoveRequests`. Both proofs
+counts the union of verified units. Three compiler tables share 44 bytes
+with four independent MAIN declarations. The overlaps cover 24 bytes
+at `0x80108AA0`, 16 at `0x8010B470` and four at `0x8010A8A4`. Both proofs
 must match every shared byte. Each span counts once.
 
 ### Frame loop and loading screen
@@ -844,7 +878,7 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2532 | 2502 | 941462 | 328 | 0 | 39 |
+| MAIN | 2532 | 2502 | 941462 | 328 | 0 | 38 |
 | INIT | 175 | 174 | 66090 | 46 | 0 | 0 |
 | MENU | 109 | 108 | 36810 | 76 | 0 | 7 |
 | MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |

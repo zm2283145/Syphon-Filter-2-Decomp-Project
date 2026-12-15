@@ -70,7 +70,7 @@ def qualified_units(directory, runs):
     out, tags = [], {}
     for tag, (_, _, candidates, _) in runs.items():
         for unit in candidates:
-            if (tag == "MAIN" and unit.name in ("MainDataCASLists.gCASAnimSeqList", "MainRdata_801090EC") or
+            if (tag == "MAIN" and unit.name == "MainDataCASLists.gCASAnimSeqList" or
                     tag == "INIT" and unit.name.startswith("InitData_0FEF8.") or
                     tag == "MENU" and unit.name.startswith("MenuData_08AE0.")):
                 continue
@@ -376,10 +376,8 @@ def verify_exports(path, selected, tags, aliases):
 
 # Compiler tables share a few words with independently verified MAIN declarations.
 SHARED_WORDS = {
-    frozenset(("MainRdata_801090EC", "MainRdata_801090EC.D_8010910C")): (0x8010910C, 48),
     frozenset(("MainRdataStrings_80108AA0", "MainLoop")): (0x80108AA0, 20),
     frozenset(("MainRdata_80108AB4", "MainLoop")): (0x80108AB4, 4),
-    frozenset(("MainRdata_801090EC", "iSysStartState")): (0x801090EC, 4),
     frozenset(("MainRdataStrings_8010B470", "ssModelOp")): (0x8010B470, 16),
     frozenset(("MainRdata_8010A8A4", "sf_func_8007DC80")): (0x8010A8A4, 4),
 }
@@ -481,7 +479,7 @@ def project(tag, run, selected, tags):
     sections = physical_sections(tag, [original[n] for n in combined], images, base)
     standalone = set()
     if tag == "MAIN":
-        standalone.update({"MainRdata_801090EC", "MainRdataStrings_8010B470", "MainRdata_8010A8A4"})
+        standalone.update({"MainRdataStrings_8010B470", "MainRdata_8010A8A4"})
         standalone.update({"MainRdataStrings_80108AA0", "MainRdata_80108AB4"})
     if before - local != standalone:
         raise ValueError(f"{tag}: unexpected standalone-only objects: {(before - local) ^ standalone}")
@@ -560,7 +558,9 @@ def joint_link(runs, witnesses, calls, bnrs, worlds):
         audit["images"][bank] = bnr_banks.project(bank, context, selected, tags)
     audit["modules"] = module_link.build(path, expected, selected, tags, source, bnrs, witnesses)
     import overlay_files
-    audit["overlay_files"] = overlay_files.build(path, expected, tags, runs, worlds)
+    import main_file
+    audit["overlay_files"], parts = overlay_files.build(path, expected, tags, runs, worlds)
+    audit["main_file"] = main_file.build(path, parts, runs["MAIN"][1])
     for bank, context in bnrs.items():
         folder = c.BUILD / "embedded" / bank
         (folder / "audit.json").write_text(json.dumps(context[0], indent=2, sort_keys=True) + "\n")
@@ -586,16 +586,24 @@ def run(shared, originals, missions, worlds, bnrs):
     parent, = [u for u in main[0] if u.name == "MainDataCASLists"]
     if parent.name not in {u.name for u in candidates}:
         candidates = candidates + [parent]
-    # The trailing word in the state switch overlaps the first declaration.
-    # Compile the complete second declaration for the movement consumer.
+    # The state table has 15 live words. Its unreferenced alignment word
+    # is the start of the following full source declaration.
     owner, = [u for u in candidates if u.name == "MainRdata_801090EC"]
+    state, = [u for u in candidates if u.name == "iSysStartState"]
+    # The original assembler supplies labels without sizes. Recompile both
+    # source declarations independently to establish their exact extents.
     row, = [r for r in c.config("main_data_objects")["objects"] if r["name"] == owner.name]
-    vector = c.independent_data(owner.path.parent, owner, row, "D_8010910C", None)
-    if vector.parts[".rodata"][:2] != (0x8010910C, 48) or vector.definitions != {"D_8010910C": 0x8010910C}:
-        raise ValueError("Unexpected movement vector extent")
-    audit["objects_by_name"][vector.name] = dict(object=vector.path.name, parts=vector.parts,
-                                                  definitions=vector.definitions, references=vector.references, fill=0)
-    additions["MAIN"] = (audit, source, candidates + [vector], measured)
+    full = c.independent_data(owner.path.parent, owner, row, "D_801090EC", None)
+    storage = {s["name"]: (s["value"], s["size"]) for s in c.read_elf(full.path)["symbols"]
+               if s["name"] in owner.definitions and s["section"]}
+    if (full.parts != owner.parts or full.definitions != owner.definitions
+            or storage != {"D_801090EC": (0, 32), "D_8010910C": (32, 48)}
+            or owner.parts[".rodata"][:2] != (0x801090EC, 80)
+            or owner.definitions != {"D_801090EC": 0x801090EC, "D_8010910C": 0x8010910C}
+            or state.parts[".rodata"][:2] != (0x801090B0, 60)
+            or dispatch_banks._relocations(state, ".rodata") != {i: (2, "") for i in range(0, 60, 4)}):
+        raise ValueError("Unexpected state table or movement declarations")
+    additions["MAIN"] = (audit, source, candidates, measured)
     audit, source, candidates, measured = shared["INIT"]
     parent, = [u for u in init[0] if u.name == "InitData_0FEF8"]
     if parent.name not in {u.name for u in candidates}:

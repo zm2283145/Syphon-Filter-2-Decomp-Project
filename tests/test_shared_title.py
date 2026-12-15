@@ -194,10 +194,15 @@ class SharedBankTests(unittest.TestCase):
         base = 0x801090B0
         pair = [unit("iSysStartState", base, 64, ".rodata"),
                 unit("MainRdata_801090EC", base + 60, 80, ".rodata")]
-        images = (bytes(140), bytes(140))
-        self.assertEqual(shared.physical_sections("MAIN", pair, images, base), {".rodata": 140})
+        with self.assertRaisesRegex(ValueError, "Unexpected overlap"):
+            shared.physical_sections("MAIN", pair, (bytes(140),) * 2, base)
+        base = 0x80108AA0
+        pair = [unit("MainLoop", base, 80, ".rodata"),
+                unit("MainRdata_80108AB4", base + 20, 4, ".rodata")]
+        images = (bytes(80), bytes(80))
+        self.assertEqual(shared.physical_sections("MAIN", pair, images, base), {".rodata": 80})
         with self.assertRaisesRegex(ValueError, "unverified section"):
-            shared.physical_sections("MAIN", pair, (images[0], bytes(60) + b"x" + bytes(79)), base)
+            shared.physical_sections("MAIN", pair, (images[0], bytes(20) + b"x" + bytes(59)), base)
         pair[0].name = "unrelated"
         with self.assertRaisesRegex(ValueError, "Unexpected overlap"):
             shared.physical_sections("MAIN", pair, images, base)

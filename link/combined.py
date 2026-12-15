@@ -574,7 +574,8 @@ def inputs(target):
                 table = rdata_matches(rdata_bytes(path.with_suffix(".elf")), row["rdata_sha256"])
                 if not table:
                     raise ValueError(f"Stale switch table: {row['name']}")
-                if row["name"] in ("iGameCameraApplyStackValue", "MovementGobjReset", "PlayerEdgeGrabCASAnimCB"):
+                if row["name"] in ("iGameCameraApplyStackValue", "MovementGobjReset",
+                                    "PlayerEdgeGrabCASAnimCB", "iSysStartState"):
                     owner, = [o for o in config("main_data_objects")["objects"]
                               if o["name"].startswith("MainRdataJtbl_") and o["address"] == row["rdata_address"]]
                     if (owner["size"] != len(table) - 4 or table[-4:] != bytes(4)
