@@ -1,36 +1,44 @@
 # Syphon Filter 2 Decomp Project
 
-We're rebuilding the original PlayStation game as readable source code.
-**US retail decompilation is complete for the tracked scope:** 100% of the
-code and data we track matches both US discs, including all 3,131 tracked functions.
+We're rebuilding *Syphon Filter 2* for the original PlayStation as readable
+source code. **All ten retail builds match 100% of their tracked code and
+data**, including level scripts. That's the US release and nine PAL builds
+across English, French, German, Italian and Spanish.
 
-The joint link rebuilds [26 complete US overlay files](docs/LINKING.md#complete-overlay-files).
-All 51 disc placements match byte for byte. All
-[38 BNR modules](docs/LINKING.md#complete-bnr-files) rebuild across 219 placements.
-Of these, 37 use final links alone. The inherited scenery module combines
-linked sections with four individually matched functions.
-All [43 US level archives](docs/LEVEL_SCRIPTS.md#complete-level-archives) also
-match with the assembled scripts, rebuilt modules and original assets.
-The [private executable pack](docs/LINKING.md#us-executable-pack) matches both
-US executables byte for byte. It uses the linked MAIN sections, rebuilt
-overlays and original game assets. A [local emulator check](docs/LINKING.md#us-boot-check)
-reached live play in Colorado from both starting discs. The Disc 2 run
-required a swap to Disc 1. Separate [TRAIN tests](docs/LINKING.md#train-scenery-in-memory)
-used controlled level selection. Hardware and a full campaign remain untested.
+[Browse the source](#source-layout) · [Compare releases](#code-matching-by-release) · [US linking](#us-linking) · [Verify the results](#verify-the-results)
+
+A **match** means a rebuilt function or data block reproduces the original
+bytes. A **joint link** checks whether the compiled objects also work
+together at their retail addresses. The [US build](docs/US_VERIFICATION.md)
+matches all 3,131 tracked functions. Four legacy TRAIN routines still match
+individually. The [PAL reports](docs/REGIONAL_VERSIONS.md) measure matching
+for each release. Joint linking is a separate step for PAL.
 
 ## Source layout
 
-Start with [game.c](src/main/game.c) for startup and the main loop,
-[gameobj.c](src/main/gameobj.c) for game objects, or
-[joystick.c](src/main/joystick.c) for controller input.
-The [source guide](docs/SOURCE_LAYOUT.md) covers the engine, overlays,
-missions and packed modules, including how to rebuild a single source file.
+We consolidated 1,672 C files into **163 modules**.
+All ten builds use these modules. Of the 2,748 distinct US C functions in
+them, **2,621 (95.4%)** come from the same source in every build.
+
+| Area | Modules | Where to start |
+| --- | ---: | --- |
+| [Main executable](src/main) | 82 | [Game loop](src/main/game.c), [game objects](src/main/gameobj.c), [camera](src/main/camera.c), [controller input](src/main/joystick.c) |
+| [Overlays](src/overlays) | 21 | [INIT](src/overlays/init), [MENU](src/overlays/menu), [MOVIE](src/overlays/movie), [TITLE](src/overlays/title) |
+| [Mission overlays](src/missions) | 22 | [Colorado](src/missions/colo.c), [TRAIN](src/missions/train.c) |
+| [Packed objects](src/bnr) | 38 | [Rain](src/bnr/rain.c), [vehicles](src/bnr/veh.c), [scenery](src/bnr/scen.c) |
+
+Each [regional manifest](regional) selects the shared functions and any
+[PAL-specific implementations](regional/src) for that release. The build
+compiles functions individually to preserve their compiler settings.
+The [source guide](docs/SOURCE_LAYOUT.md) explains how to find a function
+and check a module. [Assembly](src/asm), [SDK routines](src/sdk),
+[data](src/data) and [level scripts](src/scripts) have separate build rules.
 
 ## US linking
 
-**All 3,127 functions outside the four legacy scenery routines link, as does all native data.**
-The full retail report keeps those four routines in its total. Both train
-levels load their bytes, but the observed scenery updates ran in MAIN.
+The joint link covers **3,127 of 3,131 functions and all native data**.
+Both TRAIN levels load the four remaining routines. In [emulator tests](docs/LINKING.md#train-scenery-in-memory),
+the scenery updates ran in MAIN.
 
 | US ByteMatch view | Linked bytes | Linked | Matched |
 | --- | ---: | ---: | ---: |
@@ -52,9 +60,26 @@ In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Dec
 striped bytes match individually and solid bytes also link together and
 match every tracked placement on the US discs.
 
+## US disc checks
+
+- The [executable pack](docs/LINKING.md#us-executable-pack) matches both US
+  executables byte for byte using linked MAIN sections, rebuilt overlays
+  and original assets.
+- All [26 overlay files](docs/LINKING.md#complete-overlay-files) match at
+  all 51 disc locations. All [38 packed object modules](docs/LINKING.md#complete-bnr-files)
+  match across 219 locations. The scenery module combines linked sections
+  with the four individually matched routines.
+- All [43 level archives](docs/LEVEL_SCRIPTS.md#complete-level-archives)
+  match with assembled scripts, rebuilt modules and original assets.
+- [Emulator checks](docs/LINKING.md#us-boot-check) reached gameplay in
+  Colorado from both starting discs. Starting on Disc 2 required a swap
+  to Disc 1. Hardware and a full campaign remain untested.
+
 ## Code matching by release
 
-Click a badge for the full report. Overlays are modules the game loads as needed.
+Select a badge to open that release's ByteMatch category. The
+[regional results](docs/REGIONAL_VERSIONS.md) include data and script totals for
+each PAL build.
 
 | Release | Main game | Overlays |
 | --- | --- | --- |
@@ -69,15 +94,30 @@ Click a badge for the full report. Overlays are modules the game loads as needed
 | PAL Spanish v1.0 | [![Main code for SCES_022.89_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_MAIN&category=main_code) | [![Overlay code for SCES_022.89_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_MAIN&category=overlay_code) |
 | PAL Spanish v1.1 | [![Main code for SCES_022.89_REV1_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_REV1_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_REV1_MAIN&category=main_code) | [![Overlay code for SCES_022.89_REV1_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_REV1_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_REV1_MAIN&category=overlay_code) |
 
-The US result includes C (including forced matches), hand-written assembly,
-original SDK routines and the reviewed parts of mission files. It doesn't
-cover every asset or unreviewed region, and it isn't a full disc rebuild.
-Regional badges show the latest published results for each release.
+## Verify the results
 
-## Learn more
+With Git and Python 3.11 or newer, run these checks from the repository
+root to validate the committed US report and its linked totals without
+disc images.
 
-- [US results and how to verify them](docs/US_VERIFICATION.md) · [Regional releases](docs/REGIONAL_VERSIONS.md)
-- [What ByteMatch counts](docs/BYTEMATCH.md) · [Mission coverage](docs/MISSION_OVERLAY_SCOPES.md)
+```sh
+python3 tools/bytematch.py --ci
+python3 link/completion.py
+```
 
-This repository contains source and research tools, not the game or SDK.
-You'll need your own copies for a full comparison.
+To rebuild selected functions against their recorded fingerprints, use
+a Linux checkout with `cpp` and `binutils-mipsel-linux-gnu` installed.
+
+```sh
+python3 tools/check_us_module.py src/main/game.c src/main/gameobj.c
+```
+
+For a full comparison, follow the [US verification instructions](docs/US_VERIFICATION.md)
+and [link audit](docs/LINKING.md#reproduce-the-audit). Supply your own
+disc images and SDK libraries. This repository contains source and
+research tools only.
+
+[ByteMatch coverage](docs/BYTEMATCH.md) includes compiler-specific C
+matches, hand-written assembly, original SDK routines and
+[reviewed mission ranges](docs/MISSION_OVERLAY_SCOPES.md). Unreviewed ranges and
+game assets fall outside the matching totals.
