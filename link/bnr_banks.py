@@ -31,8 +31,11 @@ MODULES = tuple(f"BNR/OBJ_{name}.BNR" for name in (
     "LIT", "NVIS", "NVNS", "PARA", "PART", "PATH", "PROP", "ROT", "SCAM", "SND", "SWIT", "TGT", "VEH"))
 
 
-def verify_call(unit, symbol, provider, retail):
-    pos, name = INIT_CALLS[unit.name]
+IMAGES = (*MODULES, "BNR/OBJ_FNPC.BNR", "BNR/OBJ_SNKF.BNR", "BNR/OBJ_IMAG.BNR")
+
+
+def verify_call(unit, symbol, provider, retail, *, extra=None):
+    pos, name = INIT_CALLS[unit.name] if extra is None else extra
     target = unit.references[symbol]
     start, width, _ = unit.parts[".text"]
     expected = struct.pack("<I", 0x0C000000 | ((target >> 2) & 0x3FFFFFF))

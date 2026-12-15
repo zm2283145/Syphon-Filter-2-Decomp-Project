@@ -514,7 +514,11 @@ def joint_link(runs, witnesses, calls, bnrs):
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
         raise ValueError(f"Incomplete shared dependency closure: {required - names}")
-    init_edges = bnr_banks.qualify(directory, bnrs, selected, tags)
+    import module_link
+    primary = {k: v for k, v in bnrs.items() if k in bnr_banks.MODULES}
+    if bnrs.keys() != set(bnr_banks.MODULES) | module_link.MODULES.keys():
+        raise ValueError("Unexpected BNR inventories")
+    init_edges = bnr_banks.qualify(directory, primary, selected, tags)
     status, expected = overlay_link.link(directory, selected, aliases, "closed", tags)
     if status:
         raise ValueError(f"Shared link failed: {directory / 'closed.log'}")
@@ -548,8 +552,10 @@ def joint_link(runs, witnesses, calls, bnrs):
                  objects=len(selected), sections=len(expected))
     for tag, run in runs.items():
         audit["images"][tag] = project(tag, run, selected, tags)
-    for bank, context in bnrs.items():
+    for bank, context in primary.items():
         audit["images"][bank] = bnr_banks.project(bank, context, selected, tags)
+    audit["modules"] = module_link.build(path, expected, selected, tags, source, bnrs, witnesses)
+    for bank, context in bnrs.items():
         folder = c.BUILD / "embedded" / bank
         (folder / "audit.json").write_text(json.dumps(context[0], indent=2, sort_keys=True) + "\n")
     (directory / "audit.json").write_text(json.dumps(audit, indent=2) + "\n")

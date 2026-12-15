@@ -415,7 +415,7 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
         missions[filename] = (report, (local, retail.images, retail.base), candidates, local_names)
     if bnrs is not None and filename.startswith("BNR/"):
         import bnr_banks
-        if filename in bnr_banks.MODULES:
+        if filename in bnr_banks.IMAGES:
             bnrs[filename] = (report, retail, local)
     if roots:
         if combined.layout_overlaps(selected):

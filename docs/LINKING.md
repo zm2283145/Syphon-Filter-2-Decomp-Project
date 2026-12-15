@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 834,720 / 834,720 | 106,598 / 106,598 |
-| Overlays | 247,264 / 287,500 | 22,197 / 22,197 |
+| Overlays | 260,996 / 287,500 | 22,197 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,360 of 3,422 report units) | 1,081,984 / 1,122,220 | 128,795 / 226,127 |
+| Overall (3,369 of 3,422 report units) | 1,095,716 / 1,122,220 | 128,795 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -484,16 +484,16 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**815/855 objects (95.3%)** link across shared overlays, missions and BNRs.
+**824/855 objects (96.4%)** link across shared overlays, missions and BNRs.
 The original 520-object inventory has 516 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 299 of the other 335 objects.
+[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 308 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MISSION | 22/22 | 43 | 145/145 | 35872 | 5704 |
-| BNR | 35/38 | 219 | 154/190 | 54044 | 1992 |
+| BNR | 37/38 | 219 | 163/190 | 67776 | 1992 |
 
-One object also supplies a complete switch table, giving 300 distinct
+One object also supplies a complete switch table, giving 309 distinct
 report units. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
@@ -508,6 +508,24 @@ function. No mission or neighboring BNR supplies a coincident target.
 None of these additional graphs contains a module GP relocation.
 The audit keeps the primary, separate and shared proofs distinct.
 The primary unresolved lists still describe each original link.
+
+The FNPC, ELEF, SNKF, SCAM and IMAG dispatchers need a second relocation stage.
+For each module, the linker preserves the already verified MAIN and
+overlay sections, then resolves the module's own GP-relative operands
+against its nominal base. The runtime instructions use the module base
+in `s7` loaded by `__relocDispatch`. Both GP values, every referenced
+symbol and all 4,074 original sections must survive a second comparison.
+Using MAIN's GP for the new operands fails the relocation range checks.
+
+Nine new roots add 13,732 code bytes. FNPC appears in HWAY and GULAG2.
+Neither single-player placement executes the guarded ARENA1 sound call.
+Its static target remains the real ARENA1 function. The five local FNPC
+arrays occupy a 1,712-byte zero-filled tail used only for support.
+ELEF and SNKF use local timer callbacks and their own INIT entry points.
+The SNKF message is a field of the existing string declaration and
+receives no additional credit. SCAM uses two local branches to its
+secondary function. IMAG stores six halfwords of texture information.
+Each module links its own storage and initialization calls.
 
 Two modules each have an independent partial ELF with its own `_gp`.
 `OBJ_PARA_20F4` (172 bytes) copies four words from S7 +0x2A88, a

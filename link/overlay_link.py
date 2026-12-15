@@ -14,11 +14,11 @@ WINDOWS = (*BANKS, "MENU", "MOVIE")
 
 def load_address(tag, address, size):
     """MENU and MOVIE share the texture cache but have different file bytes."""
-    if tag in bnr_banks.MODULES:
+    if tag in bnr_banks.IMAGES:
         base = bnr_banks.BASE
         if not base <= address < address + size <= base + 0x10000:
             raise ValueError(f"Section outside {tag}")
-        return 0x91000000 + bnr_banks.MODULES.index(tag) * 0x10000 + address - base
+        return 0x91000000 + bnr_banks.IMAGES.index(tag) * 0x10000 + address - base
     start, stop = ((0x80142150, 0x8014B950) if tag in ("MENU", "MOVIE")
                    else (0x8014B950, 0x80158878))
     if tag not in WINDOWS or not start <= address < address + size <= stop:
