@@ -96,7 +96,10 @@ def verify_init_globals(uses):
 
 def shared_level_references(directory, uses):
     """Only active INIT, TITLE and MENU relocations can anchor these MAIN fields."""
-    fields = {"gBriefings", "D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
+    fields = {"InitGlobal_8011F5A0", "terrainHeader", "terrainCacheBase", "D_8011F9D4", "D_8012B114",
+              "D_8011F550", "D_8011F578", "D_8011F584", "D_8011F5B0", "D_8011F690",
+              "D_80120AE0", "D_801279AB", "D_8011F82C", "D_8012FCBC", "D_80133300",
+              "gBriefings", "D_801385D4", "InitArray_8013867C", "InitArray_801385D0", "D_80138558",
               "D_8011F674", "D_8011F688", "InitBytes_8012B0BC", "D_8012B0BC",
               "InitArray_80138304", "D_80138554", "D_80127CB8", "mLevelObjectives",
               "gTextureAnimations", "D_801282CC", "lensFlareResults_8013C9B0", "initResult_8011F6DC",
@@ -172,6 +175,8 @@ LOAD_EXPRESSIONS = {
     "_SN_OVL_tcache_org": "D_8011FA4C + 0x22704",
     "sf2_texture_cache_base": "_SN_OVL_tcache_org",
     "_SN_OVL_title_org": "_SN_OVL_tcache_org + 0x9800",
+    "D_8014A150": "_SN_OVL_tcache_org + 0x8000",
+    "D_800C33F0": "gCASDat - 169580",
     "_SN_OVL_tcache_size": "_SN_OVL_title_org - _SN_OVL_tcache_org",
     "sf2_static_chunk_start": "_SN_OVL_title_org + 0xcf28",
     "sf2_change_overlay_destination": "sf2_static_chunk_start",
@@ -585,7 +590,8 @@ def inputs(target):
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
                                 "-include", ROOT / row["source_path"], "-include", ROOT / "link/field_view.h",
                                 "-x", "c", "-c", "-", "-o", path], input=fields.encode(), check=True)
-            view = {"MainDataCASLists": "cas_view",
+            view = {"MainDataSysTables": "frame_table_view",
+                    "MainDataCASLists": "cas_view",
                     "MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
                     "MainRdataBarRGB": "bar_view", "MainSdata_8011F04C": "camera_view",
                     "MainDataEdgeGrabSound": "target_view",
@@ -2304,6 +2310,8 @@ def run(target, main_link=None, reverse=(), originals=None):
     overlay_bss = None
     if main:
         runtime = runtime_storage(directory, units)
+        import frame_storage
+        frame_storage.verify(units, runtime, images, base)
         verify_subdivisions(units, runtime, images, base)
         verify_cas_flash(units, runtime, images, base)
         verify_fog_field(units, runtime, images, base)

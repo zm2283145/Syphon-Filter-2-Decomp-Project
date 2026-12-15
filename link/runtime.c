@@ -9,7 +9,11 @@ int16_t gSneakFailObjID, msggameDamageSenderID;
 uint8_t gNotKilledByMovingObject, NPCEndActivationFlag;
 int32_t gPlayerArmor, gPlayerHitpoints;
 uint8_t sf_sys_demo_flag_8011F684;
-SfAddress gStallCallback;
+SfAddress gStallCallback, demoData, D_8011F538;
+int32_t D_8011F630, sf_sys_demo_string_8011F52C;
+uint8_t sf_sys_demo_blink_8011F530;
+_Alignas(4) uint8_t sf_sys_demo_sprites_80127958[5 * sizeof(SfTextGlyphView)];
+_Static_assert(sizeof(SfTextGlyphView) == 16, "demo glyph stride");
 int16_t gStallTicks;
 char gStallName[16];
 SfAddress D_8011F55C;
@@ -138,6 +142,10 @@ uint32_t gNextTickAllowMsgLongText;
 uint8_t sf3_player_no_fall_flag, gDeviceDetonated, gStallFaded, gStallLoaded, gInEOLState;
 int32_t gMovieStartSector[27], gMovieEndSector[27];
 uint8_t sf2_movie_status_bytes[4];
+FIELD_VIEW(D_801279AB, sf2_movie_status_bytes, 3, 1);
+SfHog D_8011F550, D_8011F584, D_8011F5B0;
+uint8_t D_8011F578;
+int32_t D_8011F690;
 struct { int32_t count; int16_t ids[8]; uint8_t banks[8]; } gLevelEOLMSounds;
 struct { int32_t count; int16_t ids[8]; uint8_t banks[8], periodic[8]; } gLevelSOLMSounds;
 
@@ -170,6 +178,10 @@ struct { SfAddress gobj; uint8_t rest[56]; } mShadowPool[6];
 int16_t D_8011F9B0[4];
 uint8_t gControllerBufSlot[2][34];
 SfAddress objActivationList, gLevData2;
+int8_t InitGlobal_8011F5A0;
+SfAddress terrainHeader, terrainCacheBase, D_8011F9D4;
+/* Only the fixed level header. The following room records and strings vary. */
+struct { uint8_t fields[0x88]; int32_t rooms; uint32_t word8c; } D_8012B114;
 SfAddress levelLoadHeader;
 int16_t pointActionMoveMode;
 uint8_t npcGrenadeLandedCheck, NPCNumActive;
@@ -453,6 +465,7 @@ struct {
 __asm__(".globl sf2_game_sys_table_slot\n.set sf2_game_sys_table_slot, gSysInfo + 4\n"
         ".size sf2_game_sys_table_slot, 4");
 _Alignas(4) uint8_t sysMsgQueue[4 + 100 * sizeof(SfSystemMessageSlotView)];
+_Alignas(4) uint8_t D_8012A020[sizeof(sysMsgQueue)];
 _Static_assert(sizeof(sysMsgQueue) == 2804, "message queue count and 100 entries");
 __asm__(".globl sf2_sys_messages\n.set sf2_sys_messages, sysMsgQueue + 4\n"
         ".size sf2_sys_messages, 2800");
@@ -609,6 +622,7 @@ _Static_assert(sizeof(scrimViewSlot) == 0x960, "camera pool ends at display call
 /* GsSetFogParam reads a halfword, a word and the three bytes at +8..10. */
 FIELD_VIEW(D_801209E4, scrimViewSlot, 228, 11);
 FIELD_VIEW(cameraSector, scrimViewSlot, 416, 2);
+FIELD_VIEW(D_80120AE0, scrimViewSlot, 480, 480);
 FIELD_VIEW(specialContact, scrimViewSlot, 418, 2);
 FIELD_VIEW(sf2_pause_second_camera, scrimViewSlot, 1440, 480);
 /* EGSDisplayStopLevel clears flags and word_a0 on camera 3. */
@@ -679,7 +693,7 @@ uint8_t D_8011F8EC;
 int16_t D_8011F7C0, D_8011F800;
 uint32_t D_8011F7D4;
 uint8_t D_8011F7E0, D_8011F7E8;
-uint8_t D_8011F828;
+uint8_t D_8011F828, D_8011F82C;
 SfAddress D_8011F804;
 int16_t D_8011F83C;
 /* ParticleFree indexes full records; ParticleInit starts at flags (+32). */
@@ -723,7 +737,10 @@ __asm__(".globl D_8011F786\n.set D_8011F786, sf2_particle_angle + 2\n"
 uint8_t player2UpdateFlag, particleFireWaveFlag, sf_particle_shatter_size_8011f838;
 uint32_t sf_particle_find_floor_override_8011f7c8;
 SfAddress camera2Particle, tracerGroup, shellGroup;
+/* First flags word through the last life halfword, with stride 116. */
+FIELD_VIEW(D_8012FCBC, D_8012FC9C, 32, 13812);
 int32_t particleWind[4];
+FIELD_VIEW(D_80133300, particleWind, 4, 4);
 __asm__(".globl D_80133304\n.set D_80133304, particleWind + 8\n"
         ".size D_80133304, 4");
 int16_t cosTable[32];

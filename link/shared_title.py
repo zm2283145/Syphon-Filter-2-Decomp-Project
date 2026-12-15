@@ -46,6 +46,8 @@ def qualified_units(directory, runs):
     verify_states(runs["MAIN"][1][1])
     menu_bank.verify_state(runs["MAIN"][2], *runs["MAIN"][1][1:])
     menu_bank.verify_storage(runs)
+    import loading_screen
+    loading_screen.validate(runs)
     regions = {}
     for tag, (audit, (_, images, base), _, _) in runs.items():
         if tag in overlay_link.BANKS[1:]:
@@ -68,13 +70,19 @@ def qualified_units(directory, runs):
     out, tags = [], {}
     for tag, (_, _, candidates, _) in runs.items():
         for unit in candidates:
-            if (tag == "MAIN" and unit.name == "MainDataCASLists.gCASAnimSeqList" or
+            if (tag == "MAIN" and unit.name in ("MainDataCASLists.gCASAnimSeqList", "MainRdata_801090EC") or
                     tag == "INIT" and unit.name.startswith("InitData_0FEF8.") or
                     tag == "MENU" and unit.name.startswith("MenuData_08AE0.")):
                 continue
             path = directory / f"j{len(out)}.o"
             path.write_bytes(unit.path.read_bytes())
             u = replace(unit, path=path)
+            if tag == "INIT" and u.name == "SetupTerrain":
+                # The two labels on this MAIN word are disambiguated by
+                # the INIT store and TerrainUpdateActivation accesses.
+                c.rename_symbols(path, {"terrainLoadMode": "D_8011F634"})
+                u.references = {("D_8011F634" if k == "terrainLoadMode" else k): v
+                                for k, v in u.references.items()}
             if tag == "MAIN" and u.name == "MemCardCallback":
                 # As in main_dependencies, MAIN's symbol is the DSCB import, not LIBMCRD.
                 if (u.definitions != {"MemCardCallback": 0x801065CC} or
@@ -101,6 +109,13 @@ def qualified_units(directory, runs):
                 u.references = {changes.get(k, k): v for k, v in u.references.items()}
     menu_bank.previous_row(next(u for u in out if u.name == "menu_0645C"))
     menu_bank.qualify_menu(out, tags)
+    # These are load destinations only in this proof. The animation
+    # archive length, both bounds and all 166 entries were checked above.
+    runtime = next(u for u in out if u.name == "runtime")
+    runtime.definitions = dict(runtime.definitions)
+    runtime.definitions["D_8014A150"] = runtime.definitions["_SN_OVL_tcache_org"] + 0x8000
+    cas = next(u for u in out if u.name == "gCASDat")
+    runtime.definitions["D_800C33F0"] = cas.definitions["gCASDat"] - 169580
     qualify_level_storage(out, tags, runs)
     qualify_missions(out, tags)
     return out, tags
@@ -278,6 +293,9 @@ def allowed(src, dst, user, export, owner):
     if src in overlay_link.BANKS[1:] and dst == "INIT":
         return export in ("PathSetupEX", "LevelCreateGOBJ", "HELICOPTERObjInit") and owner.name == export
     if src == "MAIN" and dst == "INIT":
+        if user == "MainLoop" and (owner.name, export) in {
+                ("InitData_0FEF8", "gLoadingString"), ("init_runtime", "D_80169BC0")}:
+            return True
         return owner.name == export and ".text" in owner.parts
     if dst == "MOVIE" and owner.name == "movieGlobals":
         return ((src == "TITLE" and user in DATA or src == "MAIN" and user == "MainLoop")
@@ -356,6 +374,9 @@ def verify_exports(path, selected, tags, aliases):
 
 # Compiler tables share a few words with independently verified MAIN declarations.
 SHARED_WORDS = {
+    frozenset(("MainRdata_801090EC", "MainRdata_801090EC.D_8010910C")): (0x8010910C, 48),
+    frozenset(("MainRdataStrings_80108AA0", "MainLoop")): (0x80108AA0, 20),
+    frozenset(("MainRdata_80108AB4", "MainLoop")): (0x80108AB4, 4),
     frozenset(("MainRdata_801090EC", "iSysStartState")): (0x801090EC, 4),
     frozenset(("MainRdataStrings_8010B470", "ssModelOp")): (0x8010B470, 16),
     frozenset(("MainRdata_8010A8A4", "sf_func_8007DC80")): (0x8010A8A4, 4),
@@ -456,10 +477,12 @@ def project(tag, run, selected, tags):
             raise ValueError("Missing complete MENU table")
         combined -= {n for n in support if n.startswith("MenuData_08AE0.")}
     sections = physical_sections(tag, [original[n] for n in combined], images, base)
-    if before - local and (tag != "MAIN" or before - local != {
-            "MainRdata_801090EC", "MainRdataStrings_8010B470", "MainRdata_8010A8A4",
-            "GameSysProcessMoveRequests"}):
-        raise ValueError(f"{tag}: unexpected standalone-only objects")
+    standalone = set()
+    if tag == "MAIN":
+        standalone.update({"MainRdata_801090EC", "MainRdataStrings_8010B470", "MainRdata_8010A8A4"})
+        standalone.update({"MainRdataStrings_80108AA0", "MainRdata_80108AB4"})
+    if before - local != standalone:
+        raise ValueError(f"{tag}: unexpected standalone-only objects: {(before - local) ^ standalone}")
     previous = {"closed_objects": sorted(before), "support_objects": sorted(support)}
     shared = {"closed_objects": sorted(local & measured), "support_objects": sorted(local - measured)}
     added = sorted((local & measured) - before)
@@ -483,6 +506,9 @@ def joint_link(runs, witnesses, calls, bnrs):
                 "TitleSaveScreen", "SysStopMovie", "iSysStartMovie", "InitFunction_0A790"}
     required.update({"menu_08980", "iFlashMapMarkers", "MenuData_08AE0", "rcos"})
     required.update({LEVEL_TABLE, "LevelSpecificInit"})
+    required.update({"GameSysProcessMoveRequests", "sf_func_8002A7E0", "JoystickProcess", "iSysDisplayWindows"})
+    required.update({"MainLoop", "SysInit", "InitFunction_04854", "ParticleInit", "ScriptInit",
+                     "SetupTerrain", "iLevelLoadDatFile", "iLevelLoadStringDatFile", "SNEAKFAILObjInit"})
     required.update(MISSION_CALLS)
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
@@ -542,7 +568,16 @@ def run(shared, originals, missions, worlds, bnrs):
     parent, = [u for u in main[0] if u.name == "MainDataCASLists"]
     if parent.name not in {u.name for u in candidates}:
         candidates = candidates + [parent]
-    additions["MAIN"] = (audit, source, candidates, measured)
+    # The trailing word in the state switch overlaps the first declaration.
+    # Compile the complete second declaration for the movement consumer.
+    owner, = [u for u in candidates if u.name == "MainRdata_801090EC"]
+    row, = [r for r in c.config("main_data_objects")["objects"] if r["name"] == owner.name]
+    vector = c.independent_data(owner.path.parent, owner, row, "D_8010910C", None)
+    if vector.parts[".rodata"][:2] != (0x8010910C, 48) or vector.definitions != {"D_8010910C": 0x8010910C}:
+        raise ValueError("Unexpected movement vector extent")
+    audit["objects_by_name"][vector.name] = dict(object=vector.path.name, parts=vector.parts,
+                                                  definitions=vector.definitions, references=vector.references, fill=0)
+    additions["MAIN"] = (audit, source, candidates + [vector], measured)
     audit, source, candidates, measured = shared["INIT"]
     parent, = [u for u in init[0] if u.name == "InitData_0FEF8"]
     if parent.name not in {u.name for u in candidates}:

@@ -23,3 +23,12 @@ struct {
     int16_t ids[8], ids2[8];
     uint8_t a[8], b[8];
 } D_8016A3D0;
+
+/* Briefing screen PlasmaInit(10, 32, 26) and PlasmaRun alternate two pixel planes. */
+struct {
+    uint8_t type, flags, width, height;
+    uint8_t x, y, range_x, range_y;
+    int32_t speed;
+    uint8_t pixels[2][32][10];
+} D_80169BC0;
+_Static_assert(sizeof(D_80169BC0) == 652, "briefing plasma storage");

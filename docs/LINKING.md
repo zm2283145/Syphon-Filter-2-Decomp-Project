@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 827,232 / 834,720 | 106,542 / 106,598 |
-| Overlays | 239,364 / 287,500 | 22,197 / 22,197 |
+| MAIN | 834,220 / 834,720 | 106,598 / 106,598 |
+| Overlays | 247,264 / 287,500 | 22,197 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,342 of 3,422 report units) | 1,066,596 / 1,122,220 | 128,739 / 226,127 |
+| Overall (3,357 of 3,422 report units) | 1,081,484 / 1,122,220 | 128,795 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -22,9 +22,9 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 `MainRdataJtbl_8010AD98` unit. A gap or a change between code and data
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. The camera switch owns 20 bytes, not the following zero word.
-All 22,197 tracked overlay data bytes now link. The outstanding MAIN
-data allocation is the 56-byte `MainLoop` switch table. The 97,332
-level script bytes remain outside native credit.
+All 128,795 tracked native data bytes now link, including the final
+56-byte `MainLoop` switch table. The 97,332 level script bytes remain
+outside native credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
 with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
@@ -33,7 +33,7 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 3,286 objects
+The private `local/build/combined/SHARED/closed.elf` links 3,300 objects
 from MAIN, INIT, MENU, MOVIE, TITLE, 22 missions and 24 BNR modules. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
@@ -50,12 +50,29 @@ uses as decode storage. The static link does not imply that INIT can
 execute while that storage is in use.
 
 The report checks every complete allocation separately in each ELF, then
-counts the union of verified units. Three compiler tables share 24 bytes
-with independently verified MAIN declarations. The overlaps cover
-16 bytes at `0x8010B470` and four each at `0x801090EC` and `0x8010A8A4`.
-Both proofs must match every retail byte. The three data owners and
-`GameSysProcessMoveRequests` retain their primary proof even though the
-shared ELF uses the compiler tables.
+counts the union of verified units. Four compiler tables share 48 bytes
+with five independent MAIN declarations. The overlaps cover 24 bytes
+at `0x80108AA0`, 16 at `0x8010B470` and four each at `0x801090EC`
+and `0x8010A8A4`. The 48-byte movement vector at `0x8010910C` also
+compiles separately for `GameSysProcessMoveRequests`. Both proofs
+must match every shared byte. Each span counts once.
+
+### Frame loop and loading screen
+
+State 8 reads the loading text created by INIT and advances the
+briefing plasma. The link checks both sides of these accesses, the
+push of state 8 and all 120 particle initialization records. The demo
+destination is 32 KiB into the texture cache. The 4 KiB demo load is
+independent of the MENU and MOVIE file placements. The loader derives
+the excluded animation archive from the end of `UpdateScenery` and the
+start of `gCASDat` and checks all 166 entries on both discs.
+
+The resident data proof covers the five demo glyphs, the 100-message
+copy queue, terrain and script pointers, and the 144-byte level header
+before the variable room records. The transfer request does not define
+the header size. Neither runtime storage nor archive bytes add credit.
+The combined proof adds 6,988 MAIN and 7,900 INIT code bytes. The
+remaining 500 tracked MAIN code bytes belong to startup.
 
 ### Level-specific initialization
 
@@ -81,8 +98,8 @@ LABS1 access at `0x8011F888` remains unchanged.
 
 The state-7 checks follow the MENU name through the stall formatter,
 stream destination and fallback load. Both US executables call the
-348-byte MENU update at `0x8014AAD0`. The ELF verifies the actual update
-function even though `MainLoop` still has unresolved imports. The MENU and
+348-byte MENU update at `0x8014AAD0`. The joint link checks the
+`MainLoop` call against the full MENU function. The MENU and
 MOVIE copies have distinct owners at `0x80142460`. The linker rejects
 calls between these two banks. The three cosine calls in
 `iFlashMapMarkers` resolve to MAIN's SDK `rcos`. Their original MENU
@@ -106,7 +123,7 @@ also close the 684-byte `iLevelLoadDatFileInit`.
 
 ## MAIN
 
-**2,494/2,530 objects (98.6%)** link across separate fixed-address images.
+**2,499/2,530 objects (98.8%)** link across separate fixed-address images.
 The original 1,640-byte `MainDataCASAnimCallbacks` declaration links
 with its real callback functions. The direct and indexed animation
 paths read the same 4-byte color field at offset 32 within a 36-byte
@@ -120,8 +137,8 @@ image. Two index calculations select the 38 callbacks beginning at
 and the original pointer relocations establish the lookup boundaries.
 `PlayerUseCAS` supplies a separate 116-byte switch allocation.
 
-The distinct MAIN sections match 933,918 bytes on both discs including 827,328 `.text`,
-89,300 `.data`, 15,205 `.rodata` and 2,085 `.sdata`. These are physical
+The distinct MAIN sections match 940,962 bytes on both discs including 834,316 `.text`,
+89,300 `.data`, 15,261 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
@@ -458,8 +475,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**806/855 objects (94.3%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 507 linked objects. The
+**815/855 objects (95.3%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 516 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) supply 299 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
@@ -690,8 +707,8 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2494 | 933918 | 338 | 0 | 39 |
-| INIT | 175 | 165 | 58190 | 64 | 0 | 0 |
+| MAIN | 2530 | 2499 | 940962 | 329 | 0 | 39 |
+| INIT | 175 | 174 | 66090 | 46 | 0 | 0 |
 | MENU | 109 | 108 | 36810 | 76 | 0 | 7 |
 | MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |
 | TITLE | 156 | 155 | 47029 | 71 | 0 | 6 |
