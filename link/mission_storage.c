@@ -16,11 +16,18 @@ _Static_assert(sizeof(struct CameraShake) == 68, "camera shake stride");
 int32_t arena1Word_8014C9A8, mRandXAFlags, mDeadGobj;
 #elif defined(SF_MISSION_COLO)
 struct CameraShake mColoShake;
-uint32_t mColoSmokeState;
+uint32_t mColoSmokeState, mColoState_C964;
+int32_t mColoShakeOrigin[4];
+uint8_t colo_fixed_origin, mColoTimerRunning;
 #elif defined(SF_MISSION_DISCO)
 uint32_t mDiscoState_1008;
 #elif defined(SF_MISSION_GARAGE)
 uint8_t SF2Mission_GarageFlag;
+int32_t garageSourceIndex, garageSecondaryIndex;
+uint8_t garageByte_8014C920, garagePathStart, garagePathEnd, garageModeFlag;
+uint8_t garageFacingFlag, garageDelayCount;
+int16_t garageDamageAmount;
+uint32_t garagePathData, garagePathPose[4];
 #elif defined(SF_MISSION_HWAY)
 uint32_t mHwayLights_1DE8[5][11], mHwayPolys_2840[72][12];
 uint32_t mHwayFrames_18F8[72][3], mHwayLights_1C58[9][11], mHwayFrames_1EC8[9];

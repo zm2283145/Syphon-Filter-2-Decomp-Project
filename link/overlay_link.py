@@ -1,0 +1,68 @@
+"""Joint link of the selected mission banks with independent load ranges."""
+import struct
+import subprocess
+
+import combined as c
+
+
+BANKS = ("TITLE", "AIRBASEX", "ARENA1", "COLO", "DISCO", "GARAGE", "SLUMS", "SLUMS2", "TRAIN")
+
+
+def align_input(path, keys):
+    """LLD OVERLAY has no SUBALIGN. Apply SUBALIGN(1) to scratch sections only."""
+    elf = c.read_elf(path)
+    if elf["type"] != 1:
+        raise ValueError("Expected relocatable input")
+    data = bytearray(path.read_bytes())
+    start, = struct.unpack_from("<I", data, 32)
+    step, = struct.unpack_from("<H", data, 46)
+    for index, section in enumerate(elf["sections"]):
+        if section["name"] in keys:
+            struct.pack_into("<I", data, start + step * index + 32, 1)
+    path.write_bytes(data)
+
+
+def link(directory, units, aliases, label, tags):
+    """Keep all real VMAs. Give each overlay a separate LMA interval for its file bytes."""
+    if len({u.name for u in units}) != len(units) or len({u.path for u in units}) != len(units):
+        raise ValueError("Ambiguous joint object")
+    groups = {}
+    for u in units:
+        tag = tags[u.name]
+        if tag not in (*BANKS, "MAIN", "INIT", "MOVIE") or u.path.parent != directory:
+            raise ValueError("Unexpected bank or nonlocal object")
+        groups.setdefault(tag, []).append(u)
+    for bank, group in groups.items():
+        if c.layout_overlaps(group):
+            raise ValueError(f"{bank}: overlapping retail allocations")
+    lines = [f"_gp = {c.GP:#x};", "SECTIONS {"]
+    used = {s for u in units for s in u.references}
+    lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
+    expected = {}
+    for u in units:
+        if tags[u.name] in BANKS:
+            align_input(u.path, u.parts)
+    for address, key, name, u in sorted((part[0], k, u.name, u) for u in units for k, part in u.parts.items()):
+        section = f"{key}.{u.path.stem}"
+        expected[section] = (name, u.parts[key])
+        tag = tags[name]
+        if tag in BANKS:
+            if not 0x8014B950 <= address < address + u.parts[key][1] <= 0x80158878:
+                raise ValueError(f"Section outside {tag}: {name}")
+            load = 0x90000000 + BANKS.index(tag) * 0x10000 + address - 0x8014B950
+            lines.append(f"OVERLAY {address:#x} : AT({load:#x}) {{ {section} {{ {u.path.name}({key}) }} }}")
+        else:
+            lines.append(f"{section} {address:#x} : AT({address:#x}) SUBALIGN(1) {{ {u.path.name}({key}) }}")
+    for u in units:
+        if u.name in ("runtime", "init_runtime"):
+            for symbol, expr in c.LOAD_EXPRESSIONS.items():
+                if symbol in u.definitions:
+                    lines.append(f"{symbol} = ABSOLUTE({expr});")
+                    lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')
+    lines.extend(["/DISCARD/ : { *(.got .reginfo .MIPS.abiflags .pdr .mdebug* .comment .gnu.attributes) }", "}"])
+    (directory / f"{label}.ld").write_text("\n".join(lines) + "\n")
+    cmd = [*c.LD, "-EL", "-T", f"{label}.ld", "-Map", f"{label}.map",
+           "-o", f"{label}.elf", *[u.path.name for u in units]]
+    with (directory / f"{label}.log").open("w") as log:
+        status = subprocess.run(cmd, cwd=directory, stderr=log).returncode
+    return status, expected

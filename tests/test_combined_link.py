@@ -27,6 +27,20 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "TIM extent"):
                 combined.archive_origins(bytes(1744), 0, 0)
 
+    def test_title_views_retain_each_pointer_even_for_repeated_callbacks(self):
+        def data(*relocations, payload=bytes(64)):
+            return {"sections": [{"name": ".data", "data": payload},
+                                 {"name": ".rel.data", "data": b"".join(
+                                     struct.pack("<II", pos, info) for pos, info in relocations)}],
+                    "symbols": [{}, {"name": "leave"}, {"name": "update"}]}
+        original = data((28, 0x102), (60, 0x102))
+        combined.verify_title_data(original, data((60, 0x102), (28, 0x102)), 64)
+        for changed in [data((28, 0x102)), data((28, 0x102), (60, 0x202)),
+                        data((28, 0x102), (60, 0x104)), data((28, 0x102), (64, 0x102)),
+                        data((28, 0x102), (60, 0x102), payload=bytes(63) + b"X")]:
+            with self.assertRaisesRegex(ValueError, "TITLE"):
+                combined.verify_title_data(original, changed, 64)
+
     def test_subdivision_stride_alone_does_not_prove_capacity(self):
         count, array = "D_8011F4D8", "D_80121340"
         reader = unit("sf_func_80013E9C", 0, {count: combined.GP + 0x874, array: 0x80121340})

@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 620,524 / 834,720 | 100,390 / 106,598 |
-| Overlays | 112,848 / 287,500 | 15,024 / 22,197 |
+| MAIN | 816,076 / 834,720 | 104,154 / 106,598 |
+| Overlays | 162,468 / 287,500 | 15,504 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,674 of 3,422 report units) | 733,372 / 1,122,220 | 115,414 / 226,127 |
+| Overall (3,172 of 3,422 report units) | 978,544 / 1,122,220 | 119,658 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -23,7 +23,7 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. The camera switch owns 20 bytes, not the following zero word.
 The 388-byte `gCASAnimSeqList` declaration and incomplete
-data units in INIT (1,930 bytes), MENU (1,168 bytes) and TITLE (1,752 bytes)
+data units in INIT (1,930 bytes), MENU (1,168 bytes) and TITLE (1,908 bytes)
 get no credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
@@ -31,18 +31,43 @@ with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
 `MainRdata_8010C060` (4 + 20 bytes). The leading words come from the C
 sources, not linker fill. Neither unsplit parent counts as a linked object.
 
+## Shared dispatcher link
+
+The private `local/build/combined/SHARED/closed.elf` links 2,969 objects
+from MAIN, INIT, MOVIE, TITLE and eight mission banks. The build checks
+every included section against its own image and all its US placements.
+The 132-entry dispatch table, both system callback tables and all 15 TITLE
+mode records retain their source relocations. A direct call to a mission
+routine also requires the actual level or multiplayer guard.
+
+The linker keeps each bank at its retail execution address. Distinct load
+addresses in the verification ELF let overlapping banks retain their own
+file bytes. Only one mission occupies the slot at a time. State 4 selects
+TITLE and MOVIE. MENU overlaps MOVIE and keeps a separate link.
+INIT loads at the boundary after TITLE, which movie streaming later
+uses as decode storage. The static link does not imply that INIT can
+execute while that storage is in use.
+
+The report checks every complete allocation separately in each ELF, then
+counts the union of verified units. Three compiler tables share 24 bytes
+with independently verified MAIN declarations. The overlaps cover
+16 bytes at `0x8010B470` and four each at `0x801090EC` and `0x8010A8A4`.
+Both proofs must match every retail byte. The three data owners and
+`GameSysProcessMoveRequests` retain their primary proof even though the
+shared ELF uses the compiler tables.
+
 ## MAIN
 
-**2,113/2,530 objects (83.5%)** link across separate fixed-address images.
-The distinct MAIN sections match 721,838 bytes on both discs including 620,620 `.text`,
-85,000 `.data`, 14,133 `.rodata` and 2,085 `.sdata`. These are physical
+**2,482/2,530 objects (98.1%)** link across separate fixed-address images.
+The distinct MAIN sections match 920,762 bytes on both discs including 816,172 `.text`,
+87,416 `.data`, 15,089 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 1,889 (81.9%) link. These include 1,747 functions
-and 142 data objects. All 76 relocation-free and 148 relocated PsyQ objects
+Of the original 2,306 object slots, 2,258 (97.9%) link. These include 2,112 functions
+and 146 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
 
@@ -102,9 +127,8 @@ counter. These 95 records support `sf_func_80013E9C` and
 32 unclaimed bytes before `gDamagePolys`. The BSS earns no data credit.
 
 `gameSysTable[1]` points to INIT's `InitFunction_0A790`, which calls
-`SysPostMessage`. The joint link can resolve circular references, but
-the dispatcher still needs the complete `gDispatchFunctions` table,
-including callbacks outside MAIN and INIT. The cycle earns no credit.
+`SysPostMessage`. The shared link resolves this cycle through the complete
+`gDispatchFunctions` table and its selected mission providers.
 The linker now resolves 37 descriptor pointers into the existing compiled
 `MainRdata_80108AF0` allocation. Each template has a six-word header and
 a padded module name. `OBJ_SCEN` uses a separate handler. The descriptors
@@ -113,8 +137,8 @@ add no data credit and do not prove any mission callback by address alone.
 At `aeb274be`, seven MAIN functions and INIT's `SysInitSound` joined.
 The controller, animation, particle and volume fields share existing
 compiled allocations. `WhichBoneIsHit` also needs four runtime cosine
-words. The edge workspace now has storage, but `iEdgeValidate` still
-depends on `GobjCollideLoop` through the face-list collector.
+words. The edge workspace has storage. `iEdgeValidate` depends on
+`GobjCollideLoop` through the face-list collector.
 
 At `a43fafab`, five MAIN functions joined. `SortEMDs` uses the frame
 and position fields of the first two point sources. `EGSDisplayStopLevel`
@@ -330,8 +354,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 344 unresolved names,
-13 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 342 unresolved names,
+11 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The display uses ten draw-area packets, ten offsets and ten centers for
 five cameras across two buffers. The two eight-byte gaps remain unclaimed.
 `EGSDeviceRender` wraps the frame tick index at 100.
@@ -369,16 +393,16 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**533/855 objects (62.3%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 332 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 201 of the other 335 objects.
+**652/855 objects (76.3%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 422 linked objects. The
+[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 230 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MISSION | 22/22 | 43 | 103/145 | 13676 | 5704 |
+| MISSION | 22/22 | 43 | 132/145 | 29832 | 5704 |
 | BNR | 23/38 | 219 | 98/190 | 19912 | 1992 |
 
-One object also supplies a complete switch table, giving 202 distinct
+One object also supplies a complete switch table, giving 231 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
@@ -396,8 +420,8 @@ routine, and no relocation crosses between links.
 The two `OBJ_PARA` list routines link 160 code bytes once across COLO and
 WRECK. Eight HI/LO pairs in the reset, initialization and two transfer
 routines identify four-byte MAIN list heads at `0x8011F644` and `0x8011F67C`.
-Only reset and initialization join the link. Both transfers still require
-`SysPostMessage`.
+Reset and initialization link in the BNR image. The two transfer
+routines still need an explicit link to the shared dispatcher.
 
 The two train initializers link 476 code bytes in separate mission images.
 Both pass a pointer in `a1` to MAIN's `GameCameraShakeStart` at function
@@ -415,8 +439,7 @@ base is the shared queue minus 0x424. Neither biased base is a new record.
 TITLE string. In the MOVIE link, `playback_calls` verifies three calls
 from `iSysStartMovie` and the call to `MovieClose` from `SysStopMovie`.
 All four JAL instructions and source relocations resolve to the selected
-MOVIE functions. Both MAIN callers remain blocked by the
-`SysPostMessage` cycle, so neither caller earns credit.
+MOVIE functions. Both MAIN callers link in the shared image.
 
 MENU's two compiled objective records retain 64 bytes of callbacks.
 They support `menu_05C94` and `iSetupParameters` (1,252 code bytes)
@@ -427,10 +450,21 @@ The animation root at +12 belongs to the same 40-byte record. TITLE's
 21 level entries share storage with the tally labels, and the tally
 declaration retains six relocations, including the arena name table.
 
-**332/520 objects (63.8%)** link across four independent shared-overlay
-subsets. TITLE's compiled query and namer fields and runtime string slots
+**422/520 objects (81.2%)** link across the four shared overlays. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
-These views add no storage or data credit.
+The views use the existing storage and earn no additional data credit.
+
+The TITLE mode views preserve all 55 relocated pointers in the 15-record
+`mModes` table, including both `SysStopMovie` entries. The callback fields
+at +24 and +28 use the same 32-byte stride. Additional views cover the
+multiplayer modes, positions, demo index, input state and five tally labels.
+The save format string comes from its own compiled 24-byte declaration.
+MAIN clears and reads the same one-byte cheat flag tested by TITLE.
+
+ARENA1's damage routine stores three consecutive vector components. Its
+death routine reads the win limit at +137 in `gMpGameInfo`. These fields
+reuse existing MAIN storage across all 20 placements. The storage earns no
+extra data credit.
 
 TITLE clears 1,392 bytes each for 29 border packets and 58 border lines,
 then 1,128 bytes for 47 grid lines. These buffers end at the movie timer.
@@ -478,7 +512,7 @@ inside `MemCardReadFile` and `MemCardWriteFile`.
 MOVIE's 824-byte read-only allocation now links once: 168 bytes of C
 declarations, the 204-byte `MemCardAcceptCallback` compiler switch and
 452 bytes of C declarations. The overlapping unsplit object still does
-not count. `MoviePlayNextFrame` needs MAIN's `SysStopMovie`.
+not count. `MoviePlayNextFrame` links with MAIN's `SysStopMovie` in the shared ELF.
 
 At `d0a4ca93`, MOVIE gained 11 existing functions and nine
 new SDK objects. The decoder uses helpers inside `DecDCToutCallback` and
@@ -534,8 +568,8 @@ earns no data credit. TITLE's 15 file records, menu stack, selection
 rectangles and string buffers support the initialized pointers and menu
 operations. The player settings view starts at entry 3's setting field;
 the caller adds 28 bytes to reach entry 5's label. The string table
-models the 126-pointer prototype prefix only, not the remaining retail
-suffix. [INIT and MENU storage](OVERLAY_DATA.md#init-and-menu-storage-boundaries)
+retains the 126-pointer prototype prefix. Three further retail word loads
+identify two chooser prompts and a save string. The last word stays unclaimed. [INIT and MENU storage](OVERLAY_DATA.md#init-and-menu-storage-boundaries)
 supports thirteen INIT functions (3,160 bytes) and six MENU functions
 (1,512 bytes). The five 24-byte progress lines supply INIT's coordinate
 view at byte 16. MENU initializes 35 string handles and 21 level records.
@@ -544,8 +578,8 @@ and one query pointer. Their 424 bytes do not complete the callback parent.
 Only the functions count, not the BSS or preceding alignment.
 
 Missing names, conflicts and overlaps below refer to the original
-per-image attempts. Linked objects and bytes include MAIN/INIT and the
-MOVIE-dependent caller, partitioned by each section's source image.
+per-image attempts. The linked totals include the verified shared image.
+Each section counts toward its source image once.
 
 The overlays reuse
 [runtime addresses](OVERLAY_RUNTIME_MAPPING.md), so each gets its own
@@ -558,11 +592,11 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2113 | 721838 | 344 | 0 | 39 |
-| INIT | 175 | 151 | 48234 | 69 | 0 | 0 |
+| MAIN | 2530 | 2482 | 920762 | 342 | 0 | 39 |
+| INIT | 175 | 161 | 56570 | 68 | 0 | 0 |
 | MENU | 109 | 45 | 8960 | 127 | 0 | 7 |
-| MOVIE | 80 | 78 | 21268 | 15 | 0 | 1 |
-| TITLE | 156 | 58 | 12976 | 87 | 0 | 6 |
+| MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |
+| TITLE | 156 | 137 | 38088 | 71 | 0 | 6 |
 
 ## Reproduce the audit
 

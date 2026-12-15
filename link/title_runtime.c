@@ -70,6 +70,10 @@ FIELD_VIEW(D_801587F4, mStrings, 0x184, 4);
 FIELD_VIEW(D_80158804, mStrings, 0x194, 4);
 FIELD_VIEW(D_80158808, mStrings, 0x198, 4);
 FIELD_VIEW(D_8015880C, mStrings, 0x19c, 4);
+/* iSetupTally copies the five four-byte slots at indices 117 through 121. */
+FIELD_VIEW(tallyShortLabels, mStrings, 0x1d4, 20);
+/* Two chooser prompts and one save string. The final suffix word is unclaimed. */
+char *D_80158868, *D_8015886C, *D_80158870;
 FIELD_VIEW(tallyStatsHeading, mStrings, 0x1e8, 8);
 FIELD_VIEW(mSettingsFile, mStrings, 0x1f4, 4);
 __asm__(".globl playerNameString\n.set playerNameString, mStrings + 0x108\n"

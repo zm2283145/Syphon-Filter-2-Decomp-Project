@@ -14,6 +14,8 @@ char gStallName[16];
 int32_t D_8011F560, D_8011F568;
 SfAddress D_8011F5A4, gLevelSpecificFinishGobjInitCallback;
 int32_t D_8011F70C;
+int32_t gRotationPitch_8011F710;
+uint8_t AirbasexLeafActive;
 SfAddress extraObject, skinResources[2];
 
 struct {
@@ -205,6 +207,8 @@ int32_t gIndex;
 uint32_t gUserXACallbackData;
 int32_t gUserXACallbackFrame;
 struct { int32_t x, y, z, pad; } D_8011FA4C;
+FIELD_VIEW(D_8011FA50, D_8011FA4C, 4, 4);
+FIELD_VIEW(D_8011FA54, D_8011FA4C, 8, 4);
 struct SfRuntimeEvent {
     struct SfRuntimeEvent *prev, *next;
     uint32_t handle, sound;
@@ -234,6 +238,7 @@ WORD_VIEW(D_80138558, gStringTable, 4);
 WORD_VIEW(InitArray_8013BB10, mShadowPool, 4);
 WORD_VIEW(InitArray_8013BB40, mShadowPool, 52);
 WORD_VIEW(D_8012A504, gMpGameInfo, 76);
+FIELD_VIEW(arenaWinLimit, gMpGameInfo, 137, 1);
 WORD_VIEW(mpOptionIndex_8012A544, gMpGameInfo, 140);
 __asm__(".globl tallyArena\n.set tallyArena, gMpGameInfo + 136\n.size tallyArena, 1");
 WORD_VIEW(gLevelCheckpointText, gStringTable, 8);
@@ -402,6 +407,7 @@ volatile uint32_t gExeTick;
 int8_t gCurrentDisc;
 uint8_t gMultiPlayerFlag;
 uint8_t gLevelReady;
+uint8_t sf_main_cheat_available_8011f654;
 int32_t gNPCGeneratorCount;
 uint32_t gSystemTick[1];
 int16_t mCASDelayGobjID;

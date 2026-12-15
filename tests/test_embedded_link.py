@@ -14,6 +14,19 @@ import mission_storage
 
 
 class EmbeddedLinkTests(unittest.TestCase):
+    def test_arena_main_references_require_both_consumers(self):
+        scope = {"file": "MISSION/ARENA1.OVL"}
+        rows = [dict(name=name, target_file=scope["file"])
+                for name in ("MultiPlayerDamageRadius", "MultiPlayerDoDeath")]
+        with patch.object(embedded, "mission_scopes", return_value=[scope]), \
+                patch.object(embedded, "read_module"), \
+                patch.object(combined, "config", return_value={"functions": rows}):
+            for absent in range(2):
+                rows[absent]["target_file"] = "MISSION/OTHER.OVL"
+                with self.assertRaisesRegex(ValueError, "Incomplete ARENA1"):
+                    embedded.arena_main_references(None, 0, 0)
+                rows[absent]["target_file"] = scope["file"]
+
     def test_parachute_lists_require_both_transfer_directions(self):
         scope = {"file": "BNR/OBJ_PARA.BNR"}
         rows = [dict(name="OBJ_PARA_" + code, target_file=scope["file"])

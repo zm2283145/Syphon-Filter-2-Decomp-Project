@@ -53,6 +53,27 @@ def read_module(scope):
     return Retail(images, BNR_BASE if bnr else MISSION_BASE)
 
 
+def dispatch_storage_references(directory):
+    """Anchor MAIN slots at actual writes from the loaded mission images."""
+    result = {}
+    for filename, owner, symbol, address, width, sites in (
+            ("MISSION/AIRBASEX.OVL", "AirBaseLeafObjDispatch", "AirbasexLeafActive", 0x8011F6E4, 1,
+             ((0x26C, 0xA022F6E4), (0x294, 0xA020F6E4))),
+            ("MISSION/TRAIN.OVL", "SF2Mission_TrainHeliDispatch", "gRotationPitch_8011F710", 0x8011F710, 4,
+             ((0xB1C, 0xAC22F710),))):
+        scope, = [s for s in mission_scopes() if s["file"] == filename]
+        retail = read_module(scope)
+        row, = [r for r in combined.config("mission_overlay_functions")["functions"]
+                if r["target_file"] == filename and r["name"] == owner]
+        (unit, _), = inputs(scope, [], [row], [], directory, retail)
+        accesses = [mission_storage.Access(owner, symbol, offset, (0x3C018012, word))
+                    for offset, word in sites]
+        mission_storage.verify_accesses(filename, retail.images, retail.base, [unit],
+                                        {symbol: (address - retail.base, width)}, accesses)
+        result[symbol] = unit.references[symbol]
+    return result
+
+
 def efx_counter_reference(directory):
     scope, = [s for s in mission_scopes() if s["file"] == efx_banks.MODULE]
     retail = read_module(scope)
@@ -69,6 +90,30 @@ def efx_counter_reference(directory):
                                     {efx_banks.COUNTER: (efx_banks.COUNTER_ADDRESS - retail.base, 4)},
                                     accesses)
     return efx_banks.COUNTER, unit.references[efx_banks.COUNTER]
+
+
+def arena_main_references(directory, origin, options):
+    """Anchor ARENA1's vector stores and win-limit read within MAIN's two existing objects."""
+    filename = "MISSION/ARENA1.OVL"
+    scope, = [s for s in mission_scopes() if s["file"] == filename]
+    retail = read_module(scope)
+    damage, death = "MultiPlayerDamageRadius", "MultiPlayerDoDeath"
+    rows = [r for r in combined.config("mission_overlay_functions")["functions"]
+            if r["target_file"] == filename and r["name"] in (damage, death)]
+    if sorted(r["name"] for r in rows) != [damage, death]:
+        raise ValueError("Incomplete ARENA1 storage consumers")
+    units = [u for u, _ in inputs(scope, [], rows, [], directory, retail)]
+    accesses = (
+        mission_storage.Access(damage, "D_8011FA4C", 0xCA8, (0x3C018012, 0xAC22FA4C)),
+        mission_storage.Access(damage, "D_8011FA50", 0xCB0, (0x3C018012, 0xAC23FA50)),
+        mission_storage.Access(damage, "D_8011FA54", 0xCB8, (0x3C018012, 0xAC24FA54)),
+        mission_storage.Access(death, "arenaWinLimit", 0x7E4, (0x3C028013, 0x9042A541)),
+    )
+    fields = {"D_8011FA4C": (origin - retail.base, 4), "D_8011FA50": (origin + 4 - retail.base, 4),
+              "D_8011FA54": (origin + 8 - retail.base, 4), "arenaWinLimit": (options + 137 - retail.base, 1)}
+    mission_storage.verify_accesses(filename, retail.images, retail.base, units, fields, accesses)
+    by_name = {u.name: u for u in units}
+    return {a.symbol: by_name[a.owner].references[a.symbol] for a in accesses}
 
 
 def para_list_references(directory):
@@ -107,17 +152,17 @@ def relocation_kinds(path):
                    for _, info in struct.iter_unpack("<II", sec["data"]))
 
 
-def data_view(directory, row, base, module, owner_offset, size, fields):
+def data_view(directory, row, base, module, owner_offset, size, fields, *, garage=False):
     path = directory / f"{module}_view.o"
     subprocess.run([*combined.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                     "-ffreestanding", "-fno-zero-initialized-in-bss", "-include",
                     combined.ROOT / row["source_path"], "-c",
-                    combined.ROOT / "link" / f"bnr_{module}_view.c", "-o", path], check=True)
+                    combined.ROOT / "link" / ("garage_view.c" if garage else f"bnr_{module}_view.c"), "-o", path], check=True)
     elf = combined.read_elf(path)
     section, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
     symbols = {s["name"]: s for s in elf["symbols"] if s["section"] == section and s["binding"]}
     start = int(row["file_offset"], 16)
-    owner = symbols[f"D_{owner_offset:08X}"]
+    owner = symbols["slumsBossPath" if garage else f"D_{owner_offset:08X}"]
     if owner["type"] != 1 or owner["value"] != owner_offset - start or owner["size"] != size:
         raise ValueError(f"Unexpected {module} initialized owner")
     views = {}
@@ -162,6 +207,10 @@ def inputs(scope, plan, functions, data, directory, retail):
             raise ValueError(f"{name}: inconsistent data offset")
         row = dict(row, address=hex(address),
                    symbols={s: hex(int(v, 16) + delta) for s, v in row["symbols"].items()})
+        if filename == "MISSION/GARAGE.OVL" and name == "GarageBossPath":
+            fields = {"garagePathValue2": (0xFB2, 2), "garagePathValue4": (0xFB4, 2),
+                      "garagePointX": (0xFBC, 2), "garagePointY": (0xFBE, 2), "garagePointZ": (0xFC0, 2)}
+            path, row = data_view(directory, row, base, "garage", 0xFB0, 24, fields, garage=True)
         if filename == "BNR/OBJ_SCEN.BNR" and name == SCEN_DATA:
             path, row = data_view(directory, row, base, "scen", 0x11CC, 60, SCEN_FIELDS)
         if filename == "BNR/OBJ_PARA.BNR" and name == PARA_DATA:
@@ -294,7 +343,7 @@ def separate_link(directory, report, local, domains, support, support_gp, retail
 
 
 def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placements=None,
-               bank=None, exports=None):
+               bank=None, exports=None, missions=None):
     filename = scope["file"]
     retail = read_module(scope)
     directory = combined.BUILD / "embedded" / filename
@@ -360,6 +409,10 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
                                    for u in [*local, *imports]})
     if bnr_placements is not None:
         report["bnr_placements"] = bnr_placements
+    if missions is not None and filename.startswith("MISSION/"):
+        report["bss"] = bounds
+        candidates = local + ([storage] if storage else [])
+        missions[filename] = (report, (local, retail.images, retail.base), candidates, local_names)
     if roots:
         if combined.layout_overlaps(selected):
             raise ValueError(f"{filename}: overlapping selected support allocations")
@@ -403,11 +456,16 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
     return report, retail.images[0]
 
 
-def run(disc1_archive, disc2_archive, target=None, shared=None):
+def run(disc1_archive, disc2_archive, target=None, shared=None, *, missions=None, witnesses=None):
     banks = {b.fog: b for b in efx_banks.BANKS} if target in (None, efx_banks.MODULE) else {}
     witnessed = {}
 
     def observe_fog(disc, fog_name, fog):
+        if witnesses is not None:
+            import dispatch_banks
+            record = dispatch_banks.observe_fog(disc, fog_name, fog)
+            if record is not None:
+                witnesses.append(record)
         if disc == 3 and fog_name in banks:
             witnessed[fog_name] = efx_banks.verify_fog(banks[fog_name], fog)
 
@@ -445,7 +503,8 @@ def run(disc1_archive, disc2_archive, target=None, shared=None):
         if f not in results:
             exports = exports_by_file.setdefault(f, {}) if any(b.file == f for b in banks.values()) else None
             results[f] = run_module(scopes[f], plans[f], functions[f], data[f], support, support_gp,
-                                    bnr_placements=bnr_placements.get(f), exports=exports)
+                                    bnr_placements=bnr_placements.get(f), exports=exports,
+                                    missions=missions)
         return results[f]
 
     def link_efx(f):

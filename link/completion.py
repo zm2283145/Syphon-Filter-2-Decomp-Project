@@ -37,6 +37,15 @@ def covered(plan, spans, image, base):
 
 
 def linked_units(audit, image, config):
+    # Complete each allocation against a single proof before taking the union.
+    # A partial declaration in one ELF cannot complete a partial in another.
+    if "bank_proofs_by_image" in audit:
+        proofs = audit["bank_proofs_by_image"]
+        if (len(proofs) != 2 or {n for p in proofs for n in p["closed_objects"]}
+                != set(audit["closed_objects"])):
+            raise ValueError("Inconsistent primary and joint link inventory")
+        primary = {k: v for k, v in audit.items() if k != "bank_proofs_by_image"}
+        return set.union(*(linked_units(primary | proof, image, config) for proof in proofs))
     target = audit.get("target")
     if target == "MAIN":
         plan = [dict(u, kind="code") for u in bytematch.expected_units(config)]

@@ -278,6 +278,8 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
     if target == "MAIN":
         shared_level_references(directory, uses)
         import embedded
+        for symbol, address in embedded.dispatch_storage_references(directory).items():
+            uses[symbol].add(address)
         counter, address = embedded.efx_counter_reference(directory)
         uses[counter].add(address)
         lists = embedded.para_list_references(directory)
@@ -289,6 +291,9 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
             uses[symbol].add(address)
         header, = uses["levelLoadHeader"]
         origin, = uses["D_8011FA4C"]
+        options, = uses["gMpGameInfo"]
+        for symbol, address in embedded.arena_main_references(directory, origin, options).items():
+            uses[symbol].add(address)
         if (uses["objActivationList"] != {header - 8} or uses["gameObjectsModelInfo"] != {header + 4}
                 or uses["gUserXACallbackFrame"] != {origin - 4} or origin + 0x22704 != BSS[1]):
             raise ValueError("Unexpected MAIN loader or BSS layout")
@@ -343,6 +348,12 @@ def runtime_storage(directory, units, target="MAIN", bounds=BSS):
         strings, = uses["mStrings"]
         if strings + 0x108 not in uses["mMpPlayerHStrings"]:
             raise ValueError("Missing player name string view")
+        if (uses["tallyShortLabels"] != {strings + 117 * 4}
+                or uses["D_80158868"] != {strings + 126 * 4}
+                or uses["D_8015886C"] != {strings + 127 * 4}
+                or uses["D_80158870"] != {strings + 128 * 4}
+                or strings + 130 * 4 != bounds[1]):
+            raise ValueError("Unexpected TITLE string slots")
         uses["playerNameString"] = {strings + 0x108}
         uses["mMpPlayerHStrings"] -= uses["playerNameString"]
     parts, symbols = {}, {}
@@ -426,6 +437,46 @@ def dispatch_views(data, modules):
     return "\n".join(fields)
 
 
+def verify_title_accesses(target, units, images, base):
+    """Check the shared flag and three retail string loads outside the prototype prefix."""
+    from mission_storage import Access, verify_accesses
+    by_name = {u.name: u for u in units}
+
+    def access(user, field, pos, hi, lo, gap=4):
+        return Access(user, field, by_name[user].parts[".text"][0] - base + pos, (hi, lo), gap)
+
+    flag = "sf_main_cheat_available_8011f654"
+    if target == "MAIN":
+        fields = {flag: (0x8011F654 - base, 1)}
+        sites = (access("main", flag, 0x20, 0x3C018012, 0xA020F654),
+                 access("MainLoop", flag, 0xE4, 0x3C038012, 0x9063F654))
+    else:
+        fields = {"gCheatAvailableFlag": (0x8011F654 - base, 1)}
+        for owner, field in (("title_runtime", "D_80158868"), ("title_runtime", "D_8015886C"),
+                             ("title_runtime", "D_80158870"), ("mModes", "D_80156C10")):
+            fields[field] = (by_name[owner].definitions[field] - base, 4)
+        sites = (access("iTitleCheat", "gCheatAvailableFlag", 0x48, 0x3C028012, 0x9042F654),
+                 access("title_04A18", "D_80158868", 0x110, 0x3C048016, 0x8C848868),
+                 access("title_04A18", "D_8015886C", 0x120, 0x3C048016, 0x8C84886C),
+                 access("title_0369C", "D_80158870", 0x68, 0x3C058016, 0x8CA58870),
+                 access("title_01AC0", "D_80156C10", 0x18, 0x3C018015, 0x8C226C10, 8))
+    verify_accesses(target, images, base, units, fields, sites)
+
+
+def verify_title_data(original, viewed, size):
+    """A field view must preserve all source pointers, including repeated callbacks."""
+    def layout(elf):
+        payload, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
+        rels = sorted((pos, info & 255, elf["symbols"][info >> 8]["name"])
+                      for s in elf["sections"] if s["name"] == ".rel.data"
+                      for pos, info in struct.iter_unpack("<II", s["data"]))
+        if len(payload) < size or any(pos + 4 > size or kind != 2 for pos, kind, _ in rels):
+            raise ValueError("Invalid TITLE data relocation")
+        return payload[:size], rels
+    if layout(original) != layout(viewed):
+        raise ValueError("TITLE declaration or pointer changed")
+
+
 def inputs(target):
     main = target == "MAIN"
     filename = None if main else f"BIN/{target}.OVL"
@@ -483,12 +534,17 @@ def inputs(target):
         for manifest in sorted((ROOT / "config").glob(pattern)):
             row = config(manifest.stem)
             path = BUILD / manifest.stem / ("mModes.o" if row["name"] == "mModes" else "movies.o")
-            view = {"mMpPlayerEntries": "player", "titleQueryNamerState": "query"}.get(row["name"])
+            view = {"mMpPlayerEntries": "player", "titleQueryNamerState": "query",
+                    "mModes": "modes", "mTitleMpMode_mMpPositions": "mp_modes",
+                    "mTitleCheatKeys": "input"}.get(row["name"])
             if view:
+                original = path
                 path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                                 "-ffreestanding", "-I", ROOT / "include", "-include", ROOT / row["source_path"],
                                 "-c", ROOT / "link" / f"title_{view}_view.c", "-o", path], check=True)
+                if view in ("modes", "mp_modes", "input"):
+                    verify_title_data(read_elf(original), read_elf(path), row["size"])
             if row["name"] == "mTitleModeMovies":
                 # One tracked allocation: descriptors and startup pointers,
                 # then the two small-data pointers in the same object.
@@ -2115,7 +2171,7 @@ _patch1Array:
     return prepare({"name": "_patch1Array"}, source, {".data": part}, directory / "patch.o", start)
 
 
-def run(target, main_link=None, reverse=()):
+def run(target, main_link=None, reverse=(), originals=None):
     directory = BUILD / "combined" / target
     directory.mkdir(parents=True, exist_ok=True)
     for artifact in ("audit.json", "closed.elf", "all.elf", "combined.o"):
@@ -2171,6 +2227,8 @@ def run(target, main_link=None, reverse=()):
         units.extend(imports)
     if not units or len({u.name for u in units}) != len(units):
         raise ValueError("Missing or duplicate unit names")
+    if target in ("MAIN", "TITLE"):
+        verify_title_accesses(target, units, images, base)
     shared = share_constants(units)
     initial = resolve(units)[2]
     renamed = disambiguate(units, initial)
@@ -2220,9 +2278,12 @@ def run(target, main_link=None, reverse=()):
                                     ("D_8014AFFC", "D_8014B03C"),
                                     ("mMenuCheatKeys", "strbufPtr")]},
         "TITLE": {"TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
-                                       ("D_8014BFD4", "D_8014C078"), ("D_8014C09C", "D_8014C0C4"),
+                                       ("D_8014BF04", "D_8014BF1C"), ("D_8014BFD4", "D_8014C078"),
+                                       ("D_8014C09C", "D_8014C0C4"),
                                        ("D_8014C0C4", "D_8014C0D0")]},
     }[target]
+    if originals is not None:
+        originals[target] = ([u for u in units if not support or u.name not in support[0]], images, base)
     candidates = units
     if ranges:
         rows = {row["name"]: row for row in config("main_data_objects" if main else "overlay_data_objects")["objects"]}
@@ -2444,7 +2505,9 @@ if __name__ == "__main__":
         if not args.disc1_archive.is_file() or not args.disc2_archive.is_file():
             parser.error("reporting requires --disc1-archive and --disc2-archive or the default US archives")
     start = perf_counter()
-    main_run = run("MAIN")
+    originals = {}
+    main_run = run("MAIN", originals=originals)
+    shared_runs = {"MAIN": main_run}
     print(f"MAIN: {perf_counter() - start:.1f}s", flush=True)
     main_result, main_link = main_run[:2]
     results = [main_result] if args.target in ("MAIN", "ALL") else []
@@ -2455,7 +2518,9 @@ if __name__ == "__main__":
             reverse = []
             if target in REVERSE_CALLS and args.target == "ALL":
                 reverse = [u for u in main_run[2] if u.name in REVERSE_CALLS[target]]
-            overlay_run = run(target, main_link, reverse)
+            overlay_run = run(target, main_link, reverse, originals)
+            if target in ("INIT", "TITLE", "MOVIE"):
+                shared_runs[target] = overlay_run
             print(f"{target}: {perf_counter() - phase:.1f}s", flush=True)
             result, linked = overlay_run[:2]
             if reverse:
@@ -2470,7 +2535,11 @@ if __name__ == "__main__":
     if args.disc1_archive:
         phase = perf_counter()
         import embedded
-        modules = embedded.run(args.disc1_archive, args.disc2_archive, shared=shared)
+        import shared_title
+        missions, witnesses = {}, []
+        modules = embedded.run(args.disc1_archive, args.disc2_archive, shared=shared,
+                               missions=missions, witnesses=witnesses)
+        shared_title.run(shared_runs, originals, missions, witnesses)
         print(f"Embedded: {perf_counter() - phase:.1f}s", flush=True)
     if args.check_status:
         check_status(results, modules)

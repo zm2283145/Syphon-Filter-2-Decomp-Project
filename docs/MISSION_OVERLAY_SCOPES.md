@@ -137,9 +137,9 @@ sections, verified against their own retail bytes; imports, linker padding
 and repeated FOG placements earn no additional module credit. A BNR's nominal
 address is not a retail heap address; its local PC-relative calls and GP-relative
 references must still reproduce the original bytes. Each ELF uses one GP domain.
-When both the MAIN and module-local domains are available, the audit selects the
-larger closed subset without mixing incompatible relocations. An empty subset or
-an unresolved dependency is not a complete rebuild.
+When both the MAIN and module-local domains are available, the audit selects
+the larger closed subset. PARA and RAIN each have a separate proof for a
+disjoint routine under the other GP, with no duplicated support credit.
 
 DISCO's emitter pointer and GARAGE's one-byte flag are linked as private
 zero-initialized storage with no data credit. The link checks the retail
@@ -335,3 +335,40 @@ function sizes; the sixth has none. Each formerly held row carries an explicit
 native intervals, module hash, compiler profile, and link anchors are pinned
 in `config/mission_overlay_functions.json`. GARAGE's four-byte header ID
 is tracked separately as data.
+
+### US mission dispatch evidence
+
+The bank audit reads all 43 authenticated FOGs. For each level it checks
+the MAIN filename, the INIT bank name, the assembled script and placement,
+the actual DLF mission payload, and the initializer selected by the INIT
+relocation table. Twenty two-player worlds at indices 23 through 42 use
+ARENA1. GARAGE is index 20. GULAG also supplies both movie levels.
+
+The world model records are 20 bytes each. The first word in each 76-byte
+placement selects a model, whose leading halfword supplies the class that
+AllocateGOBJ stores at object offset 42. SysPostMessage indexes the live
+132-pointer table with this byte. All 52 model choices in the generator
+lists resolve to class 1 or 3. The verifier checks original object
+relocations and US instructions for the load and dispatch paths.
+
+Ten slots have placed objects in their selected mission. Three further
+slots have static identities only. Neither their classes nor their models
+occur in any US world. These slots add no placements.
+
+| Class | Mission | Evidence for the static identity |
+| --- | --- | --- |
+| 104 | COLO | Shares the exact provider with placed class 109 |
+| 105 | DISCO | Unique relocated FLOOR body in the 22-bank search |
+| 111 | SLUMS2 | Empty callback between the selected initializer and the placed class 115 handler |
+
+The December 1999 and January 2000 symbol maps, executable dispatch tables
+and corresponding mission payloads independently identify these slots as
+EFFECTCOLOObjDispatch, FLOORDISCOObjDispatch and RATSObjDispatch. The
+release verifier needs only US inputs. It checks unique instruction
+signatures excluding relocation fields for this identity comparison.
+The empty function alone is ambiguous, so the entire contiguous run must
+match uniquely. These signatures never replace the full US section hashes
+or the native link check.
+
+Class 113 uses MAIN's resident RELOC_OBJ_SCEN. Its six TRAIN placements and
+six TRAIN2 placements do not establish a native OBJ_SCEN.BNR provider.
