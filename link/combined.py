@@ -2607,10 +2607,10 @@ if __name__ == "__main__":
         phase = perf_counter()
         import embedded
         import shared_title
-        missions, witnesses = {}, []
+        missions, witnesses, bnrs = {}, [], {}
         modules = embedded.run(args.disc1_archive, args.disc2_archive, shared=shared,
-                               missions=missions, witnesses=witnesses)
-        shared_title.run(shared_runs, originals, missions, witnesses)
+                               missions=missions, witnesses=witnesses, bnrs=bnrs)
+        shared_title.run(shared_runs, originals, missions, witnesses, bnrs)
         print(f"Embedded: {perf_counter() - phase:.1f}s", flush=True)
     if args.check_status:
         check_status(results, modules)

@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 819,408 / 834,720 | 104,154 / 106,598 |
-| Overlays | 201,744 / 287,500 | 20,821 / 22,197 |
+| Overlays | 232,904 / 287,500 | 20,821 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,261 of 3,422 report units) | 1,021,152 / 1,122,220 | 124,975 / 226,127 |
+| Overall (3,315 of 3,422 report units) | 1,052,312 / 1,122,220 | 124,975 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,8 +33,8 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 3,108 objects
-from MAIN, INIT, MENU, MOVIE, TITLE and eight mission banks. The build checks
+The private `local/build/combined/SHARED/closed.elf` links 3,212 objects
+from MAIN, INIT, MENU, MOVIE, TITLE, eight missions and 24 BNR modules. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
 mode records retain their source relocations. A direct call to a mission
@@ -425,20 +425,30 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**738/855 objects (86.3%)** link across shared overlays, missions and BNRs.
+**792/855 objects (92.6%)** link across shared overlays, missions and BNRs.
 The original 520-object inventory has 506 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 232 of the other 335 objects.
+[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 286 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MISSION | 22/22 | 43 | 132/145 | 29832 | 5704 |
-| BNR | 23/38 | 219 | 100/190 | 22884 | 1992 |
+| BNR | 35/38 | 219 | 154/190 | 54044 | 1992 |
 
-One object also supplies a complete switch table, giving 233 distinct
-report units. Each module has its own link. Repeated placements, imported
+One object also supplies a complete switch table, giving 287 distinct
+report units. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
-address. These are partial links, not 45 complete modules.
+address. An included section alone does not complete a module.
+
+The shared ELF adds 54 routines (31,160 code bytes) from 24 BNRs
+across 160 placements, including US `OBJ_SND_0000`. Each module
+has a separate file range. Its local graph can use its own definitions
+and real MAIN providers. Seventeen calls to INIT also require the exact
+caller, JAL offset, original source relocation and complete linked
+function. No mission or neighboring BNR supplies a coincident target.
+None of these additional graphs contains a module GP relocation.
+The audit keeps the primary, separate and shared proofs distinct.
+The primary unresolved lists still describe each original link.
 
 Two modules each have an independent partial ELF with its own `_gp`.
 `OBJ_PARA_20F4` (172 bytes) copies four words from S7 +0x2A88, a
@@ -470,7 +480,7 @@ The two `OBJ_PARA` list routines link 160 code bytes once across COLO and
 WRECK. Eight HI/LO pairs in the reset, initialization and two transfer
 routines identify four-byte MAIN list heads at `0x8011F644` and `0x8011F67C`.
 Reset and initialization link in the BNR image. The two transfer
-routines still need an explicit link to the shared dispatcher.
+routines now link against the shared dispatcher.
 
 The two train initializers link 476 code bytes in separate mission images.
 Both pass a pointer in `a1` to MAIN's `GameCameraShakeStart` at function

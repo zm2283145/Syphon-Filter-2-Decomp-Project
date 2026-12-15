@@ -343,7 +343,7 @@ def separate_link(directory, report, local, domains, support, support_gp, retail
 
 
 def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placements=None,
-               bank=None, exports=None, missions=None):
+               bank=None, exports=None, missions=None, bnrs=None):
     filename = scope["file"]
     retail = read_module(scope)
     directory = combined.BUILD / "embedded" / filename
@@ -413,6 +413,10 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
         report["bss"] = bounds
         candidates = local + ([storage] if storage else [])
         missions[filename] = (report, (local, retail.images, retail.base), candidates, local_names)
+    if bnrs is not None and filename.startswith("BNR/"):
+        import bnr_banks
+        if filename in bnr_banks.MODULES:
+            bnrs[filename] = (report, retail, local)
     if roots:
         if combined.layout_overlaps(selected):
             raise ValueError(f"{filename}: overlapping selected support allocations")
@@ -459,7 +463,7 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
     return report, retail.images[0]
 
 
-def run(disc1_archive, disc2_archive, target=None, shared=None, *, missions=None, witnesses=None):
+def run(disc1_archive, disc2_archive, target=None, shared=None, *, missions=None, witnesses=None, bnrs=None):
     banks = {b.fog: b for b in efx_banks.BANKS} if target in (None, efx_banks.MODULE) else {}
     witnessed = {}
 
@@ -507,7 +511,7 @@ def run(disc1_archive, disc2_archive, target=None, shared=None, *, missions=None
             exports = exports_by_file.setdefault(f, {}) if any(b.file == f for b in banks.values()) else None
             results[f] = run_module(scopes[f], plans[f], functions[f], data[f], support, support_gp,
                                     bnr_placements=bnr_placements.get(f), exports=exports,
-                                    missions=missions)
+                                    missions=missions, bnrs=bnrs)
         return results[f]
 
     def link_efx(f):

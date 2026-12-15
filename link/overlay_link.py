@@ -3,6 +3,7 @@ import struct
 import subprocess
 
 import combined as c
+import bnr_banks
 
 
 BANKS = ("TITLE", "AIRBASEX", "ARENA1", "COLO", "DISCO", "GARAGE", "SLUMS", "SLUMS2", "TRAIN")
@@ -11,6 +12,11 @@ WINDOWS = (*BANKS, "MENU", "MOVIE")
 
 def load_address(tag, address, size):
     """MENU and MOVIE share the texture cache but have different file bytes."""
+    if tag in bnr_banks.MODULES:
+        base = bnr_banks.BASE
+        if not base <= address < address + size <= base + 0x10000:
+            raise ValueError(f"Section outside {tag}")
+        return 0x91000000 + bnr_banks.MODULES.index(tag) * 0x10000 + address - base
     start, stop = ((0x80142150, 0x8014B950) if tag in ("MENU", "MOVIE")
                    else (0x8014B950, 0x80158878))
     if tag not in WINDOWS or not start <= address < address + size <= stop:
@@ -39,7 +45,7 @@ def link(directory, units, aliases, label, tags):
     groups = {}
     for u in units:
         tag = tags[u.name]
-        if tag not in (*WINDOWS, "MAIN", "INIT") or u.path.parent != directory:
+        if tag not in (*WINDOWS, *bnr_banks.MODULES, "MAIN", "INIT") or u.path.parent != directory:
             raise ValueError("Unexpected bank or nonlocal object")
         groups.setdefault(tag, []).append(u)
     for bank, group in groups.items():
@@ -50,13 +56,13 @@ def link(directory, units, aliases, label, tags):
     lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
     expected = {}
     for u in units:
-        if tags[u.name] in WINDOWS:
+        if tags[u.name] in (*WINDOWS, *bnr_banks.MODULES):
             align_input(u.path, u.parts)
     for address, key, name, u in sorted((part[0], k, u.name, u) for u in units for k, part in u.parts.items()):
         section = f"{key}.{u.path.stem}"
         expected[section] = (name, u.parts[key])
         tag = tags[name]
-        if tag in WINDOWS:
+        if tag in (*WINDOWS, *bnr_banks.MODULES):
             load = load_address(tag, address, u.parts[key][1])
             lines.append(f"OVERLAY {address:#x} : AT({load:#x}) {{ {section} {{ {u.path.name}({key}) }} }}")
         else:

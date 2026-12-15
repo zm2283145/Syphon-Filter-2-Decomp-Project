@@ -9,6 +9,7 @@ import overlay_link
 import dispatch_banks
 import mission_calls
 import menu_bank
+import bnr_banks
 
 
 def verify_states(images):
@@ -166,6 +167,8 @@ DATA = {"iInitializeTitle", "iUpdateDemo", "iUpdateIntro", "iUpdateNewGame",
 def allowed(src, dst, user, export, owner):
     if src == dst or dst == "MAIN":
         return True
+    if src in bnr_banks.MODULES:
+        return dst == "INIT" and owner.name == export and bnr_banks.INIT_CALLS.get(user, (None, None))[1] == export
     if src == "MAIN" and dst in overlay_link.BANKS[1:]:
         return (dst, export) in MISSION_CALLS.get(user, {}).values() and owner.name == export
     if src in overlay_link.BANKS[1:] and dst == "INIT":
@@ -332,7 +335,7 @@ def project(tag, run, selected, tags):
     return dict(objects=sorted(local), added=added)
 
 
-def joint_link(runs, witnesses, calls):
+def joint_link(runs, witnesses, calls, bnrs):
     directory = c.BUILD / "combined" / "SHARED"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "closed.elf"
@@ -348,11 +351,15 @@ def joint_link(runs, witnesses, calls):
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
         raise ValueError(f"Incomplete shared dependency closure: {required - names}")
+    init_edges = bnr_banks.qualify(directory, bnrs, selected, tags)
     status, expected = overlay_link.link(directory, selected, aliases, "closed", tags)
     if status:
         raise ValueError(f"Shared link failed: {directory / 'closed.log'}")
     def source(name):
         tag = tags[name]
+        if tag in bnrs:
+            _, retail, _ = bnrs[tag]
+            return retail.images, retail.base, None, False
         audit, (_, images, base), _, _ = runs[tag]
         return images, base, audit["bss"], False
     c.verify_sections(path, expected, source)
@@ -364,6 +371,8 @@ def joint_link(runs, witnesses, calls):
             or (entry["value"], entry["size"]) != menu.parts[".text"][:2]):
         raise ValueError("Wrong linked MENU update function")
     verified = {(e["caller"], e["image"], e["export"]) for e in edges}
+    if not init_edges <= verified:
+        raise ValueError("Missing linked BNR initialization provider")
     for row in witnesses["dispatch"] + calls:
         if (row.get("caller", "MainDataDispatchFunctions"), row["bank"], row["provider"]) not in verified:
             raise ValueError(f"Missing linked provider for {row['provider']}")
@@ -371,6 +380,10 @@ def joint_link(runs, witnesses, calls):
                  objects=len(selected), sections=len(expected))
     for tag, run in runs.items():
         audit["images"][tag] = project(tag, run, selected, tags)
+    for bank, context in bnrs.items():
+        audit["images"][bank] = bnr_banks.project(bank, context, selected, tags)
+        folder = c.BUILD / "embedded" / bank
+        (folder / "audit.json").write_text(json.dumps(context[0], indent=2, sort_keys=True) + "\n")
     (directory / "audit.json").write_text(json.dumps(audit, indent=2) + "\n")
     for tag, (result, _, _, _) in runs.items():
         folder = (directory.parent / tag if "target" in result
@@ -379,7 +392,7 @@ def joint_link(runs, witnesses, calls):
     return audit
 
 
-def run(shared, originals, missions, worlds):
+def run(shared, originals, missions, worlds, bnrs):
     main, init = originals["MAIN"], originals["INIT"]
     modules = {file: result[1] for file, result in missions.items()}
     witnesses = dispatch_banks.verify(main, init, worlds, modules)
@@ -395,4 +408,4 @@ def run(shared, originals, missions, worlds):
     if parent.name not in {u.name for u in candidates}:
         candidates = candidates + [parent]
     additions["MENU"] = (audit, source, candidates, measured)
-    return joint_link(shared | additions, witnesses, calls)
+    return joint_link(shared | additions, witnesses, calls, bnrs)
