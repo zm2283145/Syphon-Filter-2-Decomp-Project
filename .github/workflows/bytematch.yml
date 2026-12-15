@@ -146,12 +146,19 @@ jobs:
       - name: Validate ${{ matrix.version }} report and provenance
         run: python regional/regional.py --ci --build ${{ matrix.version }}
       - name: Apply verified regional link evidence
+        id: links
         run: python link/publish_report.py --version ${{ matrix.version }}
       - name: Upload objdiff report for ByteMatch
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.version }}_report
           path: local/build/bytematch/${{ matrix.version }}/linked/report.json
+          if-no-files-found: error
+      - name: Upload full regional inventory including legacy scenery and scripts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.links.outputs.retail }}_report
+          path: local/build/bytematch/${{ matrix.version }}/retail/report.json
           if-no-files-found: error
       - name: Upload overlay scope provenance
         uses: actions/upload-artifact@v4

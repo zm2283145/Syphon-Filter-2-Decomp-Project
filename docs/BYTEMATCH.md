@@ -2,7 +2,7 @@
 
 Project: [Syphon Filter 2 Decomp Project](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project).
 The project was confirmed in ByteMatch's project list on November 30, 2026.
-The default US version `SCUS_944.51_MAIN` tracks all native code and data.
+The default US version `SCUS_944.51_MAIN` tracks nonlegacy native code and data.
 Its report has `main_code`, aggregate `overlays`, `overlay_code`, and
 `overlay_data` categories, plus one category for each supported overlay file:
 `overlay_init`, `overlay_menu`, `overlay_movie`, and `overlay_title`. The `movie_sdk` view isolates the PsyQ portion of MOVIE.
@@ -14,18 +14,22 @@ Disc 1 and Disc 2.
 
 ## Native link scope
 
-The first category in each detailed MAIN report, `native_nonlegacy`,
-includes native code and initialized data whether linked or not. The
-unit map filter changes the map, not the full-project headline. Its
-label counts linked functions from individual code units, not the
-matched-functions percentage. `legacy_scenery` retains the four matched
-but unlinked functions. The 32-byte `OBJ_SCEN_05A0` remains eligible.
-PAL reports retain `level_scripts` in the retail denominator, without
-native link credit. The US retail and module views are unchanged.
+Each [MAIN headline](../README.md#bytematch-reports) uses the nonlegacy
+native inventory, not a map filter. Its code denominator is the full
+tracked code size minus four inherited `OBJ_SCEN` functions (3,000 bytes).
+The 32-byte `OBJ_SCEN_05A0` remains eligible. Its data denominator is
+all initialized native data. Eligibility depends on identity, never on
+link success. The numerator is unchanged from the full link audit.
+
+Select the same release's RETAIL entry for the original denominators:
+`legacy_scenery` retains the four matched but unlinked functions and
+`level_scripts` retains the interpreted scripts without native credit.
+The committed retail snapshots and the US module view are unchanged.
 
 After the usual `--ci` validation, run
 `python link/publish_report.py --version <version>` to produce the
 primary upload under `local/build/bytematch/<version>/linked/report.json`.
+The PAL full report goes to `retail/report.json` beside that directory.
 US completion comes from the staged US report. For PAL the
 [receipts](../link/pal_links.json) record positive, zero-based, half-open
 ranges of linked units in the exact report order. They bind each audit to
@@ -41,9 +45,9 @@ uploads require a manual **ByteMatch report** workflow dispatch.
 
 ## US link views
 
-The default US report includes every native unit regardless of link status.
+The default US report includes 3,127 eligible functions (1,119,220 bytes).
 The [full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL)
-also includes 26 interpreted scripts (97,332 bytes). These are views
+includes all 3,131 functions and 26 interpreted scripts (97,332 bytes). These are views
 of the same US build. Never add their totals. Before the split, the
 default included scripts and showed 128,795 / 226,127 data bytes linked.
 The link still supplies 128,795 bytes. Both native views have a
@@ -51,8 +55,8 @@ denominator of 128,795 bytes.
 
 CI validates the complete committed report first. `native_report`
 checks the independent script manifest and removes exactly those units
-and the scripts category from a copy for upload. It preserves all
-code, every unlinked native unit and the linked data numerator.
+and the scripts category for the module map. `publish_report.py` then
+removes the four legacy functions for MAIN and recounts each category.
 
 The [module map](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MODULES)
 groups native units by full `src/` path. SDK inventory rows and units

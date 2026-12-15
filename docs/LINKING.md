@@ -16,7 +16,7 @@ All tracked code and data still match.
 
 The [code view excluding four legacy functions](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=us_code_nonlegacy)
 covers 1,119,220 linked bytes across 3,127 functions. The
-[legacy view](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=legacy_scenery) contains exactly 3,000 individually
+[legacy view](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL?category=legacy_scenery) contains exactly 3,000 individually
 matched bytes. The two views partition the same 1,122,220 tracked code bytes.
 The [native data view](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) covers all 128,795 linked
 bytes of MAIN and overlay data. These are static link results, independent

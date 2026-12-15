@@ -2,6 +2,7 @@
 import argparse
 from itertools import groupby
 import json
+import os
 from pathlib import Path
 
 import completion
@@ -124,10 +125,7 @@ def add_views(report):
     if {provider(u) for u in legacy} != set(bytematch.LEGACY_SCENERY):
         raise ValueError("Missing legacy scenery")
     count = sum(bool(u["metadata"].get("complete")) for u in code)
-    measures = bytematch.module_measures(eligible)
-    complete = all(measures["complete_" + k] == measures["total_" + k] for k in ("code", "data", "units"))
-    status = "100% linked" if complete else "partly linked"
-    label = f"Nonlegacy: {status} ({count:,}/{len(code):,} functions, native data included)"
+    label = f"Nonlegacy native ({count:,}/{len(code):,} functions linked, native data included)"
     views = [("native_nonlegacy", label, eligible),
              ("code_nonlegacy", "Nonlegacy functions (one per unit)", code),
              ("native_data", "Native data (excludes scripts)", data),
@@ -141,6 +139,28 @@ def add_views(report):
             unit["metadata"]["progress_categories"].append(key)
         added.append(dict(id=key, name=label, measures=bytematch.module_measures(members)))
     report["categories"][:0] = added
+    return eligible
+
+
+def main_report(report, eligible):
+    """Recount the fixed eligibility partition, never filter on link success."""
+    measures = bytematch.module_measures(eligible)
+    full = report["measures"]
+    if (int(full["total_code"]) - int(measures["total_code"]) != sum(bytematch.LEGACY_SCENERY.values())
+            or full["total_functions"] - measures["total_functions"] != len(bytematch.LEGACY_SCENERY)
+            or any(int(measures[key]) != int(full[key]) for key in ("complete_code", "complete_data", "complete_units"))):
+        raise ValueError("Native projection changed link credit or excluded nonlegacy code")
+    categories = []
+    for category in report["categories"]:
+        members = [u for u in eligible if category["id"] in u["metadata"]["progress_categories"]]
+        if members:
+            categories.append(dict(category, measures=bytematch.module_measures(members)))
+    return dict(report, units=eligible, categories=categories, measures=measures)
+
+
+def write_report(folder, report):
+    folder.mkdir(exist_ok=True)
+    (folder / "report.json").write_bytes((json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode())
 
 
 def publish(version):
@@ -157,10 +177,13 @@ def publish(version):
                 or json.loads(binding)["report_sha256"] != bytematch.sha256(raw)):
             raise ValueError(f"Stale PAL link evidence: {version}")
         apply_receipt(report, proof)
-    add_views(report)
-    folder = output / "linked"
-    folder.mkdir(exist_ok=True)
-    (folder / "report.json").write_bytes((json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode())
+    eligible = add_views(report)
+    write_report(output / "linked", main_report(report, eligible))
+    if version != US:
+        write_report(output / "retail", report)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                stream.write(f"retail={version.removesuffix('_MAIN')}_RETAIL\n")
 
 
 if __name__ == "__main__":

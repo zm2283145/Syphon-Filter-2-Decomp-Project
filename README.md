@@ -16,19 +16,22 @@ for each release. The [joint links for all nine PAL builds](docs/REGIONAL_VERSIO
 cover all tracked native data and every function except the same four
 inherited scenery routines as the US build.
 
-Open **Nonlegacy** in the ByteMatch unit map to see eligible native code,
-functions and data. The full totals still include the four matched but
-unlinked scenery routines (3,000 bytes). PAL totals also include interpreted
-scripts, which are not native link inputs.
+## ByteMatch reports
 
-| ByteMatch native link scope | v1.0 | v1.1 |
+**MAIN** measures all nonlegacy native code and initialized data, including
+any eligible units that fail to link. **RETAIL** also includes the four
+matched but unlinked scenery functions (3,000 bytes) and interpreted level
+scripts. These are [different denominators](docs/BYTEMATCH.md#native-link-scope)
+for the same release, not additional builds.
+
+| Release | MAIN: nonlegacy native | RETAIL: full inventory |
 | --- | --- | --- |
-| US | [US](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MAIN?category=native_nonlegacy) | |
-| English PAL | [English](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_MAIN?category=native_nonlegacy) | [English](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_REV1_MAIN?category=native_nonlegacy) |
-| French | [French](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_MAIN?category=native_nonlegacy) | [French](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_REV1_MAIN?category=native_nonlegacy) |
-| German | [German](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.87_MAIN?category=native_nonlegacy) | |
-| Italian | [Italian](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_MAIN?category=native_nonlegacy) | [Italian](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_REV1_MAIN?category=native_nonlegacy) |
-| Spanish | [Spanish](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_MAIN?category=native_nonlegacy) | [Spanish](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_REV1_MAIN?category=native_nonlegacy) |
+| US | [US](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_MAIN) | [US](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL) |
+| English PAL | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_MAIN) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_REV1_MAIN) | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_RETAIL) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.85_REV1_RETAIL) |
+| French | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_MAIN) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_REV1_MAIN) | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_RETAIL) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.86_REV1_RETAIL) |
+| German | [German](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.87_MAIN) | [German](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.87_RETAIL) |
+| Italian | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_MAIN) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_REV1_MAIN) | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_RETAIL) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.88_REV1_RETAIL) |
+| Spanish | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_MAIN) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_REV1_MAIN) | [v1.0](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_RETAIL) · [v1.1](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCES_022.89_REV1_RETAIL) |
 
 ## Source layout
 
@@ -71,8 +74,8 @@ of each file.
 | US ByteMatch view | Linked bytes | Linked | Matched |
 | --- | ---: | ---: | ---: |
 | [Main executable code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=main_code) | 834,720 / 834,720 | 100% | 100% |
-| [Overlay code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=overlay_code) | 284,500 / 287,500 | 98.96% | 100% |
-| [All tracked code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 1,119,220 / 1,122,220 | 99.73% | 100% |
+| [Overlay code including legacy](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL?category=overlay_code) | 284,500 / 287,500 | 98.96% | 100% |
+| [All tracked code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL) | 1,119,220 / 1,122,220 | 99.73% | 100% |
 | [Native data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) | 128,795 / 128,795 | 100% | 100% |
 | [All retail data including scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project/SCUS_944.51_RETAIL) | — | N/A | 100% |
 

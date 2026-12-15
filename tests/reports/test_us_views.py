@@ -15,12 +15,35 @@ class USViewTests(unittest.TestCase):
         report = json.loads((ROOT / "config/progress/SCUS_944.51_MAIN/report.json").read_bytes())
         names = {u["name"] for u in report["units"] if u["metadata"].get("complete")}
         completion.apply(report, names - {"OBJ_SCEN_05A0"})
-        publish_report.add_views(report)
-        view = report["categories"][0]
-        self.assertNotIn("100% linked", view["name"])
+        eligible = publish_report.add_views(report)
+        view = publish_report.main_report(report, eligible)
+        self.assertLess(view["measures"]["complete_code_percent"], 100)
         self.assertEqual(view["measures"]["total_code"], "1119220")
         self.assertEqual(view["measures"]["complete_code"], "1119188")
         self.assertEqual(view["measures"]["total_data"], "128795")
+        categories = {c["id"]: c["measures"] for c in view["categories"]}
+        self.assertNotIn("legacy_scenery", categories)
+        self.assertNotIn("level_scripts", categories)
+        self.assertEqual(categories["overlay_obj_scen"]["total_code"], "32")
+        self.assertEqual(categories["overlay_obj_scen"]["complete_code"], "0")
+
+    def test_pal_main_preserves_unlinked_data_but_retail_keeps_the_full_partition(self):
+        version = "SCES_022.87_MAIN"
+        report = json.loads((ROOT / "regional/progress" / version / "report.json").read_bytes())
+        proof = json.loads(publish_report.RECEIPTS.read_bytes())["versions"][version]
+        publish_report.apply_receipt(report, proof)
+        names = {u["name"] for u in report["units"] if u["metadata"].get("complete")}
+        missing = next(u for u in report["units"] if u["name"] in names and "total_data" in u["measures"])
+        completion.apply(report, names - {missing["name"]})
+        full = dict(report["measures"])
+        main = publish_report.main_report(report, publish_report.add_views(report))
+        self.assertEqual(report["measures"], full)
+        self.assertLess(main["measures"]["complete_data_percent"], 100)
+        self.assertIn(missing, main["units"])
+        removed = [u for u in report["units"] if "native_nonlegacy" not in u["metadata"]["progress_categories"]]
+        self.assertEqual(len(removed), 30)
+        self.assertTrue(all({"legacy_scenery", "level_scripts"}.intersection(u["metadata"]["progress_categories"])
+                            for u in removed))
 
     def test_pal_receipt_cannot_swap_equal_size_providers(self):
         units = [dict(name=n, metadata=dict(progress_categories=["main_code"]),
