@@ -12,6 +12,8 @@ uint8_t sf_sys_demo_flag_8011F684;
 SfAddress gStallCallback;
 int16_t gStallTicks;
 char gStallName[16];
+SfAddress D_8011F55C;
+uint8_t D_8011F65C;
 int32_t D_8011F560, D_8011F568;
 SfAddress D_8011F5A4, gLevelSpecificFinishGobjInitCallback;
 int32_t D_8011F70C;
@@ -188,6 +190,7 @@ int32_t gCameraOriginalProjections[5];
 uint32_t CameraBuffer0[4][0x8c / 4], CameraBuffer1[20][0x144 / 4];
 int32_t CameraGlobal1, CameraGlobal2, CameraGlobal3;
 int32_t mFadeGobjID, mStartCamID;
+int32_t wpnID;  /* Saved item slot, both the store and reload are GP-relative. */
 uint8_t mFadeCameraFlag;
 SfGsMatrixWords32 gCameraOriginalMatrices[5];
 struct { int32_t type, port, value, count; } mVibInstr[6];

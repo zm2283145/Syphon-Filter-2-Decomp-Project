@@ -60,6 +60,7 @@ def linked_units(audit, image, config):
     # Overlay support imports MAIN objects; only local fragments can count.
     for name in audit["support_objects"]:
         if (target != "MAIN" and not (target == "MOVIE" and name.startswith("MovieRdata_00008."))
+                and not (target == "INIT" and name.startswith("InitRdata_00000."))
                 and not (target == "MENU" and name.startswith("MenuRdata_00008."))
                 and not (target == "TITLE" and name.startswith("TitleRdata_00008."))):
             continue

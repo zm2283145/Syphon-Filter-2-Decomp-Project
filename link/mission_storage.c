@@ -31,6 +31,9 @@ uint32_t garagePathData, garagePathPose[4];
 #elif defined(SF_MISSION_HWAY)
 uint32_t mHwayLights_1DE8[5][11], mHwayPolys_2840[72][12];
 uint32_t mHwayFrames_18F8[72][3], mHwayLights_1C58[9][11], mHwayFrames_1EC8[9];
+/* iHwayUpdate visits 72 items. The interrupt initializes the position
+ * and direction vectors at the same index, each with a 16-byte stride. */
+int32_t mHwayDirections_1F40[72][4], mHwayPositions_23C0[72][4];
 int32_t mHwayLightId_1EF0[9], mHwayLightState_1F18[9];
 uint8_t mHwayFlag_1EC4, mHwayFlag_1EC5;
 __asm__(".globl mHwayLight_1E98\n.set mHwayLight_1E98, mHwayLights_1DE8 + 176\n"

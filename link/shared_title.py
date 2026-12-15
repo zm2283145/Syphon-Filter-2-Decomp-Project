@@ -1,6 +1,7 @@
 """Joint retail TITLE, MOVIE and MENU proof. INIT is a separate lifetime at the decode boundary."""
 from dataclasses import replace
 import json
+import subprocess
 from collections import Counter
 import struct
 
@@ -67,7 +68,8 @@ def qualified_units(directory, runs):
     out, tags = [], {}
     for tag, (_, _, candidates, _) in runs.items():
         for unit in candidates:
-            if (tag == "INIT" and unit.name.startswith("InitData_0FEF8.") or
+            if (tag == "MAIN" and unit.name == "MainDataCASLists.gCASAnimSeqList" or
+                    tag == "INIT" and unit.name.startswith("InitData_0FEF8.") or
                     tag == "MENU" and unit.name.startswith("MenuData_08AE0.")):
                 continue
             path = directory / f"j{len(out)}.o"
@@ -99,6 +101,7 @@ def qualified_units(directory, runs):
                 u.references = {changes.get(k, k): v for k, v in u.references.items()}
     menu_bank.previous_row(next(u for u in out if u.name == "menu_0645C"))
     menu_bank.qualify_menu(out, tags)
+    qualify_level_storage(out, tags, runs)
     qualify_missions(out, tags)
     return out, tags
 
@@ -117,6 +120,7 @@ DISPATCH = {
 }
 MISSION_CALLS = {
     "MainDataDispatchFunctions": DISPATCH,
+    "WeaponFlameThrower": {"FlamethrowerActivate": ("HWAY", "iHwaySetAlarm_560")},
     "DamageExplosion": {"MultiPlayerDamageRadius": ("ARENA1", "MultiPlayerDamageRadius")},
     "PLAYERObjDispatch": {"func_8014BA1C": ("ARENA1", "MultiPlayerTrashTalk"),
                           "func_8014C49C": ("ARENA1", "MultiPlayerHandleDeath")},
@@ -125,6 +129,38 @@ MISSION_CALLS = {
     "iPlayerShoot": {"func_8014BA1C": ("ARENA1", "MultiPlayerTrashTalk")},
     "sf_func_800644AC": {"func_8014C8A4": ("ARENA1", "MultiPlayerWpnSnd")},
 }
+
+
+def qualify_level_storage(units, tags, runs):
+    """Keep each level's wind and fog data in its own copied object."""
+    from mission_storage import Access, verify_accesses
+    for tag, keys in (("TRAIN2", {"windForParticles"}),
+                      ("MOSCOW3", {"fogVertices", "fogColors", "fogIrColors", "fogFaces", "fogScrim"})):
+        local = [u for u in units if tags[u.name] == tag]
+        owners = {s: a for u in local for s, a in u.definitions.items() if s in keys}
+        if owners.keys() != keys:
+            raise ValueError("Missing level storage owner")
+        for u in local:
+            for defined, values in ((True, u.definitions), (False, u.references)):
+                changes = {s: tag + "_" + s for s in values if s in keys}
+                if not changes:
+                    continue
+                if any(values[s] != owners[s] for s in changes):
+                    raise ValueError("Wrong level storage reference")
+                c.rename_symbols(u.path, changes, defined=defined)
+                renamed = {changes.get(k, k): a for k, a in values.items()}
+                if defined:
+                    u.definitions = renamed
+                else:
+                    u.references = renamed
+    runtime, = [u for u in units if u.name == "runtime"]
+    user, = [u for u in units if tags[u.name] == "MOSCOW3" and u.name == "iMoscow3DamageDestroyedCallback"]
+    old, new = "npcCluelessVisibilityOverride", "npcCombatVisibilityOverride"
+    _, images, base = runs["MOSCOW3"][1]
+    verify_accesses("MOSCOW3", images, base, [user], {old: (runtime.definitions[new] - base, 4)},
+                    [Access(user.name, old, 0xA4, (0x3C018012, 0xAC22F88C))])
+    c.rename_symbols(user.path, {old: new})
+    user.references = {new if k == old else k: a for k, a in user.references.items()}
 
 
 def qualify_missions(units, tags):
@@ -164,11 +200,79 @@ DATA = {"iInitializeTitle", "iUpdateDemo", "iUpdateIntro", "iUpdateNewGame",
         "iUpdateTitle", "title_048A0"}
 
 
+LEVEL_TABLE = "InitRdata_00000.D_80158954"
+
+
+def verify_level_consumer(shared):
+    """Check the callback store and the indexed dispatch against both INIT images."""
+    from mission_storage import Access, verify_accesses
+    _, images, base = shared["INIT"][1]
+    units = shared["INIT"][2]
+    runtime, = [u for u in shared["MAIN"][2] if u.name == "runtime"]
+    fields = {s: (runtime.definitions[s] - base, width)
+              for s, width in (("D_8011F65C", 1), ("D_8011F55C", 4), ("gSysInfo", 2))}
+    fields["D_80158954"] = (0xDC, 172)
+    target, = [u for u in shared["MAIN"][2] if u.name == "LevelTimerEndCallback"]
+    fields[target.name] = (target.parts[".text"][0] - base, 4)
+    caller = "LevelSpecificInit"
+    verify_accesses("INIT", images, base, units, fields, (
+        Access(caller, "D_8011F65C", 0x588C, (0x3C018012, 0xA022F65C)),
+        Access(caller, "D_8011F55C", 0x58B0, (0x3C018012, 0xAC20F55C)),
+        Access(caller, target.name, 0x5918, (0x3C078003, 0x24E7DCF4)),
+        Access(caller, "D_8011F55C", 0x5924, (0x3C018012, 0xAC27F55C)),
+        Access(caller, "gSysInfo", 0x59A8, (0x3C028013, 0x8442B02C)),
+        Access(caller, "D_80158954", 0x59B8, (0x3C018016, 0x8C228954), 8)))
+    if len(images) != 2 or any(struct.unpack_from("<9I", img, 0x59B4) != (
+            0x00021080, 0x3C018016, 0x00220821, 0x8C228954, 0, 0x10400003,
+            0, 0x0040F809, 0x02002021) for img in images):
+        raise ValueError("Invalid indexed INIT call")
+
+
+def level_table(original, levels, missions):
+    """Relink the middle 43 slots by name. Several banks share code addresses."""
+    if ([r["level"] for r in levels] != list(range(43))
+            or {r["bank"] for r in levels} != set(overlay_link.BANKS[1:])
+            or original.parts[".rodata"][:2] != (0x80158878, 1376)
+            or original.definitions.get("D_80158954") != 0x80158954
+            or original.definitions.get("D_80158A00") != 0x80158A00):
+        raise ValueError("Invalid INIT level table extent")
+    pointers = c.switch_entries(original)
+    order = {4 * r["level"]: r["init"] for r in levels}
+    refs, names = {}, {}
+    for r in levels:
+        owner, = [u for u in missions[r["bank"]][2] if u.name == r["init"]]
+        address = owner.parts[".text"][0]
+        offset = 220 + r["level"] * 4
+        if (owner.definitions.get(owner.name) != address or original.references.get(pointers.get(offset)) != address
+                or names.setdefault(owner.name, r["bank"]) != r["bank"]):
+            raise ValueError("Unverified INIT level provider")
+        refs[owner.name] = address
+    if (len(names) != 22 or set(names.values()) != set(overlay_link.BANKS[1:])
+            or set(pointers) != set(range(220, 392, 4))):
+        raise ValueError("Unexpected INIT callback inventory")
+    path = original.path.parent / "level_dispatch.o"
+    subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
+                    "-c", c.ROOT / "link/level_dispatch.c", "-o", path], check=True)
+    values = struct.pack("<43I", *(refs[r["init"]] for r in levels))
+    part = dict(address="0x80158954", size=172, target_sha256=c.digest(values))
+    table = c.prepare(dict(name=LEVEL_TABLE, linker_symbols={k: hex(v) for k, v in refs.items()}),
+                      path, {".rodata": part}, path, 0)
+    elf = c.read_elf(table.path)
+    relocs = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
+    if (len(relocs) != 1 or len(relocs[0]["data"]) != 43 * 8
+            or table.definitions != {"D_80158954": 0x80158954} or table.references != refs
+            or c.switch_entries(table) != order):
+        raise ValueError("Incorrect named INIT slots")
+    return table
+
+
 def allowed(src, dst, user, export, owner):
     if src == dst or dst == "MAIN":
         return True
     if src in bnr_banks.MODULES:
         return dst == "INIT" and owner.name == export and bnr_banks.INIT_CALLS.get(user, (None, None))[1] == export
+    if src == "INIT" and dst in overlay_link.BANKS[1:]:
+        return user == LEVEL_TABLE and owner.name == export and ".text" in owner.parts
     if src == "MAIN" and dst in overlay_link.BANKS[1:]:
         return (dst, export) in MISSION_CALLS.get(user, {}).values() and owner.name == export
     if src in overlay_link.BANKS[1:] and dst == "INIT":
@@ -297,6 +401,21 @@ def verify_init_table(owner, fragments):
         raise ValueError("Incomplete INIT reader pointers")
 
 
+def verify_cas_lookups(owner, original, images, base):
+    from mission_storage import Access, verify_accesses
+    field = "D_80113230"
+    callers = ("iCASApplyAction_80042DC8", "sf_func_80041DE4")
+    sites = []
+    for name, offset, load in zip(callers, (0x560, 0xBC), (0x8C233230, 0x8C353230)):
+        pos = original[name].parts[".text"][0] - base + offset
+        sites.append(Access(name, field, pos, (0x3C018011, load), 8))
+        if any(struct.unpack_from("<3I", image, pos - 4) != (0x00031080, 0x3C018011, 0x00220821)
+               for image in images):
+            raise ValueError("Incorrect CAS callback index")
+    verify_accesses("MAIN", images, base, [original[n] for n in callers],
+                    {field: (owner.definitions[field] - base, 152)}, sites)
+
+
 def project(tag, run, selected, tags):
     audit, (_, images, base), candidates, measured = run
     original = {u.name: u for u in candidates}
@@ -310,6 +429,22 @@ def project(tag, run, selected, tags):
     if physical_sections(tag, [original[n] for n in primary], images, base) != audit["closed_sections"]:
         raise ValueError(f"{tag}: inconsistent primary totals")
     combined = primary | local
+    if tag == "MAIN":
+        fragment = "MainDataCASLists.gCASAnimSeqList"
+        owner = original["MainDataCASLists"]
+        if ("MainDataCASLists" not in local or fragment not in support
+                or tuple(original[fragment].parts[".data"][:2]) != (0x80113050, 388)
+                or tuple(owner.parts[".data"][:2]) != (0x80113050, 632)
+                or owner.definitions != {"gCASAnimSeqList": 0x80113050, "gCASFuncList": 0x801131D4,
+                                         "gCASAnimCBList": 0x8011322C, "D_80113230": 0x80113230}):
+            raise ValueError("Incorrect CAS table or partial allocation")
+        edges = dispatch_banks._relocations(owner, ".data")
+        if (sorted(edges) != list(range(0, 632, 4)) or any(t != 2 for t, _ in edges.values())
+                or edges[0x1A4] != (2, "PlayerUseCAS")
+                or edges[0x1DC] != (2, "PostEventCAS") or edges[0x1E0] != (2, "iCallbackLAND")):
+            raise ValueError("Incorrect CAS pointer list")
+        verify_cas_lookups(owner, original, images, base)
+        combined.remove(fragment)
     if tag == "INIT":
         if "InitData_0FEF8" not in local:
             raise ValueError("Missing complete INIT table")
@@ -347,6 +482,7 @@ def joint_link(runs, witnesses, calls, bnrs):
     required = {"SysPostMessage", "MainDataSysTables", "MainDataDispatchFunctions", "mModes",
                 "TitleSaveScreen", "SysStopMovie", "iSysStartMovie", "InitFunction_0A790"}
     required.update({"menu_08980", "iFlashMapMarkers", "MenuData_08AE0", "rcos"})
+    required.update({LEVEL_TABLE, "LevelSpecificInit"})
     required.update(MISSION_CALLS)
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
@@ -371,6 +507,9 @@ def joint_link(runs, witnesses, calls, bnrs):
             or (entry["value"], entry["size"]) != menu.parts[".text"][:2]):
         raise ValueError("Wrong linked MENU update function")
     verified = {(e["caller"], e["image"], e["export"]) for e in edges}
+    expected_levels = {(LEVEL_TABLE, r["bank"], r["init"]) for r in witnesses["levels"]}
+    if {e for e in verified if e[0] == LEVEL_TABLE} != expected_levels:
+        raise ValueError("Incorrect linked INIT level providers")
     if not init_edges <= verified:
         raise ValueError("Missing linked BNR initialization provider")
     for row in witnesses["dispatch"] + calls:
@@ -397,12 +536,23 @@ def run(shared, originals, missions, worlds, bnrs):
     modules = {file: result[1] for file, result in missions.items()}
     witnesses = dispatch_banks.verify(main, init, worlds, modules)
     calls = mission_calls.verify(main, init, witnesses, modules)
+    calls.append(mission_calls.verify_hway(main, worlds, modules, bnrs))
     additions = {tag: missions[f"MISSION/{tag}.OVL"] for tag in overlay_link.BANKS[1:]}
+    audit, source, candidates, measured = shared["MAIN"]
+    parent, = [u for u in main[0] if u.name == "MainDataCASLists"]
+    if parent.name not in {u.name for u in candidates}:
+        candidates = candidates + [parent]
+    additions["MAIN"] = (audit, source, candidates, measured)
     audit, source, candidates, measured = shared["INIT"]
     parent, = [u for u in init[0] if u.name == "InitData_0FEF8"]
     if parent.name not in {u.name for u in candidates}:
         candidates = candidates + [parent]
-    additions["INIT"] = (audit, source, candidates, measured)
+    rodata, = [u for u in init[0] if u.name == "InitRdata_00000"]
+    verify_level_consumer(shared)
+    table = level_table(rodata, witnesses["levels"], additions)
+    audit["objects_by_name"][table.name] = dict(object=table.path.name, parts=table.parts,
+                                                 definitions=table.definitions, references=table.references, fill=0)
+    additions["INIT"] = (audit, source, candidates + [table], measured)
     audit, source, candidates, measured = shared["MENU"]
     parent, = [u for u in originals["MENU"][0] if u.name == "MenuData_08AE0"]
     if parent.name not in {u.name for u in candidates}:

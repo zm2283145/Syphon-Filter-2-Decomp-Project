@@ -19,6 +19,39 @@ def unit(name, address, size, section=".text"):
 
 
 class SharedBankTests(unittest.TestCase):
+    def test_level_initializer_requires_the_complete_ordered_bank_inventory(self):
+        parent = unit("InitRdata_00000", 0x80158878, 1376, ".rodata")
+        parent.definitions.update(D_80158954=0x80158954, D_80158A00=0x80158A00)
+        levels = [dict(level=i, bank=overlay_link.BANKS[1 + i % 22], init=f"init{i}") for i in range(43)]
+        for wrong in (levels[:-1], levels[::-1], [dict(r, bank="HWAY") for r in levels]):
+            with self.assertRaisesRegex(ValueError, "level table extent"):
+                shared.level_table(parent, wrong, {})
+        with patch.object(c, "switch_entries", return_value={220: "slot"}):
+            parent.references["slot"] = 0x8014B97C
+            missions = {levels[0]["bank"]: (None, None, [unit("init0", 0x8014B978, 8)])}
+            with self.assertRaisesRegex(ValueError, "level provider"):
+                shared.level_table(parent, levels, missions)
+
+    def test_hway_requires_the_only_class_103_placement(self):
+        from types import SimpleNamespace
+        worlds = [SimpleNamespace(disc=1, fog="FOG/HWAY.FOG", bank="HWAY", models=(), placed=(),
+                                  variants=()) for _ in range(43)]
+        for count in (0, 2):
+            worlds[0].models = worlds[0].placed = (103,) * count
+            with self.assertRaisesRegex(ValueError, "class 103"):
+                mission_calls.verify_hway(None, worlds, {}, {})
+        worlds[0].models = worlds[0].placed = (103,)
+        worlds[1].variants = (103,)
+        with self.assertRaisesRegex(ValueError, "class 103"):
+            mission_calls.verify_hway(None, worlds, {}, {})
+
+    def test_cas_secondary_lookup_rejects_wrong_stride(self):
+        owner = unit("MainDataCASLists", 0x80113050, 632, ".data")
+        owner.definitions["D_80113230"] = 0x80113230
+        user = unit("iCASApplyAction_80042DC8", 0x80010000, 1912)
+        with self.assertRaisesRegex(ValueError, "callback index"):
+            shared.verify_cas_lookups(owner, {user.name: user}, [bytes(1912)] * 2, 0x80010000)
+
     def test_cas_color_requires_the_indexed_record_and_both_retail_copies(self):
         name, address = "sf_taser_flash_8012F8F0", 0x8012F8F0
         table = address - 19 * 36 - 32

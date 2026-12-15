@@ -6,7 +6,9 @@ import combined as c
 import bnr_banks
 
 
-BANKS = ("TITLE", "AIRBASEX", "ARENA1", "COLO", "DISCO", "GARAGE", "SLUMS", "SLUMS2", "TRAIN")
+BANKS = ("TITLE", "AIRBASEX", "ARENA1", "COLO", "DISCO", "GARAGE", "SLUMS", "SLUMS2", "TRAIN",
+         "AIRBASE", "HWAY", "BRIDGE", "TRAIN2", "WRECK", "DARKMUSE", "CHINBOSS", "MOSCOW",
+         "MOSCOW2", "MOSCOW3", "GULAG", "GULAG2", "LABS1", "LABS2")
 WINDOWS = (*BANKS, "MENU", "MOVIE")
 
 

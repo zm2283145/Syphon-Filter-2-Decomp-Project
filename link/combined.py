@@ -104,7 +104,7 @@ def shared_level_references(directory, uses):
               "animationResources", "initBuffer_8012A1D4", "InitGlobal_8012A1D4", "alternateOptions",
               "CameraBuffer0", "CameraBuffer1", "CameraBuffer2", "CameraGlobal1", "CameraGlobal2",
               "CameraGlobal3", "InitGlobal_8012C7D8", "D_8012C7D8", "flightState",
-              "D_8011F560", "D_8011F568", "D_8011F5A4", "gLevelSpecificFinishGobjInitCallback",
+              "D_8011F55C", "D_8011F65C", "D_8011F560", "D_8011F568", "D_8011F5A4", "gLevelSpecificFinishGobjInitCallback",
               "D_8012A16C", "D_8011F9E8", "gModelHogs", "gModelHeaders", "D_8013BF04", "D_8013BF10",
               "gNPCGrenadeFrame", "gNPCGrenadeGobj", "extraObject", "skinResources",
               "gCASAnimData", "D_8011F870", "D_8011F874", "D_8011F89C", "terrainHogName", "D_80136BB4"}
@@ -585,7 +585,8 @@ def inputs(target):
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
                                 "-include", ROOT / row["source_path"], "-include", ROOT / "link/field_view.h",
                                 "-x", "c", "-c", "-", "-o", path], input=fields.encode(), check=True)
-            view = {"MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
+            view = {"MainDataCASLists": "cas_view",
+                    "MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
                     "MainRdataBarRGB": "bar_view", "MainSdata_8011F04C": "camera_view",
                     "MainDataEdgeGrabSound": "target_view",
                     "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
