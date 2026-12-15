@@ -12,12 +12,17 @@ TRACKS = {
 }
 
 
-def replay(stream, length, expected, spans):
-    """Stream the original and substituted track digests. No image is written."""
+def replay(stream, length, expected, spans, *, sink=None):
+    """Stream the original and substituted track digests. Only the optional private emulator run supplies a sink."""
     original = hashlib.sha256()
     rebuilt = hashlib.sha256()
     cursor = 0
     changed = 0
+
+    def emit(block):
+        rebuilt.update(block)
+        if sink is not None and sink.write(block) != len(block):
+            raise ValueError("Short private track write")
 
     def retain(end):
         nonlocal cursor
@@ -28,7 +33,7 @@ def replay(stream, length, expected, spans):
             if not block:
                 raise ValueError("Short track")
             original.update(block)
-            rebuilt.update(block)
+            emit(block)
             cursor += len(block)
 
     if not spans or length % RAW_SECTOR:
@@ -51,7 +56,7 @@ def replay(stream, length, expected, spans):
                     raise ValueError(f"Short generated file {file.name}")
                 # Keep the final sector's unused bytes and the original parity.
                 sector[24:24 + n] = payload
-                rebuilt.update(sector)
+                emit(sector)
                 changed += n
                 cursor += RAW_SECTOR
             if source.read(1):
@@ -64,7 +69,7 @@ def replay(stream, length, expected, spans):
     return changed
 
 
-def verify(disc, archive, output):
+def verify(disc, archive, output, *, sink=None):
     exe = EXECUTABLES[disc]
     length, expected = TRACKS[disc]
     number = 1 if disc == 1 else 2
@@ -89,7 +94,7 @@ def verify(disc, archive, output):
             files.update({p: output / "levels" / f"disc{number}" / p for p in levels})
             spans = [(iso[p]["lba"], iso[p]["size"], path) for p, path in files.items()]
         with z.open(track) as stream:
-            count = replay(stream, length, expected, spans)
+            count = replay(stream, length, expected, spans, sink=sink)
     print(f"{exe}: {len(files)} files, {count} substituted bytes, {length} raw bytes, SHA-256 {expected}")
     return len(files), count
 

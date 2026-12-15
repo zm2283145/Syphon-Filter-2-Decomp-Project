@@ -13,7 +13,9 @@ All [43 US level archives](docs/LEVEL_SCRIPTS.md#complete-level-archives) also
 match with the assembled scripts, rebuilt modules and original assets.
 The [private executable pack](docs/LINKING.md#us-executable-pack) matches both
 US executables byte for byte. It uses the linked MAIN sections, rebuilt
-overlays and original game assets. Booting the result remains untested.
+overlays and original game assets. A [local emulator check](docs/LINKING.md#us-boot-check)
+reached live play in Colorado from both starting discs. The Disc 2 run
+required a swap to Disc 1. Hardware and later missions remain untested.
 
 ## US linking
 

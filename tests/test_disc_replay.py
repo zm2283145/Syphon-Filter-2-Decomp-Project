@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
 from disc_replay import RAW_SECTOR, SECTOR, replay
@@ -28,6 +29,14 @@ class TrackReplayTests(unittest.TestCase):
 
     def test_preserves_partial_sector_and_nonfile_bytes(self):
         self.assertEqual(self.check(), SECTOR + 2)
+
+    def test_private_stream_keeps_raw_framing_and_checks_writes(self):
+        output = io.BytesIO()
+        args = (len(self.track), self.digest, self.spans)
+        replay(io.BytesIO(self.track), *args, sink=output)
+        self.assertEqual(output.getvalue(), self.track)
+        with self.assertRaisesRegex(ValueError, "Short private"):
+            replay(io.BytesIO(self.track), *args, sink=Mock(write=Mock(return_value=0)))
 
     def test_rejects_changed_or_short_source(self):
         self.file.write_bytes(b"A" * SECTOR + b"YX")

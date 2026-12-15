@@ -1,7 +1,8 @@
 # US linking status
 
 **The US executable pack and 26 OVL files match byte for byte.**
-The pack requires original game assets. Booting it remains untested.
+The pack requires original game assets. Both discs passed a [boot check](#us-boot-check)
+in PCSX-ReARMed with its high-level BIOS emulation (HLE).
 The table counts tracked bytes verified by static links across the US disc set.
 The existing [ByteMatch bars](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
 measure bytes instead. Solid means linked and verified; striped means
@@ -88,6 +89,47 @@ BNR module is rebuilt. The verifier checks both the input hash
 and the resulting SHA-256 against the authenticated raw track. It writes
 no disc image. Repeated file placements add no native credit. This check
 establishes disc layout and byte identity only. Console boot remains untested.
+
+## US boot check
+
+The optional [local runner](../link/boot_check.py) writes the two replay
+streams to a private temporary directory. It rechecks both raw track
+hashes on disk before launching a fresh emulator process for each path.
+The default combined build continues to stream hashes without writing
+a disc image. Execution adds no native link credit.
+
+| Starting disc | Required sequence | Observed game ticks after resuming or loading |
+| --- | --- | ---: |
+| 1 | Title, new game, Colorado, pause, resume | 786 |
+| 2 | Title, new game, disc check, eject, insert Disc 1, Colorado | 696 |
+
+The same input on the unmodified US tracks gave the same two counts.
+The [test frontend](../link/boot_check.c) sends controller and tray events.
+It reads the first 256 bytes of INIT, TITLE and COLO at their load addresses
+and checks the game state, title mode and current disc. It requires level
+zero, a player object in RAM, the demo flag clear, and at least 300 game
+ticks and 300 video frames during play. Substituting TRAIN as the expected
+mission signature failed the check.
+
+This exercises the initial mission under HLE. It leaves the retail BIOS,
+physical hardware, later missions and full playthrough unverified.
+
+### Run locally
+
+After the [combined build](#reproduce-the-audit), use a clean, separate
+[PCSX-ReARMed checkout](https://github.com/libretro/pcsx_rearmed/tree/e18c57469424764a191275868fa292da5899cb42)
+at `e18c57469424764a191275868fa292da5899cb42` with its submodules.
+Set `CORE` to that directory. On x86-64 Linux with GCC, zlib headers
+and Python 3.12, allow at least 1.5 GB in a private executable temporary
+filesystem. The test uses only the built-in HLE BIOS.
+
+```sh
+make -C "$CORE" -f Makefile.libretro HAVE_CHD=0 DYNAREC=0
+python3 link/boot_check.py "$CORE"
+```
+
+The runner removes its temporary directory on normal exit and handled
+errors. Keep the inputs, emulator build and temporary files private.
 
 ## Complete overlay files
 
