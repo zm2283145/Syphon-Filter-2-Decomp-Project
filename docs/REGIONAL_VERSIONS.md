@@ -158,19 +158,18 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 1,798 / 3,133 | 438,768 / 834,916 | 44,552 / 287,696 | 101,846 / 128,850 |
-| English v1.1 | 1,799 / 3,134 | 438,768 / 834,916 | 44,628 / 287,772 | 101,846 / 128,850 |
+| English v1.0 | 1,903 / 3,133 | 473,068 / 834,916 | 45,752 / 287,696 | 107,286 / 128,850 |
+| English v1.1 | 1,904 / 3,134 | 473,068 / 834,916 | 45,828 / 287,772 | 107,286 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 88,458 MAIN and 13,388 overlay data bytes. As in the US bank
+verify 93,898 MAIN and 13,388 overlay data bytes. As in the US bank
 audit, the overlay figure includes five data-only links with a single
 object (1,676 bytes). All linked functions belong to multi-object ELFs.
-The linker compiles the declarations used by `ratan2`, `sprintf`,
-`PushMatrix` and `PopMatrix` separately from the unresolved GPU table.
-They supply relocations but do not earn credit for the parent allocation.
-Neither revision links every bank. `DrawSync` and `CdControl` still
-need SDK providers. The US TITLE storage declarations
-also need review: two tables have a `0x510` stride here rather than `0x570`.
+`DrawSync` and `CdControl` link with their interrupt callbacks and the
+complete GPU and CD driver tables. Independently compiled fragments of
+the callback data do not earn credit for the parent allocation. The two
+TITLE border tables use the English `iTitleStart` clear size (`0x510`
+instead of `0x570`). Neither revision links every bank.
 
 ## English PAL MAIN data and scripts
 

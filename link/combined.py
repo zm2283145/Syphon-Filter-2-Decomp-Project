@@ -1234,7 +1234,7 @@ def cdread_prefix(module, event, definitions, refs):
     return text.data[:size], patches, module.xrefs, {**module.xdefs, -1: (name, 0xF002, 0)}
 
 
-def interrupt_refs(modules, units, row, refs):
+def interrupt_refs(modules, units, row, refs, *, regional=False):
     """Verify the original INTR table against the C relocations and SetIntrMask body."""
     module = modules["INTR"]
     data = module.sections[0xF003]
@@ -1255,7 +1255,9 @@ def interrupt_refs(modules, units, row, refs):
             section, delta, name = targets[off]
         else:
             section, delta = 0xF002, field
-            name = f"L_{int(row['address'], 16) + delta - origin:08X}"
+            name = f"L_{int(row['us_address' if regional else 'address'], 16) + delta - origin:08X}"
+            if regional and owner.references[name] != int(row["address"], 16) + delta - origin:
+                raise ValueError("Unexpected PAL interrupt target")
             labels[delta - origin] = name
         base = {0xF001: 1728, 0xF002: 0, 0xF003: 1840}[section]
         target = ("secbase", section)
@@ -1267,7 +1269,7 @@ def interrupt_refs(modules, units, row, refs):
     if source[:len(expected)] != expected:
         raise ValueError("Unexpected compiled interrupt data")
     for off in (88, 90, 92, 136, 148, 4320, 4324, 4328, 4332, 4336):
-        name = "D_8011BD98" if off < 240 else f"D_{owner.parts['.data'][0] + off:08X}"
+        name = "D_8011BD98" if off < 240 else f"D_{(0x8011BD98 if regional else owner.parts['.data'][0]) + off:08X}"
         if owner.definitions[name] != owner.parts[".data"][0] + (0 if off < 240 else off):
             raise ValueError("Unexpected INTR field")
         expr = (("op", 44), ("const", off), ("secbase", 0xF003))
@@ -1275,7 +1277,7 @@ def interrupt_refs(modules, units, row, refs):
     return labels
 
 
-def gpu_refs(module, units, rows, definitions, refs):
+def gpu_refs(module, units, rows, definitions, refs, *, regional=False):
     """Check the SYS driver table, diagnostic pool and mutually recursive exports."""
     text, data, strings = (module.sections[k] for k in (0xF002, 0xF003, 0xF001))
     if len(text.data) != 12080 or len(data.data) != 416 or len(strings.data) != 544 or strings.patches:
@@ -1320,10 +1322,19 @@ def gpu_refs(module, units, rows, definitions, refs):
             target, name, value = (("op", 44), ("const", 8), ("secbase", 0xF003)), "P_80117BC0", 12632
         elif off == 76:
             index, = [i for i, symbol in module.xrefs.items() if symbol == "printf"]
-            target, name, value = ("sym", index), f"L_{definitions['printf']:08X}", 0
+            address = definitions["printf"]
+            if regional:
+                original, = [r["us_address"] for r in rows if r["name"] == "printf"]
+                address = int(original, 16)
+            target, name, value = ("sym", index), f"L_{address:08X}", 0
+            if regional and owner.references[name] != definitions["printf"]:
+                raise ValueError("Unexpected PAL GPU printf target")
         else:
             target = (("op", 44), ("const", field), ("secbase", 0xF002))
-            name = f"L_{int(driver['SetDrawEnv']['address'], 16) + field - origin:08X}"
+            entry = driver["SetDrawEnv"]
+            name = f"L_{int(entry['us_address' if regional else 'address'], 16) + field - origin:08X}"
+            if regional and owner.references[name] != int(entry["address"], 16) + field - origin:
+                raise ValueError("Unexpected PAL GPU dispatch target")
             labels[field - origin] = name
             value = field
         if kind != 16 or expr != target or field != value or entries.get(bias + off) != name:
@@ -1342,6 +1353,34 @@ def gpu_refs(module, units, rows, definitions, refs):
                 raise ValueError("GPU helper outside export")
             refs[(("op", 44), ("const", off), ("secbase", 0xF002))] = (name, delta, off)
     return labels
+
+
+def diagnostic_refs(module, sections, units, ranges):
+    diagnostic = sections[0xF001]
+    if diagnostic.patches or len(diagnostic.data) != sum(size for _, size in ranges):
+        raise ValueError(f"Unexpected {module} diagnostic layout")
+    refs = {}
+    offset = 0
+    for symbol, size in ranges:
+        owner, = [u for u in units if symbol in u.definitions]
+        if not offset:
+            base = owner.definitions[symbol]
+        expected = digest(diagnostic.data[offset:offset + size])
+        if size < owner.parts[".rodata"][1] and offset + size == len(diagnostic.data):
+            tail, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".rodata"]
+            if owner.parts[".rodata"][0] != base + offset or digest(tail[:size]) != expected:
+                raise ValueError(f"Unexpected {module} diagnostic tail")
+            continue
+        if owner.parts[".rodata"] != (base + offset, size, expected):
+            raise ValueError(f"Unexpected {module} diagnostic contents")
+        for label, address in owner.definitions.items():
+            pos = address - base
+            expr = ("secbase", 0xF001)
+            if pos:
+                expr = (("op", 44), ("const", pos), expr)
+            refs[expr] = (label, 0, len(sections[0xF002].data) + pos)
+        offset += size
+    return refs
 
 
 def sdk_objects(directory, units, images, image_base):
@@ -1445,28 +1484,7 @@ def sdk_objects(directory, units, images, image_base):
             ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
             ("LIBSPU.LIB", "SPU", [("D_8010C194", 72), ("D_8010C1DC", 8)])):
         sections = archives[library][module].sections
-        diagnostic = sections[0xF001]
-        if diagnostic.patches or len(diagnostic.data) != sum(size for _, size in ranges):
-            raise ValueError(f"Unexpected {module} diagnostic layout")
-        base, offset = definitions[ranges[0][0]], 0
-        refs = section_refs[library, module] = {}
-        for symbol, size in ranges:
-            owner, = [u for u in units if symbol in u.definitions]
-            expected = digest(diagnostic.data[offset:offset + size])
-            if size < owner.parts[".rodata"][1] and offset + size == len(diagnostic.data):
-                tail, = [s["data"] for s in read_elf(owner.path)["sections"] if s["name"] == ".rodata"]
-                if owner.parts[".rodata"][0] != base + offset or digest(tail[:size]) != expected:
-                    raise ValueError(f"Unexpected {module} diagnostic tail")
-                continue
-            if owner.parts[".rodata"] != (base + offset, size, expected):
-                raise ValueError(f"Unexpected {module} diagnostic contents")
-            for label, address in owner.definitions.items():
-                pos = address - base
-                expr = ("secbase", 0xF001)
-                if pos:
-                    expr = (("op", 44), ("const", pos), expr)
-                refs[expr] = (label, 0, len(sections[0xF002].data) + pos)
-            offset += size
+        section_refs[library, module] = diagnostic_refs(module, sections, units, ranges)
     for library, module, symbol, displacement, size in (
             ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
             ("LIBGTE.LIB", "MSC00", "gPanTable", 736, 16),
@@ -2187,7 +2205,10 @@ def independent_data(directory, unit, row, first, stop):
     fingerprint, relocations = declaration_fingerprint(unit, read_elf(unit.path), section, first, end)
     path = directory / f"part_{first}_{unit.path.name}"
     obj = directory / f"split_{unit.path.name}"
-    view = ["-include", ROOT / "link/callback_view.c"] if first in ("D_8011BD98", "D_8011CEB8") else []
+    pal_cd = row["source_path"] == "regional/src/english_cd_data.c"
+    view = ["-include", os.path.relpath(ROOT / "link/callback_view.c")] if first in ("D_8011BD98", "D_8011CEB8") else []
+    if pal_cd:
+        view.append("-DSF_ENGLISH_PAL")
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", *view,
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
                     "-c", os.path.relpath(ROOT / row["source_path"]), "-o", obj], check=True)
@@ -2206,7 +2227,10 @@ def independent_data(directory, unit, row, first, stop):
                  or symbols["callbackStateWord"] != start + 88 or widths.pop("callbackStateWord") != 4
                  or widths[first] != 240):
         raise ValueError("Unexpected callback state field")
-    if first == "D_8011CEB8" and (symbols["sf_video_mode_word"] != start + 128
+    if first == "D_8011CEB8" and pal_cd:
+        if symbols["sf_video_mode_word"] != start + 160 or widths[first] != 128 or widths["sf_video_mode_word"] != 4:
+            raise ValueError("Unexpected PAL video mode word")
+    elif first == "D_8011CEB8" and (symbols["sf_video_mode_word"] != start + 128
                                  or widths.pop("sf_video_mode_word") != 4 or widths[first] != 144):
         raise ValueError("Unexpected video mode word")
     sizes = sum(widths.values())

@@ -127,18 +127,36 @@ def select(local, support, targets):
     return roots, group, aliases, conflicts, missing
 
 
-def storage(out, file, bounds, users):
+def driver_storage(uses, archives):
+    light, = uses["GsLIGHTWSMATRIX"]
+    draw, = uses["GsDRAWENV"]
+    scratch = light + 32
+    gpu = archives["LIBGPU.LIB"]["SYS"]
+    if (scratch + 336 + 6144 + 32 + 36 != draw or gpu.sections[0xF006].bss != 336
+            or gpu.sections[0xF006].data):
+        raise ValueError("Unexpected PAL GPU storage")
+    uses["gpuScratch"].add(scratch)
+    uses["_que"].add(scratch + 336)
+    first, = uses["syncResult"]
+    if uses["readyResult"] != {first + 8} or uses["endResult"] != {first + 16}:
+        raise ValueError("Unexpected PAL CD result buffers")
+    for i, name in enumerate(("cdWaitStart", "cdWaitLimit", "cdWaitCount")):
+        uses[name].add(first + 24 + 4 * i)
+
+
+def storage(out, file, bounds, users, archives):
     """Retain only compiled storage with a unique PAL relocation witness."""
     stem = "runtime" if file == MAIN else Path(file).stem.lower() + "_runtime"
     obj = out / (stem + ".o")
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-ffreestanding",
-                    "-g0", "-fno-common", "-fdata-sections", "-Iinclude", "-c",
+                    "-g0", "-fno-common", "-fdata-sections", "-Iinclude", "-DSF_ENGLISH_PAL", "-c",
                     f"link/{stem}.c", "-o", verify.rel(obj)], cwd=c.ROOT, check=True)
     uses = defaultdict(set)
     for unit in users:
         for name, address in unit.references.items():
             uses[name].add(address)
     if file == MAIN:
+        driver_storage(uses, archives)
         queue, = uses["mMovementTeleportRequestList"]
         if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
             raise ValueError("Unexpected PAL item table views")
@@ -157,11 +175,6 @@ def storage(out, file, bounds, users):
         if not key.startswith(".bss.") or section["type"] != 8:
             raise ValueError(f"{stem}: not uninitialized storage: {key}")
         owner = key.removeprefix(".bss.")
-        # The first two TITLE tables have a 0x510 stride in English PAL;
-        # neither 0x570-byte US declaration fits its allocation.
-        if file == "BIN/TITLE.OVL" and owner in ("D_80157388", "D_801578F8"):
-            remove.append(key)
-            continue
         symbols = [s for s in elf["symbols"] if s["section"] == i and s["binding"]]
         if not any(s["name"] == owner and s["value"] == 0 and s["size"] == size for s in symbols):
             raise ValueError(f"Missing storage owner: {owner}")
@@ -185,20 +198,45 @@ def storage(out, file, bounds, users):
     return unit
 
 
-def sdk_objects(build, out, resident, movie, base):
+def sdk_objects(build, out, resident, movie, base, lib, archives):
     sdk = regional.sdk_manifest(build)
-    lib = Path(os.environ.get("SF_PSYQ_LIB", c.ROOT / "local/inputs/psyq44/LIB"))
     routines = c.library_routines(lib)
     offset = c.normal_table_offset(lib, resident)
     definitions = {name: address for u in resident for name, address in u.definitions.items()}
     definitions.update({r["name"]: int(r["address"], 16) for r in sdk["functions"]})
-    modules, fields = {}, {}
-    for archive, name, symbol, length in (("LIBGTE.LIB", "MTX_006", "D_801178A8", 784),
-                                           ("LIBC.LIB", "SPRINTF", "D_80117898", 16)):
-        module, = [m.obj for m in c.psyq_lib.parse_lib((lib / archive).read_bytes()) if m.name == name]
+    fields = defaultdict(dict)
+    for archive, name, symbol, displacement, length in (
+            ("LIBGTE.LIB", "MTX_006", "D_801178A8", 0, 784),
+            ("LIBC.LIB", "SPRINTF", "D_80117898", 0, 16),
+            ("LIBETC.LIB", "VSYNC", "D_80117D70", 16, 24),
+            ("LIBETC.LIB", "INTR_VB", "gRevRamUse", 40, 48),
+            ("LIBETC.LIB", "INTR_DMA", "gRevRamUse", 88, 48),
+            ("LIBETC.LIB", "VMODE", "sf_video_mode_word", 0, 16),
+            ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
+            ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
+            ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
+            ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32)):
+        module = archives[archive][name]
         owner, = [u for u in resident if symbol in u.definitions]
-        modules[archive, name] = module
-        fields[archive, name] = c.sdk_data_refs(module, owner, symbol, 0, length)
+        fields[archive, name].update(c.sdk_data_refs(module, owner, symbol, displacement, length))
+    etc = archives["LIBETC.LIB"]
+    for name, ranges in (("VSYNC", [("D_8010BA6C", 16)]),
+                         ("INTR", [("D_8010BA7C", 52), ("D_8010BAB0", 56), ("D_8010BAE8", 4)]),
+                         ("INTR_DMA", [("D_8010BE84", 44), ("D_8010BEB0", 4)])):
+        fields["LIBETC.LIB", name].update(c.diagnostic_refs(name, etc[name].sections, resident, ranges))
+    intr, = [r for r in sdk["functions"] if r["name"] == "SetIntrMask"]
+    intr_labels = c.interrupt_refs(etc, resident, intr, fields["LIBETC.LIB", "INTR"], regional=True)
+    gpu = archives["LIBGPU.LIB"]["SYS"]
+    gpu_refs = fields["LIBGPU.LIB", "SYS"]
+    gpu_labels = c.gpu_refs(gpu, resident, sdk["functions"], definitions, gpu_refs, regional=True)
+    c.common_bindings((lib / "LIBGPU.LIB").read_bytes(), gpu.xdefs, {"_que": (definitions["_que"], 6144)})
+    original = sum(len(gpu.sections[k].data) for k in (0xF001, 0xF002, 0xF003))
+    for pos in (0, 40, 72):
+        expr = ("secbase", 0xF006)
+        if pos:
+            expr = (("op", 44), ("const", pos), expr)
+        gpu_refs[expr] = ("gpuScratch", pos, original + pos)
+    fields["LIBCD.LIB", "BIOS"].update(c.bios_refs(archives["LIBCD.LIB"]["BIOS"], resident, definitions))
     english_sdk.load_modules(lib)
     movie_rows = []
     for row in sdk["movie"]:
@@ -226,9 +264,19 @@ def sdk_objects(build, out, resident, movie, base):
         key = row["library"], row["module"]
         refs, labels = fields.get(key, {}), {}
         if name == "sprintf":
-            refs, labels = c.sdk_switch(row, modules[key], resident, definitions, refs,
+            refs, labels = c.sdk_switch(row, archives[key[0]][key[1]], resident, definitions, refs,
                                         ("jtbl_8010B744", 40, 180, 224), regional=True)
-        asm = c.sdk_assembly(name, routine, definitions, offset, refs, labels) if routine[1] else None
+        if name == "SetIntrMask":
+            labels = intr_labels
+        if name == "SetDrawEnv":
+            labels = gpu_labels
+            code, patches, imports, symbols = routine
+            index, = [i for i, entry in symbols.items() if entry == ("_que", 0xF006, None)]
+            if index in imports:
+                raise ValueError("Conflicting GPU queue import")
+            routine = code, patches, imports | {index: "_que"}, symbols
+        end = len(gpu.sections[0xF002].data) if key == ("LIBGPU.LIB", "SYS") else None
+        asm = c.sdk_assembly(name, routine, definitions, offset, refs, labels, end) if routine[1] else None
         if routine[1] and not asm:
             pending.append(name if bank(row) == MAIN else "MovieSDK_" + name)
             continue
@@ -288,7 +336,14 @@ def run(build, images):
         file = bank(row)
         base = bases[file]
         if "section" in row or "parts" in row:
-            _, obj = assemble_object(row, out.resolve() / "data")
+            view = {"MainData_8011D13C": "cd_view", "MainData_8011BD98": "callback_view"}.get(row["name"])
+            if view:
+                obj = out / (view + ".o")
+                subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
+                                "-ffreestanding", "-fno-zero-initialized-in-bss", "-DSF_ENGLISH_PAL",
+                                "-include", row["source_path"], "-c", f"link/{view}.c", "-o", obj], check=True)
+            else:
+                _, obj = assemble_object(row, out.resolve() / "data")
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
                      for p in parts_of(row)}
         else:
@@ -321,20 +376,24 @@ def run(build, images):
             raise ValueError(f"Unverified zero suffix: {file}")
         bounds[file] = bases[file] + start, bases[file] + stop
     users = [u for units in groups.values() for u in units]
+    lib = Path(os.environ.get("SF_PSYQ_LIB", c.ROOT / "local/inputs/psyq44/LIB"))
+    archives = {name: {m.name: m.obj for m in c.psyq_lib.parse_lib((lib / name).read_bytes())}
+                for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB")}
     for file, span in bounds.items():
-        runtime = storage(out, file, span, users)
+        runtime = storage(out, file, span, users, archives)
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
     resident = groups[MAIN, gp]
-    # The GPU jump table in this parent still needs driver labels. Only the
-    # independently compiled angle, digit and matrix declarations can link.
-    parent, = [u for u in resident if u.name == "MainData_80116BF0"]
-    fragment = c.independent_data(out, parent, rows[parent.name], "ratan_tbl", "D_80117BC0")
+    sdk, pending = sdk_objects(build, out, resident, groups[english_data.FILE, gp], bases[english_data.FILE],
+                               lib, archives)
+    parent, = [u for u in resident if u.name == "MainData_8011BD98"]
     resident.remove(parent)
-    resident.append(fragment)
-    targets[fragment.name] = MAIN
+    for first, stop in (("D_8011BD98", "__heapbase"), ("D_8011CE58", "D_8011CE98"),
+                        ("D_8011CE98", "D_8011CEB8"), ("D_8011CEB8", "D_8011CF9C"), ("D_8011CFBC", None)):
+        fragment = c.independent_data(out, parent, rows[parent.name], first, stop)
+        resident.append(fragment)
+        targets[fragment.name] = MAIN
     deferred.add(parent.name)
-    sdk, pending = sdk_objects(build, out, resident, groups[english_data.FILE, gp], bases[english_data.FILE])
     for row, unit in sdk:
         targets[unit.name] = bank(row)
         groups[bank(row), gp].append(unit)

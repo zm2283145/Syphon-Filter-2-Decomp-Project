@@ -1,6 +1,7 @@
-import sys
 import struct
+import sys
 import unittest
+from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -16,6 +17,21 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_driver_storage_requires_both_graphics_and_cd_boundaries(self):
+        scratch = SimpleNamespace(bss=336, data=b"")
+        archives = {"LIBGPU.LIB": {"SYS": SimpleNamespace(sections={0xF006: scratch})}}
+        uses = defaultdict(set, GsLIGHTWSMATRIX={0x8013CEC4}, GsDRAWENV={0x8013E878},
+                           syncResult={0x80141C44}, readyResult={0x80141C4C}, endResult={0x80141C54})
+        pal.driver_storage(uses, archives)
+        self.assertEqual(uses["_que"], {0x8013D034})
+        self.assertEqual(uses["cdWaitCount"], {0x80141C64})
+        uses["readyResult"] = {0x80141C50}
+        with self.assertRaisesRegex(ValueError, "CD result"):
+            pal.driver_storage(uses, archives)
+        scratch.bss -= 4
+        with self.assertRaisesRegex(ValueError, "GPU storage"):
+            pal.driver_storage(uses, archives)
+
     def test_trim_only_verified_table_fill_not_a_relocated_word(self):
         image = b"abcd" + bytes(4)
         row = dict(name="caller", rdata_address="0x1000", rdata_sha256=pal.c.digest(image))
