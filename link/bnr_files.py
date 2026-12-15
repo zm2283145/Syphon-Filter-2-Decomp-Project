@@ -1,6 +1,7 @@
 """Rebuild complete BNR payloads from verified ELF sections in their own GP domains."""
 from collections import defaultdict
 import json
+import struct
 
 import bnr_storage
 import combined as c
@@ -125,6 +126,61 @@ def inherited_file(report, plan, directory, compiled):
     return overlay_files.emit(spans, plan, BNR_BASE, 4616, 5160, 5160)
 
 
+def class_modules(proof, files):
+    """Resolve the final class table through actual linked __reloc descriptors."""
+    elf, symbols = proof
+
+    def owner(symbol):
+        if not 0 < symbol["section"] < len(elf["sections"]):
+            raise ValueError("Unbacked class table reference")
+        return elf["sections"][symbol["section"]]
+
+    table, = symbols["gDispatchFunctions"]
+    section = owner(table)
+    if (section["type"] != 1 or not section["name"].startswith(".data.")
+            or table["value"] != section["address"] or section["size"] != 132 * 4):
+        raise ValueError("Invalid linked class table")
+    slots = struct.unpack("<132I", section["data"])
+    resident, = symbols[scenery.HANDLER]
+    body = owner(resident)
+    if (resident["type"] != 2 or not body["flags"] & 4 or body["address"] != resident["value"]
+            or [i for i, ptr in enumerate(slots) if ptr == resident["value"]] != [113]):
+        raise ValueError("Unexpected resident scenery class")
+
+    header = struct.pack("<6I", 0x3C088001, 0x35080000, 0x01002809, 0, 0, 0)
+    descriptors = {}
+    for label, entries in symbols.items():
+        if not label.startswith("OBJ_") or not label.endswith("_descriptor"):
+            continue
+        symbol, = entries
+        address = symbol["value"]
+        part = owner(symbol)
+        start = address - part["address"]
+        module = label.removesuffix("_descriptor")
+        expected = header + module.encode("ascii") + b"\0"
+        expected += bytes(-len(expected) % 4)
+        if (symbol["type"] != 1 or part["type"] != 1 or not part["name"].startswith(".rodata.")
+                or start < 0 or symbol["size"] != len(expected) or address in descriptors
+                or part["data"][start:start + len(expected)] != expected):
+            raise ValueError(f"Invalid linked module descriptor for {module}")
+        descriptors[address] = "BNR/" + module + ".BNR"
+    classes = {i: descriptors[ptr] for i, ptr in enumerate(slots) if ptr in descriptors}
+    if (len(classes) != 104 or len(descriptors) != 37 or 113 in classes
+            or set(classes.values()) != set(files) or scenery.FILE in files):
+        raise ValueError("Class table and linked BNR files disagree")
+    return classes
+
+
+def check_world(world, classes):
+    """One placement serves every instance of its module in the same archive."""
+    required = {classes[i] for i in world.placed + world.variants if i in classes}
+    packed = {"BNR/" + name for name, _, _ in world.bnr}
+    extra = {scenery.FILE} if world.bank in {"TRAIN", "TRAIN2"} else set()
+    if (len(packed) != len(world.bnr) or scenery.FILE in required or packed != required | extra):
+        raise ValueError(f"{world.fog}: inconsistent class and BNR placement")
+    return len(required)
+
+
 def build(modules, worlds, audit):
     folder = c.BUILD / "embedded"
     output = c.BUILD / "combined/SHARED/bnr"
@@ -191,6 +247,11 @@ def build(modules, worlds, audit):
         raise ValueError("Incomplete BNR inventory")
     if inherited is None:
         raise ValueError("Missing inherited scenery reconstruction")
+    classes = class_modules(shared, files)
+    placements = sum(check_world(world, classes) for world in worlds)
+    if placements != sum(row["placements"] for row in files.values()):
+        raise ValueError("Different class and linked BNR placement totals")
+    print(f"Verified {len(classes)} module class slots and {placements} placements in {len(worlds)} levels")
     # Keep the hybrid reconstruction out of the directory and inventory of native links.
     target = output.parent / "inherited" / "OBJ_SCEN.BNR"
     target.parent.mkdir(exist_ok=True)

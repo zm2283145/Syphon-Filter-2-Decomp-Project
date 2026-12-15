@@ -183,6 +183,27 @@ of embedded RAIN storage and 2,936 bytes of zero fill. Storage and
 fill receive no credit. The private files and their audit are under
 `local/build/combined/SHARED/bnr/`.
 
+### Class dispatch and packed modules
+
+The [BNR check](../link/bnr_files.py) reads the 132 class pointers in
+`gDispatchFunctions` from the final shared ELF. Of these, 104 point to
+37 distinct module descriptors. Each descriptor must contain the linked
+trampoline instructions, the initial pointer and flag words and the
+correct module name. Class 113 points directly to MAIN's `RELOC_OBJ_SCEN`.
+
+For each of the 43 US level archives, the check resolves placed object
+classes and generator variants through that table. The 4,727 placed
+objects and 52 generator variant entries require 217 module placements,
+counting each module once per archive. All 217 have a matching file
+in the same archive. The only two additional placements are the inherited
+scenery copies in TRAIN and TRAIN2. All twelve class-113 objects select
+the resident handler. No class selects an `OBJ_SCEN` module descriptor.
+
+This checks the static class dispatch path. It does not establish that
+every path executes during play. Crediting the four remaining functions
+would require evidence for how US retail selects them and resolves their
+external references while the correct providers are loaded.
+
 ### Inherited scenery file
 
 The builder writes the remaining 5,160-byte file separately under
