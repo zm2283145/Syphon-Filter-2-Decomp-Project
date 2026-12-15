@@ -495,7 +495,7 @@ def project(tag, run, selected, tags):
     return dict(objects=sorted(local), added=added)
 
 
-def joint_link(runs, witnesses, calls, bnrs):
+def joint_link(runs, witnesses, calls, bnrs, worlds):
     directory = c.BUILD / "combined" / "SHARED"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "closed.elf"
@@ -559,6 +559,8 @@ def joint_link(runs, witnesses, calls, bnrs):
     for bank, context in primary.items():
         audit["images"][bank] = bnr_banks.project(bank, context, selected, tags)
     audit["modules"] = module_link.build(path, expected, selected, tags, source, bnrs, witnesses)
+    import overlay_files
+    audit["overlay_files"] = overlay_files.build(path, expected, tags, runs, worlds)
     for bank, context in bnrs.items():
         folder = c.BUILD / "embedded" / bank
         (folder / "audit.json").write_text(json.dumps(context[0], indent=2, sort_keys=True) + "\n")
@@ -609,4 +611,4 @@ def run(shared, originals, missions, worlds, bnrs):
     if parent.name not in {u.name for u in candidates}:
         candidates = candidates + [parent]
     additions["MENU"] = (audit, source, candidates, measured)
-    return joint_link(shared | additions, witnesses, calls, bnrs)
+    return joint_link(shared | additions, witnesses, calls, bnrs, worlds)

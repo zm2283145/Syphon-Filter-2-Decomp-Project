@@ -4,8 +4,8 @@ We're rebuilding the original PlayStation game as readable source code.
 **US retail decompilation is complete for the tracked scope:** 100% of the
 code and data we track matches both US discs, including all 3,131 tracked functions.
 
-**Next: linking.** Matching checks each piece against the original game.
-Linking puts those pieces together into an executable and the modules it loads.
+The joint link rebuilds [26 complete US overlay files](docs/LINKING.md#complete-overlay-files).
+All 51 disc placements match byte for byte. The full executable remains in progress.
 
 ## US linking
 
@@ -14,7 +14,7 @@ Linking puts those pieces together into an executable and the modules it loads.
 
 These counts are compiled pieces, not playability. In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
 striped bytes match individually and solid bytes also link together and
-match every tracked placement on the US discs. The full executable isn't linked yet.
+match every tracked placement on the US discs.
 
 ## Code matching by release
 

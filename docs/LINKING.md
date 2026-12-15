@@ -1,8 +1,8 @@
 # US linking status
 
-**No complete executable or overlay has linked yet.** These counts measure
-objects that link together at fixed addresses and match both US discs.
-They are not a percentage of game content, bytes, or playability.
+**All 26 US OVL files rebuild byte for byte.** The complete executable
+and a boot test remain outstanding. The table counts tracked bytes
+verified by static links across the US disc set.
 The existing [ByteMatch bars](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
 measure bytes instead. Solid means linked and verified; striped means
 matched individually. All tracked code and data still match.
@@ -30,6 +30,40 @@ Two complete MAIN units combine separately compiled four-byte declarations
 with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
 `MainRdata_8010C060` (4 + 20 bytes). The leading words come from the C
 sources, not linker fill. Neither unsplit parent counts as a linked object.
+
+## Complete overlay files
+
+The [file builder](../link/overlay_files.py) reads the joint ELF program
+headers and emits 26 distinct OVL files. It checks every byte against
+each of 51 authenticated disc placements. Repeated placements add no
+credit. The separate BNR object modules are outside this file count.
+
+| OVL files | Placements | Linked bytes | Zero fill | Sector fill | File bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| INIT | 2 | 66,090 | 6,502 | 0 | 72,592 |
+| MENU | 2 | 36,810 | 1,430 | 0 | 38,240 |
+| MOVIE | 2 | 21,920 | 1,104 | 0 | 23,024 |
+| TITLE | 2 | 47,029 | 6,003 | 0 | 53,032 |
+| 22 missions | 43 | 41,576 | 8,608 | 35,832 | 86,016 |
+| Total | 51 | 213,425 | 23,647 | 35,832 | 272,904 |
+
+Each of the 4,086 load segments must match its selected section's address,
+size and content or verified BSS extent. The builder selects the 697
+file-backed overlay segments by bank and physical load address. This
+separates files that execute at the same address. Each initialized byte
+must have one owner in the existing allocation plan and the right kind.
+Shorter segments can jointly cover one declaration.
+
+A fresh zeroed buffer accounts for header gaps, alignment and BSS. The
+four standalone files use their confirmed BSS boundaries. Each mission's
+DLF header gives the payload length before 0xCD sector fill. No fill,
+BSS or duplicate placement adds linked bytes. The final comparison uses
+each complete file's SHA-256 and all original copies.
+
+The private outputs are under `local/build/combined/SHARED/overlays/`.
+Use the `overlay_files` entries in the same build's `SHARED/audit.json`
+to check them. The separate all-object diagnostics still include
+overlapping alternative declarations and imports across bank boundaries.
 
 ## Remaining US code
 

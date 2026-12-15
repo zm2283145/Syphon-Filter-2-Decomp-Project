@@ -77,6 +77,11 @@ def link(directory, units, aliases, label, tags):
                 if symbol in u.definitions:
                     lines.append(f"{symbol} = ABSOLUTE({expr});")
                     lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')
+    # Empty orphan sections can align the previous segment past the next VMA.
+    # Place them last and reject any bytes outside the selected allocations.
+    for section in (".text", ".data", ".rodata", ".bss"):
+        lines.append(f".remaining{section} : SUBALIGN(1) {{ *({section}) }}")
+        lines.append(f'ASSERT(SIZEOF(.remaining{section}) == 0, "Unexpected {section} input")')
     lines.extend(["/DISCARD/ : { *(.got .reginfo .MIPS.abiflags .pdr .mdebug* .comment .gnu.attributes) }", "}"])
     (directory / f"{label}.ld").write_text("\n".join(lines) + "\n")
     cmd = [*c.LD, "-EL", "-T", f"{label}.ld", "-Map", f"{label}.map",
