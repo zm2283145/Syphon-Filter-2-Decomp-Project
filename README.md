@@ -15,14 +15,31 @@ The [private executable pack](docs/LINKING.md#us-executable-pack) matches both
 US executables byte for byte. It uses the linked MAIN sections, rebuilt
 overlays and original game assets. A [local emulator check](docs/LINKING.md#us-boot-check)
 reached live play in Colorado from both starting discs. The Disc 2 run
-required a swap to Disc 1. Hardware and later missions remain untested.
+required a swap to Disc 1. Separate [TRAIN tests](docs/LINKING.md#train-scenery-in-memory)
+used controlled level selection. Hardware and a full campaign remain untested.
 
 ## US linking
+
+**All 3,127 functions outside the four legacy scenery routines link, as does all native data.**
+The full retail report keeps those four routines in its total. Both train
+levels load their bytes, but the observed scenery updates ran in MAIN.
+
+| US ByteMatch view | Linked bytes | Linked | Matched |
+| --- | ---: | ---: | ---: |
+| [Code excluding four legacy functions](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=us_code_nonlegacy) | 1,119,220 / 1,119,220 | 100% | 100% |
+| [Legacy TRAIN scenery code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=legacy_scenery) | 0 / 3,000 | 0% | 100% |
+| [All tracked code](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 1,119,220 / 1,122,220 | 99.73% | 100% |
+| [Native data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) | 128,795 / 128,795 | 100% | 100% |
+| [All tracked data](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=) | 128,795 / 226,127 | 56.96% | 100% |
+
+The [26 interpreted scripts](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=level_scripts) account for the
+remaining 97,332 data bytes. They assemble exactly and run through the
+game's interpreter. The badges below count compiler objects separately.
 
 [![Main link: 2502/2532 objects (98.8%)](https://img.shields.io/badge/Main%20link-2502%2F2532%20objects%20%2898.8%25%29-blue)](docs/LINKING.md#main)
 [![Overlay links: 847/855 objects (99.1%)](https://img.shields.io/badge/Overlay%20links-847%2F855%20objects%20%2899.1%25%29-blue)](docs/LINKING.md#overlays)
 
-These counts are compiled pieces, not playability. In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
+In the [US ByteMatch report](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN),
 striped bytes match individually and solid bytes also link together and
 match every tracked placement on the US discs.
 

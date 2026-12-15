@@ -12,6 +12,27 @@ It also has one partial-scope category for each of 22 distinct mission
 The scoped NTSC-U retail files are identical on
 Disc 1 and Disc 2.
 
+## US link views
+
+The [US staging tool](../tools/bytematch.py) adds three filters to the
+objdiff report. Existing file categories, units, byte totals and PAL
+reports retain their original scope. The [combined build](LINKING.md#reproduce-the-audit)
+sets each unit's link status after matching. A unit can appear in several
+filters and contributes once to the total.
+
+| Category | Membership |
+| --- | --- |
+| `legacy_scenery` | `OBJ_SCEN_0000`, `OBJ_SCEN_0390`, `OBJ_SCEN_0560` and `OBJ_SCEN_05C0` |
+| `us_code_nonlegacy` | All other MAIN and overlay code, including the 32-byte `OBJ_SCEN_05A0` |
+| `native_data` | MAIN and overlay data, including the 1,584-byte scenery declaration |
+
+The [TRAIN tests](LINKING.md#train-scenery-in-memory) explain the fixed
+four-function scope. Link failures elsewhere stay visible in the first
+applicable code or data view. The existing `level_scripts` view covers
+the interpreted data. No filter changes matching or linking credit.
+
+## US matching scope
+
 The staged report covers the [verified retail main-code range](RETAIL_CODE_SCOPE.md)
 (`0x80010000`-`0x801087DC`, 1,017,820 bytes) minus the non-code ranges of
 `config/main_code_exclusions.json`: the [player-animation archive](#main-code-exclusions)

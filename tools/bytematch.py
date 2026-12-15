@@ -224,6 +224,63 @@ def verify_target(path, config):
     return main_code_total(config)
 
 
+# These US views partition existing units by identity, never by their current
+# link result. The module's 32-byte local function and data keep their proofs.
+LEGACY_SCENERY = {
+    "OBJ_SCEN_0000": 912, "OBJ_SCEN_0390": 464,
+    "OBJ_SCEN_0560": 64, "OBJ_SCEN_05C0": 1560,
+}
+US_VIEWS = {
+    "us_code_nonlegacy": "US code excluding four legacy scenery functions",
+    "legacy_scenery": "Legacy TRAIN scenery code (four functions)",
+    "native_data": "US native data (excludes interpreted level scripts)",
+}
+
+
+def us_view(name, size, categories):
+    if name in LEGACY_SCENERY:
+        if (size != LEGACY_SCENERY[name] or "overlay_obj_scen" not in categories
+                or "overlay_code" not in categories):
+            raise ValueError(f"Unexpected legacy scenery unit: {name}")
+        return "legacy_scenery"
+    if "main_code" in categories or "overlay_code" in categories:
+        return "us_code_nonlegacy"
+    if "main_data" in categories or "overlay_data" in categories:
+        return "native_data"
+    if "level_scripts" not in categories:
+        raise ValueError(f"Unclassified US unit: {name}")
+    return None
+
+
+def add_us_views(report):
+    """Tag the original US objdiff units without changing their byte or link credit."""
+    groups = {key: [] for key in US_VIEWS}
+    for unit in report["units"]:
+        categories = unit["metadata"]["progress_categories"]
+        view = us_view(unit["name"], int(unit["measures"].get("total_code", 0)), categories)
+        if view:
+            categories.append(view)
+            groups[view].append(unit["measures"])
+    for key, members in groups.items():
+        def total(field):
+            return sum(int(m.get(field, 0)) for m in members)
+
+        kind = "data" if key == "native_data" else "code"
+        size = total("total_" + kind)
+        if not size:
+            raise ValueError(f"Empty US view: {key}")
+        weighted = sum(int(m["total_" + kind]) * m["fuzzy_match_percent"] for m in members)
+        measures = {"total_units": len(members), "fuzzy_match_percent": weighted / size}
+        for field in ("code", "data", "functions"):
+            count, matched = total("total_" + field), total("matched_" + field)
+            if count:
+                value = int if field == "functions" else str
+                measures["total_" + field] = value(count)
+                measures["matched_" + field] = value(matched)
+            measures["matched_" + field + "_percent"] = 100 * matched / count if count else 100.0
+        report["categories"].append(dict(id=key, name=US_VIEWS[key], measures=measures))
+
+
 def validate_report(report, expected_total, config):
     from overlay_progress import (category_membership, expected_overlay_units,
                                   progress_categories)
@@ -254,13 +311,22 @@ def validate_report(report, expected_total, config):
                 for unit in expected_units(config)] + overlay
     if not isinstance(units, list) or len(units) != len(expected):
         raise ValueError("Objdiff report does not cover every retail code/data unit")
+    if not LEGACY_SCENERY.keys() <= {u["name"] for u in expected}:
+        raise ValueError("Missing legacy scenery code")
+
+    def memberships(unit):
+        categories = category_membership(unit)
+        view = us_view(unit["name"], unit["size"], categories)
+        return categories + ([view] if view else [])
+
+    planned_categories = [memberships(unit) for unit in expected]
     expected_function_count = sum(len(unit["symbols"]) for unit in expected)
     expected_matched_functions = sum(unit["recovered"] and unit["kind"] == "code"
                                      for unit in expected)
     if (int(measures.get("total_functions", -1)) != expected_function_count
             or int(measures.get("matched_functions", -1)) != expected_matched_functions):
         raise ValueError("Report function inventory differs from retail call targets")
-    for unit, planned in zip(units, expected):
+    for unit, planned, views in zip(units, expected, planned_categories, strict=True):
         if not isinstance(unit, dict) or unit.get("name") != planned["name"]:
             raise ValueError("Objdiff unit names or order differ from the retail partition")
         measures = unit.get("measures", {})
@@ -284,7 +350,7 @@ def validate_report(report, expected_total, config):
                 [(symbol["name"], symbol["size"]) for symbol in planned["symbols"]]):
             raise ValueError(f"Incorrect function entries for {planned['name']}")
         metadata = unit.get("metadata", {})
-        if metadata.get("progress_categories") != category_membership(planned):
+        if metadata.get("progress_categories") != views:
             raise ValueError(f"Incorrect progress category for {planned['name']}")
         if planned["recovered"]:
             source = metadata.get("source_path")
@@ -303,13 +369,13 @@ def validate_report(report, expected_total, config):
         raise ValueError("Report matched-code total differs from exact recovered functions")
 
     categories = report.get("categories")
-    identities = progress_categories()
+    identities = progress_categories() + [dict(id=k, name=v) for k, v in US_VIEWS.items()]
     if not isinstance(categories, list) or len(categories) != len(identities):
         raise ValueError("Objdiff report lacks the supported progress categories")
     for category, identity in zip(categories, identities):
         category_id = identity["id"]
-        selected = [unit for unit in expected
-                    if category_id in category_membership(unit)]
+        selected = [unit for unit, views in zip(expected, planned_categories, strict=True)
+                    if category_id in views]
         code_bytes = sum(unit["size"] for unit in selected if unit["kind"] == "code")
         matched_bytes = sum(unit["size"] for unit in selected
                             if unit["kind"] == "code" and unit["recovered"])
@@ -317,6 +383,12 @@ def validate_report(report, expected_total, config):
         matched_data = sum(unit["size"] for unit in selected
                            if unit["kind"] == "data" and unit["recovered"])
         values = category.get("measures", {})
+        if category_id in US_VIEWS:
+            total_functions = sum(len(u["symbols"]) for u in selected)
+            matched_functions = sum(u["kind"] == "code" and u["recovered"] for u in selected)
+            if (int(values.get("total_functions", 0)) != total_functions
+                    or int(values.get("matched_functions", 0)) != matched_functions):
+                raise ValueError(f"Incorrect {category_id} function inventory")
         if (category.get("id") != category_id or category.get("name") != identity["name"]
                 or int(values.get("total_code", 0)) != code_bytes
                 or int(values.get("matched_code", 0)) != matched_bytes
@@ -417,8 +489,11 @@ def main():
         verify_overlay_inputs(args.target_exe)
         verify_main_data_inputs(args.target_exe.read_bytes())
         verify_level_script_inputs()
-        raw = args.stage_report.read_bytes()
-        validate_report(json.loads(raw), expected_total, config)
+        report = json.loads(args.stage_report.read_bytes())
+        if not any(c["id"] in US_VIEWS for c in report["categories"]):
+            add_us_views(report)
+        validate_report(report, expected_total, config)
+        raw = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()
         start, end, expected_code_hash = scope(config)
         folder = ROOT / config["report_directory"] / config["version"]
         folder.mkdir(parents=True, exist_ok=True)

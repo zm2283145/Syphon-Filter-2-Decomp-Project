@@ -4,9 +4,9 @@
 The pack requires original game assets. Both discs passed a [boot check](#us-boot-check)
 in PCSX-ReARMed with its high-level BIOS emulation (HLE).
 The table counts tracked bytes verified by static links across the US disc set.
-The existing [ByteMatch bars](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
-measure bytes instead. Solid means linked and verified; striped means
-matched individually. All tracked code and data still match.
+The [ByteMatch bars](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN)
+show solid bars for verified links and stripes for individual matches.
+All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
@@ -14,6 +14,14 @@ matched individually. All tracked code and data still match.
 | Overlays | 284,500 / 287,500 | 22,197 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
 | Overall (3,392 of 3,422 report units) | 1,119,220 / 1,122,220 | 128,795 / 226,127 |
+
+The [code view excluding four legacy functions](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=us_code_nonlegacy)
+covers 1,119,220 linked bytes across 3,127 functions. The
+[legacy view](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=legacy_scenery) contains exactly 3,000 individually
+matched bytes. The two views partition the same 1,122,220 tracked code bytes.
+The [native data view](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCUS_944.51_MAIN&category=native_data) covers all 128,795 linked
+bytes of MAIN and overlay data. These are static link results, independent
+of which functions the emulator tests exercised.
 
 All [43 complete FOG archives](LEVEL_SCRIPTS.md#complete-level-archives)
 now rebuild with the 26 source-assembled script containers. Their
@@ -214,6 +222,48 @@ The builder discards assembler alignment and emits 544 trailing zeros.
 It compares the result with both TRAIN and TRAIN2 before packing either
 archive. A missing or changed reconstruction fails the build. The four
 functions remain outside native link credit.
+
+### TRAIN scenery in memory
+
+**The game loads the legacy file into RAM. MAIN moves the scenery.**
+The [resident class-113 handler](../src/recovered/reloc_obj_scen.c)
+registers the scenery and calls `UpdateScenery` on message 9.
+[RegisterScenery](../src/recovered/register_scenery.c) schedules
+[recurring updates](../src/recovered/sf2_sys_scenery_update.c).
+[UpdateScenery](../src/recovered/sf2_sweep_round37.c) advances
+`gTrackOffset` by `gTrainSpeed`, repositions visible scenery models
+and removes those outside the camera range. This creates the effect of
+the landscape passing the train. The [TRAIN](../src/scripts/TRAIN.ss)
+and [TRAIN2](../src/scripts/TRAIN2.ss) scripts use `ssSceneryOp`
+to control tunnel sections.
+
+A private PCSX-ReARMed experiment used the same verified US Disc 1
+and emulator revision as the [boot check](#us-boot-check). For each
+train run, the test set the low byte of `mStartLevel` to 5 or 6 during
+the title disc check. This bypassed campaign progression. The disc
+and game instructions were unchanged. Each run lasted 8,400 emulated
+frames and included pause and resume.
+
+| Observation | TRAIN | TRAIN2 |
+| --- | ---: | ---: |
+| Scenery objects registered through MAIN | 6 | 6 |
+| Calls to MAIN's `UpdateScenery` | 1,300 | 1,300 |
+| RAM samples containing the entire 5,160-byte file | 676 / 1,050 | 676 / 1,050 |
+| Calls selecting `OBJ_SCEN` through `__relocDispatch` | 0 | 0 |
+| Observed execution inside the loaded file after locating it | 0 | 0 |
+
+The host searched RAM every eighth frame. The match was at the file's
+offset in the loaded BNR archive. The Colorado control had no matches.
+The interpreter monitored the program counter over the file range.
+A separate check compared 64-byte entry signatures at executing addresses
+to catch calls to another copy. It detected the resident handler and the
+FIRE and PROP modules, with no hits for the four older functions.
+
+These observations cover the opening portions of both missions. They
+cannot rule out later or alternate paths. The legacy classification
+keeps both files in the rebuild and all four functions in the full
+report. Revisit it if a trace shows a call into the file or a retail
+loader resolves the conflicting references below.
 
 ## Remaining US code
 
