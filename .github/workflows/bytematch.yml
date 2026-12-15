@@ -99,22 +99,20 @@ jobs:
     # A stale regional report must not block US matching pushes, so failures
     # here only withhold that build's artifact (see docs/REGIONAL_VERSIONS.md).
     # Manual-only (workflow_dispatch) since 2026-12-13 by owner decision; see the note at the top.
-    if: github.event_name == 'workflow_dispatch'
+    # One requested English release. Ordinary pushes still skip regional verification.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+       contains(github.event.head_commit.message, 'Publish both verified English PAL reports to ByteMatch'))
     runs-on: ubuntu-24.04
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
-        version:
-          - SCES_022.85_MAIN
-          - SCES_022.85_REV1_MAIN
-          - SCES_022.86_MAIN
-          - SCES_022.86_REV1_MAIN
-          - SCES_022.87_MAIN
-          - SCES_022.88_MAIN
-          - SCES_022.88_REV1_MAIN
-          - SCES_022.89_MAIN
-          - SCES_022.89_REV1_MAIN
+        version: >-
+          ${{ fromJSON(github.event_name == 'push' &&
+            '["SCES_022.85_MAIN","SCES_022.85_REV1_MAIN"]' ||
+            '["SCES_022.85_MAIN","SCES_022.85_REV1_MAIN","SCES_022.86_MAIN","SCES_022.86_REV1_MAIN","SCES_022.87_MAIN","SCES_022.88_MAIN","SCES_022.88_REV1_MAIN","SCES_022.89_MAIN","SCES_022.89_REV1_MAIN"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
