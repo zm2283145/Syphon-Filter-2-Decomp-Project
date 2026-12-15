@@ -2,19 +2,239 @@
 
 > **Regional CI paused (2026-12-13).** By the owner's decision the nine regional jobs in
 > `.github/workflows/bytematch.yml` run only on manual dispatch (`workflow_dispatch`) while
-> matching focuses on the US version. Regional code, configs and committed reports are
-> unchanged; re-enable by restoring the push trigger (remove the job's `if:`).
+> local work continues. This English PAL pass leaves that setting in place.
 
-The US retail build (`SCUS_944.51_MAIN`, see [BYTEMATCH.md](BYTEMATCH.md)) remains
-the matching target for new work. Every other retail release is tracked as its
-own ByteMatch version under `regional/`, kept outside the US report's source
-digest so regional bookkeeping never invalidates the US provenance.
+Each regional release has its own ByteMatch version under `regional/`, outside
+the [US report](BYTEMATCH.md)'s source digest. Regional builds share the US C
+and assembly under `src/` and use `regional/src/` for regional differences.
+A routine counts only when the pinned toolchain reproduces its retail bytes
+at that build's address using that build's symbols. Masked comparisons help
+locate candidates and earn no credit by themselves.
 
-All builds use the same authored C under `src/`. A routine counts for a
-regional build only after that same C is compiled with the pinned toolchain,
-linked at **that build's** address with **that build's** linker-symbol values,
-and its bytes equal that build's executable or overlay. A relocation-masked
-byte match, an address shift or a shared name earns no credit by itself.
+## English PAL code matching
+
+The first English pass kept all 1,047 previously verified game routines in
+each revision and added 1,503 more. Each report gained 709,956 code bytes
+from a baseline of 386,788. Both discs of each revision have identical
+executable, INIT, MENU, MOVIE and TITLE contents.
+
+Both English revisions now match 100% of their tracked code and data.
+The reports include original assembly and verified PsyQ library routines.
+Both reports include MAIN data, all reviewed overlays and level scripts.
+These totals measure byte matches for individual units. Full linking is
+tracked separately.
+
+| English release | Matched code bytes | Matched data bytes | Matched functions including SDK and missions |
+| --- | ---: | ---: | ---: |
+| [v1.0](../regional/progress/SCES_022.85_MAIN/report.json) | 1,122,612 / 1,122,612 | 226,214 / 226,214 | 3,133 / 3,133 |
+| [v1.1](../regional/progress/SCES_022.85_REV1_MAIN/report.json) | 1,122,688 / 1,122,688 | 226,214 / 226,214 | 3,134 / 3,134 |
+
+| First pass additions | v1.0 | v1.1 |
+| --- | ---: | ---: |
+| Identical US and PAL bytes | 77 | 77 |
+| Shared US source linked with PAL symbols | 1,392 | 1,391 |
+| US assembly with literal addresses converted to relocations | 23 | 23 |
+| English PAL C variants | 11 | 12 |
+
+The [assembly bindings](../regional/english.py) also reproduce the original
+US bytes when linked with US addresses. The [English C variants](../regional/src/pal_english.c)
+cover video setup and display geometry, menu animation, map markers and a
+GP-relative stream flag. In v1.1 a 64-byte local label buffer reproduces the
+larger stack frame in `iInterfaceDoScope`. The declaration is inferred.
+
+### Final English pass
+
+All 2,550 existing game entries remain unchanged. The [final C variants](../regional/src/pal_english_game.c)
+cover `EGSDeviceGraphicsInit`, `EGSDisplaySort`, `MainLoop`, `iSubtitle`,
+`iDrawInstructions`, `menu_04AC4` and `iSetupTally`. The original assembly
+for `ParticleUpdateGlass` relocates four GP offsets. The linker verifies all
+192 bytes including the storage symbol before the report joins the 80-byte
+body and 16-byte return path. This completes the 2,558 US game entries.
+
+The [PAL helpers](../regional/src/pal_timing.c) pace the display using
+counter 1 and, in v1.1 only, select the disc if it is unknown. Their names
+are descriptive. The additional MOVIE owners are nine SDK C functions, one
+assembly routine and 48 PsyQ exports. MAIN now verifies 227 SDK allocations,
+including the private CDREAD and PADIF code. The PADIF reference to
+`setRC2wait` identifies the two WAITRC2 exports previously labeled MCXMAIN.
+Their addresses, sizes and bytes are unchanged.
+
+The earlier 97.63% reports counted 1,123,348 and 1,123,420 bytes as code.
+New code matches added 25,868 and 25,944 bytes respectively. The US
+[exclusion evidence](../config/main_code_exclusions.json) also applies to
+704 bytes in each English MAIN. These comprise 548 bytes of storage and
+tables, 132 alignment bytes and 24 SDK signature bytes. MOVIE has 28 bytes
+of zero alignment after returns. MENU v1.0 has four more. The scope files
+pin these ranges separately. None earns code credit.
+
+The [MOVIE data check](../regional/english_data.py) compiles the full US
+4,076-byte object at PAL offset `0x45D0` and verifies every symbol. Its
+first eight bytes match the separately owned frame limits. Only the
+remaining 4,068 bytes enter the report as new data. The carryover ledger
+below is separate from these report totals.
+
+With the local retail inputs, matching toolchain and `SF_PSYQ_LIB` set to the
+PsyQ 4.4 library directory, run the following from the repository root.
+Place both BINs per revision in `local/build/pal-overlay-images/` or point
+`regional/verify.py --retail --images` at the directory containing them.
+`--remaining` tries only US routines absent from the verified set and retains
+existing matches. Omit the derive command to check the published set alone.
+
+```sh
+for build in pal-e-1.0 pal-e-1.1; do
+    python3 regional/regional.py sdk --build "$build" --verify-existing
+    python3 regional/regional.py derive --build "$build" --remaining
+    python3 regional/verify.py --retail --build "$build"
+    python3 regional/regional.py report --build "$build"
+done
+python3 regional/regional.py --ci --build pal-e-1.0 --build pal-e-1.1
+```
+
+## English PAL MAIN data and scripts
+
+The [English data verifier](../regional/english_main.py) builds each
+revision separately. The [PAL hashes](../regional/english_main.json) cover
+changed objects. Unchanged objects keep the hashes in the US manifests.
+The retail pass compares both discs and generates objdiff units. The
+disc-free pass rebuilds against the same hashes. A change to the layout,
+source or hashes invalidates the receipt for that build.
+
+| Data category | Units | Matched bytes per English revision |
+| --- | ---: | ---: |
+| MAIN initialized data including embedded tables | 183 | 106,582 |
+| MAIN SDK signatures | 3 | 24 |
+| Level scripts | 26 | 97,364 |
+| Overlay data | 80 | 22,244 |
+| Total | 292 | 226,214 |
+
+### MAIN
+
+The initialized range starts at `0x801088A0`. The first writable object
+starts at `0x8010C2A8`, GP is `0x8011ED28` and startup clears BSS from
+`0x8011F558`. The verifier excludes six alignment bytes after level-name
+strings and checks that embedded data fits the MAIN code exclusions.
+The linked C objects agree with 41 compiler-generated read-only blocks.
+The last 56 bytes of the 80-byte MainLoop block supply its switch table.
+Separate objects already cover its first 24 bytes.
+
+The English layout moves eight counter words from after `_ramsize` to
+`0x8011CFFC`, before the video mode word. Two additional GP words at
+`0x8011EEE0` and `0x8011EF3C` shift references to the matrix pointer
+and the default player name. The PAL C variants also adjust display
+dimensions and the program lengths. Runtime references use the corresponding
+storage and overlay addresses. SDK signatures are verified separately from C.
+
+### Level scripts
+
+The verifier assembles 26 distinct scripts and checks their logical lengths
+and bytes at all 43 placements on each disc pair. Sector slack and duplicate
+copies receive no credit. The [English script sources](../regional/scripts/english)
+replace only the containers that differ from US.
+
+| Script | Revisions | Source changes |
+| --- | --- | --- |
+| AIRBASEX | Both | HANGAR moves teleport and checkpoint commands from event 34 to event 5. |
+| CHINBOSS | Both | PORKCHOP_EXPRESS waits for climbing to end. LEVEL adds an invulnerability command. The container grows by 32 bytes. |
+| TRAIN | v1.1 | Changes XA references and an event filter. |
+| TRAIN2 | v1.1 | Changes an XA reference. |
+
+The other 24 scripts in v1.0 and 22 in v1.1 use the US sources unchanged.
+This comparison verifies script bytes without testing gameplay.
+
+## English PAL overlay coverage
+
+Each English report has 80 ByteMatch categories. The MAIN and combined
+overlay headings name the selected revision. The 64 file categories cover
+four standalone overlays, 22 missions and 38 BNR modules. They use the US
+file labels with counts calculated from that revision's own units. A unit
+can appear under several headings and counts once toward the report total.
+Other PAL builds retain their existing ten categories. The live site shows
+the last uploaded report for each version.
+
+| Logical overlay bytes | v1.0 | v1.1 |
+| --- | ---: | ---: |
+| Matched code | 287,696 | 287,772 |
+| Matched data | 22,244 | 22,244 |
+| Verified zero fill outside code | 27,044 | 27,044 |
+| Alignment inside code ranges | 32 | 28 |
+| Unclassified | 0 | 0 |
+| Total | 337,016 | 337,088 |
+
+The [English overlay verifier](../regional/english_overlays.py) adds 8,400
+standalone bytes and 1,992 BNR bytes to the previous 11,852 data bytes.
+It builds 14 C objects per revision, checks their linked bytes against
+[retail hashes](../regional/english_overlays.json) and compares the switch
+tables with the code builds. MENU v1.1 includes a pointer to `palSelectDisc`
+where v1.0 has a zero word.
+
+The retail check verifies both discs, including repeated placements. It
+checks that every remaining range in each logical file matches the recorded
+boundaries and contains only zeros. This includes runtime storage such as
+the OBJ_RAIN buffer. Zero fill and alignment earn no match credit. Physical
+sector slack and duplicate copies are excluded from the logical totals.
+
+## Unchanged US data in PAL retail
+
+The [carryover ledger](../regional/data_carryover.json) lists the exact US
+source units that can be reused byte for byte. Each row below describes one
+release, even where several share the same totals. All **93,046 bytes** in
+the last row are common to every build.
+
+| PAL retail | MAIN | Overlay and BNR | Level scripts | Total bytes | Share of tracked US data |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| English v1.0 | 83,094 | 6,784 | 85,444 | 175,322 | 77.53% |
+| English v1.1 | 83,094 | 6,784 | 83,804 | 173,682 | 76.81% |
+| French, German, Italian and Spanish, each revision | 81,986 | 6,784 | 4,276 | 93,046 | 41.15% |
+
+The denominator is the US report's 226,127 tracked data bytes. MAIN covers
+106,574 C bytes plus 24 SDK signature bytes. Overlays cover 22,117 C bytes
+plus an 80-byte ARENA1 switch table. Scripts cover 97,332 bytes. The
+signatures and switch table stay outside the numerator. These are lower
+bounds for reuse. The regional ByteMatch reports have their own scopes and
+already include some of these objects. Do not add the totals together.
+
+* MAIN shares 123 complete section units across all builds, including
+  animation sequences, camera tables and the sine/cosine lookup table.
+  English shares six more. The other languages leave a 32-byte zero run
+  at US `0x8010AC10` unresolved because its neighboring offsets disagree.
+* Each release shares 52 overlay units. These include 4,160 MOVIE data
+  bytes, 12 overlay ID bytes, 100 TITLE bytes, 520 mission bytes and
+  1,992 BNR bytes. MOVIE's 4,076-byte US tail includes the eight frame
+  limit bytes already verified by the regional standalone check.
+* The existing assembler reproduces 24 of 26 distinct US script containers
+  in English v1.0. AIRBASEX and CHINBOSS differ. English v1.1 also differs
+  in TRAIN and TRAIN2. All other languages share ARENA01, ARENA03 and
+  ARENA14. The audit checks all 43 placements and counts each container once.
+
+### Reproducing the data comparison
+
+Use Linux or WSL with the pinned matching tools. Supply one retail BIN per
+folder under `local/images/`. US uses `disc1` and `disc3`. PAL folder names
+follow the input directories in [versions.json](../regional/versions.json)
+with both `-d1` and `-d2` for each set, including German EDC and No EDC.
+Pass `--root` to point to a separate checkout containing `local/images/`.
+
+```sh
+python3 regional/data_carryover.py
+python3 -m unittest discover -s tests -p 'test_regional*.py'
+```
+
+The default command verifies the ledger. Use `--write` to regenerate it.
+It checks both executable copies and the standalone and embedded module
+hashes. It reads each disc's own FOG directory and compares the assembled
+scripts through their final word, excluding sector fill.
+
+MAIN sections are bounded by the reviewed code end, HMD lighting table,
+startup GP and BSS clear. Unique whole objects of at least 16 bytes anchor
+the layout. Short or repeated units need matching shifts on both sides.
+Embedded globals require unique surrounding context. The animation
+directory's last offset locates the subsequent CAS and XA data.
+Overlay positions use the build's existing load bases and reviewed offsets.
+BNR addresses are module-relative. C owners are compiled once and linked
+at each distinct placement. Only complete, unpadded sections identical to
+both the US and PAL inputs enter the ledger. A moved pointer, partial match
+or ambiguous placement gets no credit. The tool leaves source code, CI and
+published reports unchanged.
 
 ## Supplied releases and identity
 
@@ -100,9 +320,9 @@ All four standalone files are identical between discs within a release.
 The independently bounded 4,160-byte `MOVIE.OVL` initialized-data interval
 is identical in US and all nine PAL releases even though their code hashes
 differ. The first 64 initialized-data bytes of `TITLE.OVL` (the existing
-code-end anchor) differ from US in pointer words only. Bytes outside the
-reviewed intervals are otherwise unclassified:
-a changed file hash does not, by itself, prove a code, data or padding change.
+code-end anchor) differ from US in pointer words only. The shared inventory
+leaves bytes outside the reviewed intervals unclassified. The English checks
+above account for the remaining ranges in those two revisions.
 
 The mission inventory follows each disc's ISO9660 FOG directory, records every
 nonempty `.OVL` allocation, and inventories the overlay and `.BNR` blocks
@@ -167,9 +387,9 @@ nor their range comparisons add or alter any regional ByteMatch credit.
 ## Matched regional missions and BNR code
 
 Each PAL build now has 289 exact routines covering 35,872 mission OVL
-bytes and 94,280 BNR bytes. Of 11,852 reviewed overlay data bytes,
-5,704 mission bytes and 2,080 standalone bytes match C. The remaining
-4,068 bytes of MOVIE stay target-only.
+bytes and 94,280 BNR bytes. Across all builds, 5,704 mission data bytes and
+2,080 standalone data bytes match C. The English revisions also match the
+4,068-byte MOVIE tail and 10,392 additional bytes described above.
 The mission ledger in `regional/mission_matches.json` pins
 the US source body and manifest row, regional module hashes, link symbols
 and allocation hashes. Three sets of bindings cover the nine builds.
@@ -259,7 +479,10 @@ listed mission OVL and BNR scope.)
 
 ## SDK library routines per build
 
-`python regional/regional.py sdk --build <version>` places each of the 217 US PsyQ routines
+`python regional/regional.py sdk --build <version> --verify-existing` relinks the
+registered routines without modifying the regional SDK manifest. English
+versions always verify their pinned MAIN and MOVIE library placements.
+For the other builds, omitting `--verify-existing` searches for current US PsyQ routines
 (`config/sdk_functions.json`) in the regional build with the `tools/match_sdk.py` rules: the
 routine's `.text` from the original LIB object must equal the build's bytes outside relocation
 fields, relocated words keep their instruction bits, and calls between listed routines reach
@@ -267,7 +490,7 @@ their regional addresses. Results are tracked in `regional/sdk/<version>.json` (
 sizes, SHA-256 of the build's bytes) and credited in the `main_sdk` view of each regional report;
 the LIB files stay local and are never committed.
 
-Release check (all nine builds identical): PsyQ **4.4** matches **217/217** routines (64,652
+The initial release check across all nine builds found that PsyQ **4.4** matches **217/217** routines (64,652
 bytes); PsyQ 4.3 matches only 193 (54,752 bytes; it lacks the 4.4 forms of `_GPU_ResetCallback`,
 `SetDrawMode`, the `Pad*`/`_pad*` controller library, `CdRead`/`CdReadSync` and `_mcxSetRC2wait`/
 `_mcxChkRC2wait`). So the PAL builds use the same 4.4 libraries as US.

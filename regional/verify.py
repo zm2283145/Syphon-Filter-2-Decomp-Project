@@ -37,9 +37,24 @@ def rel(path):
 def compile_object(row):
     from match_shared import ASM_FLAGS, source_body, validate_asm_item
     if row["source_path"].endswith(".s"):
-        # Hand-written assembly (src/asm): assemble the tracked file as is.
-        validate_asm_item(row)
+        # English PAL can relocate reviewed operands in the US assembly.
+        if row.get("us_manifest") == "movie_sdk_asm":
+            import movie_sdk
+            owner, = movie_sdk.load(movie_sdk.ASM_MANIFEST)["functions"]
+            validate_asm_item(owner, (ROOT / movie_sdk.ASM_MANIFEST).resolve())
+            if any(row.get(k) != owner[k] for k in ("name", "source_path", "size", "scope", "target_file")):
+                raise ValueError("Unreviewed MOVIE assembly owner")
+        else:
+            validate_asm_item(row)
         text = (ROOT / row["source_path"]).read_text(encoding="utf-8")
+        if row.get("english_particle"):
+            from english import particle_source
+            text = particle_source(text)
+        if row.get("english_asm"):
+            from english import symbolic_assembly
+            text, symbols = symbolic_assembly(text)
+            if not symbols or not symbols.items() <= row["linker_symbols"].items():
+                raise ValueError(f"Wrong English assembly bindings: {row['name']}")
         key = sha(json.dumps([row["name"], text, ASM_FLAGS]).encode())[:24]
         directory = ROOT / "local/build/regional-obj" / key
         obj = directory / "function.o"
@@ -65,8 +80,20 @@ def compile_object(row):
     if compiler not in allowed:
         raise ValueError(f"Unsupported compiler: {compiler}")
     flags = row.get("assembler_flags", [])
+    extra = row.get("compiler_extra_flags", [])
+    if extra:
+        # Only the flags from this routine's tracked US owner are eligible.
+        from regional import us_functions
+        if row.get("us_manifest") == "movie_sdk_c":
+            import movie_sdk
+            owner, = [us for us in movie_sdk.load(movie_sdk.C_MANIFEST)["functions"]
+                      if us["name"] == row["name"] and us["source_path"] == row["source_path"]]
+        else:
+            owner, = [us for _, us in us_functions() if us["name"] == row["name"]]
+        if extra != owner.get("compiler_extra_flags"):
+            raise ValueError(f"Unverified compiler flags: {row['name']}")
     header = (ROOT / "include/sf/recovered.h").read_bytes()
-    key = sha(json.dumps([row["name"], body, compiler, flags]).encode() + header)[:24]
+    key = sha(json.dumps([row["name"], body, compiler, flags, extra]).encode() + header)[:24]
     directory = ROOT / "local/build/regional-obj" / key
     obj = directory / "function.o"
     if obj.exists():
@@ -79,7 +106,7 @@ def compile_object(row):
     subprocess.run(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
                     "-Iinclude", rel(c_path), "-o", rel(pp_path)], cwd=ROOT, check=True)
     subprocess.run([f"local/toolchain/{compiler}/cc1", "-quiet", "-O2", "-G8", "-mips1",
-                    "-mcpu=3000", "-msoft-float", rel(pp_path), "-o", rel(asm_path)],
+                    "-mcpu=3000", "-msoft-float", *extra, rel(pp_path), "-o", rel(asm_path)],
                    cwd=ROOT, check=True)
     tmp = directory / f"function.{tag}.o"
     with asm_path.open("rb") as assembly:
@@ -145,9 +172,18 @@ def link(version, row, obj, files):
     write_text_elf(directory / "base.elf", compiled, address, name)
     exact = (len(compiled) == row["size"] and sha(compiled) == row["target_sha256"]
              and (target is None or compiled == target))
-    if exact and row.get("scope", "main_core") != "main_core":
+    if exact and row.get("english_particle"):
+        from english import particle_view
+        particle_view(read_elf(elf_path), compiled)
+    if exact and row.get("us_manifest") == "movie_sdk_asm":
+        from match_shared import text_bytes
+        exact = text_bytes(elf_path) == compiled and symbols[0]["size"] == row["size"]
+    elif exact and row.get("scope", "main_core") != "main_core":
         from match_shared import text_bytes
         exact = overlay_extent_matches(row, symbols[0], text_bytes(elf_path), compiled)
+    elif exact and "unowned_alignment_pad" in row:
+        from match_shared import alignment_pad_ok, text_bytes
+        exact = alignment_pad_ok(text_bytes(elf_path), row["size"], row["unowned_alignment_pad"])
     if tables_at is not None and row.get("scope", "main_core") != "main_core":
         from overlay_rdata import verify_link
         if exact:
@@ -177,8 +213,9 @@ def load_files(manifest, directory):
 
 def object_key(row):
     return json.dumps([row["name"], row["source_path"], row.get("compiler"),
-                       row.get("assembler_flags", []), row.get("menu_language"),
-                       row.get("title_line_offset")])
+                       row.get("assembler_flags", []), row.get("compiler_extra_flags", []),
+                       row.get("menu_language"),
+                       row.get("title_line_offset"), row.get("english_asm"), row.get("english_particle")])
 
 
 def run(jobs, retail):
@@ -255,7 +292,18 @@ def main():
         raise SystemExit(1)
     if not args.manifest:
         from mission_matches import verify
-        verify([b for b in registry["builds"] if b["version"] in results], args.retail, ROOT / args.images)
+        selected = [b for b in registry["builds"] if b["version"] in results]
+        verify(selected, args.retail, ROOT / args.images)
+        import english
+        import english_data
+        for build in selected:
+            if build["id"] in english.BUILDS:
+                inventory = json.loads((HERE / "overlay_inventory.json").read_text(encoding="utf-8"))
+                english_data.verify(build, inventory, args.retail)
+                import english_overlays
+                english_overlays.verify(build, inventory, args.retail, ROOT / args.images)
+                import english_main
+                english_main.verify(build, inventory, args.retail, ROOT / args.images)
 
 
 if __name__ == "__main__":

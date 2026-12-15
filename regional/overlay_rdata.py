@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 # Switches live in the read-only prefix. Double switches are separately
 # eight-byte aligned. iCardCheckError's US hash includes the last fill word.
 LAYOUTS = {
+    "MemCardAcceptCallback": ("MOVIE", 204, ()),
     "iMenuDoController": ("MENU", 60, ()),
     "iExecuteMain": ("MENU", 28, ()),
     "menu_01C34": ("MENU", 20, ()),
@@ -41,6 +42,9 @@ def validate_layout(manifest, scope):
     """Pin each table to the declared module, before all code and disjoint from other tables."""
     us = json.loads((HERE.parent / "config/overlay_functions.json").read_text(encoding="utf-8"))
     originals = {r["name"]: r for r in us["functions"]}
+    if any(row["name"] == "MemCardAcceptCallback" for row in manifest["functions"]):
+        sdk = json.loads((HERE.parent / "config/movie_sdk_c.json").read_text(encoding="utf-8"))
+        originals.update({r["name"]: r for r in sdk["functions"]})
     regions = {}
     for row in manifest["functions"]:
         name = row["name"]

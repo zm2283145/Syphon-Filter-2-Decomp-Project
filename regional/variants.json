@@ -8,6 +8,16 @@
      "builds": ["pal-e-1.0", "pal-e-1.1", "pal-f-1.0", "pal-f-1.1", "pal-g", "pal-i-1.0", "pal-i-1.1", "pal-s-1.0", "pal-s-1.1"],
      "extra_symbols": {"gPalMovieScreenLines": [6, 0]}},
     {"name": "EGSListInit", "source_path": "regional/src/pal_display.c", "size": 156,
-     "builds": ["pal-e-1.0", "pal-e-1.1", "pal-f-1.0", "pal-f-1.1", "pal-g", "pal-i-1.0", "pal-i-1.1", "pal-s-1.0", "pal-s-1.1"]}
+     "builds": ["pal-e-1.0", "pal-e-1.1", "pal-f-1.0", "pal-f-1.1", "pal-g", "pal-i-1.0", "pal-i-1.1", "pal-s-1.0", "pal-s-1.1"]},
+    {"name": "main", "source_path": "regional/src/pal_english.c", "size": 220, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "SysInit", "source_path": "regional/src/pal_english.c", "size": 712, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "SysStopMovie", "source_path": "regional/src/pal_english.c", "size": 596, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "EGSDisplayDraw", "source_path": "regional/src/pal_english.c", "size": 1348, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "EGSDisplaySortScreenOverlay", "source_path": "regional/src/pal_english.c", "size": 264, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "InterfaceSetClientRegion", "source_path": "regional/src/pal_english.c", "size": 308, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "ParticleDisplayPolyFlat4", "source_path": "regional/src/pal_english.c", "size": 1492, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "iAnimateMenu", "source_path": "regional/src/pal_english.c", "size": 2224, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "CheckStreamRequests", "source_path": "regional/src/pal_english.c", "size": 1200, "builds": ["pal-e-1.0", "pal-e-1.1"]},
+    {"name": "iInterfaceDoScope", "source_path": "regional/src/pal_english.c", "size": 1156, "builds": ["pal-e-1.1"]}
   ]
 }

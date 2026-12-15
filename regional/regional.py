@@ -1,9 +1,8 @@
 """Per-build ByteMatch tracking for the other SF2 retail releases.
 
-Every tracked regional build reuses the authored C under src/ unchanged. A
-published US routine is credited to a regional build only after the same C is
-compiled and linked at that build's own address (with that build's own
-linker-symbol values) and its bytes equal that build's executable or overlay.
+Each regional build shares US C and assembly where possible and uses
+regional variants for code differences. Only bytes reproduced at each
+build's address with its symbols count toward the regional report.
 
   python regional/regional.py derive  --build pal-e-1.0   # local inputs
   python regional/regional.py report  --build pal-e-1.0   # local inputs
@@ -175,7 +174,8 @@ def derive_rdata(row, us_words, us_addr, us_gp, rg_words, rg_addr, rg_gp, us_pay
 
 
 def derive(build, exe_override=None, only=None):
-    import menu_variants, title_variants
+    import english, menu_variants, title_variants
+    english_build = build["id"] in english.BUILDS
     directory = input_dir(build, exe_override)
     rg_raw = (directory / build["executable"]).read_bytes()
     us_raw = US_EXE.read_bytes()
@@ -204,9 +204,17 @@ def derive(build, exe_override=None, only=None):
         size, address = row["size"], int(row["address"], 16)
         miss = {"name": name, "us_address": row["address"], "size": size,
                 "manifest": manifest, "scope": scope}
+        if name == "ParticleUpdateGlass":
+            # 80-byte head, 96-byte runtime slot, 16-byte return path.
+            # English uses the reviewed split allocation retained by cmd_derive.
+            missing.append({**miss, "status": "mixed_code_and_runtime_storage"})
+            continue
         if scope == "main_core":
             pattern = usw[(address - LOAD) // 4:(address - LOAD + size) // 4]
             hit, count = locate(main_index, pattern, expected(address), LOAD)
+            if count > 1 and LOAD + 4 * hit != expected(address):
+                missing.append({**miss, "status": "ambiguous_main_entry"})
+                continue
             if hit is not None:
                 new_address = LOAD + 4 * hit
                 target = rg_payload[4 * hit:4 * hit + size]
@@ -223,7 +231,8 @@ def derive(build, exe_override=None, only=None):
                 hit = title_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
                 lo, hi = title_variants.SPANS[name]
                 size, count = hi - lo, 1
-            elif scope == "menu_overlay" and name in menu_variants.OWNERS:
+            elif scope == "menu_overlay" and (name in menu_variants.OWNERS
+                                               or (english_build and name in english.MENU)):
                 hit = menu_variants.locate(name, offset, anchors.get(file, []), overlay_raw[file], bases.get(file))
                 count = 1
             else:
@@ -272,6 +281,9 @@ def derive(build, exe_override=None, only=None):
             elif name in menu_variants.VARIANTS:
                 new.update(source_path=menu_variants.SOURCE, regional_variant=True,
                            menu_language=menu_variants.LANGUAGES[build["executable"]])
+        if english_build and name in english.MENU:
+            new.update(source_path=english.SOURCE, regional_variant=True,
+                       address_role=f"English MENU base 0x{bases[file]:08X} from internal jumps")
         if count > 1:
             new["masked_candidates"] = count
         if scope != "main_core":
@@ -279,6 +291,9 @@ def derive(build, exe_override=None, only=None):
             new["target_file_sha256"] = sha(overlay_raw[file])
         candidates.append(new)
     add_variants(build, rg_payload, usw, us_gp, rg_gp, expected, candidates, missing, only)
+    if english_build:
+        for row in candidates:
+            english.bind(row)
     # Identical tiny routines can match elsewhere; never credit overlapping spans.
     spans = {}
     for row in candidates:
@@ -307,7 +322,15 @@ def add_variants(build, rg_payload, usw, us_gp, rg_gp, expected, candidates, mis
         return
     us_rows = {row["name"]: (manifest, row) for manifest, row in us_functions()}
     _, us_payload = exe_payload(US_EXE.read_bytes())
-    for variant in load_json(path)["variants"]:
+    import english
+    variants = load_json(path)["variants"]
+    # snd_MakeVolumes reuses a register for the second pan-table access.
+    # Try the established entry and bind it to the independently matched table.
+    if build["id"] in english.BUILDS:
+        sound = us_rows["snd_MakeVolumes"][1]
+        variants.append(dict(name=sound["name"], size=sound["size"], builds=english.BUILDS,
+                             source_path=sound["source_path"]))
+    for variant in variants:
         name = variant["name"]
         if build["id"] not in variant["builds"] or (only and name not in only):
             continue
@@ -340,14 +363,17 @@ def add_variants(build, rg_payload, usw, us_gp, rg_gp, expected, candidates, mis
         new.update({"address": f"0x{address:08X}", "size": size, "target_sha256": sha(target),
                     "source_path": variant["source_path"], "linker_symbols": symbols,
                     "us_manifest": manifest, "us_address": row["address"],
-                    "regional_variant": True, **tables})
+                    **tables})
+        if variant["source_path"] != row["source_path"]:
+            new["regional_variant"] = True
         candidates[:] = [c for c in candidates if c["name"] != name]
         missing[:] = [m for m in missing if m["name"] != name]
         candidates.append(new)
 
 
 def run_match(manifest, directory, version):
-    directory = Path(directory).resolve().relative_to(ROOT.resolve()).as_posix()
+    # Keep checkout-relative paths for Windows -> WSL, including linked inputs.
+    directory = Path(directory).absolute().relative_to(ROOT).as_posix()
     subprocess.run([sys.executable, "regional/verify.py", "--manifest",
                     manifest.relative_to(ROOT).as_posix(), "--input", directory,
                     "--version", version, "--retail"], cwd=ROOT, check=True)
@@ -363,22 +389,52 @@ def cmd_derive(args):
     build = build_entry(args.build)
     directory = input_dir(build, args.input)
     only = set(args.only or []) or None
+    path = manifest_path(build)
+    old = load_json(path) if path.exists() else {"functions": [], "not_verified": []}
+    if args.remaining:
+        done = {row["name"] for row in old["functions"]}
+        only = {row["name"] for _, row in us_functions()} - done
+        if not only:
+            return
+    # These English layouts have no same-size US search pattern, or no
+    # corresponding US game entry. Rebuild their reviewed placements too.
+    import english
+    pinned = []
+    if build["id"] in english.BUILDS:
+        pinned = [row for row in old["functions"] if (only is None or row["name"] in only)
+                  and (row.get("english_particle") or row.get("us_manifest") in ("movie_sdk_c", "movie_sdk_asm")
+                       or row["source_path"] in ("regional/src/pal_english_game.c", "regional/src/pal_timing.c"))]
     candidates, missing = derive(build, args.input, only)
+    if pinned:
+        names = {row["name"] for row in pinned}
+        candidates = [row for row in candidates if row["name"] not in names] + pinned
+        missing = [row for row in missing if row["name"] not in names]
     scratch = ROOT / "local/regional" / f"{build['version']}.json"
     dump_json(scratch, {"version": build["version"], "executable": build["executable"],
                         "target_executable_sha256": build["executable_sha256"],
                         "functions": candidates})
-    result = run_match(scratch, directory, build["version"])
+    result = run_match(scratch, directory, build["version"]) if candidates else {"functions": []}
     exact = {row["name"] for row in result["functions"] if row["exact"]}
     sizes = {row["name"]: row["compiled_size"] for row in result["functions"]}
     verified = [row for row in candidates if row["name"] in exact]
+    if any(row["name"] not in exact for row in pinned):
+        raise SystemExit("A reviewed English allocation failed to rebuild")
     changed = [{"name": row["name"], "us_address": row["us_address"], "size": row["size"],
                 "manifest": row["us_manifest"], "scope": row.get("scope", "main_core"),
                 "address": row["address"], "compiled_size": sizes.get(row["name"]),
                 "status": "same_c_not_exact_at_regional_address"}
                for row in candidates if row["name"] not in exact]
-    path = manifest_path(build)
-    old = load_json(path) if path.exists() else {"functions": [], "not_verified": []}
+    if args.remaining:
+        # Preserve US provenance through us_manifest/us_address. US-only
+        # prototype contexts and call-site addresses do not describe PAL.
+        fields = set("""name scope address size source_path compiler compiler_extra_flags
+            assembler_flags linker_symbols absolute_symbols absolute_symbol_evidence
+            unowned_alignment_pad target_sha256 target_file target_file_offset
+            target_file_sha256 address_role us_manifest us_address masked_candidates
+            hand_written_assembly hand_written_evidence english_asm regional_variant
+            rdata_address rdata_sha256 us_rdata_address rdata_file_offset rdata_size
+            menu_language title_line_offset""".split())
+        verified = [{k: v for k, v in row.items() if k in fields} for row in verified]
     touched = {row["name"] for row in candidates} | {row["name"] for row in missing}
     if only is None:
         keep_v, keep_n = [], []
@@ -387,12 +443,14 @@ def cmd_derive(args):
         keep_n = [r for r in old["not_verified"] if r["name"] not in touched]
     verified = sorted(keep_v + verified, key=order)
     not_verified = sorted(keep_n + missing + changed, key=order)
-    dump_json(path, {"version": build["version"], "executable": build["executable"],
-                     "target_executable_sha256": build["executable_sha256"],
-                     "method": ("Same tracked C as the US manifests, compiled with the pinned "
-                                "toolchain, linked at this build's address with this build's "
-                                "symbol values and compared byte-for-byte with this build."),
-                     "functions": verified, "not_verified": not_verified})
+    updated = dict(version=build["version"], executable=build["executable"],
+                   target_executable_sha256=build["executable_sha256"],
+                   method=("Tracked US and regional C and assembly linked with this build's "
+                           "symbols and compared byte-for-byte with retail."),
+                   functions=verified, not_verified=not_verified)
+    # Include retained rows and SDK allocations in the overlap check.
+    planned_units(build, updated)
+    dump_json(path, updated)
     print(f"{build['version']}: {len(verified)} verified in total; this run "
           f"{len(exact)} exact, {len(changed)} same-C nonmatching, {len(missing)} not located")
 
@@ -426,15 +484,18 @@ def partition(functions, start, end, entries, prefix, excluded=()):
                       "symbols": [{"name": f"Unknown_{a:08X}", "offset": a - lo, "size": b - a}
                                   for a, b in zip(points, points[1:] + [hi])]})
     for f in sorted(functions, key=lambda r: r["start"]):
-        if any(max(low, f["start"]) < min(high, f["start"] + f["size"]) for low, high in excluded):
+        overlaps = [(lo, hi) for lo, hi in excluded
+                    if max(lo, f["start"]) < min(hi, f["start"] + f.get("allocation_size", f["size"]))]
+        expected = [(f["start"] + 80, f["start"] + 176)] if "allocation_size" in f else []
+        if overlaps != expected:
             raise ValueError(f"Function {f['name']} lies in an excluded non-code range")
-        if f["start"] < cursor or f["start"] + f["size"] > end:
+        if f["start"] < cursor or f["start"] + f.get("allocation_size", f["size"]) > end:
             raise ValueError(f"Overlapping or out-of-scope function {f['name']}")
         if cursor < f["start"]:
             gap(cursor, f["start"])
         units.append({**f, "recovered": True,
                       "symbols": [{"name": f["name"], "offset": 0, "size": f["size"]}]})
-        cursor = f["start"] + f["size"]
+        cursor = f["start"] + f.get("allocation_size", f["size"])
     if cursor < end:
         gap(cursor, end)
     return units
@@ -472,6 +533,17 @@ def planned_units(build, manifest):
     main = [{"name": r["name"], "start": int(r["address"], 16), "size": r["size"],
              "source_path": r["source_path"]}
             for r in manifest["functions"] if r.get("scope", "main_core") == "main_core"]
+    import english
+    for unit in main:
+        if unit["name"] == english.PARTICLE:
+            owner, = (r for r in manifest["functions"] if r["name"] == english.PARTICLE)
+            if (build["id"] not in english.BUILDS or not owner.get("english_particle")
+                    or owner["target_sha256"] != english.PARTICLE_SHA
+                    or unit["source_path"] != "src/asm/particle_update_glass.s"
+                    or unit["start"] != english.PARTICLE_ADDRESS or unit["size"] != 192
+                    or english.SLOT not in main_exclusions(scope)):
+                raise ValueError("Unverified particle storage projection")
+            unit.update(size=96, allocation_size=192)
     sdk = sdk_manifest(build)
     if sdk:
         source = sdk_path(build).relative_to(ROOT).as_posix()
@@ -486,8 +558,13 @@ def planned_units(build, manifest):
         funcs = [{"name": r["name"], "start": int(r["target_file_offset"], 16),
                   "size": r["size"], "source_path": r["source_path"]}
                  for r in manifest["functions"] if r.get("scope") == f"{name.lower()}_overlay"]
+        if name == "MOVIE" and sdk:
+            funcs.extend({"name": r["name"], "start": int(r["target_file_offset"], 16),
+                          "size": r["size"], "source_path": source, "sdk": True}
+                         for r in sdk.get("movie", []))
+        fill = [(int(lo, 16), int(hi, 16)) for lo, hi in ov.get("alignment_fill", [])]
         units += [{**u, "category": f"overlay_{name.lower()}"} for u in partition(
-            funcs, int(ov["code_start"], 16), int(ov["code_end"], 16), [], f"{name}_")]
+            funcs, int(ov["code_start"], 16), int(ov["code_end"], 16), [], f"{name}_", fill)]
     return units
 
 
@@ -535,34 +612,77 @@ def provenance(build, manifest_bytes, report_bytes, manifest, *, include_overlay
     import menu_variants
     if menu_variants.validate_manifest(manifest):
         result["menu_layout_sha256"] = sha(menu_variants.HEADER.read_text(encoding="utf-8").encode("utf-8"))
+    if any(row.get("english_asm") for row in manifest["functions"]):
+        result["english_asm_sha256"] = sha((HERE / "english.py").read_text(encoding="utf-8").encode())
+    if (sdk_manifest(build) or {}).get("movie"):
+        result["english_sdk_sha256"] = sha((HERE / "english_sdk.py").read_text(encoding="utf-8").encode())
     if include_overlay:
         import mission_matches
         inventory = overlay_inventory(build)
         result["overlay_scope"] = overlay_report.provenance(inventory, build["version"])
+        import english
+        if build["id"] in english.BUILDS:
+            import english_data
+            result["overlay_scope"]["movie_tail"] = english_data.binding(build, inventory)
+            import english_overlays
+            english_overlays.provenance(build, inventory, result["overlay_scope"])
+            import english_main
+            result["english_main"] = english_main.binding(build, *english_main.layout(build))
         result["overlay_scope"]["mission_matches"] = mission_matches.binding(
             build, inventory, mission_matches.full_rows(build, inventory))
     return result
 
 
-def base_report(report):
+def base_report(report, build, manifest):
     import overlay_report
 
     scope_ids = {row["id"] for row in overlay_report.CATEGORIES}
     units = [u for u in report["units"] if not u["name"].startswith(overlay_report.PREFIX)]
-    categories = [c for c in report["categories"] if c["id"] not in scope_ids]
-    return {**report, "units": units, "categories": categories, "measures": overlay_report.measures(units)}
+    import english
+    if build["id"] in english.BUILDS:
+        import english_main
+        units = [u for u in units if not u["name"].startswith(english_main.PREFIX)]
+        # Reconstruct the ordinary objdiff view from the unit plan. Reapplying
+        # the regional projection below must reproduce every category and unit.
+        import english_overlays
+        plan = planned_units(build, manifest)
+        base = [english_overlays.assign(u, membership(p)) for u, p in zip(units, plan, strict=True)]
+        return english_overlays.summarize(report, base, categories())
+    views = [c for c in report["categories"] if c["id"] not in scope_ids]
+    return {**report, "units": units, "categories": views, "measures": overlay_report.measures(units)}
+
+
+def movie_tail(build, inventory, *, retail):
+    import english
+    if build["id"] in english.BUILDS:
+        import english_data
+        return english_data.accepted(build, inventory, retail)
+    return None
+
+
+def project_report(report, build, inventory, manifest, matched, *, retail):
+    import english
+    import overlay_report
+    tail = movie_tail(build, inventory, retail=retail)
+    result = overlay_report.project(report, inventory, build["version"], matched, movie_tail=tail)
+    if build["id"] in english.BUILDS:
+        import english_overlays
+        import english_main
+        overlays = english_overlays.project(result, build, inventory, manifest, retail=retail)
+        return english_main.project(overlays, build, retail=retail)
+    return result
 
 
 def validate_report(report, build, manifest, *, include_overlay=True):
     import overlay_report
 
     if include_overlay:
-        ordinary = base_report(report)
+        ordinary = base_report(report, build, manifest)
         import mission_matches
         inventory = overlay_inventory(build)
         matched = mission_matches.expected(mission_matches.full_rows(build, inventory))
-        if report != overlay_report.project(ordinary, inventory, build["version"], matched):
-            raise ValueError(f"{build['version']}: report differs from the reviewed overlay scope")
+        if report != project_report(ordinary, build, inventory, manifest, matched, retail=False):
+            raise ValueError(f"{build['version']}: report differs from the reviewed regional scope")
         report = ordinary
     plan = planned_units(build, manifest)
     units = report.get("units", [])
@@ -611,9 +731,10 @@ def cmd_report(args):
         report_bytes = (folder / "report.json").read_bytes().replace(b"\r\n", b"\n")
         actual = load_json(folder / "provenance.json")
         actual.pop("overlay_scope", None)
+        actual.pop("english_main", None)
         if actual != provenance(build, path.read_bytes(), report_bytes, manifest, include_overlay=False):
             raise SystemExit(f"{build['version']}: existing report provenance differs; run report --rebuild")
-        write_report(base_report(json.loads(report_bytes)), build, path, manifest)
+        write_report(base_report(json.loads(report_bytes), build, manifest), build, path, manifest)
         return
     exe = directory / build["executable"]
     raw = exe.read_bytes()
@@ -637,6 +758,12 @@ def cmd_report(args):
         if (sha(data) != ov["file_sha256"]
                 or sha(data[int(ov["code_start"], 16):int(ov["code_end"], 16)]) != ov["code_sha256"]):
             raise SystemExit(f"Regional {name}.OVL fingerprint differs")
+        for lo, hi in ov.get("alignment_fill", []):
+            a, z = int(lo, 16), int(hi, 16)
+            if (not int(ov["code_start"], 16) + 8 <= a < z <= int(ov["code_end"], 16)
+                    or z - a not in (4, 8, 12) or (0x80142384 + z) % 16
+                    or data[a:z] != bytes(z-a) or data[a-8:a-4] != bytes.fromhex("0800e003")):
+                raise SystemExit(f"Invalid {name} alignment at {lo}")
         overlays[name] = data
     # Every credited unit's last linked base.elf is re-compared with the
     # build's own bytes below; --rebuild relinks everything first.
@@ -667,6 +794,20 @@ def cmd_report(args):
         row = {"name": unit["name"]}
         if unit["recovered"]:
             folder = ROOT / "local/build" / (path.stem + ("_sdk" if unit.get("sdk") else "")) / unit_dir(unit["name"])
+            if "allocation_size" in unit:
+                import english
+                from elf32 import read_elf
+                offset = unit["start"] - LOAD
+                allocation = payload[offset:offset + unit["allocation_size"]]
+                code = english.particle_view(read_elf(folder / "function.elf"), allocation)
+                for side in ("base", "target"):
+                    if function_bytes(folder / (side + ".elf"), unit["name"]) != allocation:
+                        raise SystemExit("Stale particle assembly")
+                folder = output / "particle"
+                folder.mkdir()
+                target = allocation[:80] + allocation[176:]
+                write_text_elf(folder / "target.elf", target, unit["start"], unit["name"])
+                write_text_elf(folder / "base.elf", code, unit["start"], unit["name"])
             if (function_bytes(folder / "target.elf", unit["name"]) != target
                     or function_bytes(folder / "base.elf", unit["name"]) != target):
                 raise SystemExit(f"Stale or nonmatching build: {unit['name']}")
@@ -696,7 +837,7 @@ def write_report(report, build, path, manifest):
     import mission_matches
     inventory = overlay_inventory(build)
     matched = mission_matches.accepted(build, inventory, retail=True)
-    report = overlay_report.project(report, inventory, build["version"], matched)
+    report = project_report(report, build, inventory, manifest, matched, retail=True)
     validate_report(report, build, manifest)
     report_bytes = (json.dumps(report, indent=2) + "\n").encode("utf-8")
     folder = HERE / "progress" / build["version"]
@@ -728,6 +869,51 @@ def cmd_sdk(args):
         raise SystemExit("Regional executable fingerprint differs from the registry")
     lib = Path(args.lib or os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/psx/lib"))
     table = match_sdk.library_routines(lib)
+
+    def write_pair(row, address, linked):
+        folder = ROOT / "local/build" / f"{build['version']}_sdk" / unit_dir(row["name"])
+        folder.mkdir(parents=True, exist_ok=True)
+        write_text_elf(folder / "target.elf", linked, address, row["name"])
+        write_text_elf(folder / "base.elf", linked, address, row["name"])
+
+    if args.verify_existing or (sdk_manifest(build) or {}).get("movie"):
+        pinned = sdk_manifest(build)
+        if not pinned or pinned["psyq_release"] != args.release:
+            raise SystemExit("Missing regional SDK manifest or different PsyQ release")
+        rows = pinned["functions"]
+        addresses = {r["symbol"]: int(r["address"], 16) for r in rows}
+        if pinned.get("movie"):
+            import english_sdk
+            modules = english_sdk.load_modules(lib)
+            addresses.update({r["name"]: int(r["address"], 16)
+                              for r in load_json(manifest_path(build))["functions"]
+                              if r.get("scope", "main_core") == "main_core"})
+            movie = (exe.parent / "BIN/MOVIE.OVL").read_bytes()
+            if sha(movie) != build["scope"]["overlays"]["MOVIE"]["file_sha256"]:
+                raise SystemExit("Wrong MOVIE build")
+            blobs = english_sdk.movie_link(modules, addresses, movie)
+            for row in pinned["movie"]:
+                linked = blobs.pop(row["symbol"])
+                offset = int(row["target_file_offset"], 16)
+                if (len(linked) != row["size"] or sha(linked) != row["target_sha256"]
+                        or movie[offset:offset + len(linked)] != linked):
+                    raise SystemExit(f"MOVIE SDK fingerprint changed for {row['name']}")
+                write_pair(row, english_sdk.MOVIE_BASE + offset, linked)
+            if blobs:
+                raise SystemExit("Missing MOVIE SDK allocations")
+            print(f"{build['version']}: verified {len(pinned['movie'])} MOVIE SDK routines")
+        for row in rows:
+            if row["symbol"] in (".text", ".text.prefix") and pinned.get("movie"):
+                linked = english_sdk.private_main(row, modules, image, addresses)
+            else:
+                routine = table[row["library"], row["module"], row["symbol"]]
+                linked = match_sdk.link(row, routine, image, addresses)
+            if sha(linked) != row["target_sha256"]:
+                raise SystemExit(f"SDK fingerprint changed for {row['name']}")
+            write_pair(row, int(row["address"], 16), linked)
+        print(f"{build['version']}: verified {len(rows)} existing SDK routines")
+        return
+
     us_rows = load_json(ROOT / "config/sdk_functions.json")["functions"]
     scope = build["scope"]["main"]
     start, end = int(scope["start"], 16), int(scope["end"], 16)
@@ -771,10 +957,7 @@ def cmd_sdk(args):
                      "module": row["module"], "address": f"0x{address:08X}",
                      "size": row["size"], "target_sha256": hashlib.sha256(linked).hexdigest(),
                      "us_address": row["address"]})
-        folder = ROOT / "local/build" / f"{build['version']}_sdk" / unit_dir(row["name"])
-        folder.mkdir(parents=True, exist_ok=True)
-        write_text_elf(folder / "target.elf", linked, address, row["name"])
-        write_text_elf(folder / "base.elf", linked, address, row["name"])
+        write_pair(row, address, linked)
     rows.sort(key=lambda r: int(r["address"], 16))
     dump_json(sdk_path(build), {
         "version": build["version"], "target_executable_sha256": build["executable_sha256"],
@@ -906,6 +1089,8 @@ def main():
     p.add_argument("--input", help="extracted directory (default: registry default_input)")
     p.add_argument("--lib", help="PsyQ psx/lib directory (default: SF_PSYQ_LIB or ../../sdk/4.4/psx/lib)")
     p.add_argument("--release", default="4.4")
+    p.add_argument("--verify-existing", action="store_true",
+                   help="relink the registered regional SDK entries without updating scope")
     for name in ("derive", "report"):
         p = sub.add_parser(name)
         p.add_argument("--build", required=True)
@@ -917,8 +1102,11 @@ def main():
             report_mode.add_argument("--extend-scope", action="store_true",
                                      help="apply the authenticated overlay inventory to a proven report")
         if name == "derive":
-            p.add_argument("--only", action="append",
-                           help="re-check only these US function names (incremental)")
+            mode = p.add_mutually_exclusive_group()
+            mode.add_argument("--only", action="append",
+                              help="re-check only these US function names (incremental)")
+            mode.add_argument("--remaining", action="store_true",
+                              help="try all US routines absent from the current verified set")
     args = parser.parse_args()
     if args.ci:
         cmd_ci(args)

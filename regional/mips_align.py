@@ -106,21 +106,27 @@ class Index:
 
     def __init__(self, ws):
         self.ws = ws
-        self.mw = None
+        self.positions = {}
 
     def find(self, pattern_words):
         pm = masks(pattern_words)
         key = [w & m for w, m in zip(pattern_words, pm)]
         n = len(key)
         hits = []
-        first = next((k for k in range(n) if pm[k] == 0xFFFFFFFF), 0)
         ws = self.ws
-        target = key[first]
-        fm = pm[first]
-        for i in range(first, len(ws) - n + first + 1):
-            if ws[i] & fm != target:
-                continue
-            start = i - first
+        # A fully constrained word must occur verbatim. Use the rarest
+        # such word to shortlist starts, then apply both original checks.
+        fixed = [k for k, mask in enumerate(pm) if mask == 0xFFFFFFFF]
+        if fixed:
+            if not self.positions:
+                for i, word in enumerate(ws):
+                    self.positions.setdefault(word, []).append(i)
+            pivot = min(fixed, key=lambda k: len(self.positions.get(key[k], ())))
+            starts = (i - pivot for i in self.positions.get(key[pivot], ())
+                      if pivot <= i <= len(ws) - n + pivot)
+        else:
+            starts = range(len(ws) - n + 1)
+        for start in starts:
             seg = ws[start:start + n]
             if all(s & m == k for s, m, k in zip(seg, pm, key)):
                 # confirm both sides mask identically (LUI pairing intact)

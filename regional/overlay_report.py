@@ -131,7 +131,7 @@ def measures(units):
     return totals
 
 
-def project(report, inventory, version, matched=None):
+def project(report, inventory, version, matched=None, *, movie_tail=None):
     units, _ = plan(inventory, version)
     projected = list(matched or [])
     initialized = set()
@@ -139,6 +139,16 @@ def project(report, inventory, version, matched=None):
         digest = group["builds"][version]
         for span in group["payloads"][digest].get("initialized_objects", []):
             initialized.add((digest, span["start"]))
+    if movie_tail is not None:
+        group = inventory["standalone"]["BIN/MOVIE.OVL"]
+        digest = group["builds"][version]
+        tail = group["payloads"][digest]["confirmed_data"]
+        if (matched is None or movie_tail["name"] != PREFIX + "MovieSdkData"
+                or int(movie_tail["measures"]["matched_data"]) != tail["size"]
+                or (digest, tail["start"]) in initialized):
+            raise ValueError("Invalid MOVIE tail projection")
+        initialized.add((digest, tail["start"]))
+        projected.append(movie_tail)
     if matched is not None:
         expected = sum(size for (kind, key, section, offset), (size, _) in units.items()
                        if section == "data" and (kind == "mission" or (key, offset) in initialized))

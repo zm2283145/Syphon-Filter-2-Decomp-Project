@@ -1897,11 +1897,218 @@
     ],
     "exclusions": [
       {
+        "start": "0x8001122C",
+        "end": "0x8001125C",
+        "size": 48,
+        "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+        "us_start": "0x8001122C",
+        "content": "_patch1Array, 12 zero words of runtime storage.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x8001122C in length and SHA-256. Between EGSDeviceProtectReturn and _Patch1. No direct call enters this range."
+      },
+      {
+        "start": "0x8001D1A8",
+        "end": "0x8001D1B4",
+        "size": 12,
+        "sha256": "a87766fdf41017cd1520286626051e0bdedbe1b988a10a2a0643f1e8dbf728f1",
+        "us_start": "0x8001D170",
+        "content": "Initialized display globals gFlashIntensity, gAmbientLight and gCollidePolys",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x8001D170 in length and SHA-256. Between SortEMDs and EGSDisplaySetupGTENoLight. No direct call enters this range."
+      },
+      {
+        "start": "0x80076114",
+        "end": "0x80076174",
+        "size": 96,
+        "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+        "us_start": "0x80076044",
+        "content": "ParticleTransformWorldToScreen runtime slot inside ParticleUpdateGlass.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80076044 in length and SHA-256. The linked object has a 96-byte storage symbol at +80 and resumes code at 0x80076174."
+      },
+      {
+        "start": "0x80099850",
+        "end": "0x80099858",
+        "size": 8,
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "us_start": "0x80099780",
+        "content": "Writable LOS globals gTestHit and gTestRay",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80099780 in length and SHA-256. Between gLOSFace and LOSRotBoxV. No direct call enters this range."
+      },
+      {
+        "start": "0x800BE2E0",
+        "end": "0x800BE460",
+        "size": 384,
+        "sha256": "98417c6f4c8ee55f2586ead71b0c67586f64ba0b3018fd8ee69e5861ac8c07ca",
+        "us_start": "0x800BE254",
+        "content": "_nrm_dat vector normalization lookup table.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800BE254 in length and SHA-256. Between EdgeGobjGetUpdatedJumpUpGrabEdge and EGSLensFlareAddLightSourceToCamera. No direct call enters this range."
+      },
+      {
         "start": "0x800C347C",
         "end": "0x800EFCF8",
         "size": 182396,
         "sha256": "b3aa5c587ae6b62e5fe9e1957d8f545f9ded5d56b46f0297b527ad0de9dd248f",
         "content": "Embedded player-animation HOG (stamp 0x3888AF5B, 166 blocks) plus alignment; same layout and size as US 0x800C33F0-0x800EFC6C (config/main_code_exclusions.json), bounded by the preceding jr ra and the first PsyQ routine."
+      },
+      {
+        "start": "0x800F0D9C",
+        "end": "0x800F0DA8",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x800F0D10",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800F0D10 in length and SHA-256. Between GsDrawOt and GsSortBoxFill. No direct call enters this range."
+      },
+      {
+        "start": "0x800F4278",
+        "end": "0x800F427C",
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "us_start": "0x800F41EC",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800F41EC in length and SHA-256. Between AddPrim and rand. No direct call enters this range."
+      },
+      {
+        "start": "0x800F4928",
+        "end": "0x800F492C",
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "us_start": "0x800F489C",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800F489C in length and SHA-256. Between GetTPage and GsSetFogParam. No direct call enters this range."
+      },
+      {
+        "start": "0x800F629C",
+        "end": "0x800F62A0",
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "us_start": "0x800F6210",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800F6210 in length and SHA-256. Between CdDataSync and SetRCnt. No direct call enters this range."
+      },
+      {
+        "start": "0x800F6400",
+        "end": "0x800F640C",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x800F6238",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800F6238 in length and SHA-256. Between GetVideoMode and GsInit3D. No direct call enters this range."
+      },
+      {
+        "start": "0x800F85B4",
+        "end": "0x800F85C0",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x800F83EC",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800F83EC in length and SHA-256. Between CdPosToInt and ApplyMatrixSV. No direct call enters this range."
+      },
+      {
+        "start": "0x800FF278",
+        "end": "0x800FF284",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x800FF0B0",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x800FF0B0 in length and SHA-256. Between CdGetDiskType and bcmp. No direct call enters this range."
+      },
+      {
+        "start": "0x80100F5C",
+        "end": "0x80100F68",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x80100D94",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80100D94 in length and SHA-256. Between TransMatrix and RotTransPers4. No direct call enters this range."
+      },
+      {
+        "start": "0x80101140",
+        "end": "0x80101148",
+        "size": 8,
+        "sha256": "78158a20c3c5d9d0c59d63f044fe043c552b974d1cd9f7f4d86d2039e14feca0",
+        "us_start": "0x80100F78",
+        "content": "SDK metadata before the exported entry point.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80100F78 in length and SHA-256. Between startIntrVSync and puts. No direct call enters this range."
+      },
+      {
+        "start": "0x80101440",
+        "end": "0x80101448",
+        "size": 8,
+        "sha256": "ba6895de8d2cd7bb4a55485aa1d7f7a75af84046597371e928d5864f23051421",
+        "us_start": "0x80101278",
+        "content": "SDK metadata before the exported entry point.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80101278 in length and SHA-256. Between startIntrDMA and _96_remove. No direct call enters this range."
+      },
+      {
+        "start": "0x801047A0",
+        "end": "0x801047A8",
+        "size": 8,
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "us_start": "0x801045D8",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x801045D8 in length and SHA-256. Between CD_set_test_parmnum and DeliverEvent. No direct call enters this range."
+      },
+      {
+        "start": "0x80104FCC",
+        "end": "0x80104FD4",
+        "size": 8,
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "us_start": "0x80104E04",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80104E04 in length and SHA-256. Between SpuSetCommonCDVolume and snd_InitEventEngine. No direct call enters this range."
+      },
+      {
+        "start": "0x80105A3C",
+        "end": "0x80105A40",
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "us_start": "0x80105978",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80105978 in length and SHA-256. Between SpuSetCommonMasterVolume and SpuSetTransferStartAddr. No direct call enters this range."
+      },
+      {
+        "start": "0x80105AC4",
+        "end": "0x80105AD0",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x80105A00",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80105A00 in length and SHA-256. Between SpuSetTransferCallback and SpuWritePartly. No direct call enters this range."
+      },
+      {
+        "start": "0x80105D44",
+        "end": "0x80105D50",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x80105C80",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80105C80 in length and SHA-256. Between SpuSetReverbVoice and SpuSetVoiceAttr. No direct call enters this range."
+      },
+      {
+        "start": "0x80106B28",
+        "end": "0x80106B30",
+        "size": 8,
+        "sha256": "66afad3cf899e5fa76eb7c37530762b33788e8759d7baab1e5e3540e627c490c",
+        "us_start": "0x80106A64",
+        "content": "SDK metadata before the exported entry point.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80106A64 in length and SHA-256. Between SetGeomOffset and InitGeom. No direct call enters this range."
+      },
+      {
+        "start": "0x80107CEC",
+        "end": "0x80107CF0",
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "us_start": "0x80107C28",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80107C28 in length and SHA-256. Between SpuGetVoiceEnvelope and _SpuInit. No direct call enters this range."
+      },
+      {
+        "start": "0x80107E74",
+        "end": "0x80107E80",
+        "size": 12,
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "us_start": "0x80107DB0",
+        "content": "SDK alignment fill.",
+        "evidence": "Matches US config/main_code_exclusions.json at 0x80107DB0 in length and SHA-256. Between _SpuDataCallback and _spu_note2pitch. No direct call enters this range."
       }
     ]
   },
@@ -1931,7 +2138,21 @@
       "code_start": "0x33C",
       "code_end": "0x457C",
       "code_sha256": "f7e99ddf290ba14c38605c6e726585f8e7c9c52656e2d29af17f1d557bd804c3",
-      "basis": "US reviewed interval: start by relocation-masked first 256 bytes, end by final 256 code bytes"
+      "basis": "US reviewed interval: start by relocation-masked first 256 bytes, end by final 256 code bytes",
+      "alignment_fill": [
+        [
+          "0x13e8",
+          "0x13ec"
+        ],
+        [
+          "0x4300",
+          "0x430c"
+        ],
+        [
+          "0x4550",
+          "0x455c"
+        ]
+      ]
     },
     "TITLE": {
       "file": "BIN/TITLE.OVL",
