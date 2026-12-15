@@ -19,6 +19,25 @@ def unit(name, address, size, section=".text"):
 
 
 class SharedBankTests(unittest.TestCase):
+    def test_cas_color_requires_the_indexed_record_and_both_retail_copies(self):
+        name, address = "sf_taser_flash_8012F8F0", 0x8012F8F0
+        table = address - 19 * 36 - 32
+        field = unit("gWeaponInfo", table, 34 * 36, ".bss.gWeaponInfo")
+        field.definitions[name] = address
+        fixed = unit("PlayerKnifeTaserCAS", 0x80010000, 0x68)
+        indexed = unit("iPlayerShoot", 0x80010200, 0x480)
+        effect = unit("EGSAnimGunFlash2", 0x80018000, 64)
+        fixed.references[name] = address
+        indexed.references["gWeaponInfo"] = table
+        for caller in (fixed, indexed):
+            caller.references.update(effect.definitions)
+        units = [fixed, indexed, effect]
+        for offset, size, images in ((4, 1224, (b"", b"")), (0, 1220, (b"", b"")), (0, 1224, (b"",))):
+            field.definitions[name] = address + offset
+            field.parts[".bss.gWeaponInfo"] = (table, size, None)
+            with self.assertRaisesRegex(ValueError, "animation color field"):
+                c.verify_cas_flash(units, field, images, 0x8000F800)
+
     def test_menu_window_uses_its_own_file_range(self):
         start, limit = 0x80142150, 0x8014B950
         a, b = [overlay_link.load_address(tag, start, limit - start) for tag in ("MOVIE", "MENU")]

@@ -753,8 +753,12 @@ struct {
     SfAddress name;
     int32_t value;
     uint16_t count, sprite;
-    uint8_t fields[24];
+    uint8_t fields[20];
+    uint32_t flash;
 } gWeaponInfo[34];
+_Static_assert(sizeof(gWeaponInfo[0]) == 36, "item record stride");
+_Static_assert(__builtin_offsetof(__typeof__(gWeaponInfo[0]), flash) == 32, "item flash offset");
+FIELD_VIEW(sf_taser_flash_8012F8F0, gWeaponInfo, 19 * 36 + 32, 4);
 _Static_assert(sizeof(gWeaponInfo) == 0x4c8, "item table ends at teleport queue");
 __asm__(".globl contactClassParams\n.set contactClassParams, gWeaponInfo + 4\n.size contactClassParams, 4\n"
         ".globl gWeaponSpriteInfo\n.set gWeaponSpriteInfo, gWeaponInfo + 8\n.size gWeaponSpriteInfo, 4\n"

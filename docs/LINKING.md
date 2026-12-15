@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 819,408 / 834,720 | 104,154 / 106,598 |
+| MAIN | 820,116 / 834,720 | 105,794 / 106,598 |
 | Overlays | 232,904 / 287,500 | 20,821 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,315 of 3,422 report units) | 1,052,312 / 1,122,220 | 124,975 / 226,127 |
+| Overall (3,318 of 3,422 report units) | 1,053,020 / 1,122,220 | 126,615 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -33,7 +33,7 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 3,212 objects
+The private `local/build/combined/SHARED/closed.elf` links 3,215 objects
 from MAIN, INIT, MENU, MOVIE, TITLE, eight missions and 24 BNR modules. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
@@ -86,9 +86,17 @@ also close the 684-byte `iLevelLoadDatFileInit`.
 
 ## MAIN
 
-**2,483/2,530 objects (98.1%)** link across separate fixed-address images.
-The distinct MAIN sections match 924,094 bytes on both discs including 819,504 `.text`,
-87,416 `.data`, 15,089 `.rodata` and 2,085 `.sdata`. These are physical
+**2,486/2,530 objects (98.3%)** link across separate fixed-address images.
+The original 1,640-byte `MainDataCASAnimCallbacks` declaration links
+with its real callback functions. The direct and indexed animation
+paths read the same 4-byte color field at offset 32 within a 36-byte
+record. The direct load selects record 19. Both paths pass that color
+to `EGSAnimGunFlash2`. Their source relocations and both US executables
+agree. The two newly linked functions contribute 708 code bytes.
+The separate `MainDataCASLists` declaration remains incomplete.
+
+The distinct MAIN sections match 926,442 bytes on both discs including 820,212 `.text`,
+89,056 `.data`, 15,089 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
@@ -657,7 +665,7 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2483 | 924094 | 341 | 0 | 39 |
+| MAIN | 2530 | 2486 | 926442 | 340 | 0 | 39 |
 | INIT | 175 | 164 | 57598 | 66 | 0 | 0 |
 | MENU | 109 | 108 | 36810 | 76 | 0 | 7 |
 | MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |

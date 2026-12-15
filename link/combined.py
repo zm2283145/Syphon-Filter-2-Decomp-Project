@@ -230,6 +230,44 @@ def loader_symbols(target, uses, bounds):
     return values
 
 
+def verify_cas_flash(units, runtime, images, base):
+    """The animation handler loads the same item color as the indexed path."""
+    from mission_storage import Access, verify_accesses
+    by_name = {u.name: u for u in units}
+    fixed, indexed = by_name["PlayerKnifeTaserCAS"], by_name["iPlayerShoot"]
+    effect = by_name["EGSAnimGunFlash2"]
+    field = "sf_taser_flash_8012F8F0"
+    table = runtime.definitions["gWeaponInfo"]
+    slot = table + 19 * 36 + 32
+    target = effect.parts[".text"][0]
+    if (runtime.parts[".bss.gWeaponInfo"] != (table, 34 * 36, None)
+            or runtime.definitions.get(field) != slot or effect.definitions.get(effect.name) != target
+            or fixed.references.get(field) != slot or indexed.references.get("gWeaponInfo") != table
+            or len(images) != 2):
+        raise ValueError("Incorrect animation color field")
+    pos = fixed.parts[".text"][0] - base + 0x50
+    verify_accesses("MAIN", images, base, [fixed], {field: (slot - base, 4)},
+                    [Access(fixed.name, field, pos, (0x3C068013, 0x8CC6F8F0))])
+    for unit, call in ((fixed, 0x58), (indexed, 0x46C)):
+        obj = read_elf(unit.path)
+        rel, = [s for s in obj["sections"] if s["name"] == ".rel.text"]
+        active = {(off, info & 255, obj["symbols"][info >> 8]["name"])
+                  for off, info in struct.iter_unpack("<II", rel["data"])}
+        pos = unit.parts[".text"][0] - base
+        if (unit.references.get(effect.name) != target or (call, 4, effect.name) not in active
+                or any(struct.unpack_from("<2I", img, pos + call) !=
+                       (0x0C000000 | ((target >> 2) & 0x03FFFFFF), 0x24050003) for img in images)):
+            raise ValueError("Incorrect animation effect call")
+        if unit is indexed:
+            # The index is multiplied by nine and then four. The load carries
+            # a 32-byte addend relative to the start of the item table.
+            if (not {(0x460, 5, "gWeaponInfo"), (0x468, 6, "gWeaponInfo")} <= active
+                    or any(struct.unpack_from("<6I", img, pos + 0x454) != (
+                        0x000310C0, 0x00431021, 0x00021080, 0x3C018013, 0x00220821, 0x8C26F644)
+                           for img in images)):
+                raise ValueError("Incorrect indexed animation color access")
+
+
 def verify_fog_field(units, runtime, images, base):
     from mission_storage import Access, verify_accesses
     by_name = {u.name: u for u in units}
@@ -2266,6 +2304,7 @@ def run(target, main_link=None, reverse=(), originals=None):
     if main:
         runtime = runtime_storage(directory, units)
         verify_subdivisions(units, runtime, images, base)
+        verify_cas_flash(units, runtime, images, base)
         verify_fog_field(units, runtime, images, base)
         region, = [r for r in config("main_data_scope")["excluded"] if r["name"] == "embedded_hogs"]
         start = runtime.definitions["sf2_change_overlay_destination"] + config(
