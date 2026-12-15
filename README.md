@@ -12,7 +12,9 @@ bytes. A **joint link** checks whether the compiled objects also work
 together at their retail addresses. The [US build](docs/US_VERIFICATION.md)
 matches all 3,131 tracked functions. The
 [PAL reports](docs/REGIONAL_VERSIONS.md) measure matching
-for each release. Joint linking is a separate step for PAL.
+for each release. The [joint links for all nine PAL builds](docs/REGIONAL_VERSIONS.md#pal-joint-links)
+cover all tracked native data and every function except the same four
+inherited scenery routines as the US build.
 
 ## Source layout
 

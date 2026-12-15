@@ -128,11 +128,13 @@ done
 python3 regional/regional.py --ci --build pal-e-1.0 --build pal-e-1.1
 ```
 
-### English PAL joint links
+## PAL joint links
 
-The [English linker](../link/english_pal.py) checks a subset of the native
-objects together. It does not update ByteMatch, change the individual
-matches above or run in regional CI. Use the matching compiler setup,
+All nine PAL releases link every tracked native data allocation and all
+but four inherited `OBJ_SCEN` functions (3,000 bytes per release). The
+[English linker](../link/english_pal.py) and [localized entry point](../link/localized_pal.py)
+check each release against its own disc pair. These local audits do not
+update ByteMatch or run in regional CI. Use the matching compiler setup,
 PsyQ 4.4 libraries, the three PsyQ 4.5 libraries for SDK tags (`LIBC.LIB`,
 `LIBGTE.LIB`, `LIBAPI.LIB` under `local/inputs/psyq45/LIB` or
 `SF_PSYQ45_LIB`) and both original BIN images per revision as above.
@@ -142,17 +144,29 @@ Use Clang and LLD 18.1.6 or set `SF_LINK_ZIG` as in the
 ```sh
 python3 link/english_pal.py --build pal-e-1.0
 python3 link/english_pal.py --build pal-e-1.1
+python3 link/localized_pal.py --build pal-g
+for lang in f i s; do
+    for rev in 1.0 1.1; do
+        python3 link/localized_pal.py --build "pal-$lang-$rev"
+    done
+done
 ```
 
-Omit `--build` to run both in order. `--images` selects another directory
-for the four BINs. Each run reads both discs, checks every module copy,
-and writes private ELFs, maps and `audit.json` under
-`local/build/english-link/<version>/`. In addition to the bank-local links,
+Omit `--build` to run both English releases or all seven localized releases.
+`--images` selects another directory for the BINs. Each run reads both
+discs, checks every module copy and writes private ELFs, maps and
+`audit.json` under `local/build/english-link/<version>/` or
+`local/build/localized-link/<version>/`. This is not a whole-disc check:
+it does not verify the truncated `MOVIE2.HOG` on Spanish v1.0 disc 2.
+In addition to the bank-local links,
 `shared/closed.elf` links MAIN, INIT, MENU, MOVIE, TITLE and 22 mission
 banks together. Overlays keep their execution addresses but have separate
 physical load ranges. The linker checks each load segment, the startup
 calls and all 43 INIT callback slots against the selected banks. A module
-that uses a different GP cannot import GP-relative resident code directly.
+that uses a different global pointer (GP) cannot import GP-relative resident
+code directly. The linker replays ten modules with their own GP while
+keeping resident code fixed. It checks the `OBJ_EFX` callback separately
+in LABS1 and SLUMS2 and counts the function once.
 
 Only complete allocations in verified ELFs count. The linker packs
 adjacent inputs, checks each output address and byte, and leaves callers
@@ -163,11 +177,20 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 3,097 / 3,133 | 834,916 / 834,916 | 248,996 / 287,696 | 128,850 / 128,850 |
-| English v1.1 | 3,098 / 3,134 | 834,916 / 834,916 | 249,072 / 287,772 | 128,850 / 128,850 |
+| English v1.0 | 3,129 / 3,133 | 834,916 / 834,916 | 284,696 / 287,696 | 128,850 / 128,850 |
+| English v1.1 | 3,130 / 3,134 | 834,916 / 834,916 | 284,772 / 287,772 | 128,850 / 128,850 |
+| French, Italian, Spanish v1.0 (each) | 3,129 / 3,133 | 834,352 / 834,352 | 284,696 / 287,696 | 128,742 / 128,742 |
+| French, Italian, Spanish v1.1 (each) | 3,130 / 3,134 | 834,352 / 834,352 | 284,772 / 287,772 | 128,742 / 128,742 |
+| German | 3,129 / 3,133 | 833,936 / 833,936 | 284,772 / 287,772 | 128,738 / 128,738 |
 
-The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 106,606 MAIN and 22,244 overlay data bytes. Only the SCEN and
+The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. German includes
+that function but omits `sf_shadow_set_color` in MAIN. The two English
+releases have 266 native allocations each and the seven localized releases
+have 267 each. All include 22,244 overlay data bytes.
+
+### English PAL joint links
+
+Both English revisions verify 106,606 MAIN data bytes. Only the SCEN and
 SNKF data objects (1,664 bytes) rely on single-object links. All linked
 functions belong to multi-object ELFs. Three eight-byte SDK tags come
 from the verified libraries, not C. Three terminal switch elements
@@ -188,8 +211,6 @@ loader symbols but no data credit. Nine mission overlays and `OBJ_RAIN`
 use compiled storage checked against the local instructions and relocations.
 The shared link also checks 20 BNR calls into INIT. The ten `OBJ_INTR`
 placements are single-player, so the guarded ARENA1 call is dormant.
-The 36 remaining functions in each revision are in BNR modules, including
-the four excluded scenery functions.
 
 ## English PAL MAIN data and scripts
 
