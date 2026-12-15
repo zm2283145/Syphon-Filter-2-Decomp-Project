@@ -7,7 +7,7 @@ import combined as c
 import efx_banks
 import overlay_files
 import scenery
-from embedded import BNR_BASE
+from embedded import BNR_BASE, SCEN_DATA
 from overlay_progress import expected_overlay_units
 
 
@@ -84,6 +84,47 @@ def proofs(report, directory, shared, audit):
         yield index(c.read_elf(directory / "closed.elf")), primary
 
 
+def isolated(directory, name, address, size, digest):
+    """Take only the named compiled text, never the target ELF or assembler padding."""
+    path = directory / c.unit_dir(name) / "function.elf"
+    elf, symbols = index(c.read_elf(path))
+    symbol, = symbols[name]
+    (idx, text), = [(i, part) for i, part in enumerate(elf["sections"])
+                    if part["size"] and part["flags"] & 2]
+    data = text["data"][:size]
+    if (text["name"] != ".text" or text["type"] != 1 or text["flags"] != 6
+            or (symbol["section"], symbol["type"], symbol["value"], symbol["size"])
+            != (idx, 2, address, size) or text["address"] != address
+            or len(data) != size or c.digest(data) != digest
+            or text["size"] != ((size + 15) & ~15) or any(text["data"][size:])):
+        raise ValueError(f"Incorrect isolated scenery body: {name}")
+    return address, data, "code"
+
+
+def inherited_file(report, plan, directory, compiled):
+    """Reproduce the obsolete file without adding any provider to the native link."""
+    linked = {"OBJ_SCEN_05A0", SCEN_DATA}
+    isolated_sizes = {"OBJ_SCEN_0000": 912, "OBJ_SCEN_0390": 464,
+                      "OBJ_SCEN_0560": 64, "OBJ_SCEN_05C0": 1560}
+    objects = report["objects_by_name"]
+    if (report["file"] != scenery.FILE or report["image_base"] != BNR_BASE
+            or set(report["closed_objects"]) != linked or objects.keys() != linked | isolated_sizes.keys()
+            or {r["name"] for r in plan} != objects.keys()):
+        raise ValueError("Changed inherited scenery owners")
+    proof = index(c.read_elf(directory / "closed.elf"))
+    spans = [section(proof, "OBJ_SCEN_05A0", objects["OBJ_SCEN_05A0"], ".text"),
+             section(proof, SCEN_DATA, objects[SCEN_DATA], ".data")]
+    for name, size in isolated_sizes.items():
+        parts = objects[name]["parts"]
+        address, length, digest = parts[".text"]
+        if (set(parts) != {".text"} or length != size
+                or address != BNR_BASE + int(name[-4:], 16)):
+            raise ValueError(f"Unexpected scenery extent: {name}")
+        spans.append(isolated(compiled, name, address, size, digest))
+    # The unallocated 544-byte file tail is zero. Nothing is copied from disc.
+    return overlay_files.emit(spans, plan, BNR_BASE, 4616, 5160, 5160)
+
+
 def build(modules, worlds, audit):
     folder = c.BUILD / "embedded"
     output = c.BUILD / "combined/SHARED/bnr"
@@ -102,15 +143,25 @@ def build(modules, worlds, audit):
                 raise ValueError(f"Duplicate {name} placement")
             copies["BNR/" + name][key] = payload
     files = {}
+    inherited = None
     for report, original in modules:
         filename = report["file"]
-        if filename not in inventory or filename == scenery.FILE:
+        if filename not in inventory:
             continue
         row = inventory[filename]
         placements = {(p["disc"], p["fog"], p["fog_offset"]) for p in report["bnr_placements"]}
         if (report["image_base"] != BNR_BASE or filename in files or placements != copies[filename].keys()
                 or not len(placements) == row["identical_instances"] == report["placements"]):
             raise ValueError(f"{filename}: inconsistent placement inventory")
+        if filename == scenery.FILE:
+            data = inherited_file(report, plan[filename], folder / filename,
+                                  c.BUILD / "mission_overlay_functions")
+            if (inherited is not None or len(placements) != 2 or len(data) != row["file_size"]
+                    or c.digest(data) != row["file_sha256"] or data != original
+                    or any(data != img for img in copies[filename].values())):
+                raise ValueError("Incorrect inherited scenery reconstruction")
+            inherited = data
+            continue
         parts = {}
         for proof, names in proofs(report, folder / filename, shared, audit):
             for name in names:
@@ -138,5 +189,14 @@ def build(modules, worlds, audit):
                                tracked=allocated - excluded, storage=excluded, zero_fill=size - allocated)
     if files.keys() != inventory.keys() - {scenery.FILE}:
         raise ValueError("Incomplete BNR inventory")
+    if inherited is None:
+        raise ValueError("Missing inherited scenery reconstruction")
+    # Keep the hybrid reconstruction out of the directory and inventory of native links.
+    target = output.parent / "inherited" / "OBJ_SCEN.BNR"
+    target.parent.mkdir(exist_ok=True)
+    target.write_bytes(inherited)
+    if target.read_bytes() != inherited:
+        raise ValueError("Incorrect inherited scenery output")
+    print("Rebuilt inherited OBJ_SCEN.BNR at both TRAIN placements (3,000 isolated code bytes)")
     (output / "audit.json").write_text(json.dumps(files, indent=2, sort_keys=True) + "\n")
     print(f"Verified {len(files)} complete BNR files in {sum(r['placements'] for r in files.values())} placements")

@@ -5,10 +5,12 @@ We're rebuilding the original PlayStation game as readable source code.
 code and data we track matches both US discs, including all 3,131 tracked functions.
 
 The joint link rebuilds [26 complete US overlay files](docs/LINKING.md#complete-overlay-files).
-All 51 disc placements match byte for byte. Separate links also rebuild
-[37 of 38 BNR modules](docs/LINKING.md#complete-bnr-files) across 217 placements.
+All 51 disc placements match byte for byte. All
+[38 BNR modules](docs/LINKING.md#complete-bnr-files) rebuild across 219 placements.
+Of these, 37 use final links alone. The inherited scenery module combines
+linked sections with four individually matched functions.
 All [43 US level archives](docs/LEVEL_SCRIPTS.md#complete-level-archives) also
-match with the assembled scripts, linked modules and original assets.
+match with the assembled scripts, rebuilt modules and original assets.
 The [private executable pack](docs/LINKING.md#us-executable-pack) matches both
 US executables byte for byte. It uses the linked MAIN sections, rebuilt
 overlays and original game assets. Booting the result remains untested.

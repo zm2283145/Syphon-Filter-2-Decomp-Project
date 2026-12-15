@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +29,30 @@ class BnrFileTests(unittest.TestCase):
         for change in (dict(flags=2), dict(data=b"abcd" * 2), dict(type=8)):
             with self.assertRaisesRegex(ValueError, "allocation"):
                 checked([symbol], section | change)
+
+    def test_isolated_body_requires_the_compiled_symbol_and_zero_padding(self):
+        name, address, body = "OBJ_SCEN_05C0", 0x801805C0, b"abcdefgh"
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / files.c.unit_dir(name)
+
+            def write(filename="function.elf", data=body, pad=bytes(8), base=address, owner=name):
+                files.c.write_text_elf(directory / filename, data + pad, base,
+                                       functions=[(owner, 0, len(data))])
+
+            def extract():
+                return files.isolated(Path(tmp), name, address, len(body), files.c.digest(body))
+
+            write("target.elf")
+            with self.assertRaises(FileNotFoundError):
+                extract()
+            write()
+            self.assertEqual(extract(), (address, body, "code"))
+            for changes in (dict(data=b"abcdefgh" + bytes(4), pad=bytes(4)),
+                            dict(data=b"ABCDEFGH"), dict(base=address + 4),
+                            dict(owner="other"), dict(pad=bytes(24)), dict(pad=b"x" * 8)):
+                write(**changes)
+                with self.assertRaises(ValueError):
+                    extract()
 
     def test_efx_requires_both_verified_banks(self):
         report = dict(file=files.efx_banks.MODULE, closed_objects=[files.efx_banks.ROOT],

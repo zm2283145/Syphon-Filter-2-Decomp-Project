@@ -57,9 +57,10 @@ must agree with their boot configurations.
 Each archive contains one assembled script, the four rebuilt system
 overlays and the selected mission overlay. The DLF also contains the
 mission payload without sector fill. The builder regenerates the nested
-BNR archive directories and uses linked modules at all 217 eligible
-placements. Original assets, other untracked resources and the two
-inherited TRAIN scenery modules come from the authenticated archives.
+BNR archive directories and uses linked modules at 217 placements.
+Both TRAIN scenery copies use the [separately rebuilt file](LINKING.md#inherited-scenery-file).
+The authenticated archives provide original assets and other untracked
+resources.
 
 The [script dispatch checks](../link/script_dispatch.py) follow the INIT
 level-name lookup, script path, load and search for `LEVEL`. They compare

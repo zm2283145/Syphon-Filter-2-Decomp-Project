@@ -83,8 +83,8 @@ Each pass reads the ISO directory and boot selection from the disc.
 It substitutes the packed executable, four standalone overlays and each
 level archive at their recorded sectors. The original track supplies the
 filesystem, sector framing, error correction, unused bytes after each file
-and all other files. Packed archives still use original assets, including
-the two inherited scenery copies. The verifier checks both the input hash
+and all other files. Packed archives still use original assets, but every
+BNR module is rebuilt. The verifier checks both the input hash
 and the resulting SHA-256 against the authenticated raw track. It writes
 no disc image. Repeated file placements add no native credit. This check
 establishes disc layout and byte identity only. Console boot remains untested.
@@ -125,9 +125,10 @@ overlapping alternative declarations and imports across bank boundaries.
 
 ## Complete BNR files
 
-The [BNR builder](../link/bnr_files.py) regenerates 37 distinct payloads
-and compares all 217 placements inside the authenticated DLF archives.
-The two inherited scenery copies stay outside this file result.
+The [BNR builder](../link/bnr_files.py) rebuilds 38 distinct files and
+checks all 219 placements inside the authenticated DLF archives.
+Final links supply 37 files across 217 placements. The inherited scenery
+file has a separate reconstruction for its two placements.
 
 Each root comes from its own verified final link, including separate GP
 domains. A function must own the whole linked text section. Initialized
@@ -135,10 +136,21 @@ data must come from the named declaration. The two mission-specific
 EFX links must agree on every byte. A root present in more than one
 proof contributes once. Support code and duplicate copies add nothing.
 
-The 94,688 distinct file bytes include 91,656 tracked bytes, 96 bytes
+The 37 linked files contain 94,688 bytes, including 91,656 tracked bytes, 96 bytes
 of embedded RAIN storage and 2,936 bytes of zero fill. Storage and
 fill receive no credit. The private files and their audit are under
 `local/build/combined/SHARED/bnr/`.
+
+### Inherited scenery file
+
+The builder writes the remaining 5,160-byte file separately under
+`local/build/combined/SHARED/inherited/OBJ_SCEN.BNR`. Its module link
+supplies a 32-byte function and 1,584 bytes of data. The four individually
+compiled functions supply 3,000 bytes from their named ELF symbols.
+The builder discards assembler alignment and emits 544 trailing zeros.
+It compares the result with both TRAIN and TRAIN2 before packing either
+archive. A missing or changed reconstruction fails the build. The four
+functions remain outside native link credit.
 
 ## Remaining US code
 

@@ -59,7 +59,9 @@ def rebuild_dlf(dlf, mission, world, modules):
         if "BNR/" + name == SCENERY:
             if world.bank not in {"TRAIN", "TRAIN2"}:
                 raise ValueError("Unexpected inherited scenery")
-            payload = original
+            payload = modules.get(name)
+            if payload != original:
+                raise ValueError("Missing or different inherited scenery reconstruction")
             inherited += 1
         else:
             payload = modules.get(name)
@@ -73,7 +75,7 @@ def rebuild_dlf(dlf, mission, world, modules):
 
 
 def rebuild(fog, world, overlays, modules, script):
-    """Donor bytes supply untracked resources and the two inherited SCEN copies."""
+    """Original assets supply untracked resources. Every BNR comes from a build."""
     level = PurePosixPath(world.fog).stem
     if world.fog != f"FOG/{level}.FOG" or world.script != level + ".SS":
         raise ValueError("Not a script for this level")
@@ -157,6 +159,7 @@ def run(archives, worlds):
     overlays = {tag + ".OVL": (directory / "overlays" / (tag + ".OVL")).read_bytes()
                 for tag in banks}
     modules = {name: (directory / "bnr" / name).read_bytes() for name in objects}
+    modules["OBJ_SCEN.BNR"] = (directory / "inherited/OBJ_SCEN.BNR").read_bytes()
     audit = {}
     for disc, path in zip(EXECUTABLES, archives, strict=True):
         sectors = dict(RECORD.iter_unpack(packages[disc]))

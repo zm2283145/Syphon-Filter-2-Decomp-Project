@@ -45,6 +45,9 @@ class LevelFilesTests(unittest.TestCase):
         self.assertEqual(levels.rebuild_dlf(dlf, b"demo", world, modules), (dlf, 1, 1))
         with self.assertRaisesRegex(ValueError, "linked module"):
             levels.rebuild_dlf(dlf, b"demo", world, {})
+        for changes in ({"OBJ_TEST.BNR": b"code"}, {**modules, "OBJ_SCEN.BNR": b"diff"}):
+            with self.assertRaisesRegex(ValueError, "inherited scenery reconstruction"):
+                levels.rebuild_dlf(dlf, b"demo", world, changes)
         world.bank = "ARENA1"
         with self.assertRaisesRegex(ValueError, "inherited"):
             levels.rebuild_dlf(dlf, b"demo", world, modules)
