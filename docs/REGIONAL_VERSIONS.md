@@ -128,6 +128,50 @@ done
 python3 regional/regional.py --ci --build pal-e-1.0 --build pal-e-1.1
 ```
 
+### English PAL joint links
+
+The [English linker](../link/english_pal.py) checks a subset of the native
+objects together. It does not update ByteMatch, change the individual
+matches above or run in regional CI. Use the matching compiler setup,
+PsyQ 4.4 libraries and both original BIN images per revision as above.
+Use Clang and LLD 18.1.6 or set `SF_LINK_ZIG` as in the
+[US link instructions](LINKING.md#reproduce-the-audit).
+
+```sh
+python3 link/english_pal.py --build pal-e-1.0
+python3 link/english_pal.py --build pal-e-1.1
+```
+
+Omit `--build` to run both in order. `--images` selects another directory
+for the four BINs. Each run reads both discs, checks every module copy,
+and writes private ELFs, maps and `audit.json` under
+`local/build/english-link/<version>/`. MAIN and INIT link together. Each
+other bank imports the actual objects it needs from that link. A module
+that uses a different GP cannot import GP-relative resident code.
+
+Only complete allocations in verified ELFs count. The linker packs
+adjacent inputs, checks each output address and byte, and leaves callers
+out when a definition is missing or ambiguous. A repeated disc placement,
+a support object in another bank, uninitialized storage and assembler
+padding add no credit. Scripts and the four inherited scenery functions
+remain outside the linked totals.
+
+| Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
+| --- | ---: | ---: | ---: | ---: |
+| English v1.0 | 1,798 / 3,133 | 438,768 / 834,916 | 44,552 / 287,696 | 101,846 / 128,850 |
+| English v1.1 | 1,799 / 3,134 | 438,768 / 834,916 | 44,628 / 287,772 | 101,846 / 128,850 |
+
+The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
+verify 88,458 MAIN and 13,388 overlay data bytes. As in the US bank
+audit, the overlay figure includes five data-only links with a single
+object (1,676 bytes). All linked functions belong to multi-object ELFs.
+The linker compiles the declarations used by `ratan2`, `sprintf`,
+`PushMatrix` and `PopMatrix` separately from the unresolved GPU table.
+They supply relocations but do not earn credit for the parent allocation.
+Neither revision links every bank. `DrawSync` and `CdControl` still
+need SDK providers. The US TITLE storage declarations
+also need review: two tables have a `0x510` stride here rather than `0x570`.
+
 ## English PAL MAIN data and scripts
 
 The [English data verifier](../regional/english_main.py) builds each

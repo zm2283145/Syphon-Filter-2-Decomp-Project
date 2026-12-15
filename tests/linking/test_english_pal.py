@@ -1,0 +1,118 @@
+import sys
+import struct
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "link"))
+import english_pal as pal
+
+
+def unit(name, address, refs=None, section=".text"):
+    return pal.c.Unit(name, Path(name + ".o"), {section: (address, 4, "pin")},
+                      {name: address}, refs or {}, 0)
+
+
+class EnglishPalLinkTests(unittest.TestCase):
+    def test_trim_only_verified_table_fill_not_a_relocated_word(self):
+        image = b"abcd" + bytes(4)
+        row = dict(name="caller", rdata_address="0x1000", rdata_sha256=pal.c.digest(image))
+        table = dict(size=4, target_sha256=pal.c.digest(image[:4]))
+        section = dict(name=".rodata", size=8, data=image)
+        rel = dict(name=".rel.rodata", data=struct.pack("<II", 0, 0x102))
+
+        def size():
+            parts = pal.code_parts(row, None, image, 0x1000, {(pal.MAIN, 0x1000): table})
+            return parts[".rodata"]["size"]
+
+        with patch.object(pal.c, "read_elf", return_value=dict(sections=[section, rel])):
+            self.assertEqual(size(), 4)
+            section["data"] = b"abcd1234"
+            with self.assertRaisesRegex(ValueError, "alignment fill"):
+                size()
+            section["data"] = image
+            rel["data"] += struct.pack("<II", 4, 0x102)
+            self.assertEqual(size(), 8)
+
+    def test_switch_requires_both_source_label_and_regional_destination(self):
+        row = dict(name="entry", module="TEST", address="0x2000", us_address="0x1000")
+        owner = unit("table", 0x3000, {"L_00001004": 0x2004}, ".rodata")
+        table = SimpleNamespace(data=b"\x04\0\0\0", patches=[
+            (0, 16, (("op", 44), ("const", 4), ("secbase", 0xF002)))])
+        module = SimpleNamespace(sections={0xF001: table, 0xF002: SimpleNamespace(data=bytes(8))},
+                                 xdefs={1: ("entry", 0xF002, 0)})
+        args = row, module, [owner], {}, {}, ("table", 0, 4, 4)
+        with patch.object(pal.c, "switch_entries", return_value={0: "L_00001004"}):
+            self.assertEqual(pal.c.sdk_switch(*args, regional=True)[1], {4: "L_00001004"})
+            with self.assertRaisesRegex(ValueError, "jump table destination"):
+                pal.c.sdk_switch(*args)
+            owner.references["L_00001004"] = 0x1004
+            with self.assertRaisesRegex(ValueError, "regional switch target"):
+                pal.c.sdk_switch(*args, regional=True)
+
+    def test_revisions_derive_menu_extent_without_moving_the_load_window(self):
+        layouts = []
+        for version in sorted(pal.english.BUILDS):
+            build = pal.regional.build_entry(version)
+            code, _, gaps, tracked = pal.layout(build, pal.regional.overlay_inventory(build))
+            origins = pal.origins(code)
+            menu = "BIN/MENU.OVL"
+            layouts.append((origins[menu], gaps[menu][-1][0]))
+            self.assertEqual(origins[menu], origins["BIN/MOVIE.OVL"])
+            self.assertEqual(sum(r["size"] for r in code if r["name"] in pal.LEGACY), 3000)
+            self.assertEqual(len({r["name"] for r in tracked}), len(tracked))
+            self.assertEqual(sum(r["size"] for r in tracked), 128850)
+        self.assertEqual(layouts[0][0], layouts[1][0])
+        self.assertEqual(layouts[1][1] - layouts[0][1], 0x48)
+
+    def test_inconsistent_offset_cannot_create_a_second_base(self):
+        row = dict(target_file="BIN/MENU.OVL", address="0x104", target_file_offset="0x4")
+        with self.assertRaisesRegex(ValueError, "Inconsistent load base"):
+            pal.origins([row, dict(row, address="0x108")])
+
+    def test_module_flags_must_match_the_tracked_mission_owner(self):
+        build = pal.regional.build_entry("pal-e-1.0")
+        rows = pal.mission_matches.expand(build, pal.regional.overlay_inventory(build))
+        row = next(r for r in rows if r.get("compiler_extra_flags"))
+        with self.assertRaisesRegex(ValueError, "Unverified compiler flags"):
+            pal.verify.compile_object(dict(row, compiler_extra_flags=["-O0"]))
+
+    def test_only_closed_transitive_providers_enter_an_overlay_link(self):
+        support = [unit("leaf", 4), unit("helper", 8, {"leaf": 4}), unit("unused", 12)]
+        local = [unit("caller", 16, {"alias": 8}), unit("missing", 20, {"unowned": 32}),
+                 unit("blocked", 24, {"missing": 20})]
+        roots, group, aliases, _, missing = pal.select(
+            local, support, {u.name: "BIN/TITLE.OVL" for u in local})
+        self.assertEqual([r.name for r in roots], ["caller"])
+        self.assertEqual({r.name for r in group}, {"caller", "leaf", "helper"})
+        self.assertEqual(aliases, {"alias": "helper"})
+        self.assertEqual(missing, {"unowned": 32})
+
+    def test_data_needs_complete_same_bank_coverage_and_its_own_pin(self):
+        data = b"abcdefgh"
+        row = dict(name="parent", address=4, size=8, target_file="MENU", target_sha256=pal.c.digest(data))
+        first, second = unit("a", 4, section=".data"), unit("b", 8, section=".rodata")
+        targets = {"a": "MENU", "b": "MOVIE"}
+
+        def measured():
+            return pal.covered_data([row], [first, second], targets, {"MENU": data}, {"MENU": 4})
+
+        self.assertEqual(measured(), {})
+        targets["b"] = "MENU"
+        self.assertEqual(measured(), {"parent": 8})
+        row["target_sha256"] = pal.c.digest(data[::-1])
+        with self.assertRaisesRegex(ValueError, "Invalid linked allocation"):
+            measured()
+
+    def test_adjacent_input_uses_the_linker_cursor(self):
+        units = [unit("a", 4), unit("b", 8), unit("c", 24)]
+        with TemporaryDirectory() as tmp, patch.object(pal.c.subprocess, "run"):
+            out = Path(tmp)
+            pal.c.link(out, units, {}, "pal", gp=100, pack_runs=True)
+            script = (out / "pal.ld").read_text()
+            self.assertIn(".text.b . :", script)
+            self.assertIn(".text.c 0x18 :", script)
+            pal.c.link(out, units, {}, "us")
+            self.assertIn(".text.b 0x8 :", (out / "us.ld").read_text())

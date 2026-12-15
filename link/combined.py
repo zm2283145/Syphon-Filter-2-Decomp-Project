@@ -809,6 +809,37 @@ def switch_labels(row, table, switches, base, origin=0):
     return labels
 
 
+def sdk_switch(row, module, units, definitions, refs, layout, *, regional=False):
+    symbol, first, size, extent = layout
+    rodata = module.sections[0xF001]
+    owner, = [u for u in units if symbol in u.definitions]
+    base, length, _ = owner.parts[".rodata"]
+    bias = owner.definitions[symbol] - base
+    if (not 0 <= bias <= length - size or len(rodata.data) != extent or any(rodata.data[first + size:])
+            or sorted(off for off, _, _ in rodata.patches) != list(range(first, first + size, 4))):
+        raise ValueError(f"Unexpected switch extent: {symbol}")
+    origin, = [off for name, sec, off in module.xdefs.values() if name == row["name"] and sec == 0xF002]
+    text_size = len(module.sections[0xF002].data)
+    expr = ("secbase", 0xF001)
+    if first:
+        strings, = [u for u in units if "D_8010B71C" in u.definitions]
+        if (strings.parts[".rodata"] != (definitions["D_8010B71C"], first, digest(rodata.data[:first]))
+                or definitions["D_8010B730"] != definitions["D_8010B71C"] + 20):
+            raise ValueError("Unexpected sprintf digits")
+        refs = {**refs, expr: ("D_8010B71C", 0, text_size),
+                (("op", 44), ("const", 20), expr): ("D_8010B730", 0, text_size + 20)}
+        expr = (("op", 44), ("const", first), expr)
+    refs = {**refs, expr: (symbol, 0, text_size + first)}
+    # The shared C table retains US label names. Check each PAL destination
+    # independently before exporting the label at its original library offset.
+    naming = dict(row, address=row["us_address"]) if regional else row
+    labels = switch_labels(naming, rodata, switch_entries(owner), bias - first, origin)
+    if regional and any(owner.references[label] != int(row["address"], 16) + delta
+                        for delta, label in labels.items()):
+        raise ValueError(f"Unexpected regional switch target: {symbol}")
+    return refs, labels
+
+
 def spu_relocations(row, module, switches):
     """Map section expressions and jump targets using the original LIBSPU records."""
     refs, labels = {}, {}
@@ -1608,28 +1639,8 @@ def sdk_objects(directory, units, images, image_base):
                     raise ValueError("Unexpected GS_107 common symbols")
                 routine = code, patches, imports | common, exports
             if row["name"] in switches_by_name:
-                symbol, first, size, extent = switches_by_name[row["name"]]
                 module = archives[row["library"]][row["module"]]
-                rodata = module.sections[0xF001]
-                owner, = [u for u in units if symbol in u.definitions]
-                base, length, _ = owner.parts[".rodata"]
-                bias = owner.definitions[symbol] - base
-                if (not 0 <= bias <= length - size or len(rodata.data) != extent or any(rodata.data[first + size:])
-                        or sorted(off for off, _, _ in rodata.patches) != list(range(first, first + size, 4))):
-                    raise ValueError(f"Unexpected switch extent: {symbol}")
-                origin, = [off for name, sec, off in module.xdefs.values() if name == row["name"] and sec == 0xF002]
-                text_size = len(module.sections[0xF002].data)
-                expr = ("secbase", 0xF001)
-                if first:
-                    strings, = [u for u in units if "D_8010B71C" in u.definitions]
-                    if (strings.parts[".rodata"] != (definitions["D_8010B71C"], first, digest(rodata.data[:first]))
-                            or definitions["D_8010B730"] != definitions["D_8010B71C"] + 20):
-                        raise ValueError("Unexpected sprintf digits")
-                    refs = {**refs, expr: ("D_8010B71C", 0, text_size),
-                            (("op", 44), ("const", 20), expr): ("D_8010B730", 0, text_size + 20)}
-                    expr = (("op", 44), ("const", first), expr)
-                refs = {**refs, expr: (symbol, 0, text_size + first)}
-                labels = switch_labels(row, rodata, switch_entries(owner), bias - first, origin)
+                refs, labels = sdk_switch(row, module, units, definitions, refs, switches_by_name[row["name"]])
             if row["library"] == "LIBSPU.LIB" and row["name"] in (
                     "_spu_note2pitch", "SpuSetCommonAttr", "SpuSetVoiceAttr"):
                 refs, labels = spu_relocations(row, modules[row["module"]], switches)
@@ -2020,23 +2031,31 @@ def select_group(units, owners, conflicts, aliases, missing):
     return closed_group(group, owners, blocked, aliases, excluded)
 
 
-def link(directory, units, aliases, label, *, gp=GP):
+def link(directory, units, aliases, label, *, gp=GP, pack_runs=False):
     lines = [f"_gp = {gp:#x};", "SECTIONS {", ".sn_ctors : { KEEP(*(.ctors .ctors.*)) }",
              'ASSERT(SIZEOF(.sn_ctors) == 0, "Unexpected startup constructors")']
     used = {s for u in units for s in u.references}
     lines.extend(f"{s} = {name};" for s, name in sorted(aliases.items()) if s in used)
     expected = {}
+    end = None
     for address, key, name, u in sorted((part[0], k, u.name, u)
                                         for u in units for k, part in u.parts.items()):
         section = f"{key}.{u.path.stem}"
         expected[section] = (name, u.parts[key])
-        lines.append(f"{section} {address:#x} : SUBALIGN(1) {{ {u.path.name}({key}) }}")
+        origin = "." if pack_runs and address == end else hex(address)
+        lines.append(f"{section} {origin} : SUBALIGN(1) {{ {u.path.name}({key}) }}")
+        end = address + u.parts[key][1]
     for u in units:
         if u.name in ("runtime", "init_runtime"):
             for symbol, expr in LOAD_EXPRESSIONS.items():
                 if symbol in u.definitions:
                     lines.append(f"{symbol} = ABSOLUTE({expr});")
                     lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')
+    if pack_runs:
+        # Empty input sections can otherwise align the cursor between packed objects.
+        for section in (".text", ".data", ".rodata", ".sdata", ".bss"):
+            lines.append(f".remaining{section} : SUBALIGN(1) {{ *({section}) }}")
+            lines.append(f'ASSERT(SIZEOF(.remaining{section}) == 0, "Unexpected {section} input")')
     # No GOT input sections or GOT relocations are accepted above. LLD emits
     # two reserved GOT words even for a static non-PIC MIPS link.
     lines.extend(["/DISCARD/ : { *(.got .reginfo .MIPS.abiflags .pdr .mdebug* .comment .gnu.attributes) }", "}"])
@@ -2171,7 +2190,7 @@ def independent_data(directory, unit, row, first, stop):
     view = ["-include", ROOT / "link/callback_view.c"] if first in ("D_8011BD98", "D_8011CEB8") else []
     subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", *view,
                     "-ffreestanding", "-fdata-sections", "-fno-zero-initialized-in-bss",
-                    "-c", ROOT / row["source_path"], "-o", obj], check=True)
+                    "-c", os.path.relpath(ROOT / row["source_path"]), "-o", obj], check=True)
     script = obj.with_suffix(".ld")
     inputs = " ".join(f"*({section}.{n})" for n in sorted(symbols, key=symbols.get))
     script.write_text(f"SECTIONS {{ {section} : {{ {inputs} }} /DISCARD/ : {{ *({section}.*) }} }}\n")

@@ -95,6 +95,10 @@ def compile_object(row):
             import movie_sdk
             owner, = [us for us in movie_sdk.load(movie_sdk.C_MANIFEST)["functions"]
                       if us["name"] == row["name"] and us["source_path"] == row["source_path"]]
+        elif row.get("target_file", "").startswith(("MISSION/", "BNR/")):
+            from overlay_progress import mission_functions
+            owner, = [us for us in mission_functions()
+                      if all(us[k] == row[k] for k in ("name", "source_path", "target_file"))]
         else:
             owner, = [us for _, us in us_functions() if us["name"] == row["name"]]
         if extra != owner.get("compiler_extra_flags"):
