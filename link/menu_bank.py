@@ -96,7 +96,7 @@ def verify_storage(runs):
     reloc(source["iFlashMapMarkers"], base, [0x6910, 0x6A0C, 0x6B10], "rsin", 4)
 
 
-def previous_row(u):
+def previous_row(u, *, items=0x8014B1F8):
     """Recover the signed addend on the count-indexed last item in the scratch ET_REL."""
     old, owner = "menuRows_8014B1F4", "menuItems_8014B1F8"
     elf = c.read_elf(u.path)
@@ -104,7 +104,7 @@ def previous_row(u):
     rel, = [s["data"] for s in elf["sections"] if s["name"] == ".rel.text"]
     sites = [(off, info & 255) for off, info in struct.iter_unpack("<II", rel)
              if elf["symbols"][info >> 8]["name"] == old]
-    if (u.references[old] + 4 != u.references[owner] or u.references[owner] != 0x8014B1F8
+    if (u.references[old] + 4 != u.references[owner] or u.references[owner] != items
             or sites != [(0x104, 5), (0x10C, 6)]
             or struct.unpack_from("<6I", elf["sections"][i]["data"], 0xF8) != (
                 0x00021840, 0x00621821, 0x00031880, 0x3C010000, 0x00230821, 0x8C220000)):

@@ -17,6 +17,27 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_only_reviewed_title_callers_can_import_movie_card_code(self):
+        provider = unit("MemCardStart", 4)
+        caller = unit("iTitleStart", 8, {"func_80143A40": 4})
+        targets = {caller.name: pal.TITLE, provider.name: pal.english_data.FILE}
+        roots, group, *_ = pal.select([caller], [provider], targets)
+        self.assertEqual(roots, [caller])
+        self.assertIn(provider, group)
+        targets[caller.name] = "BIN/MENU.OVL"
+        with self.assertRaisesRegex(ValueError, "Unverified MOVIE import"):
+            pal.select([caller], [provider], targets)
+
+    def test_mission_relocation_distinguishes_resident_callback_and_local_storage(self):
+        storage = pal.mission_storage
+        local = storage.Access("init", "flag", 0, (0x3C018015, 0xA020C96C))
+        callback = storage.Access("init", "gLevelSpecificFinishGobjInitCallback", 8,
+                                  (0x3C018012, 0xAC22F558))
+        self.assertEqual(storage.english_access(local).words, (0x3C018015, 0xA020CB9C))
+        self.assertEqual(storage.english_access(callback).words, (0x3C018012, 0xAC22F624))
+        with self.assertRaisesRegex(ValueError, "storage domain"):
+            storage.english_access(storage.Access("init", "flag", 0, callback.words))
+
     def test_loader_rejects_a_gap_between_title_and_init(self):
         bases = {"BIN/MENU.OVL": 4, "BIN/MOVIE.OVL": 4, pal.TITLE: 16, pal.INIT: 32}
         with self.assertRaisesRegex(ValueError, "loader boundaries"):

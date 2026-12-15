@@ -12,6 +12,9 @@ import sys
 import combined as c
 import completion
 import embedded
+import menu_bank
+import mission_storage
+import shared_title
 
 sys.path.insert(0, str(c.ROOT / "regional"))
 import english
@@ -48,14 +51,15 @@ FRAGMENTS = {
     "MainRdata_8010C060": [("D_8010C060", "jtbl_8010C064")],
     "MainDataCASLists": [("gCASAnimSeqList", "gCASFuncList")],
     "InitRdata_00000": [("D_80158878", "D_80158954"), ("D_80158A00", None)],
-    "InitData_0FEF8": [("gLevelOverlays", "LoadLevFileBlock"), ("mBorderPaletteColors", None)],
+    "InitData_0FEF8": [("gLevelOverlays", "LoadLevFileBlock"), ("LoadLevFileBlock", "mBorderPaletteColors"),
+                       ("mBorderPaletteColors", None)],
     "MovieRdata_00008": [("D_80142158", "D_80142200"), ("D_801422CC", None)],
     "MenuRdata_00008": [("D_80142158", "D_80142284"), ("D_80142284", "D_801423F0"),
                         ("D_801423F0", "D_80142400"), ("D_80142460", "D_80142468"),
                         ("D_801424E4", "D_80142510"), ("D_8014255C", "D_80142588")],
     "MenuData_08AE0": [("mMenuWindow", "mMainMenuEntries"), ("mOptionMenuEntries", "mControllerMenuEntries"),
                        ("mControllerMenuEntries", "mMenuModes"), ("D_8014AFFC", "D_8014B03C"),
-                       ("mMenuCheatKeys", "strbufPtr")],
+                       ("mMenuCheatKeys", "strbufPtr"), ("strbufPtr", None)],
     "TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
                          ("D_8014BF04", "D_8014BF20"), ("D_8014BFD4", "D_8014C078"),
                          ("D_8014C09C", "D_8014C0C4"), ("D_8014C0C4", "D_8014C0D0")],
@@ -152,6 +156,15 @@ def select(local, support, targets):
     owners, duplicates, conflicts, aliases, missing = c.resolve(candidates)
     if duplicates:
         raise ValueError(f"Duplicate definitions: {duplicates}")
+    movie = {u.name: u for u in support if targets.get(u.name) == english_data.FILE}
+    if movie:
+        for u in local:
+            for symbol in u.references:
+                dest = aliases.get(symbol, symbol)
+                if dest in owners and owners[dest][0] in movie:
+                    owner = movie[owners[dest][0]]
+                    if targets[u.name] != TITLE or not shared_title.allowed("TITLE", "MOVIE", u.name, dest, owner):
+                        raise ValueError(f"Unverified MOVIE import: {u.name} -> {dest}")
     if any(targets[u.name] == INIT for u in local):
         selected, aliases = c.joint_group([u for u in local if targets[u.name] == MAIN],
                                           [u for u in local if targets[u.name] == INIT])
@@ -282,6 +295,13 @@ def loader_symbols(resident, bases, bounds, exe):
     by_name["runtime"].definitions.update(values)
     by_name["init_runtime"].definitions.update(init_values)
     by_name["init_runtime"].references["gCASDat"] = end
+
+
+def bind_reference(user, old, name, address):
+    if user.references.get(old) != address or name in user.references:
+        raise ValueError(f"Unexpected PAL reference: {user.name} -> {old}")
+    c.rename_symbols(user.path, {old: name})
+    user.references[name] = user.references.pop(old)
 
 
 ASSEMBLY_ENTRIES = {
@@ -660,6 +680,11 @@ def run(build, images):
             raise ValueError(f"Unverified zero suffix: {file}")
         bounds[file] = bases[file] + start, bases[file] + stop
     users = [u for units in groups.values() for u in units]
+    by_name = {u.name: u for u in users}
+    bind_reference(by_name["iMoscow3DamageDestroyedCallback"], "npcCluelessVisibilityOverride",
+                   "npcCombatVisibilityOverride", by_name["NPCGetVisibilityDistance"].references["npcCombatVisibilityOverride"])
+    bind_reference(by_name["SetupTerrain"], "terrainLoadMode", "D_8011F634",
+                   by_name["TerrainUpdateActivation"].references["D_8011F634"])
     lib = Path(os.environ.get("SF_PSYQ_LIB", c.ROOT / "local/inputs/psyq44/LIB"))
     archives = {name: {m.name: m.obj for m in c.psyq_lib.parse_lib((lib / name).read_bytes())}
                 for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB", "LIBGS.LIB",
@@ -668,8 +693,22 @@ def run(build, images):
         runtime = storage(out, file, span, users, lib, archives)
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
+    for file in mission_storage.LAYOUTS:
+        domain = bases[file] if file.startswith("BNR/") else gp
+        local = groups[file, domain]
+        runtime, span = mission_storage.build(file, [files[file]], bases[file], local, out, english_pal=True)
+        start, stop = gaps[file][-1]
+        if not bases[file] + start <= span[0] < span[1] <= bases[file] + stop:
+            raise ValueError(f"Mission storage outside the verified suffix: {file}")
+        bounds[file] = span
+        targets[runtime.name] = file
+        local.append(runtime)
     resident = groups[MAIN, gp]
     loader_symbols(resident, bases, bounds, exe)
+    c.normalize_pickup_queue(resident)
+    patch = c.patch_storage(out, resident)
+    targets[patch.name] = MAIN
+    resident.append(patch)
     c.spu_data(out, resident, archives["LIBSPU.LIB"], regional_row=rows["MainData_8011E444"])
     sdk, pending = sdk_objects(build, out, resident, groups[english_data.FILE, gp], bases[english_data.FILE],
                                lib, archives)
@@ -678,10 +717,15 @@ def run(build, images):
         groups[bank(row), gp].append(unit)
         code.append(row)
     deferred.update(pending)
+    menu, = [u for u in groups["BIN/MENU.OVL", gp] if u.name == "menu_runtime"]
+    menu_bank.previous_row(by_name["menu_0645C"], items=menu.definitions["menuItems_8014B1F8"])
+    cosine, = [u for u in resident if u.name == "rcos"]
+    bind_reference(by_name["iFlashMapMarkers"], "rsin", "rcos", cosine.definitions["rcos"])
     results = {}
     covered = {}
     support = []
-    for file, domain in sorted(groups, key=lambda key: key[0] != MAIN):
+    movie_support = []
+    for file, domain in sorted(groups, key=lambda key: (key[0] != MAIN, key[0] != english_data.FILE)):
         local = groups[file, domain]
         for parent in list(local):
             if parent.name not in FRAGMENTS:
@@ -695,6 +739,8 @@ def run(build, images):
         c.share_constants(local)
         c.disambiguate(local, c.resolve(local)[2])
         imports = support if domain == gp else independent[file] + independent[MAIN]
+        if file == TITLE:
+            imports = imports + movie_support
         roots, group, aliases, conflicts, missing = select(local, imports, targets)
         label = f"{Path(file).stem}_{domain:x}"
         measured = {u.name for u in roots}
@@ -713,6 +759,8 @@ def run(build, images):
         if file == MAIN:
             support = roots
             independent[MAIN] = [u for u in roots if 7 not in embedded.relocation_kinds(u.path)]
+        if file == english_data.FILE:
+            movie_support = roots
         results[label] = dict(linked=sorted(measured), dependencies=sorted(
             u.name for u in group if u.name not in measured), conflicts=conflicts, missing=missing,
             blocked=sorted(u.name for u in local if u.name not in measured))

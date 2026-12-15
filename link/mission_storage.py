@@ -1,5 +1,6 @@
 """Verify narrow mission and BNR storage from retail code, not just load addresses."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import os
 import struct
 import subprocess
 
@@ -208,7 +209,7 @@ def verify_accesses(filename, images, base, units, fields, accesses):
                 raise ValueError(f"{filename}: callback not defined in its own image")
 
 
-def verify_train_shake(unit, images, base, access):
+def verify_train_shake(unit, images, base, access, *, english_pal=False):
     """Both levels pass their own non-null record to MAIN for a sustained shake."""
     start, size, _ = unit.parts[".text"]
     offset = start - base
@@ -219,7 +220,7 @@ def verify_train_shake(unit, images, base, access):
             or target & 3 or target >> 28 != start >> 28 or access.offset != offset + 0x38
             or any(offset + 0x6C > len(image)
                    or struct.unpack_from("<10I", image, offset + 0x44) != (
-                       0x8C42A574, 0x2406FFFF, 0x8C430020, 0x27A20020, 0xAFA20010,
+                       0x8C42A7A8 if english_pal else 0x8C42A574, 0x2406FFFF, 0x8C430020, 0x27A20020, 0xAFA20010,
                        0xAFA00014, 0xAFA00018, 0x8C6400E0, 0x0C000000 | (target >> 2 & 0x3FFFFFF),
                        0x24070003) for image in images)):
         raise ValueError(f"{unit.name}: invalid camera shake arguments")
@@ -231,8 +232,27 @@ def verify_train_shake(unit, images, base, access):
         raise ValueError(f"{unit.name}: missing camera shake call relocation")
 
 
-def verify(filename, images, base, units):
+def english_access(access):
+    if isinstance(access, GpAccess):
+        return access
+    hi, lo = access.words
+    address = ((hi & 0xFFFF) << 16) + signed_low(lo)
+    if access.symbol == "gLevelSpecificFinishGobjInitCallback":
+        if address != 0x8011F558:
+            raise ValueError("Unexpected INIT callback slot")
+        address += 0xCC
+    elif 0x8014B950 <= address < 0x80158878:
+        address += 0x230
+    else:
+        raise ValueError("Unexpected mission storage domain")
+    return replace(access, words=((hi & 0xFFFF0000) | ((address + 0x8000) >> 16),
+                                  (lo & 0xFFFF0000) | (address & 0xFFFF)))
+
+
+def verify(filename, images, base, units, *, english_pal=False):
     family, fields, accesses = LAYOUTS[filename]
+    if english_pal:
+        accesses = tuple(english_access(a) for a in accesses)
     if not images or any(img[start:start + size] != bytes(size)
                          for img in images for start, size in fields.values()):
         raise ValueError(f"{filename}: changed mission storage extent")
@@ -246,18 +266,18 @@ def verify(filename, images, base, units):
     if family in ("TRAIN", "TRAIN2"):
         first = accesses[0]
         init, = [u for u in units if u.name == first.owner]
-        verify_train_shake(init, images, base, first)
+        verify_train_shake(init, images, base, first, english_pal=english_pal)
     return family, {symbol: (base + pos, size) for symbol, (pos, size) in fields.items()}
 
 
-def build(filename, images, base, units, directory):
-    family, fields = verify(filename, images, base, units)
+def build(filename, images, base, units, directory, *, english_pal=False):
+    family, fields = verify(filename, images, base, units, english_pal=english_pal)
     views = VIEWS.get(filename, {})
     name = f"{family.lower()}_storage"
     path = directory / (name + ".o")
     subprocess.run([*combined.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-ffreestanding",
                     "-g0", "-fno-common", "-fdata-sections", "-D" + "SF_MISSION_" + family,
-                    "-c", combined.ROOT / "link" / "mission_storage.c", "-o", path], check=True)
+                    "-c", os.path.relpath(combined.ROOT / "link" / "mission_storage.c"), "-o", path], check=True)
     elf = combined.read_elf(path)
     if elf["type"] != 1 or any(s["type"] in (4, 9) and s["size"] for s in elf["sections"]):
         raise ValueError(f"{filename}: invalid source storage")

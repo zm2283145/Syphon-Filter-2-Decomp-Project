@@ -13,9 +13,15 @@ struct { uint32_t type, first, second; } menuItems_8014B1F8[12 + 21];
 FIELD_VIEW(MenuTable_8014B288, menuItems_8014B1F8, 144, 252);
 struct { uint8_t mode, item; } mPrevMenuModes[11];
 /* Three starts, two proven strides. Stop at the third initial byte. */
+#ifdef SF_ENGLISH_PAL
+char groupText0[241];
+FIELD_VIEW(groupText1, groupText0, 80, 160);
+FIELD_VIEW(groupText2, groupText0, 240, 1);
+#else
 char groupText0[201];
 FIELD_VIEW(groupText1, groupText0, 100, 100);
 FIELD_VIEW(groupText2, groupText0, 200, 1);
+#endif
 struct {
     int16_t target[4], current[4], step[4];
 } mSelectionRect;

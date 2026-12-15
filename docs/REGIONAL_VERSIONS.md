@@ -146,7 +146,8 @@ Omit `--build` to run both in order. `--images` selects another directory
 for the four BINs. Each run reads both discs, checks every module copy,
 and writes private ELFs, maps and `audit.json` under
 `local/build/english-link/<version>/`. MAIN and INIT link together. Each
-other bank imports the actual objects it needs from that link. A module
+other bank imports the actual objects it needs from that link. TITLE can
+also use reviewed MOVIE functions and fields when all their dependencies link. A module
 that uses a different GP cannot import GP-relative resident code.
 
 Only complete allocations in verified ELFs count. The linker packs
@@ -158,8 +159,8 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 2,410 / 3,133 | 618,696 / 834,916 | 106,584 / 287,696 | 110,510 / 128,850 |
-| English v1.1 | 2,411 / 3,134 | 618,696 / 834,916 | 106,660 / 287,772 | 110,510 / 128,850 |
+| English v1.0 | 2,431 / 3,133 | 620,568 / 834,916 | 112,056 / 287,696 | 110,510 / 128,850 |
+| English v1.1 | 2,432 / 3,134 | 620,568 / 834,916 | 112,132 / 287,772 | 110,510 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
 verify 95,458 MAIN and 15,052 overlay data bytes. As in the US bank
@@ -177,7 +178,9 @@ all 192 bytes of `ParticleUpdateGlass` but counts only 96 as code. The two
 TITLE border tables use the English `iTitleStart` clear size (`0x510`
 instead of `0x570`). TITLE starts `0x97fc` bytes after the cache base;
 the transfer size rounds up to `0x9800`. Archive boundaries provide
-loader symbols but no data credit. Neither revision links every bank.
+loader symbols but no data credit. Nine mission overlays and `OBJ_RAIN`
+use compiled storage checked against the local instructions and relocations.
+Neither revision links every bank.
 
 ## English PAL MAIN data and scripts
 

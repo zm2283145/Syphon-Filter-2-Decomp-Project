@@ -2236,7 +2236,7 @@ def declaration_fingerprint(unit, original, section, first, end):
             name = original["symbols"][info >> 8]["name"]
             if (first not in ("D_8011CE58", "D_801422CC", "D_8014AFFC", "gCASAnimSeqList", "gLevelOverlays",
                               "mBorderPaletteColors", "mControllerMenuEntries", "mOptionMenuEntries", "D_80142284",
-                              "D_8014C09C", "D_8010A4A0")
+                              "D_8014C09C", "D_8010A4A0", "LoadLevFileBlock", "strbufPtr")
                     or info & 255 != 2 or pos < 0 or pos & 3 or pos in relocations
                     or expected[pos:pos+4] != bytes(4) or unit.references.get(name) is None):
                 raise ValueError(f"Unsupported relocated declaration in {first}")
@@ -2246,6 +2246,11 @@ def declaration_fingerprint(unit, original, section, first, end):
     if first == "D_8010A4A0" and (len(expected) != 48 or expected[:4] != bytes(4)
                                   or set(relocations) != set(range(4, 48, 4))):
         raise ValueError("Incomplete interface callback table")
+    if first == "LoadLevFileBlock" and (len(expected) != 92 or expected[:4] != bytes(4)
+                                        or set(relocations) != set(range(4, 92, 4))):
+        raise ValueError("Incomplete level loader table")
+    if first == "strbufPtr" and relocations != {0: "menu_09258", 4: "menu_092BC", 8: "menu_09320"}:
+        raise ValueError("Incomplete MENU string buffers")
     return digest(expected), relocations
 
 
