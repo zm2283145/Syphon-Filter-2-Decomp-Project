@@ -223,6 +223,30 @@ def loader_symbols(target, uses, bounds):
     return values
 
 
+def verify_fog_field(units, runtime, images, base):
+    from mission_storage import Access, verify_accesses
+    by_name = {u.name: u for u in units}
+    draw, setter = by_name["EGSDisplaySort"], by_name["GsSetFogParam"]
+    view = "D_801209E4"
+    origin = runtime.definitions["scrimViewSlot"]
+    target = setter.parts[".text"][0]
+    site = draw.parts[".text"][0] + 0x6DC - base
+    start = target - base
+    if (runtime.parts[".bss.scrimViewSlot"] != (origin, 5 * 480, None)
+            or runtime.definitions.get(view) != origin + 228
+            or draw.references.get(setter.name) != target or setter.definitions.get(setter.name) != target
+            or setter.parts[".text"][1] < 0x34 or len(images) != 2
+            or any(struct.unpack_from("<I", img, site + 8)[0] != 0x0C000000 | ((target >> 2) & 0x03FFFFFF)
+                   or struct.unpack_from("<I", img, start + 8)[0] != 0x00808021
+                   or struct.unpack_from("<I", img, start + 0x10)[0] != 0x86040000
+                   or struct.unpack_from("<I", img, start + 0x1C)[0] != 0x8E040004
+                   or struct.unpack_from("<3I", img, start + 0x28) !=
+                   (0x92040008, 0x92050009, 0x9206000A) for img in images)):
+        raise ValueError("Unexpected camera fog access")
+    verify_accesses("MAIN", images, base, [draw], {view: (origin + 228 - base, 11)},
+                    [Access(draw.name, view, site, (0x3C048012, 0x248409E4))])
+
+
 def verify_subdivisions(units, runtime, images, base):
     """Prove the reachable prefix with the assembly producer and the C consumer."""
     by_name = {u.name: u for u in units}
@@ -2201,6 +2225,7 @@ def run(target, main_link=None, reverse=(), originals=None):
     if main:
         runtime = runtime_storage(directory, units)
         verify_subdivisions(units, runtime, images, base)
+        verify_fog_field(units, runtime, images, base)
         region, = [r for r in config("main_data_scope")["excluded"] if r["name"] == "embedded_hogs"]
         start = runtime.definitions["sf2_change_overlay_destination"] + config(
             "overlay_data_scope")["retail_files"]["INIT.OVL"]["size"]
@@ -2278,9 +2303,9 @@ def run(target, main_link=None, reverse=(), originals=None):
                                     ("D_8014AFFC", "D_8014B03C"),
                                     ("mMenuCheatKeys", "strbufPtr")]},
         "TITLE": {"TitleRdata_00008": [("D_8014B958", "D_8014BD98"), ("D_8014BF80", "D_8014BFC0"),
-                                       ("D_8014BF04", "D_8014BF1C"), ("D_8014BFD4", "D_8014C078"),
+                                       ("D_8014BF04", "D_8014BF20"), ("D_8014BFD4", "D_8014C078"),
                                        ("D_8014C09C", "D_8014C0C4"),
-                                       ("D_8014C0C4", "D_8014C0D0")]},
+                                       ("D_8014C0C4", "D_8014C0D0"), ("D_8014C0E8", None)]},
     }[target]
     if originals is not None:
         originals[target] = ([u for u in units if not support or u.name not in support[0]], images, base)

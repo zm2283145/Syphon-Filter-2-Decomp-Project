@@ -1,3 +1,4 @@
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -16,6 +17,35 @@ def unit(name, address, size, section=".text"):
 
 
 class SharedBankTests(unittest.TestCase):
+    def test_init_table_requires_the_null_slot_and_all_twenty_two_pointers(self):
+        owner = unit("InitData_0FEF8", 0x80168770, 818, ".data")
+        owner.definitions.update(LoadLevFileBlock=0x8016881C, mBorderPaletteColors=0x80168878)
+        fragments = [unit("InitData_0FEF8.gLevelOverlays", 0x80168770, 172, ".data"),
+                     unit("InitData_0FEF8.mBorderPaletteColors", 0x80168878, 554, ".data")]
+        rels = b"".join(struct.pack("<II", off, 0x102) for off in range(176, 264, 4))
+        section = {"name": ".data", "data": bytes(818)}
+        reloc = {"name": ".rel.data", "data": rels}
+        with patch.object(c, "read_elf", return_value={"sections": [section, reloc]}):
+            shared.verify_init_table(owner, fragments)
+            for bad in (rels[8:], rels + struct.pack("<II", 172, 0x102)):
+                reloc["data"] = bad
+                with self.assertRaisesRegex(ValueError, "reader pointers"):
+                    shared.verify_init_table(owner, fragments)
+
+    def test_title_rdata_needs_the_last_byte_in_the_same_proof(self):
+        image, base = bytes(5), 0x8014B950
+        plan = dict(file="BIN/TITLE.OVL", name="table", file_offset=0, size=5, kind="data",
+                    recovered=True, target_sha256=c.digest(image))
+        fragment = "TitleRdata_00008.final"
+        audit = dict(target="TITLE", image_base=base, closed_objects=["switch"], support_objects=[],
+                     objects_by_name={
+                         "switch": dict(parts=unit("switch", base, 4, ".rodata").parts),
+                         fragment: dict(parts=unit(fragment, base + 4, 1, ".rodata").parts)})
+        with patch.object(completion, "expected_overlay_units", return_value=[plan]):
+            self.assertEqual(completion.linked_units(audit, image, {}), set())
+            audit["support_objects"].append(fragment)
+            self.assertEqual(completion.linked_units(audit, image, {}), {"table"})
+
     def test_mission_destination_requires_the_actual_selected_bank(self):
         caller = unit("ParticleUpdate", 0x80076CFC, 0x284)
         provider = unit("SF2Mission_GarageNearAction", 0x8014C64C, 164)

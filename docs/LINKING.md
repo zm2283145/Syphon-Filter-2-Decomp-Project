@@ -9,10 +9,10 @@ matched individually. All tracked code and data still match.
 
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
-| MAIN | 816,076 / 834,720 | 104,154 / 106,598 |
-| Overlays | 162,468 / 287,500 | 15,504 / 22,197 |
+| MAIN | 819,408 / 834,720 | 104,154 / 106,598 |
+| Overlays | 171,440 / 287,500 | 18,451 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (3,172 of 3,422 report units) | 978,544 / 1,122,220 | 119,658 / 226,127 |
+| Overall (3,194 of 3,422 report units) | 990,848 / 1,122,220 | 122,605 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -23,7 +23,7 @@ text-renderer tables (576, 360 and 336 bytes) cover the entire 1,272-byte
 breaks coverage. The 96-byte ParticleUpdateGlass storage slot
 is not code. The camera switch owns 20 bytes, not the following zero word.
 The 388-byte `gCASAnimSeqList` declaration and incomplete
-data units in INIT (1,930 bytes), MENU (1,168 bytes) and TITLE (1,908 bytes)
+data units in INIT (1,204 bytes) and MENU (1,168 bytes)
 get no credit.
 
 Two complete MAIN units combine separately compiled four-byte declarations
@@ -33,7 +33,7 @@ sources, not linker fill. Neither unsplit parent counts as a linked object.
 
 ## Shared dispatcher link
 
-The private `local/build/combined/SHARED/closed.elf` links 2,969 objects
+The private `local/build/combined/SHARED/closed.elf` links 2,989 objects
 from MAIN, INIT, MOVIE, TITLE and eight mission banks. The build checks
 every included section against its own image and all its US placements.
 The 132-entry dispatch table, both system callback tables and all 15 TITLE
@@ -58,15 +58,15 @@ shared ELF uses the compiler tables.
 
 ## MAIN
 
-**2,482/2,530 objects (98.1%)** link across separate fixed-address images.
-The distinct MAIN sections match 920,762 bytes on both discs including 816,172 `.text`,
+**2,483/2,530 objects (98.1%)** link across separate fixed-address images.
+The distinct MAIN sections match 924,094 bytes on both discs including 819,504 `.text`,
 87,416 `.data`, 15,089 `.rodata` and 2,085 `.sdata`. These are physical
 section sizes, not additional ByteMatch credit.
 `_Patch1` contributes 88 code bytes. Its 48-byte `_patch1Array` buffer
 is assembled as writable data at its original address inside the retail
 text range. It remains excluded from both code and data credit.
 
-Of the original 2,306 object slots, 2,258 (97.9%) link. These include 2,112 functions
+Of the original 2,306 object slots, 2,259 (98.0%) link. These include 2,113 functions
 and 146 data objects. All 76 relocation-free and 148 relocated PsyQ objects
 in the inventory link. Only `__SN_ENTRY_POINT` and `__main` remain outside
 the MAIN SDK inventory.
@@ -118,7 +118,11 @@ switch complete two additional data units.
 
 The camera switch's verified 20-byte extent lets the neighboring 144-byte
 `MainRdata_80109480` link intact. The CAS sequence pointers support callers
-without completing the parent callback tables. The assembly producer
+without completing the parent callback tables. The 11-byte fog field at +228 in the first
+camera record links `EGSDisplaySort` to `GsSetFogParam`. Its last three
+bytes are the color channels fetched by the SDK routine.
+
+The assembly producer
 `EGSDisplaySortSector` checks the count against 95 before indexing
 `0x80121340` with a 32-byte stride. It increments the count and writes
 through byte 31. The reset and both reader loads use the same GP-relative
@@ -354,8 +358,8 @@ definition with a section-relative addend instead of displacing the array.
 
 The measured inputs plus `link/runtime.c` combine into a **relocatable** object (`ld.lld -r`),
 which permits unresolved references. The full fixed-address link fails.
-There are no duplicate global definitions. Of the 342 unresolved names,
-11 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
+There are no duplicate global definitions. Of the 341 unresolved names,
+10 point into the startup-cleared BSS range `[0x8011F48C, 0x80142150)`.
 The display uses ten draw-area packets, ten offsets and ten centers for
 five cameras across two buffers. The two eight-byte gaps remain unclaimed.
 `EGSDeviceRender` wraps the frame tick index at 100.
@@ -393,8 +397,8 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**652/855 objects (76.3%)** link across shared overlays, missions and BNRs.
-The original 520-object inventory has 422 linked objects. The
+**672/855 objects (78.6%)** link across shared overlays, missions and BNRs.
+The original 520-object inventory has 442 linked objects. The
 [embedded modules](MISSION_OVERLAY_SCOPES.md) supply 230 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
@@ -450,7 +454,7 @@ The animation root at +12 belongs to the same 40-byte record. TITLE's
 21 level entries share storage with the tally labels, and the tally
 declaration retains six relocations, including the arena name table.
 
-**422/520 objects (81.2%)** link across the four shared overlays. TITLE's compiled query and namer fields and runtime string slots
+**442/520 objects (85.0%)** link across the four shared overlays. TITLE's compiled query and namer fields and runtime string slots
 support `title_052D8`, `iInitializeMpMain` and `iSetupMpPlayer` (1,016 bytes).
 The views use the existing storage and earn no additional data credit.
 
@@ -458,7 +462,11 @@ The TITLE mode views preserve all 55 relocated pointers in the 15-record
 `mModes` table, including both `SysStopMovie` entries. The callback fields
 at +24 and +28 use the same 32-byte stride. Additional views cover the
 multiplayer modes, positions, demo index, input state and five tally labels.
-The save format string comes from its own compiled 24-byte declaration.
+The save format string and the following four-byte word come from
+two compiled declarations. A final one-byte empty string supports
+`iProgramMpController` and the multiplayer mode table. Six compiler switch
+tables and seven compiled fragments cover the complete 1,937-byte TITLE
+read-only unit. Its unsplit parent earns no extra object credit.
 MAIN clears and reads the same one-byte cheat flag tested by TITLE.
 
 ARENA1's damage routine stores three consecutive vector components. Its
@@ -500,9 +508,11 @@ links also gained their entry functions (1,692 bytes together).
 At `5041fc39`, compiling declarations separately added 22 INIT functions,
 four MENU functions and three TITLE functions plus TITLE's 112-byte
 `mMpModelFilenames` table. INIT's level and texture names resolve through
-original pointer relocations to compiled strings. The 92-byte
-`LoadLevFileBlock` callback table remains unresolved; neither surrounding
-fragment counts as the complete 818-byte object.
+original pointer relocations to compiled strings. The shared link now verifies
+the entire 818-byte declaration with the 92-byte `LoadLevFileBlock`
+table, including its initial null and 22 pointer relocations. It replaces
+the two separately checked fragments in that ELF. The same provider
+also closes `iLoadCommonDatFile`.
 
 At `85f6246d`, MOVIE gained six existing functions and all
 eight remaining SDK exports. `mcError` and `mcPath` are instruction labels
@@ -592,11 +602,11 @@ the core and shared images only.
 
 | Target | Input objects | Linked objects | Verified bytes | Missing names | Binding conflicts | Overlap pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MAIN | 2530 | 2482 | 920762 | 342 | 0 | 39 |
-| INIT | 175 | 161 | 56570 | 68 | 0 | 0 |
+| MAIN | 2530 | 2483 | 924094 | 341 | 0 | 39 |
+| INIT | 175 | 163 | 56914 | 68 | 0 | 0 |
 | MENU | 109 | 45 | 8960 | 127 | 0 | 7 |
 | MOVIE | 80 | 79 | 21920 | 15 | 0 | 1 |
-| TITLE | 156 | 137 | 38088 | 71 | 0 | 6 |
+| TITLE | 156 | 155 | 47029 | 71 | 0 | 6 |
 
 ## Reproduce the audit
 

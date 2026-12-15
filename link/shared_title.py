@@ -62,6 +62,8 @@ def qualified_units(directory, runs):
     out, tags = [], {}
     for tag, (_, _, candidates, _) in runs.items():
         for unit in candidates:
+            if tag == "INIT" and unit.name.startswith("InitData_0FEF8."):
+                continue
             path = directory / f"j{len(out)}.o"
             path.write_bytes(unit.path.read_bytes())
             u = replace(unit, path=path)
@@ -267,6 +269,23 @@ def physical_sections(tag, units, images, base):
     return dict(counts)
 
 
+def verify_init_table(owner, fragments):
+    """All 23 reader slots must remain between the two separately verified declarations."""
+    if (owner.parts[".data"][:2] != (0x80168770, 818)
+            or owner.definitions.get("LoadLevFileBlock") != 0x8016881C
+            or owner.definitions.get("mBorderPaletteColors") != 0x80168878
+            or {u.name: u.parts[".data"][:2] for u in fragments} != {
+                "InitData_0FEF8.gLevelOverlays": (0x80168770, 172),
+                "InitData_0FEF8.mBorderPaletteColors": (0x80168878, 554)}):
+        raise ValueError("Unexpected INIT reader table bounds")
+    elf = c.read_elf(owner.path)
+    section, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
+    rel, = [s["data"] for s in elf["sections"] if s["name"] == ".rel.data"]
+    slots = sorted((p, info & 255) for p, info in struct.iter_unpack("<II", rel) if 172 <= p < 264)
+    if section[172:264] != bytes(92) or slots != [(p, 2) for p in range(176, 264, 4)]:
+        raise ValueError("Incomplete INIT reader pointers")
+
+
 def project(tag, run, selected, tags):
     audit, (_, images, base), candidates, measured = run
     original = {u.name: u for u in candidates}
@@ -280,6 +299,12 @@ def project(tag, run, selected, tags):
     if physical_sections(tag, [original[n] for n in primary], images, base) != audit["closed_sections"]:
         raise ValueError(f"{tag}: inconsistent primary totals")
     combined = primary | local
+    if tag == "INIT":
+        if "InitData_0FEF8" not in local:
+            raise ValueError("Missing complete INIT table")
+        partial = {n for n in support if n.startswith("InitData_0FEF8.")}
+        verify_init_table(original["InitData_0FEF8"], [original[n] for n in partial])
+        combined -= partial
     sections = physical_sections(tag, [original[n] for n in combined], images, base)
     if before - local and (tag != "MAIN" or before - local != {
             "MainRdata_801090EC", "MainRdataStrings_8010B470", "MainRdata_8010A8A4",
@@ -341,4 +366,9 @@ def run(shared, originals, missions, worlds):
     witnesses = dispatch_banks.verify(main, init, worlds, modules)
     calls = mission_calls.verify(main, init, witnesses, modules)
     additions = {tag: missions[f"MISSION/{tag}.OVL"] for tag in overlay_link.BANKS[1:]}
+    audit, source, candidates, measured = shared["INIT"]
+    parent, = [u for u in init[0] if u.name == "InitData_0FEF8"]
+    if parent.name not in {u.name for u in candidates}:
+        candidates = candidates + [parent]
+    additions["INIT"] = (audit, source, candidates, measured)
     return joint_link(shared | additions, witnesses, calls)

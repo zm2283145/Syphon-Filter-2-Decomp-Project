@@ -600,6 +600,8 @@ struct {
     uint8_t pada0[320];
 } scrimViewSlot[5];
 _Static_assert(sizeof(scrimViewSlot) == 0x960, "camera pool ends at display callbacks");
+/* GsSetFogParam reads a halfword, a word and the three bytes at +8..10. */
+FIELD_VIEW(D_801209E4, scrimViewSlot, 228, 11);
 FIELD_VIEW(cameraSector, scrimViewSlot, 416, 2);
 FIELD_VIEW(specialContact, scrimViewSlot, 418, 2);
 FIELD_VIEW(sf2_pause_second_camera, scrimViewSlot, 1440, 480);
