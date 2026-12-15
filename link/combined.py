@@ -2670,7 +2670,9 @@ if __name__ == "__main__":
         missions, witnesses, bnrs = {}, [], {}
         modules = embedded.run(args.disc1_archive, args.disc2_archive, shared=shared,
                                missions=missions, witnesses=witnesses, bnrs=bnrs)
-        shared_title.run(shared_runs, originals, missions, witnesses, bnrs)
+        import bnr_files
+        audit = shared_title.run(shared_runs, originals, missions, witnesses, bnrs)
+        bnr_files.build(modules, witnesses, audit)
         print(f"Embedded: {perf_counter() - phase:.1f}s", flush=True)
     if args.check_status:
         check_status(results, modules)

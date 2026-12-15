@@ -9,7 +9,7 @@ from functools import lru_cache
 import struct
 
 import combined
-from extract_mission_overlays import fog_entry
+from extract_mission_overlays import fog_entry, bnr_entries
 from level_script_asm import assemble
 from level_script_progress import level_script_source, level_scripts
 from overlay_progress import mission_scopes
@@ -45,6 +45,7 @@ class Witness:
     models: tuple
     placed: tuple
     variants: tuple
+    bnr: tuple = ()
 
 
 @lru_cache(maxsize=1)
@@ -121,7 +122,7 @@ def observe_fog(disc, fog_name, fog):
     if (not 0xB8 <= ovl < ovl + size <= world < end <= len(dlf)
             or dlf[ovl:ovl + size] != image[:size]):
         raise ValueError(f"{fog_name}: DLF mission or world mismatch")
-    return Witness(disc, fog_name, bank, slot["entry"], size, *_world(dlf[world:end]))
+    return Witness(disc, fog_name, bank, slot["entry"], size, *_world(dlf[world:end]), tuple(bnr_entries(fog)))
 
 
 def _relocations(unit, section):

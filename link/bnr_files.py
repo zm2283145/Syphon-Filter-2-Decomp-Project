@@ -1,0 +1,142 @@
+"""Rebuild complete BNR payloads from verified ELF sections in their own GP domains."""
+from collections import defaultdict
+import json
+
+import bnr_storage
+import combined as c
+import efx_banks
+import overlay_files
+import scenery
+from embedded import BNR_BASE
+from overlay_progress import expected_overlay_units
+
+
+def index(elf):
+    if elf["type"] != 2 or any(s["type"] in (4, 9) and s["size"] for s in elf["sections"]):
+        raise ValueError("Incomplete BNR link")
+    symbols = defaultdict(list)
+    for symbol in elf["symbols"]:
+        if symbol["binding"]:
+            symbols[symbol["name"]].append(symbol)
+    return elf, symbols
+
+
+def section(proof, name, unit, key):
+    """Require a source definition within the named final section."""
+    elf, symbols = proof
+    address, size, digest = unit["parts"][key]
+    owners = set()
+    for label, value in unit["definitions"].items():
+        entries = symbols.get(label, ())
+        if len(entries) != 1:
+            continue
+        symbol, = entries
+        idx = symbol["section"]
+        if (not 0 < idx < len(elf["sections"]) or symbol["value"] != value
+                or not address <= value < address + size):
+            continue
+        if key == ".text" and (label != name or symbol["type"] != 2
+                               or (value, symbol["size"]) != (address, size)):
+            continue
+        if elf["sections"][idx]["name"].startswith(key + "."):
+            owners.add(idx)
+    if len(owners) != 1:
+        raise ValueError(f"{name}: missing or ambiguous BNR section owner")
+    part = elf["sections"][owners.pop()]
+    if (part["type"] != 1 or not part["flags"] & 2 or bool(part["flags"] & 4) != (key == ".text")
+            or (part["address"], part["size"]) != (address, size) or c.digest(part["data"]) != digest):
+        raise ValueError(f"{name}: invalid linked BNR allocation")
+    if key != ".text" and part["name"] != f"{key}.u{name}":
+        raise ValueError(f"{name}: unexpected BNR declaration")
+    if name == bnr_storage.OWNER:
+        bnr_storage.verify_object(elf, part["data"], section_name=part["name"])
+    return address, part["data"], "code" if key == ".text" else "data"
+
+
+def proofs(report, directory, shared, audit):
+    filename = report["file"]
+    if filename == efx_banks.MODULE:
+        if ({b["file"] for b in report["bank_proofs"] if b["linked"]} != {b.file for b in efx_banks.BANKS}
+                or report["closed_objects"] != [efx_banks.ROOT]):
+            raise ValueError("Missing EFX bank proof")
+        for bank in efx_banks.BANKS:
+            yield index(c.read_elf(directory / bank.name / "closed.elf")), [efx_banks.ROOT]
+        return
+
+    primary = set(report["closed_objects"])
+    if filename in audit["images"]:
+        objects = set(audit["images"][filename]["objects"])
+        if not set(report["bank_additions"]) <= objects:
+            raise ValueError(f"{filename}: inconsistent shared providers")
+        primary -= set(report["bank_additions"])
+        yield shared, objects
+    for label in ("module_link", "vehicle_link", "separate_link"):
+        if label in report:
+            link = report[label]
+            roots = link["roots"] if "roots" in link else [link["root"]]
+            if not set(roots) <= primary:
+                raise ValueError(f"{filename}: duplicate GP proof")
+            primary -= set(roots)
+            yield index(c.read_elf(directory / link["image"])), roots
+    if "primary_objects" in report and set(report["primary_objects"]) != primary:
+        raise ValueError(f"{filename}: inconsistent primary link")
+    if primary:
+        yield index(c.read_elf(directory / "closed.elf")), primary
+
+
+def build(modules, worlds, audit):
+    folder = c.BUILD / "embedded"
+    output = c.BUILD / "combined/SHARED/bnr"
+    output.mkdir(exist_ok=True)
+    shared = index(c.read_elf(c.BUILD / "combined/SHARED/closed.elf"))
+    inventory = {r["file"]: r for r in c.config("bnr_module_scope")["modules"]}
+    plan = defaultdict(list)
+    for unit in expected_overlay_units():
+        if unit["file"] in inventory:
+            plan[unit["file"]].append(unit)
+    copies = defaultdict(dict)
+    for world in worlds:
+        for name, offset, payload in world.bnr:
+            key = world.disc, world.fog, offset
+            if key in copies["BNR/" + name]:
+                raise ValueError(f"Duplicate {name} placement")
+            copies["BNR/" + name][key] = payload
+    files = {}
+    for report, original in modules:
+        filename = report["file"]
+        if filename not in inventory or filename == scenery.FILE:
+            continue
+        row = inventory[filename]
+        placements = {(p["disc"], p["fog"], p["fog_offset"]) for p in report["bnr_placements"]}
+        if (report["image_base"] != BNR_BASE or filename in files or placements != copies[filename].keys()
+                or not len(placements) == row["identical_instances"] == report["placements"]):
+            raise ValueError(f"{filename}: inconsistent placement inventory")
+        parts = {}
+        for proof, names in proofs(report, folder / filename, shared, audit):
+            for name in names:
+                unit = report["objects_by_name"][name]
+                sections = [section(proof, name, unit, key) for key in sorted(unit["parts"])]
+                if parts.setdefault(name, sections) != sections:
+                    raise ValueError(f"{filename}: inconsistent repeated link of {name}")
+        if parts.keys() != set(report["closed_objects"]):
+            raise ValueError(f"{filename}: missing verified roots")
+        spans = [s for group in parts.values() for s in group]
+        size = row["file_size"]
+        data = overlay_files.emit(spans, plan[filename], BNR_BASE, size, size, size)
+        if (data != original or c.digest(data) != row["file_sha256"]
+                or any(data != img for img in copies[filename].values())):
+            raise ValueError(f"{filename}: BNR file differs from US placement")
+        target = output / (row["id"] + ".BNR")
+        target.write_bytes(data)
+        if target.read_bytes() != data:
+            raise ValueError(f"{filename}: file write failed")
+        allocated = sum(len(s[1]) for s in spans)
+        excluded = bnr_storage.END - bnr_storage.START if filename == bnr_storage.RAIN else 0
+        if allocated - excluded != sum(u["size"] for u in plan[filename]):
+            raise ValueError(f"{filename}: inconsistent storage exclusion")
+        files[filename] = dict(placements=len(placements), size=size, sha256=c.digest(data),
+                               tracked=allocated - excluded, storage=excluded, zero_fill=size - allocated)
+    if files.keys() != inventory.keys() - {scenery.FILE}:
+        raise ValueError("Incomplete BNR inventory")
+    (output / "audit.json").write_text(json.dumps(files, indent=2, sort_keys=True) + "\n")
+    print(f"Verified {len(files)} complete BNR files in {sum(r['placements'] for r in files.values())} placements")

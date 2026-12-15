@@ -5,7 +5,9 @@ We're rebuilding the original PlayStation game as readable source code.
 code and data we track matches both US discs, including all 3,131 tracked functions.
 
 The joint link rebuilds [26 complete US overlay files](docs/LINKING.md#complete-overlay-files).
-All 51 disc placements match byte for byte. The full executable remains in progress.
+All 51 disc placements match byte for byte. Separate links also rebuild
+[37 of 38 BNR modules](docs/LINKING.md#complete-bnr-files) across 217 placements.
+The full executable remains in progress.
 
 ## US linking
 

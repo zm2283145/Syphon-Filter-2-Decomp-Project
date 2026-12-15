@@ -65,6 +65,23 @@ Use the `overlay_files` entries in the same build's `SHARED/audit.json`
 to check them. The separate all-object diagnostics still include
 overlapping alternative declarations and imports across bank boundaries.
 
+## Complete BNR files
+
+The [BNR builder](../link/bnr_files.py) regenerates 37 distinct payloads
+and compares all 217 placements inside the authenticated DLF archives.
+The two inherited scenery copies stay outside this file result.
+
+Each root comes from its own verified final link, including separate GP
+domains. A function must own the whole linked text section. Initialized
+data must come from the named declaration. The two mission-specific
+EFX links must agree on every byte. A root present in more than one
+proof contributes once. Support code and duplicate copies add nothing.
+
+The 94,688 distinct file bytes include 91,656 tracked bytes, 96 bytes
+of embedded RAIN storage and 2,936 bytes of zero fill. Storage and
+fill receive no credit. The private files and their audit are under
+`local/build/combined/SHARED/bnr/`.
+
 ## Remaining US code
 
 The four unlinked code units occupy 3,000 bytes in `OBJ_SCEN.BNR`.
