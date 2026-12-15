@@ -3802,7 +3802,7 @@ add **3,664 C bytes** in `src/recovered/sf2_sweep_round6.c`:
 | Function | Address | Bytes |
 | --- | --- | ---: |
 | `sf_func_8002B4C4` | `0x8002B4C4` | 468 |
-| `sf_func_8002DA38` | `0x8002DA38` | 668 |
+| `sf_func_8002DA38` (now [LevelMissionFailed](../../src/main/level.c)) | `0x8002DA38` | 668 |
 | `sf_func_8003A478` | `0x8003A478` | 240 |
 | `sf_func_8003B85C` | `0x8003B85C` | 976 |
 | `sf_func_80041920` | `0x80041920` | 160 |
@@ -4302,7 +4302,8 @@ MAIN authored C (**6,372 bytes**) from `claude/sf2-match-main` r18-r19
 `iInterfaceThreatMaxFlash` (0x800581DC, 960), `EGSDisplayBuildPoly4FT` (0x80012A84, 372),
 `EGSDisplayRegisterDamage` (0x80016DA4, 908), `particleGlassTexture` (0x8007282C, 680),
 `ParticleUpdateShell` (0x800766E4, 768), `FriendlyGobjGetReferenceY` (0x800A9760, 888) and
-`sf_func_800FAF08` (0x800FAF08, 1,020; an unchanged port of the SF3 989snd routine).
+`sf_func_800FAF08` (0x800FAF08, 1,020; originally ported from the SF3 989snd routine,
+now [snd_StartPanSweep](../../src/main/audio/playback.c), an inferred name).
 
 Shared-overlay C (**5,592 bytes**) from `claude/sf2-match-ovl` co11-co12
 (`src/recovered/overlay_claude_co11.c`, `_co12.c`): `INIT.OVL` `INTERACTObjInit`, `LIGHTObjInit`,

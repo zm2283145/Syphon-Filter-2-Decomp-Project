@@ -24961,7 +24961,7 @@
       "linker_symbols": {
         "iSndCalcVolPan": "0x8008CDD0",
         "mSndBankList": "0x80134CF4",
-        "snd_SetSoundNoteFine": "0x800FAF08",
+        "snd_StartPanSweep": "0x800FAF08",
         "snd_SetSoundVolPan": "0x800FA8D8"
       },
       "sf2_prototype_address": "0x8008BD48",
@@ -41474,7 +41474,7 @@
       "evidence": "Bulk sweep near-miss stage: hand-matched under --dont-force-G0. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
     },
     {
-      "name": "sf_func_8002DA38",
+      "name": "LevelMissionFailed",
       "scope": "main_core",
       "address": "0x8002DA38",
       "size": 668,
@@ -41485,7 +41485,7 @@
         "--dont-force-G0"
       ],
       "linker_symbols": {
-        "D_8011F580": "0x8011F580",
+        "mNextTickAllowMsgMissionFailed": "0x8011F580",
         "LevelMissionCenterMsg": "0x8002D624",
         "PlayerFailMission": "0x80040FA4",
         "SetNextTickAllowMsgLongText": "0x800AA090",
@@ -41502,7 +41502,8 @@
         "iLevelMissionFailedFade": "0x8002DA00",
         "mMissionFailedMsgFlag": "0x8011EEF4"
       },
-      "evidence": "Bulk sweep near-miss stage: hand-matched under --dont-force-G0. Masked PsyQ 4.4 library scan: not SDK code. The allocation gate passes."
+      "map_name": "LevelMissionFailed",
+      "evidence": "Formerly sf_func_8002DA38. January SYPHON.MAP places LevelMissionFailed at 0x8002DCD0 between iLevelMissionFailedFade and LevelTimerSetParameterAndDeath, with the same 668-byte extent. Timer and script callers pass the failed objective. The cooldown is the MAP's mNextTickAllowMsgMissionFailed (0x8011D428), reset by iLevelLoadDatFileInit and updated after the failure message. Hand-matched under --dont-force-G0."
     },
     {
       "name": "sf_func_8003A478",
@@ -44312,7 +44313,7 @@
       "evidence": "PSRM0135.10 SYPHON.MAP name FriendlyGobjGetReferenceY (prototype 0x800A797C, exact masked-body match). Rebuilds all 888 retail bytes with gcc-2.7.2-psx; gate PASS; not SDK (2/222); not held."
     },
     {
-      "name": "sf_func_800FAF08",
+      "name": "snd_StartPanSweep",
       "scope": "main_core",
       "address": "0x800FAF08",
       "size": 1020,
@@ -44335,7 +44336,7 @@
         "snd_UnlockEventProcessing": "0x80105134",
         "_gp": "0x8011EC64"
       },
-      "evidence": "No map name (sits between snd_GetTickRate and snd_PanSweepEventProc). Rebuilds all 1020 retail bytes with gcc-2.8.1-psx -G8 --dont-force-G0 --expand-div; gate PASS; not SDK (0/255); not held."
+      "evidence": "Inferred name, formerly sf_func_800FAF08. SysSetSongVolPan calls this six-argument entry, which starts a type-2 event with snd_PanSweepEventProc. The four-argument snd_SetSoundNoteFine is separate at 0x800FB4C4. No prototype MAP name. All 1020 bytes match with gcc-2.8.1-psx -G8 --dont-force-G0 --expand-div."
     },
     {
       "name": "EGSMathINT_SolveLinear2VectorEquationForParameters",

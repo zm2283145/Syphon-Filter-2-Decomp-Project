@@ -412,20 +412,24 @@ void SysStopAllSongs(void)
     }
 }
 
-void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t a3, int32_t vol_override, int32_t pan_override)
+/* Apply volume now, but leave pan to the sweep (30 ticks per half turn). */
+void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t source, int32_t position,
+                      int32_t vol_override, int32_t pan_override)
 {
+    enum { SHORTEST_ARC = 0, HALF_TURN_TICKS = 30, SCALE_BY_ARC = 4, KEEP_PAN = -2 };
     extern int32_t mSndBankList[];
     extern void iSndCalcVolPan(int32_t, int32_t, int32_t, int32_t, int16_t *, int16_t *);
-    extern void snd_SetSoundNoteFine(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
+    extern void snd_StartPanSweep(uint8_t *, int16_t, int16_t, int16_t, int16_t, int16_t);
     extern void snd_SetSoundVolPan(int32_t, int32_t, int32_t, int32_t);
     int16_t vol, pan;
-    iSndCalcVolPan(bank, sound, a2, a3, &vol, &pan);
+    iSndCalcVolPan(bank, sound, source, position, &vol, &pan);
     if (vol_override != -1)
         vol = vol_override;
     if (pan_override != -1)
         pan = pan_override;
-    snd_SetSoundNoteFine(mSndBankList[bank], (int16_t)sound, pan, 0, 30, 4);
-    snd_SetSoundVolPan(mSndBankList[bank], sound, vol, -2);
+    snd_StartPanSweep((uint8_t *)(uintptr_t)mSndBankList[bank], (int16_t)sound, pan,
+                      SHORTEST_ARC, HALF_TURN_TICKS, SCALE_BY_ARC);
+    snd_SetSoundVolPan(mSndBankList[bank], sound, vol, KEEP_PAN);
 }
 
 void SysSoundGetSongVolPan(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)

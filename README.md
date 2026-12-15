@@ -16,8 +16,8 @@ for each release. Joint linking is a separate step for PAL.
 
 ## Source layout
 
-We consolidated 1,672 C files into **163 modules**.
-All ten builds use these modules. Of the 2,748 distinct US C functions in
+Start in [src](src) for the game itself. The **163 C modules** below
+are shared across all ten builds. Of the 2,748 distinct US C functions in
 them, **2,621 (95.4%)** come from the same source in every build.
 
 | Area | Modules | Where to start |
@@ -33,6 +33,12 @@ compiles functions individually to preserve their compiler settings.
 The [source guide](docs/SOURCE_LAYOUT.md) explains how to find a function
 and check a module. [Assembly](src/asm), [SDK routines](src/sdk),
 [data](src/data) and [level scripts](src/scripts) have separate build rules.
+
+For a short example, follow [PostEventCAS](src/main/gameobj.c)
+into [SysPostMessage](src/main/system.c), or trace a pan change from
+[game audio](src/main/sound.c) to [the sound engine](src/main/audio/playback.c).
+The [source guide](docs/SOURCE_LAYOUT.md#names-and-addresses) explains how
+to find a routine by its old address.
 
 ## US linking
 
@@ -85,6 +91,9 @@ match every tracked placement on the US discs.
 
 ## Code matching by release
 
+<details>
+<summary>Show all ten releases and their ByteMatch links</summary>
+
 Select a badge to open that release's ByteMatch category. The
 [regional results](docs/REGIONAL_VERSIONS.md) include data and script totals for
 each PAL build.
@@ -101,6 +110,8 @@ each PAL build.
 | PAL Italian v1.1 | [![Main code for SCES_022.88_REV1_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.88_REV1_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.88_REV1_MAIN&category=main_code) | [![Overlay code for SCES_022.88_REV1_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.88_REV1_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.88_REV1_MAIN&category=overlay_code) |
 | PAL Spanish v1.0 | [![Main code for SCES_022.89_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_MAIN&category=main_code) | [![Overlay code for SCES_022.89_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_MAIN&category=overlay_code) |
 | PAL Spanish v1.1 | [![Main code for SCES_022.89_REV1_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_REV1_MAIN&category=main_code&label=Main%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_REV1_MAIN&category=main_code) | [![Overlay code for SCES_022.89_REV1_MAIN](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project.svg?version=SCES_022.89_REV1_MAIN&category=overlay_code&label=Overlay%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-2-Decomp-Project?version=SCES_022.89_REV1_MAIN&category=overlay_code) |
+
+</details>
 
 ## Verify the results
 
@@ -120,7 +131,9 @@ a Linux checkout with `cpp` and `binutils-mipsel-linux-gnu` installed.
 python3 tools/check_us_module.py src/main/game.c src/main/gameobj.c
 ```
 
-See the [test guide](tests/README.md) to run the full suite or a single group.
+The [ByteMatch workflow](.github/workflows/bytematch.yml) runs the
+[tests](tests/README.md) before it publishes a report. They check the
+compiler inputs, regional differences and which bytes the linker can count.
 For a full comparison, follow the [US verification instructions](docs/US_VERIFICATION.md)
 and [link audit](docs/LINKING.md#reproduce-the-audit). Supply your own
 disc images and SDK libraries. This repository contains source and

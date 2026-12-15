@@ -20,6 +20,21 @@ rules. The TITLE and MOVIE data declarations live under each overlay's
 `data/` directory. [Earlier MOVIE work](../src/overlays/movie/legacy.c)
 has no current function manifest entries and earns no additional credit.
 
+## Names and addresses
+
+Search the [MAIN manifest](../config/sf2_functions.json) by US address,
+then open the entry's `source_path`. A prototype name and a name inferred
+from behavior are different kinds of evidence:
+
+| US address | Current name | How to identify it |
+| --- | --- | --- |
+| `0x8002DA38` | [LevelMissionFailed](../src/main/level.c) | The prototype map places it between the failure fade and the timer setter. The script and timer callers pass the failed objective. |
+| `0x800FAF08` | [snd_StartPanSweep](../src/main/audio/playback.c) | Inferred from the six arguments and the pan event it schedules. The four-argument `snd_SetSoundNoteFine` is a different routine at `0x800FB4C4`. |
+| `0x8002AC88` | [SysPostMessage](../src/main/system.c) | The sender selects a preparation callback. Priority 5 dispatches immediately; other priorities enter the queue. |
+
+Use the release's own manifest for PAL addresses. In overlays, search
+by file **and** offset: unrelated routines can share an address.
+
 ## Shared regional code
 
 The nine PAL builds use the same modules for shared functions. Each PAL

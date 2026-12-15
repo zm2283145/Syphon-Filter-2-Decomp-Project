@@ -397,49 +397,62 @@ void func_800B1F94(void);
     SF_LOAD_DELAY();
 }
 
-void SysPostMessage(uint8_t type, uint8_t priority, uint32_t first,
-                    uint32_t second, uint32_t argument0, uint32_t argument1,
+/* US 8002AC88. The sender selects preparation; the recipient selects
+ * dispatch. Even immediate messages require a free slot for preparation.
+ * Only queued object messages are deduplicated, after preparation. */
+void SysPostMessage(uint8_t type, uint8_t priority, uint32_t sender,
+                    uint32_t recipient, uint32_t argument0, uint32_t argument1,
                     uint32_t argument2, uint32_t argument3)
 {
+    enum { SYSTEM = 0xffff, GAME_SYSTEM = 0xfffe, IMMEDIATE = 5, CAPACITY = 100 };
+    typedef struct {
+        uint8_t unknown_00[42];
+        uint8_t dispatchClass;
+        uint8_t unknown_2b[33];
+    } ObjectDispatchInfo;
+    extern struct {
+        int32_t count;
+        SfSystemMessageSlotView slots[CAPACITY];
+    } queue __asm__("sysMsgQueue");
     SfSystemMessageSlotView *message;
     int32_t count, index;
 
-    if (!type || ((SfSystemMessageQueueView *)sysMsgQueue)->count >= 100)
+    if (!type || queue.count >= CAPACITY)
         return;
-    count = ((SfSystemMessageQueueView *)sysMsgQueue)->count;
-    message = (SfSystemMessageSlotView *)(sysMsgQueue + 4 + (uint32_t)count * 28u);
+    count = queue.count;
+    message = &queue.slots[count];
     message->argument0 = argument0;
     message->argument1 = argument1;
     message->argument2 = argument2;
     message->argument3 = argument3;
-    if (first == 0xffffu) {
+    if (sender == SYSTEM) {
         if (sysTable[type].prepare)
             sysTable[type].prepare(message, argument0, argument1,
                                    argument2, argument3);
-    } else if (first == 0xfffeu) {
+    } else if (sender == GAME_SYSTEM) {
         SfSystemDispatchView *entry =
-            (SfSystemDispatchView *)(uintptr_t)(type * 12u +
+            (SfSystemDispatchView *)(uintptr_t)(type * sizeof(SfSystemDispatchView) +
                 ((SfSystemTablePointerView *)sf2_level_index)->table);
         if (entry->prepare)
             entry->prepare(message, argument0, argument1, argument2, argument3);
     }
-    if (priority == 5) {
-        if (second == 0xffffu) {
+    if (priority == IMMEDIATE) {
+        if (recipient == SYSTEM) {
             message->argument0 = argument0;
             sysTable[type].dispatch(message);
-        } else if (second == 0xfffeu) {
+        } else if (recipient == GAME_SYSTEM) {
             ((SfSystemDispatchView *)(uintptr_t)
                 ((SfSystemTablePointerView *)sf2_level_index)->table)
                 [type].dispatch(message);
         } else {
-            uint32_t kind = gameObjectsInfo[second * 76u + 42u];
-            SfAddress object = gGobjArray[second];
+            uint32_t kind = ((ObjectDispatchInfo *)gameObjectsInfo)[recipient].dispatchClass;
+            SfAddress object = gGobjArray[recipient];
             SfSystemMessageObjectDispatch dispatch = gDispatchFunctions[kind];
             SfSystemMessageSlotView local;
             local.type = type;
             local.priority = priority;
-            local.first = first;
-            local.second = second;
+            local.first = sender;
+            local.second = recipient;
             local.argument0 = argument0;
             local.argument1 = argument1;
             local.argument2 = argument2;
@@ -448,25 +461,27 @@ void SysPostMessage(uint8_t type, uint8_t priority, uint32_t first,
                 dispatch(&local, 0, object, kind);
         }
     } else {
-        for (index = 0; index < ((SfSystemMessageQueueView *)sysMsgQueue)->count; index++) {
+        for (index = 0; index < queue.count; index++) {
             if (sf2_sys_messages[index].type == type &&
-                sf2_sys_messages[index].first == first &&
-                sf2_sys_messages[index].second == second &&
-                second != 0xfffeu && second != 0xffffu)
+                sf2_sys_messages[index].first == sender &&
+                sf2_sys_messages[index].second == recipient &&
+                recipient != GAME_SYSTEM && recipient != SYSTEM)
                 return;
         }
         message->type = type;
         message->priority = priority;
-        message->first = first;
-        message->second = second;
+        message->first = sender;
+        message->second = recipient;
         message->argument0 = argument0;
-        ((SfSystemMessageQueueView *)sysMsgQueue)->count =
-            (int32_t)((uint32_t)((SfSystemMessageQueueView *)sysMsgQueue)->count + 1u);
+        queue.count = (int32_t)((uint32_t)queue.count + 1u);
     }
 }
 
+/* Drain queued priorities in order, preserving insertion order within
+ * each priority. Priority 5 has already run in SysPostMessage. */
 void SysCopyMsgQueue(uint8_t *input, uint8_t *output)
 {
+    enum { HEADER = sizeof(SfSystemMessageQueueView), SLOT = sizeof(SfSystemMessageSlotView) };
     uint32_t copied = 0;
     int32_t priority = 0;
     int32_t count = ((SfSystemMessageQueueView *)input)->count;
@@ -477,7 +492,7 @@ void SysCopyMsgQueue(uint8_t *input, uint8_t *output)
             break;
         for (index = 0; index < count; index++) {
             SfSystemMessageCursorView *message =
-                (SfSystemMessageCursorView *)(input + (uint32_t)index * 28u);
+                (SfSystemMessageCursorView *)(input + (uint32_t)index * SLOT);
             uint16_t type;
             if (message->priority != priority)
                 continue;
@@ -486,8 +501,8 @@ void SysCopyMsgQueue(uint8_t *input, uint8_t *output)
                 continue;
             if (gInEOLState && (type == 9 || type == 15))
                 continue;
-            EGSMiscMemcpy(output + 4 + copied++ * 28u,
-                          input + 4 + (uint32_t)index * 28u, 7);
+            EGSMiscMemcpy(output + HEADER + copied++ * SLOT,
+                          input + HEADER + (uint32_t)index * SLOT, SLOT / sizeof(uint32_t));
             message->type = 0;
         }
     }
@@ -495,8 +510,7 @@ void SysCopyMsgQueue(uint8_t *input, uint8_t *output)
     ((SfSystemMessageQueueView *)output)->count = (int32_t)copied;
 }
 
-/* Claude MAIN matcher round 6: MAIN routines. Each is compiled with its manifest compiler and checked against its retail
- * address and SHA-256; the manifest records any assembler flags. */
+/* Claude MAIN matcher round 6. */
 
 /* SysLoadData: loads a data file: when a load hog is open and no size is given it first tries SysLoadFromLoadHog; otherwise up to six tries copy the name, open it as given, from the common-path format or the current level directory, allocate a buffer of the file size when none is supplied (a negative size is a minimum), read the file and close it. Returns the size read, or 0 after six failures. Ported from the SF1 decomp (SysLoadData, counterpart_matches.c) with SF2's load-hog shortcut and file API */
 int32_t SysLoadData(const char *name, void **buf, int32_t size)

@@ -104,7 +104,7 @@ void iLevelLoadDatFileInit(void)
     };
     typedef struct { int16_t ids[8]; int16_t ids2[8]; uint8_t a[8]; uint8_t b[8]; } LevelSoundInfo;
     typedef struct { int32_t count; LevelSoundInfo info; } LevelSoundSet;
-    extern int32_t D_8011F580;
+    extern uint32_t mNextTickAllowMsgMissionFailed;
     extern int32_t mNextTickAllowMsgIncompleteObjectives;
     extern int32_t mLastTickAddedObjectives;
     extern struct TexAnim gTextureAnimations[];
@@ -126,7 +126,7 @@ void iLevelLoadDatFileInit(void)
     int32_t i, j;
 
     gExeTick = 0;
-    D_8011F580 = 0;
+    mNextTickAllowMsgMissionFailed = 0;
     mNextTickAllowMsgIncompleteObjectives = 0;
     mLastTickAddedObjectives = 0;
     PickupInitData();

@@ -2,7 +2,7 @@
 #include "field_view.h"
 
 int32_t mLastTickAddedObjectives, mNextTickAllowMsgIncompleteObjectives;
-uint32_t D_8011F580;
+uint32_t mNextTickAllowMsgMissionFailed;
 uint8_t gLevelAlerted, gAddingObjectiveViaQuip;
 uint32_t *gBriefings;
 int16_t gSneakFailObjID, msggameDamageSenderID;

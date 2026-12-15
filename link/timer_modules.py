@@ -56,8 +56,7 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
         sites = {0x290: ("OBJ_SNKF_01C4", 0x1C4, timer, 0x294),
                  0x394: ("OBJ_SNKF_D_04B0", 0x4B0, "InterfaceMessage", 0x398)}
         changes = {"D_8011F5BC": "gLevelAlerted", "D_8011F62C": "gSneakFailObjID",
-                   init: dest, "D_8012F634": "npcItemView", "OBJ_SNKF_D_04B0": "D_000004B0",
-                   "LevelMissionFailed": "sf_func_8002DA38"}
+                   init: dest, "D_8012F634": "npcItemView", "OBJ_SNKF_D_04B0": "D_000004B0"}
         # Indexed item flags are read at +16 in a 36-byte gWeaponInfo record.
         runtime = shared["MAIN"]["runtime"]
         if (runtime.definitions["npcItemView"] != runtime.definitions["gWeaponInfo"] + 16

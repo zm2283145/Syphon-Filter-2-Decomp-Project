@@ -26409,7 +26409,7 @@
       "us_address": "0x8002DA00"
     },
     {
-      "name": "sf_func_8002DA38",
+      "name": "LevelMissionFailed",
       "scope": "main_core",
       "address": "0x8002DB08",
       "size": 668,
@@ -26420,7 +26420,7 @@
         "--dont-force-G0"
       ],
       "linker_symbols": {
-        "D_8011F580": "0x8011F3AC",
+        "mNextTickAllowMsgMissionFailed": "0x8011F3AC",
         "LevelMissionCenterMsg": "0x8002D6F4",
         "PlayerFailMission": "0x80041074",
         "SetNextTickAllowMsgLongText": "0x800A9F2C",
@@ -43899,7 +43899,7 @@
       "linker_symbols": {
         "iSndCalcVolPan": "0x8008CEA0",
         "mSndBankList": "0x80134C88",
-        "snd_SetSoundNoteFine": "0x800FAE9C",
+        "snd_StartPanSweep": "0x800FAE9C",
         "snd_SetSoundVolPan": "0x800FA86C"
       },
       "us_manifest": "sf2_functions",
@@ -55765,7 +55765,7 @@
       "us_address": "0x800FAEB0"
     },
     {
-      "name": "sf_func_800FAF08",
+      "name": "snd_StartPanSweep",
       "scope": "main_core",
       "address": "0x800FAE9C",
       "size": 1020,
@@ -57627,7 +57627,7 @@
       "source_path": "src/overlays/init/level.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
-        "D_8011F580": "0x8011F3AC",
+        "mNextTickAllowMsgMissionFailed": "0x8011F3AC",
         "D_8011F674": "0x8011F4A0",
         "D_8011F688": "0x8011F4B4",
         "D_801282CC": "0x80128260",

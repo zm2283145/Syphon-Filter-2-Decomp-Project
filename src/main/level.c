@@ -229,13 +229,39 @@ void iLevelMissionFailedFade(int arg)
     iLevelGameOverFade(arg);
 }
 
-void sf_func_8002DA38(int16_t obj, int32_t xa, uint8_t secondary) {
-    extern int32_t *gObjectives;
+/* LevelMissionFailed (US 8002DA38, prototype MAP 8002DCD0).
+ * Primary failures also mark their active, unfinished subobjectives.
+ * XA -1 leaves speech alone; -2 requests the player's failure line.
+ * The message cooldown does not suppress the delayed fade. */
+void LevelMissionFailed(int16_t objective, int32_t xaTrack, uint8_t secondary)
+{
+    enum { KEEP_XA = -1, PLAY_FAILURE_LINE = -2, MESSAGE_TICKS = 60, FADE_DELAY = 60 };
+    struct HealthState {
+        uint8_t unknown_00[8];
+        int16_t hitPoints;
+    };
+    struct PlayerObject {
+        uint8_t unknown_00[0x18];
+        struct HealthState *health;
+    };
+    struct ObjectiveState {
+        int32_t count, resolved, failed, enabled;
+        int32_t unknown_10[3];
+        int32_t failedPrimary;
+        int32_t unknown_20[2];
+        int32_t parent[10];
+        uint8_t unknown_50[0x48];
+        int32_t secondaryText[10];
+        uint8_t unknown_c0[0x20];
+        int32_t primaryText[6];
+    };
+    extern struct ObjectiveState *gObjectives;
     extern uint8_t mMissionFailedMsgFlag;
-    extern uint32_t D_8011F580;
-    extern uint8_t *players[] __asm__("gPlayerInfo");
-    extern uint8_t failed[] __asm__("gMissionFailed");
-    extern uint8_t failedW[] __asm__("gMissionFailed");
+    extern uint32_t mNextTickAllowMsgMissionFailed;
+    extern struct PlayerObject *players[] __asm__("gPlayerInfo");
+    /* Separate views keep GCC from hoisting the address across the branch. */
+    extern uint8_t missionFailed[] __asm__("gMissionFailed");
+    extern uint8_t missionFailedWrite[] __asm__("gMissionFailed");
     extern uint32_t tick[] __asm__("gExeTick");
     extern void iLevelMissionFailedFade(void);
     extern void SysStopXA(void);
@@ -244,65 +270,61 @@ void sf_func_8002DA38(int16_t obj, int32_t xa, uint8_t secondary) {
     extern void StringObjectiveMsg(int32_t *, int32_t, int32_t, int32_t);
     extern int32_t LevelMissionCenterMsg(int32_t, int32_t, int32_t);
     extern void SysExeTickQueueTimer(void (*)(void), int32_t, int32_t);
-    int32_t msg;
+    int32_t message;
     int32_t i;
     int32_t mask;
 
-    msg = 0;
-    if (*(int16_t *)(*(uint8_t **)(players[0] + 0x18) + 8) <= 0) {
+    message = 0;
+    if (players[0]->health->hitPoints <= 0) {
         return;
     }
     if (secondary == 0) {
         if (gObjectives != 0) {
-            {
-                int32_t b = gObjectives[7];
-                int32_t m = 1 << obj;
-                if (b & m) {
-                    return;
-                }
-                gObjectives[7] = b | m;
-            }
+            int32_t failed = gObjectives->failedPrimary;
+            int32_t bit = 1 << objective;
+            if (failed & bit)
+                return;
+            gObjectives->failedPrimary = failed | bit;
         }
-        for (i = 0; i < gObjectives[0]; i++) {
-            if (gObjectives[10 + i] == obj) {
-                if (gObjectives != 0 && (mask = 1 << i, 1) && (gObjectives[3] & mask) && !(gObjectives[1] & mask)) {
-                    gObjectives[2] |= mask;
-                }
+        for (i = 0; i < gObjectives->count; i++) {
+            if (gObjectives->parent[i] == objective && gObjectives != 0) {
+                mask = 1 << i;
+                if ((gObjectives->enabled & mask) && !(gObjectives->resolved & mask))
+                    gObjectives->failed |= mask;
             }
         }
     } else if (gObjectives != 0) {
-        {
-            int32_t b = gObjectives[2];
-            int32_t m = 1 << obj;
-            if (b & m) {
-                return;
-            }
-            gObjectives[2] = b | m;
-        }
+        int32_t failed = gObjectives->failed;
+        int32_t bit = 1 << objective;
+        if (failed & bit)
+            return;
+        gObjectives->failed = failed | bit;
     }
-    if (failed[0] == 0) {
-        failedW[0] = 1;
+    if (missionFailed[0] == 0) {
+        missionFailedWrite[0] = 1;
     }
     if (mMissionFailedMsgFlag == 0) {
         mMissionFailedMsgFlag = 1;
     }
-    if (xa != -1) {
+    if (xaTrack != KEEP_XA) {
         if (SysSoundIsXAPlaying() & 0xFF) {
             SysStopXA();
         }
-        if (xa == -2) {
+        if (xaTrack == PLAY_FAILURE_LINE) {
             PlayerFailMission();
         } else {
-            SysPlayXA(xa, 0, 1, 0, 0x50);
+            SysPlayXA(xaTrack, 0, 1, 0, 0x50);
         }
     }
-    StringObjectiveMsg(&msg, obj, secondary, 0);
-    if (tick[0] > D_8011F580) {
-        LevelMissionCenterMsg(msg, 0x3C, 0);
-        D_8011F580 = tick[0] + LevelMissionCenterMsg(secondary ? gObjectives[0x26 + obj] : gObjectives[0x38 + obj], 0x3C, 0) + 0x10;
-        SetNextTickAllowMsgLongText(D_8011F580);
+    StringObjectiveMsg(&message, objective, secondary, 0);
+    if (tick[0] > mNextTickAllowMsgMissionFailed) {
+        LevelMissionCenterMsg(message, MESSAGE_TICKS, 0);
+        mNextTickAllowMsgMissionFailed = tick[0] + LevelMissionCenterMsg(
+            secondary ? gObjectives->secondaryText[objective] : gObjectives->primaryText[objective],
+            MESSAGE_TICKS, 0) + 16;
+        SetNextTickAllowMsgLongText(mNextTickAllowMsgMissionFailed);
     }
-    SysExeTickQueueTimer(iLevelMissionFailedFade, 0x3C, 0);
+    SysExeTickQueueTimer(iLevelMissionFailedFade, FADE_DELAY, 0);
 }
 
 extern SfAddress sf_level_timer_target_word;
