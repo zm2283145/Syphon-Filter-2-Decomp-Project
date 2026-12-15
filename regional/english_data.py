@@ -5,6 +5,7 @@ import json
 from bootstrap_matching import ROOT
 from match_shared import sha
 from match_overlay_data import assemble_object, link_object
+import english_sdk
 import mission_data
 import mission_matches
 
@@ -14,20 +15,21 @@ OUTPUT = ROOT / "local/build/english-movie-data"
 
 
 def layout(build, inventory):
+    _, _, _, base, bias = english_sdk.shifts(build)
     group = inventory["standalone"][FILE]
     digest = group["builds"][build["version"]]
     payload = group["payloads"][digest]
     tail = payload["confirmed_data"]
     frames = payload["initialized_objects"][-1]
     if ((frames["start"], frames["size"], tail["start"], tail["size"])
-            != (0x45D0, 8, 0x45D8, 4068)):
+            != (0x45D4 + bias, 8, 0x45DC + bias, 4068)):
         raise ValueError("Unexpected MOVIE frame limits or tail")
     objects = mission_matches.load(ROOT / "config/overlay_data_objects.json")
     original, = (x for x in objects["objects"] if x["source_path"] == SOURCE)
     if (original["file"] != FILE or original["size"] != 4076 or original["external_symbols"]
             or original["section"] != "data" or int(original["file_offset"], 16) != 0x45D4):
         raise ValueError("Unexpected MOVIE data owner")
-    address = 0x80142384 + frames["start"]
+    address = base + frames["start"]
     delta = address - int(original["address"], 16)
     owner = dict(original, address=hex(address), file_offset=hex(frames["start"]),
                  symbols={k: hex(int(v, 16) + delta) for k, v in original["symbols"].items()})
@@ -55,8 +57,8 @@ def verify(build, inventory, retail):
     files = None
     if retail:
         files = {FILE: (ROOT / build["default_input"] / FILE).read_bytes()}
-        if files[FILE][0x45D0:0x55BC] != data:
-            raise ValueError("English MOVIE data differs from the linked object")
+        if files[FILE][frames["start"]:frames["start"] + len(data)] != data:
+            raise ValueError("PAL MOVIE data differs from the linked object")
     mission_data.check(row, data[8:], out, files)
     if retail and mission_matches.compare(out, [row]) != mission_matches.expected([row]):
         raise ValueError("Incorrect MOVIE data report")
@@ -70,7 +72,7 @@ def accepted(build, inventory, retail):
     paths = ["retail.json"] if retail else ["verified.json", "retail.json"]
     if not any((folder / p).exists() and mission_matches.load(folder / p) == binding(build, inventory)
                for p in paths):
-        raise ValueError("Run regional/verify.py to verify English MOVIE data")
+        raise ValueError("Run regional/verify.py to verify PAL MOVIE data")
     units = mission_matches.expected([layout(build, inventory)[2]])
     if retail and mission_matches.load(folder / "report.json")["units"] != units:
         raise ValueError("Stale MOVIE data report")

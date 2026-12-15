@@ -2,7 +2,7 @@
   "version": "SCES_022.89_MAIN",
   "target_executable_sha256": "c0fd5bec3c19f0b6284eaf92eed889490eceb2ff6c5571c8279a7e28a7557f69",
   "psyq_release": "4.4",
-  "method": "tools/match_sdk.py link rules at regional addresses (LIB objects local only)",
+  "method": "PsyQ 4.4 public exports via tools/match_sdk.py, private CDREAD and PADIF plus MOVIE via regional/english_sdk.py. Local library objects only.",
   "moved_from_us_order": [
     "SetRCnt",
     "StartRCnt",
@@ -39,6 +39,16 @@
       "size": 384,
       "target_sha256": "09c070476a66c7908093845f2bdd36c22dd7438f3def88001cce61f203ec9242",
       "us_address": "0x800F02AC"
+    },
+    {
+      "symbol": "GsSetWorkBase",
+      "name": "GsSetWorkBase",
+      "library": "LIBGS.LIB",
+      "module": "GS_124",
+      "size": 16,
+      "us_address": "0x800F044C",
+      "address": "0x800F02A4",
+      "target_sha256": "177c892a88f9de047bee1924bf88ea9272cdde86aacab626516bdde03f2dbcca"
     },
     {
       "name": "sprintf",
@@ -551,6 +561,26 @@
       "us_address": "0x800F5BAC"
     },
     {
+      "symbol": "CdSyncCallback",
+      "name": "CdSyncCallback",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "size": 20,
+      "us_address": "0x800F5D88",
+      "address": "0x800F5BE0",
+      "target_sha256": "08de93d59d59487eeb6c9606647eb340e2e5a18dcda7881bfb8f6fd822040a03"
+    },
+    {
+      "symbol": "CdReadyCallback",
+      "name": "CdReadyCallback",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "size": 20,
+      "us_address": "0x800F5D9C",
+      "address": "0x800F5BF4",
+      "target_sha256": "33326599fc264d6681e97ce546ec5197a90c6350520b369beab7297c86c3567c"
+    },
+    {
       "name": "CdControl",
       "symbol": "CdControl",
       "library": "LIBCD.LIB",
@@ -591,6 +621,15 @@
       "us_address": "0x801051DC"
     },
     {
+      "symbol": "GetRCnt",
+      "name": "GetRCnt",
+      "library": "LIBAPI.LIB",
+      "module": "COUNTER",
+      "size": 56,
+      "address": "0x800F6108",
+      "target_sha256": "f253dbd388b5ae5bb1c26d2733db11d5aa0ac91deaf2fad79413d68629408b7a"
+    },
+    {
       "name": "StartRCnt",
       "symbol": "StartRCnt",
       "library": "LIBAPI.LIB",
@@ -609,6 +648,16 @@
       "size": 56,
       "target_sha256": "13fe4b09b2081494b2fc5b97bfd7aa63ac4ef992485df8b2cbc52ca617dcef18",
       "us_address": "0x801052A8"
+    },
+    {
+      "symbol": "SetVideoMode",
+      "name": "SetVideoMode",
+      "library": "LIBETC.LIB",
+      "module": "VMODE",
+      "size": 20,
+      "us_address": "0x800F6214",
+      "address": "0x800F61A8",
+      "target_sha256": "32f532ea368136c0a4117ef896a7d48d1bba10e5a6d63c866530ce99c7e65482"
     },
     {
       "name": "GsInit3D",
@@ -741,6 +790,16 @@
       "us_address": "0x800F6FF8"
     },
     {
+      "symbol": ".text.prefix",
+      "name": "LIBCD_CDREAD_private",
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "size": 1376,
+      "us_address": "0x800F7008",
+      "address": "0x800F6F9C",
+      "target_sha256": "f96bb69d1275f85630620a3a8374ddb1e4ed2c9579180ebac6ca825be6e579dd"
+    },
+    {
       "name": "CdRead",
       "symbol": "CdRead",
       "library": "LIBCD.LIB",
@@ -861,6 +920,16 @@
       "us_address": "0x800F8640"
     },
     {
+      "symbol": "BreakDraw",
+      "name": "BreakDraw",
+      "library": "LIBGPU.LIB",
+      "module": "BREAK",
+      "size": 148,
+      "us_address": "0x800F86B0",
+      "address": "0x800F8644",
+      "target_sha256": "d771d21e3ea0ab477a0fe34a1460d55d4ac7059badde98514cf99c4210794a8f"
+    },
+    {
       "name": "strlen",
       "symbol": "strlen",
       "library": "LIBC.LIB",
@@ -879,6 +948,16 @@
       "size": 16,
       "target_sha256": "3cb18ab36dae95c5e62edd33bc79a676e2c78fbaca8b3885e3ceda0725e008b0",
       "us_address": "0x800F9254"
+    },
+    {
+      "symbol": "GetSp",
+      "name": "GetSp",
+      "library": "LIBAPI.LIB",
+      "module": "A95",
+      "size": 16,
+      "us_address": "0x800F9264",
+      "address": "0x800F91F8",
+      "target_sha256": "1c40fad5d713f11511e38a7462a37f5687315bfe2b3bf109de07f017606d7f19"
     },
     {
       "name": "RotTrans",
@@ -979,6 +1058,16 @@
       "size": 144,
       "target_sha256": "5fa7e9b15b72b99fac0bd8cb8efbd4fe0537a7e45fa85986a975ba90fe4fa591",
       "us_address": "0x800FFCEC"
+    },
+    {
+      "symbol": "StSetMask",
+      "name": "StSetMask",
+      "library": "LIBCD.LIB",
+      "module": "C_010",
+      "size": 32,
+      "us_address": "0x800FFD7C",
+      "address": "0x800FFD10",
+      "target_sha256": "c47f183516fe92b404595607a4fbe4d40f8a2b407eb32cfbf5846a52d3335a61"
     },
     {
       "name": "StSetRing",
@@ -1961,24 +2050,34 @@
       "us_address": "0x80106B04"
     },
     {
-      "name": "_mcxSetRC2wait",
-      "symbol": "_mcxSetRC2wait",
-      "library": "LIBMCX.LIB",
-      "module": "MCXMAIN",
+      "name": "setRC2wait",
+      "symbol": "setRC2wait",
+      "library": "LIBPAD.LIB",
+      "module": "WAITRC2",
       "address": "0x801069A4",
       "size": 32,
       "target_sha256": "764996a1b533a02426474e4a48f9cc1cc53d8cfa1db85dfa6a275e232a2b3977",
       "us_address": "0x80106B14"
     },
     {
-      "name": "_mcxChkRC2wait",
-      "symbol": "_mcxChkRC2wait",
-      "library": "LIBMCX.LIB",
-      "module": "MCXMAIN",
+      "name": "chkRC2wait",
+      "symbol": "chkRC2wait",
+      "library": "LIBPAD.LIB",
+      "module": "WAITRC2",
       "address": "0x801069C4",
       "size": 160,
       "target_sha256": "d1aec2b36de8e146dd9a34c41ac9d0bc1400676776b562316ff50334c8bbbe6b",
       "us_address": "0x80106B34"
+    },
+    {
+      "symbol": ".text",
+      "name": "LIBPAD_PADIF_text",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "size": 1584,
+      "us_address": "0x80106BD4",
+      "address": "0x80106A64",
+      "target_sha256": "ea8cd617a8dd7529fa9de1968bc08577c95b4391c9ab6eccf5c986afe9319a98"
     },
     {
       "name": "_spu_init",
@@ -2180,5 +2279,344 @@
       "target_sha256": "bf6f4999a7f56522dbf2626c937da16585d7aa48c33a939b8d8bbfa4c04ed213",
       "us_address": "0x801087CC"
     }
-  ]
+  ],
+  "movie": [
+    {
+      "name": "MovieSDK_DecDCTReset",
+      "symbol": "DecDCTReset",
+      "target_file_offset": "0x13ec",
+      "size": 52,
+      "target_sha256": "6e2e7acfa6c2e77907295157b2bdde4bf0a0633d678cd3baee791f82b85fae77"
+    },
+    {
+      "name": "MovieSDK_DecDCTBufSize",
+      "symbol": "DecDCTBufSize",
+      "target_file_offset": "0x1420",
+      "size": 12,
+      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528"
+    },
+    {
+      "name": "MovieSDK_DecDCTin",
+      "symbol": "DecDCTin",
+      "target_file_offset": "0x142c",
+      "size": 124,
+      "target_sha256": "22e744f620650e5832b85938b2be8317b63628ed68037f65dd56949e22d276e1"
+    },
+    {
+      "name": "MovieSDK_DecDCTout",
+      "symbol": "DecDCTout",
+      "target_file_offset": "0x14a8",
+      "size": 32,
+      "target_sha256": "8e6ee8dc74a1365a04767d95362f63341ba8425e6d0f46d791487afc8f8eac77"
+    },
+    {
+      "name": "MovieSDK_DecDCToutCallback",
+      "symbol": "DecDCToutCallback",
+      "target_file_offset": "0x14c8",
+      "size": 1012,
+      "target_sha256": "aeb982ce6bd396df8407a8dfa4958b66c46a8f91021b0c2f394909359d8209f3"
+    },
+    {
+      "name": "MovieSDK_MemCardInit",
+      "symbol": "MemCardInit",
+      "target_file_offset": "0x18bc",
+      "size": 48,
+      "target_sha256": "728cdb55dfc5fb4b9d308f44940a56d37f868b85073eaa868932b94258292059"
+    },
+    {
+      "name": "MovieSDK_MemCardStart",
+      "symbol": "MemCardStart",
+      "target_file_offset": "0x18ec",
+      "size": 112,
+      "target_sha256": "36eb3e0b681f9eee345274a6f2eec9d3d5865990d20718836f93098e8784f897"
+    },
+    {
+      "name": "MovieSDK_MemCardStop",
+      "symbol": "MemCardStop",
+      "target_file_offset": "0x195c",
+      "size": 64,
+      "target_sha256": "03447bf269661d8a723b264befaa1f47ae9e1119dcda6b3756a19b449b692832"
+    },
+    {
+      "name": "MovieSDK_MemCardExist",
+      "symbol": "MemCardExist",
+      "target_file_offset": "0x199c",
+      "size": 104,
+      "target_sha256": "518b016f882b040ee714197c86cefefd34de26625d3c260cdc52243ceecf4852"
+    },
+    {
+      "name": "MovieSDK_MemCardAccept",
+      "symbol": "MemCardAccept",
+      "target_file_offset": "0x1d20",
+      "size": 104,
+      "target_sha256": "230fbd351dd43996b4b69ba9730ca93f3c57e16c8c7765e18a3bd7ec1d5b1f63"
+    },
+    {
+      "name": "MovieSDK_MemCardReadData",
+      "symbol": "MemCardReadData",
+      "target_file_offset": "0x2030",
+      "size": 500,
+      "target_sha256": "d72ea720606992f037243dfdaea42321f506d6dbd7f5afd14711253c6fbe5e09"
+    },
+    {
+      "name": "MovieSDK_MemCardWriteData",
+      "symbol": "MemCardWriteData",
+      "target_file_offset": "0x2224",
+      "size": 500,
+      "target_sha256": "23645aae46acd1979ef6e152e77703a0a2d76e6c180eaa848be6e8007a2e64fb"
+    },
+    {
+      "name": "MovieSDK_MemCardReadFile",
+      "symbol": "MemCardReadFile",
+      "target_file_offset": "0x2418",
+      "size": 600,
+      "target_sha256": "cd8a8ab3f3de3eb80f8ba1a88eeb9f52414b546aec936cd92bbbbcce3ee6809f"
+    },
+    {
+      "name": "MovieSDK_MemCardWriteFile",
+      "symbol": "MemCardWriteFile",
+      "target_file_offset": "0x2670",
+      "size": 600,
+      "target_sha256": "47614990d3b04181937fffa49bfe284091cf0b2881d96fd5729cb1f29fe38688"
+    },
+    {
+      "name": "MovieSDK_MemCardCallback",
+      "symbol": "MemCardCallback",
+      "target_file_offset": "0x2b24",
+      "size": 20,
+      "target_sha256": "63f4950f3f0b2b4527cc36e56fc4b5dfa5a3383d064d9562a940c399080e0d2d"
+    },
+    {
+      "name": "MovieSDK_MemCardSync",
+      "symbol": "MemCardSync",
+      "target_file_offset": "0x2b38",
+      "size": 284,
+      "target_sha256": "9a778f9dd5d2e5f7007df08a7bae693948e31e5ba942c9cb1016ef94e137d6bf"
+    },
+    {
+      "name": "MovieSDK_MemCardUnformat",
+      "symbol": "MemCardUnformat",
+      "target_file_offset": "0x2dc4",
+      "size": 528,
+      "target_sha256": "8f6b21ef0b8a754e9ebd9b4f27d8bdcdc9a9ae8de193fbfeb18cf17b39b7c0ae"
+    },
+    {
+      "name": "MovieSDK_UserFuncInit",
+      "symbol": "UserFuncInit",
+      "target_file_offset": "0x30ac",
+      "size": 16,
+      "target_sha256": "a78284a16246fa4f1fce7039e7864ebfde51bab1ca31e8522c58e65c86486c93"
+    },
+    {
+      "name": "MovieSDK_UserFuncOpen",
+      "symbol": "UserFuncOpen",
+      "target_file_offset": "0x30bc",
+      "size": 124,
+      "target_sha256": "239bf0cbe8fdb56c831102771b1a0e11aeca57c4d1e609baac89d2e6d10c0c10"
+    },
+    {
+      "name": "MovieSDK_UserFuncExecute",
+      "symbol": "UserFuncExecute",
+      "target_file_offset": "0x3138",
+      "size": 108,
+      "target_sha256": "91664af364db3537905843f2e087375792247d20283d9905cc6c6bb4d201c61e"
+    },
+    {
+      "name": "MovieSDK_UserFuncComplete",
+      "symbol": "UserFuncComplete",
+      "target_file_offset": "0x31a4",
+      "size": 24,
+      "target_sha256": "20fbe58716a07b2ed63a114957a73d07b58b3b205a05b8a3af57c37d6ae5084c"
+    },
+    {
+      "name": "MovieSDK_funcEvSpIOE",
+      "symbol": "funcEvSpIOE",
+      "target_file_offset": "0x31bc",
+      "size": 20,
+      "target_sha256": "e3a309d9f961e1d2e10b5e50c5615e7f03eb6b9dcac571e9736a9192500c53b7"
+    },
+    {
+      "name": "MovieSDK_funcEvSpError",
+      "symbol": "funcEvSpError",
+      "target_file_offset": "0x31d0",
+      "size": 20,
+      "target_sha256": "85fdc892e0945f02a11f2c1a13f8357a50bbbca2d24d6e71e5c25268bab15389"
+    },
+    {
+      "name": "MovieSDK_funcEvSpTimeout",
+      "symbol": "funcEvSpTimeout",
+      "target_file_offset": "0x31e4",
+      "size": 20,
+      "target_sha256": "6d2a50e85da2eb8de6b8d6ce5af0b4dd9723b43b4d1a37a5c9616aaf431ee1ed"
+    },
+    {
+      "name": "MovieSDK_funcEvSpNewcard",
+      "symbol": "funcEvSpNewcard",
+      "target_file_offset": "0x31f8",
+      "size": 20,
+      "target_sha256": "870a12118eea4cb527ecc686eb7e2e6908410ef55f9a875a74f31bc41d14363d"
+    },
+    {
+      "name": "MovieSDK_funcEvSpIOEx",
+      "symbol": "funcEvSpIOEx",
+      "target_file_offset": "0x320c",
+      "size": 20,
+      "target_sha256": "9e5d97772d7497fe5348fb774d2c9ec0b2c33dcfd3ec91032113de432c92ec8a"
+    },
+    {
+      "name": "MovieSDK_funcEvSpErrorx",
+      "symbol": "funcEvSpErrorx",
+      "target_file_offset": "0x3220",
+      "size": 20,
+      "target_sha256": "7f0f083a1b6d2a3b2ce343b318cce1cdc35bf0392f9953e15f65b3927883d25f"
+    },
+    {
+      "name": "MovieSDK_funcEvSpTimeoutx",
+      "symbol": "funcEvSpTimeoutx",
+      "target_file_offset": "0x3234",
+      "size": 20,
+      "target_sha256": "2cd822d5ed306b724010e2dea27a02b5c2f0cdbfe9b8ebf2de7a476c16a7018d"
+    },
+    {
+      "name": "MovieSDK_funcEvSpNewcardx",
+      "symbol": "funcEvSpNewcardx",
+      "target_file_offset": "0x3248",
+      "size": 20,
+      "target_sha256": "1f0027aac0f2d1faf9c0916e5f2d57de8a89b686d656e82a37d7830b771dce88"
+    },
+    {
+      "name": "MovieSDK__card_start",
+      "symbol": "_card_start",
+      "target_file_offset": "0x325c",
+      "size": 476,
+      "target_sha256": "79156866e20ca73cdfdb805af0197b5609304c925e9c81a000f16d0bd50434b7"
+    },
+    {
+      "name": "MovieSDK__card_stop",
+      "symbol": "_card_stop",
+      "target_file_offset": "0x3438",
+      "size": 180,
+      "target_sha256": "e7c6e01e85ce776756dbf1150cdf13699f2a9c4cd9e02ea1b48c99302cc19977"
+    },
+    {
+      "name": "MovieSDK__clr_card_event",
+      "symbol": "_clr_card_event",
+      "target_file_offset": "0x34ec",
+      "size": 264,
+      "target_sha256": "93487042a0c5f4df575d4ae6f76f4282aafa390adf8c0351aa0d2f8311172020"
+    },
+    {
+      "name": "MovieSDK__get_card_event",
+      "symbol": "_get_card_event",
+      "target_file_offset": "0x35f4",
+      "size": 216,
+      "target_sha256": "3765dad340c6dac2c4f9b02b7c14f9f9ecc06e4a343fed0cf0d7c536308f6625"
+    },
+    {
+      "name": "MovieSDK__get_card_event_x",
+      "symbol": "_get_card_event_x",
+      "target_file_offset": "0x36cc",
+      "size": 216,
+      "target_sha256": "cc94f255d6e43ba97e4373de73c2976dc6c99ae0030f0f0907e0595c577a9807"
+    },
+    {
+      "name": "MovieSDK__chk_card_event",
+      "symbol": "_chk_card_event",
+      "target_file_offset": "0x37a4",
+      "size": 60,
+      "target_sha256": "660c319360ccbede7cf9b7fb5f7a45ee7841dc115e02be45f2614814b0589979"
+    },
+    {
+      "name": "MovieSDK__chk_card_event_x",
+      "symbol": "_chk_card_event_x",
+      "target_file_offset": "0x37e0",
+      "size": 60,
+      "target_sha256": "a43f2ca705b9dfb60261e734a210fe23de96993ad8ef5871b26d08a0d91243bb"
+    },
+    {
+      "name": "MovieSDK__card_info",
+      "symbol": "_card_info",
+      "target_file_offset": "0x381c",
+      "size": 16,
+      "target_sha256": "11dcfe43209fc9bb5923bffe17270c11ea219ad0e3451eab2b6a33aa4ac963f7"
+    },
+    {
+      "name": "MovieSDK__card_clear",
+      "symbol": "_card_clear",
+      "target_file_offset": "0x382c",
+      "size": 64,
+      "target_sha256": "c04a24f50758164f913c4ae697ac274e29d4cedeebea21aeccc9959e0cd400f9"
+    },
+    {
+      "name": "MovieSDK__card_load",
+      "symbol": "_card_load",
+      "target_file_offset": "0x386c",
+      "size": 16,
+      "target_sha256": "a08dc303c2f49e952b8fea94de48c9c9394ad5224d2bed02f3eca73eda4b7dba"
+    },
+    {
+      "name": "MovieSDK__new_card",
+      "symbol": "_new_card",
+      "target_file_offset": "0x430c",
+      "size": 16,
+      "target_sha256": "9899f3f1d62d45d7ff9083fb267aadebc5f91b0e45585f77c63c0354d134829d"
+    },
+    {
+      "name": "MovieSDK__card_write",
+      "symbol": "_card_write",
+      "target_file_offset": "0x431c",
+      "size": 16,
+      "target_sha256": "200c4646072657a6bdc483f97e42a6060cfaf179a8cf487de3f834512a6a04d6"
+    },
+    {
+      "name": "MovieSDK_InitCARD2",
+      "symbol": "InitCARD2",
+      "target_file_offset": "0x432c",
+      "size": 16,
+      "target_sha256": "7cfd68eefaba92fdc3389626a5aa4ef88237b50ad00d42c9a2ae8f28d70f1333"
+    },
+    {
+      "name": "MovieSDK_private_prefix",
+      "symbol": "private_prefix",
+      "target_file_offset": "0x4380",
+      "size": 152,
+      "target_sha256": "378cab2a25e1ce1c3fcc4eafbd20372718449ea25dc9f817fababb0365301325"
+    },
+    {
+      "name": "MovieSDK__patch_card",
+      "symbol": "_patch_card",
+      "target_file_offset": "0x4418",
+      "size": 148,
+      "target_sha256": "453e47979cb14ae524e9483ca6cd7407fd7abfdb443b0839cdbb845041bb01f6"
+    },
+    {
+      "name": "MovieSDK__patch_card2",
+      "symbol": "_patch_card2",
+      "target_file_offset": "0x44ac",
+      "size": 112,
+      "target_sha256": "5563a25952082bdd3b0d927041a828226c8455f4d211e944d04f63125d127053"
+    },
+    {
+      "name": "MovieSDK__copy_memcard_patch",
+      "symbol": "_copy_memcard_patch",
+      "target_file_offset": "0x451c",
+      "size": 52,
+      "target_sha256": "ff8039fe8e8731bc611ed987e93b914b2e9a95ac69fa3ef5294b225fabcb9419"
+    },
+    {
+      "name": "MovieSDK_StartCARD2",
+      "symbol": "StartCARD2",
+      "target_file_offset": "0x455c",
+      "size": 16,
+      "target_sha256": "3201dbd265d1f569cf4baf14ae09238125f26cc61e03ebfe31e51f5faf83600d"
+    },
+    {
+      "name": "MovieSDK__card_read",
+      "symbol": "_card_read",
+      "target_file_offset": "0x456c",
+      "size": 16,
+      "target_sha256": "1d26d9763e7ac1ded9996883cce47ee22af0ffccaeb17f16b671989a167172f8"
+    }
+  ],
+  "waitrc2_evidence": "The private PADIF module directly references setRC2wait. Both WAITRC2 exports replace the identical MCXMAIN entries."
 }

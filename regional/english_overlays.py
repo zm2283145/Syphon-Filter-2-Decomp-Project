@@ -9,6 +9,7 @@ from match_shared import sha
 import mission_data
 import mission_matches as missions
 import overlay_report
+import english_sdk
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = ROOT / "local/build/english-overlays"
@@ -60,7 +61,9 @@ def labels(obj, address):
     return result
 
 
-def references(obj, functions, base, revision):
+def references(obj, functions, base, revision, build):
+    ro, _, overlay, bias = english_sdk.shifts(build)[1:]
+    shift = bias + 4
     """Resolve references from reviewed placement and linked code, never table contents."""
     old_base = int(obj["address"], 16) - int(obj["file_offset"], 16)
     file = obj["file"]
@@ -71,10 +74,11 @@ def references(obj, functions, base, revision):
         offset = old - old_base
         if file == "BIN/INIT.OVL":
             # The prefix names MAIN/TITLE labels. INIT itself follows TITLE BSS.
-            target = old + 0x230 if offset < 0 else base + offset
+            target = old + 0x230 + overlay - english_sdk.MOVIE_BASE + shift if offset < 0 else base + offset
         elif file == "BIN/MOVIE.OVL":
-            target = base + offset - 4
+            target = base + offset + bias
         elif file == "BIN/MENU.OVL":
+            base = overlay + shift
             if offset in (0x9258, 0x92BC, 0x9320):
                 target = int(buffers["groupText" + str((offset - 0x9258) // 100)], 16)
             elif offset >= 0x8AE0:
@@ -89,7 +93,7 @@ def references(obj, functions, base, revision):
                 target = base + offset - 4
         elif file == "BIN/TITLE.OVL":
             if name == "D_8010C8D0":
-                target = old + 0xC4
+                target = old + 0xC4 + ro
             elif offset < 0x7A0:
                 target = base + 8 + title_offset(offset - 8)
             elif offset >= 0xAC08:
@@ -107,13 +111,18 @@ def references(obj, functions, base, revision):
 
 
 def owners(build, code):
-    revision = int(build["id"] == "pal-e-1.1")
+    revision = int(build["id"].endswith("-1.1") or build["id"] == "pal-g")
     functions = {row["name"]: row for row in code}
     objects = missions.load(ROOT / "config/overlay_data_objects.json")["objects"]
     for obj in objects:
         name, file = obj["name"], obj["file"]
         if name in LAYOUT:
             start, size, source = LAYOUT[name]
+            if name == "TitleRdata_00008" and not build["id"].startswith("pal-e-"):
+                serial = build["version"].split("_")[1].replace(".", "")
+                source = f"pal_{serial}_title.c"
+            if build["id"] == "pal-g" and file in ("BIN/MENU.OVL", "BIN/MOVIE.OVL"):
+                start += 4
             if name == "MenuData_08AE0":
                 start += revision * 0x48
                 if revision:
@@ -128,7 +137,7 @@ def owners(build, code):
         yield dict(name=name, section=obj["section"], target_file=file, target_file_sha256=digest,
                    target_file_offset=hex(start), size=size, address=hex(address),
                    source_path=f"regional/src/{source}" if source else obj["source_path"],
-                   symbols=labels(obj, address), external_symbols=references(obj, functions, base, revision))
+                   symbols=labels(obj, address), external_symbols=references(obj, functions, base, revision, build))
 
 def extent_map(version, inventory):
     """Use logical sizes, excluding physical FOG sector slack and duplicate copies."""
@@ -199,7 +208,7 @@ def layout(build, inventory):
 
 def binding(build, rows, gaps):
     paths = {row["source_path"] for row in rows}
-    paths.update(("regional/src/english_menu_data.c", "regional/english_overlays.py",
+    paths.update(("regional/src/english_title_rdata.c", "regional/src/english_menu_data.c", "regional/english_overlays.py",
                   "regional/overlay_rdata.py", "tools/overlay_progress.py",
                   "tools/match_overlay_data.py", "tools/maspsx_adapter.py",
                   "regional/mission_data.py", "regional/mission_matches.py"))
@@ -280,7 +289,7 @@ def provenance(build, inventory, scope):
     remaining = {k: n - added[k] - zeros[k] for k, n in scope["unclassified_bytes"].items()}
     if any(remaining.values()):
         raise ValueError("Incomplete English classification")
-    scope["english_overlay_data"] = binding(build, rows, gaps)
+    scope["english_overlay_data" if build["id"].startswith("pal-e-") else "localized_overlay_data"] = binding(build, rows, gaps)
     scope["additional_data_bytes"] = added
     scope["verified_zero_fill_bytes"] = zeros
     scope["unclassified_bytes"] = remaining
@@ -345,9 +354,10 @@ def project(report, build, inventory, manifest, *, retail):
     # US-only MAIN data and level script categories have no regional owners.
     views = [dict(cat) for cat in progress_categories()
              if not cat["id"].startswith("main_data") and cat["id"] != "level_scripts"]
-    revision = build["id"].split("-")[-1]
+    language = {"e": "English", "f": "French", "g": "German", "s": "Spanish", "i": "Italian"}[build["id"][4]]
+    revision = "" if build["id"] == "pal-g" else " v" + build["id"].split("-")[-1]
     for cat in views:
         if cat["id"] in ("main_code", "overlays"):
-            cat["name"] += f" (English PAL v{revision})"
+            cat["name"] += f" ({language} PAL{revision})"
     views.extend(cat for cat in overlay_report.CATEGORIES if cat["id"].endswith("_code"))
     return summarize(report, projected, views)

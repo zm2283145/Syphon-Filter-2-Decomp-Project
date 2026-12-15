@@ -1,3 +1,7 @@
+#ifndef PAL_SAVE_ID
+#define PAL_SAVE_ID "BESCES-02285"
+#endif
+
 /* English TITLE read-only data. US labels follow title_rdata_00008.c.
  * The menu paths use signed screen coordinates. The tally screen shares
  * its empty format suffix with the controller setup screen. */
@@ -157,8 +161,8 @@ const char D_8014BD4C[4] = "2";
 const int titleExtraRect[4] = {90, -100, 84, 50};
 const char D_8014BD50[16] = "\\TITLE.HOG;1";
 const char D_8014BD60[12] = "TITLE.TXT";
-const char D_8014BD6C[24] = "BESCES-02285settings";
-const char D_8014BD84[16] = "BESCES-02285";
+const char D_8014BD6C[24] = PAL_SAVE_ID "settings";
+const char D_8014BD84[16] = PAL_SAVE_ID;
 const unsigned int D_8014BD98[91] = {
     (unsigned int)title_034B8, (unsigned int)title_034B4, (unsigned int)title_034B4, (unsigned int)title_034B4, (unsigned int)title_034B4, (unsigned int)title_034C0,
     (unsigned int)title_034B4, (unsigned int)title_034B4, (unsigned int)title_034D0, (unsigned int)title_034D8, (unsigned int)title_034B4, (unsigned int)title_034B4,
@@ -201,7 +205,7 @@ const char D_8014BFB4[12] = "TWOPLAY.TIM";
 const unsigned int D_8014BFC0[5] = {
     (unsigned int)title_00638, (unsigned int)title_00640, (unsigned int)title_0064C, (unsigned int)title_00658, (unsigned int)title_00664,
 };
-const char D_8014BFD4[16] = "BESCES-02285%s";
+const char D_8014BFD4[16] = PAL_SAVE_ID "%s";
 const char D_8014BFE4[40] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
 const char D_8014C00C[4] = " _ ";
 const char D_8014C010[24] = "\\MPLAYER\\MPTITLE.HOG;1";

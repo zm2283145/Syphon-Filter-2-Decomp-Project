@@ -294,6 +294,10 @@ def derive(build, exe_override=None, only=None):
     if english_build:
         for row in candidates:
             english.bind(row)
+    import localized
+    if build["id"] in localized.BUILDS:
+        for row in candidates:
+            localized.bind(row, build["id"])
     # Identical tiny routines can match elsewhere; never credit overlapping spans.
     spans = {}
     for row in candidates:
@@ -396,10 +400,13 @@ def cmd_derive(args):
         only = {row["name"] for _, row in us_functions()} - done
         if not only:
             return
-    # These English layouts have no same-size US search pattern, or no
+    # These regional layouts have no same-size US search pattern, or no
     # corresponding US game entry. Rebuild their reviewed placements too.
     import english
+    import localized
     pinned = []
+    if build["id"] in localized.BUILDS:
+        pinned = [row for row in old["functions"] if only is None or row["name"] in only]
     if build["id"] in english.BUILDS:
         pinned = [row for row in old["functions"] if (only is None or row["name"] in only)
                   and (row.get("english_particle") or row.get("us_manifest") in ("movie_sdk_c", "movie_sdk_asm")
@@ -418,7 +425,7 @@ def cmd_derive(args):
     sizes = {row["name"]: row["compiled_size"] for row in result["functions"]}
     verified = [row for row in candidates if row["name"] in exact]
     if any(row["name"] not in exact for row in pinned):
-        raise SystemExit("A reviewed English allocation failed to rebuild")
+        raise SystemExit("A reviewed PAL allocation failed to rebuild")
     changed = [{"name": row["name"], "us_address": row["us_address"], "size": row["size"],
                 "manifest": row["us_manifest"], "scope": row.get("scope", "main_core"),
                 "address": row["address"], "compiled_size": sizes.get(row["name"]),
@@ -431,7 +438,7 @@ def cmd_derive(args):
             assembler_flags linker_symbols absolute_symbols absolute_symbol_evidence
             unowned_alignment_pad target_sha256 target_file target_file_offset
             target_file_sha256 address_role us_manifest us_address masked_candidates
-            hand_written_assembly hand_written_evidence english_asm regional_variant
+            hand_written_assembly hand_written_evidence english_asm localized_asm english_particle regional_variant ui_language
             rdata_address rdata_sha256 us_rdata_address rdata_file_offset rdata_size
             menu_language title_line_offset""".split())
         verified = [{k: v for k, v in row.items() if k in fields} for row in verified]
@@ -537,7 +544,7 @@ def planned_units(build, manifest):
     for unit in main:
         if unit["name"] == english.PARTICLE:
             owner, = (r for r in manifest["functions"] if r["name"] == english.PARTICLE)
-            if (build["id"] not in english.BUILDS or not owner.get("english_particle")
+            if (not owner.get("english_particle")
                     or owner["target_sha256"] != english.PARTICLE_SHA
                     or unit["source_path"] != "src/asm/particle_update_glass.s"
                     or unit["start"] != english.PARTICLE_ADDRESS or unit["size"] != 192
@@ -612,22 +619,24 @@ def provenance(build, manifest_bytes, report_bytes, manifest, *, include_overlay
     import menu_variants
     if menu_variants.validate_manifest(manifest):
         result["menu_layout_sha256"] = sha(menu_variants.HEADER.read_text(encoding="utf-8").encode("utf-8"))
-    if any(row.get("english_asm") for row in manifest["functions"]):
+    if any(row.get("english_asm") or row.get("localized_asm") for row in manifest["functions"]):
         result["english_asm_sha256"] = sha((HERE / "english.py").read_text(encoding="utf-8").encode())
     if (sdk_manifest(build) or {}).get("movie"):
         result["english_sdk_sha256"] = sha((HERE / "english_sdk.py").read_text(encoding="utf-8").encode())
+    if any(row.get("localized_asm") or row.get("ui_language") for row in manifest["functions"]):
+        result["localized_sha256"] = sha((HERE / "localized.py").read_text(encoding="utf-8").encode())
     if include_overlay:
         import mission_matches
         inventory = overlay_inventory(build)
         result["overlay_scope"] = overlay_report.provenance(inventory, build["version"])
-        import english
-        if build["id"] in english.BUILDS:
+        import english, localized
+        if build["id"] in english.BUILDS or build["id"] in localized.BUILDS:
             import english_data
             result["overlay_scope"]["movie_tail"] = english_data.binding(build, inventory)
             import english_overlays
             english_overlays.provenance(build, inventory, result["overlay_scope"])
             import english_main
-            result["english_main"] = english_main.binding(build, *english_main.layout(build))
+            result["english_main" if build["id"] in english.BUILDS else "localized_main"] = english_main.binding(build, *english_main.layout(build))
         result["overlay_scope"]["mission_matches"] = mission_matches.binding(
             build, inventory, mission_matches.full_rows(build, inventory))
     return result
@@ -638,10 +647,10 @@ def base_report(report, build, manifest):
 
     scope_ids = {row["id"] for row in overlay_report.CATEGORIES}
     units = [u for u in report["units"] if not u["name"].startswith(overlay_report.PREFIX)]
-    import english
-    if build["id"] in english.BUILDS:
+    import english, localized
+    if build["id"] in english.BUILDS or build["id"] in localized.BUILDS:
         import english_main
-        units = [u for u in units if not u["name"].startswith(english_main.PREFIX)]
+        units = [u for u in units if not u["name"].startswith((english_main.PREFIX, english_main.localized_main.PREFIX))]
         # Reconstruct the ordinary objdiff view from the unit plan. Reapplying
         # the regional projection below must reproduce every category and unit.
         import english_overlays
@@ -653,19 +662,19 @@ def base_report(report, build, manifest):
 
 
 def movie_tail(build, inventory, *, retail):
-    import english
-    if build["id"] in english.BUILDS:
+    import english, localized
+    if build["id"] in english.BUILDS or build["id"] in localized.BUILDS:
         import english_data
         return english_data.accepted(build, inventory, retail)
     return None
 
 
 def project_report(report, build, inventory, manifest, matched, *, retail):
-    import english
+    import english, localized
     import overlay_report
     tail = movie_tail(build, inventory, retail=retail)
     result = overlay_report.project(report, inventory, build["version"], matched, movie_tail=tail)
-    if build["id"] in english.BUILDS:
+    if build["id"] in english.BUILDS or build["id"] in localized.BUILDS:
         import english_overlays
         import english_main
         overlays = english_overlays.project(result, build, inventory, manifest, retail=retail)
@@ -732,6 +741,7 @@ def cmd_report(args):
         actual = load_json(folder / "provenance.json")
         actual.pop("overlay_scope", None)
         actual.pop("english_main", None)
+        actual.pop("localized_main", None)
         if actual != provenance(build, path.read_bytes(), report_bytes, manifest, include_overlay=False):
             raise SystemExit(f"{build['version']}: existing report provenance differs; run report --rebuild")
         write_report(base_report(json.loads(report_bytes), build, manifest), build, path, manifest)
@@ -758,10 +768,12 @@ def cmd_report(args):
         if (sha(data) != ov["file_sha256"]
                 or sha(data[int(ov["code_start"], 16):int(ov["code_end"], 16)]) != ov["code_sha256"]):
             raise SystemExit(f"Regional {name}.OVL fingerprint differs")
+        base, = {int(f["address"], 16) - int(f["target_file_offset"], 16)
+                 for f in manifest["functions"] if f.get("target_file") == ov["file"]}
         for lo, hi in ov.get("alignment_fill", []):
             a, z = int(lo, 16), int(hi, 16)
             if (not int(ov["code_start"], 16) + 8 <= a < z <= int(ov["code_end"], 16)
-                    or z - a not in (4, 8, 12) or (0x80142384 + z) % 16
+                    or z - a not in (4, 8, 12) or (base + z) % 16
                     or data[a:z] != bytes(z-a) or data[a-8:a-4] != bytes.fromhex("0800e003")):
                 raise SystemExit(f"Invalid {name} alignment at {lo}")
         overlays[name] = data
@@ -891,20 +903,20 @@ def cmd_sdk(args):
             movie = (exe.parent / "BIN/MOVIE.OVL").read_bytes()
             if sha(movie) != build["scope"]["overlays"]["MOVIE"]["file_sha256"]:
                 raise SystemExit("Wrong MOVIE build")
-            blobs = english_sdk.movie_link(modules, addresses, movie)
+            blobs = english_sdk.movie_link(modules, addresses, movie, build)
             for row in pinned["movie"]:
                 linked = blobs.pop(row["symbol"])
                 offset = int(row["target_file_offset"], 16)
                 if (len(linked) != row["size"] or sha(linked) != row["target_sha256"]
                         or movie[offset:offset + len(linked)] != linked):
                     raise SystemExit(f"MOVIE SDK fingerprint changed for {row['name']}")
-                write_pair(row, english_sdk.MOVIE_BASE + offset, linked)
+                write_pair(row, english_sdk.shifts(build)[3] + offset, linked)
             if blobs:
                 raise SystemExit("Missing MOVIE SDK allocations")
             print(f"{build['version']}: verified {len(pinned['movie'])} MOVIE SDK routines")
         for row in rows:
             if row["symbol"] in (".text", ".text.prefix") and pinned.get("movie"):
-                linked = english_sdk.private_main(row, modules, image, addresses)
+                linked = english_sdk.private_main(row, modules, image, addresses, build)
             else:
                 routine = table[row["library"], row["module"], row["symbol"]]
                 linked = match_sdk.link(row, routine, image, addresses)

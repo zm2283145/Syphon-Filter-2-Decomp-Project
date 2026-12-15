@@ -2,7 +2,7 @@
 
 > **Regional CI paused (2026-12-13).** By the owner's decision the nine regional jobs in
 > `.github/workflows/bytematch.yml` run only on manual dispatch (`workflow_dispatch`) while
-> local work continues. This English PAL pass leaves that setting in place.
+> local work continues. The publication runs leave that setting in place.
 
 Each regional release has its own ByteMatch version under `regional/`, outside
 the [US report](BYTEMATCH.md)'s source digest. Regional builds share the US C
@@ -10,6 +10,44 @@ and assembly under `src/` and use `regional/src/` for regional differences.
 A routine counts only when the pinned toolchain reproduces its retail bytes
 at that build's address using that build's symbols. Masked comparisons help
 locate candidates and earn no credit by themselves.
+
+## French, German, Italian and Spanish PAL
+
+All seven releases match 100% of the tracked code, initialized data and
+level scripts. Each report has 80 categories. The checks cover both discs
+and count a repeated placement once. Full linking is tracked separately.
+
+| Release | Code bytes | Data bytes | Script bytes included in data | Functions |
+| --- | ---: | ---: | ---: | ---: |
+| [French v1.0](../regional/progress/SCES_022.86_MAIN/report.json) | 1,122,048 | 226,178 | 97,436 | 3,133 |
+| [French v1.1](../regional/progress/SCES_022.86_REV1_MAIN/report.json) | 1,122,124 | 226,178 | 97,436 | 3,134 |
+| [German](../regional/progress/SCES_022.87_MAIN/report.json) | 1,121,708 | 226,322 | 97,584 | 3,133 |
+| [Italian v1.0](../regional/progress/SCES_022.88_MAIN/report.json) | 1,122,048 | 226,318 | 97,576 | 3,133 |
+| [Italian v1.1](../regional/progress/SCES_022.88_REV1_MAIN/report.json) | 1,122,124 | 226,318 | 97,576 | 3,134 |
+| [Spanish v1.0](../regional/progress/SCES_022.89_MAIN/report.json) | 1,122,048 | 225,906 | 97,164 | 3,133 |
+| [Spanish v1.1](../regional/progress/SCES_022.89_REV1_MAIN/report.json) | 1,122,124 | 225,906 | 97,164 | 3,134 |
+
+The English PAL source provides the starting point. The [interface definitions](../regional/localized.py)
+set each language's label capacities, offsets and instruction IDs.
+The [text routines](../regional/src/pal_text.c) use a single eight-pixel font
+and accented glyphs. The [MAIN layout](../regional/localized_main.py)
+uses the compiler's two switch tables for glyph and button selection.
+All 40 compiler tables are checked against the data build.
+
+The German [NPC routine](../regional/src/pal_german.c) omits a shadow
+color effect. The US routine `sf_shadow_set_color` stays in the German
+manifest's `not_verified` list for comparison. It has no German code slot.
+`ShadowCalculateProjectionMatrixTranslation` ends at `0x800AF6C4`,
+where `ShadowRequestDraw` starts. The associated four-byte table is
+also absent. German MAIN has 106,494 initialized bytes. The other six
+releases have 106,498 each.
+
+All seven builds include 22,244 overlay data bytes. The TITLE save IDs
+and XA stream tables follow the selected language. Each language uses
+23 localized scripts and three unchanged arena scripts. The [script ledger](../regional/localized_scripts.json)
+binds all 26 scripts to each build. The verifier reassembles them and
+checks all 43 placements. Revisions within each language share script
+bytes even when MENU and MAIN differ.
 
 ## English PAL code matching
 
@@ -148,7 +186,7 @@ overlay headings name the selected revision. The 64 file categories cover
 four standalone overlays, 22 missions and 38 BNR modules. They use the US
 file labels with counts calculated from that revision's own units. A unit
 can appear under several headings and counts once toward the report total.
-Other PAL builds retain their existing ten categories. The live site shows
+All nine PAL builds use the same category structure. The live site shows
 the last uploaded report for each version.
 
 | Logical overlay bytes | v1.0 | v1.1 |
@@ -321,8 +359,8 @@ The independently bounded 4,160-byte `MOVIE.OVL` initialized-data interval
 is identical in US and all nine PAL releases even though their code hashes
 differ. The first 64 initialized-data bytes of `TITLE.OVL` (the existing
 code-end anchor) differ from US in pointer words only. The shared inventory
-leaves bytes outside the reviewed intervals unclassified. The English checks
-above account for the remaining ranges in those two revisions.
+leaves bytes outside the reviewed intervals unclassified. The PAL checks
+above account for the remaining ranges in all nine releases.
 
 The mission inventory follows each disc's ISO9660 FOG directory, records every
 nonempty `.OVL` allocation, and inventories the overlay and `.BNR` blocks

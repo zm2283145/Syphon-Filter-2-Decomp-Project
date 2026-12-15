@@ -1,4 +1,4 @@
-"""English PAL MAIN data and script owners. Each revision is verified independently."""
+"""PAL MAIN data and script owners. Each revision is verified independently."""
 
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -14,6 +14,8 @@ from main_data_progress import main_data_categories, main_data_membership, main_
 from match_overlay_data import assemble_object, link_object, parts_of
 from match_shared import rdata_bytes, rdata_matches, sha
 import english
+import localized
+import localized_main
 from english_overlays import summarize
 from mission_matches import digest, load
 import overlay_report
@@ -65,18 +67,18 @@ def placement(address):
     raise ValueError(f"Unknown MAIN data location {address:#x}")
 
 
-def resolver(functions):
+def resolver(functions, shift=lambda x: x):
     routines = {int(row["us_address"], 16): row for row in functions
                 if row.get("us_address") and not row.get("target_file")}
 
     def resolve(value):
         address = int(value, 16)
         if address in EXTERNALS:
-            return EXTERNALS[address]
+            return shift(EXTERNALS[address])
         if address == 0x800E8000:  # Packed SPU constant, not a relocation.
             return address
         if address >= 0x801087DC or 0x800ECA5C <= address < 0x800EFC6C:
-            return placement(address)
+            return shift(placement(address))
         if address in routines:
             return int(routines[address]["address"], 16)
         # Interior switch labels in the same rebuilt routine. The variant
@@ -127,24 +129,34 @@ def scripts(build, pins):
 
 
 def layout(build):
-    if build["id"] not in english.BUILDS:
-        raise ValueError("Expected English PAL")
+    local = localized_main.Layout(build) if build["id"] in localized.BUILDS else None
+    shift = local.shift if local else lambda x: x
     version = build["version"]
     pins = load(PINS)
     functions = load(HERE / f"{version}.json")["functions"]
     sdk = load(HERE / "sdk" / f"{version}.json")["functions"]
-    resolve = resolver(functions + sdk)
+    resolve = resolver(functions + sdk, shift)
     loop, = [f for f in functions if f["name"] == "MainLoop"]
     objects, rows = [], []
     for row in load(ROOT / "config/main_data_objects.json")["objects"]:
+        if local and row["name"] == "MainRdataJtbl_8010AD98":
+            # The old triple switch is replaced by two consecutive compiler tables.
+            for name, size in zip(localized_main.TEXT_TABLES, (880, 336), strict=True):
+                f, = [f for f in functions if f["name"] == name]
+                rows.append(dict(name="MainRdata_" + name, address=int(f["rdata_address"], 16),
+                                 source_path=f["source_path"], section="rdata", size=size,
+                                 target_sha256=f["rdata_sha256"]))
+            continue
         if row["name"] == "MainRdataJtbl_80108AB8":
             obj = dict(row, address=hex(placement(int(row["address"], 16))),
                        source_path=loop["source_path"])
         else:
             obj = relocate(row, resolve)
             objects.append(obj)
+        if local:
+            local.relocate(obj)
         for p in parts_of(obj):
-            target = pins["main"].get(p["unit"], p["target_sha256"])
+            target = (local.pins if local else pins["main"]).get(p["unit"], p["target_sha256"])
             rows.append(dict(name=p["unit"], source_path=obj["source_path"], section=p["section"],
                              address=int(p["address"], 16), size=p["size"], target_sha256=target))
     scope = load(HERE / "scopes" / f"{version}.json")["main"]
@@ -158,15 +170,15 @@ def layout(build):
         if (record["size"], record["sha256"]) != (8, tag["target_sha256"]):
             raise ValueError("SDK signature differs from reviewed exclusion")
         rows.append(dict(tag, address=address))
-    check_scope(rows, scope)
-    rows.extend(scripts(build, pins["scripts"]))
+    check_scope(rows, scope, local)
+    rows.extend(local.scripts(version, level_scripts(), script_keys) if local else scripts(build, pins["scripts"]))
     return objects, loop, rows
 
 
-def check_scope(rows, scope):
+def check_scope(rows, scope, local=None):
     """Cover all initialized ranges exactly once and never claim alignment."""
     exclusions = [(int(r["start"], 16), int(r["end"], 16)) for r in scope["exclusions"]]
-    spans = list(ALIGNMENT)
+    spans = alignment(local)
     embedded = []
     for row in rows:
         start = row["address"]
@@ -182,7 +194,9 @@ def check_scope(rows, scope):
         if start != cursor or end <= start:
             raise ValueError(f"Gap or overlap in MAIN data at {cursor:#x}")
         cursor = end
-    if cursor != 0x8011F558 or len(rows) != 186 or sum(r["size"] for r in rows) != 106606:
+    end = local.shift(0x8011F558) if local else 0x8011F558
+    size = 106606 - (108 + 4 * local.german if local else 0)
+    if cursor != end or len(rows) != 186 + bool(local) or sum(r["size"] for r in rows) != size:
         raise ValueError("Incorrect initialized MAIN extent")
     cursor = 0
     for start, end in sorted(embedded):
@@ -191,8 +205,15 @@ def check_scope(rows, scope):
         cursor = end
 
 
+def alignment(local):
+    return [(local.shift(a), local.shift(b)) for a, b in ALIGNMENT] if local else list(ALIGNMENT)
+
+
 def binding(build, objects, loop, rows):
     paths = {row["source_path"] for row in rows}
+    if build["id"] in localized.BUILDS:
+        paths.update(("regional/localized_main.py", "regional/localized_main.json",
+                      "regional/localized_scripts.json", "regional/src/english_cd_data.c"))
     paths.update(("regional/english_main.py", "regional/english_main.json",
                   "regional/data_carryover.py", "tools/match_overlay_data.py",
                   "tools/level_script_asm.py", "tools/level_script_progress.py",
@@ -211,13 +232,14 @@ def categories():
 
 
 def expected(rows):
+    prefix = localized_main.PREFIX if any(r["name"] == "MainRdata_iTextGetButton" for r in rows) else PREFIX
     units = []
     for row in rows:
         groups = (["level_scripts"] if row["section"] == "script" else
                   main_data_membership(dict(category="main_data", section=row["section"])))
         size = str(row["size"])
         totals = {"total_data": size, "matched_data": size}
-        units.append({"name": PREFIX + row["name"],
+        units.append({"name": prefix + row["name"],
                       "metadata": {"source_path": row["source_path"], "progress_categories": groups},
                       "measures": overlay_report.measures([{"measures": totals}]),
                       "sections": [{"name": ".data", "size": size, "fuzzy_match_percent": 100.0,
@@ -238,7 +260,7 @@ def compare(directory, rows):
     subprocess.run([ROOT / "local/toolchain/objdiff-cli", "report", "generate", "-p", directory,
                     "-o", output, "-f", "json-pretty"], cwd=ROOT, check=True)
     if load(output)["units"] != units:
-        raise ValueError("English MAIN or script objdiff verification failed")
+        raise ValueError("PAL MAIN or script objdiff verification failed")
 
 
 def compiled_tables(build):
@@ -256,8 +278,10 @@ def compiled_tables(build):
     return tables
 
 
-def check_tables(tables, rows, blocks):
+def check_tables(tables, rows, blocks, local=None):
     start, stop = 0x801088A0, 0x8010C2A8
+    if local:
+        start, stop = local.shift(start), local.shift(stop)
     image = bytearray(stop - start)
     for r in rows:
         if r["section"] == "rdata" and start <= r["address"] < stop:
@@ -272,7 +296,7 @@ def check_tables(tables, rows, blocks):
 def check_placements(rows, files):
     keys = [key for row in rows for key in row.get("keys", [])]
     if len(keys) != 43 or len(set(keys)) != len(keys) or (files is not None and set(keys) != files.keys()):
-        raise ValueError("Incomplete or duplicate English script placement")
+        raise ValueError("Incomplete or duplicate PAL script placement")
 
 
 def verify_script(row, files):
@@ -293,15 +317,16 @@ def verify(build, inventory, retail, images):
     version = build["version"]
     out = OUT / version
     out.mkdir(parents=True, exist_ok=True)
+    local = localized_main.Layout(build) if build["id"] in localized.BUILDS else None
     exe = files = None
     if retail:
         from data_carryover import read_pair
         from overlay_inventory import image_path
         paths = [image_path(images, build, i) for i in (1, 2)]
         exe, _, files = read_pair(paths, build, inventory)
-        for start, end in ALIGNMENT:
+        for start, end in alignment(local):
             if any(retail_slice(exe, start, end - start)):
-                raise ValueError("Nonzero English level-name alignment")
+                raise ValueError("Nonzero PAL level-name alignment")
     check_placements(rows, files)
 
     def compile_one(obj):
@@ -314,7 +339,12 @@ def verify(build, inventory, retail, images):
     # MainLoop starts with 24 bytes of separately owned strings and constants.
     # Its internal case labels moved relative to the entry point in PAL.
     address, table = tables[loop["name"]]
-    if address + 24 != placement(0x80108AB8) or len(table) != 80:
+    expected_address = placement(0x80108AB8)
+    if local:
+        expected_address = local.shift(expected_address)
+        for name in localized_main.TEXT_TABLES:
+            blocks["MainRdata_" + name] = tables[name][1]
+    if address + 24 != expected_address or len(table) != 80:
         raise ValueError("Unexpected MainLoop table layout")
     blocks["MainRdataJtbl_80108AB8"] = table[24:]
     for row in rows:
@@ -338,7 +368,7 @@ def verify(build, inventory, retail, images):
             folder.mkdir(exist_ok=True)
             write_data_elf(folder / "base.elf", block)
             write_data_elf(folder / "target.elf", target)
-    check_tables(tables, rows, blocks)
+    check_tables(tables, rows, blocks, local)
     if retail:
         compare(out, rows)
     receipt = binding(build, objects, loop, rows)
@@ -354,8 +384,8 @@ def project(report, build, *, retail):
     folder = OUT / build["version"]
     paths = ["retail.json"] if retail else ["verified.json", "retail.json"]
     if not any((folder / p).is_file() and load(folder / p) == receipt for p in paths):
-        raise ValueError("Run regional/verify.py to verify English MAIN and scripts")
+        raise ValueError("Run regional/verify.py to verify PAL MAIN and scripts")
     units = expected(rows)
     if retail and load(folder / "report.json")["units"] != units:
-        raise ValueError("Stale English MAIN or script report")
+        raise ValueError("Stale PAL MAIN or script report")
     return summarize(report, report["units"] + units, report["categories"] + categories())

@@ -50,11 +50,15 @@ def compile_object(row):
         if row.get("english_particle"):
             from english import particle_source
             text = particle_source(text)
-        if row.get("english_asm"):
-            from english import symbolic_assembly
-            text, symbols = symbolic_assembly(text)
+        if row.get("english_asm") or row.get("localized_asm"):
+            if row.get("localized_asm"):
+                from localized import symbolic_assembly
+                text, symbols = symbolic_assembly(text, row["localized_asm"])
+            else:
+                from english import symbolic_assembly
+                text, symbols = symbolic_assembly(text)
             if not symbols or not symbols.items() <= row["linker_symbols"].items():
-                raise ValueError(f"Wrong English assembly bindings: {row['name']}")
+                raise ValueError(f"Wrong regional assembly bindings: {row['name']}")
         key = sha(json.dumps([row["name"], text, ASM_FLAGS]).encode())[:24]
         directory = ROOT / "local/build/regional-obj" / key
         obj = directory / "function.o"
@@ -68,6 +72,9 @@ def compile_object(row):
             os.replace(tmp, obj)
         return obj
     body = source_body(ROOT / row["source_path"], row["name"])
+    if "ui_language" in row:
+        from localized import layout_prefix
+        body = layout_prefix(row) + body
     if "menu_language" in row:
         from menu_variants import layout_prefix
         body = layout_prefix(row) + body
@@ -214,8 +221,8 @@ def load_files(manifest, directory):
 def object_key(row):
     return json.dumps([row["name"], row["source_path"], row.get("compiler"),
                        row.get("assembler_flags", []), row.get("compiler_extra_flags", []),
-                       row.get("menu_language"),
-                       row.get("title_line_offset"), row.get("english_asm"), row.get("english_particle")])
+                       row.get("menu_language"), row.get("ui_language"),
+                       row.get("title_line_offset"), row.get("english_asm"), row.get("localized_asm"), row.get("english_particle")])
 
 
 def run(jobs, retail):
@@ -295,9 +302,10 @@ def main():
         selected = [b for b in registry["builds"] if b["version"] in results]
         verify(selected, args.retail, ROOT / args.images)
         import english
+        import localized
         import english_data
         for build in selected:
-            if build["id"] in english.BUILDS:
+            if build["id"] in english.BUILDS or build["id"] in localized.BUILDS:
                 inventory = json.loads((HERE / "overlay_inventory.json").read_text(encoding="utf-8"))
                 english_data.verify(build, inventory, args.retail)
                 import english_overlays

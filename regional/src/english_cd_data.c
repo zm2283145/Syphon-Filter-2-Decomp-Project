@@ -1,3 +1,8 @@
+#ifndef PAL_TEXT_END
+#define PAL_TEXT_END 0x801088A0
+#define PAL_DATA_SIZE 0x12A80
+#endif
+
 /* English PAL variant of src/data/cd_read_dma_mode_etc.c.
  * The counter register table precedes the video mode word here.
  * Program lengths are the PAL text and BSS extents. US address labels are retained for comparison. */
@@ -248,7 +253,7 @@ unsigned int D_8011CF88[5] = {
 };
 unsigned int D_8011CF9C = 0x00000000;
 unsigned int D_8011CFA0[7] = {
-    0x00000000, (unsigned int)L_80010000, 0x801088A0 - 0x80010000, (unsigned int)hmdMin, 0x00012A80, (unsigned int)D_8011FA4C,
+    0x00000000, (unsigned int)L_80010000, PAL_TEXT_END - 0x80010000, (unsigned int)hmdMin, PAL_DATA_SIZE, (unsigned int)D_8011FA4C,
     0x80142384 - 0x8011FB18,
 };
 unsigned int D_8011CFBC[2] = {
