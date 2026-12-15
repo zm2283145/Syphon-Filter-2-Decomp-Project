@@ -506,7 +506,7 @@ def joint_link(runs, witnesses, calls, bnrs, worlds):
                 "TitleSaveScreen", "SysStopMovie", "iSysStartMovie", "InitFunction_0A790"}
     required.update({"menu_08980", "iFlashMapMarkers", "MenuData_08AE0", "rcos"})
     required.update({LEVEL_TABLE, "LevelSpecificInit"})
-    required.update({"GameSysProcessMoveRequests", "sf_func_8002A7E0", "JoystickProcess", "iSysDisplayWindows"})
+    required.update({"GameSysProcessMoveRequests", "SysExecute", "JoystickProcess", "iSysDisplayWindows"})
     required.update({"MainLoop", "SysInit", "InitFunction_04854", "ParticleInit", "ScriptInit",
                      "SetupTerrain", "iLevelLoadDatFile", "iLevelLoadStringDatFile", "SNEAKFAILObjInit"})
     required.update({"__SN_ENTRY_POINT", "__main", "main", "InitHeap"})

@@ -34,7 +34,7 @@ def verify(units, runtime, images, base):
     source = {u.name: u for u in units}
     verify_small_data(source, images, base, runtime)
     sprites = "sf_sys_demo_sprites_80127958"
-    frame = "sf_func_8002A7E0"
+    frame = "SysExecute"
     fields = {name: (runtime.definitions[name] - base, width)
               for name, width in (("demoData", 4), (sprites, 80), ("D_8011F630", 4), ("D_8012A020", 2804))}
     fields["D_8011F69C"] = fields["demoData"]
@@ -61,7 +61,7 @@ def verify(units, runtime, images, base):
         Access(frame, "D_8010F340", 0x1B220, (0x3C018011, 0x8C22C620), 8)))
     for caller, off, symbol, callee in (
             ("iSysDisplayWindows", 0x1A9A8, "TextSpriteInitialize", "TextSpriteInitialize"),
-            (frame, 0x1B1D4, "func_8002B924", "SysCopyMsgQueue"),
+            (frame, 0x1B1D4, "SysCopyMsgQueue", "SysCopyMsgQueue"),
             ("SysCopyMsgQueue", 0x1B864, "EGSMiscMemcpy", "EGSMiscMemcpy")):
         user = source[caller]
         target = source[callee].parts[".text"][0]

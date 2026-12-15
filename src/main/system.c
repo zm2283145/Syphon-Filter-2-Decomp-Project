@@ -246,154 +246,159 @@ void SysInit(uint8_t mode)
 }
 
 #include "sf/psx_inline.h"
-void sf_func_8002A7E0(void)
+/* SysExecute (US 8002A7E0, prototype MAP): run one gameplay frame.
+ * Dispatch a snapshot so callbacks can post messages for the next frame.
+ * A callback can clear the snapshot to cancel the rest of this batch. */
+void SysExecute(void)
 {
-typedef struct { char s[7]; } Name7;
-typedef struct { uint16_t id; uint16_t pad2; int32_t f4; int32_t owner; uint8_t padC[0x10]; } Task;
-typedef struct { int32_t n; Task t[1]; } TaskList;
-typedef struct { void (*fn)(Task *); uint8_t pad4[8]; } TaskDef;
-typedef struct { uint8_t pad0[4]; void (*fn)(Task *); uint8_t pad8[4]; } TaskDef2;
-typedef struct { uint8_t pad0[0x2A]; uint8_t kind; uint8_t pad2B[0x21]; } XEnt;
-typedef void (*KindFn)(Task *, int32_t, int32_t, int32_t);
-
-extern uint8_t D_80122378;
-extern int32_t D_80122354;
-extern int32_t D_80121F84;
-extern int32_t D_80121B88;
-extern int32_t D_80121BC4;
-extern Name7 D_80121BC8;
-extern Name7 D_80117DA8[];
-extern uint8_t D_80122374;
-extern uint8_t D_801222FC;
-typedef struct { int32_t h; uint8_t pad4[0xF4]; int32_t k; uint8_t padFC[0x55C - 0xFC]; } Plr;
-extern Plr D_8012D79C[2];
-extern int32_t D_8012D894[];
-extern int32_t D_8012DE28[];
-extern uint8_t D_80129520[];
-extern TaskList D_8012A020;
-extern TaskDef D_8010F340[];
-extern TaskDef2 *D_8012E2C8;
-extern KindFn D_8010F0F0[];
-extern XEnt *D_80121BFC;
-extern int32_t *D_80121C00;
-
-void func_8002B608(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
-void func_80031B18(void);
-void func_800BC8C4(int32_t a);
-void func_800A8138(void);
-void func_8006B964(void);
-void func_80022A98(void);
-void func_80050D48(int32_t p);
-void func_80033700(int32_t p);
-void func_800319F0(void);
-void func_8006B9E0(void);
-void func_800BC960(void);
-void func_80044C54(void);
-void func_8002D17C(void);
-void func_8002B924(void *a, TaskList *b);
-void func_8002AAD8(void);
-void func_8002D828(void);
-void func_8006B7C0(void);
-void func_8002D9E0(void);
-void func_80086DFC(void);
-void func_8004B438(int32_t p);
-void func_8003F190(int32_t p);
-void func_800B5AF8(void);
-void func_800B6AE0(int32_t a, int32_t b);
-void func_8005DC60(void);
-void GameCameraUpdateShakeBeforeDisplay(uint8_t *camera);
-void func_80031A48(void);
-void func_800B1F94(void);
-
+    enum { SYSTEM = 0xffff, GAME_SYSTEM = 0xfffe, CAPACITY = 100 };
+    typedef struct { char text[7]; } ErrorText;
+    typedef struct {
+        uint8_t *object;
+        uint8_t unknown_04[0x55c - 4];
+    } Player;
+    typedef struct {
+        uint8_t unknown_00[42];
+        uint8_t dispatchClass;
+        uint8_t unknown_2b[33];
+    } ObjectInfo;
+    extern uint8_t levelReady __asm__("D_80122378");
+    extern int32_t executionTick __asm__("D_80122354");
+    extern uint8_t multiplayer __asm__("D_80122374");
+    extern uint8_t inEndOfLevel __asm__("D_801222FC");
+    extern int32_t systemState __asm__("D_80121B88");
+    extern int32_t errorTicks __asm__("D_80121BC4");
+    extern ErrorText savedError __asm__("D_80121BC8");
+    extern ErrorText cdErrorText[] __asm__("D_80117DA8");
+    extern Player players[2] __asm__("D_8012D79C");
+    extern uint8_t *firstCamera[] __asm__("D_8012D894");
+    extern uint8_t *secondCamera[] __asm__("D_8012DE28");
+    extern uint8_t pending[] __asm__("D_80129520");
+    extern struct {
+        int32_t messageCount;
+        SfSystemMessageSlotView slots[CAPACITY];
+    } batch __asm__("D_8012A020");
+    /* This symbol starts at sysTable[0].dispatch, four bytes into the table. */
+    extern struct {
+        SfSystemMessageDispatch dispatch;
+        uint8_t remaining[8];
+    } systemDispatch[] __asm__("D_8010F340");
+    extern SfSystemDispatchView *levelDispatch __asm__("D_8012E2C8");
+    extern SfSystemMessageObjectDispatch objectDispatch[] __asm__("D_8010F0F0");
+    extern ObjectInfo *objectInfo __asm__("D_80121BFC");
+    extern SfAddress *objects __asm__("D_80121C00");
+    extern void EGSDeviceControllerUpdateVibration(void);
+    extern void iSysDisplayWindows(void);
+    extern void SysExeTickCheckTimerQueue(void);
+    extern void GameSysProcessMoveRequests(void);
+    extern void GameSysClearMoveRequests(void);
+    extern void CameraUpdate(void);
+    extern void CameraPrepareForDisplay(void);
+    extern void CameraRestoreAfterDisplay(void);
+    extern void GameCameraUpdateLeadAndWatchOffsets(uint8_t *);
+    extern void sf_func_8003E1E0(uint8_t *);
+    extern void CASProcess(void);
+    extern void SniperUpdate(uint8_t *);
+    extern void JoystickProcess(uint8_t *);
+    extern void InterfaceUpdate(void);
+    extern void MovementUpdateBeforeDisplay(void);
+    extern void MovementUpdateAfterDisplay_RightBeforeJoystickAndCamera(void);
+    extern void MovementUpdateAfterDisplay_RightAfterJoystickAndCamera(void);
+    extern void NPCLosCheck(void);
+    extern void ShadowProcess(void);
+    extern void FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint8_t);
+    extern void FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
+    extern void GameCameraUpdateShakeBeforeDisplay(uint8_t *);
 
     int32_t i;
-    int32_t n;
-    int32_t t;
-    Task *task;
-    int32_t owner;
-    uint8_t kind;
-    KindFn fn;
-    int32_t obj;
-    TaskList *l;
+    int32_t messageCount;
+    int32_t elapsed;
+    SfSystemMessageSlotView *message;
+    uint32_t recipient;
+    uint8_t dispatchClass;
+    SfSystemMessageObjectDispatch dispatch;
+    SfAddress object;
 
-    if (D_80122378 == 1) {
-        D_80122378 = 2;
-        func_8002B608(1, 2, 0xFFFF, 0xFFFF, 0x1C0000, 0, 0, 0);
+    if (levelReady == 1) {
+        levelReady = 2;
+        SysPostMessage(1, 2, SYSTEM, SYSTEM, 0x1C0000, 0, 0, 0);
     }
-    D_80122354++;
-    SF_SCRATCHPAD_CALL(func_80031B18());
-    func_800BC8C4(1);
-    func_8006B964();
-    func_80022A98();
+    executionTick++;
+    SF_SCRATCHPAD_CALL(CameraRestoreAfterDisplay());
+    FriendlyPreparePlayerAndCameraFaceListsBeforeUse(1);
+    MovementUpdateAfterDisplay_RightBeforeJoystickAndCamera();
+    EGSDeviceControllerUpdateVibration();
     SF_SCRATCHPAD_ENTER();
-    func_80050D48(D_8012D79C[0].h);
-    if (D_80122374 != 0)
-        func_80050D48(D_8012D79C[1].h);
+    JoystickProcess(players[0].object);
+    if (multiplayer != 0)
+        JoystickProcess(players[1].object);
     SF_SCRATCHPAD_LEAVE();
     SF_SCRATCHPAD_ENTER();
-    func_80033700(D_8012D894[0]);
-    if (D_80122374 != 0)
-        func_80033700(D_8012DE28[0]);
+    GameCameraUpdateLeadAndWatchOffsets(firstCamera[0]);
+    if (multiplayer != 0)
+        GameCameraUpdateLeadAndWatchOffsets(secondCamera[0]);
     SF_SCRATCHPAD_LEAVE();
-    func_800319F0();
-    func_8006B9E0();
-    func_800BC960();
-    func_80044C54();
-    if (D_80121B88 == 0 || D_80121B88 == 5) {
-        t = D_80121BC4;
-        if (t != 0) {
-            D_80121BC4 = t + 1;
-            if (t > 60)
-                D_80121BC4 = 0;
+    CameraUpdate();
+    MovementUpdateAfterDisplay_RightAfterJoystickAndCamera();
+    FriendlyRevertPlayerAndCameraFaceListsAfterUse();
+    CASProcess();
+
+    if (systemState == 0 || systemState == 5) {
+        elapsed = errorTicks;
+        if (elapsed != 0) {
+            errorTicks = elapsed + 1;
+            if (elapsed > 60)
+                errorTicks = 0;
             else
-                D_80117DA8[0] = D_80121BC8;
+                cdErrorText[0] = savedError;
         }
-        func_8002D17C();
-        func_8002B924(D_80129520, &D_8012A020);
-        n = D_8012A020.n;
-        for (i = 0; i < n; i++) {
-            task = &D_8012A020.t[i];
-            owner = task->owner;
-            if (D_8012A020.n == 0)
+        SysExeTickCheckTimerQueue();
+        SysCopyMsgQueue(pending, (uint8_t *)&batch);
+        messageCount = batch.messageCount;
+        for (i = 0; i < messageCount; i++) {
+            message = &batch.slots[i];
+            recipient = message->second;
+            if (batch.messageCount == 0)
                 break;
-            if (owner == 0xFFFF) {
-                D_8010F340[task->id].fn(task);
-            } else if (owner == 0xFFFE) {
-                D_8012E2C8[task->id].fn(task);
+            if (recipient == SYSTEM) {
+                systemDispatch[message->type].dispatch(message);
+            } else if (recipient == GAME_SYSTEM) {
+                levelDispatch[message->type].dispatch(message);
             } else {
-                kind = D_80121BFC[owner].kind;
-                obj = D_80121C00[owner];
-                fn = D_8010F0F0[kind];
-                if (fn != 0)
-                    fn(task, 0, obj, kind);
+                dispatchClass = objectInfo[recipient].dispatchClass;
+                object = objects[recipient];
+                dispatch = objectDispatch[dispatchClass];
+                if (dispatch != 0)
+                    dispatch(message, 0, object, dispatchClass);
             }
         }
     }
-    func_8002AAD8();
-    func_800BC8C4(0);
-    SF_SCRATCHPAD_CALL(func_8002D828());
-    func_8006B7C0();
-    func_8002D9E0();
-    func_800BC960();
-    if (D_801222FC == 0)
-        func_80086DFC();
-    func_8004B438(D_8012D79C[0].h);
-    if (D_80122374 != 0)
-        func_8004B438(D_8012D79C[1].h);
-    func_8003F190(D_8012D79C[0].h);
-    if (D_80122374 != 0)
-        func_8003F190(D_8012D79C[1].h);
-    if (D_80121B88 == 0) {
-        func_800B6AE0(0, 0);
+
+    iSysDisplayWindows();
+    FriendlyPreparePlayerAndCameraFaceListsBeforeUse(0);
+    SF_SCRATCHPAD_CALL(GameSysProcessMoveRequests());
+    MovementUpdateBeforeDisplay();
+    GameSysClearMoveRequests();
+    FriendlyRevertPlayerAndCameraFaceListsAfterUse();
+    if (inEndOfLevel == 0)
+        NPCLosCheck();
+    SniperUpdate(players[0].object);
+    if (multiplayer != 0)
+        SniperUpdate(players[1].object);
+    sf_func_8003E1E0(players[0].object);
+    if (multiplayer != 0)
+        sf_func_8003E1E0(players[1].object);
+    if (systemState == 0) {
+        ScriptEvent(0, 0);
     }
-    SF_SCRATCHPAD_CALL(func_8005DC60());
+    SF_SCRATCHPAD_CALL(InterfaceUpdate());
     SF_SCRATCHPAD_ENTER();
-    GameCameraUpdateShakeBeforeDisplay((uint8_t *)D_8012D894[0]);
-    if (D_80122374 != 0)
-        GameCameraUpdateShakeBeforeDisplay((uint8_t *)D_8012DE28[0]);
+    GameCameraUpdateShakeBeforeDisplay(firstCamera[0]);
+    if (multiplayer != 0)
+        GameCameraUpdateShakeBeforeDisplay(secondCamera[0]);
     SF_SCRATCHPAD_LEAVE();
-    SF_SCRATCHPAD_CALL(func_80031A48());
-    SF_SCRATCHPAD_CALL(func_800B1F94());
+    SF_SCRATCHPAD_CALL(CameraPrepareForDisplay());
+    SF_SCRATCHPAD_CALL(ShadowProcess());
     SF_LOAD_DELAY();
 }
 
@@ -640,60 +645,66 @@ int SysLoadFromLoadHog(char *path, SfAddress *dest, unsigned char alloc)
     return 0;
 }
 
-/* sf_func_8002B4C4: overlay/file loader. Tries the load hog first, then retries the CD file up to
- * six times, reading into the destination or the texture-cache staging area by load kind. */
-int32_t sf_func_8002B4C4(char *path, SfAddress *dest, uint8_t kind) {
+/* SysLoadOverlay (US 8002B4C4, prototype MAP). A load-hog hit bypasses
+ * CD staging. A staged TITLE copy must stop at the next overlay boundary.
+ * Return the loaded size, or zero after six failed CD attempts. */
+uint32_t SysLoadOverlay(char *path, uint8_t *destination, uint32_t flags)
+{
+    enum { DIRECT = 0, STAGE_TITLE = 1, VARIABLE_END = 4, CD_ATTEMPTS = 6 };
     extern SfHog *gLoadHogFile;
     extern int SysLoadFromLoadHog(char *, SfAddress *, unsigned char);
     extern uint8_t _SN_OVL_title_org[];
     extern char D_80109094[];
-    extern uint8_t tcOv[] __asm__("tcOverlay");
-    char name[56];
+    extern uint8_t textureOverlay[] __asm__("tcOverlay");
+    char discPath[56];
     SfAddress file;
     int32_t size;
-    uint32_t nread;
-    int32_t tries;
-    int32_t got;
-    int32_t limit;
-    int32_t t;
+    uint32_t bytesRead;
+    int32_t attempts;
+    int32_t hogSize;
+    int32_t capacity;
+    int32_t copySize;
+    uint8_t kind = (uint8_t)flags;
 
     DrawSync(0);
-    tries = 0;
+    attempts = 0;
     if (gLoadHogFile != 0) {
-        got = SysLoadFromLoadHog(path, dest, 0);
-        if (got != 0) {
-            if (kind == 4) {
+        hogSize = SysLoadFromLoadHog(path, (SfAddress *)destination, 0);
+        if (hogSize != 0) {
+            if (kind == VARIABLE_END) {
                 EGSMemRegisterVariableOverlayEnd((SfAddress)sf2_change_overlay_destination);
             }
-            return got;
+            return hogSize;
         }
     }
 retry:
-    if (tries++ >= 6) {
+    if (attempts++ >= CD_ATTEMPTS) {
         return 0;
     }
-    sprintf(name, D_80109094, path);
-    if (EGSFileOpen(name, &file) != 0) {
+    sprintf(discPath, D_80109094, path);
+    if (EGSFileOpen(discPath, &file) != 0) {
         goto retry;
     }
     EGSFileGetBufferSize((const uint8_t *)file, (uint32_t *)&size);
-    if (EGSFileRead((SfFileSlot *)file, (kind == 0 || kind == 4) ? (void *)dest : (void *)sf2_texture_cache_base, size, &nread) != 0) {
+    if (EGSFileRead((SfFileSlot *)file,
+                    (kind == DIRECT || kind == VARIABLE_END) ? destination : sf2_texture_cache_base,
+                    size, &bytesRead) != 0) {
         EGSFileClose(&file);
         goto retry;
     }
-    if (kind == 4) {
+    if (kind == VARIABLE_END) {
         EGSMemRegisterVariableOverlayEnd((SfAddress)sf2_change_overlay_destination);
-    } else if (kind == 1) {
+    } else if (kind == STAGE_TITLE) {
         size = (size + 3) & ~3;
-        t = size;
-        limit = sf2_change_overlay_destination - _SN_OVL_title_org;
-        if (limit < t) {
-            t = limit;
+        copySize = size;
+        capacity = sf2_change_overlay_destination - _SN_OVL_title_org;
+        if (capacity < copySize) {
+            copySize = capacity;
         }
-        size = t;
-        EGSMiscMemcpy(dest, sf2_texture_cache_base, (uint32_t)t >> 2);
+        size = copySize;
+        EGSMiscMemcpy(destination, sf2_texture_cache_base, (uint32_t)copySize >> 2);
         EGSMemRegisterVariableOverlayEnd((SfAddress)(_SN_OVL_title_org + size));
-        tcOv[0] = 0;
+        textureOverlay[0] = 0;
     }
     EGSFileClose(&file);
     return size;

@@ -28,6 +28,8 @@ from behavior are different kinds of evidence:
 
 | US address | Current name | How to identify it |
 | --- | --- | --- |
+| `0x8002A7E0` | [SysExecute](../src/main/system.c) | [MainLoop](../src/main/game.c) calls this frame update in states 0 and 5. It drains the message queue before processing movement requests. |
+| `0x8002B4C4` | [SysLoadOverlay](../src/main/system.c) | The prototype map places this loader between `SysLoadFromLoadHog` and `iSysFinallyPause`. It tries the open archive before reading from CD. |
 | `0x8002DA38` | [LevelMissionFailed](../src/main/level.c) | The prototype map places it between the failure fade and the timer setter. The script and timer callers pass the failed objective. |
 | `0x800FAF08` | [snd_StartPanSweep](../src/main/audio/playback.c) | Inferred from the six arguments and the pan event it schedules. The four-argument `snd_SetSoundNoteFine` is a different routine at `0x800FB4C4`. |
 | `0x8002AC88` | [SysPostMessage](../src/main/system.c) | The sender selects a preparation callback. Priority 5 dispatches immediately; other priorities enter the queue. |
