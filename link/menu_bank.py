@@ -131,6 +131,10 @@ def qualify_menu(units, tags):
         raise ValueError("Unverified MENU cosine import")
     c.rename_symbols(flash.path, {"rsin": "rcos"})
     flash.references = {"rcos" if s == "rsin" else s: a for s, a in flash.references.items()}
+    qualify_collisions(units, tags)
+
+
+def qualify_collisions(units, tags):
     outside = {s for u in units if tags[u.name] != "MENU" for s in u.definitions}
     local = [u for u in units if tags[u.name] == "MENU"]
     collisions = {s: a for u in local for s, a in u.definitions.items() if s in outside}

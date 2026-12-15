@@ -1,6 +1,7 @@
 """Joint retail TITLE, MOVIE and MENU proof. INIT is a separate lifetime at the decode boundary."""
 from dataclasses import replace
 import json
+import os
 import subprocess
 from collections import Counter
 import struct
@@ -149,6 +150,18 @@ MISSION_CALLS = {
 def qualify_level_storage(units, tags, runs):
     """Keep each level's wind and fog data in its own copied object."""
     from mission_storage import Access, verify_accesses
+    qualify_wind_fog(units, tags)
+    runtime, = [u for u in units if u.name == "runtime"]
+    user, = [u for u in units if tags[u.name] == "MOSCOW3" and u.name == "iMoscow3DamageDestroyedCallback"]
+    old, new = "npcCluelessVisibilityOverride", "npcCombatVisibilityOverride"
+    _, images, base = runs["MOSCOW3"][1]
+    verify_accesses("MOSCOW3", images, base, [user], {old: (runtime.definitions[new] - base, 4)},
+                    [Access(user.name, old, 0xA4, (0x3C018012, 0xAC22F88C))])
+    c.rename_symbols(user.path, {old: new})
+    user.references = {new if k == old else k: a for k, a in user.references.items()}
+
+
+def qualify_wind_fog(units, tags):
     for tag, keys in (("TRAIN2", {"windForParticles"}),
                       ("MOSCOW3", {"fogVertices", "fogColors", "fogIrColors", "fogFaces", "fogScrim"})):
         local = [u for u in units if tags[u.name] == tag]
@@ -168,14 +181,6 @@ def qualify_level_storage(units, tags, runs):
                     u.definitions = renamed
                 else:
                     u.references = renamed
-    runtime, = [u for u in units if u.name == "runtime"]
-    user, = [u for u in units if tags[u.name] == "MOSCOW3" and u.name == "iMoscow3DamageDestroyedCallback"]
-    old, new = "npcCluelessVisibilityOverride", "npcCombatVisibilityOverride"
-    _, images, base = runs["MOSCOW3"][1]
-    verify_accesses("MOSCOW3", images, base, [user], {old: (runtime.definitions[new] - base, 4)},
-                    [Access(user.name, old, 0xA4, (0x3C018012, 0xAC22F88C))])
-    c.rename_symbols(user.path, {old: new})
-    user.references = {new if k == old else k: a for k, a in user.references.items()}
 
 
 def qualify_missions(units, tags):
@@ -243,13 +248,13 @@ def verify_level_consumer(shared):
         raise ValueError("Invalid indexed INIT call")
 
 
-def level_table(original, levels, missions):
+def level_table(original, levels, missions, *, base=0x80158878):
     """Relink the middle 43 slots by name. Several banks share code addresses."""
     if ([r["level"] for r in levels] != list(range(43))
             or {r["bank"] for r in levels} != set(overlay_link.BANKS[1:])
-            or original.parts[".rodata"][:2] != (0x80158878, 1376)
-            or original.definitions.get("D_80158954") != 0x80158954
-            or original.definitions.get("D_80158A00") != 0x80158A00):
+            or original.parts[".rodata"][:2] != (base, 1376)
+            or original.definitions.get("D_80158954") != base + 220
+            or original.definitions.get("D_80158A00") != base + 392):
         raise ValueError("Invalid INIT level table extent")
     pointers = c.switch_entries(original)
     order = {4 * r["level"]: r["init"] for r in levels}
@@ -267,15 +272,15 @@ def level_table(original, levels, missions):
         raise ValueError("Unexpected INIT callback inventory")
     path = original.path.parent / "level_dispatch.o"
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
-                    "-c", c.ROOT / "link/level_dispatch.c", "-o", path], check=True)
+                    "-c", os.path.relpath(c.ROOT / "link/level_dispatch.c"), "-o", path], check=True)
     values = struct.pack("<43I", *(refs[r["init"]] for r in levels))
-    part = dict(address="0x80158954", size=172, target_sha256=c.digest(values))
+    part = dict(address=hex(base + 220), size=172, target_sha256=c.digest(values))
     table = c.prepare(dict(name=LEVEL_TABLE, linker_symbols={k: hex(v) for k, v in refs.items()}),
                       path, {".rodata": part}, path, 0)
     elf = c.read_elf(table.path)
     relocs = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
     if (len(relocs) != 1 or len(relocs[0]["data"]) != 43 * 8
-            or table.definitions != {"D_80158954": 0x80158954} or table.references != refs
+            or table.definitions != {"D_80158954": base + 220} or table.references != refs
             or c.switch_entries(table) != order):
         raise ValueError("Incorrect named INIT slots")
     return table

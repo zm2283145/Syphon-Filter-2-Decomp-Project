@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,10 @@ import completion
 import embedded
 import menu_bank
 import mission_storage
+import overlay_files
+import overlay_link
 import shared_title
+import startup
 
 sys.path.insert(0, str(c.ROOT / "regional"))
 import english
@@ -27,7 +31,7 @@ import regional
 import verify
 from data_carryover import read_pair
 from match_overlay_data import assemble_object, parts_of
-from overlay_inventory import image_path
+from overlay_inventory import Disc, image_path
 
 
 LEGACY = {"OBJ_SCEN_0000", "OBJ_SCEN_0390", "OBJ_SCEN_0560", "OBJ_SCEN_05C0"}
@@ -331,7 +335,7 @@ def assembly_entries(row, out):
     return obj
 
 
-def storage(out, file, bounds, users, lib, archives):
+def storage(out, file, bounds, users, lib, archives, startup_fields):
     """Retain only compiled storage with a unique PAL relocation witness."""
     stem = "runtime" if file == MAIN else Path(file).stem.lower() + "_runtime"
     obj = out / (stem + ".o")
@@ -343,6 +347,7 @@ def storage(out, file, bounds, users, lib, archives):
         for name, address in unit.references.items():
             uses[name].add(address)
     if file == MAIN:
+        uses["snSavedReturn"].add(startup_fields["snSavedReturn"])
         driver_storage(uses, archives)
         graphics_storage(uses, lib, archives)
         peripheral_storage(uses, lib, archives, bounds[1])
@@ -594,6 +599,78 @@ def covered_data(tracked, linked, targets, files, bases):
     return {r["name"]: r["size"] for r in tracked if r["name"] in names}
 
 
+def level_callbacks(original, units, tags, image, base):
+    init = [u for u in units if tags[u.name] == "INIT"]
+    table, = [u.definitions["gLevelOverlays"] for u in init if "gLevelOverlays" in u.definitions]
+    missions = {tag: (None, None, [u for u in units if tags[u.name] == tag]) for tag in overlay_link.BANKS[1:]}
+    levels = []
+    for i in range(43):
+        tag = shared_title.dispatch_banks._name((init, [image], base), table, i)
+        address, = struct.unpack_from("<I", image, 220 + i * 4)
+        owner, = [u.name for u in missions[tag][2] if u.parts.get(".text", (None,))[0] == address]
+        levels.append(dict(level=i, bank=tag, init=owner))
+    return shared_title.level_table(original, levels, missions, base=base)
+
+
+def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executables):
+    directory = out / "shared"
+    directory.mkdir(exist_ok=True)
+    full = {"MainDataCASLists", "InitData_0FEF8", "MenuData_08AE0", "MainData_8011BD98"}
+    sources = [u for (file, domain), local in groups.items() if not file.startswith("BNR/") and domain == gp
+               for u in local if u.name.partition(".")[0] not in full]
+    sources.extend(parents[name] for name in sorted(full))
+    tags = {u.name: Path(targets[u.name]).stem for u in sources}
+    if set(tags.values()) != {"MAIN", "INIT", *overlay_link.WINDOWS}:
+        raise ValueError("Unexpected PAL bank inventory")
+    table = level_callbacks(parents["InitRdata_00000"], sources, tags, files[INIT], bases[INIT])
+    targets[table.name] = INIT
+    tags[table.name] = "INIT"
+    sources.append(table)
+    units = []
+    for i, u in enumerate(sources):
+        path = directory / f"j{i}.o"
+        path.write_bytes(u.path.read_bytes())
+        units.append(replace(u, path=path, references=u.references.copy(), definitions=u.definitions.copy()))
+    resident = [u for u in units if tags[u.name] == MAIN]
+    c.disambiguate(resident, c.resolve(resident)[2])
+    # A label in one overlay can have the same address as code in a different bank.
+    for tag in overlay_link.WINDOWS:
+        local = [u for u in units if tags[u.name] == tag]
+        _, duplicates, conflicts, aliases, _ = c.resolve(local)
+        if duplicates or conflicts:
+            raise ValueError(f"Ambiguous PAL bank: {tag}")
+        for u in local:
+            changes = {s: aliases[s] for s in u.references if s in aliases}
+            if changes:
+                c.rename_symbols(u.path, changes)
+                u.references = {changes.get(k, k): v for k, v in u.references.items()}
+    menu_bank.qualify_collisions(units, tags)
+    shared_title.qualify_wind_fog(units, tags)
+    shared_title.qualify_missions(units, tags)
+    selected, aliases, rejected = shared_title.select(units, tags)
+    names = {u.name for u in selected}
+    required = {"SysPostMessage", "SysStopMovie", "MainLoop", "LevelSpecificInit", table.name,
+                "MainDataDispatchFunctions", "MainDataSysTables", "__SN_ENTRY_POINT", *shared_title.MISSION_CALLS}
+    if rejected or not required <= names:
+        raise ValueError(f"Blocked PAL bank cycle: {required - names}; rejected: {rejected[:10]}")
+    windows = bases[english_data.FILE], bases[TITLE], bases[INIT]
+    status, expected = overlay_link.link(directory, selected, aliases, "closed", tags, windows=windows,
+                                         gp=gp, expressions=LOAD_EXPRESSIONS)
+    if status:
+        raise ValueError(f"Shared PAL link failed: {directory / 'closed.log'}")
+
+    def inputs(name):
+        file = targets[name]
+        return (files[file],), bases[file], bounds.get(file), True
+
+    path = directory / "closed.elf"
+    c.verify_sections(path, expected, inputs)
+    overlay_files.collect(overlay_files.segments(path.read_bytes()), expected, tags, windows=windows)
+    startup.verify_entry(path, selected, tags, executables)
+    return selected, dict(linked=sorted(names), blocked=sorted(tags.keys() - names),
+                          dependencies=[], rejected=rejected)
+
+
 def run(build, images):
     if build["id"] not in english.BUILDS:
         raise ValueError("Expected an English PAL release")
@@ -603,7 +680,17 @@ def run(build, images):
     audit = out / "audit.json"
     audit.unlink(missing_ok=True)
     inventory = regional.overlay_inventory(build)
-    exe, files, _ = read_pair([image_path(images, build, d) for d in (1, 2)], build, inventory)
+    paths = [image_path(images, build, d) for d in (1, 2)]
+    exe, files, _ = read_pair(paths, build, inventory)
+    # read_pair verifies equality but retains only disc one. Startup checks both headers.
+    disc = Disc(paths[1])
+    try:
+        second, = [r for r in disc.inventory() if r["path"].upper() == build["executable"].replace("_0", "_1")]
+        executables = exe, disc.read(second["lba"], second["size"])
+    finally:
+        disc.f.close()
+    if executables[1] != exe:
+        raise ValueError("Changed executable on disc two")
     code, data, gaps, tracked = layout(build, inventory)
     english_overlays.check_zeros(gaps, files)
     files[MAIN] = exe
@@ -625,6 +712,8 @@ def run(build, images):
             view = c.DATA_VIEWS.get(row["name"])
             if row["name"] == "MainData_80116BF0":
                 view = "english_vlc_view"
+            if row["name"] == "GarageBossPath":
+                view = "garage_view"
             title = c.TITLE_VIEWS.get(row["name"])
             if title:
                 view = f"title_{title}_view"
@@ -681,6 +770,9 @@ def run(build, images):
         bounds[file] = bases[file] + start, bases[file] + stop
     users = [u for units in groups.values() for u in units]
     by_name = {u.name: u for u in users}
+    entry = [r for r in regional.sdk_manifest(build)["functions"] if r["module"] == "SNMAIN"]
+    startup_fields = startup.declarations(groups[MAIN, gp], executables, bases[MAIN],
+                                          int(entry[0]["address"], 16), english_pal=True)
     bind_reference(by_name["iMoscow3DamageDestroyedCallback"], "npcCluelessVisibilityOverride",
                    "npcCombatVisibilityOverride", by_name["NPCGetVisibilityDistance"].references["npcCombatVisibilityOverride"])
     bind_reference(by_name["SetupTerrain"], "terrainLoadMode", "D_8011F634",
@@ -690,7 +782,7 @@ def run(build, images):
                 for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB", "LIBGS.LIB",
                              "LIBAPI.LIB", "LIBPAD.LIB", "LIBMCRD.LIB", "LIBSPU.LIB")}
     for file, span in bounds.items():
-        runtime = storage(out, file, span, users, lib, archives)
+        runtime = storage(out, file, span, users, lib, archives, startup_fields)
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
     for file in mission_storage.LAYOUTS:
@@ -705,6 +797,8 @@ def run(build, images):
         local.append(runtime)
     resident = groups[MAIN, gp]
     loader_symbols(resident, bases, bounds, exe)
+    runtime, = [u for u in resident if u.name == "runtime"]
+    runtime.definitions["snConstructorCount"] = startup_fields["snConstructorCount"]
     c.normalize_pickup_queue(resident)
     patch = c.patch_storage(out, resident)
     targets[patch.name] = MAIN
@@ -712,11 +806,18 @@ def run(build, images):
     c.spu_data(out, resident, archives["LIBSPU.LIB"], regional_row=rows["MainData_8011E444"])
     sdk, pending = sdk_objects(build, out, resident, groups[english_data.FILE, gp], bases[english_data.FILE],
                                lib, archives)
+    if pending != [r["name"] for r in entry]:
+        raise ValueError(f"Unexpected deferred PAL SDK exports: {pending}")
+    definitions = {n: v for u in resident + [u for row, u in sdk if bank(row) == MAIN]
+                   for n, v in u.definitions.items()}
+    translated = []
+    startup.translate(lib, c.library_routines(lib), entry, translated, definitions, resident, executables,
+                      bases[MAIN], out, english_pal=True, first_index=len(sdk) + len(entry))
+    sdk.extend(zip(entry, translated, strict=True))
     for row, unit in sdk:
         targets[unit.name] = bank(row)
         groups[bank(row), gp].append(unit)
         code.append(row)
-    deferred.update(pending)
     menu, = [u for u in groups["BIN/MENU.OVL", gp] if u.name == "menu_runtime"]
     menu_bank.previous_row(by_name["menu_0645C"], items=menu.definitions["menuItems_8014B1F8"])
     cosine, = [u for u in resident if u.name == "rcos"]
@@ -764,7 +865,10 @@ def run(build, images):
         results[label] = dict(linked=sorted(measured), dependencies=sorted(
             u.name for u in group if u.name not in measured), conflicts=conflicts, missing=missing,
             blocked=sorted(u.name for u in local if u.name not in measured))
+    selected, results["SHARED"] = shared_link(out, groups, targets, by_name, files, bases, bounds, gp, executables)
+    covered.update(covered_data(tracked, selected, targets, files, bases))
     linked = {name for group in results.values() for name in group["linked"]}
+    deferred -= linked
     totals = {}
     for scope in (MAIN, "overlays"):
         functions = [r for r in code if r["name"] in linked and (bank(r) == MAIN) == (scope == MAIN)]

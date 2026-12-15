@@ -43,7 +43,7 @@ def section_refs(obj):
 def saved_return(images, start):
     addresses = set()
     if len(images) != 2:
-        raise ValueError("Expected both US executables")
+        raise ValueError("Expected both executables")
     for img in images:
         if img[:8] != b"PS-X EXE" or struct.unpack_from("<I", img, 16)[0] != start + 0x8000F800:
             raise ValueError("Wrong entry point in EXE header")
@@ -57,13 +57,18 @@ def saved_return(images, start):
     return addresses.pop()
 
 
-def declarations(units, images, base, entry):
+def declarations(units, images, base, entry, *, english_pal=False):
     rows = {u.name: u for u in units}
     owner = rows["MainData_8011BD98"]
     fields = owner.definitions
     first = fields["D_8011CF88"] + 16
     scope = c.config("main_data_scope")
     regions = {s["name"]: (int(s["start"], 16), int(s["end"], 16)) for s in scope["sections"]}
+    bounds, expected_gp, bss_size = c.BSS, c.GP, 0x22704
+    if english_pal:
+        bounds, expected_gp, bss_size = (0x8011F558, 0x80142384), 0x8011ED28, 0x2286C
+        regions = {"rdata": (0x801088A0, 0x8010C2A8), "data": (0x8010C2A8, expected_gp),
+                   "sdata": (expected_gp, bounds[0])}
     last = rows["MainSdata_8011F11C"]
     gp = rows["MainSdata_8011EC64"].definitions["_gp"]
     data = regions["data"][0]
@@ -71,9 +76,9 @@ def declarations(units, images, base, entry):
     bss = owner.references["D_8011FA4C"]
     saved = saved_return(images, entry - base)
     if (base != 0x8000F800 or start != base + 2048 or owner.references["hmdMin"] != data
-            or regions["data"][1] != gp or regions["sdata"] != (gp, c.BSS[0]) or gp != c.GP
-            or last.definitions["D_8011F488"] + 4 != c.BSS[0]
-            or sum(last.parts[".sdata"][:2]) != c.BSS[0] or bss + 0x22704 != c.BSS[1]
+            or regions["data"][1] != gp or regions["sdata"] != (gp, bounds[0]) or gp != expected_gp
+            or last.definitions["D_8011F488"] + 4 != bounds[0]
+            or sum(last.parts[".sdata"][:2]) != bounds[0] or bss + bss_size != bounds[1]
             or fields["D_8011CF9C"] != first + 4 or fields["D_8011CFA0"] != first + 8
             or {u.references["CueNextRead"] for u in units if "CueNextRead" in u.references} != {saved + 4}):
         raise ValueError("Unexpected startup memory layout")
@@ -81,21 +86,23 @@ def declarations(units, images, base, entry):
     if [symbols[n] for n in ("D_8011CF88", "D_8011CF9C", "D_8011CFA0")] != [20, 4, 28]:
         raise ValueError("Invalid SDK data owners")
     end = regions["rdata"][0]
-    record = struct.pack("<9I", 0, 0, 0, start, end - start, data, gp - data, bss, c.BSS[1] - bss)
+    record = struct.pack("<9I", 0, 0, 0, start, end - start, data, gp - data, bss, bounds[1] - bss)
     if any(img[first - base:first - base + 36] != record for img in images):
         raise ValueError("Invalid section metadata")
-    return {"snSavedReturn": saved, "snConstructorCount": 0, "_SN_OVL_tcache_org": c.BSS[1]}
+    return {"snSavedReturn": saved, "snConstructorCount": 0, "_SN_OVL_tcache_org": bounds[1]}
 
 
-def translate(lib, table, pending, result, definitions, units, images, base, directory):
+def translate(lib, table, pending, result, definitions, units, images, base, directory, *,
+              english_pal=False, first_index=0):
     if [r["name"] for r in pending] != ["__SN_ENTRY_POINT", "__main"]:
         raise ValueError("Unexpected remaining SDK exports")
     obj, = [m.obj for m in c.psyq_lib.parse_lib((lib / "LIBSN.LIB").read_bytes()) if m.name == "SNMAIN"]
     refs = section_refs(obj)
     entry = int(pending[0]["address"], 16)
-    defs = definitions | declarations(units, images, base, entry)
-    if (int(pending[1]["address"], 16) != entry + 168 or defs["main"] != 0x80029624
-            or defs["InitHeap"] != 0x801047B0 or defs["_stacksize"] + 4 != defs["_ramsize"]):
+    defs = definitions | declarations(units, images, base, entry, english_pal=english_pal)
+    expected = (0x800296E0, 0x80104978) if english_pal else (0x80029624, 0x801047B0)
+    if (int(pending[1]["address"], 16) != entry + 168 or (defs["main"], defs["InitHeap"]) != expected
+            or defs["_stacksize"] + 4 != defs["_ramsize"]):
         raise ValueError("Wrong startup exports")
     for row, size, patches in zip(pending, (168, 112), (22, 8), strict=True):
         routine = table["LIBSN.LIB", "SNMAIN", row["name"]]
@@ -104,7 +111,8 @@ def translate(lib, table, pending, result, definitions, units, images, base, dir
         asm = c.sdk_assembly(row["name"], routine, defs, section_refs=refs)
         if not asm:
             raise ValueError("Unsupported SDK startup relocation")
-        result.append(c.translated_export(directory, len(result), row, asm))
+        result.append(c.translated_export(directory, first_index + len(result), row, asm,
+                                          gp=defs["_gp"] if english_pal else c.GP))
 
 
 def verify_entry(path, selected, tags, images):

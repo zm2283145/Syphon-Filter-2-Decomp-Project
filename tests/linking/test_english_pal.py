@@ -17,6 +17,14 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_shared_loads_separate_equal_addresses_at_the_pal_boundaries(self):
+        windows = cache, title, init = (0x80142384, 0x8014BB80, 0x80158AB8)
+        for banks, start, end in ((("MENU", "MOVIE"), cache, title), (("TITLE", "TRAIN"), title, init)):
+            loads = {pal.overlay_link.load_address(tag, start, end - start, windows=windows) for tag in banks}
+            self.assertEqual(len(loads), 2)
+            with self.assertRaisesRegex(ValueError, "outside"):
+                pal.overlay_link.load_address(banks[0], start, end - start + 4, windows=windows)
+
     def test_only_reviewed_title_callers_can_import_movie_card_code(self):
         provider = unit("MemCardStart", 4)
         caller = unit("iTitleStart", 8, {"func_80143A40": 4})

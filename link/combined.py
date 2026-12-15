@@ -895,7 +895,7 @@ def plain_export(directory, index, row, code):
     return prepare(row, path, {".text": row}, path, 0)
 
 
-def translated_export(directory, index, row, asm, tag=None):
+def translated_export(directory, index, row, asm, tag=None, *, gp=GP):
     text, bindings = asm
     parts = {".text": row}
     if tag is not None:
@@ -904,7 +904,7 @@ def translated_export(directory, index, row, asm, tag=None):
         text += '.section .rodata,"a",@progbits\n.byte ' + ",".join(map(str, tag)) + "\n"
     path = directory / f"sdk{index}.o"
     assemble_sdk(text, path)
-    return prepare(dict(row, linker_symbols=bindings), path, parts, path, 0)
+    return prepare(dict(row, linker_symbols=bindings), path, parts, path, 0, gp=gp)
 
 
 def movie_card_refs(module, obj, definitions, *, shift=0):

@@ -36,11 +36,11 @@ def segments(raw):
     return loads
 
 
-def collect(loads, expected, tags):
+def collect(loads, expected, tags, *, windows=None):
     banks = defaultdict(list)
     for section, (owner, (address, size, digest)) in expected.items():
         tag = tags[owner]
-        load = address if tag in ("MAIN", "INIT") else load_address(tag, address, size)
+        load = address if tag in ("MAIN", "INIT") else load_address(tag, address, size, windows=windows)
         if load not in loads:
             raise ValueError(f"Missing segment for {tag} {section}")
         addr, memory, data, flags = loads.pop(load)

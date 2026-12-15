@@ -145,10 +145,12 @@ python3 link/english_pal.py --build pal-e-1.1
 Omit `--build` to run both in order. `--images` selects another directory
 for the four BINs. Each run reads both discs, checks every module copy,
 and writes private ELFs, maps and `audit.json` under
-`local/build/english-link/<version>/`. MAIN and INIT link together. Each
-other bank imports the actual objects it needs from that link. TITLE can
-also use reviewed MOVIE functions and fields when all their dependencies link. A module
-that uses a different GP cannot import GP-relative resident code.
+`local/build/english-link/<version>/`. In addition to the bank-local links,
+`shared/closed.elf` links MAIN, INIT, MENU, MOVIE, TITLE and 22 mission
+banks together. Overlays keep their execution addresses but have separate
+physical load ranges. The linker checks each load segment, the startup
+calls and all 43 INIT callback slots against the selected banks. A module
+that uses a different GP cannot import GP-relative resident code directly.
 
 Only complete allocations in verified ELFs count. The linker packs
 adjacent inputs, checks each output address and byte, and leaves callers
@@ -159,28 +161,30 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 2,431 / 3,133 | 620,568 / 834,916 | 112,056 / 287,696 | 110,510 / 128,850 |
-| English v1.1 | 2,432 / 3,134 | 620,568 / 834,916 | 112,132 / 287,772 | 110,510 / 128,850 |
+| English v1.0 | 3,038 / 3,133 | 834,916 / 834,916 | 212,528 / 287,696 | 127,722 / 128,850 |
+| English v1.1 | 3,039 / 3,134 | 834,916 / 834,916 | 212,604 / 287,772 | 127,722 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 95,458 MAIN and 15,052 overlay data bytes. As in the US bank
-audit, the overlay figure includes four data-only links with a single
-object (1,672 bytes). All linked functions belong to multi-object ELFs.
+verify 106,582 MAIN and 21,140 overlay data bytes. Only the SCEN and
+SNKF data objects (1,664 bytes) rely on single-object links. All linked
+functions belong to multi-object ELFs. Three eight-byte SDK tags and the
+1,104-byte MENU read-only allocation remain uncredited.
 `DrawSync` and `CdControl` link with their interrupt callbacks and the
 complete GPU and CD driver tables. Independently compiled fragments of
 blocked data objects can supply dependencies, but only complete tracked
-allocations count. MAIN links 225 of 227 SDK functions; the two startup
-exports remain outside the subset. MOVIE links all 48 SDK functions,
+allocations count. MAIN links all 2,356 functions, including 227 SDK
+functions and the `SysPostMessage` cycle. MOVIE links all 48 SDK functions,
 including its own `MemCardCallback` rather than MAIN's. The VLC routines
 link to their compiled table and saved registers. `MoviePlayNextFrame`
-still needs `SysStopMovie` from MAIN. The linker checks
+now links to `SysStopMovie` in MAIN. The linker checks
 all 192 bytes of `ParticleUpdateGlass` but counts only 96 as code. The two
 TITLE border tables use the English `iTitleStart` clear size (`0x510`
 instead of `0x570`). TITLE starts `0x97fc` bytes after the cache base;
 the transfer size rounds up to `0x9800`. Archive boundaries provide
 loader symbols but no data credit. Nine mission overlays and `OBJ_RAIN`
 use compiled storage checked against the local instructions and relocations.
-Neither revision links every bank.
+The 95 remaining functions in each revision are in BNR modules, including
+the four excluded scenery functions.
 
 ## English PAL MAIN data and scripts
 

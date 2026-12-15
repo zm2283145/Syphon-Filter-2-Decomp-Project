@@ -12,15 +12,15 @@ BANKS = ("TITLE", "AIRBASEX", "ARENA1", "COLO", "DISCO", "GARAGE", "SLUMS", "SLU
 WINDOWS = (*BANKS, "MENU", "MOVIE")
 
 
-def load_address(tag, address, size):
+def load_address(tag, address, size, *, windows=None):
     """MENU and MOVIE share the texture cache but have different file bytes."""
     if tag in bnr_banks.IMAGES:
         base = bnr_banks.BASE
         if not base <= address < address + size <= base + 0x10000:
             raise ValueError(f"Section outside {tag}")
         return 0x91000000 + bnr_banks.IMAGES.index(tag) * 0x10000 + address - base
-    start, stop = ((0x80142150, 0x8014B950) if tag in ("MENU", "MOVIE")
-                   else (0x8014B950, 0x80158878))
+    cache, title, init = windows if windows is not None else (0x80142150, 0x8014B950, 0x80158878)
+    start, stop = (cache, title) if tag in ("MENU", "MOVIE") else (title, init)
     if tag not in WINDOWS or not start <= address < address + size <= stop:
         raise ValueError(f"Section outside {tag}")
     return 0x90000000 + WINDOWS.index(tag) * 0x10000 + address - start
@@ -40,7 +40,7 @@ def align_input(path, keys):
     path.write_bytes(data)
 
 
-def link(directory, units, aliases, label, tags):
+def link(directory, units, aliases, label, tags, *, windows=None, gp=c.GP, expressions=c.LOAD_EXPRESSIONS):
     """Keep all real VMAs. Give each overlay a separate LMA interval for its file bytes."""
     if len({u.name for u in units}) != len(units) or len({u.path for u in units}) != len(units):
         raise ValueError("Ambiguous joint object")
@@ -53,7 +53,7 @@ def link(directory, units, aliases, label, tags):
     for bank, group in groups.items():
         if c.layout_overlaps(group):
             raise ValueError(f"{bank}: overlapping retail allocations")
-    lines = [f"_gp = {c.GP:#x};", "ENTRY(__SN_ENTRY_POINT)", "SECTIONS {",
+    lines = [f"_gp = {gp:#x};", "ENTRY(__SN_ENTRY_POINT)", "SECTIONS {",
              ".sn_ctors : { KEEP(*(.ctors .ctors.*)) }",
              'ASSERT(SIZEOF(.sn_ctors) == 0, "Unexpected startup constructors")']
     used = {s for u in units for s in u.references}
@@ -62,18 +62,23 @@ def link(directory, units, aliases, label, tags):
     for u in units:
         if tags[u.name] in (*WINDOWS, *bnr_banks.MODULES):
             align_input(u.path, u.parts)
-    for address, key, name, u in sorted((part[0], k, u.name, u) for u in units for k, part in u.parts.items()):
+    spans = [(part[0], k, u.name, u) for u in units for k, part in u.parts.items()]
+    order = (lambda span: (tags[span[2]], span[0])) if windows else None
+    previous = None
+    for address, key, name, u in sorted(spans, key=order):
         section = f"{key}.{u.path.stem}"
         expected[section] = (name, u.parts[key])
         tag = tags[name]
+        origin = "." if windows and previous == (tag, address) else hex(address)
+        previous = tag, address + u.parts[key][1]
         if tag in (*WINDOWS, *bnr_banks.MODULES):
-            load = load_address(tag, address, u.parts[key][1])
-            lines.append(f"OVERLAY {address:#x} : AT({load:#x}) {{ {section} {{ {u.path.name}({key}) }} }}")
+            load = load_address(tag, address, u.parts[key][1], windows=windows)
+            lines.append(f"OVERLAY {origin} : AT({load:#x}) {{ {section} {{ {u.path.name}({key}) }} }}")
         else:
-            lines.append(f"{section} {address:#x} : AT({address:#x}) SUBALIGN(1) {{ {u.path.name}({key}) }}")
+            lines.append(f"{section} {origin} : AT({address:#x}) SUBALIGN(1) {{ {u.path.name}({key}) }}")
     for u in units:
         if u.name in ("runtime", "init_runtime"):
-            for symbol, expr in c.LOAD_EXPRESSIONS.items():
+            for symbol, expr in expressions.items():
                 if symbol in u.definitions:
                     lines.append(f"{symbol} = ABSOLUTE({expr});")
                     lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')
