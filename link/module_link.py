@@ -54,7 +54,7 @@ def verify_symbols(path, residents, module):
                 raise ValueError(f"Wrong module function {name}")
 
 
-def link(directory, bank, resident_parts, tags, local, base):
+def link(directory, bank, resident_parts, tags, local, base, *, windows=None):
     """Replay the verified image with identical sections and distinct file offsets."""
     expected = dict(resident_parts)
     inputs = {section: ("fixed.o", section) for section in expected}
@@ -71,15 +71,24 @@ def link(directory, bank, resident_parts, tags, local, base):
             expected[section] = u.name, part
             inputs[section] = u.path.name, key
     lines = [f"_gp = {base:#x};", "ENTRY(__SN_ENTRY_POINT)", "SECTIONS {"]
-    for section, (name, (address, size, _)) in sorted(expected.items(), key=lambda item: item[1][1][0]):
+    def order(item):
+        name, (address, _, _) = item[1]
+        return (owners[name], address) if windows else address
+
+    previous = None
+    for section, (name, (address, size, _)) in sorted(expected.items(), key=order):
         source, key = inputs[section]
         body = f"{{ {source}({key}) }}"
         tag = owners[name]
+        origin = "." if windows and previous == (tag, address) else hex(address)
+        previous = tag, address + size
         if tag in ("MAIN", "INIT"):
-            lines.append(f"{section} {address:#x} : AT({address:#x}) SUBALIGN(1) {body}")
+            lines.append(f"{section} {origin} : AT({address:#x}) SUBALIGN(1) {body}")
         else:
-            load = overlay_link.load_address(tag, address, size)
-            lines.append(f"OVERLAY {address:#x} : AT({load:#x}) {{ {section} {body} }}")
+            load = overlay_link.load_address(tag, address, size, windows=windows)
+            lines.append(f"OVERLAY {origin} : AT({load:#x}) {{ {section} {body} }}")
+    if windows:
+        overlay_link.empty_sections(lines)
     lines.extend(["/DISCARD/ : { *(.got .reginfo .MIPS.abiflags .pdr .mdebug* .comment .gnu.attributes) }", "}"])
     (directory / "module.ld").write_text("\n".join(lines) + "\n")
     with (directory / "module.log").open("w") as log:

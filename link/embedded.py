@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 import json
+import os
 import shutil
 import struct
 import subprocess
@@ -156,8 +157,9 @@ def data_view(directory, row, base, module, owner_offset, size, fields, *, garag
     path = directory / f"{module}_view.o"
     subprocess.run([*combined.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                     "-ffreestanding", "-fno-zero-initialized-in-bss", "-include",
-                    combined.ROOT / row["source_path"], "-c",
-                    combined.ROOT / "link" / ("garage_view.c" if garage else f"bnr_{module}_view.c"), "-o", path], check=True)
+                    os.path.relpath(combined.ROOT / row["source_path"]), "-c",
+                    os.path.relpath(combined.ROOT / "link" / ("garage_view.c" if garage else f"bnr_{module}_view.c")),
+                    "-o", path], check=True)
     elf = combined.read_elf(path)
     section, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
     symbols = {s["name"]: s for s in elf["symbols"] if s["section"] == section and s["binding"]}

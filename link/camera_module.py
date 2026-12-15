@@ -1,8 +1,10 @@
 """Module-local state for the two camera and image BNR entry points."""
 from dataclasses import replace
+import os
 import struct
 import subprocess
 
+import bnr_banks
 import combined as c
 import veh_guard
 
@@ -23,7 +25,7 @@ def storage(directory, tag, fields, image, base):
     path = directory / (name + ".o")
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
                     "-fdata-sections", "-fno-zero-initialized-in-bss", "-D" + tag, "-c",
-                    c.ROOT / "link/camera_module_storage.c", "-o", path], check=True)
+                    os.path.relpath(c.ROOT / "link/camera_module_storage.c"), "-o", path], check=True)
     elf = c.read_elf(path)
     parts, definitions = {}, {}
     for field, (off, size, _) in fields.items():
@@ -39,7 +41,7 @@ def storage(directory, tag, fields, image, base):
     return c.Unit(name, path, parts, definitions, {}, 0)
 
 
-def check_sites(tag, unit, image, fields):
+def check_sites(tag, unit, image, fields, *, pal_shift=None):
     text, rel = veh_guard._text(unit)
     expected = []
     for field, (off, _, sites) in fields.items():
@@ -49,18 +51,21 @@ def check_sites(tag, unit, image, fields):
             veh_guard._words(image, pos, insn << 16 | off)
     if sorted(expected) != sorted(r for r in rel if r[1] == 7):
         raise ValueError("Invalid camera module GP relocations")
+    init = bnr_banks.jal(pal_shift(0x80161828)) if pal_shift else 0x0C05857A
     if tag == "OBJ_SCAM":
         # Two relative BALs to the already linked local routine.
         for pos in (0xB58, 0xB7C):
             expected.append((pos, 10, "OBJ_SCAM_0CC8"))
             veh_guard._words(text, pos, 0x0411FFFF)
             veh_guard._words(image, pos, 0x04110000 | ((0xCC8 - pos - 4) // 4), 0x02402821)
-        veh_guard._words(image, 0xC94, 0x02402021, 0x0C05857A, 0x24050072)
+        veh_guard._words(image, 0xC94, 0x02402021, init, 0x24050072)
         expected.append((0xC98, 4, "InitFunction_08D70"))
     else:
-        veh_guard._words(image, 0x4CC, 0x02402021, 0x0C05857A, 0x2405002F)
-        veh_guard._words(image, 0x4F4, 0x0C05806E, 0x02402021)
-        veh_guard._words(image, 0x510, 0x02E02821, 0x24A50570, 0x0C0063A4, 0)
+        veh_guard._words(image, 0x4CC, 0x02402021, init, 0x2405002F)
+        create = bnr_banks.jal(pal_shift(0x801603F8)) if pal_shift else 0x0C05806E
+        texture = bnr_banks.jal(pal_shift(0x80018EC8)) if pal_shift else 0x0C0063A4
+        veh_guard._words(image, 0x4F4, create, 0x02402021)
+        veh_guard._words(image, 0x510, 0x02E02821, 0x24A50570, texture, 0)
         expected.extend(((0x4D0, 4, "InitFunction_08D70"), (0x4F4, 4, "IMAGEObjInit"),
                          (0x518, 4, "EGSDisplayGetGMDTextureInfo")))
     names = {n for _, _, n in expected}
@@ -72,13 +77,16 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
     bank = report["file"]
     tag = bank[4:-4]
     level, size, descriptor, fields = BANKS[bank]
+    pal = witnesses.get("pal_shift")
+    if pal:
+        descriptor = pal(descriptor + 0xC4)
     image, = images
     site, = report["bnr_placements"]
     world, = [r for r in witnesses["levels"] if r["bank"] == level and r["fog"] == site["fog"]]
     if (base != 0x80180000 or len(image) != size or report["placements"] != 1
             or c.digest(image) != report["retail_sha256"]
             or (world["disc"], world["fog"]) != (site["disc"], site["fog"])
-            or (site["disc"], site["fog"]) != (3, f"FOG/{level}.FOG")):
+            or (site["disc"], site["fog"]) != (2 if pal else 3, f"FOG/{level}.FOG")):
         raise ValueError("Unexpected camera module placement")
     table = shared["MAIN"]["MainRdata_80108AF0"]
     off = descriptor - table.parts[".rodata"][0]
@@ -90,7 +98,7 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
     root, = [u for u in local if u.name == tag + "_0000"]
     if root.definitions != {root.name: base} or root.parts[".text"][0] != base:
         raise ValueError("Invalid camera module entry")
-    check_sites(tag, root, image, fields)
+    check_sites(tag, root, image, fields, pal_shift=pal)
     tail = storage(directory, tag, fields, image, base)
     changes = {"gPathData_80114010": "gObjPathScaleVector"}
     if tag == "OBJ_SCAM":

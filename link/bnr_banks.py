@@ -37,11 +37,17 @@ MODULES = tuple(f"BNR/OBJ_{name}.BNR" for name in (
 IMAGES = (*MODULES, "BNR/OBJ_FNPC.BNR", "BNR/OBJ_SNKF.BNR", "BNR/OBJ_IMAG.BNR", "BNR/OBJ_RAIN.BNR", "BNR/OBJ_SNOW.BNR")
 
 
+def jal(address):
+    if address & 3 or not 0x80000000 <= address < 0x90000000:
+        raise ValueError("Invalid module call address")
+    return 0x0C000000 | ((address >> 2) & 0x3ffffff)
+
+
 def verify_call(unit, symbol, provider, retail, *, extra=None):
     pos, name = INIT_CALLS[unit.name] if extra is None else extra
     target = unit.references[symbol]
     start, width, _ = unit.parts[".text"]
-    expected = struct.pack("<I", 0x0C000000 | ((target >> 2) & 0x3FFFFFF))
+    expected = struct.pack("<I", jal(target))
     if (provider.name != name or provider.parts[".text"][0] != target
             or provider.definitions[name] != target or target & 3 or start != BASE
             or pos + 4 > width or not retail.images or any(

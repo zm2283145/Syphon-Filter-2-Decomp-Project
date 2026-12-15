@@ -42,6 +42,7 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
     image, = images
     source = {u.name: u for u in local}
     timer = "SysExeTickQueueTimer"
+    pal = witnesses.get("pal_shift")
     if label == "OBJ_ELEF":
         names = {"OBJ_ELEF_0000", "OBJ_ELEF_0594"}
         init = dest = "ELEVATORObjInit"
@@ -52,7 +53,8 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
     elif label == "OBJ_SNKF":
         names = set(source)
         init, dest, call = "sf_func_801617A0", "SNEAKFAILObjInit", 0x1AC
-        placements = {(1, n) for n in ("AIRBASE", "AIRBASEX", "BRIDGE", "HWAY")} | {(3, "GULAG"), (3, "LABS1")}
+        placements = {(1, n) for n in ("AIRBASE", "AIRBASEX", "BRIDGE", "HWAY")} | {
+            (2 if pal else 3, n) for n in ("GULAG", "LABS1")}
         sites = {0x290: ("OBJ_SNKF_01C4", 0x1C4, timer, 0x294),
                  0x394: ("OBJ_SNKF_D_04B0", 0x4B0, "InterfaceMessage", 0x398)}
         changes = {"D_8011F5BC": "gLevelAlerted", "D_8011F62C": "gSneakFailObjID",
@@ -64,8 +66,9 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
                 or source["Obj_SnkfData_0048C"].definitions["D_000004B0"] != base + 0x4B0
                 or image[0x4B0:].find(b"\0") != 42):
             raise ValueError("Unexpected SNKF item or message layout")
+        item = pal(0x8012F868) if pal else 0x8012F634
         guard._words(image, 0x3F8, 0x000510C0, 0x00451021, 0x00021080, 0xAFBF0024, 0xAFB00020,
-                     0x3C018013, 0x00220821, 0x8C22F634, 0, 0x00021182, 0x30420001)
+                     0x3C018013, 0x00220821, 0x8C220000 | (item & 0xffff), 0, 0x00021182, 0x30420001)
     else:
         raise ValueError("Unsupported timer module")
     actual = {(r["disc"], r["fog"]) for r in report["bnr_placements"]}

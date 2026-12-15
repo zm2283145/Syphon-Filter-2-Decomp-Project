@@ -1,5 +1,6 @@
 """Module-relative weather vectors and the uncredited RAIN transform copy."""
 from dataclasses import replace
+import os
 import subprocess
 
 import bnr_storage
@@ -37,7 +38,7 @@ def storage(directory, bank, original, image, base):
     path = directory / "weather.o"
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
                     "-fdata-sections", "-fno-zero-initialized-in-bss", "-D" + tag, "-c",
-                    c.ROOT / "link/weather_storage.c", "-o", path], check=True)
+                    os.path.relpath(c.ROOT / "link/weather_storage.c"), "-o", path], check=True)
     elf = c.read_elf(path)
     _, vectors, start, length, offsets, fields = LAYOUT[bank]
     prior, = [s["data"] for s in c.read_elf(original.path)["sections"] if s["name"] == ".data"]

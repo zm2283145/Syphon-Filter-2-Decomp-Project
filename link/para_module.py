@@ -1,8 +1,10 @@
 """Link PARA with its actual controller, physics and vector providers."""
 from dataclasses import replace
+import os
 import struct
 import subprocess
 
+import bnr_banks
 import combined as c
 import embedded
 from veh_guard import _text, _words
@@ -26,7 +28,7 @@ NAMES = {"D_80120900": "scrimViewSlot", "D_8011F59C": "gameObjectsModelInfo",
 def storage(directory, original, image, base):
     path = directory / "para_vectors.o"
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
-                    "-c", c.ROOT / "link/para_vectors.c", "-o", path], check=True)
+                    "-c", os.path.relpath(c.ROOT / "link/para_vectors.c"), "-o", path], check=True)
     elf = c.read_elf(path)
     index, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
     data = elf["sections"][index]["data"]
@@ -43,7 +45,7 @@ def storage(directory, original, image, base):
                   {k: addr for k, (addr, _) in fields.items()}, {}, 0)
 
 
-def check_sites(source, image, base):
+def check_sites(source, image, base, *, constructor=0x8015BB50):
     sites, calls = {}, set()
     for name in ROOTS | SUPPORT:
         unit = source[name]
@@ -61,11 +63,11 @@ def check_sites(source, image, base):
                 _words(image, pos - 4, move, operand)
                 sites[pos] = sym
             if sym == "sf_func_8015BB50":
-                if kind != 4 or unit.references[sym] != 0x8015BB50:
+                if kind != 4 or unit.references[sym] != constructor:
                     raise ValueError("Invalid PARA level constructor")
                 calls.add(pos)
                 _words(code, offset, 0x0C000000)
-                _words(image, pos, 0x0C056ED4, 0xA2000026)
+                _words(image, pos, bnr_banks.jal(constructor), 0xA2000026)
     if sites.keys() != VECTORS.keys() or calls != {0x174, 0x233C}:
         raise ValueError("Missing PARA call or vector")
     # TargetUp loads the final two words too, despite the tracked boundary.
@@ -75,16 +77,18 @@ def check_sites(source, image, base):
 
 def qualify(directory, local, images, base, shared, *, witnesses, report):
     image, = images
+    pal = witnesses.get("pal_shift")
+    prior = SUPPORT - {"OBJ_PARA_20F4"} if pal else SUPPORT
     placements = sorted((r["disc"], r["fog"]) for r in report["bnr_placements"])
     if (base != 0x80180000 or report["file"] != FILE or report["placements"] != 2
             or placements != [(1, "FOG/COLO.FOG"), (1, "FOG/WRECK.FOG")]
             or sorted((r["disc"], r["fog"]) for r in witnesses["levels"]
                       if r["fog"] in {p[1] for p in placements}) != placements
             or len(image) != 0x2AB0 or c.digest(image) != report["retail_sha256"]
-            or not SUPPORT <= set(report["closed_objects"])):
+            or not prior <= set(report["closed_objects"])):
         raise ValueError("Unexpected PARA image inventory")
     source = {u.name: u for u in local}
-    check_sites(source, image, base)
+    check_sites(source, image, base, constructor=pal(0x8015BD90) if pal else 0x8015BB50)
     result = [storage(directory, source[embedded.PARA_DATA], image, base)]
     for name in sorted(ROOTS | SUPPORT):
         u = source[name]

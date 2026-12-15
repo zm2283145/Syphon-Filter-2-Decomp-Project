@@ -1,5 +1,6 @@
 """Prove the VEH and HELI callback and data reads relative to the loaded bank."""
 from dataclasses import replace
+import os
 import struct
 import subprocess
 
@@ -49,7 +50,7 @@ def storage(directory, bank, units, image, base):
         fields = {"OBJ_HELI_D_2010": (0, 32)}
     path = directory / (name + ".o")
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
-                    "-c", c.ROOT / "link" / (name + ".c"), "-o", path], check=True)
+                    "-c", os.path.relpath(c.ROOT / "link" / (name + ".c")), "-o", path], check=True)
     elf = c.read_elf(path)
     index, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
     data = elf["sections"][index]["data"]
@@ -107,13 +108,17 @@ def check_sites(bank, units, image, base):
 def qualify(directory, local, images, base, shared, *, witnesses, report):
     bank = report["file"]
     image, = images
-    placements = sorted((disc, "FOG/" + name + ".FOG")
+    pal = witnesses.get("pal_shift")
+    placements = sorted((2 if pal and disc == 3 else disc, "FOG/" + name + ".FOG")
                         for disc, names in PLACEMENTS[bank].items() for name in names)
+    prior = SUPPORT[bank]
+    if pal and bank == VEH:
+        prior = prior - {"OBJ_VEH_1308", "OBJ_VEH_1358"}
     if (base != 0x80180000 or report["placements"] != len(placements)
             or sorted((r["disc"], r["fog"]) for r in report["bnr_placements"]) != placements
             or sorted((r["disc"], r["fog"]) for r in witnesses["levels"]
                       if r["fog"] in {p[1] for p in placements}) != placements
-            or not SUPPORT[bank] <= set(report["closed_objects"])):
+            or not prior <= set(report["closed_objects"])):
         raise ValueError(f"Incorrect {bank} inventory")
     units = {u.name: u for u in local}
     check_sites(bank, units, image, base)

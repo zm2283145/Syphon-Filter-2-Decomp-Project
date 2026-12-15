@@ -1,8 +1,10 @@
 """FNPC dispatch, with a module-relative tail and one dormant multiplayer call."""
 from dataclasses import replace
+import os
 import struct
 import subprocess
 
+import bnr_banks
 import combined as c
 import mission_calls
 import veh_guard
@@ -22,7 +24,7 @@ SITES = {
 def storage(directory, images, base):
     path = directory / "fnpc_storage.o"
     subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
-                    "-fno-zero-initialized-in-bss", "-c", c.ROOT / "link/fnpc_storage.c", "-o", path],
+                    "-fno-zero-initialized-in-bss", "-c", os.path.relpath(c.ROOT / "link/fnpc_storage.c"), "-o", path],
                    check=True)
     elf = c.read_elf(path)
     index, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
@@ -56,7 +58,7 @@ def check_dispatch(shared, module="OBJ_FNPC"):
                      0, 0x0040B821, 0x02002021, 0x00002821, 0x02203021, 0x0040F809, 0x02403821)
 
 
-def check_sites(unit, images, base):
+def check_sites(unit, images, base, *, pal_shift=None):
     text, rel = veh_guard._text(unit)
     if (len(text) != 0x1BB4 or unit.parts[".text"][0] != base or unit.definitions != {ROOT: base}
             or sorted((p, n) for p, t, n in rel if t == 7) != sorted((p, n) for p, (n, _) in SITES.items())
@@ -76,20 +78,24 @@ def check_sites(unit, images, base):
             raise ValueError(f"Wrong FNPC call sites for {name}")
         for pos in sites:
             veh_guard._words(text, pos, 0x0C000000)
+    flag = pal_shift(0x8011F6F0) if pal_shift else 0x8011F624
     if ((0xCA8, 5, "gMultiPlayerFlag") not in rel or (0xCAC, 6, "gMultiPlayerFlag") not in rel
-            or unit.references["gMultiPlayerFlag"] != 0x8011F624):
+            or unit.references["gMultiPlayerFlag"] != flag):
         raise ValueError("Missing FNPC multiplayer guard")
     for img in images:
-        veh_guard._words(img, 0xCA8, 0x3C028012, 0x9042F624, 0, 0x10400005, 0xAE430004,
-                         0x0C053229, 0, 0x04010008, 0x24040001, 0x000410C0)
-        veh_guard._words(img, 0x19F0, 0x86440002, 0x0C056ED4, 0x00002821)
-        veh_guard._words(img, 0x1A70, 0x86040002, 0x0C056ED4, 0x00002821)
+        sound = bnr_banks.jal(pal_shift(0x8014CAD4)) if pal_shift else 0x0C053229
+        veh_guard._words(img, 0xCA8, 0x3C028012, 0x90420000 | (flag & 0xffff), 0, 0x10400005, 0xAE430004,
+                         sound, 0, 0x04010008, 0x24040001, 0x000410C0)
+        constructor = bnr_banks.jal(pal_shift(0x8015BD90)) if pal_shift else 0x0C056ED4
+        veh_guard._words(img, 0x19F0, 0x86440002, constructor, 0x00002821)
+        veh_guard._words(img, 0x1A70, 0x86040002, constructor, 0x00002821)
 
 
 def qualify(directory, local, images, base, shared, *, witnesses, report):
     levels = witnesses["levels"]
     mission_calls.check_selection(levels)
-    sites = [(1, "FOG/HWAY.FOG"), (3, "FOG/GULAG2.FOG")]
+    pal = witnesses.get("pal_shift")
+    sites = [(1, "FOG/HWAY.FOG"), (2 if pal else 3, "FOG/GULAG2.FOG")]
     if (base != 0x80180000 or len(images) != 1 or report["placements"] != 2
             or report["file"] != "BNR/OBJ_FNPC.BNR"
             or any(len(img) != 0x2288 or c.digest(img) != report["retail_sha256"] for img in images)
@@ -99,14 +105,14 @@ def qualify(directory, local, images, base, shared, *, witnesses, report):
     # Both placements are single-player. The guarded arena JAL is a static
     # import only. Neither level executes a call into its local mission here.
     unit, = local
-    check_sites(unit, images, base)
+    check_sites(unit, images, base, pal_shift=pal)
     tail = storage(directory, images, base)
     changes = {"func_8014C8A4": "MultiPlayerWpnSnd", "gLevData": "D_8011F6E0",
                "gWeaponInfo": "npcItemView", "gPlayer2Info": "sf_gPlayer2Info",
                "sf2_level_index": "gSysInfo"}
     refs = {changes.get(n, n): a for n, a in unit.references.items()}
-    if (len(refs) != len(unit.references) or refs["MultiPlayerWpnSnd"] != 0x8014C8A4
-            or refs["LevelCreateGOBJ"] != 0x8015BB50
+    if (len(refs) != len(unit.references) or refs["MultiPlayerWpnSnd"] != (pal(0x8014CAD4) if pal else 0x8014C8A4)
+            or refs["LevelCreateGOBJ"] != (pal(0x8015BD90) if pal else 0x8015BB50)
             or refs["npcItemView"] != shared["MAIN"]["runtime"].definitions["gWeaponInfo"] + 16):
         raise ValueError("Unexpected FNPC imports")
     for n, v in refs.items():

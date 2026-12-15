@@ -13,9 +13,11 @@ import sys
 import bnr_banks
 import combined as c
 import completion
+import efx_banks
 import embedded
 import menu_bank
 import mission_storage
+import module_link
 import overlay_files
 import overlay_link
 import shared_title
@@ -631,7 +633,8 @@ def level_witnesses(paths, placements, files):
                         or dlf[ovl:ovl + size] != files[file][:size] or fog in levels):
                     raise ValueError(f"Unexpected PAL level image: {fog}")
                 _, placed, _ = dispatch._world(dlf[world:end])
-                levels[fog] = dict(disc=number, fog=fog, bank=Path(file).stem, players=placed.count(0))
+                levels[fog] = dict(disc=number, fog=fog, bank=Path(file).stem, players=placed.count(0),
+                                   class79=placed.count(79))
         finally:
             disc.f.close()
     if len(levels) != 43 or len(missions) != len(levels):
@@ -655,6 +658,107 @@ def level_callbacks(original, units, tags, image, base, main, witnesses):
             raise ValueError(f"Invalid PAL level selection: {fog}")
         levels.append(dict(witness, level=i, init=owner))
     return shared_title.level_table(original, levels, missions, base=base), levels
+
+
+def efx_inputs(out, shared, levels, banks, inputs, shift):
+    report, retail, (source,) = banks[efx_banks.MODULE]
+    sites = {(s["disc"], s["fog"]) for s in report["bnr_placements"]}
+    main = shared[MAIN]
+    init = shared["INIT"]
+    dispatch = main["MainDataDispatchFunctions"].definitions["gDispatchFunctions"]
+    descriptor = main["MainRdata_80108AF0"].definitions["OBJ_EFX_descriptor"]
+    images, base, _, _ = inputs("MainDataDispatchFunctions")
+    runtime = main["runtime"]
+    counter = shift(0x8011F7D8)
+    if (len(sites) != report["placements"] or len(sites) != 12
+            or not sites <= {(r["disc"], r["fog"]) for r in levels}
+            or retail.base != bnr_banks.BASE or c.digest(retail.images[0]) != report["retail_sha256"]
+            or struct.unpack_from("<I", images[0], dispatch - base + 79 * 4)[0] != descriptor
+            or runtime.parts.get(".bss.D_8011F70C") != (counter, 4, None)
+            or runtime.definitions["gSysInfo"] != shift(0x8012B260)):
+        raise ValueError("Invalid PAL EFX dispatch or storage")
+    module_link.fnpc.check_dispatch(shared, "OBJ_EFX")
+    bnr_banks.verify_call(source, "EFFECTSObjInit", init["EFFECTSObjInit"], retail, extra=(0x234, "EFFECTSObjInit"))
+    low = counter & 0xffff
+    accesses = [mission_storage.Access(source.name, efx_banks.COUNTER, offset, (hi, op | low))
+                for hi, op, offsets in ((0x3C028012, 0x8C420000, (0x108, 0x128, 0x180)),
+                                        (0x3C018012, 0xAC220000, (0x138, 0x190)),
+                                        (0x3C018012, 0xAC200000, (0x1A8, 0x22C))) for offset in offsets]
+    mission_storage.verify_accesses(efx_banks.MODULE, retail.images, retail.base, [source],
+                                    {efx_banks.COUNTER: (counter - retail.base, 4)}, accesses)
+    for bank in efx_banks.BANKS:
+        row = levels[bank.level]
+        if ((row["disc"], row["fog"]) != (2, bank.fog) or row["bank"] != bank.name
+                or not row["class79"] or (2, bank.fog) not in sites):
+            raise ValueError(f"Invalid PAL EFX placement: {bank.name}")
+        directory = out / ("OBJ_EFX_" + bank.name)
+        directory.mkdir(exist_ok=True)
+        obj = directory / "efx.o"
+        obj.write_bytes(source.path.read_bytes())
+        images, base, _, _ = inputs(bank.export)
+        support = {bank.export: (shared[bank.name][bank.export], embedded.Retail(images, base))}
+        unit = efx_banks.qualify(replace(source, path=obj), retail.images[0], bank, support, pal_shift=shift)
+        bind_reference(unit, "sf2_level_index", "gSysInfo", runtime.definitions["gSysInfo"])
+        yield directory, unit, bank
+
+
+def module_replays(out, path, parts, selected, tags, banks, levels, gp, windows, inputs, shift):
+    shared = defaultdict(dict)
+    for u in selected:
+        shared[tags[u.name]][u.name] = u
+    module_link.require_gp(path, gp)
+    proofs = {}
+
+    def replay(directory, file, local, domain):
+        _, retail, _ = banks[file]
+        module_link.pack_resident(path, directory / "fixed.o")
+        expected = module_link.link(directory, file, parts, tags, local, domain, windows=windows)
+        output = directory / "module.elf"
+        module_link.require_gp(output, gp, domain)
+        names = {u.name for u in local}
+        owners = tags | dict.fromkeys(names, file)
+        overlay_files.collect(overlay_files.segments(output.read_bytes()), expected, owners, windows=windows)
+        c.verify_sections(output, expected, lambda n: (retail.images, retail.base, None, True)
+                          if n in names else inputs(n))
+        module_link.verify_symbols(output, selected, local)
+        if output.read_bytes()[24:28] != path.read_bytes()[24:28]:
+            raise ValueError("Changed PAL entry during module replay")
+        return output
+
+    for directory, unit, bank in efx_inputs(out, shared, levels, banks, inputs, shift):
+        replay(directory, efx_banks.MODULE, [unit], gp)
+        proofs[directory.name] = dict(linked=[unit.name], blocked=[], dependencies=["SHARED"],
+                                      gp=gp, level=bank.level, export=bank.export)
+    if set(proofs) != {"OBJ_EFX_LABS1", "OBJ_EFX_SLUMS2"}:
+        raise ValueError("Incomplete PAL EFX callback proofs")
+
+    for file, (qualify, roots) in module_link.MODULES.items():
+        report, retail, units = banks[file]
+        directory = out / Path(file).stem
+        directory.mkdir(exist_ok=True)
+        module_link.fnpc.check_dispatch(shared, Path(file).stem)
+        if (retail.base != bnr_banks.BASE or not report["placements"]
+                or c.digest(retail.images[0]) != report["retail_sha256"]):
+            raise ValueError(f"Invalid PAL module: {file}")
+        local = qualify(directory, units, retail.images, retail.base, shared,
+                        witnesses=dict(levels=levels, pal_shift=shift), report=report)
+        known = {u.name: u for u in units}
+        linked = {u.name: u for u in local}
+        if (len(linked) != len(local) or not roots <= linked.keys()
+                or c.layout_overlaps(local + list(shared[file].values()))
+                or any(u.parts != known[n].parts for n, u in linked.items() if ".text" in u.parts)):
+            raise ValueError(f"Incorrect PAL module allocations: {file}")
+        output = replay(directory, file, local, retail.base)
+        if file == module_link.bnr_storage.RAIN:
+            owner = linked[module_link.bnr_storage.OWNER]
+            start, size, _ = owner.parts[".text"]
+            offset = start - retail.base
+            embedded.verify_object(c.read_elf(output), retail.images[0][offset:offset + size],
+                                   section_name=f".text.{owner.path.stem}")
+        proofs[Path(file).stem + "_replay"] = dict(
+            linked=sorted(linked.keys() & known.keys()), blocked=[],
+            dependencies=["SHARED"], gp=retail.base)
+    return proofs
 
 
 def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executables, witnesses, banks,
@@ -695,7 +799,8 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     shared_title.qualify_wind_fog(units, tags)
     shared_title.qualify_missions(units, tags)
     selected, aliases, rejected = shared_title.select(units, tags)
-    imports = bnr_banks.qualify(directory, banks, selected, tags, levels, pal_shift=shift)
+    imports = bnr_banks.qualify(directory, {k: banks[k] for k in bnr_banks.MODULES},
+                                selected, tags, levels, pal_shift=shift)
     names = {u.name for u in selected}
     required = {"SysPostMessage", "SysStopMovie", "MainLoop", "LevelSpecificInit", table.name,
                 "MainDataDispatchFunctions", "MainDataSysTables", "__SN_ENTRY_POINT", *shared_title.MISSION_CALLS}
@@ -718,8 +823,10 @@ def shared_link(out, groups, targets, parents, files, bases, bounds, gp, executa
     edges = shared_title.verify_exports(path, selected, tags, aliases, gp=gp, expressions=expressions)
     if not imports <= {(e["caller"], e["image"], e["export"]) for e in edges}:
         raise ValueError("Missing PAL module import")
-    return selected, dict(linked=sorted(names), blocked=sorted(tags.keys() - names),
-                          dependencies=[], rejected=rejected)
+    proofs = module_replays(out, path, expected, selected, tags, banks, levels, gp, windows, inputs, shift)
+    proofs["SHARED"] = dict(linked=sorted(names), blocked=sorted(tags.keys() - names),
+                            dependencies=[], rejected=rejected)
+    return selected, proofs
 
 
 def run(build, images):
@@ -783,7 +890,10 @@ def link_release(build, images, shift, destination, validate=None):
             title = c.TITLE_VIEWS.get(row["name"])
             if title:
                 view = f"title_{title}_view"
-            if view:
+            if row["name"] == embedded.SCEN_DATA:
+                obj, row = embedded.data_view(out, dict(row, file_offset=row["target_file_offset"]),
+                                              base, "scen", 0x11CC, 60, embedded.SCEN_FIELDS)
+            elif view:
                 obj = out / (view + ".o")
                 includes = [] if view == "localized_text_view" else ["-include", row["source_path"]]
                 subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
@@ -836,6 +946,9 @@ def link_release(build, images, shift, destination, validate=None):
             raise ValueError(f"Unverified zero suffix: {file}")
         bounds[file] = bases[file] + start, bases[file] + stop
     users = [u for units in groups.values() for u in units]
+    scen = "BNR/OBJ_SCEN.BNR"
+    mission_storage.verify_accesses(scen, [files[scen]], bases[scen], groups[scen, bases[scen]],
+                                    embedded.SCEN_FIELDS, [a for a in embedded.SCEN_ACCESSES if a.owner not in LEGACY])
     by_name = {u.name: u for u in users}
     entry = [r for r in regional.sdk_manifest(build)["functions"] if r["module"] == "SNMAIN"]
     startup_fields = startup.declarations(groups[MAIN, gp], executables, bases[MAIN],
@@ -939,17 +1052,25 @@ def link_release(build, images, shift, destination, validate=None):
     placements = mission_matches.placements(inventory, version)
     witnesses = level_witnesses(paths, placements, files)
     banks = {}
-    for file in bnr_banks.MODULES:
+    for file in (*bnr_banks.IMAGES, efx_banks.MODULE):
         sites = [dict(disc=d, fog=f) for (d, f, _), (target, _, _) in placements.items() if target == file]
         digest, = {whole for target, _, whole in placements.values() if target == file}
+        closed = [n for domain in (gp, bases[file]) if (file, domain) in groups
+                  for n in results[f"{Path(file).stem}_{domain:x}"]["linked"]]
         report = dict(file=file, bnr_placements=sites, placements=len(sites), retail_sha256=digest,
-                      closed_objects=results[f"{Path(file).stem}_{gp:x}"]["linked"])
-        banks[file] = report, embedded.Retail((files[file],), bases[file]), groups[file, gp]
-    selected, results["SHARED"] = shared_link(out, groups, targets, by_name, files, bases, bounds, gp,
-                                              executables, witnesses, banks, shift, expressions)
+                      closed_objects=closed)
+        units = groups.get((file, gp), []) + groups.get((file, bases[file]), [])
+        banks[file] = report, embedded.Retail((files[file],), bases[file]), [u for u in units if u.name in rows]
+    selected, proofs = shared_link(out, groups, targets, by_name, files, bases, bounds, gp,
+                                   executables, witnesses, banks, shift, expressions)
+    results.update(proofs)
     covered.update(covered_data(tracked, selected, targets, files, bases))
     linked = {name for group in results.values() for name in group["linked"]}
     deferred -= linked
+    remaining = {r["name"] for r in code} - linked
+    if remaining != LEGACY or linked & LEGACY or set(covered) != {r["name"] for r in tracked}:
+        raise ValueError(f"Incomplete PAL linkage: functions {remaining ^ LEGACY}, "
+                         f"data {set(covered) ^ {r['name'] for r in tracked}}")
     totals = {}
     for scope in (MAIN, "overlays"):
         functions = [r for r in code if r["name"] in linked and (bank(r) == MAIN) == (scope == MAIN)]

@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace
 import struct
 
+import bnr_banks
 import combined
 from extract_mission_overlays import fog_entry
 
@@ -101,17 +102,19 @@ def verify_fog(bank, fog):
     return count
 
 
-def qualify(unit, image, bank, support):
+def qualify(unit, image, bank, support, *, pal_shift=None):
     provider, retail = support[bank.export]
     address, length, _ = provider.parts[".text"]
-    if (provider.definitions.get(bank.export) != SLOT or address != SLOT
-            or retail.base + 0x28 != SLOT or not length):
+    slot = pal_shift(0x8014BBA8) if pal_shift else SLOT
+    level = pal_shift(0x8012B260) if pal_shift else 0x8012B02C
+    if (provider.definitions.get(bank.export) != slot or address != slot
+            or retail.base + 0x28 != slot or not length):
         raise ValueError(f"{bank.name}: expected its verified EFX callback body")
     # Both JALs encode the resident slot. Only the matching level's branch can reach it.
     guards = {
-        0x1D8: 0x24020010, 0x1DC: 0x3C118013, 0x1E0: 0x2631B02C,
-        0x1E4: 0x86230000, 0x1EC: 0x14620005, 0x1F4: 0x0C052E5E,
-        0x1FC: 0x86230000, 0x200: 0x24020013, 0x204: 0x1462000D, 0x20C: 0x0C052E5E,
+        0x1D8: 0x24020010, 0x1DC: 0x3C118013, 0x1E0: 0x26310000 | (level & 0xffff),
+        0x1E4: 0x86230000, 0x1EC: 0x14620005, 0x1F4: bnr_banks.jal(slot),
+        0x1FC: 0x86230000, 0x200: 0x24020013, 0x204: 0x1462000D, 0x20C: bnr_banks.jal(slot),
     }
     if any(struct.unpack_from("<I", image, pos)[0] != word for pos, word in guards.items()):
         raise ValueError("OBJ_EFX: changed mission call guards")
@@ -122,9 +125,9 @@ def qualify(unit, image, bank, support):
     expected = {(0x1DC, 5, "sf2_level_index"), (0x1E0, 6, "sf2_level_index")}
     expected.update((row.call, 4, IMPORT) for row in BANKS)
     if (not expected <= actual or {pos for pos, _, name in actual if name == IMPORT} !=
-            {row.call for row in BANKS} or unit.references.get(IMPORT) != SLOT
-            or unit.references.get("sf2_level_index") != 0x8012B02C):
+            {row.call for row in BANKS} or unit.references.get(IMPORT) != slot
+            or unit.references.get("sf2_level_index") != level):
         raise ValueError("OBJ_EFX: missing live mission or level-index relocation")
     combined.rename_symbols(unit.path, {IMPORT: bank.export})
     refs = {name: addr for name, addr in unit.references.items() if name != IMPORT}
-    return replace(unit, references=refs | {bank.export: SLOT})
+    return replace(unit, references=refs | {bank.export: slot})

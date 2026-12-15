@@ -12,6 +12,12 @@ import shared_title
 
 
 class BnrLinks(unittest.TestCase):
+    def test_module_call_rejects_an_alias_outside_the_jal_region(self):
+        self.assertEqual(b.jal(0x8015BD90), 0x0C056F64)
+        for address in (0x9015BD90, 0x8015BD91):
+            with self.assertRaisesRegex(ValueError, "module call address"):
+                b.jal(address)
+
     def test_distinct_load_ranges_for_the_same_module_origin(self):
         starts = [overlay_link.load_address(key, b.BASE, 0x10000) for key in b.MODULES]
         self.assertEqual(len(set(starts)), len(b.MODULES))

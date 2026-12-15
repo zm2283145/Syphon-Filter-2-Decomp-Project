@@ -14,11 +14,12 @@ WINDOWS = (*BANKS, "MENU", "MOVIE")
 
 def load_address(tag, address, size, *, windows=None):
     """MENU and MOVIE share the texture cache but have different file bytes."""
-    if tag in bnr_banks.IMAGES:
+    images = (*bnr_banks.IMAGES, "BNR/OBJ_EFX.BNR") if windows else bnr_banks.IMAGES
+    if tag in images:
         base = bnr_banks.BASE
         if not base <= address < address + size <= base + 0x10000:
             raise ValueError(f"Section outside {tag}")
-        return 0x91000000 + bnr_banks.IMAGES.index(tag) * 0x10000 + address - base
+        return 0x91000000 + images.index(tag) * 0x10000 + address - base
     cache, title, init = windows if windows is not None else (0x80142150, 0x8014B950, 0x80158878)
     start, stop = (cache, title) if tag in ("MENU", "MOVIE") else (title, init)
     if tag not in WINDOWS or not start <= address < address + size <= stop:
@@ -38,6 +39,13 @@ def align_input(path, keys):
         if section["name"] in keys:
             struct.pack_into("<I", data, start + step * index + 32, 1)
     path.write_bytes(data)
+
+
+def empty_sections(lines):
+    # Empty orphan sections can align the previous segment past the next VMA.
+    for section in (".text", ".data", ".rodata", ".bss"):
+        lines.append(f".remaining{section} : SUBALIGN(1) {{ *({section} .remaining{section}) }}")
+        lines.append(f'ASSERT(SIZEOF(.remaining{section}) == 0, "Unexpected {section} input")')
 
 
 def link(directory, units, aliases, label, tags, *, windows=None, gp=c.GP, expressions=c.LOAD_EXPRESSIONS):
@@ -82,11 +90,7 @@ def link(directory, units, aliases, label, tags, *, windows=None, gp=c.GP, expre
                 if symbol in u.definitions:
                     lines.append(f"{symbol} = ABSOLUTE({expr});")
                     lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')
-    # Empty orphan sections can align the previous segment past the next VMA.
-    # Place them last and reject any bytes outside the selected allocations.
-    for section in (".text", ".data", ".rodata", ".bss"):
-        lines.append(f".remaining{section} : SUBALIGN(1) {{ *({section}) }}")
-        lines.append(f'ASSERT(SIZEOF(.remaining{section}) == 0, "Unexpected {section} input")')
+    empty_sections(lines)
     lines.extend(["/DISCARD/ : { *(.got .reginfo .MIPS.abiflags .pdr .mdebug* .comment .gnu.attributes) }", "}"])
     (directory / f"{label}.ld").write_text("\n".join(lines) + "\n")
     cmd = [*c.LD, "-EL", "-T", f"{label}.ld", "-Map", f"{label}.map",
