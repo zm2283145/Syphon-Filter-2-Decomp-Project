@@ -55,13 +55,16 @@ SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
     return request;
 }
 
+/* Run the client's callback before publishing the texture-cache name.
+ * The callback can change the context, so read it again afterwards. */
 void DataStreamCallback(SfStreamRequestView *request)
 {
+    enum { TEXTURE_TAG = 0xff };
     uint32_t context;
     if (request->completion != 0)
         ((void (*)(uint32_t))(uintptr_t)request->completion)(request->context);
     context = request->context;
-    if ((context >> 24) == 255)
+    if ((context >> 24) == TEXTURE_TAG)
         tcOverlay = (uint8_t)context;
 }
 
@@ -76,19 +79,22 @@ SfStreamRequestView *DataStream(SfAddress destination, uint32_t sector,
     return request;
 }
 
+/* The CD transfers whole sectors. The final sector must fit too. */
 int32_t StreamOverlay(const char *name, SfAddress destination, uint32_t capacity,
                       uint32_t context, SfAddress completion)
 {
     SfCdFileInfo entry;
-    uint32_t rounded;
+    enum { SECTOR_SHIFT = 11, SECTOR_BYTES = 1 << SECTOR_SHIFT };
+    uint32_t transferBytes;
+
     if (EGSFileSearchCD(&entry, name) == 0)
         return 0;
-    rounded = entry.size;
-    rounded = ((rounded + 2047u) >> 11) << 11;
-    if (capacity < rounded)
+    transferBytes = entry.size;
+    transferBytes = ((transferBytes + SECTOR_BYTES - 1u) >> SECTOR_SHIFT) << SECTOR_SHIFT;
+    if (capacity < transferBytes)
         return 0;
-    DataStream(destination, (uint32_t)CdPosToInt((const uint8_t *)&entry),
-               rounded >> 11, context, completion);
+    DataStream(destination, (uint32_t)CdPosToInt(entry.location.byte),
+               transferBytes / SECTOR_BYTES, context, completion);
     return 1;
 }
 

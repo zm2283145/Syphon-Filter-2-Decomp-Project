@@ -517,41 +517,42 @@ void SysCopyMsgQueue(uint8_t *input, uint8_t *output)
 
 /* Claude MAIN matcher round 6. */
 
-/* SysLoadData: loads a data file: when a load hog is open and no size is given it first tries SysLoadFromLoadHog; otherwise up to six tries copy the name, open it as given, from the common-path format or the current level directory, allocate a buffer of the file size when none is supplied (a negative size is a minimum), read the file and close it. Returns the size read, or 0 after six failures. Ported from the SF1 decomp (SysLoadData, counterpart_matches.c) with SF2's load-hog shortcut and file API */
-int32_t SysLoadData(const char *name, void **buf, int32_t size)
+/* Ported from SF1's SysLoadData (counterpart_matches.c) with SF2's archive
+ * lookup and file API. Positive sizes use the caller's buffer. Zero loads
+ * the whole file; a negative size sets a minimum allocation and read length.
+ * Success returns the requested length, not the CD driver's byte count. */
+int32_t SysLoadData(char *name, void **buffer, int32_t size)
 {
-    extern const char D_80109058[16];
-    extern const char D_80109068[12];
+    enum { CD_ATTEMPTS = 6 };
+    extern const char commonPath[16] __asm__("D_80109058");
+    extern const char levelPath[12] __asm__("D_80109068");
     extern char *gLevelNames[];
     extern uint16_t gSysInfo[];
-    extern SfAddress gLoadHogFile;
-    extern int32_t SysLoadFromLoadHog(const char *name, void **buf, int32_t flag);
-#define SF_SLD_SPRINTF1(out, format, a) sprintf(out, format, a)
-#define SF_SLD_SPRINTF2(out, format, a, b) sprintf(out, format, a, b)
+    extern SfHog *gLoadHogFile;
+    extern int SysLoadFromLoadHog(char *, SfAddress *, unsigned char);
     char path[56];
     SfAddress file;
-    uint32_t len;
-    uint32_t nread;
-    int32_t err;
-    int32_t tries;
+    uint32_t readSize;
+    uint32_t bytesRead;
+    int32_t readError;
+    int32_t attempts = 0;
 
-    tries = 0;
     if (gLoadHogFile != 0 && size == 0) {
-        int32_t loaded = SysLoadFromLoadHog(name, buf, 1);
+        int32_t loaded = SysLoadFromLoadHog(name, (SfAddress *)buffer, 1);
 
         if (loaded != 0) {
             return loaded;
         }
     }
 retry:
-    if (tries++ >= 6) {
+    if (attempts++ >= CD_ATTEMPTS) {
         return 0;
     }
     strcpy(path, name);
     if (EGSFileOpen(path, &file) != 0) {
-        SF_SLD_SPRINTF1(path, D_80109058, name);
+        sprintf(path, commonPath, name);
         if (EGSFileOpen(path, &file) != 0) {
-            SF_SLD_SPRINTF2(path, D_80109068, gLevelNames[(int16_t)gSysInfo[0]], name);
+            sprintf(path, levelPath, gLevelNames[(int16_t)gSysInfo[0]], name);
             if (EGSFileOpen(path, &file) != 0) {
                 SysIsPaused();
                 goto retry;
@@ -559,55 +560,56 @@ retry:
         }
     }
     if (size < 0) {
-        EGSFileGetBufferSize((const uint8_t *)(uintptr_t)file, &len);
-        if (len < (uint32_t)(size < 0 ? -size : size)) {
-            len = size < 0 ? -size : size;
-        }
-        *buf = (void *)EGSMemMalloc(len);
+        uint32_t minimum;
+        EGSFileGetBufferSize((const uint8_t *)(uintptr_t)file, &readSize);
+        minimum = size < 0 ? -size : size;
+        if (readSize < minimum)
+            readSize = minimum;
+        *buffer = (void *)EGSMemMalloc(readSize);
     } else if (size != 0) {
-        len = size;
+        readSize = size;
     } else {
-        EGSFileGetBufferSize((const uint8_t *)(uintptr_t)file, &len);
-        *buf = (void *)EGSMemMalloc(len);
+        EGSFileGetBufferSize((const uint8_t *)(uintptr_t)file, &readSize);
+        *buffer = (void *)EGSMemMalloc(readSize);
     }
-    if (*buf == 0) {
+    if (*buffer == 0) {
         EGSFileClose(&file);
         goto retry;
     }
-    err = EGSFileRead((SfFileSlot *)(uintptr_t)file, *buf, len, &nread);
+    readError = EGSFileRead((SfFileSlot *)(uintptr_t)file, *buffer, readSize, &bytesRead);
     EGSFileClose(&file);
-    if (err != 0) {
-        *buf = 0;
+    if (readError != 0) {
+        *buffer = 0;
         goto retry;
     }
-    return len;
-#undef SF_SLD_SPRINTF1
-#undef SF_SLD_SPRINTF2
+    return readSize;
 }
 
-/* SysStreamTextureCacheOverlay: SYPHON.MAP name. Streams \BIN\<name>;1 into the texture-cache overlay area
- * (_SN_OVL_tcache_org, _SN_OVL_tcache_size bytes: the MAP's overlay linker symbols) unless that overlay is already
- * loaded (tcOverlay), in which case the callback runs at once. The cached name is cleared until the stream completes
- * (first character zeroed, the rest copied). Ported from the SF3 match. */
+/* Prototype MAP name, ported from SF3. On a cache hit the callback runs
+ * immediately. Otherwise DataStreamCallback restores the first character
+ * from the stream context so a pending load cannot look like a cache hit. */
 void SysStreamTextureCacheOverlay(const char *name, SfAddress callback)
 {
-    extern char tcOverlay_l[] __asm__("tcOverlay");
+    const uint32_t textureTag = 0xff000000u;
+    extern char cachedName[] __asm__("tcOverlay");
     extern char _SN_OVL_tcache_org[];
     extern char _SN_OVL_tcache_size[];
     char path[56];
 
     DrawSync(0);
     sprintf(path, "\\BIN\\%s;1", name);
-    if (!strcmp(name, tcOverlay_l)) {
+    if (!strcmp(name, cachedName)) {
         ((void (*)(int))callback)(0);
         return;
     }
-    StreamOverlay(path, (SfAddress)_SN_OVL_tcache_org, (uint32_t)_SN_OVL_tcache_size, (uint8_t)name[0] | 0xFF000000,
-                  callback);
-    strcpy(tcOverlay_l + 1, name + 1);
-    tcOverlay_l[0] = 0;
+    StreamOverlay(path, (SfAddress)_SN_OVL_tcache_org, (uint32_t)_SN_OVL_tcache_size,
+                  (uint8_t)name[0] | textureTag, callback);
+    strcpy(cachedName + 1, name + 1);
+    cachedName[0] = '\0';
 }
 
+/* Unlike the streaming path, retail records the requested name even
+ * when SysLoadOverlay returns zero. A null name invalidates the cache. */
 void SysLoadTextureCacheOverlay(char *name, uint32_t flags)
 {
     if (!name) {
@@ -618,28 +620,32 @@ void SysLoadTextureCacheOverlay(char *name, uint32_t flags)
     }
 }
 
-int SysLoadFromLoadHog(char *path, SfAddress *dest, unsigned char alloc)
+/* Search by basename. Stripping the CD version suffix changes the caller's
+ * path even on a miss. Without allocation, destination is the buffer itself. */
+int SysLoadFromLoadHog(char *path, SfAddress *destination, unsigned char allocate)
 {
     extern SfHog *gLoadHogFile;
     SfHog *hog = gLoadHogFile;
-    char *p;
-    char *name = path;
-    int id;
+    char *separator;
+    char *basename = path;
+    int blockId;
     uint32_t size;
     SfAddress block;
-    p = strrchr(name, '\\');
-    if (p)
-        name = p + 1;
-    p = strrchr(name, ';');
-    if (p)
-        *p = 0;
-    id = EGSHogGetIdByName(hog, name);
-    if (id >= 0) {
-        EGSHogGetBlockSize(hog, id, &size);
-        EGSHogGetBlock(hog, id, &block);
-        if (alloc)
-            *dest = EGSMemMalloc(size);
-        EGSMiscMemcpy(alloc ? (void *)*dest : (void *)dest, (void *)block, (int)size >> 2);
+
+    separator = strrchr(basename, '\\');
+    if (separator)
+        basename = separator + 1;
+    separator = strrchr(basename, ';');
+    if (separator)
+        *separator = '\0';
+    blockId = EGSHogGetIdByName(hog, basename);
+    if (blockId >= 0) {
+        EGSHogGetBlockSize(hog, blockId, &size);
+        EGSHogGetBlock(hog, blockId, &block);
+        if (allocate)
+            *destination = EGSMemMalloc(size);
+        EGSMiscMemcpy(allocate ? (void *)*destination : (void *)destination,
+                      (void *)block, (int)size >> 2);
         return size;
     }
     return 0;
