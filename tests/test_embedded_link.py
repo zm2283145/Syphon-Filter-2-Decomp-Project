@@ -97,6 +97,44 @@ class EmbeddedLinkTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "same-module BNR BAL"):
                     combined.prepare(*args, pic_size=span)
 
+    def test_para_vector_requires_s7_and_one_relocation_without_addend(self):
+        base, field = embedded.BNR_BASE, "OBJ_PARA_D_2A88"
+        root = combined.Unit("OBJ_PARA_20F4", None, {".text": (base + 0x20F4, 172, "")},
+                             {}, {field: base + 0x2A88}, 0)
+        text = bytearray(172)
+        struct.pack_into("<I", text, 0x1C, 0x24A50000)
+        rel = {"name": ".rel.text", "data": struct.pack("<II", 0x1C, 0x107)}
+        elf = {"sections": [rel, {"name": ".text", "data": text}], "symbols": [{}, {"name": field}]}
+        image = bytearray(0x20F4 + 172)
+        struct.pack_into("<9I", image, 0x210C, 0x02E02821, 0x24A52A88, 0x8CA20000, 0x8CA30004,
+                         0x8CA40008, 0xAFA20010, 0xAFA30014, 0xAFA40018, 0x8CA2000C)
+        retail = embedded.Retail((bytes(image), image), base)
+        with patch.object(combined, "read_elf", return_value=elf):
+            embedded.verify_para_vector(root, retail)
+            for buf, offset in ((image, 0x210C), (image, 0x2110), (image, 0x212C), (text, 0x1C)):
+                buf[offset] ^= 1
+                with self.assertRaisesRegex(ValueError, "PARA vector"):
+                    embedded.verify_para_vector(root, retail)
+                buf[offset] ^= 1
+            rel["data"] = b""
+            with self.assertRaisesRegex(ValueError, "PARA vector relocation"):
+                embedded.verify_para_vector(root, retail)
+
+    def test_separate_link_requires_new_root_and_compatible_dependency(self):
+        base = embedded.BNR_BASE
+        report = dict(file="BNR/OBJ_RAIN.BNR", gp=base, closed_objects=["OBJ_RAIN_0394"])
+        root = combined.Unit("OBJ_RAIN_0394", None, {".text": (base + 0x394, 64, "")},
+                             {}, {"ParticleGroupFree": 0x8006CE1C}, 0)
+        args = (None, report, [root], {}, {}, {}, embedded.Retail((bytes(1024),), base))
+        with self.assertRaisesRegex(ValueError, "primary GP coverage"):
+            embedded.separate_link(*args)
+        report["closed_objects"].clear()
+        with self.assertRaisesRegex(ValueError, "incomplete separate link"):
+            embedded.separate_link(*args)
+        report.update(file="BNR/OBJ_PARA.BNR", gp=combined.GP)
+        with self.assertRaisesRegex(ValueError, "primary GP coverage"):
+            embedded.separate_link(*args)
+
     def test_gp_domains_do_not_cross_in_the_same_elf(self):
         base = embedded.BNR_BASE
         main_address = 0x80010000

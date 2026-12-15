@@ -10,9 +10,9 @@ matched individually. All tracked code and data still match.
 | US scope | Linked code / tracked bytes | Linked data / tracked bytes |
 | --- | ---: | ---: |
 | MAIN | 619,892 / 834,720 | 100,390 / 106,598 |
-| Overlays | 112,612 / 287,500 | 15,024 / 22,197 |
+| Overlays | 112,848 / 287,500 | 15,024 / 22,197 |
 | Level scripts | - | 0 / 97,332 |
-| Overall (2,670 of 3,422 report units) | 732,504 / 1,122,220 | 115,414 / 226,127 |
+| Overall (2,672 of 3,422 report units) | 732,740 / 1,122,220 | 115,414 / 226,127 |
 
 The [level script packages](LEVEL_SCRIPTS.md#source-built-disc-placement)
 match all 43 disc placements. They are bytecode, not native linked sections.
@@ -365,21 +365,29 @@ without discarding its neighboring constants or counting it twice.
 
 ## Overlays
 
-**531/855 objects (62.1%)** link across shared overlays, missions and BNRs.
+**533/855 objects (62.3%)** link across shared overlays, missions and BNRs.
 The original 520-object inventory has 332 linked objects. The
-[embedded modules](MISSION_OVERLAY_SCOPES.md) add 199 of 335 objects,
-not 199 additional links on the original denominator.
+[embedded modules](MISSION_OVERLAY_SCOPES.md) supply 201 of the other 335 objects.
 
 | Embedded scope | Modules with linked sections | Placements checked | Linked objects | Linked code bytes | Linked data bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MISSION | 22/22 | 43 | 103/145 | 13676 | 5704 |
-| BNR | 23/38 | 219 | 96/190 | 19676 | 1992 |
+| BNR | 23/38 | 219 | 98/190 | 19912 | 1992 |
 
-One object also supplies a complete switch table, giving 200 distinct
+One object also supplies a complete switch table, giving 202 distinct
 report units. Each module has its own link. Repeated placements, imported
 MAIN and INIT sections, and unowned fill add no credit. BNRs use a
 nominal base to check position-independent bytes, not a claimed heap
 address. These are partial links, not 45 complete modules.
+
+Two modules each have a second partial ELF with its own `_gp`.
+`OBJ_PARA_20F4` (172 bytes) copies four words from S7 +0x2A88, a
+16-byte field in the existing 72-byte data object at +0x2A58.
+`EGSFrameTransformVector` and its dependencies link without GP relocations.
+`OBJ_RAIN_0394` (64 bytes) uses the game GP for the `ParticleGroupFree`
+dependency chain. Each ELF resolves and verifies its own support sections.
+Only the two new routines count. Neither primary ELF includes its second
+routine, and no relocation crosses between links.
 
 The two `OBJ_PARA` list routines link 160 code bytes once across COLO and
 WRECK. Eight HI/LO pairs in the reset, initialization and two transfer

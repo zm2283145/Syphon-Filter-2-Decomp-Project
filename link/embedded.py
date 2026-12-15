@@ -17,6 +17,14 @@ from overlay_progress import expected_overlay_units, mission_scopes
 MISSION_BASE = 0x8014B950
 BNR_BASE = 0x80180000
 SCEN_DATA = "Obj_ScenData_00BD8"
+PARA_DATA = "Obj_ParaData_02A58"
+PARA_FIELDS = {"OBJ_PARA_D_2A88": (0x2A88, 16)}
+# Each additional root must close in its own ELF. No code or data
+# relocation is allowed to borrow a symbol from the other GP domain.
+SEPARATE_LINKS = {
+    "BNR/OBJ_PARA.BNR": ("OBJ_PARA_20F4", BNR_BASE, "EGSFrameTransformVector", PARA_DATA),
+    "BNR/OBJ_RAIN.BNR": ("OBJ_RAIN_0394", combined.GP, "ParticleGroupFree", None),
+}
 SCEN_FIELDS = {"OBJ_SCEN_D_11E0": (0x11E0, 2), "OBJ_SCEN_D_11E2": (0x11E2, 2)}
 SCEN_ACCESSES = (
     mission_storage.GpAccess("OBJ_SCEN_05A0", "OBJ_SCEN_D_11E2", 0x5AC, 0xA6E211E2),
@@ -99,25 +107,25 @@ def relocation_kinds(path):
                    for _, info in struct.iter_unpack("<II", sec["data"]))
 
 
-def scen_view(directory, row, base):
-    path = directory / "scen_view.o"
+def data_view(directory, row, base, module, owner_offset, size, fields):
+    path = directory / f"{module}_view.o"
     subprocess.run([*combined.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                     "-ffreestanding", "-fno-zero-initialized-in-bss", "-include",
                     combined.ROOT / row["source_path"], "-c",
-                    combined.ROOT / "link" / "bnr_scen_view.c", "-o", path], check=True)
+                    combined.ROOT / "link" / f"bnr_{module}_view.c", "-o", path], check=True)
     elf = combined.read_elf(path)
     section, = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data"]
     symbols = {s["name"]: s for s in elf["symbols"] if s["section"] == section and s["binding"]}
     start = int(row["file_offset"], 16)
-    owner = symbols["D_000011CC"]
-    if owner["value"] != 0x11CC - start or owner["size"] != 60:
-        raise ValueError("Unexpected SCEN initialized owner")
+    owner = symbols[f"D_{owner_offset:08X}"]
+    if owner["type"] != 1 or owner["value"] != owner_offset - start or owner["size"] != size:
+        raise ValueError(f"Unexpected {module} initialized owner")
     views = {}
-    for symbol, (offset, width) in SCEN_FIELDS.items():
+    for symbol, (offset, width) in fields.items():
         sym = symbols[symbol]
         if (sym["type"] != 1 or sym["value"] != offset - start or sym["size"] != width
                 or not owner["value"] <= sym["value"] <= owner["value"] + owner["size"] - width):
-            raise ValueError(f"{symbol}: invalid SCEN initialized view")
+            raise ValueError(f"{symbol}: invalid {module} initialized view")
         views[symbol] = hex(base + offset)
     return path, dict(row, symbols=row["symbols"] | views)
 
@@ -155,7 +163,9 @@ def inputs(scope, plan, functions, data, directory, retail):
         row = dict(row, address=hex(address),
                    symbols={s: hex(int(v, 16) + delta) for s, v in row["symbols"].items()})
         if filename == "BNR/OBJ_SCEN.BNR" and name == SCEN_DATA:
-            path, row = scen_view(directory, row, base)
+            path, row = data_view(directory, row, base, "scen", 0x11CC, 60, SCEN_FIELDS)
+        if filename == "BNR/OBJ_PARA.BNR" and name == PARA_DATA:
+            path, row = data_view(directory, row, base, "para", 0x2A58, 72, PARA_FIELDS)
         section = ".rodata" if row["section"] == "rdata" else "." + row["section"]
         yield combined.prepare(row, path, {section: row}, directory / f"u{name}.o", base), combined.GP
 
@@ -209,6 +219,80 @@ def compatible_group(local, domains, support, support_gp, base, size, gp, *, ren
     return roots, selected, conflicts, aliases, missing
 
 
+def verify_para_vector(root, retail):
+    """The four loads use a copy of S7 as the module base, not the game GP."""
+    start, size, _ = root.parts[".text"]
+    offset = start - retail.base
+    if (offset != 0x20F4 or size < 0x3C or not retail.images
+            or root.references.get("OBJ_PARA_D_2A88") != retail.base + 0x2A88
+            or any(len(img) < offset + size or struct.unpack_from("<9I", img, offset + 0x18) != (
+                0x02E02821, 0x24A52A88, 0x8CA20000, 0x8CA30004, 0x8CA40008,
+                0xAFA20010, 0xAFA30014, 0xAFA40018, 0x8CA2000C) for img in retail.images)):
+        raise ValueError("Unexpected PARA vector access")
+    elf = combined.read_elf(root.path)
+    rel, = [s["data"] for s in elf["sections"] if s["name"] == ".rel.text"]
+    sites = [(pos, elf["symbols"][info >> 8]["name"]) for pos, info in struct.iter_unpack("<II", rel)
+             if info & 255 == 7]
+    text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+    if (sites != [(0x1C, "OBJ_PARA_D_2A88")] or len(text) < 0x20
+            or struct.unpack_from("<I", text, 0x1C)[0] != 0x24A50000):
+        raise ValueError("Unexpected PARA vector relocation")
+
+
+def separate_link(directory, report, local, domains, support, support_gp, retail):
+    """Link a disjoint routine under its required GP and reverify every dependency."""
+    root, gp, callee, data = SEPARATE_LINKS[report["file"]]
+    credited = set(report["closed_objects"])
+    if gp == report["gp"] or root in credited or (data and data not in credited):
+        raise ValueError(f"{root}: invalid primary GP coverage")
+    members = {root, data} if data else {root}
+    inputs = [u for u in local if u.name in members]
+    eligible, selected, _, aliases, _ = compatible_group(
+        inputs, domains, support, support_gp, retail.base, len(retail.images[0]), gp)
+    if {u.name for u in eligible} != members or combined.layout_overlaps(selected):
+        raise ValueError(f"{root}: incomplete separate link")
+    unit, = [u for u in eligible if u.name == root]
+    imports = {u.name for u in selected} - members
+    if (callee not in imports or support[callee][1].bss != combined.BSS
+            or support[callee][0].parts[".text"][0] != unit.references.get(callee)
+            or support[callee][0].definitions.get(callee) != unit.references.get(callee)):
+        raise ValueError(f"{root}: missing MAIN provider")
+    if data == PARA_DATA:
+        verify_para_vector(unit, retail)
+    copies = []
+    for i, u in enumerate(selected):
+        if u.name in members:
+            copies.append(u)
+        else:
+            path = directory / f"extra_support{i}.o"
+            shutil.copyfile(u.path, path)
+            copies.append(replace(u, path=path))
+    status, expected = combined.link(directory, copies, aliases, "separate", gp=gp)
+    if status:
+        raise ValueError(f"{root}: separate link failed")
+
+    def input_for(name):
+        source = support[name][1] if name in imports else retail
+        return source.images, source.base, source.bss, name == root
+
+    path = directory / "separate.elf"
+    if [s["value"] for s in combined.read_elf(path)["symbols"] if s["name"] == "_gp"] != [gp]:
+        raise ValueError(f"{root}: incorrect separate GP")
+    counts = combined.verify_sections(path, expected, input_for)
+    if counts != {".text": unit.parts[".text"][1]}:
+        raise ValueError(f"{root}: unexpected separate coverage")
+    report["primary_objects"] = list(report["closed_objects"])
+    report["separate_link"] = dict(
+        gp=gp, root=root, image="separate.elf", sections=counts,
+        support=sorted(u.name for u in selected if u.name != root),
+        objects_by_name={u.name: dict(parts=u.parts, definitions=u.definitions,
+                                      references=u.references) for u in selected})
+    report["closed_objects"].append(root)
+    report["closed_sections"] = dict(Counter(report["closed_sections"]) + Counter(counts))
+    report["closed_relocations"].update(relocation_kinds(unit.path))
+    report["blocked_gp_objects"] = sorted(set(report["blocked_gp_objects"]) - {root})
+
+
 def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placements=None,
                bank=None, exports=None):
     filename = scope["file"]
@@ -217,7 +301,7 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
     if bank:
         directory /= bank.name
     directory.mkdir(parents=True, exist_ok=True)
-    for path in ("audit.json", "closed.elf"):
+    for path in ("audit.json", "closed.elf", "separate.elf"):
         (directory / path).unlink(missing_ok=True)
     prepared = list(inputs(scope, plan, functions, data, directory, retail))
     if bank:
@@ -311,9 +395,11 @@ def run_module(scope, plan, functions, data, support, support_gp, *, bnr_placeme
                           section_name=f".text.{rain.path.stem}")
     else:
         report["closed_sections"] = {}
+    if filename in SEPARATE_LINKS:
+        separate_link(directory, report, local, domains, support, support_gp, retail)
     (directory / "audit.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(filename, f"{len(roots)}/{len(local)} linked objects;",
-          f"{len(imports)} support objects;", report["closed_sections"], flush=True)
+    print(filename, f"{len(report['closed_objects'])}/{len(local)} linked objects;",
+          f"{len(imports)} primary support objects;", report["closed_sections"], flush=True)
     return report, retail.images[0]
 
 
