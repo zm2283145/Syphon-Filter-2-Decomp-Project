@@ -158,13 +158,13 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 1,903 / 3,133 | 473,068 / 834,916 | 45,752 / 287,696 | 107,286 / 128,850 |
-| English v1.1 | 1,904 / 3,134 | 473,068 / 834,916 | 45,828 / 287,772 | 107,286 / 128,850 |
+| English v1.0 | 2,028 / 3,133 | 525,456 / 834,916 | 53,080 / 287,696 | 108,170 / 128,850 |
+| English v1.1 | 2,029 / 3,134 | 525,456 / 834,916 | 53,156 / 287,772 | 108,170 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 93,898 MAIN and 13,388 overlay data bytes. As in the US bank
-audit, the overlay figure includes five data-only links with a single
-object (1,676 bytes). All linked functions belong to multi-object ELFs.
+verify 94,054 MAIN and 14,116 overlay data bytes. As in the US bank
+audit, the overlay figure includes four data-only links with a single
+object (1,672 bytes). All linked functions belong to multi-object ELFs.
 `DrawSync` and `CdControl` link with their interrupt callbacks and the
 complete GPU and CD driver tables. Independently compiled fragments of
 the callback data do not earn credit for the parent allocation. The two

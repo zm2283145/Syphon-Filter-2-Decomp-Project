@@ -144,7 +144,34 @@ def driver_storage(uses, archives):
         uses[name].add(first + 24 + 4 * i)
 
 
-def storage(out, file, bounds, users, archives):
+def graphics_storage(uses, lib, archives):
+    world, = uses["D_8013CC50"]
+    draw, = uses["GsDRAWENV"]
+    packet, = uses["GsOUT_PACKET_P"]
+    common = c.graphics_commons((lib / "LIBGS.LIB").read_bytes(), archives["LIBGS.LIB"], world, draw, packet)
+    common["gsClearState"] = common["GsORGOFSX"] - 32
+    common["isoDirectoryCache"] = common["GsCLIP3near"] + 4
+    if (uses["GsLIGHTWSMATRIX"] != {world + 64} or uses["cameraDefaultParameters"] != {world - 32}
+            or uses["gAMEGroups"] != {common["isoDirectoryCache"] + 9216}):
+        raise ValueError("Unexpected PAL graphics or ISO storage")
+    for name, address in common.items():
+        if uses[name] and uses[name] != {address}:
+            raise ValueError(f"Conflicting PAL library storage: {name}")
+        uses[name].add(address)
+
+
+def title_strings(uses):
+    strings, = uses["mStrings"]
+    player, = uses["mMpMainHStrings"]
+    player -= 44 * 4
+    if (player + (44 + 20) * 4 != strings
+            or uses["mMpPlayerHStrings"] != {player, strings + 0x108}):
+        raise ValueError("Unexpected TITLE help and player name strings")
+    uses["mMpPlayerHStrings"].remove(strings + 0x108)
+    uses["playerNameString"].add(strings + 0x108)
+
+
+def storage(out, file, bounds, users, lib, archives):
     """Retain only compiled storage with a unique PAL relocation witness."""
     stem = "runtime" if file == MAIN else Path(file).stem.lower() + "_runtime"
     obj = out / (stem + ".o")
@@ -157,11 +184,14 @@ def storage(out, file, bounds, users, archives):
             uses[name].add(address)
     if file == MAIN:
         driver_storage(uses, archives)
+        graphics_storage(uses, lib, archives)
         queue, = uses["mMovementTeleportRequestList"]
         if uses["gWeaponInfo"] != {queue - 0x4C8, queue - 0x4B8}:
             raise ValueError("Unexpected PAL item table views")
         uses["npcItemView"].add(queue - 0x4B8)
         uses["gWeaponInfo"].remove(queue - 0x4B8)
+    if file == "BIN/TITLE.OVL":
+        title_strings(uses)
     elf = c.read_elf(obj)
     parts, definitions, remove = {}, {}, []
     for i, section in enumerate(elf["sections"]):
@@ -203,6 +233,7 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
     routines = c.library_routines(lib)
     offset = c.normal_table_offset(lib, resident)
     definitions = {name: address for u in resident for name, address in u.definitions.items()}
+    definitions.update(GsWSMATRIX=definitions["D_8013CC50"], GsIDMATRIX2=definitions["cameraDefaultParameters"])
     definitions.update({r["name"]: int(r["address"], 16) for r in sdk["functions"]})
     fields = defaultdict(dict)
     for archive, name, symbol, displacement, length in (
@@ -213,6 +244,10 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
             ("LIBETC.LIB", "INTR_DMA", "gRevRamUse", 88, 48),
             ("LIBETC.LIB", "VMODE", "sf_video_mode_word", 0, 16),
             ("LIBGPU.LIB", "SYS", "GEnv", 0, 296),
+            ("LIBGPU.LIB", "BREAK", "D_8011CFBC", 0, 32),
+            ("LIBCD.LIB", "CDREAD", "D_8011CF48", 0, 64),
+            ("LIBCD.LIB", "EVENT", "CD_cbread", 0, 16),
+            ("LIBCD.LIB", "ISO9660", "D_8011CF88", 0, 16),
             ("LIBCD.LIB", "SYS", "D_8011CEB8", 0, 128),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 32, 540),
             ("LIBCD.LIB", "BIOS", "CD_intstr", 596, 32)):
@@ -220,22 +255,44 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
         owner, = [u for u in resident if symbol in u.definitions]
         fields[archive, name].update(c.sdk_data_refs(module, owner, symbol, displacement, length))
     etc = archives["LIBETC.LIB"]
-    for name, ranges in (("VSYNC", [("D_8010BA6C", 16)]),
-                         ("INTR", [("D_8010BA7C", 52), ("D_8010BAB0", 56), ("D_8010BAE8", 4)]),
-                         ("INTR_DMA", [("D_8010BE84", 44), ("D_8010BEB0", 4)])):
-        fields["LIBETC.LIB", name].update(c.diagnostic_refs(name, etc[name].sections, resident, ranges))
+    for archive, name, ranges in (
+            ("LIBETC.LIB", "VSYNC", [("D_8010BA6C", 16)]),
+            ("LIBETC.LIB", "INTR", [("D_8010BA7C", 52), ("D_8010BAB0", 56), ("D_8010BAE8", 4)]),
+            ("LIBETC.LIB", "INTR_DMA", [("D_8010BE84", 44), ("D_8010BEB0", 4)]),
+            ("LIBGS.LIB", "GS_108", [("D_8010BA1C", 32)]),
+            ("LIBGS.LIB", "2D_COM1", [("D_8010BE54", 44), ("D_8010BE80", 4)]),
+            ("LIBCD.LIB", "CDREAD", [("D_8010BB3C", 68), ("D_8010BB80", 12)]),
+            ("LIBCD.LIB", "EVENT", [("D_8010BB0C", 24), ("D_8010BB24", 8)]),
+            ("LIBCD.LIB", "ISO9660", [("D_8010BB8C", 492), ("D_8010BD78", 4)])):
+        fields[archive, name].update(c.diagnostic_refs(name, archives[archive][name].sections, resident, ranges))
     intr, = [r for r in sdk["functions"] if r["name"] == "SetIntrMask"]
     intr_labels = c.interrupt_refs(etc, resident, intr, fields["LIBETC.LIB", "INTR"], regional=True)
     gpu = archives["LIBGPU.LIB"]["SYS"]
     gpu_refs = fields["LIBGPU.LIB", "SYS"]
     gpu_labels = c.gpu_refs(gpu, resident, sdk["functions"], definitions, gpu_refs, regional=True)
     c.common_bindings((lib / "LIBGPU.LIB").read_bytes(), gpu.xdefs, {"_que": (definitions["_que"], 6144)})
-    original = sum(len(gpu.sections[k].data) for k in (0xF001, 0xF002, 0xF003))
-    for pos in (0, 40, 72):
-        expr = ("secbase", 0xF006)
-        if pos:
-            expr = (("op", 44), ("const", pos), expr)
-        gpu_refs[expr] = ("gpuScratch", pos, original + pos)
+    for archive, name, symbol, size, offsets in (
+            ("LIBGPU.LIB", "SYS", "gpuScratch", 336, (0, 40, 72)),
+            ("LIBGS.LIB", "GS_001", "gsClearState", 32, (0,)),
+            ("LIBCD.LIB", "ISO9660", "isoDirectoryCache", 9216,
+             (0, 1, 2, 4, 8, 1500, 1536, 1540, 1544, 1548, 7168, 9216))):
+        sections = archives[archive][name].sections
+        if sections[0xF006].bss != size or sections[0xF006].data:
+            raise ValueError(f"Unexpected {name} BSS")
+        original = sum(len(sections[k].data) for k in (0xF001, 0xF002, 0xF003))
+        for pos in offsets:
+            expr = ("secbase", 0xF006)
+            if pos:
+                expr = (("op", 44), ("const", pos), expr)
+            fields[archive, name][expr] = (symbol, pos, original + pos)
+    fields["LIBGS.LIB", "GS_001"][(("op", 44), ("const", 504), ("secbase", 0xF002))] = (
+        "GsInitGraph2", 104, 504)
+    cd = archives["LIBCD.LIB"]
+    cdread = c.cdread_prefix(cd["CDREAD"], cd["EVENT"], definitions, fields["LIBCD.LIB", "CDREAD"])
+    if definitions["D_8010BD38"] != definitions["D_8010BB8C"] + 428:
+        raise ValueError("Unexpected ISO directory string")
+    fields["LIBCD.LIB", "ISO9660"][(("op", 44), ("const", 430), ("secbase", 0xF001))] = (
+        "D_8010BD38", 2, len(cd["ISO9660"].sections[0xF002].data) + 430)
     fields["LIBCD.LIB", "BIOS"].update(c.bios_refs(archives["LIBCD.LIB"]["BIOS"], resident, definitions))
     english_sdk.load_modules(lib)
     movie_rows = []
@@ -257,6 +314,13 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
             definitions.update({n: a for u in movie for n, a in u.definitions.items()})
             definitions.update({r["name"]: int(r["address"], 16) for r in movie_rows})
         routine = routines.get((row["library"], row["module"], name))
+        if name == "LIBCD_CDREAD_private" and row["symbol"] == ".text.prefix":
+            routine = cdread
+            row = dict(row, symbol=name)
+        elif row["module"] == "CDREAD" and routine:
+            if routine[3] != cd["CDREAD"].xdefs:
+                raise ValueError("Inconsistent CDREAD exports")
+            routine = (*routine[:3], cdread[3])
         if (name != row["symbol"] or not routine or len(routine[0]) != row["size"]
                 or (name == "MemCardCallback" and bank(row) != MAIN)):
             pending.append(name if bank(row) == MAIN else "MovieSDK_" + name)
@@ -266,15 +330,19 @@ def sdk_objects(build, out, resident, movie, base, lib, archives):
         if name == "sprintf":
             refs, labels = c.sdk_switch(row, archives[key[0]][key[1]], resident, definitions, refs,
                                         ("jtbl_8010B744", 40, 180, 224), regional=True)
+        if name == "Gssub_make_matrix":
+            refs, labels = c.sdk_switch(row, archives[key[0]][key[1]], resident, definitions, refs,
+                                        ("jtbl_8010B68C", 0, 140, 144), regional=True)
         if name == "SetIntrMask":
             labels = intr_labels
         if name == "SetDrawEnv":
             labels = gpu_labels
+        if name in ("SetDrawEnv", "GsSetFlatLight", "Gssub_make_matrix", "GsInitGraph", "GsInitGraph2", "GsInit3D"):
             code, patches, imports, symbols = routine
-            index, = [i for i, entry in symbols.items() if entry == ("_que", 0xF006, None)]
-            if index in imports:
-                raise ValueError("Conflicting GPU queue import")
-            routine = code, patches, imports | {index: "_que"}, symbols
+            common = {i: n for i, (n, sec, off) in symbols.items() if sec == 0xF006 and off is None and n in definitions}
+            if imports.keys() & common.keys():
+                raise ValueError("Conflicting SDK common and external symbols")
+            routine = code, patches, imports | common, symbols
         end = len(gpu.sections[0xF002].data) if key == ("LIBGPU.LIB", "SYS") else None
         asm = c.sdk_assembly(name, routine, definitions, offset, refs, labels, end) if routine[1] else None
         if routine[1] and not asm:
@@ -336,12 +404,18 @@ def run(build, images):
         file = bank(row)
         base = bases[file]
         if "section" in row or "parts" in row:
-            view = {"MainData_8011D13C": "cd_view", "MainData_8011BD98": "callback_view"}.get(row["name"])
+            view = c.DATA_VIEWS.get(row["name"])
+            title = c.TITLE_VIEWS.get(row["name"])
+            if title:
+                view = f"title_{title}_view"
             if view:
                 obj = out / (view + ".o")
                 subprocess.run([*c.CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
                                 "-ffreestanding", "-fno-zero-initialized-in-bss", "-DSF_ENGLISH_PAL",
-                                "-include", row["source_path"], "-c", f"link/{view}.c", "-o", obj], check=True)
+                                "-Iinclude", "-include", row["source_path"], "-c", f"link/{view}.c", "-o", obj], check=True)
+                if title:
+                    _, original = assemble_object(row, out.resolve() / "data")
+                    c.verify_title_data(c.read_elf(original), c.read_elf(obj), row["size"])
             else:
                 _, obj = assemble_object(row, out.resolve() / "data")
             parts = {".rodata" if p["section"] == "rdata" else "." + p["section"]: p
@@ -378,9 +452,9 @@ def run(build, images):
     users = [u for units in groups.values() for u in units]
     lib = Path(os.environ.get("SF_PSYQ_LIB", c.ROOT / "local/inputs/psyq44/LIB"))
     archives = {name: {m.name: m.obj for m in c.psyq_lib.parse_lib((lib / name).read_bytes())}
-                for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB")}
+                for name in ("LIBGTE.LIB", "LIBC.LIB", "LIBGPU.LIB", "LIBETC.LIB", "LIBCD.LIB", "LIBGS.LIB")}
     for file, span in bounds.items():
-        runtime = storage(out, file, span, users, archives)
+        runtime = storage(out, file, span, users, lib, archives)
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
     resident = groups[MAIN, gp]

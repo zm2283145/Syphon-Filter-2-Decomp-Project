@@ -558,6 +558,20 @@ def verify_title_data(original, viewed, size):
         raise ValueError("TITLE declaration or pointer changed")
 
 
+DATA_VIEWS = {"MainDataSysTables": "frame_table_view",
+              "MainDataCASLists": "cas_view",
+              "MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
+              "MainRdataBarRGB": "bar_view", "MainSdata_8011F04C": "camera_view",
+              "MainDataEdgeGrabSound": "target_view",
+              "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
+              "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",
+              "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view",
+              "MainDataHmdLighting": "hmd_lighting_view"}
+TITLE_VIEWS = {"mMpPlayerEntries": "player", "titleQueryNamerState": "query",
+               "mModes": "modes", "mTitleMpMode_mMpPositions": "mp_modes",
+               "mTitleCheatKeys": "input"}
+
+
 def inputs(target):
     main = target == "MAIN"
     filename = None if main else f"BIN/{target}.OVL"
@@ -598,15 +612,7 @@ def inputs(target):
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0", "-ffreestanding",
                                 "-include", ROOT / row["source_path"], "-include", ROOT / "link/field_view.h",
                                 "-x", "c", "-c", "-", "-o", path], input=fields.encode(), check=True)
-            view = {"MainDataSysTables": "frame_table_view",
-                    "MainDataCASLists": "cas_view",
-                    "MainDataMultiTextures": "texture_view", "MainData_8011D13C": "cd_view",
-                    "MainRdataBarRGB": "bar_view", "MainSdata_8011F04C": "camera_view",
-                    "MainDataEdgeGrabSound": "target_view",
-                    "MainDataEdgeDetection": "edge_view", "MainDataParticles": "particle_view",
-                    "MainSdata_8011F11C": "small_view", "MainDataPeekXA": "peek_view",
-                    "MainData_8011BD98": "callback_view", "MainDataInterface": "interface_view",
-                    "MainDataHmdLighting": "hmd_lighting_view"}.get(row["name"])
+            view = DATA_VIEWS.get(row["name"])
             if view:
                 path = BUILD / "combined" / target / (view + ".o")
                 subprocess.run([*CC, "-march=mips1", "-mno-abicalls", "-fno-pic", "-g0",
@@ -618,9 +624,7 @@ def inputs(target):
         for manifest in sorted((ROOT / "config").glob(pattern)):
             row = config(manifest.stem)
             path = BUILD / manifest.stem / ("mModes.o" if row["name"] == "mModes" else "movies.o")
-            view = {"mMpPlayerEntries": "player", "titleQueryNamerState": "query",
-                    "mModes": "modes", "mTitleMpMode_mMpPositions": "mp_modes",
-                    "mTitleCheatKeys": "input"}.get(row["name"])
+            view = TITLE_VIEWS.get(row["name"])
             if view:
                 original = path
                 path = BUILD / "combined" / target / (view + ".o")
@@ -1383,6 +1387,29 @@ def diagnostic_refs(module, sections, units, ranges):
     return refs
 
 
+def graphics_commons(graphics, gs, world, draw, packet):
+    if draw + 0x98 != packet:
+        raise ValueError("Unexpected LIBGS display layout")
+    definitions = {}
+    for module, layout in {
+            "GS_107": {"_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)},
+            "GS_123": {"GsWSMATRIX": (world, 32), "GsWSMATRIX_ORG": (world - 96, 32),
+                       "GsIDMATRIX": (world - 64, 32), "GsIDMATRIX2": (world - 32, 32)},
+            "GS_001": {"GsORGOFSX": (draw - 36, 2), "GsORGOFSY": (draw - 32, 2),
+                       "CLIP2": (draw - 28, 8), "PSDCNT": (draw - 20, 4),
+                       "PSDGPU": (draw - 16, 2), "PSDIDX": (draw - 12, 2),
+                       "PSDBASEX": (draw - 8, 4), "PSDBASEY": (draw - 4, 4),
+                       "GsDRAWENV": (draw, 92), "PSDOFSX": (draw + 92, 4),
+                       "PSDOFSY": (draw + 96, 4), "POSITION": (draw + 100, 4),
+                       "GsDISPENV": (draw + 104, 20)},
+            "MATRIX": {"DSTACK": (packet + 16, 128)},
+            "GS_104": {"HWD0": (packet + 0x300, 4), "VWD0": (packet + 0x304, 4),
+                       "GsLIGHT_MODE": (packet + 0x308, 4), "GsCLIP3far": (packet + 0x30C, 4),
+                       "GsCLIP3near": (packet + 0x310, 4)}}.items():
+        definitions.update(common_bindings(graphics, gs[module].xdefs, layout))
+    return definitions
+
+
 def sdk_objects(directory, units, images, image_base):
     """Translate complete PsyQ symbol spans, never match_sdk's linked ELFs."""
     lib = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "local/inputs/psyq44/LIB"))
@@ -1427,24 +1454,7 @@ def sdk_objects(directory, units, images, image_base):
     gs = {m.name: m.obj for m in psyq_lib.parse_lib(graphics)}
     draw, = {u.references["GsDRAWENV"] for u in units if "GsDRAWENV" in u.references}
     packet = definitions["GsOUT_PACKET_P"]
-    if draw + 0x98 != packet:
-        raise ValueError("Unexpected LIBGS display layout")
-    for module, layout in {
-            "GS_107": {"_LC": (world + 32, 32), "GsLIGHTWSMATRIX": (world + 64, 32)},
-            "GS_123": {"GsWSMATRIX": (world, 32), "GsWSMATRIX_ORG": (world - 96, 32),
-                       "GsIDMATRIX": (world - 64, 32), "GsIDMATRIX2": (world - 32, 32)},
-            "GS_001": {"GsORGOFSX": (draw - 36, 2), "GsORGOFSY": (draw - 32, 2),
-                       "CLIP2": (draw - 28, 8), "PSDCNT": (draw - 20, 4),
-                       "PSDGPU": (draw - 16, 2), "PSDIDX": (draw - 12, 2),
-                       "PSDBASEX": (draw - 8, 4), "PSDBASEY": (draw - 4, 4),
-                       "GsDRAWENV": (draw, 92), "PSDOFSX": (draw + 92, 4),
-                       "PSDOFSY": (draw + 96, 4), "POSITION": (draw + 100, 4),
-                       "GsDISPENV": (draw + 104, 20)},
-            "MATRIX": {"DSTACK": (packet + 16, 128)},
-            "GS_104": {"HWD0": (packet + 0x300, 4), "VWD0": (packet + 0x304, 4),
-                       "GsLIGHT_MODE": (packet + 0x308, 4), "GsCLIP3far": (packet + 0x30C, 4),
-                       "GsCLIP3near": (packet + 0x310, 4)}}.items():
-        definitions.update(common_bindings(graphics, gs[module].xdefs, layout))
+    definitions.update(graphics_commons(graphics, gs, world, draw, packet))
     # The prototype's CD globals keep their offsets from both adjacent
     # sound pools. Unused words remain gaps, not inferred definitions.
     channels, = {u.references["gChannelStatus"] for u in units if "gChannelStatus" in u.references}

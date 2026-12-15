@@ -387,6 +387,10 @@ uint32_t gsClearState[8];
 int16_t CLIP2[4], PSDGPU, PSDIDX;
 int16_t PSDBASEX[2], PSDBASEY[2], PSDOFSX[2], PSDOFSY[2];
 uint32_t GsDISPENV[5];
+#ifdef SF_ENGLISH_PAL
+FIELD_VIEW(palDisplayRect, GsDISPENV, 8, 8);
+FIELD_VIEW(gPalMovieScreenLines, GsDISPENV, 14, 2);
+#endif
 int32_t HWD0, VWD0, GsCLIP3near, GsCLIP3far;
 SfGsMatrixWords32 GsIDMATRIX, GsLIGHTWSMATRIX;
 SfGsMatrixWords32 cameraDefaultParameters, D_8013CC50, _LC;

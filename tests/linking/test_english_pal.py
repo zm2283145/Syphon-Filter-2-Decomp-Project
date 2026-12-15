@@ -17,6 +17,15 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_player_help_array_and_name_view_need_distinct_witnesses(self):
+        uses = defaultdict(set, mStrings={0x801588B0}, mMpMainHStrings={0x80158860},
+                           mMpPlayerHStrings={0x801587B0, 0x801589B8})
+        pal.title_strings(uses)
+        self.assertEqual(uses["mMpPlayerHStrings"], {0x801587B0})
+        self.assertEqual(uses["playerNameString"], {0x801589B8})
+        with self.assertRaisesRegex(ValueError, "TITLE help"):
+            pal.title_strings(uses)
+
     def test_driver_storage_requires_both_graphics_and_cd_boundaries(self):
         scratch = SimpleNamespace(bss=336, data=b"")
         archives = {"LIBGPU.LIB": {"SYS": SimpleNamespace(sections={0xF006: scratch})}}
