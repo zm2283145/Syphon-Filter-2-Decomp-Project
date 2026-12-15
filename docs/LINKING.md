@@ -31,6 +31,33 @@ with compiler switch tables: `MainRdata_8010BD78` (4 + 92 + 60 bytes) and
 `MainRdata_8010C060` (4 + 20 bytes). The leading words come from the C
 sources, not linker fill. Neither unsplit parent counts as a linked object.
 
+## Remaining US code
+
+The four unlinked code units occupy 3,000 bytes in `OBJ_SCEN.BNR`.
+Both TRAIN archives carry this payload. The twelve class-113 objects
+dispatch through MAIN's `RELOC_OBJ_SCEN` at `0x800C2A24`. Its calls to
+`RegisterScenery` and `UpdateScenery` lead to the resident implementation.
+
+The [scenery check](../link/scenery.py) compares source relocations,
+US instructions and the selected providers. Each inherited unit has an
+external reference incompatible with the US layout.
+
+| Module offset | Bytes | Evidence |
+| --- | ---: | --- |
+| +0x0000 | 912 | The call at +0xFC lands 52 bytes into `EGSFileClose`. |
+| +0x0390 | 464 | The call at +0x49C lands 48 bytes into `EGSDisplayQueueInterrupt`. |
+| +0x0560 | 64 | The player pointer load uses particle record 58, byte 68. |
+| +0x05C0 | 1,560 | The call at +0x924 lands 16 bytes into `EGSDisplayAddAnim`. |
+
+The first and last units also call into the excluded animation archive.
+The resident `InitScenery` walks the same pointer chain as +0x0560 but
+starts at `gPlayerInfo` (`0x8012A574`). An alias at `0x80131728` would
+mistake particle storage for that pointer.
+
+All four remain individually matched and in the denominator. The local
+32-byte function at +0x5A0 and 1,584-byte data declaration retain their
+independent module link. Neither establishes a dispatch path.
+
 ## Shared dispatcher link
 
 The private `local/build/combined/SHARED/closed.elf` links 3,311 objects

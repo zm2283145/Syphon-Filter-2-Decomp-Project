@@ -512,6 +512,8 @@ def joint_link(runs, witnesses, calls, bnrs):
     required.update({"MainLoop", "SysInit", "InitFunction_04854", "ParticleInit", "ScriptInit",
                      "SetupTerrain", "iLevelLoadDatFile", "iLevelLoadStringDatFile", "SNEAKFAILObjInit"})
     required.update({"__SN_ENTRY_POINT", "__main", "main", "InitHeap"})
+    required.update({"RELOC_OBJ_SCEN", "RegisterScenery", "UpdateScenery", "InitScenery",
+                     "EGSDisplayQueueInterrupt", "EGSDisplayAddAnim", "EGSFileClose", "gCASDat", "runtime"})
     required.update(MISSION_CALLS)
     required.update(r["provider"] for r in witnesses["dispatch"] + calls)
     if not required <= names:
@@ -569,9 +571,12 @@ def joint_link(runs, witnesses, calls, bnrs):
 
 
 def run(shared, originals, missions, worlds, bnrs):
+    import scenery
     main, init = originals["MAIN"], originals["INIT"]
     modules = {file: result[1] for file, result in missions.items()}
     witnesses = dispatch_banks.verify(main, init, worlds, modules)
+    scenery.verify(main, bnrs[scenery.FILE], witnesses)
+    bnrs = {k: v for k, v in bnrs.items() if k != scenery.FILE}
     calls = mission_calls.verify(main, init, witnesses, modules)
     calls.append(mission_calls.verify_hway(main, worlds, modules, bnrs))
     additions = {tag: missions[f"MISSION/{tag}.OVL"] for tag in overlay_link.BANKS[1:]}

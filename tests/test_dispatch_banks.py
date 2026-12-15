@@ -7,6 +7,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "link"))
 import combined
 import dispatch_banks as banks
+import scenery
 
 
 def world():
@@ -28,6 +29,24 @@ def group(name, section, content, reference=None):
 
 
 class DispatchBankTests(unittest.TestCase):
+    def test_resident_scenery_and_train_copies_have_separate_ownership(self):
+        levels = [dict(disc=1, bank=n, fog=f"FOG/{n}.FOG") for n in ("TRAIN", "TRAIN2")]
+        row = dict(index=113, bank="MAIN", provider="RELOC_OBJ_SCEN", status="resident", placed=12)
+        report = dict(file=scenery.FILE, placements=2, bnr_placements=levels,
+                      closed_objects=["OBJ_SCEN_05A0", "Obj_ScenData_00BD8"])
+        witnesses = dict(levels=levels, scenery=row)
+        scenery.verify_placements(report, witnesses)
+        for change in (dict(bank="TRAIN"), dict(provider="OBJ_SCEN_0000"), dict(placed=6)):
+            with self.assertRaisesRegex(ValueError, "scenery dispatch"):
+                scenery.verify_placements(report, dict(levels=levels, scenery=row | change))
+        for copies in (levels[:1], levels[:1] * 2, levels + levels[:1]):
+            with self.assertRaisesRegex(ValueError, "placements"):
+                scenery.verify_placements(report | dict(bnr_placements=copies), witnesses)
+        for offset in (0, 0x390, 0x560, 0x5C0):
+            changed = dict(closed_objects=report["closed_objects"] + [f"OBJ_SCEN_{offset:04X}"])
+            with self.assertRaisesRegex(ValueError, "native credit"):
+                scenery.verify_placements(report | changed, witnesses)
+
     def test_player_and_generator_indices_resolve_through_model_table(self):
         data = world()
         self.assertEqual(banks._world(data), ((112, 3), (112,), (3,)))
