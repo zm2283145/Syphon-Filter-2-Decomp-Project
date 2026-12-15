@@ -158,11 +158,11 @@ remain outside the linked totals.
 
 | Two-disc subset | Functions | MAIN code bytes | Overlay code bytes | Native data bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English v1.0 | 2,384 / 3,133 | 598,516 / 834,916 | 104,832 / 287,696 | 110,414 / 128,850 |
-| English v1.1 | 2,385 / 3,134 | 598,516 / 834,916 | 104,908 / 287,772 | 110,414 / 128,850 |
+| English v1.0 | 2,410 / 3,133 | 618,696 / 834,916 | 106,584 / 287,696 | 110,510 / 128,850 |
+| English v1.1 | 2,411 / 3,134 | 618,696 / 834,916 | 106,660 / 287,772 | 110,510 / 128,850 |
 
 The extra 76 bytes in v1.1 are `palSelectDisc` in MENU. Both revisions
-verify 95,362 MAIN and 15,052 overlay data bytes. As in the US bank
+verify 95,458 MAIN and 15,052 overlay data bytes. As in the US bank
 audit, the overlay figure includes four data-only links with a single
 object (1,672 bytes). All linked functions belong to multi-object ELFs.
 `DrawSync` and `CdControl` link with their interrupt callbacks and the
@@ -170,10 +170,14 @@ complete GPU and CD driver tables. Independently compiled fragments of
 blocked data objects can supply dependencies, but only complete tracked
 allocations count. MAIN links 225 of 227 SDK functions; the two startup
 exports remain outside the subset. MOVIE links all 48 SDK functions,
-including its own `MemCardCallback` rather than MAIN's. The linker checks
+including its own `MemCardCallback` rather than MAIN's. The VLC routines
+link to their compiled table and saved registers. `MoviePlayNextFrame`
+still needs `SysStopMovie` from MAIN. The linker checks
 all 192 bytes of `ParticleUpdateGlass` but counts only 96 as code. The two
 TITLE border tables use the English `iTitleStart` clear size (`0x510`
-instead of `0x570`). Neither revision links every bank.
+instead of `0x570`). TITLE starts `0x97fc` bytes after the cache base;
+the transfer size rounds up to `0x9800`. Archive boundaries provide
+loader symbols but no data credit. Neither revision links every bank.
 
 ## English PAL MAIN data and scripts
 

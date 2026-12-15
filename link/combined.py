@@ -2102,7 +2102,7 @@ def select_group(units, owners, conflicts, aliases, missing):
     return closed_group(group, owners, blocked, aliases, excluded)
 
 
-def link(directory, units, aliases, label, *, gp=GP, pack_runs=False):
+def link(directory, units, aliases, label, *, gp=GP, pack_runs=False, load_expressions=LOAD_EXPRESSIONS):
     lines = [f"_gp = {gp:#x};", "SECTIONS {", ".sn_ctors : { KEEP(*(.ctors .ctors.*)) }",
              'ASSERT(SIZEOF(.sn_ctors) == 0, "Unexpected startup constructors")']
     used = {s for u in units for s in u.references}
@@ -2118,7 +2118,7 @@ def link(directory, units, aliases, label, *, gp=GP, pack_runs=False):
         end = address + u.parts[key][1]
     for u in units:
         if u.name in ("runtime", "init_runtime"):
-            for symbol, expr in LOAD_EXPRESSIONS.items():
+            for symbol, expr in load_expressions.items():
                 if symbol in u.definitions:
                     lines.append(f"{symbol} = ABSOLUTE({expr});")
                     lines.append(f'ASSERT({symbol} == {u.definitions[symbol]:#x}, "Invalid {symbol}")')

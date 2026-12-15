@@ -17,6 +17,23 @@ def unit(name, address, refs=None, section=".text"):
 
 
 class EnglishPalLinkTests(unittest.TestCase):
+    def test_loader_rejects_a_gap_between_title_and_init(self):
+        bases = {"BIN/MENU.OVL": 4, "BIN/MOVIE.OVL": 4, pal.TITLE: 16, pal.INIT: 32}
+        with self.assertRaisesRegex(ValueError, "loader boundaries"):
+            pal.loader_symbols([], bases, {pal.MAIN: (0, 4), pal.TITLE: (24, 28)}, b"")
+
+    def test_pal_linker_rounds_the_transfer_not_the_title_address(self):
+        runtime = unit("runtime", 4)
+        runtime.definitions.update(_SN_OVL_title_org=0x8014BB80, _SN_OVL_tcache_size=0x9800)
+        with TemporaryDirectory() as tmp, patch.object(pal.c.subprocess, "run"):
+            out = Path(tmp)
+            pal.c.link(out, [runtime], {}, "pal", load_expressions=pal.LOAD_EXPRESSIONS)
+            script = (out / "pal.ld").read_text()
+            self.assertIn("ABSOLUTE(_SN_OVL_tcache_org + 0x97fc)", script)
+            self.assertIn("ALIGN(_SN_OVL_title_org - _SN_OVL_tcache_org, 0x800)", script)
+            pal.c.link(out, [runtime], {}, "us")
+            self.assertIn("ABSOLUTE(_SN_OVL_tcache_org + 0x9800)", (out / "us.ld").read_text())
+
     def test_movie_rejects_duplicate_exports_and_shifted_extents_before_translation(self):
         rows = pal.c.config("movie_sdk")["functions"]
         pins = [dict(r, address=hex(pal.c.movie_sdk.BASE + int(r["offset"], 16))) for r in rows]

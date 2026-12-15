@@ -30,6 +30,13 @@ from overlay_inventory import image_path
 LEGACY = {"OBJ_SCEN_0000", "OBJ_SCEN_0390", "OBJ_SCEN_0560", "OBJ_SCEN_05C0"}
 MAIN = "MAIN"
 INIT = "BIN/INIT.OVL"
+TITLE = "BIN/TITLE.OVL"
+LOAD_EXPRESSIONS = c.LOAD_EXPRESSIONS | {
+    "_SN_OVL_tcache_org": "D_8011FA4C + 0x2286c",
+    "_SN_OVL_title_org": "_SN_OVL_tcache_org + 0x97fc",
+    "_SN_OVL_tcache_size": "ALIGN(_SN_OVL_title_org - _SN_OVL_tcache_org, 0x800)",
+    "sf2_static_chunk_start": "_SN_OVL_title_org + 0xcf38",
+}
 
 # Only whole declarations can supply imports from blocked parent objects.
 # In English TITLE the empty suffix is inside the tally string range.
@@ -247,6 +254,61 @@ def movie_storage(uses):
     uses["mcSyncResult"].add(state - 12)
     uses["cardEvents"].add(base + sections["BIOS"][".bss"])
     uses["cardUserState"].add(base + sections["USERFUNC"][".bss"])
+
+
+def loader_symbols(resident, bases, bounds, exe):
+    by_name = {u.name: u for u in resident}
+    cache, title, init = bounds[MAIN][1], bases[TITLE], bases[INIT]
+    if (cache != bases[english_data.FILE] or cache != bases["BIN/MENU.OVL"]
+            or bounds[TITLE][1] != init or not cache < title < init):
+        raise ValueError("Unexpected PAL loader boundaries")
+    # The transfer rounds up to a CD sector; TITLE starts four bytes before its end.
+    values = {"_SN_OVL_tcache_org": cache, "sf2_texture_cache_base": cache,
+              "_SN_OVL_title_org": title, "_SN_OVL_tcache_size": (title - cache + 2047) & ~2047,
+              "D_8014A150": cache + 0x8000, "sf2_static_chunk_start": init,
+              "sf2_change_overlay_destination": init}
+    values.update(c.archive_origins(exe, bases[MAIN], bounds[INIT][1]))
+    text, length, _ = by_name["UpdateScenery"].parts[".text"]
+    start, end = text + length, by_name["gCASDat"].definitions["gCASDat"]
+    archive, = [r for r in c.config("main_code_exclusions")["ranges"] if r["size"] == 169580]
+    if (end - start != archive["size"]
+            or c.digest(exe[start - bases[MAIN]:end - bases[MAIN]]) != archive["sha256"]):
+        raise ValueError("Unexpected PAL animation archive")
+    size = bounds[INIT][1] - init
+    init_values = {"D_00011B90": size, "D_800C33F0": start}
+    for symbol, address in (values | init_values).items():
+        if {u.references[symbol] for u in resident if symbol in u.references} != {address}:
+            raise ValueError(f"Unexpected PAL loader reference: {symbol}")
+    by_name["runtime"].definitions.update(values)
+    by_name["init_runtime"].definitions.update(init_values)
+    by_name["init_runtime"].references["gCASDat"] = end
+
+
+ASSEMBLY_ENTRIES = {
+    "DecDCTvlc3": {"ref_800C1EAC": "\tbltz\t$t0, .LDecDCTvlc3_1EE8"},
+    "EGSDisplaySortSector": {"ref_8001DA84": "\tbgez\t$t7, .LEGSDisplaySortSector_F150",
+                             "ref_8001E6AC": "\tbltz\t$t7, .LEGSDisplaySortSector_F150"},
+    # The two bone queries pass the seven zero words after the return to GsSetFlatLight.
+    "EGSDisplayPointColor": {"ref_8001BDEC": "\tnop\n" * 7 + "\t.end\tEGSDisplayPointColor"},
+}
+
+
+def assembly_entries(row, out):
+    from match_shared import ASM_FLAGS
+    source = (c.ROOT / row["source_path"]).read_text(encoding="utf-8")
+    if row.get("english_asm"):
+        source, _ = english.symbolic_assembly(source)
+    entries = ASSEMBLY_ENTRIES[row["name"]]
+    for label, anchor in entries.items():
+        if source.count(anchor) != 1:
+            raise ValueError(f"Unexpected assembly entry: {label}")
+        source = source.replace(anchor, f".globl {label}\n{label}:\n{anchor}")
+    obj = out / (row["name"] + ".o")
+    subprocess.run(["mipsel-linux-gnu-as", *ASM_FLAGS, "-o", obj, "-"], input=source.encode(), check=True)
+    offsets = {s["name"]: s["value"] for s in c.read_elf(obj)["symbols"] if s["name"] in entries}
+    if offsets != {label: int(label[4:], 16) - int(row["us_address"], 16) for label in entries}:
+        raise ValueError(f"Assembly entry moved: {row['name']}")
+    return obj
 
 
 def storage(out, file, bounds, users, lib, archives):
@@ -541,6 +603,8 @@ def run(build, images):
         base = bases[file]
         if "section" in row or "parts" in row:
             view = c.DATA_VIEWS.get(row["name"])
+            if row["name"] == "MainData_80116BF0":
+                view = "english_vlc_view"
             title = c.TITLE_VIEWS.get(row["name"])
             if title:
                 view = f"title_{title}_view"
@@ -565,6 +629,8 @@ def run(build, images):
                      for p in parts_of(row)}
         else:
             obj = verify.compile_object(row)
+            if row["name"] in ASSEMBLY_ENTRIES:
+                obj = assembly_entries(row, out)
             parts = code_parts(row, obj, files[file], base, tables)
         domain = int(row.get("linker_symbols", {}).get("_gp", hex(gp)), 16)
         module = file.startswith("BNR/")
@@ -603,6 +669,7 @@ def run(build, images):
         targets[runtime.name] = file
         groups[MAIN if file == INIT else file, gp].append(runtime)
     resident = groups[MAIN, gp]
+    loader_symbols(resident, bases, bounds, exe)
     c.spu_data(out, resident, archives["LIBSPU.LIB"], regional_row=rows["MainData_8011E444"])
     sdk, pending = sdk_objects(build, out, resident, groups[english_data.FILE, gp], bases[english_data.FILE],
                                lib, archives)
@@ -637,7 +704,8 @@ def run(build, images):
             return (files[target],), bases[target], bounds.get(target), name in measured
 
         if roots:
-            status, expected = c.link(out, group, aliases, label, gp=domain, pack_runs=True)
+            status, expected = c.link(out, group, aliases, label, gp=domain, pack_runs=True,
+                                      load_expressions=LOAD_EXPRESSIONS)
             if status:
                 raise ValueError(f"Joint link failed: {out / (label + '.log')}")
             c.verify_sections(out / (label + ".elf"), expected, inputs)
